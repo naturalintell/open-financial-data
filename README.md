@@ -33,7 +33,7 @@ Real files land in `data/fomc-documents/`. Drop `--limit` for the whole dataset;
 | | |
 |---|---|
 | **Sources** | **1,478** in 24 verticals and 50 countries |
-| **Python fetchers** | **1,325**: 1,240 pass a live test, 66 need a free key, 19 failing |
+| **Python fetchers** | **1,325**: 1,238 pass a live test, 66 need a free key, 21 failing |
 | **Blocked** | 153 (paywalled, or forbidden by the publisher's terms); no fetcher |
 | **Raw data** | about **288.9 TB** |
 | **Tokens** | about **9.2T**, of which **2.8T** is prose (filings, rules, speeches, research, news) |

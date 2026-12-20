@@ -4,7 +4,7 @@
 
 Working papers, journals, books, news, transcripts and web text about finance and economics.
 
-155 sources, 127 tested live, about 116.0 TB and 1.6T tokens across the 135 that are not blocked. Largest first.
+155 sources, 126 tested live, about 116.0 TB and 1.6T tokens across the 135 that are not blocked. Largest first.
 
 | Source | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|
@@ -142,7 +142,7 @@ Working papers, journals, books, news, transcripts and web text about finance an
 | [C4 realnewslike: news-domain web text from Common Crawl 2019-04 (Hugging Face allenai/c4)](allenai-c4-realnewslike/) | About 13.8 million cleaned English news-style pages (body text, URL and crawl timestamp) whose domains are on the RealNews domain list, taken from… | Tested live | 1 | conditional | 36.5 GB | 0 |
 | [AmericanStories: article-level OCR of US historical newspapers, 1774-1963 (Chronicling America, Hugging Face)](americanstories-hf/) | Layout-aware article text extracted from about 20 million public-domain US newspaper page scans in the Library of Congress Chronicling America… | Tested live | 2 | open | 480.0 GB | 0 |
 | [BeanCounter: 159B tokens of cleaned text from SEC EDGAR filings 1996-2023, on Hugging Face](beancounter-hf/) | Plain text extracted from every text and HTML attachment of every filing submitted to SEC EDGAR from 1996 to 2023, one JSON line per attachment with… | Tested live | 1 | open | 865.2 GB | 0 |
-| [Common Crawl URL index (CDX) for finance publishers and issuer IR sites](common-crawl-finance-domain-index/) | CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime, language) for a curated list of finance domains in every Common… | Tested live | 2 | conditional | 175.0 GB | 0 |
+| [Common Crawl URL index (CDX) for finance publishers and issuer IR sites](common-crawl-finance-domain-index/) | CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime, language) for a curated list of finance domains in every Common… | Failing | 2 | conditional | 175.0 GB | 0 |
 | [Dolma 3 pool olmOCR science PDFs: finance\_and\_business topic (81 GB zstd, first release of the crawled PDFs)](dolma3-olmocr-finance-business/) | The finance\_and\_business topic folder of the Dolma 3 pool's olmOCR science PDFs: web-crawled PDFs (regulator and central-bank reports, working… | Tested live | 1 | conditional | 272.0 GB | 0 |
 | [Dolma 3 pool: olmOCR-converted PDFs tagged finance\_and\_business (Hugging Face allenai/dolma3\_pool)](dolma3-pool-finance-business-pdfs/) | About 65 billion tokens of text extracted by olmOCR from publicly crawled PDFs (reports, working papers, theses, filings, policy and industry… | Tested live | 2 | conditional | 268.0 GB | 0 |
 | [Dolma 3 pool: Common Crawl web pages tagged finance\_and\_business (Hugging Face allenai/dolma3\_pool)](dolma3-pool-finance-business-web/) | English Common Crawl pages (2013-2025 dumps, language-filtered, deduplicated, with per-document quality vigintile) whose WebOrganizer topic is… | Tested live | 2 | conditional | 3.9 TB | 0 |

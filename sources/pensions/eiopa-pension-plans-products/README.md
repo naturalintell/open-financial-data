@@ -6,7 +6,7 @@ European Insurance and Occupational Pensions Authority · EU · [Pensions & reti
 
 EIOPA's national-supervisor-reported catalogue of the pension plan and product types in each EEA country: applicable EU law (IORP II, Solvency II, UCITS, PEPP), occupational versus personal, DB versus DC, funding method, who bears investment risk, contributions, membership rules, governance requirements, number of members and total assets. Gives the structural description needed to interpret country pension statistics.
 
-**Tested live** on 2026-12-20: the sample run returned 1.0 MB in 2 file(s), 1,780 records, 124.4s.
+**Failing**: the last live test (2026-12-20) did not return data. The error is in `test.json`.
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ EIOPA's national-supervisor-reported catalogue of the pension plan and product t
 | Coverage | 2019 to present |
 | Updated | annual |
 | Formats | csv |
-| Quality | B 84 of 100 (held back by: redistribution conditional) |
+| Quality | E 44 of 100 (held back by: fetcher failed; redistribution conditional) |
 
 ## Get the data
 

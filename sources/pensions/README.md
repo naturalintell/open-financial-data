@@ -4,7 +4,7 @@
 
 Pension plans, retirement systems and sovereign funds: filings, holdings, actuarial reports and board papers.
 
-34 sources, 31 tested live, about 40.5 GB and 10.1B tokens across the 33 that are not blocked. Largest first.
+34 sources, 30 tested live, about 40.5 GB and 10.1B tokens across the 33 that are not blocked. Largest first.
 
 | Source | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Pension plans, retirement systems and sovereign funds: filings, holdings, actuar
 | [EIOPA Register of Institutions for Occupational Retirement Provision (IORPs)](eiopa-iorp-register/) | The official EU/EEA register of about 6,100 registered occupational pension institutions (IORPs): official name, home country and national competent… | Tested live | 2 | conditional | 1.6 MB | 560.0K |
 | [CalSTRS investment disclosures: private equity and real estate performance reports, ACFRs, asset-liability studies](calstrs-private-equity-performance/) | The second-largest US public pension fund's own investment disclosures: the fund-by-fund Private Equity Portfolio Performance Report (commitments… | Tested live | 1 | unknown | 13.9 MB | 400.0K |
 | [GPIF (Japan) stewardship, proxy-voting and ESG documents](gpif-stewardship-reports/) | About 35 English PDFs from the world's largest pension fund: Stewardship Principles and Proxy Voting Principles, annual Stewardship Activities… | Tested live | 2 | unknown | 36.5 MB | 400.0K |
-| [EIOPA database of pension plans and products in the EEA](eiopa-pension-plans-products/) | EIOPA's national-supervisor-reported catalogue of the pension plan and product types in each EEA country: applicable EU law (IORP II, Solvency II… | Tested live | 2 | conditional | 1.0 MB | 300.0K |
+| [EIOPA database of pension plans and products in the EEA](eiopa-pension-plans-products/) | EIOPA's national-supervisor-reported catalogue of the pension plan and product types in each EEA country: applicable EU law (IORP II, Solvency II… | Failing | 2 | conditional | 1.0 MB | 300.0K |
 | [UK ONS funded occupational pension schemes and Ownership of UK quoted shares](uk-ons-funded-pension-schemes/) | The ONS quarterly Funded Occupational Pension Schemes survey reference tables (assets by instrument, contributions, benefits paid, income) and the… | Tested live | 1 | open | 1.6 MB | 180.0K |
 | [Census Bureau Quarterly Survey of Public Pensions (QSPP) tables, plus govspension and qpr APIs](census-qspp-govspension-api/) | Quarterly Survey of Public Pensions: cash and security holdings, receipts (contributions, earnings) and payments of the 100 largest state and local… | Tested live | 1 | open | 900.0 KB | 50.0K |
 | [IRS pension plan funding segment rates (IRC 430(h)) current and historical tables](irs-pension-funding-segment-rates/) | The three 24-month average segment interest rates (and 25-year averages, corridor limits and applicable percentages) that every US single-employer… | Tested live | 1 | open | 380.0 KB | 35.0K |

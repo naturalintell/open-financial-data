@@ -6,7 +6,7 @@ Common Crawl Foundation · Global · [Research, news & financial text](../)
 
 CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime, language) for a curated list of finance domains in every Common Crawl main crawl, plus the range-request recipe to pull one page record out of a WARC. One row points at one captured page; it is the cheap way to cut a finance subset out of the web crawl and a map of which finance publishers allow crawling at all.
 
-**Tested live** on 2026-12-20: the sample run returned 508.4 KB in 11 file(s), 25 records, 275.1s.
+**Failing**: the last live test (2026-12-20) did not return data. The error is in `test.json`.
 
 | | |
 |---|---|
@@ -18,7 +18,7 @@ CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime
 | Coverage | 2008 to present |
 | Updated | monthly (with each crawl) |
 | Formats | jsonl, warc.gz (records by range) |
-| Quality | C 68 of 100 (held back by: marginal content; size is a rough estimate; redistribution conditional) |
+| Quality | E 44 of 100 (held back by: marginal content; fetcher failed; size is a rough estimate; redistribution conditional) |
 
 ## Get the data
 
