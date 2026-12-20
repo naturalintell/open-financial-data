@@ -552,7 +552,7 @@ def fetcher_problems(source_id: str) -> Optional[str]:
 
 
 def cmd_check(args: argparse.Namespace) -> int:
-    """What CI runs: every record is valid, every fetcher loads and keeps the access rules, generated files are current."""
+    """Run before a push: every record is valid, every fetcher loads and keeps the access rules, generated files are current."""
     failed = 0
     tax = catalog.taxonomy()
     ids = catalog.source_ids()
@@ -717,7 +717,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("ids", nargs="*")
     p.add_argument("--quiet", action="store_true", help="errors only")
     p.add_argument("--json", action="store_true")
-    add("check", cmd_check, "what CI runs: records valid, every fetcher loads, generated files current")
+    add("check", cmd_check, "run before you push: records valid, every fetcher loads, generated files current")
     p = add("build", cmd_build, "regenerate the pages, indexes and schema from sources/")
     p.add_argument("--check", action="store_true", help="write nothing; fail if a generated file is out of date")
     p = add("serve", cmd_serve, "browse the directory as a graph at http://localhost:4747")

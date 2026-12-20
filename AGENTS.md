@@ -51,7 +51,7 @@ Everything goes through `./ofd` (Python 3.9+, standard library only, nothing to 
 ./ofd test <id>... | --all         run fetchers live in sample mode and write test.json
 ./ofd validate [<id>...]           check records against the schema
 ./ofd build [--check]              regenerate every generated file (or report which are stale)
-./ofd check                        what CI runs: records valid, fetchers import, generated files current
+./ofd check                        run before you push: records valid, fetchers import, generated files current
 ./ofd serve                        the viewer at http://localhost:4747
 ./ofd site --out site              static export of the viewer and catalogue pages (deploying it is the maintainers' job)
 ```

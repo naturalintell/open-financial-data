@@ -14,7 +14,7 @@ Small pull requests are easier to review than large ones. One source per pull re
 ```bash
 git clone https://github.com/naturalintell/open-financial-data
 cd open-financial-data
-./ofd check          # everything CI runs, in a few seconds
+./ofd check          # run before you push: a few seconds
 ```
 
 Python 3.9 or newer. The project uses the standard library only, and that is a rule (see below).

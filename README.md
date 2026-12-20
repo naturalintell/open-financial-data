@@ -9,7 +9,6 @@ SEC filings, market data, macro, central banks, crypto, regulation, courts and m
 **[Browse the directory](https://natural.inc/open-financial-data)** · **[Star the repo](https://github.com/naturalintell/open-financial-data)** if it saves you time.
 
 [![GitHub stars](https://img.shields.io/github/stars/naturalintell/open-financial-data?style=flat&label=stars&color=1b1d20)](https://github.com/naturalintell/open-financial-data/stargazers)
-[![CI](https://github.com/naturalintell/open-financial-data/actions/workflows/ci.yml/badge.svg)](https://github.com/naturalintell/open-financial-data/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-1b1d20)](LICENSE)
 [![Catalogue: CC BY 4.0](https://img.shields.io/badge/catalogue-CC%20BY%204.0-1b1d20)](LICENSE-DATA)
 [![Python 3.9+, no dependencies](https://img.shields.io/badge/python-3.9%2B%2C%20no%20dependencies-1b1d20)](pyproject.toml)
@@ -126,7 +125,7 @@ Know a more comprehensive open directory? [Open an issue](https://github.com/nat
 ./ofd search <publisher>                 # make sure it is not here already
 ./ofd new <id> --vertical <vertical>     # scaffold source.json and fetch.py
 ./ofd test <id>                          # run it live; writes test.json
-./ofd check                              # what CI runs
+./ofd check                              # records, fetchers and generated pages all in order
 ```
 
 Rules: [CONTRIBUTING.md](CONTRIBUTING.md). Walkthrough: [docs/adding-a-source.md](docs/adding-a-source.md). Fixes to fetchers, licences and size estimates are welcome too.
