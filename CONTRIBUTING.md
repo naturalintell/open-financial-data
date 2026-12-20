@@ -17,7 +17,7 @@ cd open-financial-data
 ./ofd check          # everything CI runs, in a few seconds
 ```
 
-Python 3.9 or newer. There is nothing to install: the project uses the standard library only, and that is a rule (see below).
+Python 3.9 or newer. The project uses the standard library only, and that is a rule (see below).
 
 ## Adding or fixing a source
 

@@ -183,17 +183,22 @@ def resolver(page: str, pages: Dict[str, str]) -> Resolver:
 
 
 # The pages follow the look of natural.inc, where they are hosted: white paper, one ink,
-# Cormorant Garamond, hairline rules. The mark is the flat vector cut of the company logo.
-MARK = (
-    '<svg viewBox="-104 -104 208 208" aria-hidden="true"><path fill="currentColor" transform="rotate(24)" '
-    'd="M0 -100A50 50 0 0 1 0 0A50 50 0 0 0 0 100A99.995 99.995 0 0 1 0 -99.99A0.005 0.005 0 0 0 0 -100Z'
-    'M0 -100A99.995 99.995 0 0 1 0 99.99A0.005 0.005 0 0 0 0 100A2.25 2.25 0 0 1 0 95.5A97.75 97.75 0 0 0 0 -100Z"/></svg>'
+# Cormorant Garamond, hairline rules. The mark is viewer/logo.png, the company's ink-wash logo.
+# GitHub's mark and star, from Octicons (MIT).
+GITHUB = (
+    '<svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 '
+    "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 "
+    "1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 "
+    "2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 "
+    "3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 "
+    '8c0-4.42-3.58-8-8-8z"/></svg>'
 )
-
 STAR = (
-    '<svg viewBox="0 0 16 16" aria-hidden="true">'
-    '<path d="M8 .9l2.2 4.5 4.9.7-3.55 3.45.85 4.9L8 12.15 3.6 14.45l.85-4.9L.9 6.1l4.9-.7z"/></svg>'
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 '
+    "1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 "
+    '0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>'
 )
+BUTTON = GITHUB + '<span>Star on GitHub</span><span class="count">' + STAR + "</span>"
 
 CSS = """
 :root{color-scheme:light;--paper:#fff;--ink:#1b1d20;--ink-2:#45484c;--ink-3:#666a6e;--line:#cdcecf;--line-2:#e6e7e7;--fill:#f7f7f7;
@@ -208,14 +213,16 @@ header nav{max-width:1180px;margin:0 auto;padding:12px 28px;display:flex;flex-wr
 main,footer{max-width:960px;margin:0 auto;padding:0 28px}
 header nav a{text-decoration:none;color:var(--ink-3);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 header nav a:hover{color:var(--ink)}
-header nav a.brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font-weight:500;letter-spacing:.32em}
-header nav a.brand svg{width:24px;height:24px}
+header nav a.brand{display:inline-flex;align-items:center;color:var(--ink)}
+header nav a.brand img{width:30px;height:30px;display:block;border:0}
 header nav a.title{color:var(--ink);font-size:22px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1;
-padding-left:24px;border-left:1px solid var(--line);margin-right:auto}
+margin-left:-10px;margin-right:auto}
 a.star{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;background:var(--ink);color:#fff;border:1px solid var(--ink);
 border-radius:2px;font-size:17px;font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
 a.star:hover,a.star:focus-visible{background:#000;color:#fff}
-a.star svg{width:15px;height:15px;fill:currentColor}
+a.star svg{width:14px;height:14px;fill:currentColor}
+a.star svg.gh{width:18px;height:18px}
+a.star .count{display:inline-flex;align-items:center;padding-left:11px;border-left:1px solid rgba(255,255,255,.4)}
 main{padding-top:56px;padding-bottom:72px}
 h1{font-size:44px;font-weight:400;line-height:1.15;margin:0 0 22px;text-wrap:balance}
 h2{font-size:30px;font-weight:500;line-height:1.2;margin:52px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
@@ -236,7 +243,6 @@ img{max-width:100%;height:auto;border:1px solid var(--line)}
 .ask p{margin:0 auto 20px;max-width:34em;font-size:22px;line-height:1.45;text-wrap:balance}
 .ask a.star{padding:10px 22px;font-size:20px}
 footer{border-top:1px solid var(--line);color:var(--ink-2);font-size:17px;padding-top:22px;padding-bottom:44px}
-@media (max-width:1180px){header nav a.brand span{display:none} header nav a.title{padding-left:0;border-left:0}}
 @media (max-width:860px){h1{font-size:35px}}
 """
 
@@ -248,6 +254,7 @@ TEMPLATE = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="{root}logo.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Open Financial Data">
 <meta property="og:title" content="{title}">
@@ -260,19 +267,20 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <header><nav>
-<a class="brand" href="https://natural.inc/" aria-label="Natural Intelligence">{mark}<span>Natural Intelligence</span></a>
+<a class="brand" href="https://natural.inc/" title="Natural Intelligence">
+<img src="{root}logo.png" alt="Natural Intelligence" width="30" height="30"></a>
 <a class="title" href="{root}">Open Financial Data</a>
 <a href="{root}">Viewer</a>
 <a href="{root}sources/">Verticals</a>
 <a href="{root}collections/">Collections</a>
 <a href="{root}docs/methodology.html">Methodology</a>
-<a class="star" href="{repo}" title="Star the project on GitHub">{star}<span>Star on GitHub</span></a>
+<a class="star" href="{repo}" title="Star the project on GitHub">{star}</a>
 </nav></header>
 <main>
 {body}
 <div class="ask">
 <p>The most comprehensive open directory of financial datasets. Free and open source.</p>
-<a class="star" href="{repo}">{star}<span>Star on GitHub</span></a>
+<a class="star" href="{repo}">{star}</a>
 </div>
 </main>
 <footer>Sizes are estimates. Data stays with its publishers. A project of <a href="https://natural.inc/">Natural Intelligence</a>,
@@ -405,8 +413,7 @@ def page_html(
         head=head,
         root=root,
         repo=config.PROJECT_URL,
-        mark=MARK,
-        star=STAR,
+        star=BUTTON,
         body=to_html(markdown, resolver(repo_path, pages)),
     )
 
@@ -521,9 +528,11 @@ def export(out: Path, base_url: str = "") -> int:
 
     # The viewer and its data.
     for item in sorted(config.VIEWER.iterdir()):
-        if item.is_file():
-            text = item.read_text(encoding="utf-8")
-            put(item.name, viewer_html(text, g, pages, sources, base_url, image) if item.name == "index.html" else text)
+        if item.name == "index.html":
+            put(item.name, viewer_html(item.read_text(encoding="utf-8"), g, pages, sources, base_url, image))
+        elif item.is_file() and not item.name.startswith("."):
+            shutil.copyfile(item, out / item.name)  # the logo, and anything else the page loads from its own folder
+            written += 1
     put("data/version.json", json.dumps({"version": g["version"], "live": False}))
     put("data/graph.json", json.dumps(catalog.compact_graph(g), ensure_ascii=False))
     for node in catalog.real_nodes(g):

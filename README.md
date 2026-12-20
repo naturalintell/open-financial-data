@@ -26,7 +26,7 @@ cd open-financial-data
 ./ofd fetch fomc-documents --limit 5       # a sample, straight from federalreserve.gov
 ```
 
-Real files land in `data/fomc-documents/`. Drop `--limit` for the whole dataset; runs resume. Python 3.9 or newer, nothing to install. On Windows, write `python ofd`.
+Real files land in `data/fomc-documents/`. Drop `--limit` for the whole dataset; runs resume. Needs Python 3.9 or newer. On Windows, write `python ofd`.
 
 ## What is in it
 
@@ -137,6 +137,6 @@ AI coding agents, under human direction, researched publishers, wrote fetchers a
 
 ## Licence
 
-Code: [MIT](LICENSE). Catalogue: [CC BY 4.0](LICENSE-DATA). The datasets belong to their publishers, under their own terms.
+Code: [MIT](LICENSE). Catalogue: [CC BY 4.0](LICENSE-DATA). The datasets belong to their publishers, under their own terms. The Natural Intelligence logo is not licensed.
 
 Not investment advice.
