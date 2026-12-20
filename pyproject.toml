@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-financial-data"
+version = "0.1.0"
+description = "The most comprehensive open directory of financial datasets: licence, size estimate and a tested Python fetcher for each source."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["financial data", "financial datasets", "open data", "SEC EDGAR", "market data", "economic data", "datasets"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []  # standard library only, on purpose
+
+[project.scripts]
+ofd = "ofd.cli:main"  # for `pip install -e .`; from a checkout, ./ofd needs no install
+
+[project.urls]
+Homepage = "https://natural.inc/open-financial-data"
+Repository = "https://github.com/naturalintell/open-financial-data"
+Issues = "https://github.com/naturalintell/open-financial-data/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+src = ["src"]
+extend-include = ["ofd"]
+extend-exclude = ["site", "data", ".samples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM", "RUF"]
+ignore = [
+    "UP031",   # %-formatting is the house style
+    "UP006", "UP007", "UP035", "UP045",  # typing.Dict/Optional: the code supports Python 3.9
+    "SIM108", "SIM105", "SIM102",
+    "RUF001", "RUF002", "RUF003",  # non-ASCII punctuation appears in publishers' data
+    "RUF012",
+    "E731",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Fetchers are small scripts written against one publisher each; they keep long URL and docstring lines.
+"sources/**" = ["E501", "E741", "B007", "SIM", "C4", "UP", "RUF", "B904", "I001", "E402", "W291", "W293"]
+"tests/**" = ["E501"]
