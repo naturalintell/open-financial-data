@@ -66,7 +66,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(site.site_path("README.md"), "about/index.html")
         self.assertEqual(site.site_path("sources/README.md"), "sources/index.html")
         self.assertEqual(site.site_path("sources/banking/x/README.md"), "sources/banking/x/index.html")
-        self.assertEqual(site.site_path("docs/methodology.md"), "docs/methodology.html")
+        self.assertEqual(site.site_path("docs/methodology.md"), "docs/methodology/index.html")
 
     def test_resolver(self):
         pages = {p: site.site_path(p) for p in ("README.md", "sources/README.md", "sources/banking/x/README.md", "docs/methodology.md")}
@@ -74,7 +74,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(from_source("https://example.org/"), "https://example.org/")
         self.assertEqual(from_source("#size"), "#size")
         self.assertEqual(from_source("../../README.md"), "../../")
-        self.assertEqual(from_source("../../../docs/methodology.md#licences"), "../../../docs/methodology.html#licences")
+        self.assertEqual(from_source("../../../docs/methodology.md#licences"), "../../../docs/methodology/#licences")
         self.assertEqual(from_source("fetch.py"), config.PROJECT_URL + "/blob/main/sources/banking/x/fetch.py")
         from_readme = site.resolver("README.md", pages)
         self.assertEqual(from_readme("sources/banking/x/"), "../sources/banking/x/")

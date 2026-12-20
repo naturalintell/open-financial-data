@@ -150,12 +150,12 @@ def to_html(markdown: str, resolve: Optional[Resolver] = None) -> str:
 
 
 def site_path(repo_path: str) -> str:
-    """Where a repo Markdown page lives on the site: README.md becomes its folder's index."""
+    """Where a repo Markdown page lives on the site. Every page is a folder index, so its address ends in a slash on any host."""
     if repo_path == "README.md":
         return "about/index.html"
     if repo_path.endswith("/README.md"):
         return repo_path[: -len("README.md")] + "index.html"
-    return repo_path[:-3] + ".html"
+    return repo_path[:-3] + "/index.html"
 
 
 def resolver(page: str, pages: Dict[str, str]) -> Resolver:
@@ -273,7 +273,7 @@ TEMPLATE = """<!doctype html>
 <a href="{root}">Viewer</a>
 <a href="{root}sources/">Verticals</a>
 <a href="{root}collections/">Collections</a>
-<a href="{root}docs/methodology.html">Methodology</a>
+<a href="{root}docs/methodology/">Methodology</a>
 <a class="star" href="{repo}" title="Star the project on GitHub">{star}</a>
 </nav></header>
 <main>
