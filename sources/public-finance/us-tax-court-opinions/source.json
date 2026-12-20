@@ -1,0 +1,178 @@
+{
+  "id": "us-tax-court-opinions",
+  "name": "US Tax Court opinions (T.C., Memorandum and Summary opinions)",
+  "vertical": "public-finance",
+  "publisher": "United States Tax Court",
+  "jurisdiction": "US",
+  "homepage": "https://www.ustaxcourt.gov/",
+  "description": "Every published and memorandum opinion of the US Tax Court since the court's DAWSON portal coverage begins (1995-present dense; sparse back to 1986): the court's reasoning on income, estate and gift tax disputes, transfer pricing, valuation, partnerships, deductions and penalties, with docket number, judge, filing date and page count. It is the main primary-source text for how the Internal Revenue Code is litigated.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "pdf"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "Docket number",
+    "Docket entry ID",
+    "T.C. citation (e.g. 138 T.C. No. 1)",
+    "T.C. Memo citation",
+    "Judge"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1986 (API window); about 17,000 opinions, dense from 1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; the fetcher spaces requests at 0.2 s.",
+    "endpoints": [
+      "https://public-api-green.dawson.ustaxcourt.gov/public-api/opinion-search?dateRange=customDates&startDate={mm/dd/yyyy}&endDate={mm/dd/yyyy}&opinionTypes=MOP,SOP,TCOP",
+      "https://public-api-green.dawson.ustaxcourt.gov/public-api/{docket}/{docketEntryId}/public-document-download-url"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless JSON search (100-row cap, so 10-day windows that split when full) plus one signed-URL call and one PDF GET per opinion: about 17,000 opinions x 2 calls. The court alternates green/blue API hosts; the fetcher tries both. Not a documented public API, so it may change. Audit re-rating 2 to 3: the full collection is about 36,000 requests (about 1,500 search windows, 17,000 signed-URL calls, 17,000 PDF downloads of 7.5 GB) against an undocumented API that alternates hosts, then PDF text extraction; the same per-document PDF crawl is rated 3 for irs-forms-instructions-publications. No official bulk route exists (CourtListener carries a partial copy)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ustaxcourt.gov/",
+    "redistribution": "yes",
+    "notes": "Court opinions are public records. Some older text-to-PDF scans are lower quality."
+  },
+  "size": {
+    "records_estimate": 17000,
+    "bytes_estimate": 7500000000,
+    "tokens_estimate": 170000000,
+    "kind": "text",
+    "method": "Audit re-derivation. Opinion counts from one month in each of 9 sample years (1998-2025) via the API: about 64-90 a month in 1998-2006, 38-42 in 2010-2014, 15-20 since 2018 (the API returned nothing for 1990 and 1994 samples), which integrates to about 17,000 opinions for 1995-2026. pdftotext + estimate_text on 27 opinions drawn from those months (3 per month, all with a text layer): mean 10.0k tokens per opinion. 17,000 x 10.0k = 170M. Earlier estimate used 22 pages x 490 tokens (183M). PDFs average about 450 KB (about 7.5 GB). Only a few months per year were sampled, so confidence stays low.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "courtlistener"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "freelawproject/juriscraper (tax.py)",
+      "url": "https://github.com/freelawproject/juriscraper/blob/main/juriscraper/opinions/united_states/federal_special/tax.py",
+      "license": "BSD-2-Clause",
+      "used": "yes",
+      "notes": "Endpoints, parameters and the green/blue host switch taken from this scraper."
+    },
+    {
+      "name": "InternationalTaxAttorney/tax_court_opinion_search",
+      "url": "https://github.com/InternationalTaxAttorney/tax_court_opinion_search",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Community Hugging Face dataset of about 14,800 opinions converted to text."
+    },
+    {
+      "name": "CourtListener bulk data (Free Law Project)",
+      "url": "https://www.courtlistener.com/help/api/bulk-data/",
+      "license": "CC0 / public domain",
+      "used": "consulted",
+      "notes": "Court id tax; full-database bulk files only, API requires a token."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit counts opinions (newest first). Full run walks 10-day windows from 1986-05-01 to today (about 1,500 windows), saving metadata per window and each PDF once (consolidated cases share a document). About 17k PDFs, 7.5 GB; resumable. PDFs have a text layer for recent opinions; older ones may need OCR."
+  },
+  "edges": [
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "note": "The IRS's own rulings on the same Code sections."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "Opinions construe Title 26 (IRC sections)."
+    },
+    {
+      "to": "courtlistener",
+      "type": "part_of",
+      "note": "CourtListener also carries Tax Court opinions."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "note": "Historic Board of Tax Appeals and Tax Court reports."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "influences",
+      "note": "Large tax disputes appear in 10-K contingencies and 8-Ks."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "note": "Aggregate returns of the filers in dispute."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "note": "Federal court case statistics."
+    },
+    {
+      "to": "irs-taxpayer-advocate-reports",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "The Taxpayer Advocate reports list the most litigated issues in the Tax Court."
+    },
+    {
+      "to": "jct-committee-prints",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "JCT general explanations of the Code sections the Court construes."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "IRS publications state the position the Court tests in litigated cases."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tax Court docket (DAWSON) public case search",
+      "url": "https://dawson.ustaxcourt.gov/",
+      "why": "Petitions and docket records; JavaScript app with a public API, not scraped here."
+    },
+    {
+      "name": "Board of Tax Appeals reports (1924-1942)",
+      "url": "https://www.courtlistener.com/?court=bta",
+      "why": "Pre-Tax-Court decisions."
+    },
+    {
+      "name": "US Court of Federal Claims opinions",
+      "url": "https://www.uscfc.uscourts.gov/aggregator/sources/7",
+      "why": "Tax refund suits; opinions as PDF via RSS."
+    },
+    {
+      "name": "US Courts of Appeals tax opinions via GovInfo USCOURTS",
+      "url": "https://www.govinfo.gov/app/collection/uscourts",
+      "why": "Bulk opinions of district and appellate courts, including tax cases, keyless govinfo bulk."
+    },
+    {
+      "name": "Canada Tax Court (TCC) and UK First-tier Tribunal Tax decisions",
+      "url": "https://decision.tcc-cci.gc.ca/",
+      "why": "Non-US tax adjudication text."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "id": "regulations-gov",
+  "name": "Regulations.gov dockets, rulemaking documents and public comments (Mirrulations open mirror)",
+  "vertical": "regulation",
+  "publisher": "US eRulemaking Program (GSA); mirror by the Mirrulations project via AWS Open Data",
+  "jurisdiction": "US",
+  "homepage": "https://mirrulations.org/",
+  "description": "The federal rulemaking record: every docket on Regulations.gov with its proposed rules, supporting documents and the public comments (including comment attachments, with text extracted). One record is a docket, a document or a comment as a Regulations.gov v4 JSON object plus its text. It shows who lobbied for and against a rule: trade associations, banks and individuals, comment by comment, and ties each to the Federal Register notice through the docket ID.",
+  "data_types": [
+    "public comments",
+    "rulemaking dockets",
+    "regulatory documents",
+    "attachment text"
+  ],
+  "formats": [
+    "json",
+    "html",
+    "txt"
+  ],
+  "identifiers": [
+    "Docket ID",
+    "Document ID",
+    "Comment ID",
+    "Agency ID",
+    "Federal Register document number",
+    "RIN"
+  ],
+  "update_frequency": "daily mirror of Regulations.gov",
+  "coverage": {
+    "start": "1990s (varies by agency; most dockets 2003-present)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Anonymous S3 over HTTPS, no key. The official api.regulations.gov v4 needs an api.data.gov key and allows 1,000 requests/hour, which is why the mirror is used.",
+    "endpoints": [
+      "https://mirrulations.s3.amazonaws.com/?list-type=2&prefix=raw-data/{AGENCY}/&delimiter=/",
+      "https://mirrulations.s3.amazonaws.com/raw-data/{AGENCY}/{DOCKET}/text-{DOCKET}/comments/{COMMENT_ID}.json",
+      "https://mirrulations.s3.amazonaws.com/derived-data/{AGENCY}/{DOCKET}/mirrulations/extracted_txt/",
+      "s3://mirrulations (aws s3 sync --no-sign-request)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Open S3 bucket with no key, but 426,188 dockets and tens of millions of small objects: the full collection is a per-docket list-then-fetch crawl (at least 426k list calls plus every object GET), or an aws s3 sync of the whole bucket. Re-rated from 2 to 3 in audit: very many requests."
+  },
+  "license": {
+    "name": "US Government work (public domain); mirror licensed for open use",
+    "url": "https://registry.opendata.aws/mirrulations/",
+    "redistribution": "conditional",
+    "notes": "Regulations.gov content is government-held, but comments are submitted by the public and may contain personal data or copyrighted attachments. The mirror is hosted in the AWS Open Data registry. Check the registry page terms before redistributing the comment text."
+  },
+  "size": {
+    "records_estimate": 10000000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 830000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.65,
+    "overlaps_with": [
+      "federal-register",
+      "sec-rulemaking-comments"
+    ],
+    "method": "Audit re-derivation. The earlier 3.0B counted 9.9 GB of raw JSON and HTML at 3.4 bytes per token. Sampling the bucket by S3 listing (about 120 dockets across 20 agencies and 2003-2024, sizes per object type) shows: each docket JSON wrapper is about 2 KB of metadata, and the documents _content.htm files are Federal Register notices and rules (SEC, FDIC, FRS dockets hold only these), which duplicate federal-register; the new text is the comment text and the pdfminer-extracted attachments. Per-docket content is very heavy-tailed (median about 16 KB; two OCC dockets hold 18-34 MB of extracted attachment text), so this is low confidence (plausible range 0.2-2B). The bucket is general rulemaking (342 agencies; finance agencies SEC 42,702, FRS 8,375, FDIC 2,947, CFTC 2,333, NCUA 2,084, CFPB 764, FHFA 544, OCC 445, TREAS 285 = 14% of dockets), so tokens_estimate counts only those: about 0.55B of comment and attachment text (OCC about 2.0 GB, TREAS 0.2 GB, CFPB 0.1 GB, the rest near zero in the sample, at about 4.2 bytes per token) plus about 0.28B of Federal Register notice text in the same dockets (about 60,000 x 20 KB), 0.83B in all. unique_fraction 0.65 because the notice text is held in federal-register and the SEC comment letters partly in sec-rulemaking-comments.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "mirrulations/mirrulations",
+      "url": "https://github.com/mirrulations/mirrulations",
+      "license": "MIT (code); data from public Regulations.gov records",
+      "used": "yes",
+      "notes": "The open S3 bucket layout (raw-data, derived-data) is used directly; the fetcher lists and downloads with anonymous HTTPS."
+    },
+    {
+      "name": "AWS Open Data: Mirrulations",
+      "url": "https://registry.opendata.aws/mirrulations/",
+      "license": "see registry",
+      "used": "consulted",
+      "notes": "Registry entry for the public bucket."
+    },
+    {
+      "name": "Regulations.gov API v4 (official)",
+      "url": "https://open.gsa.gov/api/regulationsgov/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs an api.data.gov key and is limited to 1,000 requests per hour; the mirror avoids that."
+    },
+    {
+      "name": "willjobs/regulations-public-comments",
+      "url": "https://github.com/willjobs/regulations-public-comments",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the keyed Regulations.gov v4 API; useful only if the Mirrulations bucket is unavailable."
+    },
+    {
+      "name": "jayqi/mirrulations-cli",
+      "url": "https://github.com/jayqi/mirrulations-cli",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "CLI to pull dockets from the Mirrulations bucket; confirms the bucket layout used here."
+    },
+    {
+      "name": "jacobfeldgoise/regulations-comments-downloader",
+      "url": "https://github.com/jacobfeldgoise/regulations-comments-downloader",
+      "license": "MIT",
+      "used": "no",
+      "notes": "v4 API downloader; needs a key."
+    },
+    {
+      "name": "willjobs/regulations-public-comments",
+      "url": "https://github.com/willjobs/regulations-public-comments",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the keyed Regulations.gov v4 API; useful only if the Mirrulations bucket is unavailable."
+    },
+    {
+      "name": "jayqi/mirrulations-cli",
+      "url": "https://github.com/jayqi/mirrulations-cli",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "CLI to pull dockets from the Mirrulations bucket; confirms the bucket layout used here."
+    },
+    {
+      "name": "jacobfeldgoise/regulations-comments-downloader",
+      "url": "https://github.com/jacobfeldgoise/regulations-comments-downloader",
+      "license": "MIT",
+      "used": "no",
+      "notes": "v4 API downloader; needs a key."
+    },
+    {
+      "name": "Regulations.gov bulk download (per-agency zips)",
+      "url": "https://www.regulations.gov/bulkdownload",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Per-agency zips generated on request in the web UI (page blocks non-browser clients); not scripted."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'regulations.gov' and 'mirrulations' (2026-12), AWS Open Data registry, regulations.gov developer docs. The Mirrulations bucket was chosen because it avoids the keyed 1,000 requests/hour API.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts dockets (CFPB first, then the other finance agencies), with at most 60 files per docket in sample mode. Full run lists every docket per agency (342 agencies, 426k dockets) and downloads text-* JSON/HTML plus the derived extracted_txt. That is tens of millions of small GETs: use `aws s3 sync s3://mirrulations/raw-data/{AGENCY} --no-sign-request` or parallel workers; the in-repo fetcher is correct but serial. Original PDFs in binary-* are skipped (extracted text is used instead). Resumable: existing files are skipped. SEC comment letters are filed as SEC dockets such as SEC-2005-xxxx plus the S7-* file numbers on sec.gov."
+  },
+  "edges": [
+    {
+      "to": "federal-register",
+      "type": "joins_on",
+      "note": "Each proposed rule names its docket here and invites comments.",
+      "via": "Docket ID"
+    },
+    {
+      "to": "ecfr",
+      "type": "influences",
+      "note": "Comments shape the final rules that end up in the CFR.",
+      "via": "Docket ID / CFR citation"
+    },
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "note": "Planned rulemakings carry the RIN that dockets cite.",
+      "via": "RIN"
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "SEC comments are filed both on sec.gov and on Regulations.gov dockets."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "Lobbying reports list the rules and dockets the lobbyist worked."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "note": "CFPB rulemakings and enforcement overlap on the same subjects."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "note": "Commenting companies can be matched to filers by name.",
+      "via": "entity name"
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "influences",
+      "note": "Comments shape the final rules consolidated in each CFR edition.",
+      "via": "Docket ID / CFR citation"
+    },
+    {
+      "to": "us-abs-securitization-rulemakings",
+      "type": "complements",
+      "note": "Securitisation rulemaking dockets and comments are held here.",
+      "via": "Docket ID"
+    },
+    {
+      "to": "fincen-advisories-guidance",
+      "type": "complements",
+      "note": "FinCEN rulemaking dockets sit on Regulations.gov.",
+      "via": "agency"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Regulations.gov API v4",
+      "url": "https://api.regulations.gov/v4/documents",
+      "why": "Adds fields not in the mirror (e.g., current open dockets) with a free api.data.gov key."
+    },
+    {
+      "name": "FCC ECFS (Electronic Comment Filing System) API",
+      "url": "https://www.fcc.gov/ecfs/search/docket-detail",
+      "why": "Telecom rulemaking comments, including the 22M net neutrality filings; not mirrored in full."
+    },
+    {
+      "name": "Mirrulations derived-data parquet exports",
+      "url": "https://registry.opendata.aws/mirrulations/",
+      "why": "Aggregated comment tables could be ready for modelling."
+    },
+    {
+      "name": "Pile of Law (federal register, comments, CFR parts)",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "why": "Pre-assembled legal text corpus (CC-BY-NC-SA), cross-check for coverage."
+    },
+    {
+      "name": "Public Comments Corpus (Stanford RegLab)",
+      "url": "https://reglab.stanford.edu/",
+      "why": "Research datasets that link comments to rule changes."
+    }
+  ]
+}

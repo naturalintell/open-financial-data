@@ -1,0 +1,170 @@
+{
+  "name": "Semantic Scholar Academic Graph datasets and S2ORC full text",
+  "publisher": "Allen Institute for AI (Semantic Scholar)",
+  "jurisdiction": "Global",
+  "homepage": "https://api.semanticscholar.org/api-docs/datasets",
+  "description": "Release-based bulk datasets of the Semantic Scholar corpus: 200M papers, 100M abstracts, 75M authors, citation edges with contexts, TLDR summaries, SPECTER embeddings, and S2ORC v2, the full body text of 16M open-access papers with sections, sentences and bibliography references. A full-text research corpus an order of magnitude larger than the finance-specific archives, from which economics and finance papers can be cut by field of study.",
+  "data_types": [
+    "full text",
+    "abstracts",
+    "citation graph",
+    "metadata"
+  ],
+  "formats": [
+    "jsonl.gz"
+  ],
+  "identifiers": [
+    "Semantic Scholar corpus id",
+    "paper sha",
+    "DOI",
+    "arXiv id",
+    "PMID",
+    "ACL id"
+  ],
+  "update_frequency": "release every few weeks (latest 2026-12-08)",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free key by form; Datasets API listing needs the x-api-key header (HTTP 401 otherwise). Shard URLs are pre-signed S3 links that expire.",
+    "endpoints": [
+      "https://api.semanticscholar.org/datasets/v1/release/latest",
+      "https://api.semanticscholar.org/datasets/v1/release/{id}/dataset/{name}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free API key then simple shard downloads; abstracts is 30 shards of 1.8 GB, s2orc_v2 30 shards of 6 GB. Release index and dataset descriptions are keyless."
+  },
+  "license": {
+    "name": "ODC-BY 1.0 (dataset) with Semantic Scholar API licence; S2ORC text from open-access papers keeps their licences",
+    "url": "https://api.semanticscholar.org/api-docs/datasets",
+    "redistribution": "conditional",
+    "notes": "Attribution required under the dataset licence; full-text rows come from papers under various open licences (field 'license'), so redistribution of body text depends on each paper. Read the API licence agreement shown with the key form."
+  },
+  "size": {
+    "records_estimate": 640000,
+    "bytes_estimate": 19000000000,
+    "tokens_estimate": 4600000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "openalex",
+      "crossref-works",
+      "arxiv-qfin-econ",
+      "core-open-access",
+      "pes2o-hf",
+      "unarxive-fulltext"
+    ],
+    "method": "Finance and economics share of the prose only. Release README (keyless): s2orc_v2 = 16M full-text papers, abstracts = 100M. Prose of the whole release: peS2o's README (derived from S2ORC) gives 11.3M full-text papers = 46.9B whitespace words (about 4,150 words, 5.6k tokens per paper), so 16M full-text papers = about 90B tokens; abstracts 100M x about 190 words x 1.33 = about 25B tokens; whole prose about 115B tokens (the earlier 180B counted JSON structure, bibliography and annotation offsets, which are not prose). Economics/business share taken as 4% (Semantic Scholar bulk search shows 9.1M Economics and 10.9M Business papers of about 220M, but the fields overlap, are multi-label and full-text coverage is thinner outside biomedicine; the 4% is an assumption, not measured on full text) = 4.6B tokens. unique_fraction 0.6: the abstracts (about a quarter of the prose) are also in openalex and crossref-works, and part of the full text is in core-open-access and unarxive. pes2o-hf is a cleaned derivative of the same papers and now carries 0.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "S2_API_KEY"
+    ],
+    "steps": [
+      "Open https://www.semanticscholar.org/product/api#api-key-form in a browser.",
+      "Fill in the request form (name, email, intended use: 'research corpus building') and submit; the key arrives by email.",
+      "In the repo root create or edit .env (git-ignored) and add the line S2_API_KEY=<your key>.",
+      "Verify: ./ofd fetch semantic-scholar-s2orc --limit 1 --out /tmp/s2-test ; it should download the first 2 MB of the abstracts shard 0.",
+      "For the full run, make sure you have ~250 GB free for abstracts + s2orc_v2 and re-run without --limit; shard URLs expire after hours, so run in one go or restart (finished files are skipped)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Semantic Scholar Datasets API (official)",
+      "url": "https://api.semanticscholar.org/api-docs/datasets",
+      "license": "ODC-BY",
+      "used": "yes",
+      "notes": "release/latest and dataset/<name> endpoints; the keyless release index was verified live (release 2026-12-08), the keyed listing was not."
+    },
+    {
+      "name": "s2orc-doc2json (allenai)",
+      "url": "https://github.com/allenai/s2orc-doc2json",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Converts PDFs to the S2ORC JSON schema; documents the schema of the s2orc records."
+    },
+    {
+      "name": "semanticscholar Python client",
+      "url": "https://github.com/danielnsilva/semanticscholar",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Covers the Graph API, not the bulk datasets."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "UNTESTED live (status needs_setup): written against the documented Datasets API. limit>0 downloads the first 2 MB of the first abstracts shard. DATASETS lists abstracts, papers, s2orc, citations, authors, tldrs; set it to include 's2orc_v2' (the newer full-text dataset; the code uses the names in the release listing) and drop what is not needed. Verify the response key 'files' on first real call."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI / PMID / arXiv id",
+      "note": "Competing scholarly graph over the same papers."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Registry of DOIs."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "joins_on",
+      "via": "arXiv id",
+      "note": "Parsed arXiv full text."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "note": "Another open full-text aggregate."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "note": "Economics literature index; S2ORC supplies the body text for part of it."
+    },
+    {
+      "to": "pes2o-hf",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    },
+    {
+      "to": "unarxive-fulltext",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "unarXive",
+      "url": "https://github.com/IBM/unarxive",
+      "why": "arXiv full text with citation links, derived from the same source."
+    },
+    {
+      "name": "PeS2o (AllenAI, S2ORC cleaned)",
+      "url": "https://huggingface.co/datasets/allenai/peS2o",
+      "why": "Cleaned pretraining-ready S2ORC subset (ODC-BY)."
+    },
+    {
+      "name": "S2AG field-of-study classification",
+      "url": "https://www.semanticscholar.org/product/api",
+      "why": "Fields of study per paper allow an economics/finance cut."
+    },
+    {
+      "name": "Unpaywall snapshot",
+      "url": "https://unpaywall.org/products/snapshot",
+      "why": "Where to fetch full text for papers lacking S2ORC coverage."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "semantic-scholar-s2orc"
+}

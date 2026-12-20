@@ -1,0 +1,162 @@
+{
+  "id": "census-lehd-lodes",
+  "name": "Census LEHD Origin-Destination Employment Statistics (LODES8)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau, Longitudinal Employer-Household Dynamics program",
+  "jurisdiction": "US",
+  "homepage": "https://lehd.ces.census.gov/data/",
+  "description": "Census-block-level counts of jobs by workplace (WAC), by residence (RAC) and by home-to-work pair (OD), cut by age, earnings band, NAICS sector, race, ethnicity, education, sex and firm age/size, built from state UI wage records, federal job files and the ACS. One row is a block or a block pair per year. It is the finest public geography for where people work and live, used for local labour supply, commuting, real-estate and branch-siting analysis.",
+  "data_types": [
+    "employment",
+    "commuting flows",
+    "workforce demographics",
+    "small-area geography"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "Census block GEOID (15 digit)",
+    "state FIPS",
+    "county FIPS",
+    "tract",
+    "CBSA",
+    "NAICS sector"
+  ],
+  "update_frequency": "annual (about 2 years behind)",
+  "coverage": {
+    "start": "2002 (varies by state)",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on lehd.ces.census.gov",
+    "endpoints": [
+      "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_main_JT00_{year}.csv.gz",
+      "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/rac/{st}_rac_S000_JT00_{year}.csv.gz",
+      "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/wac/{st}_wac_S000_JT00_{year}.csv.gz",
+      "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/{st}_xwalk.csv.gz",
+      "https://www2.census.gov/ces/lodes/ (QWI at https://lehd.ces.census.gov/data/qwi/)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 3,600 static gzip files (51 jurisdictions x years x od main/aux, rac, wac), no key. Full JT00 run is about 19 GB compressed. Directory listings are parsed to find years per state."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census Bureau open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Synthetic-data protected (noise infused), so counts are not exact. Cite LODES version 8."
+  },
+  "size": {
+    "records_estimate": 3200000000.0,
+    "bytes_estimate": 174000000000.0,
+    "tokens_estimate": 75000000000.0,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings summed over 51 states: od JT00 main+aux 15.73 GB gz, rac S000 JT00 2.62 GB, wac S000 JT00 1.04 GB (19.4 GB gz). Gzip expansion measured on Rhode Island 2024 files: od 10.9x, rac 4.2x, wac 5.7x; used 10x for od to be conservative, giving about 174 GB csv. ./ofd test measured 2.1-2.3 bytes per token on 3,000 rows of each type, so about 75 B tokens. Counts only JT00 and segment S000; JT01-JT05 and SA/SE/SI segments (another ~120 GB gz) are subsets of JT00 and excluded.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "jamgreen/lehdr",
+      "url": "https://github.com/jamgreen/lehdr",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "R client that builds the same {st}_{type}_{seg}_{jt}_{year}.csv.gz URLs; confirms the naming scheme."
+    },
+    {
+      "name": "LODES Technical Documentation 8.x (Census)",
+      "url": "https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.5.pdf",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File layout, job types and segments."
+    }
+  ],
+  "prior_art_searched": "GitHub (lehdr), Census LEHD documentation.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows per file for Rhode Island (newest year) od main, rac S000, wac S000, read from the first 700 KB of each gzip, plus RI crosswalk. Full run: 51 states, every year, JT00 and S000 only (edit JOB_TYPES / SEGMENTS for the subsets); about 3,500 files, 19 GB, resumable. States update in different years, so listings are parsed per state."
+  },
+  "edges": [
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "county FIPS, NAICS sector",
+      "note": "Both rest on state UI wage records; QCEW is establishment totals, LODES adds worker residence and demographics."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state, PUMA/county, NAICS",
+      "note": "ACS commuting and earnings microdata for the same workers; LODES uses ACS to impute residence."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "county FIPS, NAICS, firm age and size",
+      "note": "BDS/CBP firm and establishment dynamics for the workplace side."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "tract/county FIPS",
+      "note": "Jobs-housing balance against rents and housing programmes."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "tract/county FIPS",
+      "note": "Local labour markets set against house prices."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Construction activity vs local employment."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Macro series for the same counties."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "joins_on",
+      "via": "census block GEOID",
+      "note": "Block boundaries for mapping LODES workplace and residence counts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Quarterly Workforce Indicators (QWI) CSVs",
+      "url": "https://lehd.ces.census.gov/data/qwi/",
+      "why": "Hires, separations, earnings by industry/age/sex/race/firm size per county quarterly; the time-series sibling of LODES."
+    },
+    {
+      "name": "Job-to-Job Flows (J2J)",
+      "url": "https://lehd.ces.census.gov/data/j2j/",
+      "why": "Worker transitions between employers and industries."
+    },
+    {
+      "name": "Post-Secondary Employment Outcomes (PSEO)",
+      "url": "https://lehd.ces.census.gov/data/pseo_beta.html",
+      "why": "Graduate earnings by institution and field."
+    },
+    {
+      "name": "LEHD Employment Hours / Origin-Destination QWI",
+      "url": "https://lehd.ces.census.gov/data/",
+      "why": "Other LEHD products with the same geography keys."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "sec-8k-item-507-vote-results",
+  "name": "SEC 8-K Item 5.07: results of shareholder votes (director elections, say on pay, proposals)",
+  "vertical": "company-filings",
+  "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Every Form 8-K and 8-K/A that carries Item 5.07, the filing in which a US issuer reports how shareholders voted at annual and special meetings: director election tallies (for, withheld, broker non-votes), auditor ratification, the advisory say-on-pay vote and its frequency, and management and shareholder proposals, each with vote counts. Extracted by filtering the EDGAR bulk submissions index on the `items` field, so it joins straight to company filings by CIK and accession number.",
+  "data_types": [
+    "vote results",
+    "governance",
+    "text"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number"
+  ],
+  "update_frequency": "continuous (filed within four business days of each meeting)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+      "https://www.sec.gov/Archives/edgar/data/<cik>/<accession-no-dashes>/<primaryDocument>"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Two-stage: index from the 1.5 GB submissions.zip (Range-read or whole), then about 100,000 small primary documents at 10 requests/second (under 3 hours), plus HTML parsing of vote tables later. Needs a contact address in the User-Agent. Logic unit-tested on mock submissions JSON."
+  },
+  "license": {
+    "name": "US federal government work, public domain (SEC)",
+    "url": "https://www.sec.gov/privacy.htm#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public; filers' content may include third-party copyright but is freely accessible."
+  },
+  "size": {
+    "records_estimate": 100000,
+    "bytes_estimate": 4000000000,
+    "tokens_estimate": 180000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.05,
+    "overlaps_with": [
+      "sec-8k-current-reports"
+    ],
+    "method": "ASSUMPTION, not measured: about 6,000 8-K filings with Item 5.07 per year, 2010 to 2026, is about 100k filings. Mean main document about 1.8k tokens of mostly vote tables (cover page, a short Item 5.07 narrative and one table of for/against/abstain counts per proposal) = 180M tokens; raw iXBRL HTML averages about 40 KB per document = about 4 GB. This is a subset of sec-8k-current-reports, so unique_fraction is 0.05; exhibits are excluded. The bytes estimate was corrected to be consistent with the token count.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored). A template is in .env.example.",
+      "Add the line OFD_CONTACT=your-email@your-domain on its own line, using an address SEC can reach you at. It is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires. No account or key is needed.",
+      "Run ./ofd test sec-8k-item-507-vote-results --limit 5 from the repo root.",
+      "Expect status passed, an index.jsonl and a few files under .samples/sec-8k-item-507-vote-results/. If sec.gov answers 403, the address was not accepted: use a real, reachable one."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-api.io Item 5.07 extractor",
+      "url": "https://sec-api.io/docs/sec-filings-item-extraction-api",
+      "license": "commercial API",
+      "used": "no",
+      "notes": "Paid; shows the item-level split can be done from filing text."
+    },
+    {
+      "name": "SEC submissions API documentation (items field)",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "The recent-filings arrays include form and items; used to find Item 5.07 filings without full-text search."
+    },
+    {
+      "name": "edgartools (dgunning/edgartools)",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python library with 8-K item parsing; confirms items field semantics. Not used (no pip installs)."
+    }
+  ],
+  "prior_art_searched": "GitHub (edgartools, sec-api, edgar-crawler), SEC developer pages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of Item 5.07 filings (scans up to 4000 zip members to find them). Full run: stream the whole submissions.zip (about 1.5 GB; overflow pages included), write index.jsonl, then fetch about 100k primary documents (resumable, skips existing). Vote tables are HTML; parsing to structured results is a later stage."
+  },
+  "edges": [
+    {
+      "to": "sec-8k-current-reports",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "A subset of all 8-K filings: those reporting Item 5.07."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "derived_from",
+      "via": "CIK / items field",
+      "note": "Index built from submissions.zip."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "reports_on",
+      "via": "CIK + meeting date",
+      "note": "Outcomes of the proposals described in the proxy statement."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "joins_on",
+      "via": "CIK / security CUSIP + meeting date",
+      "note": "Company-reported tallies vs how each fund voted the same meeting."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CIK / CUSIP",
+      "note": "Who held the shares voting."
+    },
+    {
+      "to": "uk-ia-public-register-votes",
+      "type": "complements",
+      "via": "company",
+      "note": "UK counterpart on dissent results."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "CIK to ticker."
+    },
+    {
+      "to": "harvard-corpgov-forum",
+      "type": "complements",
+      "via": "company name",
+      "note": "Commentary on say-on-pay outcomes and proxy season results."
+    },
+    {
+      "to": "sec-8k-item-events",
+      "type": "joins_on",
+      "via": "accession number",
+      "note": "Event index already lists the item codes of every 8-K; 5.07 filings can be cross-checked against it."
+    },
+    {
+      "to": "sec-bylaws-charters-8k-exhibits",
+      "type": "complements",
+      "via": "CIK + meeting date",
+      "note": "Bylaw and charter amendments (Item 5.03) are often approved at the meeting whose outcome is reported under Item 5.07."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "SEC accession number",
+      "note": "Subset or derivative of the whole EDGAR archive node."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Say-on-pay vote result datasets (ISS Corporate Solutions, Equilar)",
+      "url": "https://www.issgovernance.com/",
+      "why": "Commercial structured versions of the same votes."
+    },
+    {
+      "name": "Voting Analytics (ISS) / ProxyInsight",
+      "url": "https://www.proxyinsight.com/",
+      "why": "Paid databases of fund votes and proposal outcomes; examples of the product this source feeds."
+    },
+    {
+      "name": "SEC Form 8-K item 5.07 structured via EDGAR XBRL (ecd taxonomy)",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+      "why": "Pay-versus-performance and say-on-pay tagging in proxy XBRL."
+    }
+  ]
+}

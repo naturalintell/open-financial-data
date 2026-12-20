@@ -1,0 +1,153 @@
+{
+  "id": "census-household-pulse-survey",
+  "name": "Census Household Pulse Survey and HTOPS public use files",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/household-pulse-survey/datasets.html",
+  "description": "Respondent-level files from the Census Bureau's fast-turnaround household survey (started April 2020, 50,000-140,000 respondents per wave, later the Household Trends and Outlook Pulse Survey): employment loss, income shocks, food and housing insecurity, rent and mortgage arrears, eviction risk, spending, credit and benefit receipt, with replicate weights. One row is a respondent in a collection period. It gives near-real-time household financial stress by state and metro.",
+  "data_types": [
+    "household microdata",
+    "financial hardship",
+    "housing insecurity",
+    "employment shocks"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "xlsx (data dictionaries)"
+  ],
+  "identifiers": [
+    "SCRAMID (scrambled respondent id)",
+    "state FIPS (EST_ST)",
+    "CBSA (EST_MSA)",
+    "week / cycle number"
+  ],
+  "update_frequency": "biweekly during 2020-2024; periodic cycles since",
+  "coverage": {
+    "start": "2020-04",
+    "end": "2026-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/demo/datasets/hhp/{year}/wk{N}/HPS_Week{NN}_PUF_CSV.zip",
+      "https://www2.census.gov/programs-surveys/demo/datasets/hhp/{year}/cycle{NN}/HPS_Phase4Cycle{NN}_PUF_CSV.zip",
+      "https://www2.census.gov/programs-surveys/demo/datasets/hhp/{year}/topical/HTOPS_HPS_{yymm}_CSV.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "87 static CSV zips (5 GB) across three folder layouts (weeks, cycles, topical), found by listing directories; no key. Questionnaires changed by phase, so use the per-zip data dictionary."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Disclosure-protected public use files."
+  },
+  "size": {
+    "records_estimate": 6500000.0,
+    "bytes_estimate": 3000000000.0,
+    "tokens_estimate": 1500000000.0,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: 87 CSV zips = 5.03 GB. Zip members read live: a 2022 wave holds a 48.9 MB PUF and a 133 MB replicate-weight file; 2020 wave 1 holds 20.1 MB and 78.8 MB; HTOPS 2609 holds 23.7 MB and 42 MB. Only the PUF CSVs (about 35 MB mean x 87 = 3.0 GB) are counted since replicate weights are numeric noise columns; at 2.01 bytes per token measured by ./ofd test that is 1.5 B tokens. Including replicate weights would add about 10 GB.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census Household Pulse Survey data tables and PUF pages (official)",
+      "url": "https://www.census.gov/programs-surveys/household-pulse-survey/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Folder layout of the file server taken from live listings."
+    }
+  ],
+  "prior_art_searched": "GitHub (household pulse survey puf) and Census pages; only analysis repos found.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of the newest zip's main PUF CSV (Range read inside the zip). Full run downloads all 87 CSV zips (5 GB), resumable. Replicate weights are inside each zip."
+  },
+  "edges": [
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "household hardship",
+      "note": "Annual Fed survey vs high-frequency Census survey."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Official labour force survey vs pulse questions on job loss."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "state/CBSA",
+      "note": "Housing insecurity and rent arrears against HUD programmes."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "state",
+      "note": "Hardship against consumer finance complaints."
+    },
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "complements",
+      "via": "state",
+      "note": "Disaster displacement questions."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "via": "consumer credit",
+      "note": "Self-reported credit stress vs aggregate credit."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "stimulus and benefits",
+      "note": "Pulse tracked receipt of stimulus payments and child tax credit."
+    },
+    {
+      "to": "nyfed-household-debt-credit",
+      "type": "complements",
+      "via": "household debt",
+      "note": "Household finance stress in the survey versus aggregate credit bureau debt data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Business Trends and Outlook Survey (BTOS)",
+      "url": "https://www.census.gov/hfp/btos/data",
+      "why": "Biweekly small-business conditions, AI use, credit access."
+    },
+    {
+      "name": "Census Small Business Pulse Survey",
+      "url": "https://www.census.gov/data/experimental-data-products/small-business-pulse-survey.html",
+      "why": "2020-2022 predecessor on small business hardship."
+    },
+    {
+      "name": "Census SIPP public-use microdata",
+      "url": "https://www.census.gov/programs-surveys/sipp/data/datasets.html",
+      "why": "Longitudinal household income, assets and programme participation; 2018+ files at www2.census.gov/programs-surveys/sipp/data/datasets/."
+    },
+    {
+      "name": "Census CPS ASEC",
+      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html",
+      "why": "Annual income and poverty microdata."
+    }
+  ]
+}

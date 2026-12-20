@@ -1,0 +1,178 @@
+{
+  "id": "dol-form-5500",
+  "name": "DOL EBSA Form 5500 and Form 5500-SF annual returns (EFAST2 datasets)",
+  "vertical": "pensions",
+  "publisher": "U.S. Department of Labor, Employee Benefits Security Administration",
+  "jurisdiction": "US",
+  "homepage": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets",
+  "description": "One row per Form 5500 or 5500-SF filing by an ERISA private-sector retirement or welfare benefit plan: plan name and number, sponsor and administrator names, addresses and EIN, participant counts, plan characteristics codes, and for the short form the key asset, liability, income and expense totals. About 700k filings a year since 2009 make it the master list of every US 401(k), pension and health plan, and its sponsor EIN joins to company and nonprofit datasets.",
+  "data_types": [
+    "entity master",
+    "financial statements",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "ACK_ID (filing key)",
+    "sponsor EIN",
+    "plan number (PN)",
+    "administrator EIN",
+    "business code (NAICS)",
+    "DFE EIN"
+  ],
+  "update_frequency": "monthly (current-year filings added as received)",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host. Akamai on dol.gov blocks plain curl but askebsa.dol.gov file hosting serves normally.",
+    "endpoints": [
+      "https://www.askebsa.dol.gov/FOIA%20Files/{year}/Latest/F_5500_{year}_Latest.zip",
+      "https://www.askebsa.dol.gov/FOIA%20Files/{year}/Latest/F_5500_SF_{year}_Latest.zip",
+      "https://www.askebsa.dol.gov/FOIA%20Files/{year}/All/F_5500_{year}_All.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Direct zipped CSV per plan year, 34 files for everything, no key. Each file is 25-140 MB zipped. Only 2009 onwards is under this URL pattern; 1999-2008 datasets use a different (older, fixed-format) release."
+  },
+  "license": {
+    "name": "US Government work (public disclosure, FOIA)",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "redistribution": "yes",
+    "notes": "Federal government data released under ERISA public disclosure; contains sponsor and plan business names and addresses and signer names as filed."
+  },
+  "size": {
+    "records_estimate": 15300000,
+    "bytes_estimate": 10320000000,
+    "tokens_estimate": 4546000000,
+    "kind": "tabular",
+    "method": "Summed uncompressed CSV sizes from the zip central directories for plan years 2009-2025: F_5500 2.83 GB + F_5500_SF 7.50 GB = 10.32 GB; divided by 2.27 bytes/token measured by ./ofd test on a 200-row sample of each (wide, sparse CSV). Rows: 3 MB reads of 2022 gave 589 B/row (F_5500) and 714 B/row (SF) -> about 4.8M + 10.5M rows.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "0xpatrickdev/401k-fees (pcooney10)",
+      "url": "https://github.com/pcooney10/401k-fees",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Aggregates Form 5500 filings from DOL; confirmed the bulk dataset route rather than the search UI."
+    },
+    {
+      "name": "pipeworx-io/mcp-form5500",
+      "url": "https://github.com/pipeworx-io/mcp-form5500",
+      "license": "unspecified",
+      "used": "no",
+      "notes": "Wraps the EFAST2 Form 5500 Search service; row-level search only, no schedules, so bulk files are better."
+    },
+    {
+      "name": "DOL data dictionaries (layout.txt inside each zip)",
+      "url": "https://www.askebsa.dol.gov/FOIA%20Files/2022/Latest/F_5500_2022_Latest.zip",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "File naming scheme taken from the official download page; layout files are saved alongside the data."
+    }
+  ],
+  "prior_art_searched": "GitHub topic form5500, PyPI, Apify store (paid, not used), DOL FOIA datasets page.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = data rows per table, read via Range requests from the newest published year. Full run saves 34 zips (about 2.3 GB compressed, 10.3 GB uncompressed) and resumes by skipping existing zips. Parse later with csv; layout.txt gives column definitions. Use the All/ variant instead of Latest/ if every amendment version is wanted."
+  },
+  "edges": [
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "joins_on",
+      "via": "ACK_ID",
+      "note": "Schedules A, C, D, H, I, MB, R, SB attach to each filing."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Sponsor and trust EINs match exempt-organisation sponsors."
+    },
+    {
+      "to": "pbgc-data",
+      "type": "complements",
+      "via": "EIN + plan number",
+      "note": "PBGC premium filings and insured-plan data use the same EIN/PN."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "29 CFR 2520 reporting and disclosure rules mandate the filing. (ERISA/statute or directive that mandates this reporting)"
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "ERISA Title I (29 USC 1021 et seq.) requires the annual report. (ERISA/statute or directive that mandates this reporting)"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "sponsor name",
+      "note": "Public-company sponsors; Form 11-K filings cover employee stock plans."
+    },
+    {
+      "to": "dol-ebsa-enforcement",
+      "type": "reports_on",
+      "via": "EIN + plan number",
+      "note": "EBSA investigations and penalties relate to filed plans."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "Aggregate private pension assets and liabilities in the macro accounts."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "note": "IRS SOI publishes retirement-plan statistics from the same universe."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "service provider name",
+      "note": "Investment managers of plan assets also register as advisers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Form 5500 datasets 1999-2008 (older fixed-format files)",
+      "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets",
+      "why": "Extends the filing universe back to 1999; different file layout."
+    },
+    {
+      "name": "EFAST2 Form 5500 Search and filing PDFs with attachments",
+      "url": "https://www.efast.dol.gov/5500Search/",
+      "why": "Per-filing images and attachments (audited financial statements, notes); very large PDF corpus, one request per filing."
+    },
+    {
+      "name": "Form 5500 Research Findings / EBSA private pension plan bulletins",
+      "url": "https://www.dol.gov/agencies/ebsa/researchers/statistics/retirement-bulletins",
+      "why": "Official aggregate tables built from this data."
+    },
+    {
+      "name": "EFAST2 Form 5500 Search annual 'All' amendment history",
+      "url": "https://www.askebsa.dol.gov/FOIA%20Files/2025/All/F_5500_2025_All.zip",
+      "why": "Every amendment version, not just latest."
+    },
+    {
+      "name": "Form 5500-EZ and Form 5330 (IRS)",
+      "url": "https://www.irs.gov/retirement-plans/form-5500-corner",
+      "why": "One-participant plans are filed with IRS, not in DOL data."
+    }
+  ]
+}

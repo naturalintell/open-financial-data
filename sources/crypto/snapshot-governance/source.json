@@ -1,0 +1,162 @@
+{
+  "id": "snapshot-governance",
+  "name": "Snapshot.org DAO governance: spaces, proposals and votes",
+  "publisher": "Snapshot Labs",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.snapshot.org/tools/graphql-api",
+  "description": "Off-chain governance of DAOs and DeFi protocols: every Snapshot space (a DAO's voting venue) and about 424,000 proposals with full markdown text, choices, voting windows, quorum, final scores and state, plus per-vote records (voter, voting power, choice, optional reason text). The record of how token holders decide treasury spending, protocol parameters and delegations at Uniswap, Aave, ENS, Arbitrum and thousands of smaller DAOs.",
+  "data_types": [
+    "governance proposals",
+    "vote records",
+    "DAO directory",
+    "markdown text",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Snapshot space id (ENS name)",
+    "proposal id (hash)",
+    "voter address",
+    "network (chain id)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless GraphQL at hub.snapshot.org; the hub limits page size to 1,000 and skip to 5,000, so the fetcher pages by created timestamp; retries on HTTP 429",
+    "endpoints": [
+      "https://hub.snapshot.org/graphql (spaces, proposals, votes)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless GraphQL with simple pagination; about 425 requests for all proposals. Votes (tens to hundreds of millions of rows) are per-proposal paging and are optional (OFD_SNAPSHOT_VOTES=1)."
+  },
+  "license": {
+    "name": "No explicit data licence found",
+    "url": "https://docs.snapshot.org/",
+    "redistribution": "unknown",
+    "notes": "Snapshot's docs expose the GraphQL API for public use; no data licence or terms restricting scraping were found. Proposal text is authored by DAO members. Treat redistribution as unknown."
+  },
+  "size": {
+    "records_estimate": 424085,
+    "bytes_estimate": 386613033,
+    "tokens_estimate": 111000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Paged all proposals by created timestamp with the fetcher's field list: 424,085 proposals, 386,613,033 bytes of JSON. Harness measured 3.47 bytes/token on a sample of 20 proposals + 20 spaces + 5 votes; 386.6e6 / 3.47 = 1.11e8 tokens. Spaces (low tens of thousands, a few KB each) add under 50 MB and are not counted. Votes are excluded from the estimate: the first 1,000 spaces alone report 3.7M votes; the platform total is likely 100M+ rows (about 300 bytes each, 10+ GB).",
+    "confidence": "medium",
+    "notes": "Many of the 424k proposals come from tiny or spam spaces; the text-rich core is the few thousand proposals from large DAOs."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "snapshot-labs/snapshot.js and snapshot-hub",
+      "url": "https://github.com/snapshot-labs/snapshot-hub",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Hub source: confirms the GraphQL schema, field names, page-size limit 1,000 and skip limit 5,000. Fetcher uses plain GraphQL POSTs."
+    },
+    {
+      "name": "Snapshot GraphQL API docs",
+      "url": "https://docs.snapshot.org/tools/api",
+      "license": "public docs",
+      "used": "yes",
+      "notes": "Queries for spaces, proposals and votes follow the documented examples."
+    },
+    {
+      "name": "Hugging Face / Kaggle snapshots of DAO proposals",
+      "url": "https://huggingface.co/datasets?search=snapshot+dao",
+      "license": "varies",
+      "used": "no",
+      "notes": "Static derived copies."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of spaces, proposals (and votes for the 2 newest proposals having any). Full run: spaces then all proposals paged by created_lt, 1,000 per request, about 425 requests for proposals; votes only with OFD_SNAPSHOT_VOTES=1 in .env (very large; proposals with more than 5,000 votes need a created_gt cursor, not implemented)."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "complements",
+      "note": "Votes are weighted by on-chain token balances at a snapshot block."
+    },
+    {
+      "to": "crypto-dao-governance-forums",
+      "type": "influences",
+      "note": "Forum discussion (temperature checks) precedes Snapshot votes."
+    },
+    {
+      "to": "defillama-api",
+      "type": "complements",
+      "note": "Protocol treasuries and TVL for the DAOs voting here."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "note": "Governance token prices and market caps."
+    },
+    {
+      "to": "ethbeat-l2beat",
+      "type": "complements",
+      "note": "Rollup governance and delegate research."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Crypto industry lobbying alongside on-chain governance."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "note": "Token and DAO governance disclosures in crypto-related SEC filings."
+    },
+    {
+      "to": "dao-governance-github-repos",
+      "type": "complements",
+      "via": "DAO name, proposal id",
+      "note": "Many DAO proposals are also kept as markdown in repositories."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tally governance API (on-chain Governor votes)",
+      "url": "https://docs.tally.xyz/",
+      "why": "On-chain proposals and votes for Compound-style governors; needs a free API key."
+    },
+    {
+      "name": "Boardroom and Karma delegate analytics",
+      "url": "https://karmahq.xyz/",
+      "why": "Delegate profiles and voting history for major DAOs."
+    },
+    {
+      "name": "Snapshot space strategies and plugins registry",
+      "url": "https://github.com/snapshot-labs/snapshot-strategies",
+      "why": "Code defining how voting power is computed per space."
+    },
+    {
+      "name": "DAOstack / Aragon / Safe DAO treasury data",
+      "url": "https://safe.global/",
+      "why": "Multisig treasuries behind DAOs."
+    },
+    {
+      "name": "Mirror.xyz and Paragraph crypto essays",
+      "url": "https://mirror.xyz/",
+      "why": "Long-form crypto/DAO writing on-chain (Arweave); scraping terms to check."
+    }
+  ],
+  "vertical": "crypto"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "colombia-secop-ii-contracts",
+  "name": "Colombia SECOP II public contracts (Colombia Compra Eficiente)",
+  "vertical": "public-finance",
+  "publisher": "Agencia Nacional de Contratacion Publica (Colombia Compra Eficiente)",
+  "jurisdiction": "CO",
+  "homepage": "https://www.datos.gov.co/Gastos-Gubernamentales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+  "description": "One row per electronic contract in Colombia's SECOP II procurement system: contracting entity and NIT, department, city and sector, process and contract IDs, contract type and modality, justification, dates, value, awarded supplier and document ID, payment and execution status, and the contract's URL. About 5.8 million contracts from every level of Colombian government.",
+  "data_types": [
+    "public contracts",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "Entity NIT",
+    "Supplier document ID",
+    "Process ID (CO1.BDOS)",
+    "Contract ID (CO1.PCCNTR)",
+    "UNSPSC category"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://www.datos.gov.co/resource/jbjy-vk9h.csv",
+      "https://www.datos.gov.co/resource/jbjy-vk9h.json?$select=count(*)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 5.76M rows at 20,000 per page (about 290 requests); rows are wide (about 1.9 KB) so each page is 40 MB."
+  },
+  "license": {
+    "name": "Creative Commons Attribution-ShareAlike 4.0 (per datos.gov.co dataset metadata)",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "redistribution": "conditional",
+    "notes": "The dataset metadata (api/views/jbjy-vk9h) declares CC BY-SA 4.0 with attribution to Agencia Nacional de Contratacion Publica - Colombia Compra Eficiente. Attribution and share-alike apply to redistribution."
+  },
+  "size": {
+    "records_estimate": 5755554,
+    "bytes_estimate": 10901571809,
+    "tokens_estimate": 3482930290,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "open-contracting-data-registry"
+    ],
+    "method": "Row counts from SoQL count(*): contracts 5,755,554. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 10,901,571,809 bytes; at the measured 3.13 bytes/token that is 3,482,930,290 tokens. unique_fraction is 0.4 because Colombian SECOP data is also republished in OCDS form by the Open Contracting registry (overlaps_with) and part of the same fields appear in other finance datasets on datos.gov.co.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows. Full run writes about 290 CSV pages of 20,000 rows (about 11 GB in all, estimated); pages already on disk are skipped."
+  },
+  "edges": [
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "OCID / contract ID",
+      "note": "The registry republishes Colombia's procurement in OCDS; this is the source portal's own tabular table."
+    },
+    {
+      "to": "colombia-datos-gov-co-finance",
+      "type": "part_of",
+      "via": "datos.gov.co",
+      "note": "A wider catalogue of Colombian finance datasets on the same portal (not catalogued yet)."
+    },
+    {
+      "to": "colombia-supersociedades-financials",
+      "type": "joins_on",
+      "via": "NIT (tax ID)",
+      "note": "Supplier NITs link to company financial statements."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "Procurement contracts",
+      "note": "Brazil's equivalent federal procurement records."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "Procurement contracts",
+      "note": "US equivalent of contract award data."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "Procurement contracts",
+      "note": "EU tender notices."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "complements",
+      "via": "Procurement contracts",
+      "note": "Brazilian federal procurement."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SECOP I historical contracts (datos.gov.co)",
+      "url": "https://www.datos.gov.co/",
+      "why": "Pre-2015 and non-electronic contracts, earlier procurement system."
+    },
+    {
+      "name": "SECOP II processes, offers and payment plans (datos.gov.co)",
+      "url": "https://www.datos.gov.co/",
+      "why": "The tender, bid and invoicing tables around the contracts."
+    },
+    {
+      "name": "Chile ChileCompra and Mexico CompraNet open procurement",
+      "url": "https://datos-abiertos.chilecompra.cl/",
+      "why": "Other Latin American procurement datasets, partly in the OCP registry."
+    }
+  ]
+}

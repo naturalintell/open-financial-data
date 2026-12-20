@@ -1,0 +1,158 @@
+{
+  "id": "norway-oslo-newsweb",
+  "name": "Oslo Bors NewsWeb: Norwegian issuer announcements and regulated information (OAM)",
+  "vertical": "company-filings",
+  "publisher": "Oslo Bors ASA (Euronext Oslo)",
+  "jurisdiction": "NO",
+  "homepage": "https://newsweb.oslobors.no/",
+  "description": "Messages published by issuers on Oslo Bors, Euronext Expand and Euronext Growth through NewsWeb, Norway's officially appointed mechanism: inside information, annual and interim reports, major shareholder notifications, managers' transactions (insider trades), voting-rights and capital changes, and dividend and corporate-action notices. Each message has issuer, category, market, timestamp, full body text and attachment list; about 690,000 messages since the late 1990s.",
+  "data_types": [
+    "issuer announcements",
+    "regulated information",
+    "insider transactions",
+    "corporate actions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "issuer id",
+    "issuer ticker (issuerSign)",
+    "message id",
+    "category id",
+    "ISIN (in instrument fields)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "about 1998",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented. Undocumented backend of the NewsWeb app: the list call returns at most 600 headers per window (overflow flag), so query day by day.",
+    "endpoints": [
+      "https://api3.oslo.oslobors.no/v1/newsreader/list?fromDate={d}&toDate={d}",
+      "https://api3.oslo.oslobors.no/v1/newsreader/message?messageId={id}",
+      "https://newsweb.oslobors.no/message/{id}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless but undocumented API used by the public site (it could change without notice and Oslo Bors publishes no developer terms); about 690k message requests plus daily list calls, and attachments (annual-report PDFs) need separate downloads whose URL scheme was not verified."
+  },
+  "license": {
+    "name": "Unknown (no developer terms published for the NewsWeb API)",
+    "url": "https://www.euronext.com/en/terms-use",
+    "redistribution": "unknown",
+    "notes": "The API is the public site's own backend; messages are public regulated information, but Euronext's terms of use and market-data policy have not been cleared for bulk reuse. Seek confirmation before building on it commercially."
+  },
+  "size": {
+    "records_estimate": 590000,
+    "bytes_estimate": 1360000000,
+    "tokens_estimate": 350000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Message ids run from about 100,000 (1998-2004 era, first list call) to 688,816 (2026-12-11), so about 590k messages rather than 690k. The 40 newest messages (headers + body) measured 2.3 KB each (93 KB) at 3.87 bytes per token; 590k x 2.3 KB = 1.36 GB / 3.87 = 0.35B tokens. A later check looked at days in 2019-2026: 108 to 273 messages per day, no day near the 600-header cap, but month-wide queries do overflow, so days that overflow are logged to overflow_days.txt. Attachments (PDF annual and quarterly reports) are not included and would add materially.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Euronext / Oslo Bors NewsWeb site",
+      "url": "https://newsweb.oslobors.no/",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "The JSON endpoints were identified from the public site's network calls; there is no official API documentation."
+    },
+    {
+      "name": "GitHub search: newsweb oslobors",
+      "url": "https://github.com/search?q=newsweb+oslobors+api",
+      "license": "varies",
+      "used": "no",
+      "notes": "Only small personal projects found; none maintained or licensed for reuse."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for Oslo Bors newsweb API clients; Euronext developer pages (no public API).",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit counts messages (newest first, one request per message after the day list). Full run walks every day since 1998 and writes news/YYYY-MM-DD.jsonl (resumable); days with more than 600 headers return overflow=true and would need splitting by category. About 700k message requests at the shared 5 req/s throttle (about 40 hours)."
+  },
+  "edges": [
+    {
+      "to": "norway-brreg",
+      "type": "joins_on",
+      "via": "issuer name / organisasjonsnummer",
+      "note": "Issuers are registered entities."
+    },
+    {
+      "to": "norway-regnskapsregisteret",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Annual accounts of the same listed companies."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Norwegian ESEF annual reports."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "reports_on",
+      "via": "issuer",
+      "note": "Announcements by companies the oil fund holds."
+    },
+    {
+      "to": "nbim-proxy-votes",
+      "type": "complements",
+      "via": "issuer",
+      "note": "AGM notices and results published here relate to the fund's votes."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Market Abuse Regulation and Transparency Directive (via EEA) require this disclosure."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "issuer",
+      "note": "US counterpart of event-driven disclosure."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer",
+      "note": "Issuers can be mapped to LEIs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Finanstilsynet (Norway FSA) registers and decisions",
+      "url": "https://www.finanstilsynet.no/",
+      "why": "Supervisor's decisions, sanctions and registers for the same issuers."
+    },
+    {
+      "name": "Nasdaq Nordic / Stockholm, Helsinki, Copenhagen company announcements",
+      "url": "https://www.nasdaqomxnordic.com/news/companynews",
+      "why": "Nordic counterparts of NewsWeb with the same structure."
+    },
+    {
+      "name": "Swedish FI insider register (Insynsregistret)",
+      "url": "https://marknadssok.fi.se/publiceringsklient",
+      "why": "Managers' transactions published as open data with CSV export."
+    },
+    {
+      "name": "Oslo Bors historical prices",
+      "url": "https://www.euronext.com/en/markets/oslo",
+      "why": "Market data reacting to the announcements."
+    }
+  ]
+}

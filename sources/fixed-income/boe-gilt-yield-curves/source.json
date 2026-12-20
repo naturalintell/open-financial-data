@@ -1,0 +1,143 @@
+{
+  "id": "boe-gilt-yield-curves",
+  "vertical": "fixed-income",
+  "name": "Bank of England Estimated Yield Curves (gilt, OIS, bank liability)",
+  "publisher": "Bank of England",
+  "jurisdiction": "GB",
+  "homepage": "https://www.bankofengland.co.uk/statistics/yield-curves",
+  "description": "Bank of England fitted yield curves: government liability (gilt) nominal, real and inflation-implied spot and forward curves from 1979 daily, bank liability curve nominal and OIS curves, plus month-end series back to 1970. Published as eleven zips of Excel workbooks; one workbook is a block of daily curves by maturity in half-year steps up to 40 years.",
+  "data_types": [
+    "time series",
+    "yield curve",
+    "structured"
+  ],
+  "formats": [
+    "xlsx",
+    "zip"
+  ],
+  "identifiers": [
+    "date",
+    "tenor"
+  ],
+  "update_frequency": "monthly (daily curves) with a current-month archive",
+  "coverage": {
+    "start": "1970",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; Akamai blocks the stock python-urllib User-Agent (HTTP 403); the project's honest User-Agent is accepted",
+    "endpoints": [
+      "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcnominalddata.zip",
+      "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcrealddata.zip",
+      "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcinflationddata.zip",
+      "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip",
+      "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eleven keyless zips found by scraping one page; the .xlsx members need a spreadsheet reader at processing time."
+  },
+  "license": {
+    "name": "Bank of England copyright and disclaimer",
+    "url": "https://www.bankofengland.co.uk/legal",
+    "redistribution": "conditional",
+    "notes": "The yield-curves page defers to the Bank copyright/disclaimer page. The Bank states that its Statistical Interactive Database is reusable under the UK Open Government Licence v3.0; it does not say the same for the yield-curve workbooks, so treat as attribution-required and confirm before redistribution."
+  },
+  "size": {
+    "records_estimate": 60,
+    "bytes_estimate": 132000000,
+    "tokens_estimate": 33000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "method": "Content-Length of the eleven zips sums to 132 MB. Later measurement on the four downloaded monthly zips: counting worksheet cell values and about 1 token per 3 characters of each value gives 2.2 to 4.8 zip bytes per token (month-end files 2.2, the daily file 4.8). The original 15 bytes/token was about 5x too sparse. Using 4 zip bytes per token for the mostly daily archives: 132 MB / 4 = 33M tokens. Low confidence: workbooks are compressed xlsx and token density varies. Records = workbooks.",
+    "confidence": "low",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "BoE statistical database (IADB) CSV interface",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "license": "BoE terms",
+      "used": "consulted",
+      "notes": "Alternative route per-series CSV; the zips are simpler for complete curves."
+    },
+    {
+      "name": "OpenBB / pandas-datareader BoE connectors",
+      "url": "https://github.com/pydata/pandas-datareader",
+      "license": "BSD",
+      "used": "no",
+      "notes": "They fetch IADB series, not the yield-curve workbooks."
+    }
+  ],
+  "prior_art_searched": "GitHub for 'glcnominalddata' scripts: only notebooks that download the same zip; none maintained.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit=N takes the N smallest of eleven zips; the full run downloads all eleven (132 MB) by scraping the page's zip links. Extract .xlsx with an xlsx reader later. The BoE CDN rejects the stock python-urllib User-Agent. Zip names are stable; contents are replaced monthly."
+  },
+  "edges": [
+    {
+      "to": "boe-mpc-documents",
+      "type": "influences",
+      "note": "MPC decisions and minutes drive the gilt curve."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "UK macro data."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "US counterpart."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "Euro counterpart."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "note": "Statutory basis of gilt issuance."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "note": "UK regulatory framework for bond markets."
+    },
+    {
+      "to": "uk-dmo-gilt-market-data",
+      "type": "complements",
+      "via": "gilt ISIN",
+      "note": "Gilt prices and issuance from the DMO"
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK DMO gilt market data (gilt prices, auctions, holders)",
+      "url": "https://www.dmo.gov.uk/data/",
+      "why": "Official gilt reference data; behind a captcha/bot wall to non-browser clients, so blocked for now."
+    },
+    {
+      "name": "BoE Bankstats and IADB interest rate series",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "why": "Per-series CSV for Bank Rate, SONIA and gilt yields."
+    },
+    {
+      "name": "BoE Quantitative easing gilt purchase operations",
+      "url": "https://www.bankofengland.co.uk/markets/market-notices",
+      "why": "APF purchase and sale operation results."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

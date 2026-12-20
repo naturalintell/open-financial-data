@@ -1,0 +1,145 @@
+{
+  "id": "california-sco-by-the-numbers",
+  "name": "California State Controller: By The Numbers local-government financial transactions (cities, counties, districts, transit)",
+  "vertical": "public-finance",
+  "publisher": "California State Controller's Office",
+  "jurisdiction": "US",
+  "homepage": "https://bythenumbers.sco.ca.gov/",
+  "description": "About 100 Socrata datasets and 8.1M rows of audited Financial Transactions Reports: revenues and expenditures by account for every California city, county, special district, transit operator, street and road fund and planning agency, plus property-tax levies and allocations, public-pension additions and deductions, and CalPERS funding positions. A uniform, account-level view of local public finance for the largest US state.",
+  "data_types": [
+    "financial transactions",
+    "budget actuals",
+    "pension liabilities",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "entity_name",
+    "county",
+    "fiscal_year",
+    "form_table",
+    "Socrata dataset id"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Unauthenticated SODA throttling; fetcher pages 50,000 rows with $order=:id",
+    "endpoints": [
+      "https://bythenumbers.sco.ca.gov/resource/<id>.csv?$limit=50000&$offset=<n>&$order=:id",
+      "https://api.us.socrata.com/api/catalog/v1?domains=bythenumbers.sco.ca.gov&only=datasets"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SODA CSV, 101 datasets, about 170 requests for everything."
+  },
+  "license": {
+    "name": "No licence stated; State Controller public records",
+    "url": "https://bythenumbers.sco.ca.gov/",
+    "redistribution": "unknown",
+    "notes": "The portal front page only says the figures are posted as submitted by each local government and that the Controller is not responsible for their accuracy. No open licence or reuse terms were found, so redistribution is unknown."
+  },
+  "size": {
+    "records_estimate": 8143626,
+    "bytes_estimate": 2212000000,
+    "tokens_estimate": 601086956,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.99,
+    "overlaps_with": [
+      "ca-sco-pension-liabilities"
+    ],
+    "method": "Row counts queried per dataset with $select=count(*): 101 datasets, 8,143,626 rows. Bytes per row measured on 100-300 row CSV slices: the four largest tables (5.43M rows) average 225-345 B per row, the next eight (2.17M rows, 7-14 columns) average about 200 B and the remaining 0.55M rows are assumed 180 B, giving ~2.21 GB; at 3.68 bytes per token from ./ofd test = ~600M tokens. unique_fraction 0.99: the 32 pension and OPEB tables (about 6M tokens) are also catalogued by ca-sco-pension-liabilities, which holds a subset of this portal.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "SODA client; plain GETs used."
+    },
+    {
+      "name": "Socrata SODA API docs",
+      "url": "https://dev.socrata.com/docs/queries/offset.html",
+      "license": "public",
+      "used": "yes",
+      "notes": "$limit/$offset with $order=:id for stable paging."
+    }
+  ],
+  "prior_art_searched": "GitHub for By-The-Numbers scrapers (none maintained found) and SODA docs.",
+  "fetch": {
+    "sample_limit": 400,
+    "full_fetch_notes": "Run with no limit: counts rows of each of the 101 datasets (about 2 s each, ~3 min), then pages every dataset 50,000 rows at a time as CSV with $order=:id; resumable per dataset (a finished CSV is skipped). Rows are counted with the csv module, so embedded newlines in quoted fields are safe. About 170 data requests, ~2.2 GB. If a count request fails the dataset is paged until the server returns an empty page. Sample mode counts only the first 12 catalogue entries and takes 100 rows from each of the 4 largest."
+  },
+  "edges": [
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "government name / FIPS place code",
+      "note": "Census survey of the same governments, sampled."
+    },
+    {
+      "to": "calpers-investment-reports",
+      "type": "complements",
+      "via": "CalPERS employer (contracting agency) name",
+      "note": "CalPERS contracting-agency funding positions on this portal can be matched by agency name to CalPERS investment and actuarial reports."
+    },
+    {
+      "to": "socrata-discovery-finance-datasets",
+      "type": "part_of",
+      "via": "Socrata dataset id",
+      "note": "Listed in the Socrata catalogue."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Municipal bond issuers are these governments."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "fiscal year",
+      "note": "Federal counterpart of local fiscal data."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "complements",
+      "via": "county name",
+      "note": "Local deposits vs government revenue (county level)."
+    },
+    {
+      "to": "ca-sco-pension-liabilities",
+      "type": "complements",
+      "via": "Socrata dataset ids (pension and OPEB tables)",
+      "note": "That source holds a 32-dataset subset of this portal (net pension and OPEB liabilities); the overlap is excluded here via unique_fraction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "California State Controller Government Compensation in California",
+      "url": "https://publicpay.ca.gov/",
+      "why": "Public-employee pay by entity; large and uniform."
+    },
+    {
+      "name": "Texas Comptroller Transparency and Ohio/NY local finance portals",
+      "url": "https://comptroller.texas.gov/transparency/",
+      "why": "State equivalents of local finance data."
+    }
+  ]
+}

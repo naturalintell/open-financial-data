@@ -1,0 +1,121 @@
+{
+  "id": "nipr-producer-database",
+  "name": "NIPR Producer Database (PDB): national insurance producer licensing, appointments and regulatory actions",
+  "vertical": "insurance",
+  "publisher": "National Insurance Producer Registry (NAIC affiliate)",
+  "jurisdiction": "US",
+  "homepage": "https://nipr.com/",
+  "description": "The national database of insurance agents and agencies: every state licence, line of authority, appointment with carriers, and state regulatory action, keyed by National Producer Number. It is the full-population version of what individual state regulators publish, such as the Texas tables in tx-tdi-insurance-licensees.",
+  "data_types": [
+    "professional licences",
+    "appointments",
+    "regulatory actions",
+    "people and firms"
+  ],
+  "formats": [
+    "xml, flat file (subscription feeds)"
+  ],
+  "identifiers": [
+    "NPN (National Producer Number)",
+    "state licence numbers",
+    "NAIC company codes"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "unknown",
+    "end": "present"
+  },
+  "access": {
+    "method": "request",
+    "auth": "paid",
+    "rate_limit": "Per NIPR subscription terms.",
+    "endpoints": [
+      "https://nipr.com/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "A commercial subscription data product sold by NIPR; there is no free bulk route."
+  },
+  "license": {
+    "name": "NIPR subscription terms",
+    "url": "https://nipr.com/",
+    "redistribution": "no",
+    "notes": "Licensed data; redistribution is not permitted outside the subscription. Pricing was not checked."
+  },
+  "size": {
+    "records_estimate": 10000000,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 2500000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "tx-tdi-insurance-licensees"
+    ],
+    "method": "ASSUMED, not measured: on the order of 10 million licence and appointment records x ~800 B / ~3.2 bytes per token = ~2.5B tokens; most overlaps what state regulators publish. Blocked (paid), not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Contact NIPR sales (nipr.com) to price a Producer Database subscription.",
+      "After purchase, store the credentials in .env as NIPR_* variables and implement the feed download.",
+      "Until then use state open data such as tx-tdi-insurance-licensees."
+    ],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "nipr.com, GitHub; no public feed found",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If a subscription is bought, implement the delivery method NIPR provides (the PDB feeds) keyed by NPN.",
+    "declared": "blocked",
+    "blocked_reason": "Commercial paid data product (subscription feeds); no public bulk route found. The legitimate open slices are state portals, e.g. Texas (tx-tdi-insurance-licensees, built, keyed by NPN)."
+  },
+  "edges": [
+    {
+      "to": "tx-tdi-insurance-licensees",
+      "type": "complements",
+      "via": "NPN",
+      "note": "Texas open slice of the same population"
+    },
+    {
+      "to": "naic-data",
+      "type": "complements",
+      "via": "NPN / company code",
+      "note": "NAIC's public insurance data"
+    },
+    {
+      "to": "serff-filing-access",
+      "type": "complements",
+      "via": "carrier appointments",
+      "note": "Filings of the carriers that appoint producers"
+    },
+    {
+      "to": "sec-iapd-compilation-feeds",
+      "type": "complements",
+      "via": "person name",
+      "note": "Advisers who also sell insurance"
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "complements",
+      "via": "person name",
+      "note": "Registered reps with insurance licences"
+    },
+    {
+      "to": "tx-tdi-insurance-open-data",
+      "type": "complements",
+      "via": "agency licence number / NPN",
+      "note": "Texas complaint and rate data keyed by the same insurer and agency identifiers"
+    }
+  ],
+  "leads": [
+    {
+      "name": "State insurance departments' licensee downloads",
+      "url": "https://content.naic.org/state-insurance-departments",
+      "why": "Many states publish downloadable licensee lists; the NAIC page lists each department."
+    }
+  ]
+}

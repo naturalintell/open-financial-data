@@ -1,0 +1,156 @@
+{
+  "id": "nl-rechtspraak-open-data",
+  "name": "Netherlands: Open Data van de Rechtspraak (court decisions with full text)",
+  "vertical": "enforcement-legal",
+  "publisher": "Raad voor de rechtspraak (Dutch Judiciary)",
+  "jurisdiction": "NL",
+  "homepage": "https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx",
+  "description": "Pseudonymised Dutch court decisions published since 1913, about 983,000 with full text (3.8 million ECLI index entries in all): Supreme Court, appeals courts, district courts including commercial, bankruptcy and tax chambers, the Council of State, CBb (financial-regulation appeals including AFM and DNB decisions) and tribunals. Each XML carries ECLI, court, dates, legal area, cited legislation links (BWB ids) and the decision text. Dutch-language, structured and openly licensed, it is the largest national case-law corpus with clean legal-reference metadata.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "ECLI",
+    "BWB legislation id",
+    "case number",
+    "court (instantie)",
+    "legal area (rechtsgebied)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1913 (dense from about 1990)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Publisher limit: at most 10 requests per second; no bulk download of the whole set. The service rejects the stock python-urllib User-Agent; the project's honest User-Agent is accepted.",
+    "endpoints": [
+      "https://data.rechtspraak.nl/uitspraken/zoeken?return=DOC&max=1000&from=0&date={start}&date={end}",
+      "https://data.rechtspraak.nl/uitspraken/content?id={ECLI}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and well documented, but one request per decision (about 983,000 content requests, 2-3 days at 5 requests per second) plus index paging. The index lists up to 1,000 ECLIs per page and filtering by date window keeps paging sane. Rejects the stock python-urllib User-Agent."
+  },
+  "license": {
+    "name": "Unknown (no licence stated on the Open Data page)",
+    "url": "https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx",
+    "redistribution": "unknown",
+    "notes": "The publisher calls it a free public service and asks users to avoid peak loads (10 requests per second maximum) but states no licence. Dutch Copyright Act art. 11 excludes court decisions from copyright, which supports reuse; confirm with the Rechtspraak before redistributing a full copy."
+  },
+  "size": {
+    "records_estimate": 983448,
+    "bytes_estimate": 23800000000,
+    "tokens_estimate": 390000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). ECLI index with return=DOC: 983,448 decisions. 152 random decisions across 1999-2026: mean content XML 26.1K bytes, mean visible text 17.7K characters (the earlier figure divided all XML bytes, wrappers and RDF metadata included, by 4.28), so whole corpus ~983k x 17.7K / 4.3 = ~4.1B tokens. General courts (criminal, family, immigration, administrative, civil), so only the finance share counts: Dutch vocabulary (belasting/fiscaal, bank, lening, hypotheek, faillissement, aandeelhouder, effecten, AFM, krediet, verzekeraar, btw >= 6 per 10k chars) = 9.6% of characters. tokens_estimate = 9.6% x 4.1B = ~390M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Open Data Rechtspraak technical documentation v1.15 (official)",
+      "url": "https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx",
+      "license": "open data",
+      "used": "yes",
+      "notes": "Two-step ECLI index then content; date, max, from and return parameters."
+    },
+    {
+      "name": "maastrichtlawtech/rechtspraak-extractor (Python client for the same Open Data API)",
+      "url": "https://github.com/maastrichtlawtech/rechtspraak-extractor",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Community client logic for the same ECLI index and content endpoints (reference only; this fetcher is standard library)."
+    }
+  ],
+  "prior_art_searched": "GitHub (rechtspraak open data, ECLI scrapers), publisher developer page.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit counts decisions (newest first by sort=DESC). Full run walks months from 1913 to today (START_YEAR), caches each month's ECLI list in index/YYYY-MM.txt, then downloads every content XML into xml/; resumable and polite (about 5 requests per second, publisher maximum is 10). Pre-1990 months are mostly empty index calls (about 900 cheap requests). The publisher states there is no complete-set download and requests are limited, so spread the run over days."
+  },
+  "edges": [
+    {
+      "to": "netherlands-bwb-wetten-overheid",
+      "type": "reports_on",
+      "note": "Each decision's cited-legislation links use BWB identifiers of the Dutch laws.",
+      "via": "BWB id"
+    },
+    {
+      "to": "nl-kifid-uitspraken",
+      "type": "complements",
+      "note": "Financial dispute committee rulings versus court decisions.",
+      "via": "ECLI"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "CJEU and EU law cited in Dutch decisions; ECLI is the shared identifier.",
+      "via": "ECLI / CELEX"
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "note": "Same ECLI scheme, French case law.",
+      "via": "ECLI"
+    },
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "note": "German tax court decisions; same European case-law identifier.",
+      "via": "ECLI"
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "UK court judgments."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "note": "Different jurisdiction, but Dutch CBb appeals of AFM and DNB sanctions are the supervisory analogue."
+    },
+    {
+      "to": "ecb-ssm-list-of-supervised-entities",
+      "type": "reports_on",
+      "note": "Decisions involving Dutch supervised banks and insurers name them.",
+      "via": "entity name"
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "reports_on",
+      "note": "Court appeals against national authorities' sanctions."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "ECLI",
+      "note": "EU court judgments that Dutch courts apply; both carry ECLI identifiers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tuchtrecht (Dutch disciplinary law decisions)",
+      "url": "https://tuchtrecht.overheid.nl/",
+      "why": "Disciplinary tribunal decisions including financial professionals; separate open data feed."
+    },
+    {
+      "name": "Rechtspraak ECLI index without full text (3.8M entries)",
+      "url": "https://data.rechtspraak.nl/uitspraken/zoeken?max=1",
+      "why": "Metadata-only decisions; useful for citation graphs."
+    }
+  ]
+}

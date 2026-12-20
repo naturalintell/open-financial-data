@@ -1,0 +1,203 @@
+{
+  "id": "sec-edgar-filings",
+  "name": "EDGAR full filing archive (indexes and daily feed)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "The complete archive of electronic SEC filings since 1993: quarterly full-index files (every filing's form, company, CIK, date, path), daily-index files, daily Feed tarballs of every public filing, and per-filing folders. About 18.8 million filings. This source carries the indexes plus long-tail forms not covered by sibling sources: fund prospectuses and shareholder reports, broker-dealer annual audits, tender offers, ABS 10-D reports and other forms.",
+  "data_types": [
+    "filings",
+    "index",
+    "text",
+    "xml"
+  ],
+  "formats": [
+    "idx",
+    "tar.gz",
+    "sgml",
+    "xml",
+    "html",
+    "txt"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "form type",
+    "SIC",
+    "file number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/master.idx",
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/daily-index/{yyyy}/QTR{q}/",
+      "https://www.sec.gov/Archives/edgar/Feed/{yyyy}/QTR{q}/{yyyymmdd}.nc.tar.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession-nodash}/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 8,000 daily Feed tarballs on static URLs (one per filing day since 1993, listed by index.json per quarter) hold every public filing, so the whole archive is a bulk download: no per-filing crawl, no pagination, 10 requests/second and a contact email. Difficulty 2 only for volume (several TB). The per-form sibling sources are rated 3 because they fetch one filing per request; use this source for whole-archive collection."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 18500000,
+    "bytes_estimate": 19800000000000,
+    "tokens_estimate": 400000000000,
+    "kind": "text",
+    "method": "External measurement, not this project's own. The Stanford EDGAR Filings Dataset paper (arXiv 2606.18192) parsed an archive-wide random sample of 100,000 filings (2.97B tokens, Qwen3-1.7B tokenizer) and extrapolated to the whole archive: 18.5M filings, 19.8 TB of raw source files, 1.9 TB of parsed MultiMarkdown and 548.9B parsed tokens. That headline includes the SEC header metadata prepended to every filing; in the released 2022-2025 snapshot the body alone is 111B of 152B tokens (73 percent), so the body of the whole archive is taken as about 400B, which is the figure recorded here. It covers every form type, including the XML forms (about 18 percent of tokens archive-wide per the dataset card: Forms 3/4/5, 13F, N-PORT, ABS-EE and others) rendered as readable disclosures; those are also catalogued as separate tabular sources that do not count toward the text total. Cross-check: BeanCounter extracted 159B tokens of cleaned prose from text and HTML attachments for 1996-2023 with numeric tables removed (111B after de-duplication), a lower bound for prose alone. The earlier bottom-up guess from filing counts x assumed length per form was 181B and missed exhibits and long-tail forms. Still to do: sample about 30 Feed tarballs across years and measure with this project estimator.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-edgar-filings. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-edgar (secedgar)",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Its daily/quarterly index plus per-filing download approach (form.idx parsing, rate limiting) is what fetch.py reimplements with the shared http helper."
+    },
+    {
+      "name": "datamule-python",
+      "url": "https://github.com/john-friedman/datamule-python",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Bulk EDGAR downloader and SGML parser built on the daily feed; confirms the Feed/ tarball route for whole-archive collection."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://github.com/jadchaar/sec-edgar-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-company filing downloader; confirms the Archives/edgar/data URL pattern. Per-ticker only, so not used for bulk."
+    },
+    {
+      "name": "stanford-edgar-parser (Stanford EDGAR Filings Dataset parser)",
+      "url": "https://github.com/Stanford-Advanced-FinTech-Lab-SAFTL/stanford-edgar-filings-dataset",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Converts raw EDGAR submissions (SGML, HTML, XML, plaintext, PDF) into MultiMarkdown and is the parser behind the 548.9B-token SEFD estimate. Run it over the Feed tarballs after download: pip install stanford-edgar-parser; stanford-edgar-parser path/to/filing.txt --to_mmd. Collection itself is not part of the package, so fetch.py is still needed."
+    },
+    {
+      "name": "BeanCounter (Wang and Levy, NeurIPS 2024)",
+      "url": "https://github.com/bradfordlynch/beancounter",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Built from the same SEC daily archives; confirms the bulk route for whole-archive text. Pipeline described in the paper appendix, not released as runnable code."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2,
+    "sample_limit_meaning": "N = quarters of master.idx cut at 2 MB (1) plus the newest min(N,2) Feed tarballs cut at 3 MB; sample value 2.",
+    "full_fetch_notes": "Whole archive: the Feed tarballs are the efficient route (about 8,000 files, several TB). Per-form slices fetch single filings from the index. Remember the whole archive includes EX-101 XBRL and uuencoded graphics that bloat bytes but not text. Parsing: run stanford-edgar-parser (MIT) over the extracted submissions to get model-ready MultiMarkdown, as the SEFD paper did. Shortcuts that need no SEC setup: sefd-v1-hf has 2022-01 to 2025-06 already parsed (41 GB, non-commercial licence) and beancounter-hf has 1996-2023 as plain text (ODC-By)."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "derived_from",
+      "note": "Per-filer summaries of this index."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "derived_from",
+      "note": "Facts extracted from filings' XBRL exhibits."
+    },
+    {
+      "to": "sec-edgar-filing-counts",
+      "type": "reports_on"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": null,
+      "note": "Title 17 CFR Parts 229, 230, 240, 249 define the forms filed."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Federal Register publishes the rules that create each EDGAR form."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "part_of"
+    },
+    {
+      "to": "sefd-v1-hf",
+      "type": "complements",
+      "via": "accession number",
+      "note": "Ready-parsed MultiMarkdown of all filings 2022-01 to 2025-06."
+    },
+    {
+      "to": "beancounter-hf",
+      "type": "complements",
+      "via": "accession number",
+      "note": "Cleaned plain text of all text and HTML attachments 1996-2023."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDGAR Filer Manual and technical specifications",
+      "url": "https://www.sec.gov/edgar/filer-information/current-edgar-technical-specifications",
+      "why": "XML schemas for every structured form."
+    },
+    {
+      "name": "SEC EDGAR 497 / 485BPOS mutual fund prospectuses",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "why": "See sec-mutual-fund-prospectus-data."
+    },
+    {
+      "name": "AWS Open Data / Kaggle EDGAR mirrors",
+      "url": "https://registry.opendata.aws/",
+      "why": "Third-party mirrors of the archive; check for an SEC-endorsed bulk mirror with no contact-email requirement."
+    },
+    {
+      "name": "EDGAR-CORPUS (10-K items 1993-2020)",
+      "url": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+      "why": "Parquet shortcut."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

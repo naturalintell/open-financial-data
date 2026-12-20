@@ -1,0 +1,167 @@
+{
+  "id": "uk-parliament-committee-evidence",
+  "name": "UK Parliament select committee oral evidence transcripts and written evidence submissions",
+  "vertical": "politics-influence",
+  "publisher": "UK Parliament (Commons and Lords select committees)",
+  "jurisdiction": "GB",
+  "homepage": "https://committees-api.parliament.uk/index.html",
+  "description": "Oral evidence sessions (verbatim transcripts with named witnesses and their organisations) and written submissions received by select committees such as the Treasury Committee and Lords Economic Affairs, 16,600 transcripts and 131,000 submissions. This is where banks, trade bodies, regulators and think tanks put positions on record on financial legislation and conduct issues.",
+  "data_types": [
+    "committee transcripts",
+    "witness lists",
+    "written submissions"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "evidence id",
+    "committee id",
+    "inquiry (committeeBusiness) id",
+    "witness organisation id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; helper throttles per host.",
+    "endpoints": [
+      "https://committees-api.parliament.uk/api/OralEvidence?take=100&skip=0",
+      "https://committees-api.parliament.uk/api/OralEvidence/{id}/Document/Html",
+      "https://committees-api.parliament.uk/api/WrittenEvidence?take=100&skip=0",
+      "https://committees-api.parliament.uk/api/WrittenEvidence/{id}/Document/Html"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless, but the html of each item is a separate request returning base64 JSON: about 150,000 document requests plus about 2,000 list pages in date windows (deep Skip values fail, so the fetcher partitions by date). HTML is machine-generated (Aspose) with heavy markup, so text extraction is a later step."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution required; includes Crown and Parliament copyright material."
+  },
+  "size": {
+    "records_estimate": 147500,
+    "bytes_estimate": 2300000000,
+    "tokens_estimate": 66000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "totalResults: 16,558 oral and 130,956 written (year counts 2010-2026 sum to the same totals; 97% are 2013 or later). Visible text (tags and CSS stripped) averaged 60K characters over 15 oral transcripts sampled across the whole span (skip 1,000-16,000) and about 11.5K characters over 19 written submissions sampled across 2015-2025 (the 2013-2014 items often have no html rendition). 16.6k x 60K + 131k x 11.5K = 2.5 GB of text, about 2.3 GB after items without html, at about 4.2 bytes per token = 550M tokens. Raw html is about 3x larger. A later check re-measured: the earlier 1.2B was built from 5 newest written documents and 80K-character oral transcripts. Whole-corpus figure 550M tokens. Select committees cover every policy area, so only the finance share counts: 1,098 oral and 1,109 written items drawn from 40 random months 2014-2026 by committee: Treasury 3.2%, Public Accounts 4.8%, Business/Innovation/Trade 3.6%, Economic Affairs about 1% = about 12% of items; 0.12 taken: 550M x 0.12 = 66M tokens. Difficulty 3 (about 150,000 requests), so it does not count toward the easy total.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Committees API (official)",
+      "url": "https://committees-api.parliament.uk/index.html",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "OralEvidence/WrittenEvidence list and Document/Html endpoints verified live."
+    },
+    {
+      "name": "mySociety parlparse",
+      "url": "https://github.com/mysociety/parlparse",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "Does not cover select committee evidence at this scale."
+    }
+  ],
+  "prior_art_searched": "GitHub, developer.parliament.uk committee API docs.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = newest N oral sessions and N written submissions. Full run walks month by month from 2010 (windows are halved when over 1,500 items) because the unfiltered list times out and returns HTTP 500 past skip of about 12,000 (a later check found this broke the earlier full-run design for written evidence). About 150k html requests, resumable: existing meta pages and <id>.html files are skipped. Some old items have no html rendition and are skipped; their PDFs are not fetched."
+  },
+  "edges": [
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Hansard covers chamber debates; this covers committee evidence.",
+      "via": "committee / date"
+    },
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "note": "Evidence precedes the votes on the bills inquired into.",
+      "via": "committee members' MemberId"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Corporate witnesses resolve to registered companies.",
+      "via": "witness organisation name"
+    },
+    {
+      "to": "fca-handbook",
+      "type": "reports_on",
+      "note": "Treasury Committee examines FCA rules and conduct.",
+      "via": "FCA conduct topics"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Same interest groups appear as witnesses and as registered lobbyists.",
+      "via": "organisation name"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "influences",
+      "note": "Evidence feeds amendments to Finance bills and Acts.",
+      "via": "bill / Act"
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "complements",
+      "via": "bill, inquiry, department",
+      "note": "Same policy topics asked and answered in writing."
+    },
+    {
+      "to": "uk-lords-votes",
+      "type": "complements",
+      "via": "bill title, committee",
+      "note": "Lords committees take evidence on bills the Lords then divides on."
+    },
+    {
+      "to": "uk-hm-treasury-publications",
+      "type": "complements",
+      "via": "Treasury Committee inquiry",
+      "note": "Treasury responses to Treasury Committee reports."
+    },
+    {
+      "to": "uk-register-of-consultant-lobbyists",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "Organisations giving evidence alongside registered consultant lobbyists."
+    },
+    {
+      "to": "uk-fca-final-notices",
+      "type": "complements",
+      "via": "firm name, inquiry",
+      "note": "Treasury Committee inquiries into conduct failures that later appear in FCA enforcement."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Committees API publications and reports",
+      "url": "https://committees-api.parliament.uk/index.html",
+      "why": "Committee reports and government responses (/api/Publications, 53k items)."
+    },
+    {
+      "name": "Parliament Bills API",
+      "url": "https://bills-api.parliament.uk/",
+      "why": "Bill stages and publications to join to evidence."
+    }
+  ]
+}

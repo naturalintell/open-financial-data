@@ -1,0 +1,135 @@
+{
+  "id": "hhs-oig-leie-exclusions",
+  "name": "HHS-OIG List of Excluded Individuals and Entities (LEIE)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Department of Health and Human Services, Office of Inspector General",
+  "jurisdiction": "US",
+  "homepage": "https://oig.hhs.gov/exclusions/exclusions_list.asp",
+  "description": "The full database of individuals and businesses excluded from Medicare, Medicaid and all federal health programs because of fraud, patient abuse, licence loss or defaults: name, business name, NPI, UPIN, DOB, address, exclusion authority (1128a1 etc.), exclusion, reinstatement and waiver dates. A core screening list for health-care fraud and a join to provider payment data.",
+  "data_types": [
+    "exclusions",
+    "debarment list",
+    "healthcare fraud enforcement"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "NPI",
+    "UPIN",
+    "business name",
+    "individual name + DOB",
+    "exclusion type code"
+  ],
+  "update_frequency": "monthly (by the 10th)",
+  "coverage": {
+    "start": "1977",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
+      "https://oig.hhs.gov/exclusions/downloadables/{YYYY}/{YYMM}excl.csv",
+      "https://oig.hhs.gov/exclusions/downloadables/{YYYY}/{YYMM}rein.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 15.7 MB CSV, replaced monthly."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://oig.hhs.gov/exclusions/exclusions_list.asp",
+    "redistribution": "yes",
+    "notes": "US federal work. OIG asks that the database be downloaded monthly rather than combining supplements. Rows include individuals names, dates of birth and addresses: handle as personal data."
+  },
+  "size": {
+    "records_estimate": 90000,
+    "bytes_estimate": 15666672,
+    "tokens_estimate": 6200000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "UPDATED.csv Content-Length 15,666,672 bytes; sample of 748 rows = 129,947 bytes (174 bytes/row) => ~90k rows. test.json measured 2.52 bytes per token => 6.2M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OpenSanctions us_hhs_exclusions",
+      "url": "https://www.opensanctions.org/datasets/us_hhs_exclusions/",
+      "license": "CC BY-NC 4.0 derived",
+      "used": "consulted",
+      "notes": "Derived copy inside OpenSanctions."
+    }
+  ],
+  "prior_art_searched": "GitHub, Apify, OIG download pages, OpenSanctions.",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit = rows (file cut by Range request). Full run: UPDATED.csv plus the monthly supplements listed on the page; supplements are redundant with the full file."
+  },
+  "edges": [
+    {
+      "to": "opensanctions",
+      "type": "part_of",
+      "via": "name / NPI",
+      "note": "OpenSanctions republishes the LEIE as dataset us_hhs_exclusions."
+    },
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Excluded providers can be matched to industry payments."
+    },
+    {
+      "to": "cms-medicare-physician-provider-service",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Billing by providers who should be excluded."
+    },
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Prescribing by excluded providers."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "defendant name",
+      "note": "False Claims Act and fraud convictions lead to exclusions."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "via": "name",
+      "note": "Another federal prohibited-party list."
+    },
+    {
+      "to": "sam-gov-exclusions",
+      "type": "complements",
+      "via": "name / NPI / UEI",
+      "note": "Federal procurement exclusions; LEIE covers health programs only"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAM.gov exclusions extract",
+      "url": "https://sam.gov/data-services/Exclusions",
+      "why": "Government-wide debarments; needs an API key."
+    },
+    {
+      "name": "State Medicaid exclusion lists",
+      "url": "https://oig.hhs.gov/exclusions/state-agencies.asp",
+      "why": "State-level exclusions not in the LEIE."
+    }
+  ]
+}

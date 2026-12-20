@@ -1,0 +1,166 @@
+{
+  "id": "korea-ecos-statistics",
+  "name": "Bank of Korea ECOS Economic Statistics System",
+  "vertical": "macro",
+  "publisher": "Bank of Korea",
+  "jurisdiction": "KR",
+  "homepage": "https://ecos.bok.or.kr/",
+  "description": "About 800 searchable tables and ~100,000 items from the Bank of Korea: policy rate and market rates, monetary aggregates, bank lending, prices, national accounts, balance of payments, flow of funds, surveys. One record is a dated value of an item in a statistical table.",
+  "data_types": [
+    "time series",
+    "monetary",
+    "national accounts",
+    "financial accounts"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "ECOS STAT_CODE",
+    "ITEM_CODE"
+  ],
+  "update_frequency": "daily to annual per table",
+  "coverage": {
+    "start": "1950s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "no published limit; 100,000 rows per request",
+    "endpoints": [
+      "https://ecos.bok.or.kr/api/StatisticTableList/{KEY}/json/en/1/10000/",
+      "https://ecos.bok.or.kr/api/StatisticItemList/{KEY}/json/en/1/10000/{STAT_CODE}",
+      "https://ecos.bok.or.kr/api/StatisticSearch/{KEY}/json/en/1/100000/{STAT_CODE}/{CYCLE}/{START}/{END}/{ITEM}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free API key; one request per item, about 100,000 items."
+  },
+  "license": {
+    "name": "Bank of Korea ECOS terms (source citation)",
+    "url": "https://ecos.bok.or.kr/api/#/",
+    "redistribution": "unknown",
+    "notes": "Bank of Korea ECOS terms ask for source citation; no explicit open licence found, redistribution left unknown."
+  },
+  "size": {
+    "records_estimate": 50000000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 2000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed: ~100,000 items x ~60 KB of JSON history (one item is up to 100,000 rows; URL patterns checked live with the published sample key, size not measured). Unmeasured: needs a key, no sample was fetched.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "ECOS_API_KEY"
+    ],
+    "steps": [
+      "Open https://ecos.bok.or.kr/api/#/ and choose 'Apply for authentication key' (sign up with an e-mail address first).",
+      "Fill in the short application form (purpose: research); the key is shown under 'My page' / 'Authentication key' after approval, usually immediately.",
+      "Copy the key and add this line to the .env file in the repo root: ECOS_API_KEY=<your key>",
+      "Verify: ./ofd test korea-ecos-statistics (expect status passed)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "ecos-api / PublicDataReader",
+      "url": "https://github.com/WooilJeong/PublicDataReader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client confirming the URL structure."
+    },
+    {
+      "name": "ECOS Open API guide",
+      "url": "https://ecos.bok.or.kr/api/#/DevGuide/DevSpeciflcation",
+      "license": "BOK terms",
+      "used": "yes",
+      "notes": "Service names and parameters."
+    }
+  ],
+  "prior_art_searched": "GitHub (ECOS clients), BOK developer guide.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of tables (default 3), first 3 items of each, first 1,000 rows each. FULL RUN: List tables, then items per table, then StatisticSearch per item with its own CYCLE and START_TIME/END_TIME; resumable per file."
+  },
+  "edges": [
+    {
+      "to": "korea-dart",
+      "type": "complements",
+      "via": "period",
+      "note": "Macro series versus DART issuer filings."
+    },
+    {
+      "to": "korea-fsc-stock-price-info",
+      "type": "complements",
+      "via": "period",
+      "note": "KOSPI/KOSDAQ prices versus rates and macro."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "period",
+      "note": "Policy rate series."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "period",
+      "note": "IMF IFS Korea series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids",
+      "note": "Part of BoK is mirrored in DBnomics."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country, period",
+      "note": "BIS credit, property price and exchange-rate statistics."
+    },
+    {
+      "to": "japan-e-stat",
+      "type": "complements",
+      "via": "period",
+      "note": "Japanese national statistics"
+    },
+    {
+      "to": "boj-time-series-flat-files",
+      "type": "complements",
+      "via": "period",
+      "note": "Peer central-bank series"
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "period",
+      "note": "US series for cross-country comparison"
+    }
+  ],
+  "leads": [
+    {
+      "name": "KOSIS (Statistics Korea) Open API",
+      "url": "https://kosis.kr/openapi/",
+      "why": "Korean national statistics; needs a free key."
+    },
+    {
+      "name": "Bank of Korea publications and MPC minutes",
+      "url": "https://www.bok.or.kr/eng/main/main.do",
+      "why": "Monetary Policy Board text corpus."
+    }
+  ]
+}

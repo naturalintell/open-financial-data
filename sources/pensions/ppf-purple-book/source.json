@@ -1,0 +1,141 @@
+{
+  "id": "ppf-purple-book",
+  "name": "UK Pension Protection Fund Purple Book (2007-2026) and PPF 7800 Index monthly updates",
+  "vertical": "pensions",
+  "publisher": "Pension Protection Fund (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.ppf.co.uk/purple-book",
+  "description": "The annual Purple Book (21 editions, 2007 to 2026) is the statutory risk profile of UK defined-benefit pension schemes: scheme numbers, assets and liabilities, asset allocation, funding ratios, deficits, sponsor covenant, levy and PPF compensation, written as report text with extensive tables. The monthly PPF 7800 Index updates (about 37 PDFs) give the aggregate s179 funding position of roughly 4,900 DB schemes and the sensitivity to gilt yields and equities.",
+  "data_types": [
+    "reports",
+    "statistics",
+    "funding ratios",
+    "actuarial text"
+  ],
+  "formats": [
+    "pdf"
+  ],
+  "identifiers": [
+    "scheme universe (aggregate, no scheme id)",
+    "reporting date"
+  ],
+  "update_frequency": "annual (Purple Book) and monthly (7800 Index)",
+  "coverage": {
+    "start": "2007",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://www.ppf.co.uk/purple-book",
+      "https://www.ppf.co.uk/PPF-7800-index"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two static HTML pages list direct PDF links; no JS or login. PDFs need text extraction downstream."
+  },
+  "license": {
+    "name": "No explicit licence found (PPF publications; no terms page located)",
+    "url": "https://www.ppf.co.uk/purple-book",
+    "redistribution": "unknown",
+    "notes": "Re-check: the previously cited https://www.ppf.co.uk/legal returns 404, and no copyright or reuse statement appears on the PPF site pages or in the Purple Book PDFs checked (2024-2026). Not an Open Government Licence. Treat redistribution as unknown until PPF confirms."
+  },
+  "size": {
+    "records_estimate": 58,
+    "bytes_estimate": 108000000,
+    "tokens_estimate": 1150000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Fetcher link discovery finds 58 PDFs (20 Purple Books on ppf.co.uk, 1 on the UK web archive; 37 PPF 7800 updates). Re-check: pdftotext on three sample Purple Books (2024, 2025, 2026; 46-50 pages each) gave 180-205 kB of text each, about 45-50k tokens at 4.2 bytes/token. 21 books x ~50k = ~1.05M, plus 37 updates x ~2k = ~0.07M, total about 1.15M. Older books may be longer or shorter; only 3 of 21 measured.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub (ppf purple book, ppf 7800 scraper), PPF site, gov.uk; found no maintained scraper. The PPF publishes the data tables inside the PDFs.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of PDFs (files over 8 MB skipped in sample mode). Full run: 58 PDFs, 120 MB or more, resumable. PDF text extraction must happen downstream."
+  },
+  "edges": [
+    {
+      "to": "pbgc-data",
+      "type": "complements",
+      "via": "DB pension insurer, funding position",
+      "note": "UK PPF versus US PBGC: the two national DB pension insurers; Purple Book is the UK analogue of PBGC data books."
+    },
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "complements",
+      "via": "DB plan funding (Schedule SB vs s179 valuations)",
+      "note": "US single-employer funding data versus UK scheme funding."
+    },
+    {
+      "to": "eiopa-occupational-pensions-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "UK is outside the EIOPA IORP statistics since Brexit; Purple Book fills the gap."
+    },
+    {
+      "to": "oecd-pension-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "OECD UK pension series are sourced partly from these figures."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "joins_on",
+      "via": "gilt yields, reporting date",
+      "note": "The 7800 Index funding ratio moves with gilt yields; Bank of England curves explain it."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "sponsoring employer",
+      "note": "Scheme sponsors are UK companies; sponsor covenant analysis uses company accounts."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "note": "Public-sector DB comparison data.",
+      "via": "DB plan funding ratios (UK vs US public plans)"
+    },
+    {
+      "to": "uk-pensions-regulator-publications",
+      "type": "complements",
+      "via": "UK DB schemes, scheme return data",
+      "note": "The Pensions Regulator's scheme return data feeds the Purple Book; its guidance and enforcement sit alongside."
+    },
+    {
+      "to": "pbgc-actuarial-projections-reports",
+      "type": "complements",
+      "via": "national DB pension insurer reporting",
+      "note": "US counterpart insurer's projections and funding reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "The Pensions Regulator statistics and DB funding analysis",
+      "url": "https://www.thepensionsregulator.gov.uk/en/document-library/research-and-analysis",
+      "why": "Annual funding statements, scheme return data, enforcement and the DB landscape; page structure not yet scraped."
+    },
+    {
+      "name": "UK Pensions Ombudsman determinations",
+      "url": "https://www.pensions-ombudsman.org.uk/decisions",
+      "why": "Thousands of dispute determinations in text; the site requires a cookie-banner flow and was not scrapable in quick tests."
+    },
+    {
+      "name": "PPF levy and Section 179 assumptions guidance",
+      "url": "https://www.ppf.co.uk/levy-payers",
+      "why": "Levy rules and valuation assumptions in text."
+    }
+  ]
+}

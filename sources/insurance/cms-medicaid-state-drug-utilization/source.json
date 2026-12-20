@@ -1,0 +1,140 @@
+{
+  "id": "cms-medicaid-state-drug-utilization",
+  "name": "CMS Medicaid State Drug Utilization Data (SDUD), 1991-2026",
+  "vertical": "insurance",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS) Medicaid Drug Rebate Program",
+  "jurisdiction": "US",
+  "homepage": "https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/index.html",
+  "description": "Quarterly utilisation of outpatient drugs reimbursed by state Medicaid programmes, one row per state, quarter, utilisation type (fee-for-service or managed care) and 11-digit NDC: units reimbursed, number of prescriptions, total, Medicaid and non-Medicaid amounts reimbursed. It underpins drug-rebate, pricing and pharma-revenue analysis back to 1991.",
+  "data_types": [
+    "drug reimbursement aggregates",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "json (API)"
+  ],
+  "identifiers": [
+    "NDC (11-digit)",
+    "Labeler code",
+    "Product code",
+    "State",
+    "Year/Quarter"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1991",
+    "end": "2026 Q2"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://data.medicaid.gov/api/1/metastore/schemas/dataset/items (lists each year and its download URL)",
+      "https://download.medicaid.gov/data/sdud{YEAR}_updated{MMDDYYYY}.csv",
+      "https://data.medicaid.gov/api/1/datastore/query/{dataset-id}/0?limit=8000&offset=0"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "36 keyless yearly CSVs of 200-510 MB; file names embed an update date so the fetcher reads them from the DKAN metastore."
+  },
+  "license": {
+    "name": "US Government work (CMS Medicaid open data)",
+    "url": "https://data.medicaid.gov/about/api",
+    "redistribution": "yes",
+    "notes": "Federal data; no stated restriction on data.medicaid.gov."
+  },
+  "size": {
+    "records_estimate": 130719416,
+    "bytes_estimate": 12104617997,
+    "tokens_estimate": 4784433990,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Range-request totals of the 36 yearly CSVs (1991-2026) = 12,104,617,997 bytes. A 3 MB sample of the 2026 file measured 2.53 bytes/token and 92.6 bytes/row (32,402 rows), so 12.1 GB / 2.53 = 4.78B tokens and about 131M rows (the 2024 API count is 5.3M rows for one year).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.medicaid.gov DKAN API",
+      "url": "https://data.medicaid.gov/about/api",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Metastore listing and datastore query endpoints confirmed live."
+    }
+  ],
+  "prior_art_searched": "data.medicaid.gov docs, GitHub (community notebooks only).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit is MB of the newest year's CSV. Full run is 12.1 GB over 36 files, resumable. The current-year file is revised each quarter; delete and refetch it."
+  },
+  "edges": [
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "complements",
+      "via": "Drug name / NDC",
+      "note": "Medicare Part D counterpart."
+    },
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "NDC",
+      "note": "Open Payments records the NDC of products promoted to physicians."
+    },
+    {
+      "to": "openfda-drug-bulk",
+      "type": "joins_on",
+      "via": "NDC",
+      "note": "NDC directory with labeler, form and strength."
+    },
+    {
+      "to": "fda-orange-book",
+      "type": "joins_on",
+      "via": "Ingredient / application",
+      "note": "Approvals and exclusivity for the reimbursed drugs."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "Labeler code to issuer",
+      "note": "Manufacturer 10-K revenue and rebate disclosures; labeler to issuer mapping needs manual resolution."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "State",
+      "note": "State Medicaid spending in the state finance totals."
+    },
+    {
+      "to": "cms-medical-loss-ratio",
+      "type": "complements",
+      "via": "Medicaid managed care",
+      "note": "Managed-care insurer financials."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Medicaid Drug Rebate Program product data (NDC, AMP, unit rebate)",
+      "url": "https://data.medicaid.gov/dataset/",
+      "why": "Product and rebate amounts per NDC and quarter."
+    },
+    {
+      "name": "Medicaid and CHIP T-MSIS Analytic Files (TAF) public use",
+      "url": "https://www.medicaid.gov/medicaid/data-systems/macbis/medicaid-chip-research-files/transformed-medicaid-statistical-information-system-t-msis-analytic-files-taf/index.html",
+      "why": "Claims-level Medicaid; mostly restricted, public summaries only."
+    },
+    {
+      "name": "NADAC (National Average Drug Acquisition Cost) weekly",
+      "url": "https://data.medicaid.gov/dataset/dfa2ab14-06c2-457a-9e36-5cb6d80f8d93",
+      "why": "Weekly pharmacy acquisition cost per NDC, a pricing series."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "openfigi",
+  "name": "OpenFIGI instrument identifier database (filter and mapping API)",
+  "vertical": "entities-ownership",
+  "publisher": "Object Management Group / Bloomberg L.P. (OpenFIGI)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.openfigi.com/api",
+  "description": "The open FIGI symbology: for each instrument the 12-character FIGI, composite and share-class FIGI, name, ticker, exchange code, market sector and security type. The /v3/filter endpoint enumerates instruments by exchange (the US code alone has 71.6 million, mostly listed options) and /v3/mapping converts tickers, ISIN, CUSIP, SEDOL and other ids to FIGIs. The cross-vendor key for joining securities across data sets.",
+  "data_types": [
+    "security master",
+    "identifier mapping"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FIGI",
+    "composite FIGI",
+    "share class FIGI",
+    "ticker",
+    "exchange code",
+    "ISIN/CUSIP/SEDOL (mapping input)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless: 5 filter/search requests per minute (100 rows each) and 25 mapping requests per minute. A free API key (X-OPENFIGI-APIKEY) raises this to 20/min and 250/min. Bulk flat files are not offered.",
+    "endpoints": [
+      "https://api.openfigi.com/v3/filter",
+      "https://api.openfigi.com/v3/search",
+      "https://api.openfigi.com/v3/mapping",
+      "https://api.openfigi.com/v3/mapping/values/exchCode"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "The API works without a key and is trivial to call, but it is the only access route (no bulk file) and filter pages hold 100 rows at 5 requests per minute (20 with a free key). The full universe is on the order of 10^8 instruments, so a full enumeration takes months; realistic use is targeted subsets (equities/bonds per exchange, or mapping of known ISIN/CUSIP lists at 250 jobs/min)."
+  },
+  "license": {
+    "name": "MIT-style open standard (FIGI symbology); OpenFIGI API terms of use",
+    "url": "https://www.openfigi.com/about/faq",
+    "redistribution": "yes",
+    "notes": "OpenFIGI FAQ: the FIGI symbology has no cost recovery, licensing or re-use restrictions, and incorporates the MIT open source licence; the API does not return third-party proprietary identifiers. API terms of use still apply."
+  },
+  "size": {
+    "records_estimate": 71736003,
+    "bytes_estimate": 21233856888,
+    "tokens_estimate": 6434502087,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Lower bound from measured totals: /v3/filter reports total=71,603,344 for exchCode US and 133,659 for JT (71,737,003 together). 296 bytes per JSON row and 3.3 bytes/token measured by ./ofd test on 200 rows. The roughly 300 other exchange codes were not enumerated for lack of rate budget, so the real total is higher; only the measured part is counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [
+      "Optional, for 4x the filter rate and 10x the mapping rate: register a free account at https://www.openfigi.com/user/signup and copy the key from the API key page.",
+      "Add OPENFIGI_API_KEY=<key> to the .env file in the repo root.",
+      "Verify with: ./ofd test openfigi"
+    ],
+    "env": [
+      "OPENFIGI_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OpenFIGI API documentation (official)",
+      "url": "https://www.openfigi.com/api/documentation",
+      "license": "MIT-style / API terms",
+      "used": "yes",
+      "notes": "Filter, search and mapping endpoint contracts and rate limits."
+    },
+    {
+      "name": "OpenFIGI/api-examples",
+      "url": "https://github.com/OpenFIGI/api-examples",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official examples; the fetcher uses the same JSON bodies."
+    }
+  ],
+  "prior_art_searched": "OpenFIGI docs, OpenFIGI GitHub org (api-examples-python, openfigi-api-specs); no bulk dump exists.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = instruments from the first exchange code (US). Full run loops every exchCode from /v3/mapping/values/exchCode and pages /v3/filter with the next cursor (100 rows per request), one jsonl per exchange, resumable per exchange (a part file for an interrupted exchange restarts). Keyless pace is 5 requests per minute, so run with OPENFIGI_API_KEY and narrow filters (securityType2=Common Stock, marketSector) rather than enumerating US options."
+  },
+  "edges": [
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN-keyed bridge to the issuer LEI."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "ISIN -> LEI",
+      "note": "Issuer entity records."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker / exchange",
+      "note": "US ticker and CIK mapping."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "US listed symbols."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "13F holdings use CUSIP; map to FIGI."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "European instrument reference data."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "ISIN / ticker",
+      "note": "Wikidata items with ISIN."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC official list of Section 13(f) securities",
+      "url": "https://www.sec.gov/divisions/investment/13flists.htm",
+      "why": "Quarterly CUSIP list of 13(f) securities (PDF/text); join table from CUSIP to issuer name."
+    },
+    {
+      "name": "FIGI Search CSV exports (up to 5,000 rows)",
+      "url": "https://www.openfigi.com/search",
+      "why": "Alternative bulk-ish export route via the website; not automatable."
+    },
+    {
+      "name": "Kaiko FIGIs for digital assets (KK prefix)",
+      "url": "https://www.openfigi.com/",
+      "why": "Crypto instruments carry FIGIs issued by Kaiko."
+    },
+    {
+      "name": "CUSIP Global Services / CGS public lookups",
+      "url": "https://www.cusip.com/",
+      "why": "Commercial; license restricted."
+    },
+    {
+      "name": "ANNA / national numbering agency ISIN lookups",
+      "url": "https://www.anna-web.org/",
+      "why": "ISIN reference data."
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "uk-ons",
+  "name": "UK Office for National Statistics: Customise My Data dataset API",
+  "vertical": "macro",
+  "publisher": "Office for National Statistics",
+  "jurisdiction": "GB",
+  "homepage": "https://developer.ons.gov.uk",
+  "description": "ONS's open API serves about 340 multi-dimensional datasets as CSV with versions and editions: CPIH and CPI, retail sales, regional and local-authority GDP, monthly GDP, labour market, house prices by local authority, trade in services and goods by country, population estimates, business counts, household spending on cards, weekly deaths. One record is one observation with coded dimensions. It is the primary official source of UK macro-economic and regional statistics.",
+  "data_types": [
+    "time series",
+    "multidimensional statistics",
+    "prices",
+    "regional statistics",
+    "labour"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "json"
+  ],
+  "identifiers": [
+    "ONS dataset id",
+    "ONS geography codes (E/W/S/N GSS codes)",
+    "SIC 2007 code",
+    "CDID (time series)",
+    "COICOP code"
+  ],
+  "update_frequency": "daily to annual per dataset",
+  "coverage": {
+    "start": "1950s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; fair use expected (no hard limit hit in testing); the shared client spaces calls at 0.2 s.",
+    "endpoints": [
+      "https://api.beta.ons.gov.uk/v1/datasets",
+      "https://api.beta.ons.gov.uk/v1/datasets/{id}/editions/{edition}/versions/{n}",
+      "https://download.ons.gov.uk/downloads/datasets/{id}/editions/{edition}/versions/{n}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless; one catalogue crawl plus one CSV per dataset (260 of 339 datasets have a latest version with a CSV download). Difficulty 2 because the API is labelled beta (the hostname api.ons.gov.uk returns 404), versioned paths change, and the classic time-series API (ons.gov.uk/generator) is a separate crawl."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "OGL v3.0 with attribution to ONS; some datasets contain third-party content flagged in their metadata."
+  },
+  "size": {
+    "records_estimate": 120000000,
+    "bytes_estimate": 9703395957,
+    "tokens_estimate": 3090000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "dbnomics"
+    ],
+    "method": "Summed the downloads.csv.size of the latest version of 260 datasets that offer a CSV = 9,703,395,957 bytes (one call per dataset); divided by 3.14 bytes/token measured on 5 sample CSVs.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ONS developer hub and dataset API (official)",
+      "url": "https://developer.ons.gov.uk",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Catalogue and download link structure."
+    },
+    {
+      "name": "ONS time series explorer / generator",
+      "url": "https://www.ons.gov.uk/timeseriestool",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Separate CSV endpoint for classic CDID time series, see leads."
+    },
+    {
+      "name": "dbnomics ONS provider",
+      "url": "https://db.nomics.world/ONS",
+      "license": "OGL",
+      "used": "consulted",
+      "notes": "Alternative mirror (stale)."
+    }
+  ],
+  "prior_art_searched": "ONS developer hub, GitHub search 'ons api python' (hits were unrelated: Onshape, OnStep)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts datasets (economic ones first, CSV <=5 MB). Full run: 260 CSV files, about 9.7 GB, resumable. Only the latest version of each dataset's latest edition is fetched; older versions are listed in the API."
+  },
+  "edges": [
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD harmonised UK series.",
+      "via": "UK"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF UK series.",
+      "via": "UK"
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "note": "House prices by local authority (ONS) vs transaction-level price paid data.",
+      "via": "local authority"
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "note": "UK rates context for ONS inflation and GDP.",
+      "via": "date"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Statistics and Registration Service Act frames ONS outputs."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "note": "Business counts by SIC vs company register.",
+      "via": "SIC 2007"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the ONS provider.",
+      "via": "series code"
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "UK financial sector context."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "joins_on",
+      "via": "ONS geography codes (K02000001, E-codes)",
+      "note": "geography codes in the datasets"
+    },
+    {
+      "to": "uk-ons-funded-pension-schemes",
+      "type": "complements",
+      "via": "",
+      "note": ""
+    },
+    {
+      "to": "boe-millennium-macro-data",
+      "type": "complements",
+      "via": "UK macro history",
+      "note": "Long-run UK series beside current ONS data."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "UK money, credit and rates",
+      "note": "Bank of England series beside ONS statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ONS time-series website API (CDID series)",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23",
+      "why": "About 50,000 classic time series (CPI, GDP, unemployment) fetchable as CSV per CDID, listed via the /timeseries pages."
+    },
+    {
+      "name": "ONS Nomis labour market API",
+      "url": "https://www.nomisweb.co.uk/api/v01/help",
+      "why": "Keyless (key optional) access to Census, labour market and Annual Survey of Hours and Earnings by area."
+    },
+    {
+      "name": "Bank of England Interactive Statistical Database",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "why": "UK interest rates, money and credit, bank statistics; CSV by series code."
+    },
+    {
+      "name": "HMRC and HM Treasury statistics (GOV.UK)",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics",
+      "why": "Tax receipts and public sector finances (PSF) monthly releases."
+    },
+    {
+      "name": "OBR Economic and fiscal outlook databases",
+      "url": "https://obr.uk/data/",
+      "why": "Official UK fiscal forecasts with databank downloads; DBnomics has an OBR provider."
+    },
+    {
+      "name": "ONS publications and bulletins (HTML)",
+      "url": "https://www.ons.gov.uk/releasecalendar",
+      "why": "Narrative bulletins with the same numbers; easy text crawl."
+    }
+  ]
+}

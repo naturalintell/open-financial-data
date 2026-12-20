@@ -1,0 +1,147 @@
+{
+  "id": "wikidata-entity-dump",
+  "name": "Wikidata full entity dump (general knowledge graph incl. companies, people, instruments)",
+  "vertical": "entities-ownership",
+  "publisher": "Wikimedia Foundation (Wikidata)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.wikidata.org/wiki/Wikidata:Database_download",
+  "description": "Every Wikidata item, property and lexeme-free entity as one JSON object per line: multilingual labels, descriptions and aliases, all statements with qualifiers and references, sitelinks to Wikipedia. About 121 million items, of which only a small share is finance-relevant (companies, executives, politicians, regulators, listed securities, places and the identifier statements that join them). Included as the universal entity-linking backbone; the finance subset is wikidata-organizations.",
+  "data_types": [
+    "knowledge graph",
+    "entity reference",
+    "multilingual labels"
+  ],
+  "formats": [
+    "json",
+    "bz2"
+  ],
+  "identifiers": [
+    "Wikidata QID",
+    "LEI",
+    "ISIN",
+    "CIK",
+    "ticker",
+    "OpenCorporates id",
+    "FIGI (P2288)",
+    "thousands of external ids"
+  ],
+  "update_frequency": "weekly full dumps",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "dumps.wikimedia.org allows 2 concurrent connections per IP; the 104 GB file takes many hours.",
+    "endpoints": [
+      "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2",
+      "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.gz",
+      "https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless static file; Range supported so the download resumes. Size and single-stream bz2 decompression are the only cost."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "redistribution": "yes",
+    "notes": "Wikidata main namespace data is CC0; labels and descriptions are also CC0."
+  },
+  "size": {
+    "records_estimate": 1300000,
+    "bytes_estimate": 1100000000000,
+    "tokens_estimate": 5600000000,
+    "kind": "mixed",
+    "method": "Audit rewrite: tokens_estimate now records only the finance share, as AGENT_GUIDE requires for general-purpose sources. Whole dump (kept for reference, not counted): 104,284,183,510 bytes compressed, about 1.1 TB uncompressed at roughly 10.5x, 121M items, 2.34 bytes/token measured, about 470B tokens, of which scholarly articles, taxa, places and astronomy are the bulk. Finance share: about 1.3M organisation items (the union counted in wikidata-organizations) x about 10 KB median full-entity JSON = 13 GB / 2.34 = about 5.6B tokens, low confidence (single bz2 stream, cannot be sampled mid-file; the 26 KB mean of 37 random QIDs is skewed by a few huge items). These items are the same organisations as wikidata-organizations, whose slim records already hold the facts, so unique_fraction is 0 (was 0.02) and the source stays marginal.",
+    "confidence": "low",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "wikidata-organizations"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Wikidata database download documentation (official)",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Database_download",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "File names, JSON dump layout (array with one entity per line)."
+    },
+    {
+      "name": "wikidata-filter / wikibase-dump-filter",
+      "url": "https://github.com/maxlath/wikibase-dump-filter",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Subsetting tool; used in wikidata-organizations."
+    }
+  ],
+  "prior_art_searched": "Wikidata database download docs, wikibase-dump-filter, Wikidata Toolkit.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = entities from the dump prefix (Range request). Full run saves the 104 GB bz2 (resumable). Prefer the .json.bz2 over .gz (158 GB). Process with a streaming parser: do not unzip to disk (about 1.1 TB)."
+  },
+  "edges": [
+    {
+      "to": "wikidata-organizations",
+      "type": "part_of",
+      "note": "The company/organisation subset."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI (P1278)",
+      "note": "LEI statements on companies."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "FIGI (P2288)",
+      "note": "Security FIGIs on instruments."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "Bioguide id (P1157) / QID",
+      "note": "Politicians carry Congress ids."
+    },
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "via": "sitelinks",
+      "note": "Article text for the sitelinked pages."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "QID",
+      "note": "Sanctioned persons and companies link to QIDs."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "QID / ORCID",
+      "note": "Authors, institutions and funders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikidata lexemes dump",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-lexemes.json.bz2",
+      "why": "Small (500 MB); linguistic data, low finance value."
+    },
+    {
+      "name": "Wikidata JSON dump on Hugging Face / Internet Archive mirrors",
+      "url": "https://archive.org/details/wikimediadownloads",
+      "why": "Alternative download hosts if dumps.wikimedia.org is slow."
+    }
+  ]
+}

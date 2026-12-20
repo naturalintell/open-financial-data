@@ -1,0 +1,151 @@
+{
+  "id": "freddie-mac-single-family-loan-level",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "Freddie Mac Single-Family Loan-Level Dataset",
+  "publisher": "Freddie Mac",
+  "homepage": "https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset",
+  "description": "Loan-level origination and monthly performance data for about 56 million Freddie Mac single-family mortgages originated 1999 to mid-2026: credit score, LTV, DTI, rate, channel, property and state at origination, then one row per loan-month with balance, delinquency, modification, zero-balance reason and loss detail. Standard and non-standard (non-fixed or non-30-year) sets; the second major open GSE mortgage performance dataset.",
+  "data_types": [
+    "loan-level",
+    "performance"
+  ],
+  "formats": [
+    "zip",
+    "txt (pipe-delimited)"
+  ],
+  "identifiers": [
+    "loan sequence number",
+    "state",
+    "3-digit ZIP",
+    "MSA"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1999",
+    "end": "2026-06"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "registration",
+    "rate_limit": "Clarity portal; no published limit.",
+    "endpoints": [
+      "https://claritydownload.fmapps.freddiemac.com/CRT/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free registration to Clarity Data Intelligence and acceptance of terms; downloads are manual in a logged-in portal. Fetcher ingests the zips once a person has downloaded them."
+  },
+  "license": {
+    "name": "Freddie Mac Single-Family Loan-Level Dataset additional terms",
+    "url": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/fre_terms_conditions_sflld.pdf",
+    "redistribution": "no",
+    "notes": "Dataset page (read 2026-12): use is free for non-commercial, academic/research and limited use under the Terms and Conditions; commercial redistribution requires a separate licensing agreement with Freddie Mac. Registration and acceptance of terms are required before download. Redistributing the corpus is therefore not allowed."
+  },
+  "size": {
+    "records_estimate": 2200000000,
+    "bytes_estimate": 240000000000,
+    "tokens_estimate": 80000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumption-based, not measured (registration wall): Freddie's page states about 56 million mortgages. Assuming about 40 observed months per loan = about 2.2B loan-month rows at about 100 bytes (about 32 pipe-delimited numeric fields) plus 56M origination rows at about 150 bytes = about 230 GB; at about 3 bytes per token = about 80B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FREDDIE_MAC_LOCAL_DIR"
+    ],
+    "steps": [
+      "Open https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset and click 'Access Historical Data' (Clarity Data Intelligence, https://claritydownload.fmapps.freddiemac.com/CRT/).",
+      "Register a free account with your own details and accept the Terms and Conditions; read the use restrictions first (free for non-commercial, academic and research use; commercial redistribution needs a licensing agreement).",
+      "Sign in, open the SFLLD Data Download page and download the full dataset or the Standard Dataset by year plus the Non-Standard Dataset (zips named historical_data_YYYY.zip or historical_data_YYYYQn.zip). Also download File Headers (zip) from the dataset page: the data files have no header row.",
+      "Put all zips in one folder, for example ~/data/freddie.",
+      "Add FREDDIE_MAC_LOCAL_DIR=~/data/freddie to .env in the repo root.",
+      "Run ./ofd test freddie-mac-single-family-loan-level to verify the first zip is readable."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "invertedv/freddie",
+      "url": "https://github.com/invertedv/freddie",
+      "license": "unknown (not checked)",
+      "used": "consulted",
+      "notes": "Loads the downloaded files into ClickHouse; shows layout handling, not the download."
+    },
+    {
+      "name": "Freddie Mac user guide and file headers",
+      "url": "https://www.freddiemac.com/fmac-resources/research/pdf/user_guide.pdf",
+      "license": "Freddie Mac",
+      "used": "consulted",
+      "notes": "Official layout; headers zip provided on the page."
+    }
+  ],
+  "prior_art_searched": "GitHub for Clarity download scripts (found loaders and a sample-file downloader but no maintained full-download client); Freddie Mac FAQ.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Ingest step: reads zips from FREDDIE_MAC_LOCAL_DIR. Attribute names and positions change at disclosure releases (Release 47, July 2026): use file_headers_*.zip from the page. Not run against live data."
+  },
+  "edges": [
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "note": "Other GSE; comparable fields."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "enterprise loans"
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "purchaser_type / tract"
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state / MSA"
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "note": "Private-label RMBS comparison."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements"
+    },
+    {
+      "to": "freddie-mac-seller-servicer-guide",
+      "type": "reports_on",
+      "via": "",
+      "note": "Loans originated under the Seller/Servicer Guide"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Freddie Mac Primary Mortgage Market Survey (PMMS)",
+      "url": "https://www.freddiemac.com/pmms",
+      "why": "Weekly mortgage rates since 1971; small, keyless."
+    },
+    {
+      "name": "Freddie Mac STACR / CRT deal data",
+      "url": "https://capitalmarkets.freddiemac.com/crt/",
+      "why": "Credit risk transfer reference pools and deal files."
+    },
+    {
+      "name": "Freddie Mac Multifamily loan performance",
+      "url": "https://mf.freddiemac.com/investors/",
+      "why": "Multifamily loan-level disclosure (registration)."
+    },
+    {
+      "name": "Freddie Mac House Price Index",
+      "url": "https://www.freddiemac.com/research/indices/house-price-index",
+      "why": "Monthly state and metro indices."
+    }
+  ]
+}

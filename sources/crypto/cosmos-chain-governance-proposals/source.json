@@ -1,0 +1,147 @@
+{
+  "id": "cosmos-chain-governance-proposals",
+  "name": "Cosmos SDK chain on-chain governance proposals (title, summary, metadata, tally) across ~130 chains",
+  "vertical": "crypto",
+  "publisher": "Cosmos SDK chains (Cosmos Hub, Osmosis, Injective, dYdX, Terra, Akash and others) via cosmos.directory",
+  "jurisdiction": "Global",
+  "homepage": "https://cosmos.directory/",
+  "description": "Every on-chain governance proposal on about 130 Cosmos chains that expose the gov module through the cosmos.directory REST proxy: title, markdown summary, proposer metadata, deposit, voting window, tally and the executable messages. These are the formal parameter, treasury, upgrade and listing decisions of each chain.",
+  "data_types": [
+    "governance proposals"
+  ],
+  "formats": [
+    "json (jsonl output)"
+  ],
+  "identifiers": [
+    "chain name",
+    "proposal id",
+    "denom"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2019-01-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Public proxy; fetcher paces requests",
+    "endpoints": [
+      "https://chains.cosmos.directory/",
+      "https://rest.cosmos.directory/<chain>/cosmos/gov/v1/proposals?pagination.limit=100"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless REST; about 10,500 proposals in about 200 requests. Some chains lack v1 gov and answer on v1beta1 only (handled); pruned nodes may miss early proposals."
+  },
+  "license": {
+    "name": "Public blockchain data; proxy terms of cosmos.directory",
+    "url": "https://cosmos.directory/",
+    "redistribution": "yes",
+    "notes": "On-chain data is public; proposal text is written by proposers."
+  },
+  "size": {
+    "records_estimate": 10480,
+    "bytes_estimate": 60000000,
+    "tokens_estimate": 3800000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "count_total on the gov proposals endpoint of the 230 mainnet chains in cosmos.directory: 132 answer, 10,480 proposals in all (terra 1,839, osmosis 994, injective 662). Prose fields (title, summary, metadata) of 794 proposals from 25 random chains: mean 363 tokens by estimate_text, median 58 (many are short upgrade notices). 10,480 x 363 = 3.8M tokens of prose; the JSON also carries executable messages, which are not counted. Marked mixed because most records are short and half the bytes are messages and tallies.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cosmos.directory",
+      "url": "https://github.com/eco-stake/cosmos-directory",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Chain registry and REST proxy endpoints"
+    },
+    {
+      "name": "Cosmos SDK gov module REST",
+      "url": "https://github.com/cosmos/cosmos-sdk/tree/main/x/gov",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Endpoint and pagination"
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = chains (default 5, newest 100 proposals each; max 8 named chains). Pages every chain with pagination.key, newest first; one jsonl per chain, resumable by file. Run takes a few minutes. A chain whose paging fails midway is not written, so a rerun retries it."
+  },
+  "edges": [
+    {
+      "to": "snapshot-governance",
+      "type": "complements",
+      "via": "protocol name",
+      "note": "Off-chain voting vs on-chain governance for the same ecosystems"
+    },
+    {
+      "to": "chain-improvement-proposals-non-evm",
+      "type": "complements",
+      "via": "chain",
+      "note": "Standards process vs executed governance"
+    },
+    {
+      "to": "crypto-dao-governance-forums",
+      "type": "complements",
+      "via": "chain name",
+      "note": "Cosmos forum threads precede proposals"
+    },
+    {
+      "to": "discourse-dao-forums-longtail",
+      "type": "complements",
+      "via": "chain name",
+      "note": "Forum discussion of proposals"
+    },
+    {
+      "to": "defillama-api",
+      "type": "joins_on",
+      "via": "chain name",
+      "note": "Chain TVL and category"
+    },
+    {
+      "to": "coingecko-api",
+      "type": "joins_on",
+      "via": "denom/symbol",
+      "note": "Token prices for deposits and tallies"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Polkadot OpenGov referenda text (Polkassembly, Subsquare)",
+      "url": "https://polkadot.polkassembly.io/",
+      "why": "Referenda with long descriptions and comments"
+    },
+    {
+      "name": "Tally on-chain Governor proposals (Ethereum L1/L2)",
+      "url": "https://www.tally.xyz/",
+      "why": "Governor Bravo ProposalCreated descriptions; API key needed"
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Prose fields of structured governance records are collected from every chain.",
+    "inputs": [
+      "chain list",
+      "gov proposals JSON"
+    ],
+    "steps": [
+      "./ofd fetch cosmos-chain-governance-proposals",
+      "keep title + summary + metadata as the document text; drop messages"
+    ],
+    "tools": [
+      "Python standard library"
+    ],
+    "compute": "minutes"
+  }
+}

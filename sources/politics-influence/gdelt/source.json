@@ -1,0 +1,179 @@
+{
+  "id": "gdelt",
+  "name": "GDELT 2.0 Events, Mentions and Global Knowledge Graph (every 15 minutes since 2015)",
+  "vertical": "politics-influence",
+  "publisher": "The GDELT Project (Kalev Leetaru)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.gdeltproject.org/data.html",
+  "description": "A machine-coded record of world news: every 15 minutes GDELT publishes new CAMEO-coded events (who did what to whom, where, with tone and Goldstein score), the mentions of each event across articles, and the Global Knowledge Graph with per-article themes, people, organisations, locations, tone, counts and quotes in 65 languages. Used to build political-risk, sanctions, protest and sentiment signals that move markets.",
+  "data_types": [
+    "news events",
+    "article metadata",
+    "themes/entities/tone"
+  ],
+  "formats": [
+    "csv (tab-separated zip)"
+  ],
+  "identifiers": [
+    "GLOBALEVENTID",
+    "GKGRECORDID",
+    "source URL",
+    "CAMEO code",
+    "GKG theme",
+    "FIPS country code"
+  ],
+  "update_frequency": "every 15 minutes",
+  "coverage": {
+    "start": "2015-02-18 (GDELT 2.0); 1979 (GDELT 1.0 daily events)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated for the file bucket. data.gdeltproject.org needs TLS 1.3 (fails on LibreSSL system python); the same bucket is served at storage.googleapis.com/data.gdeltproject.org/ and is what the fetcher uses.",
+    "endpoints": [
+      "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/lastupdate.txt",
+      "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/masterfilelist.txt",
+      "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/{yyyymmddhhmmss}.{export.CSV|mentions.CSV|gkg.csv}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Trivial format (static zips, a complete master file list) but huge: 406,857 slices x 3 files = 1.2M requests and 3.0 TB zipped / about 9.6 TB unzipped. Download throughput, not logic, is the work."
+  },
+  "license": {
+    "name": "Free to use with citation (GDELT terms)",
+    "url": "https://www.gdeltproject.org/about.html#termsofuse",
+    "redistribution": "conditional",
+    "notes": "GDELT is open and free for any use provided GDELT is cited and a link is given; underlying articles remain the publishers' content (only metadata and short quotes are distributed)."
+  },
+  "size": {
+    "records_estimate": 2900000000,
+    "bytes_estimate": 9600000000000,
+    "tokens_estimate": 3740000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "common-crawl-news"
+    ],
+    "method": "Exact sizes from masterfilelist.txt (130 MB, 1,220,571 zips): events 406,857 files = 40.4 GB zipped, mentions 68.4 GB, GKG 2,902 GB. Unzip ratios measured on one slice: events 6.9x, mentions 6.3x, GKG 3.07x -> 279 GB + 430 GB + 8.9 TB = 9.6 TB; divided by 2.57 bytes per token measured by ./ofd test on 1 MB heads of the three file types. About 90% of the bytes are GKG theme-code lists and offsets, which tokenise poorly and are annotations of article text rather than the text itself; unique_fraction 0.5 reflects that the underlying news is catalogued elsewhere.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GDELT 2.0 event/GKG codebooks and masterfilelist (official)",
+      "url": "https://www.gdeltproject.org/data.html",
+      "license": "free with citation",
+      "used": "yes",
+      "notes": "File naming, master list and lastupdate."
+    },
+    {
+      "name": "alex9smith/gdelt-doc-api",
+      "url": "https://github.com/alex9smith/gdelt-doc-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Client for the DOC API (rate-limited, 1 request per 5 s); bulk files are preferred."
+    },
+    {
+      "name": "linwoodc3/gdeltPyR",
+      "url": "https://github.com/linwoodc3/gdeltPyR",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "GPL, so logic was not copied; bulk files need no client."
+    },
+    {
+      "name": "gdelt/gdelt.github.io",
+      "url": "https://github.com/gdelt/gdelt.github.io",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official docs repo."
+    }
+  ],
+  "prior_art_searched": "GitHub (gdelt), GDELT data page, BigQuery public dataset listing (gdelt-bq).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = newest N 15-minute slices (3 zips each, ~4.5 MB). In sample mode the first 1 MB of each zip member is also written to text/*.tsv so ./ofd test can measure tokens. Full run reads masterfilelist.txt from disk and downloads every zip (3 TB, resumable by skipping existing files); plan it as a multi-day job and consider restricting to events+mentions (110 GB) first. GDELT 1.0 daily files (events/ 1979-2015, gkg/ 2013-2015) are not covered. Fetcher uses the GCS mirror because the origin host's TLS 1.3 requirement breaks macOS system python (shared-library note)."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "GKG annotates news articles that also appear in news crawls; GDELT supplies tone and themes for them.",
+      "via": "source URL"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "note": "GKG person and organisation names and CAMEO actors link to sanctioned persons and PEPs.",
+      "via": "name"
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "note": "Sanction events show up as CAMEO 'impose embargo, boycott' events."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "note": "Trade-war and embargo events versus trade flows."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Event tone/intensity versus macro and market series."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "note": "Port disruption and conflict events."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "note": "News coverage of central banks (GKG ECON_CENTRALBANK themes)."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "Political events in news versus legislative votes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GDELT 1.0 daily events and GKG",
+      "url": "http://data.gdeltproject.org/events/index.html",
+      "why": "Daily files 1979-2015, same schema family, 100s of GB."
+    },
+    {
+      "name": "GDELT Translingual (GKG translation) and Visual GKG",
+      "url": "https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime/",
+      "why": "Extra feeds (translation, image tagging, TV, radio)."
+    },
+    {
+      "name": "GDELT DOC 2.0 and GEO 2.0 APIs",
+      "url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+      "why": "Full-text search over 3 months of news; strict rate limit."
+    },
+    {
+      "name": "GDELT Television / Radio Explorer",
+      "url": "https://api.gdeltproject.org/api/v2/summary/summary",
+      "why": "Closed-caption mentions of terms in US TV news."
+    },
+    {
+      "name": "ACLED conflict events",
+      "url": "https://acleddata.com/data-export-tool/",
+      "why": "Curated conflict data, needs registration."
+    },
+    {
+      "name": "ICEWS event data (Harvard Dataverse)",
+      "url": "https://dataverse.harvard.edu/dataverse/icews",
+      "why": "Political event data 1995-present."
+    }
+  ]
+}

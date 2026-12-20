@@ -1,0 +1,146 @@
+{
+  "id": "irs-eo-business-master-file",
+  "name": "IRS Exempt Organizations Business Master File, Pub 78 and revocation list",
+  "vertical": "public-finance",
+  "publisher": "US Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+  "description": "The registry of roughly 1.9 million US tax-exempt organisations: EIN, name, address, IRC subsection, ruling date, foundation type, NTEE activity code, asset and income bands, filing requirement and status; plus Publication 78 (organisations eligible for tax-deductible gifts) and the automatic-revocation list. It is the identifier spine for the nonprofit sector and joins the 990 returns, audits and federal awards by EIN.",
+  "data_types": [
+    "registry",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "txt"
+  ],
+  "identifiers": [
+    "EIN",
+    "NTEE code",
+    "IRC subsection",
+    "Group exemption number"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "snapshot (organisations rule from 1930s onward)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; static files.",
+    "endpoints": [
+      "https://www.irs.gov/pub/irs-soi/eo{1,2,3,4,_xx,_pr}.csv",
+      "https://apps.irs.gov/pub/epostcard/data-download-pub78.zip",
+      "https://apps.irs.gov/pub/epostcard/data-download-revocation.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eight static keyless files totalling about 600 MB uncompressed."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+    "redistribution": "yes",
+    "notes": "Public under IRC 6104. Snapshot only, each month replaces the previous one."
+  },
+  "size": {
+    "records_estimate": 4000000,
+    "bytes_estimate": 598000000,
+    "tokens_estimate": 194000000,
+    "kind": "tabular",
+    "method": "Measured sizes: eo1 49 MB + eo2 128 MB + eo3 168 MB + eo4 0.9 MB + eo_xx 0.4 MB + eo_pr 0.5 MB (decompressed) + Pub78 103 MB + revocation 149 MB (zip member sizes) = 598 MB / 3.08 bytes per token measured by ./ofd test on a 7 MB sample across all eight files.",
+    "confidence": "high",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "irs-form-990"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IRS EO BMF extract page (official)",
+      "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names and record layout."
+    },
+    {
+      "name": "Urban Institute NCCS BMF archive",
+      "url": "https://nccs.urban.org/nccs/datasets/bmf/",
+      "license": "see site",
+      "used": "consulted",
+      "notes": "Monthly historical snapshots of the BMF."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts MB per file (1 is a good sample). Full run downloads all eight files, about 600 MB uncompressed; each run is a new monthly snapshot, so keep dated copies. The 990-N e-postcard file is excluded because it carries personal email addresses."
+  },
+  "edges": [
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Returns filed by each registered organisation."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Single audits of nonprofit recipients."
+    },
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "EIN / UEI",
+      "note": "Federal assistance received."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "note": "Aggregate statistics on the same sector."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "EIN",
+      "note": "Entity registry cross-reference."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "EIN (P1297)",
+      "note": "Wikidata carries IRS EIN for many nonprofits."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS Form 990-N e-postcard data (small organisations)",
+      "url": "https://apps.irs.gov/pub/epostcard/data-download-epostcard.zip",
+      "why": "287 MB of annual notices from tiny nonprofits; includes personal email addresses so kept out of the fetcher."
+    },
+    {
+      "name": "IRS Form 1023 / 1024 applications for exemption",
+      "url": "https://www.irs.gov/charities-non-profits/form-1023-and-1023-ez-approvals",
+      "why": "Application data and determination letters."
+    },
+    {
+      "name": "IRS Tax Exempt Organization Search (TEOS) determination letters",
+      "url": "https://apps.irs.gov/app/eos/",
+      "why": "Per-organisation PDF determination letters; web app with search."
+    },
+    {
+      "name": "IRS Exempt Organization Select Check",
+      "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search",
+      "why": "Same data via search UI."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "stanford-congressional-record-parsed-speeches",
+  "name": "Congressional Record 43rd-114th Congresses: parsed floor speeches with speaker metadata (Stanford, Gentzkow-Shapiro-Taddy)",
+  "vertical": "politics-influence",
+  "publisher": "Stanford Libraries Social Science Data Collection (Matthew Gentzkow, Jesse Shapiro, Matt Taddy), text from HeinOnline",
+  "jurisdiction": "US",
+  "homepage": "https://data.stanford.edu/congress_text",
+  "description": "Every floor speech in the bound Congressional Record from 1873 to 2011 and the daily edition from 1981 to 2017, parsed into one record per speech with the speaker, chamber, date, state, gender and party mapped to members of Congress. It reaches back about 120 years before the govinfo Congressional Record, covering the debates behind banking, tax, securities and trade law from the Gilded Age through the 1990s.",
+  "data_types": [
+    "congressional floor speeches",
+    "speaker metadata"
+  ],
+  "formats": [
+    "txt (pipe-delimited)",
+    "zip"
+  ],
+  "identifiers": [
+    "speech_id (congress number + sequence)",
+    "speakerid (speaker map)",
+    "date",
+    "state and chamber",
+    "party"
+  ],
+  "update_frequency": "static (extends to the 114th Congress, 2017)",
+  "coverage": {
+    "start": "1873",
+    "end": "2017"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; the files are static on stacks.stanford.edu.",
+    "endpoints": [
+      "https://stacks.stanford.edu/file/druid:md374tz9962/hein-bound.zip",
+      "https://stacks.stanford.edu/file/druid:md374tz9962/hein-daily.zip",
+      "https://stacks.stanford.edu/file/druid:md374tz9962/speakermap_stats.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open download, but the two zips are 7.6 GB and 2.8 GB and the zip64 offsets of the first members in hein-bound.zip are wrong by 2**32, so naive Range reads fail; the fetcher corrects the offsets and streams only the speeches, descr and SpeakerMap members. Full run streams about 17 GB of text."
+  },
+  "license": {
+    "name": "Open Data Commons Attribution License (ODC-By) v1.0",
+    "url": "https://data.stanford.edu/congress_text",
+    "redistribution": "yes",
+    "notes": "Free to copy, distribute and adapt with attribution; the underlying text comes from HeinOnline and the dataset page states the ODC-By data-use agreement."
+  },
+  "size": {
+    "records_estimate": 22000000,
+    "bytes_estimate": 17300000000,
+    "tokens_estimate": 620000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.59,
+    "overlaps_with": [
+      "congressional-record"
+    ],
+    "method": "Zip directories: speeches_NNN.txt members total 10.95 GB (hein-bound, 69 congresses 43rd-111th) + 4.14 GB (hein-daily, 97th-114th) = 15.09 GB of speech text; descr_*, SpeakerMap and bigram members (about 2.2 GB descr plus tables) are metadata and are not counted (the earlier 4.4B figure included descr rows at 2.6 bytes per token). Speech text measured at 5.8 bytes per word (OCR prose) = about 4.4 bytes per token -> 3.43B tokens whole. General floor debate, so only the finance share counts: speeches scored with the 40-term finance lexicon on 13 congresses spread 1873-2017 (first 4 MB of each file): byte share 9% (43rd) to 29% (111th), mean about 0.18 -> 3.43B x 0.18 = 620M. unique_fraction 0.59: bound speeches for 1873-1993 (8.96 GB of 15.09 GB) are not in the govinfo Congressional Record (1994+); hein-daily repeats the bound edition (97th-111th) or congressional-record (1994+).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Stanford congress_text dataset page",
+      "url": "https://data.stanford.edu/congress_text",
+      "license": "ODC-By",
+      "used": "yes",
+      "notes": "File names and layout from the page and the zip directories."
+    },
+    {
+      "name": "Gentzkow, Shapiro and Taddy (2019), Measuring Group Differences in High-Dimensional Choices, Econometrica",
+      "url": "https://data.stanford.edu/congress_text",
+      "license": "ODC-By",
+      "used": "consulted",
+      "notes": "Paper that built the dataset; a later check could not find a public replication-code repo at the previously listed github.com/gentzkow/congress-text (404), so that entry was removed."
+    }
+  ],
+  "prior_art_searched": "Stanford data page, GitHub gentzkow, Harvard Dataverse.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = MB cap per member for the 111th and 43rd bound congress speeches and descr files. Full run: streams 69 + 18 congresses of speeches, descr and SpeakerMap members from the remote zips (about 17 GB), resumable per member file."
+  },
+  "edges": [
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "note": "Same floor debate for 1994 onward; this source adds 1873 to 1993 and a speaker map.",
+      "via": "date, chamber, speaker"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Speaker map links speakers to members of Congress.",
+      "via": "speaker name, state, bioguide id"
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "Roll-call behaviour for the speakers.",
+      "via": "congress number, member"
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Committee hearings that sit beside floor speeches."
+    },
+    {
+      "to": "house-clerk-roll-call-votes",
+      "type": "complements",
+      "note": "Votes taken after the debates.",
+      "via": "date, bill"
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "note": "Bills debated in the speeches.",
+      "via": "bill discussed"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Campaign money next to what members said on the floor.",
+      "via": "member -> candidate"
+    },
+    {
+      "to": "congress-gov-api",
+      "type": "complements",
+      "via": "congress number, bill number",
+      "note": "Bill metadata and sponsors for the debates."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "member, congress",
+      "note": "Donor-based ideology scores for the speakers."
+    },
+    {
+      "to": "legislative-effectiveness-scores",
+      "type": "complements",
+      "via": "member, congress",
+      "note": "Member-level effectiveness scores for speakers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Congressional Record bound edition 1873-1993 on govinfo",
+      "url": "https://www.govinfo.gov/app/collection/crecb",
+      "why": "Official scans of the bound edition for the same years, for cross-checking text quality."
+    },
+    {
+      "name": "Stanford DIME database",
+      "url": "https://data.stanford.edu/dime",
+      "why": "Campaign contributions and ideology, already catalogued as stanford-dime-ideology-money."
+    }
+  ]
+}

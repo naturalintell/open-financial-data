@@ -1,0 +1,121 @@
+{
+  "id": "israel-companies-registry",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "TASE MAYA disclosure system",
+      "url": "https://maya.tase.co.il/",
+      "why": "Tel Aviv issuer filings; JS and anti-bot, probably blocked."
+    },
+    {
+      "name": "Israel Securities Authority Magna",
+      "url": "https://www.magna.isa.gov.il/",
+      "why": "Statutory filing system for public companies and funds."
+    },
+    {
+      "name": "Bank of Israel statistical database",
+      "url": "https://www.boi.org.il/en/economic-roles/statistics/",
+      "why": "Macro and banking series."
+    },
+    {
+      "name": "Israel government procurement/contracts data",
+      "url": "https://data.gov.il/",
+      "why": "Public contracts to join on company number."
+    }
+  ],
+  "name": "Israel Corporations Authority: register of companies",
+  "publisher": "Israel Corporations Authority (Ministry of Justice), via data.gov.il",
+  "jurisdiction": "IL",
+  "homepage": "https://data.gov.il/dataset/ica_companies",
+  "description": "Complete register of Israeli companies: company number, Hebrew and English name, type (private, public, foreign, public benefit), status (registered, dissolved), stated purpose, incorporation date, address and violating-company flag. About 735k records (checked 2026-12-11); the base entity table for joining Tel Aviv Stock Exchange issuers (whose filings are on the protected MAYA system).",
+  "data_types": [
+    "entity master",
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "Israeli company number (ח.פ.)",
+    "company name"
+  ],
+  "update_frequency": "weekly to monthly",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "CKAN datastore API; static CSV download.",
+    "endpoints": [
+      "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&limit=32000&offset=N"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN datastore, 32,000 records per request, ~23 requests for the full register. The static CSV link on e.data.gov.il returns HTTP 403 to non-browser clients, so it is not used."
+  },
+  "license": {
+    "name": "Other (Open) per data.gov.il package metadata",
+    "url": "https://data.gov.il/dataset/ica_companies",
+    "redistribution": "unknown",
+    "notes": "CKAN package metadata says licence 'Other (Open)' (license_id other-open); no specific licence text is published on the dataset page, so reuse terms beyond that are unconfirmed with the Corporations Authority."
+  },
+  "size": {
+    "records_estimate": 735009,
+    "bytes_estimate": 256308175,
+    "tokens_estimate": 83000000,
+    "kind": "tabular",
+    "method": "CKAN datastore total = 735,009 records on 2026-12-11 (the earlier 3.67M figure was wrong: it does not match the 256 MB CSV, which at ~350 bytes/row implies ~735k rows, and offsets past 735k return nothing). CSV resource is 256,308,175 bytes; 3.09 bytes/token measured by ./ofd test => ~83M tokens (CSV-equivalent; the JSON-lines the fetcher stores are larger because of repeated keys).",
+    "confidence": "medium",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "data.gov.il CKAN API",
+      "url": "https://data.gov.il/api/3/action/help_show?name=datastore_search",
+      "license": "open",
+      "used": "yes",
+      "notes": "Official datastore_search for sampling and static CSV for full."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "Sample mode: N = records (sample 500). Full run pages datastore_search 32,000 at a time sorted by _id into JSON-lines chunks, resumable. Later fix: the original full mode used the static CSV URL, which answers 403, and was never exercised by the test; it now uses the same paged API as the sample. UTF-8 Hebrew."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "LEI records for Israeli entities."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Registry mirror."
+    },
+    {
+      "to": "sec-foreign-private-issuer-filings",
+      "type": "complements",
+      "via": "",
+      "note": "Israeli ADR issuers file 20-F/6-K."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "",
+      "note": "Peer registry."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

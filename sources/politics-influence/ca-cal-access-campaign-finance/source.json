@@ -1,0 +1,166 @@
+{
+  "id": "ca-cal-access-campaign-finance",
+  "name": "California CAL-ACCESS campaign finance and lobbying raw database export",
+  "vertical": "politics-influence",
+  "publisher": "California Secretary of State",
+  "jurisdiction": "US-CA",
+  "homepage": "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity",
+  "description": "The full CAL-ACCESS system dumped daily as about 100 tab-separated tables: itemised contributions received (RCPT_CD, 3.9 GB), expenditures (EXPN_CD, 3.2 GB), late contributions and independent expenditures (S497_CD), loans, debts, summary pages, filer and committee names, filings log, and lobbying registration, employer and payment tables. It is the most complete state-level political money dataset in the US and the primary state-level counterpart to the FEC files.",
+  "data_types": [
+    "political contributions",
+    "expenditures",
+    "lobbying payments",
+    "entity identifiers",
+    "tabular"
+  ],
+  "formats": [
+    "tsv (in zip)",
+    "pdf (documentation)"
+  ],
+  "identifiers": [
+    "Filer ID",
+    "Filing ID",
+    "Committee ID",
+    "Contributor name/employer/occupation",
+    "Transaction ID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; Incapsula-protected CDN, plain GETs work.",
+    "endpoints": [
+      "https://campaignfinance.cdn.sos.ca.gov/dbwebexport.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 1.6 GB zip; the sample reads table heads out of the zip by Range request. Needs unzip and TSV handling, but no auth."
+  },
+  "license": {
+    "name": "California public record (Political Reform Act terms)",
+    "url": "https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity",
+    "redistribution": "conditional",
+    "notes": "California law restricts using names and addresses from campaign disclosure for solicitation or commercial purposes; read the SoS terms before redistributing or building products on individual-level rows."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 10662219441,
+    "tokens_estimate": 2428751581,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directory (read over HTTP Range) lists 10,662,219,441 bytes of .TSV across the DATA tables (1,611,462,978 compressed). Sample of the first 2 MB of RCPT_CD and FILERNAME_CD measured 4.39 bytes/token (rows are very sparse tab-separated). 10.66 GB / 4.39 = 2.43B tokens. Row count is a rough figure from RCPT_CD (3.89 GB at about 400 bytes/row = 10M) plus EXPN_CD and the other tables.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "california-civic-data-coalition/django-calaccess-raw-data",
+      "url": "https://github.com/palewire/django-calaccess-raw-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents every CAL-ACCESS table and column and the download/parse workflow of dbwebexport.zip; table docs are worth reading before parsing."
+    },
+    {
+      "name": "California Civic Data Coalition documentation",
+      "url": "https://calaccess.californiacivicdata.org/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "Field meanings, form types and known data quirks."
+    }
+  ],
+  "prior_art_searched": "GitHub (California Civic Data Coalition, MapLight, Open Elections), SoS developer page.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit is MB split across the heads of RCPT_CD.TSV and FILERNAME_CD.TSV read from the remote zip. Full run downloads the 1.6 GB zip (resumable); the server refreshes it daily."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "Committee / contributor name, employer",
+      "note": "Federal counterpart: same donors give at both levels."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "Client / lobbying firm name",
+      "note": "Federal lobbying; CAL-ACCESS also holds state lobbyist registrations and payments."
+    },
+    {
+      "to": "opensecrets-bulk-data",
+      "type": "complements",
+      "via": "Donor / committee name",
+      "note": "Federal money-in-politics aggregates keyed to the same donors."
+    },
+    {
+      "to": "wa-pdc-campaign-contributions",
+      "type": "complements",
+      "via": "Contribution records",
+      "note": "Another state's contribution and expenditure files."
+    },
+    {
+      "to": "hawaii-campaign-finance",
+      "type": "complements",
+      "via": "Contribution records",
+      "note": "Another state's contribution and expenditure files."
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "complements",
+      "via": "Lobbyist / client",
+      "note": "New York state lobbying disclosures."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "Contributor employer / entity name",
+      "note": "Resolve donor companies to state business registers by name."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "influences",
+      "via": "Contributor employer name",
+      "note": "Corporate and executive giving linked by employer name to public companies."
+    },
+    {
+      "to": "irs-form-8871-8872-political-organizations",
+      "type": "complements",
+      "via": "Committee / organisation name",
+      "note": "Federal 527 political organisations."
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "complements",
+      "via": "Lobbyist / client",
+      "note": "Texas state lobbying and ethics filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Texas Ethics Commission campaign finance bulk CSV",
+      "url": "https://www.ethics.state.tx.us/search/cf/",
+      "why": "Large state contribution and expenditure files; the old direct zip URL now redirects, so the current download path needs finding."
+    },
+    {
+      "name": "California FPPC Form 700 statements of economic interests",
+      "url": "https://form700.fppc.ca.gov/",
+      "why": "Officials' investments and income; per-filing PDFs and a search interface."
+    },
+    {
+      "name": "California ballot measure and candidate results (SoS Statement of Vote)",
+      "url": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results",
+      "why": "Outcomes to join with the money."
+    }
+  ]
+}

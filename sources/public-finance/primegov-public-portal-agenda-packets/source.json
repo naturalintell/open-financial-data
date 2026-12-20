@@ -1,0 +1,155 @@
+{
+  "id": "primegov-public-portal-agenda-packets",
+  "name": "PrimeGov public portals: agendas, full agenda packets, minutes and journals (Palo Alto, San Mateo, Los Angeles and others)",
+  "vertical": "public-finance",
+  "publisher": "CivicPlus PrimeGov; documents published by each city clerk",
+  "jurisdiction": "US",
+  "homepage": "https://www.primegov.com/",
+  "description": "Meeting archives of cities that publish through PrimeGov. Each meeting lists compiled PDFs: the agenda, the full agenda packet (staff reports, fiscal impact analyses, contracts, ordinances, budget presentations), minutes and, for Los Angeles, the Council Journal and motions. Packets are the richest text, because they carry the staff reasoning behind rate, budget and bond decisions.",
+  "data_types": [
+    "agenda packets",
+    "staff reports",
+    "meeting minutes",
+    "city council journal"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "PrimeGov client name",
+    "meeting id",
+    "templateId",
+    "meeting date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015 (varies by client)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; the 0.2 s per-host throttle applies. Packets run up to 100 MB.",
+    "endpoints": [
+      "https://{client}.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=YYYY",
+      "https://{client}.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings",
+      "https://{client}.primegov.com/Public/CompiledDocument?meetingTemplateId={templateId}&compileOutputType=1"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless JSON API, but one request per PDF, packets of tens of megabytes, per-client enumeration (the client list is not published) and pdftotext parsing. Some packets are scans with no text layer."
+  },
+  "license": {
+    "name": "US local government public records (no licence statement)",
+    "url": "https://www.primegov.com/",
+    "redistribution": "unknown",
+    "notes": "Public records published by cities; no licence stated."
+  },
+  "size": {
+    "records_estimate": 23000,
+    "bytes_estimate": 30000000000,
+    "tokens_estimate": 2000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count (2023 archive lists): Palo Alto 237 meetings and 669 PDFs, San Mateo 186 meetings and 380 PDFs, Los Angeles 766 meetings and 1,017 PDFs; only these three clients verified, from six slugs probed (three answered). pdftotext on 10 random PDFs per client: Palo Alto mean 14.8k words per document (packets 13k to 52k words, minutes 0.1k to 28k), San Mateo 6k, Los Angeles 4.3k. Tokens for the three verified clients over 2015-2026: 3 x 11 years x about 5.5M words a year = 180M words = about 250M tokens. The number of PrimeGov portals is not enumerated (assumed to be in the hundreds), so the whole platform could be several times larger. Financial share: 100-word windows with at least 3 finance terms held 0.8 percent of 25.9k words in the Palo Alto sample, so 250M x 0.8 percent = about 2M tokens recorded. Low confidence. Re-check: the 2023 Palo Alto archive lists 617 non-cancellation PDFs (178 packets, 168 agendas, 153 summary minutes, 107 action minutes), so 2,066 PDFs a year across the three clients x 11 years is about 23k documents, not the 60k first recorded. Content-Length of 25 random Palo Alto documents: packets 3 to 12 MB (mean about 7.5 MB, so about 1.3 GB a year), agendas 0.8 to 1.4 MB, minutes 0.1 to 0.6 MB; with Los Angeles and San Mateo the full set is about 30 GB, not 8 GB. A downloaded 17.5 MB Palo Alto packet had 77 pages and 14.7k words, and 6 percent of its 100-word windows pass the 3-hit finance rule, so the 0.8 percent used above (agendas and minutes) is a floor for packets; the 2M recorded is deliberately conservative.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PrimeGov public portal JSON API (read from the portal's own network calls)",
+      "url": "https://lacity.primegov.com/public/portal",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "ListArchivedMeetings and CompiledDocument endpoints tested live on three portals."
+    }
+  ],
+  "prior_art_searched": "Searched GitHub and the web for PrimeGov scrapers; found no maintained package, so the endpoints come from the portal's own network calls (not independently confirmed in a third-party repo).",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = PDF documents (agenda, packet, minutes, journal) from Palo Alto 2023; PDFs over 3 MB are skipped in sample mode only. Full run loops CLIENTS and years 2015 to now and downloads every compileOutputType 1 document up to 40 MB, resumably. Add clients by testing <name>.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2023. A document that fails is logged and skipped, one over 150 MB is skipped rather than kept cut off. The sample skips packets over 3 MB (so it holds agendas and minutes only); a packet was separately downloaded and read in a later check."
+  },
+  "edges": [
+    {
+      "to": "legistar-event-agendas-and-minutes",
+      "type": "complements",
+      "via": "none (other portal vendor)",
+      "note": "Same document types for Legistar cities."
+    },
+    {
+      "to": "legistar-municipal-legislation",
+      "type": "complements",
+      "via": "none (other portal vendor)",
+      "note": "Staff-report attachments for Legistar cities."
+    },
+    {
+      "to": "localview-public-meeting-transcripts",
+      "type": "joins_on",
+      "via": "city and meeting date (videoUrl)",
+      "note": "Transcripts of the meetings whose packets are here."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "influences",
+      "via": "issuer name",
+      "note": "Bond resolutions in packets precede EMMA disclosures."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "reports_on",
+      "via": "government name and state",
+      "note": "Budgets in packets."
+    },
+    {
+      "to": "archive-org-government-acfr-and-audited-reports",
+      "type": "complements",
+      "via": "government name",
+      "note": "Annual reports of the same governments."
+    },
+    {
+      "to": "fac-single-audit-report-pdfs",
+      "type": "complements",
+      "via": "government name and state",
+      "note": "Audit findings of the same local governments; staff reports in packets cite them."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CivicClerk (CivicPlus) public portals, OData API at <client>.api.civicclerk.com",
+      "url": "https://www.civicplus.com/civicclerk/",
+      "why": "Same documents for another vendor; endpoint shape not verified (the slug probed returned nothing)."
+    },
+    {
+      "name": "BoardDocs, Swagit, Granicus MediaManager, Municode Meetings, eSCRIBE, IQM2 portals",
+      "url": "https://www.boarddocs.com/",
+      "why": "More vendors holding agenda packets; HTML per-meeting scraping, no keyless JSON API verified."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Compiled agenda-packet, minutes and journal PDFs listed by each PrimeGov portal's archive are downloaded and converted to text with pdftotext.",
+    "inputs": [
+      "meetings_YYYY.json per client (documentList with templateId, templateName, compileOutputType)",
+      "PDFs from /Public/CompiledDocument"
+    ],
+    "steps": [
+      "./ofd fetch primegov-public-portal-agenda-packets (full run) writes <client>/meetings_<year>.json and PDFs",
+      "for f in <client>/*.pdf; do pdftotext -layout \"$f\" \"${f%.pdf}.txt\"; done",
+      "drop notices of cancellation and files with no text layer (scanned packets would need OCR, e.g. ocrmypdf, MPL-2.0)",
+      "finance filter on windows with budget, tax, bond, rate, contract terms"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, separate binary)",
+      "ocrmypdf (MPL-2.0) for scanned packets, optional"
+    ],
+    "compute": "About 1 request per document (60k to 600k) and a few CPU-hours of pdftotext."
+  }
+}

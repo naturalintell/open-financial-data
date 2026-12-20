@@ -1,0 +1,156 @@
+{
+  "id": "us-bankruptcy-claims-registers",
+  "name": "Chapter 11 claims-agent case sites: claims registers, schedules of assets and liabilities, dockets (Kroll, Epiq, Stretto, Omni, Verita, Donlin Recano, Bankruptcy Management Solutions)",
+  "vertical": "enforcement-legal",
+  "publisher": "Claims and noticing agents appointed in US Chapter 11 cases",
+  "jurisdiction": "US",
+  "homepage": "https://restructuring.ra.kroll.com/",
+  "description": "Each large Chapter 11 case has a public website run by the court-appointed claims agent: full docket (first-day motions, DIP financing orders, disclosure statements, plans), the claims register (claimant, amount, priority, secured or unsecured), the schedules of assets and liabilities and statements of financial affairs, and creditor notices. These are the richest free record of how a company fails: who is owed what, against which collateral, and how value is split.",
+  "data_types": [
+    "claims registers",
+    "dockets",
+    "schedules"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "case number",
+    "claim number",
+    "debtor name",
+    "court"
+  ],
+  "update_frequency": "per case, live",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "n/a",
+    "endpoints": [
+      "https://restructuring.ra.kroll.com/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Checked 2026-12: restructuring.ra.kroll.com and dm.epiq11.com return HTTP 403; cases.stretto.com returns a JavaScript shell. Re-check 2026-12: Omni and Kroll return 403, Epiq returns a redirect to a JS app, Stretto serves a JavaScript shell; no keyless bulk route found."
+  },
+  "license": {
+    "name": "Court records via agent sites (terms vary)",
+    "url": "https://restructuring.ra.kroll.com/",
+    "redistribution": "unknown",
+    "notes": "Court filings are public records, but each agent site has its own terms; redistribution of compiled registers is not licensed."
+  },
+  "size": {
+    "records_estimate": 30000000,
+    "bytes_estimate": 40000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed, not measured (source is blocked): About 400 large cases a year x 25 years x (about 2M tokens of docket PDFs and registers) is far larger; counted conservatively as 3,000 cases x 1M tokens = 3B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Agent case sites (Kroll, Epiq, Stretto, Omni, Verita)",
+      "url": "https://restructuring.ra.kroll.com/",
+      "license": "site terms",
+      "used": "no",
+      "notes": "Blocked or JS-only; no maintained open crawler found."
+    }
+  ],
+  "prior_art_searched": "Kroll, Epiq, Stretto sites; GitHub/PyPI search for claims-agent scrapers (none maintained).",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Per-case: a human can download the claims register Excel and schedules PDFs from each case site, or pull the same docket documents through PACER/RECAP (courtlistener-recap-archive). A future crawler needs case lists (from the 8-K Item 1.03 and bankruptcy-court first-day filings) and a headless browser.",
+    "declared": "blocked",
+    "blocked_reason": "There are about ten agents with ten different site designs and no common API or bulk export; Kroll (restructuring.ra.kroll.com) and Epiq (dm.epiq11.com) return HTTP 403 to a declared client, Stretto serves a JavaScript app, and claims registers are per-case downloads or paged JavaScript tables. Terms generally restrict automated access. Needs a per-case, per-agent crawler with a browser."
+  },
+  "edges": [
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "case number, court",
+      "note": "RECAP holds the same docket entries and filings for cases a user has purchased; claims sites hold the rest."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "joins_on",
+      "via": "case number, district",
+      "note": "IDB gives the case-level metadata for the same filings."
+    },
+    {
+      "to": "us-courts-bankruptcy-statistics",
+      "type": "complements",
+      "via": "district, chapter",
+      "note": "Aggregate filing counts; claims sites are the largest cases within them."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "Item 1.03, CIK",
+      "note": "The 8-K announces the filing; the claims site hosts the case documents."
+    },
+    {
+      "to": "ucc-filings",
+      "type": "complements",
+      "via": "debtor name",
+      "note": "Secured claims match UCC financing statements."
+    },
+    {
+      "to": "pacer-bankruptcy-dockets",
+      "type": "complements",
+      "via": "case number",
+      "note": "Official docket behind the agent's mirror."
+    },
+    {
+      "to": "sec-form-15-deregistrations",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Deregistration frequently follows a plan effective date."
+    },
+    {
+      "to": "sec-form-25-delistings",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Delisting often follows the petition within days."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "debtor name",
+      "note": "UK analogue: insolvency notices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UCLA-LoPucki Bankruptcy Research Database",
+      "url": "https://lopucki.law.ucla.edu/",
+      "why": "Curated list of large public-company Chapter 11 cases with case numbers; request-only."
+    },
+    {
+      "name": "Stretto, Omni Agent Solutions, Verita (KCC), Donlin Recano, BMC case lists",
+      "url": "https://cases.stretto.com/",
+      "why": "Agent case directories; the entry point for a per-case crawler."
+    },
+    {
+      "name": "Bankruptcy Data / BankruptcyData.com",
+      "url": "https://www.bankruptcydata.com/",
+      "why": "Paid public-company bankruptcy database."
+    },
+    {
+      "name": "Delaware, S.D. Texas, S.D.N.Y. bankruptcy court first-day declarations",
+      "url": "https://www.deb.uscourts.gov/",
+      "why": "Narrative first-day declarations explain each failure; on PACER."
+    }
+  ]
+}

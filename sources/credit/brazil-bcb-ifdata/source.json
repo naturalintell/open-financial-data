@@ -1,0 +1,153 @@
+{
+  "id": "brazil-bcb-ifdata",
+  "name": "Banco Central do Brasil IF.data: quarterly financial statements and credit portfolio of every supervised institution",
+  "vertical": "credit",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://www3.bcb.gov.br/ifdata/",
+  "description": "IF.data publishes quarterly reports (since 2000) for each Brazilian prudential conglomerate, financial conglomerate and individual institution: summary, balance sheet, income statement, capital and Basel indicators, segmentation and the active credit portfolio by indexer, risk level, region, client counts, individual-borrower product and maturity, corporate borrower sector (CNAE), product and size, plus FX activity. One record is institution x report x account x quarter. It is the institution-level bank dataset for Brazil, keyed by CNPJ.",
+  "data_types": [
+    "bank financial statements",
+    "credit portfolio breakdowns"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "CodInst (CNPJ8 or conglomerate code)",
+    "Conta",
+    "NumeroRelatorio"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2000-Q1",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Not documented.",
+    "endpoints": [
+      "https://olinda.bcb.gov.br/olinda/servico/IFDATA/versao/v1/odata/ListaDeRelatorio()",
+      "https://olinda.bcb.gov.br/olinda/servico/IFDATA/versao/v1/odata/IfDataCadastro(AnoMes=@AnoMes)",
+      "https://olinda.bcb.gov.br/olinda/servico/IFDATA/versao/v1/odata/IfDataValores(AnoMes=@AnoMes,TipoInstituicao=@TipoInstituicao,Relatorio=@Relatorio)",
+      "https://olinda.bcb.gov.br/olinda/servico/IFDATA/versao/v1/documentacao"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Documented keyless OData service with 3 institution types x 16 reports per quarter (about 3,900 requests for the full history). At the time of testing (December 2026) the two data functions returned HTTP 500 'Erro desconhecido' for every quarter while ListaDeRelatorio() and $metadata worked; the fetcher is written to the documented API but could not be proven live. Rated 2 for the documented service when it works; currently unusable."
+  },
+  "license": {
+    "name": "ODC Open Database License (ODbL), as declared on the BCB open data portal",
+    "url": "https://dadosabertos.bcb.gov.br/dataset/ifdata---dados-selecionados-de-instituies-financeiras",
+    "redistribution": "conditional",
+    "notes": "The BCB open data (CKAN) record for this dataset declares license_id odc-odbl: attribution to Banco Central do Brasil and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 30000000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 800000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured because the data endpoints failed. Assumption: about 100 quarters x 3 institution types x 16 reports x about 6,000 rows (about 1,500 institutions x 4-5 accounts per report on average) = about 30M rows of about 100 bytes (CSV) = 3 GB / 3.7 bytes per token = 0.8B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "python-bcb IFDATA module",
+      "url": "https://wilsonfreitas.github.io/python-bcb/ifdata.html",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Parameter conventions (AnoMes, TipoInstituicao 1|2|3, Relatorio as string)."
+    },
+    {
+      "name": "enzoomoreira/ifdata-bcb",
+      "url": "https://github.com/enzoomoreira/ifdata-bcb",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Downloads IFDATA as CSV via $format=text/csv with parameter aliases; documentation read, code not copied."
+    }
+  ],
+  "prior_art_searched": "BCB Olinda documentation, python-bcb docs, GitHub (ifdata-bcb), dadosabertos.bcb.gov.br.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "UNPROVEN: the two data functions (IfDataCadastro, IfDataValores) returned HTTP 500 'Erro desconhecido' on 2026-12-11/12 for every AnoMes tried (2018-2026), with both $format=json and text/csv and both inline and @alias parameter styles, while ListaDeRelatorio() and $metadata worked. The IF.data web app's own REST backend (www3.bcb.gov.br/ifdata/rest/arquivos) also returned 'Erro interno', so this looks like an upstream outage rather than a client bug. The fetcher now fails after three consecutive quarters error out instead of hanging. Retry later. limit = number of report files. Full run: AnoMes 200003..latest x TipoInstituicao 1,2,3 x reports 1-16, CSV per combination, resumable. Combinations may be empty."
+  },
+  "edges": [
+    {
+      "to": "brazil-bcb-interest-rates-by-institution",
+      "type": "joins_on",
+      "via": "cnpj8",
+      "note": "Interest rates charged by the same institutions."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "institution",
+      "note": "SCR credit statistics by modality; IF.data gives the institution view."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Listed Brazilian banks file with CVM and appear here."
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "implements",
+      "via": "Basel capital ratios",
+      "note": "Capital indicators in IF.data follow the Basel framework as implemented in Brazil."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "bank financial statements",
+      "note": "US counterpart: quarterly bank balance sheets."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "bank financial statements",
+      "note": "Euro-area bank-level equivalent."
+    },
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "influences",
+      "via": "Selic",
+      "note": "Policy rate effect on bank margins and credit."
+    },
+    {
+      "to": "bcb-payment-means-and-spi-statistics",
+      "type": "complements",
+      "via": "institution",
+      "note": "Card and payment activity of the same supervised institutions."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "cnpj8 (first eight digits of CNPJ)",
+      "note": "IF.data institution codes are CNPJ roots that join the Receita company register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Estban (balances by bank and municipality)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/estban",
+      "why": "Monthly municipal bank balances."
+    },
+    {
+      "name": "BCB Relatorio de Estabilidade Financeira",
+      "url": "https://www.bcb.gov.br/publicacoes/ref",
+      "why": "Semi-annual stability report (text)."
+    }
+  ]
+}

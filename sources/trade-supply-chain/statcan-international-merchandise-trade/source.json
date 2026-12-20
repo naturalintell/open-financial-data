@@ -1,0 +1,168 @@
+{
+  "id": "statcan-international-merchandise-trade",
+  "name": "Statistics Canada international merchandise trade cubes (CIMT)",
+  "vertical": "trade-supply-chain",
+  "publisher": "Statistics Canada",
+  "jurisdiction": "CA",
+  "homepage": "https://www150.statcan.gc.ca/n1/en/subjects/international_trade/merchandise_trade",
+  "description": "Canada's customs-based merchandise trade in long-format cubes: imports and exports by HS commodity, principal trading partner, country, province, mode of transport, free trade agreement, industry and exporter or importer characteristics, monthly back to 1988, plus services trade. Statistics Canada compiles them from CBSA customs records and the US import data for Canadian exports, so they are the primary Canadian trade source.",
+  "data_types": [
+    "trade flows",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "StatCan product id (PID)",
+    "vector id",
+    "HS section/chapter",
+    "NAPCS",
+    "DGUID geography",
+    "country name"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1988-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; WDS asks for reasonable use",
+    "endpoints": [
+      "https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/{productId}/en",
+      "https://www150.statcan.gc.ca/n1/tbl/csv/{productId}-eng.zip",
+      "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless full-table CSV zips via a one-line WDS call; the large cubes are 0.2-2 GB zipped."
+  },
+  "license": {
+    "name": "Statistics Canada Open Licence",
+    "url": "https://www.statcan.gc.ca/en/reference/licence",
+    "redistribution": "yes",
+    "notes": "Free use, adaptation and redistribution with attribution; the licence is similar to OGL."
+  },
+  "size": {
+    "records_estimate": 290000000,
+    "bytes_estimate": 65800000000,
+    "tokens_estimate": 23000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "statcan-tables",
+      "un-comtrade"
+    ],
+    "method": "Sum of uncompressed CSV sizes read from the remote zip directories of the 14 curated cubes: 65.8 GB (12100182 26.2 GB, 12100176 22.7 GB, 12100178 7.8 GB, 12100099 3.7 GB, 12100177 2.9 GB, 12100174 1.2 GB, others <1 GB). Bytes per token 2.83 measured on 300 sample rows. Cubes are different cross-tabulations of the same customs data and overlap each other and Comtrade, so 40% is counted as unique. Audit: these tables sit inside statcan-tables, which carries the tokens, so this source counts zero.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Statistics Canada Web Data Service user guide (official)",
+      "url": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+      "license": "Statistics Canada Open Licence",
+      "used": "yes",
+      "notes": "getFullTableDownloadCSV and getAllCubesListLite."
+    },
+    {
+      "name": "stats_can (PyPI)",
+      "url": "https://github.com/ianepreston/stats_can",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "GPL; wraps the same WDS calls."
+    },
+    {
+      "name": "cansim (R)",
+      "url": "https://github.com/mountainMath/cansim",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the full-table download route and table id handling."
+    }
+  ],
+  "prior_art_searched": "StatCan WDS docs, PyPI stats_can, CRAN cansim, GitHub search for getFullTableDownloadCSV",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = data rows per table for the first 3 cubes, read from the remote zips by Range; MetaData.csv files are saved whole. Full run downloads 14 cubes (~4.3 GB zipped (65.8 GB of CSV, all 14 cube sizes verified from the remote zip directories)), resumable. Product ids are hard-coded; cubes get replaced (see the cube-list endpoint) so re-check them if a download fails."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS, country",
+      "note": "Canada's declarations to the UN."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "HS6",
+      "note": "Mirror of US-Canada flows; Canadian exports to the US are measured using US import data."
+    },
+    {
+      "to": "canada-sedar-plus",
+      "type": "complements",
+      "via": "sector",
+      "note": "Listed Canadian exporters and miners."
+    },
+    {
+      "to": "bank-of-canada-valet-yields",
+      "type": "complements",
+      "via": "macro context",
+      "note": "Canadian macro and rates."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Value-added view of Canadian trade."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "HS6, country"
+    },
+    {
+      "to": "canada-federal-corporations",
+      "type": "complements",
+      "via": "importer / exporter",
+      "note": "Corporate registry for the firms behind trade by enterprise characteristics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Canadian International Merchandise Trade database by HS6 and country (open.canada.ca CIMT)",
+      "url": "https://open.canada.ca/data/en/dataset/b01aee7b-3d42-4a2d-9a5d-e9b2bc6bb6e8",
+      "why": "Commodity-level HS6 by country files, finer than the published cubes."
+    },
+    {
+      "name": "CBSA Customs Tariff and Memoranda D",
+      "url": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/menu-eng.html",
+      "why": "Canadian tariff schedule (HS8 duty rates) and customs rulings text."
+    },
+    {
+      "name": "Canadian International Trade Tribunal decisions (dumping, safeguard)",
+      "url": "https://www.citt-tcce.gc.ca/en/trade-remedies",
+      "why": "Trade remedy decisions text."
+    },
+    {
+      "name": "Global Affairs Canada free trade agreement texts and Trade Commissioner reports",
+      "url": "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/index.aspx",
+      "why": "Treaty text and tariff elimination schedules."
+    },
+    {
+      "name": "Statistics Canada trade-by-enterprise-characteristics tables (12-10-0091 to -0160)",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/65-546-X",
+      "why": "Exporter and importer characteristics; already partly included in the cube list."
+    }
+  ]
+}

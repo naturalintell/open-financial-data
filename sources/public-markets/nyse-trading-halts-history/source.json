@@ -1,0 +1,166 @@
+{
+  "id": "nyse-trading-halts-history",
+  "name": "NYSE Group trading halts and resumptions (historical, all venues, Dec 2019 to present)",
+  "vertical": "public-markets",
+  "publisher": "New York Stock Exchange (Intercontinental Exchange)",
+  "jurisdiction": "US",
+  "homepage": "https://www.nyse.com/trade-halts",
+  "description": "One record per trading halt on NYSE, NYSE American, NYSE Arca and Nasdaq-listed names as disseminated by the NYSE trade-halts page: halt date and time, symbol, issuer name, listing exchange, reason (News Pending, News Dissemination, LULD Pause, Regulatory Concern, Corporate Action, Additional Information Requested) and resume date/time. It timestamps the market-structure side of an event: the halt that follows an 8-K, a regulatory notice or an LULD limit breach, and the exact moment trading resumed.",
+  "data_types": [
+    "trading halts",
+    "LULD pauses",
+    "market events"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker symbol"
+  ],
+  "update_frequency": "intraday (current halts); history by date range",
+  "coverage": {
+    "start": "2019-12",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; use one request per month and the default throttle.",
+    "endpoints": [
+      "https://www.nyse.com/api/trade-halts/historical/download?haltDateFrom=YYYY-MM-DD&haltDateTo=YYYY-MM-DD",
+      "https://www.nyse.com/api/trade-halts/current/download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CSV download endpoint behind the public halts page; one request per month. Undocumented, so it may change."
+  },
+  "license": {
+    "name": "ICE / NYSE website terms of use (proprietary, limited licence)",
+    "url": "https://www.ice.com/privacy-security-center/terms-of-use",
+    "redistribution": "no",
+    "notes": "The previously cited nyse.com/terms-of-use 404s; NYSE sites are covered by ICE terms, which reserve copyright in site content and grant only a limited personal-use licence. Halt records are factual, but redistribution is not licensed."
+  },
+  "size": {
+    "records_estimate": 90000,
+    "bytes_estimate": 8000000,
+    "tokens_estimate": 2600000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Yearly files measured by line count: 2020 14.9k rows/1.6 MB, 2021 5.6k/0.58 MB, 2022 6.9k/0.75 MB, 2023 9.4k/1.0 MB, 2024 11.2k/1.19 MB, 2025 13.1k/1.38 MB, plus 2019 and 2026 to date: about 8 MB total / 3.05 bytes per token measured by ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NYSE trade halts page (official CSV download button)",
+      "url": "https://www.nyse.com/trade-halts",
+      "license": "NYSE terms",
+      "used": "yes",
+      "notes": "Download endpoint discovered from the page's own export link."
+    },
+    {
+      "name": "Nasdaq Trader trade halts RSS",
+      "url": "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts",
+      "license": "Nasdaq terms",
+      "used": "consulted",
+      "notes": "Live-only feed, already catalogued inside nasdaq-trader-symbol-directory."
+    }
+  ],
+  "prior_art_searched": "GitHub search for nyse trade-halts download, PyPI; the endpoint is the one the NYSE page itself uses.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts calendar months, newest first. Full run is about 80 monthly requests (no data before 2019-12). Current month is re-downloaded each run; past months are skipped if present."
+  },
+  "edges": [
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Nasdaq's own live halts RSS and the symbol master for decoding tickers."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "ticker symbol + date",
+      "note": "News-pending halts typically follow a material 8-K or press release; join on issuer and halt timestamp."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Map halted tickers to CIK to find the triggering filing and its acceptance time."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Ticker to CIK."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "reports_on",
+      "via": "ticker symbol + date",
+      "note": "Short volume on halt days and LULD pause days."
+    },
+    {
+      "to": "nasdaq-itch-historical",
+      "type": "reports_on",
+      "via": "ticker symbol + timestamp",
+      "note": "ITCH trading-action messages carry the same halts at nanosecond resolution."
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Market-structure metrics on volatility and LULD events."
+    },
+    {
+      "to": "sec-trading-suspensions",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "SEC trading suspensions are the regulator-ordered counterpart to exchange halts."
+    },
+    {
+      "to": "nasdaq-earnings-dividend-split-calendars",
+      "type": "complements",
+      "via": "ticker symbol + date",
+      "note": "Earnings dates explain many news-pending halts."
+    },
+    {
+      "to": "sec-8k-item-events",
+      "type": "complements",
+      "via": "ticker -> CIK, timestamp",
+      "note": "8-K acceptance timestamps align with news-pending halts."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Halt events versus short interest."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Cboe BZX/EDGX halt and LULD pause notices",
+      "url": "https://www.cboe.com/us/equities/market_statistics/",
+      "why": "Venue-level halts for Cboe-listed products."
+    },
+    {
+      "name": "SEC market-wide circuit breaker (MWCB) history",
+      "url": "https://www.sec.gov/files/rules/sro/nysearca/2018/34-83666.pdf",
+      "why": "Dates of S&P 500 level-1/2/3 breakers (Mar 2020) for event studies; tiny table."
+    },
+    {
+      "name": "CTA/UTP plan LULD price band files",
+      "url": "https://www.nyse.com/publicdocs/nyse/data/NYSE_LULD_Reference_Price_Bands.pdf",
+      "why": "Reference prices and band widths behind LULD pauses."
+    }
+  ]
+}

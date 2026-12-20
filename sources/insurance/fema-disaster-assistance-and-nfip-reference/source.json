@@ -1,0 +1,185 @@
+{
+  "id": "fema-disaster-assistance-and-nfip-reference",
+  "name": "OpenFEMA disaster assistance registrations, declarations and NFIP reference tables",
+  "vertical": "insurance",
+  "publisher": "FEMA (OpenFEMA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fema.gov/about/reports-and-data/openfema",
+  "description": "Ten OpenFEMA tables around insured and uninsured disaster loss: 26.3 million household registrations after declared disasters (damage ZIP, income, owner or renter, whether the household had homeowners or flood insurance, assistance amounts), 6.4 million large-disaster registrants, 1.1 million repetitive flood-loss properties, housing assistance by ZIP, every federal disaster declaration, per-disaster financial summaries, and NFIP multiple-loss, community-status and flood-insurance penetration tables. Together they show who was insured, who was not, and what the federal backstop paid.",
+  "data_types": [
+    "disaster assistance",
+    "insurance coverage flags",
+    "disaster declarations",
+    "flood insurance reference"
+  ],
+  "formats": [
+    "csv",
+    "parquet",
+    "json"
+  ],
+  "identifiers": [
+    "disaster number",
+    "FIPS state/county",
+    "census GEOID",
+    "ZIP",
+    "NFIP community ID (CID)",
+    "incident type"
+  ],
+  "update_frequency": "monthly to quarterly (varies by table)",
+  "coverage": {
+    "start": "1953 (declarations); 2003+ (registrations)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. CDN rejects the shared default User-Agent on bulk paths, so the fetcher sends its own honest one. Catalogue and paged API at fema.gov/api/open.",
+    "endpoints": [
+      "https://www.fema.gov/api/open/v1/OpenFemaDataSets",
+      "https://www.fema.gov/about/reports-and-data/openfema/v2/IndividualsAndHouseholdsProgramValidRegistrationsV2.csv",
+      "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Ten open bulk CSVs (one is 11.3 GB), URLs read from the OpenFEMA catalogue API, no keys."
+  },
+  "license": {
+    "name": "OpenFEMA terms of use (US Government data)",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions",
+    "redistribution": "conditional",
+    "notes": "OpenFEMA terms: cite the specific API endpoint/version and access date and include the statement 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.' Do not re-identify individuals or use the data to decide an individual's rights or eligibility; FEMA/DHS logos need written permission; content must not be modified and presented as FEMA's. Redacted public data."
+  },
+  "size": {
+    "records_estimate": 34480000,
+    "bytes_estimate": 12600000000,
+    "tokens_estimate": 5900000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-length from the bulk files: registrations 11.31 GB and large-disaster registrants 1.03 GB (measured). Smaller tables estimated from recordCount x bytes per row seen in the 300-row sample (about 0.26 GB combined; they report no content-length). 12.6 GB / 2.15 bytes per token (measured by ./ofd test on the 10-file sample) = 5.9B tokens. Records are the OpenFemaDataSets recordCounts summed.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FEMA/openfema-samples",
+      "url": "https://github.com/FEMA/openfema-samples",
+      "license": "see repo (other)",
+      "used": "consulted",
+      "notes": "Official examples of reading the catalogue and bulk files."
+    },
+    {
+      "name": "OpenFEMA dataset catalogue API",
+      "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Source of file names, versions and record counts."
+    },
+    {
+      "name": "nicolepaul/openfema-analysis",
+      "url": "https://github.com/nicolepaul/openfema-analysis",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Queries disaster declarations through the API."
+    }
+  ],
+  "prior_art_searched": "GitHub (openfema), OpenFEMA catalogue and samples repo.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit counts rows per table (first bytes of each CSV, cut at a whole line). Full run: ten CSVs, about 12.6 GB, resumable through .part files. File URLs and versions come from the catalogue at run time so a v3 replacement is followed automatically; if a table is retired the run fails loudly."
+  },
+  "edges": [
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "complements",
+      "via": "disaster number, FIPS, community ID",
+      "note": "Insured flood claims versus uninsured household assistance for the same events."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "joins_on",
+      "via": "FIPS county / census GEOID",
+      "note": "Expected annual loss against realised assistance."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "state/county FIPS, declaration date",
+      "note": "Declared disasters correspond to storm events."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "disaster number / FIPS",
+      "note": "Federal obligations for the same disasters."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FIPS / census tract",
+      "note": "Housing stock and CDBG-DR disaster recovery."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "census GEOID",
+      "note": "Area demographics and insurance coverage."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "disaster number",
+      "note": "Declarations and notices are published in the Register."
+    },
+    {
+      "to": "openfema-public-assistance-projects",
+      "type": "joins_on",
+      "via": "disaster number",
+      "note": "Household assistance versus public assistance for the same declared disasters."
+    },
+    {
+      "to": "openfema-hazard-mitigation-assistance",
+      "type": "joins_on",
+      "via": "disaster number",
+      "note": "Declarations tie to mitigation grants for the same disasters."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenFEMA Public Assistance Funded Projects Details",
+      "url": "https://www.fema.gov/openfema-data-page/public-assistance-funded-projects-details-v2",
+      "why": "852k public assistance projects with obligated amounts and insurance reductions."
+    },
+    {
+      "name": "OpenFEMA Hazard Mitigation Assistance Projects",
+      "url": "https://www.fema.gov/openfema-data-page/hazard-mitigation-assistance-projects-v4",
+      "why": "Mitigation grants tied to repeat NFIP loss."
+    },
+    {
+      "name": "OpenFEMA IPAWS archived alerts",
+      "url": "https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1",
+      "why": "4.9M emergency alert messages (text) with event types and areas."
+    },
+    {
+      "name": "OpenFEMA Mission Assignments and Hazard Mitigation Plan Statuses",
+      "url": "https://www.fema.gov/about/openfema/data-sets",
+      "why": "More disaster operations tables."
+    },
+    {
+      "name": "SBA disaster loan data",
+      "url": "https://www.sba.gov/funding-programs/disaster-assistance",
+      "why": "Federal disaster loans, the other uninsured-loss backstop."
+    },
+    {
+      "name": "Treasury Federal Insurance Office TRIA data",
+      "url": "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/federal-insurance-office/terrorism-risk-insurance-program",
+      "why": "Federal terrorism reinsurance programme reports (PDF)."
+    }
+  ]
+}

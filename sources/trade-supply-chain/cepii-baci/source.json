@@ -1,0 +1,184 @@
+{
+  "id": "cepii-baci",
+  "name": "CEPII BACI reconciled bilateral trade and Gravity dataset",
+  "vertical": "trade-supply-chain",
+  "publisher": "CEPII (Centre d'Etudes Prospectives et d'Informations Internationales)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+  "description": "BACI reconciles the importer and exporter declarations in UN Comtrade into a single bilateral flow per exporter, importer, 6-digit HS product and year (value in thousand USD, quantity in tonnes), covering about 200 countries and 5,000 products from 1995. The companion Gravity dataset is a country-pair panel (1948 onward) of distances, common language, colonial ties, trade agreements, GDP and population used in gravity models of trade. Together they are the standard clean base for analysing who trades what with whom.",
+  "data_types": [
+    "bilateral trade flows",
+    "country-pair panel",
+    "classification tables"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "HS6 product code",
+    "ISO numeric country code",
+    "ISO3 country code"
+  ],
+  "update_frequency": "annual (BACI each January; Gravity irregular)",
+  "coverage": {
+    "start": "1995",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; plain HTTPS files",
+    "endpoints": [
+      "https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS92_V202601.zip",
+      "https://www.cepii.fr/DATA_DOWNLOAD/gravity/data/Gravity_csv_V202211.zip",
+      "https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open zip files over HTTPS, no registration. The HS92 zip is 2.4 GB; the fetcher is resumable."
+  },
+  "license": {
+    "name": "CEPII Etalab Open Licence 2.0 (with attribution)",
+    "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+    "redistribution": "conditional",
+    "notes": "CEPII data may be reused free of charge with attribution to CEPII; BACI is derived from UN Comtrade, so UN terms on source data also apply. Check the current licence note on the CEPII page."
+  },
+  "size": {
+    "records_estimate": 285000000,
+    "bytes_estimate": 10020000000,
+    "tokens_estimate": 4400000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "un-comtrade"
+    ],
+    "method": "Remote zip listing of BACI_HS92_V202601: 30 yearly csv files totalling 8.77 GB (about 29 bytes per row, so ~300M rows) plus Gravity_V202211.csv 1.25 GB; 10.0 GB divided by 2.3 bytes/token (BACI) and 2.0 (Gravity) measured on the samples. Other HS vintages (HS96..HS22) re-code the same flows and are not counted. Derived from Comtrade, so unique_fraction is low (reconciled values, not new records).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CEPII BACI documentation and downloads (official)",
+      "url": "https://www.cepii.fr/DATA_DOWNLOAD/baci/doc/baci_webpage.html",
+      "license": "Etalab 2.0",
+      "used": "yes",
+      "notes": "File naming scheme and latest-version discovery taken from the official download page."
+    },
+    {
+      "name": "baci (R package, tradestatistics)",
+      "url": "https://github.com/pachadotdev/tradestatistics",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "R toolchain on top of the same files; GPL, not adapted."
+    },
+    {
+      "name": "cepiigeodist / gravity data wrappers",
+      "url": "https://github.com/pachadotdev/cepiigravity",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "R packaging of the Gravity data; not needed."
+    }
+  ],
+  "prior_art_searched": "CEPII download page, GitHub search for BACI downloaders, PyPI search for baci",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = data rows per BACI year file (oldest and newest year) and in the Gravity panel; sample reads the remote zips with HTTP Range, never downloading them. Full run downloads BACI HS92 (2.4 GB zip) and Gravity csv (0.2 GB zip) resumably; set BACI_VINTAGES=HS92,HS96,... for other vintages (each is another ~1-2 GB). Version strings are discovered from the CEPII page with a fallback."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "derived_from",
+      "via": "HS6, ISO numeric country",
+      "note": "BACI is built by reconciling Comtrade mirror declarations."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "Tariff and trade series from the WTO for the same flows."
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "Applied tariffs and trade by product."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "Value-added view of the same gross flows."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "joins_on",
+      "via": "HS6",
+      "note": "US tariff schedule lines roll up to HS6."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS6",
+      "note": "Product code definitions and concordances between HS vintages."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "Macro aggregates for the same economies."
+    },
+    {
+      "to": "harvard-atlas-economic-complexity",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Atlas republishes cleaned bilateral trade in the same product space; BACI is the reconciled source it resembles."
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Canadian national declarations that feed BACI."
+    },
+    {
+      "to": "abs-merchandise-trade",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Australian national declarations that feed BACI."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "NCM/HS6, ISO3",
+      "note": "Brazilian national declarations that feed BACI."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Atlas of Economic Complexity trade data (Harvard Growth Lab, Dataverse)",
+      "url": "https://dataverse.harvard.edu/dataverse/atlas",
+      "why": "Cleaned bilateral HS and SITC trade with complexity indicators; keyless Dataverse downloads."
+    },
+    {
+      "name": "CEPII MacMap HS6 (applied protection)",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=12",
+      "why": "Bilateral applied tariffs at HS6 for 1.0 billions of rows; complements BACI quantities."
+    },
+    {
+      "name": "CEPII TradeProd and Trade Unit Values",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=2",
+      "why": "Production-adjusted trade and unit values derived from BACI."
+    },
+    {
+      "name": "OEC (Observatory of Economic Complexity) API",
+      "url": "https://oec.world/en/resources/api",
+      "why": "Derived visual layer on BACI/Comtrade, including product complexity."
+    }
+  ]
+}

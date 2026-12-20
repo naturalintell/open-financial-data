@@ -1,0 +1,153 @@
+{
+  "id": "france-dila-caselaw",
+  "name": "France: Legifrance case law dumps (Cour de cassation, courts of appeal, administrative courts, Conseil constitutionnel, CNIL)",
+  "vertical": "enforcement-legal",
+  "publisher": "DILA (Direction de l'information legale et administrative)",
+  "jurisdiction": "FR",
+  "homepage": "https://echanges.dila.gouv.fr/OPENDATA/",
+  "description": "Open XML dumps of French judicial and regulatory decisions: Cour de cassation (published and unpublished, including the commercial, financial and insolvency chambers), courts of appeal, administrative courts and Conseil d'Etat (tax and financial-regulation appeals), Conseil constitutionnel and CNIL sanctions. One XML file per decision with ECLI, court, date, parties and full reasoning, refreshed by daily incrementals.",
+  "data_types": [
+    "court opinions",
+    "regulator decisions",
+    "legal text"
+  ],
+  "formats": [
+    "xml",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "JURITEXT/CETATEXT id",
+    "ECLI",
+    "case number (pourvoi)",
+    "court",
+    "legal citations (articles of codes)"
+  ],
+  "update_frequency": "daily incrementals; global dump re-issued periodically",
+  "coverage": {
+    "start": "1800s (Cass. bulletin); most volume 1980s-present",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; Apache directory listing.",
+    "endpoints": [
+      "https://echanges.dila.gouv.fr/OPENDATA/CASS/",
+      "https://echanges.dila.gouv.fr/OPENDATA/JADE/",
+      "https://echanges.dila.gouv.fr/OPENDATA/INCA/",
+      "https://echanges.dila.gouv.fr/OPENDATA/CAPP/",
+      "https://echanges.dila.gouv.fr/OPENDATA/CONSTIT/",
+      "https://echanges.dila.gouv.fr/OPENDATA/CNIL/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain directory listing of tar.gz dumps, no key. The Freemium global archives total ~2.4 GB compressed; range-requests allow streaming the start of an archive."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Reuse allowed with attribution; DILA's personal-data notice (AVERTISSEMENT-Donnees_a_caractere_personnel.pdf) prohibits re-identification of pseudonymised parties."
+  },
+  "size": {
+    "records_estimate": 1180000,
+    "bytes_estimate": 12800000000,
+    "tokens_estimate": 520000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). The four large Freemium dumps were streamed in full (not stored): CASS 142,491 decisions / 771M visible characters, CAPP 72,899 / 959M, INCA 387,902 / 2,802M, JADE 563,102 / 5,388M; CONSTIT and CNIL (32 MB gz) not counted. Total ~1.17M decisions and 9.9B characters = ~2.6B tokens at 3.8 chars per French token (earlier 2.9B; its 1.5M decision count was extrapolated). General courts (civil, criminal, social, administrative), so only the finance share counts: French vocabulary density (impot/fiscal/TVA/taxe, banque/credit/pret/hypotheque, liquidation or redressement judiciaire, creancier, valeurs mobilieres, bourse, actionnaire, societe anonyme, AMF, surendettement; >= 6 hits per 10k chars) = 23.1% of characters in CASS, 21.0% CAPP, 21.6% INCA, 23.2% JADE (JADE is led by tax litigation; INCA, mostly labour, is probably over-matched by credit/pret/sauvegarde), 22% overall; 20% taken. tokens_estimate = 20% x 2.6B = ~520M.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Open data DILA / data.gouv.fr dataset pages",
+      "url": "https://www.data.gouv.fr/fr/organizations/direction-de-linformation-legale-et-administrative-premier-ministre/",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "Official archive layout and naming (Freemium_*_global_*.tar.gz + incrementals)."
+    },
+    {
+      "name": "Cour de cassation Judilibre API (PISTE)",
+      "url": "https://www.courdecassation.fr/acces-rapide-judilibre",
+      "license": "Licence Ouverte 2.0",
+      "used": "no",
+      "notes": "Needs PISTE OAuth credentials; bulk dumps avoid it."
+    },
+    {
+      "name": "HF dataset Cour de cassation / LegalKit",
+      "url": "https://huggingface.co/datasets/louisbrulenaudet/legalkit",
+      "license": "varies",
+      "used": "consulted",
+      "notes": "Pre-processed derivatives of these dumps."
+    }
+  ],
+  "prior_art_searched": "data.gouv.fr DILA datasets, GitHub (legifrance parsers, cour de cassation open data), Hugging Face",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit counts decisions (streamed from the first 12 MB of the CASS global dump). Full run downloads the newest Freemium global archive of CASS, JADE, INCA, CAPP, CONSTIT and CNIL (~2.4 GB) plus every incremental after it (small); resumable. The AMF/ directory on the same host holds French market-regulator documents and BODACC/ the company legal-notice feeds: see leads."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU law applied by French courts; CJEU references."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN (in decision text)",
+      "note": "Decisions about companies name them; join through SIREN/name."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "US counterpart court-decision corpus."
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "UK counterpart."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "reports_on",
+      "via": "SIREN / court registry",
+      "note": "Insolvency judgments published in BODACC are the notice side of these cases."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "note": "Comparable financial-regulator decision texts exist in the AMF Enforcement Committee archive on the same DILA host."
+    }
+  ],
+  "leads": [
+    {
+      "name": "AMF Commission des sanctions decisions (DILA AMF directory)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/",
+      "why": "French securities regulator decisions and sanction orders as XML; direct enforcement analogue of SEC AAERs."
+    },
+    {
+      "name": "BALO (Bulletin des annonces legales obligatoires)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BALO/",
+      "why": "Mandatory financial notices of listed companies."
+    },
+    {
+      "name": "French Conseil d'Etat / Arianeweb",
+      "url": "https://www.conseil-etat.fr/arianeweb",
+      "why": "Administrative case search."
+    },
+    {
+      "name": "ACPR sanctions decisions",
+      "url": "https://acpr.banque-france.fr/en/sanctions",
+      "why": "French banking and insurance supervisor sanctions."
+    }
+  ]
+}

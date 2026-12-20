@@ -1,0 +1,167 @@
+{
+  "id": "sec-prospectuses-registration-statements",
+  "name": "SEC registration statements and prospectuses (S-1/S-3/S-4/S-8/F-forms, 424B, FWP)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "Registration statements for IPOs, shelf offerings, mergers and employee plans, final prospectuses (424B1-8, including structured-note pricing supplements) and free writing prospectuses. Long-form offering text with risk factors, use of proceeds, underwriting and financial statements.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "txt",
+    "sgml",
+    "html"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SIC",
+    "form type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt",
+      "https://www.sec.gov/Archives/edgar/Feed/{yyyy}/QTR{q}/{yyyymmdd}.nc.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "About 1.8M per-filing requests (about 3.5 days); Feed tarballs are the practical route."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 1793000,
+    "bytes_estimate": 330000000000,
+    "tokens_estimate": 37000000000,
+    "kind": "text",
+    "method": "1,792,546 filings in the SEC count CSV. 424B2 732k x 14k tokens, 424B3 207k x 40k, 424B5 77k x 30k, other 424B 28k x 60k, S-8 99k x 6k, other registrations about 300k x 40k, FWP 291k x 7k = about 37B. Complete submission text (main document, exhibits, and for modern filings XBRL and graphics wrappers); estimates count visible document text only. Mean lengths were not measured on a sample; counts come from the SEC filing-count CSV (manual fetch). Per-filing request time = count / 6 per second. 424B-type debt prospectuses are also catalogued in sec-424b-debt-prospectuses (which marks the overlap). Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "sec-424b-debt-prospectuses"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-prospectuses-registration-statements. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-edgar (secedgar)",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Its daily/quarterly index plus per-filing download approach (form.idx parsing, rate limiting) is what fetch.py reimplements with the shared http helper."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    },
+    {
+      "name": "datamule-python",
+      "url": "https://github.com/john-friedman/datamule-python",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Bulk EDGAR downloader and SGML parser built on the daily feed; confirms the Feed/ tarball route for whole-archive collection."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "sample_limit_meaning": "N = filings downloaded from the newest quarter's form.idx (each cut at 400 KB); sample value 20.",
+    "full_fetch_notes": "Two routes. (1) This fetcher: one request per filing from the quarterly form.idx, resumable (existing files skipped), about 3.5 days at 6 requests/second. (2) Cheaper for whole-archive work: download the daily Feed tarballs via sec-edgar-filings (about 8,000 files) and filter by form type locally. Raw files are complete submission .txt (exhibits, XBRL and uuencoded graphics included), so bytes far exceed the visible-text token estimate. A 403 aborts the run on purpose: it means SEC is throttling this IP; wait and re-run."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "A form-type slice of the archive; fetchable in bulk from the daily Feed tarballs too."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "note": "Find documents by phrase, then fetch them here."
+    },
+    {
+      "to": "sec-edgar-filing-counts",
+      "type": "reports_on",
+      "note": "Counts by year for sizing."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "note": "Exempt offerings versus registered offerings."
+    },
+    {
+      "to": "sec-reg-a-data-sets",
+      "type": "complements"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": null,
+      "note": "Securities Act Rules 424 and 433 and Regulation C."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "note": "Staff comments on S-1s are the most common review."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "FINRA reviews underwriting arrangements."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "note": "Municipal offerings are outside EDGAR; EMMA is the counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC EDGAR 485BPOS/497 mutual fund prospectuses",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "why": "About 800k fund prospectus filings, catalogued with the funds sources but fetchable with the same form.idx method."
+    },
+    {
+      "name": "Structured product pricing supplements analysis (424B2)",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "why": "424B2 volume is dominated by bank structured notes; separate parsing recipe needed."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "common-crawl-finance-domain-index",
+  "name": "Common Crawl URL index (CDX) for finance publishers and issuer IR sites",
+  "vertical": "research-text",
+  "publisher": "Common Crawl Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://index.commoncrawl.org/",
+  "description": "CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime, language) for a curated list of finance domains in every Common Crawl main crawl, plus the range-request recipe to pull one page record out of a WARC. One row points at one captured page; it is the cheap way to cut a finance subset out of the web crawl and a map of which finance publishers allow crawling at all.",
+  "data_types": [
+    "url index",
+    "web crawl pointers"
+  ],
+  "formats": [
+    "jsonl",
+    "warc.gz (records by range)"
+  ],
+  "identifiers": [
+    "URL",
+    "domain",
+    "WARC filename+offset",
+    "crawl id"
+  ],
+  "update_frequency": "monthly (with each crawl)",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Shared public API, no key; frequently answers 502/504 under load, so retry with backoff and pause 1 s between pages. Use the columnar Parquet index on S3 for anything bulk.",
+    "endpoints": [
+      "https://index.commoncrawl.org/{crawl}-index?url={pattern}&output=json&fl=url,timestamp,filename,offset,length,status,mime,languages",
+      "https://data.commoncrawl.org/{filename} (Range: bytes=offset-offset+length-1)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Simple paged keyless API but a flaky gateway and 100+ crawls x dozens of patterns; wildcards in the query must not be percent-encoded (the server answers 400)."
+  },
+  "license": {
+    "name": "Common Crawl Terms of Use (index metadata); page content remains the copyright of each site",
+    "url": "https://commoncrawl.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Index rows are metadata and freely usable; the pages they point to are third-party copyright."
+  },
+  "size": {
+    "records_estimate": 700000000,
+    "bytes_estimate": 175000000000,
+    "tokens_estimate": 64000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "common-crawl-main-wet"
+    ],
+    "method": "Pointers only, no page content, so it is marginal and counts zero: about 38 patterns x about 180k captures per pattern per crawl x about 100 crawls = 7e8 rows x about 250 bytes per JSON row (25-row sample = 7.7 KB, 308 B/row incl. fields) / 2.72 bytes per token measured by ./ofd test. Captures per pattern is an assumption from the sample (a mid-size publisher returns thousands per crawl, a large one hundreds of thousands).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "cdx_toolkit",
+      "url": "https://github.com/cocrawler/cdx_toolkit",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python client for the same CDX API with paging and WARC record retrieval; logic mirrored with the standard library."
+    },
+    {
+      "name": "Common Crawl index server docs (pywb CDXJ API)",
+      "url": "https://github.com/commoncrawl/cc-index-server",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Query parameters (url, matchType, output, fl, page, showNumPages) taken from the pywb API."
+    }
+  ],
+  "prior_art_searched": "GitHub (cdx_toolkit, cc-index-server, commoncrawl/cc-index-table), Common Crawl index documentation.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = index rows per pattern for the first 8 patterns of one crawl (CC-MAIN-2025-30), then 3 WARC records are pulled by range. Observed: cnbc.com, investopedia.com and marketwatch.com return no captures (they block CCBot); fool.com, kiplinger.com, morningstar.com, seekingalpha.com and ir.tesla.com do. The full run walks all pages per (crawl, pattern) at 1 s intervals and saves one jsonl each; generate the domain list from sec-company-tickers issuer websites for IR coverage."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "via": "URL, WARC offset",
+      "note": "Index into the same crawls; pull only finance pages from the WARCs."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "domain",
+      "note": "CC-NEWS covers news domains continuously; this index covers the main crawl for the same domains plus IR sites."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "issuer domain",
+      "note": "Issuer websites from EDGAR seed the IR-host list."
+    },
+    {
+      "to": "wayback-cdx-investor-relations",
+      "type": "complements",
+      "via": "URL",
+      "note": "Wayback CDX is the second crawl index for the same IR hosts, with different capture dates."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "entity website / name",
+      "note": "LEI records carry legal names that map to domains."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Common Crawl cc-index-table (Parquet)",
+      "url": "https://github.com/commoncrawl/cc-index-table",
+      "why": "Same index as Parquet partitioned by crawl and subset; query finance TLD+domain lists with Athena or DuckDB in minutes."
+    },
+    {
+      "name": "Common Crawl host-level web graph",
+      "url": "https://commoncrawl.org/web-graphs",
+      "why": "Rank and link structure for finance hosts."
+    },
+    {
+      "name": "robots.txt crawl blocklist study (Data Provenance Initiative)",
+      "url": "https://www.dataprovenance.org/",
+      "why": "Measures which publishers block AI crawlers; explains why Reuters/FT/WSJ/Bloomberg are missing."
+    }
+  ]
+}

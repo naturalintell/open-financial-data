@@ -1,0 +1,176 @@
+{
+  "id": "europarl-legislative-procedures",
+  "name": "European Parliament legislative procedure files (Open Data Portal API v2, 1995-present)",
+  "vertical": "regulation",
+  "publisher": "European Parliament",
+  "jurisdiction": "EU",
+  "homepage": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+  "description": "One record is a legislative procedure file such as 2021/0170(COD): its title in 24 languages, procedure type (ordinary legislative procedure, consultation, own-initiative), current stage and every event (commission proposal, referral to committee, committee vote, plenary debate and vote, trilogue, signature, Official Journal publication) with the document each produced. It is the timeline that links a Commission proposal to the EU regulation or directive that ends up in EUR-Lex, covering MiFID, CRR, MiCA, DORA, AI and sustainable-finance files.",
+  "data_types": [
+    "legislative procedure",
+    "event timeline",
+    "document links"
+  ],
+  "formats": [
+    "json-ld"
+  ],
+  "identifiers": [
+    "procedure reference (2021/0170(COD))",
+    "document ids (A-9-2022-0191, TA-9-2023-0090)",
+    "event ids",
+    "term number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. The portal answers HTTP 429 when hit too fast (observed during testing); the harness backs off. Keep to about one request per second.",
+    "endpoints": [
+      "https://data.europarl.europa.eu/api/v2/procedures?format=application/ld%2Bjson&year={yyyy}&limit=500&offset={n}",
+      "https://data.europarl.europa.eu/api/v2/procedures/{yyyy-nnnn}?format=application/ld%2Bjson"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API but one request per procedure (about 25,900) plus 60 list pages, with occasional 429 throttling and a result cap near 10,000 per unfiltered list, so the fetcher iterates by year."
+  },
+  "license": {
+    "name": "CC BY 4.0 (European Parliament open data policy)",
+    "url": "https://www.europarl.europa.eu/legal-notice/en/",
+    "redistribution": "conditional",
+    "notes": "Reuse allowed with acknowledgement of the source; see the Parliament's legal notice."
+  },
+  "size": {
+    "records_estimate": 25891,
+    "bytes_estimate": 134000000,
+    "tokens_estimate": 39000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "europarl-plenary-votes-adopted-texts"
+    ],
+    "method": "Per-year procedure counts summed over 1995-2026 from the list endpoint meta.total: 25,891. Fetched 25 random detail records across 1999-2022: mean 5.2 KB, so 25,891 x 5.2 KB = 134 MB. ./ofd test measured 3.4 bytes per token: 39M tokens. Titles repeat in 24 languages and plenary events are also in the votes source, so unique_fraction is 0.7.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EP Open Data Portal developer corner (official API docs)",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Endpoint, format and year filter."
+    },
+    {
+      "name": "europarl/open-data (official GitHub org)",
+      "url": "https://github.com/europarl/open-data",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Official sample queries; the earlier URL github.com/europarl/open-data-portal does not exist."
+    }
+  ],
+  "prior_art_searched": "GitHub (europarl, parltrack), PyPI. Parltrack (parltrack.org) publishes dumps of the Legislative Observatory under AGPL; not used.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "About 26,000 detail requests; roughly 1.5 hours at one request per second. Resumable by year (a completed procedures_YYYY.jsonl is skipped; delete the current year's file to refresh).",
+    "sample_limit_meaning": "limit = number of procedures from the newest year (12 is a good sample)."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "influences",
+      "via": "procedure reference / OJ publication date -> CELEX",
+      "note": "The procedure ends in the regulation or directive published in the Official Journal and held in EUR-Lex."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "complements",
+      "via": "event id / document id (TA-9-...)",
+      "note": "The same plenary votes and adopted texts viewed from the procedure side."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "influences",
+      "via": "rapporteur / committee, lobbying on the file",
+      "note": "Registered interest representatives lobby the committees handling these files."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "influences",
+      "via": "Commission proposal reference",
+      "note": "Public feedback on the Commission proposal precedes the Parliament procedure."
+    },
+    {
+      "to": "eu-parliament-open-data-meps",
+      "type": "joins_on",
+      "via": "MEP id (rapporteur, committee)",
+      "note": "Rapporteurs and members who voted."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "regulation reference",
+      "note": "Registers created by procedures such as UCITS, AIFMD and MiCA."
+    },
+    {
+      "to": "france-legifrance-legi",
+      "type": "influences",
+      "via": "directive transposition",
+      "note": "Directives from these procedures are transposed into French codes."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "retained EU law",
+      "note": "EU acts that became retained EU law in the UK."
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "complements",
+      "via": "procedure reference / plenary item id",
+      "note": "Verbatim debate on the procedures' plenary events."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "reports_on",
+      "note": "Procedures follow Commission proposals through Parliament.",
+      "via": "COM number"
+    }
+  ],
+  "leads": [
+    {
+      "name": "EU Legislative Observatory (OEIL)",
+      "url": "https://oeil.secure.europarl.europa.eu/oeil/",
+      "why": "The older web view of the same procedure files with key players, forecasts and legal basis; Parltrack mirrors it."
+    },
+    {
+      "name": "Parltrack dumps",
+      "url": "https://parltrack.org/dumps",
+      "why": "Daily JSON dumps of EP procedures, dossiers, votes and MEPs (AGPL; check terms)."
+    },
+    {
+      "name": "EP documents API (reports, amendments, opinions)",
+      "url": "https://data.europarl.europa.eu/api/v2/documents",
+      "why": "Committee reports and amendments as documents linked from each procedure."
+    },
+    {
+      "name": "Council of the EU voting results and public register",
+      "url": "https://www.consilium.europa.eu/en/documents-publications/public-register/",
+      "why": "Council side of the legislative file."
+    },
+    {
+      "name": "EU Commission Better Regulation Portal impact assessments",
+      "url": "https://ec.europa.eu/info/law/better-regulation/",
+      "why": "Impact assessments and consultations that precede each proposal."
+    }
+  ]
+}

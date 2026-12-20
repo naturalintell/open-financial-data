@@ -1,0 +1,188 @@
+{
+  "id": "dolma3-pool-cc-finance-business",
+  "name": "Dolma 3 pool, Common Crawl web by topic: finance_and_business partitions",
+  "vertical": "research-text",
+  "publisher": "Allen Institute for AI (Ai2)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/allenai/dolma3_pool",
+  "description": "The Common Crawl part of Ai2's Dolma 3 pretraining pool, already split by WebOrganizer topic: the folders data/common_crawl-finance_and_business-<vigintile> hold 23,595 JSONL.zst shards of English web pages on business, finance, economics, insurance, tax and commerce, taken from 104 crawls (2013-2024) and deduplicated across all of them (exact, MinHash, substring). One record is one web page with its text and metadata (source URL, crawl dump, topic probabilities, quality score).",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "business and finance web text"
+  ],
+  "formats": [
+    "jsonl.zst"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl id",
+    "WebOrganizer topic"
+  ],
+  "update_frequency": "static snapshot (new versions irregular)",
+  "coverage": {
+    "start": "2013",
+    "end": "2024-12"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Hugging Face resolve URLs; listing via the tree API (1,000 entries per page, follow the Link header). Anonymous downloads are throttled per IP, so fetch with a few parallel connections or use huggingface_hub with a free token for speed.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/allenai/dolma3_pool/tree/main/data/common_crawl-finance_and_business-{0002..0019}?limit=1000",
+      "https://huggingface.co/datasets/allenai/dolma3_pool/resolve/main/data/common_crawl-finance_and_business-{q}/shard_{n}.jsonl.zst"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static files, no key, no per-document requests, and the finance cut is a folder name rather than a filter pass over the whole web. Difficulty 2 only for volume: 23,595 files, 1.64 TB compressed (about 3.8 TB of text). Needs zstd to read the shards."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (Dolma 3); page text remains the copyright of the sites",
+    "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+    "redistribution": "conditional",
+    "notes": "Open Data Commons Attribution licence on the dataset, intended by Ai2 for research and education under its Responsible Use Guidelines. Underlying pages are third-party content (Common Crawl terms of use apply)."
+  },
+  "size": {
+    "records_estimate": 260000000,
+    "bytes_estimate": 1420000000000,
+    "tokens_estimate": 330000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "allenai-c4-realnewslike",
+      "common-crawl-main-wet",
+      "common-crawl-news",
+      "dolma3-pool-finance-business-web",
+      "finefineweb-finance",
+      "fineweb-hf"
+    ],
+    "method": "Count: 23,595 shards in the 18 finance_and_business folders (0002-0019), 1.638 TB compressed, paged through the HF tree API (the first page alone is capped at 1,000 files, which would undercount by 25%); the same listing over all 24 CC topics gives 16.18 TB, so the topic is 10.1% of the CC pool (Ai2 states 8.14T tokens / 9.67B docs for the whole CC pool, so 0.82T tokens in the topic; a ratio of 2.34 text bytes per compressed byte at 4.30 bytes per token gives 0.89T, the lower figure is used). Mean measured on 10 shards spread over vigintiles 0003-0019 (6 MB prefixes, 41,181 documents, 140 MB of text). Financial share of the topic: the WebOrganizer topic also holds directories, jobs, marketing and IT pages. A finance-keyword classifier (at least 3 distinct finance terms and 12 per 1,000 words) flagged 36% of the text bytes (strict 7 terms and 25 per 1,000: 13%); reading 30 flagged documents, 26 were finance, tax, insurance or economics; reading 30 unflagged documents, about 9 were still business, regulatory or financial (SEC pages, commodity desks, corporate governance). That gives 0.36x0.87 + 0.64x0.3 = 0.5; 0.40 is used (range 0.31 to 0.51) to leave out marketing and IT business pages. tokens_estimate = 0.82T x 0.40 = 3.3e11. Deduplication: Ai2's funnel for the whole pool is 255.7B documents linearised, 38.7B after heuristic and English filters, 12.8B after exact dedup (-67%), 9.7B after MinHash and substring dedup, so cross-crawl repeats are already removed; this is the cleanest unique-text figure available for English Common Crawl. Re-check: dolma3-pool-finance-business-web is the same folders with a 30% finance share (2.6e11); this source is the counted copy, that one is 0. Range 2.6e11 to 3.3e11; the finance share is the weakest input.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "allenai/dolma3 (pool and mix build docs)",
+      "url": "https://github.com/allenai/dolma3",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Describes the 104 dumps, filters, dedup funnel and the topic/quality partitioning; the topic labels are the WebOrganizer classes."
+    },
+    {
+      "name": "WebOrganizer (Wettig et al., arXiv 2502.10341)",
+      "url": "https://arxiv.org/abs/2502.10341",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Defines the finance_and_business topic class."
+    },
+    {
+      "name": "huggingface_hub / datasets streaming",
+      "url": "https://huggingface.co/docs/huggingface_hub",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official way to pull a folder; the fetcher here uses the same tree and resolve URLs with the stdlib helper."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and tree API, GitHub allenai/dolma3 and datamap-rs, arXiv 2512.13961 (Olmo 3).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of shards (one per vigintile folder spread over 0002-0019), each cut to its first 2 MB of zstd and decoded to JSON lines (needs the zstd binary). Full run lists all 18 folders (paging the tree API) and downloads 23,595 shards, about 1.64 TB, resumable. Records have metadata.weborganizer (probability per topic; keep documents whose finance_and_business probability is high to tighten the cut) and metadata.dolma2_qc quality scores; the olmOCR-PDF part of the same topic is catalogued separately as dolma3-olmocr-finance-business."
+  },
+  "edges": [
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "Same crawls, FineWeb deduplicates only within each dump; this pool is deduplicated across all 104 dumps, so a FineWeb finance page repeated in many crawls appears here once.",
+      "via": "URL"
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "note": "Built from the 104 main crawls (DCLM-pool Resiliparse extractions and Dolma-toolkit extractions), then filtered, deduplicated and topic-classified.",
+      "via": "URL, crawl id"
+    },
+    {
+      "to": "nemotron-cc-finance",
+      "type": "complements",
+      "note": "Another globally deduplicated English CC pool with different filters; pages partly overlap.",
+      "via": "URL"
+    },
+    {
+      "to": "dclm-baseline-finance",
+      "type": "complements",
+      "note": "DCLM-Baseline selects from the same DCLM pool extractions that Dolma 3 reuses.",
+      "via": "URL"
+    },
+    {
+      "to": "dolma3-olmocr-finance-business",
+      "type": "complements",
+      "note": "The PDF half of the same finance_and_business topic partition.",
+      "via": "topic label"
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "CC-NEWS crawl is separate from the main crawls; news sites appear in both.",
+      "via": "URL"
+    },
+    {
+      "to": "allenai-c4-realnewslike",
+      "type": "complements",
+      "note": "News-domain pages from a single 2019 dump that this pool also reaches.",
+      "via": "URL"
+    },
+    {
+      "to": "common-crawl-finance-hosts-index-warc",
+      "type": "complements",
+      "note": "Host-filtered route to the same crawls that keeps short pages and IR/regulator pages this pool's filters drop.",
+      "via": "URL"
+    },
+    {
+      "to": "dolma3-pool-finance-business-web",
+      "type": "complements",
+      "via": "folder common_crawl-finance_and_business",
+      "note": "Same Hugging Face folders catalogued separately; that source counts 0 and points here, this one is the counted copy."
+    },
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "FineFineWeb finance domain overlaps in topic and Common Crawl pages."
+    },
+    {
+      "to": "finefineweb-economics",
+      "type": "complements",
+      "via": "URL",
+      "note": "Same."
+    },
+    {
+      "to": "redpajama-v2-cc-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Same Common Crawl pages reachable in RedPajama-V2."
+    }
+  ],
+  "leads": [
+    {
+      "name": "allenai/dolma3_mix-6T-1025 and dolma3_mix-150B-1025",
+      "url": "https://huggingface.co/datasets/allenai/dolma3_mix-6T-1025",
+      "why": "The upsampled mix actually used for Olmo 3; subset of the pool, so no new text, but the 150B sample is a handy test slice."
+    },
+    {
+      "name": "WebOrganizer Corpus-200B and topic annotations",
+      "url": "https://huggingface.co/WebOrganizer",
+      "why": "Topic and format labels on DCLM-pool documents; lets the finance cut be applied to other CC derivatives."
+    },
+    {
+      "name": "Dolma 3 pool, other topics (politics, crime_and_law, industrial, ...)",
+      "url": "https://huggingface.co/datasets/allenai/dolma3_pool",
+      "why": "Economic policy, tax law and industrial/commodity pages sit in adjacent topic folders; a classifier pass would find more finance text there."
+    }
+  ]
+}

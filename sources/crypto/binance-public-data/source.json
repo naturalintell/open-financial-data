@@ -1,0 +1,193 @@
+{
+  "id": "binance-public-data",
+  "name": "Binance public data archive (data.binance.vision)",
+  "publisher": "Binance (Binance Vision)",
+  "jurisdiction": "AE",
+  "homepage": "https://data.binance.vision/",
+  "description": "Binance's official bulk archive of market data as zipped CSV per symbol and period: every spot, USD-M and COIN-M futures trade and aggregate trade, klines at 1 second to 1 month, top-of-book (bookTicker) and order-book depth snapshots, funding rates, mark/index/premium price klines, open interest and liquidation snapshots, and options indices. The largest open record of crypto exchange trading, from 2017.",
+  "data_types": [
+    "tick trades",
+    "klines (OHLCV)",
+    "order book",
+    "funding rates",
+    "derivatives metrics",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Binance symbol (e.g. BTCUSDT)",
+    "trade id",
+    "aggregate trade id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2017-08",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No numeric limit, but the dataset terms (section 7) require obeying rate limits and forbid circumventing them; throttle to a few requests per second",
+    "endpoints": [
+      "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/spot/monthly/klines/BTCUSDT/1m/ (listing)",
+      "https://data.binance.vision/data/{spot|futures/um|futures/cm|option}/{daily|monthly}/{dataset}/{SYMBOL}/[{interval}/]{file}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Open S3 listing and plain file URLs, no key. Re-rated from 2 to 3 by the audit: the full collection is about 2.2 million files (234,000 for spot trades alone), so hundreds of thousands of requests, and the dataset terms (section 7) require polite, rate-limited access."
+  },
+  "license": {
+    "name": "CC BY-NC-SA 4.0 plus Binance Vision Dataset Terms (non-commercial)",
+    "url": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+    "redistribution": "conditional",
+    "notes": "Terms v1.0 (updated 26 Aug 2026) grant the datasets under CC BY-NC-SA 4.0 and EXCLUDE commercial use: no integration into commercial financial products, no sale or hosting for compensation; derivative works must carry attribution and the same licence. Commercial use needs a written Binance enterprise data licence. The terms state that downloading means acceptance; the sample here downloaded about 6 MB, a human must decide whether the corpus can accept these terms."
+  },
+  "size": {
+    "records_estimate": 500000000000,
+    "bytes_estimate": 50000000000000,
+    "tokens_estimate": 9300000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full bucket listings (ListObjects, sizes summed) of monthly archives: spot trades 1,218 GB zipped (234k files), spot aggTrades 917 GB, USD-M trades 2,200 GB, USD-M aggTrades 1,182 GB, USD-M bookTicker 1,120 GB, COIN-M bookTicker 250 GB, COIN-M trades 77 GB, COIN-M aggTrades 47.5 GB, USD-M klines 61 GB, mark/index/premium klines about 30-35 GB each, COIN-M kline sets 3-8 GB each. Daily and monthly files hold the same data (daily is the superset), so only monthly was summed; daily-only datasets (bookDepth, metrics, liquidations) are small except bookDepth (COIN-M 19.5 GB; USD-M listing did not finish, assumed 100 GB). Spot klines (listing did not finish) assumed about 200 GB. Zip expansion measured by reading zip central directories: trades 6.1-6.4x, aggTrades 6.6x, bookTicker 8.9x, klines 2.7-3.2x. Counted for tokens (audit revision): trades 3,496 GB x 6.3 = 22.0 TB plus mark/index/premium klines about 0.3 TB = 22.3 TB of text. bookTicker (12.1 TB of top-of-book quote ticks) and bookDepth (0.7 TB of order-book snapshots) are tick-by-tick quotes, low-information bulk, and are fetched but not counted; aggTrades (13.9 TB) and main klines are re-aggregations of trades and are not counted either. Estimator measured 2.4 bytes/token on trade rows; 22.3e12 / 2.4 = 9.3e12 tokens (was 1.47e13). Rows estimated at about 70 bytes per CSV row. bytes_estimate (50 TB) includes aggTrades and klines.",
+    "confidence": "low",
+    "notes": "By far the largest crypto source; more than 99% is numeric tick rows of low information density. Any headline that includes it should be reported separately as tabular. Quote and depth files are excluded from tokens; aggTrades excluded as derived from trades."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "binance/binance-public-data (official scripts and docs)",
+      "url": "https://github.com/binance/binance-public-data",
+      "license": "No LICENSE file found (GitHub API reports none); data under Binance Vision Dataset Terms",
+      "used": "consulted",
+      "notes": "Official docs of the bucket layout and file schemas; the fetcher follows the same keys and the S3 listing it documents but copies no code."
+    },
+    {
+      "name": "lancechua/binance-data-downloader",
+      "url": "https://github.com/lancechua/binance-data-downloader",
+      "license": "none stated",
+      "used": "no",
+      "notes": "Community downloader for the same bucket."
+    },
+    {
+      "name": "wrule/data.binance.vision.downloader",
+      "url": "https://github.com/wrule/data.binance.vision.downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms listing endpoint usage."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = N oldest files of each of six BTC datasets (first CSV of each also unzipped to .head.csv). Full run lists each dataset prefix (S3 ListObjects v1, 1000 keys per page; the monthly klines listing alone is more than 1.5 million keys) and downloads every monthly zip plus daily zips for months without a monthly archive; resumable, skip existing. About 6.5 TB zipped. Use OFD_BINANCE_ONLY=data/spot/monthly/klines/ (comma list of key prefixes) to narrow. Respect the terms: no commercial use."
+  },
+  "edges": [
+    {
+      "to": "bitcoin-blockchain",
+      "type": "complements",
+      "note": "Off-chain exchange trades vs on-chain transfers."
+    },
+    {
+      "to": "ethereum-blockchain",
+      "type": "complements",
+      "note": "Exchange prices for ETH and ERC-20 tokens."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "note": "Asset reference data and aggregate prices; CoinGecko tickers include Binance."
+    },
+    {
+      "to": "bitmex-public-data",
+      "type": "complements",
+      "note": "Competing derivatives venue."
+    },
+    {
+      "to": "bybit-public-data",
+      "type": "complements",
+      "note": "Competing venue archive."
+    },
+    {
+      "to": "dukascopy-tick-data",
+      "type": "complements",
+      "note": "FX and CFD tick archive in the same format family."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "CME bitcoin futures positioning alongside Binance futures."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "note": "2023 DOJ/CFTC/SEC actions against Binance."
+    },
+    {
+      "to": "okx-public-historical-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Competing venue tape (BTCUSDT vs BTC-USDT)."
+    },
+    {
+      "to": "gate-public-historical-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Competing venue tape."
+    },
+    {
+      "to": "coinbase-exchange-public-trades-api",
+      "type": "complements",
+      "via": "asset pair, timestamp",
+      "note": "US-regulated venue tape for the same pairs."
+    },
+    {
+      "to": "kraken-public-trades-api",
+      "type": "complements",
+      "via": "asset pair, timestamp",
+      "note": "Kraken tape for the same pairs."
+    },
+    {
+      "to": "coinmetrics-community-data",
+      "type": "complements",
+      "via": "asset, date",
+      "note": "Network metrics beside Binance prices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Binance Spot and Futures REST/WebSocket APIs (public endpoints)",
+      "url": "https://developers.binance.com/docs/binance-spot-api-docs",
+      "why": "Keyless exchange info, klines and funding history to fill gaps, and live feeds."
+    },
+    {
+      "name": "Binance announcements and delisting notices",
+      "url": "https://www.binance.com/en/support/announcement",
+      "why": "Text corpus of listings, delistings and incident notices; JS-rendered, terms to check."
+    },
+    {
+      "name": "Binance proof of reserves",
+      "url": "https://www.binance.com/en/proof-of-reserves",
+      "why": "Reserve attestation snapshots."
+    },
+    {
+      "name": "Binance Vision GitHub repo changelog and data notes",
+      "url": "https://github.com/binance/binance-public-data",
+      "why": "Documents schema changes in the archive (e.g. 2022 aggTrades update)."
+    },
+    {
+      "name": "OKX data-download portal",
+      "url": "https://www.okx.com/data-download",
+      "why": "Static trade and candle files at static.okx.com for OKX, similar archive."
+    }
+  ],
+  "vertical": "crypto"
+}

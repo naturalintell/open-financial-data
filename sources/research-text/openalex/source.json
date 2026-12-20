@@ -1,0 +1,188 @@
+{
+  "name": "OpenAlex scholarly graph snapshot (works, authors, institutions, topics, funders, awards)",
+  "publisher": "OurResearch (OpenAlex)",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.openalex.org/download-all-data/openalex-snapshot",
+  "description": "The open catalogue of the world's research: 465M works with title, reconstructed abstract, authors and affiliations, topics, concepts, citations, funders, open-access status and DOIs, plus authors, institutions (ROR), sources, publishers, funders and 18M awards. The graph that ties papers to authors, institutions, funders and grants, and lets the finance and economics literature be cut out by field (field id 20, subfields Economics, Finance, Accounting, Business).",
+  "data_types": [
+    "metadata",
+    "abstracts",
+    "citation graph",
+    "entities"
+  ],
+  "formats": [
+    "jsonl.gz"
+  ],
+  "identifiers": [
+    "OpenAlex id",
+    "DOI",
+    "ORCID",
+    "ROR",
+    "ISSN",
+    "PMID",
+    "Wikidata id",
+    "funder id"
+  ],
+  "update_frequency": "quarterly snapshot (second Wednesday of Jan/Apr/Jul/Oct), API daily",
+  "coverage": {
+    "start": "1500s (mostly 1900s-)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "S3 bucket is public, no key and no AWS account (plain HTTPS GET). Be polite with parallelism.",
+    "endpoints": [
+      "https://openalex.s3.amazonaws.com/data/jsonl/{entity}/manifest.json",
+      "https://openalex.s3.amazonaws.com/data/jsonl/{entity}/updated_date={yyyy-mm-dd}/part_{nnnn}.gz",
+      "https://api.openalex.org/works?filter=primary_topic.field.id:20"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open S3 bucket with manifests listing every file; no key. Volume is the only issue: 675 GB gzip for works alone (1,898 files). Finance/economics can be selected from the works files by primary_topic.field.id 20 or via the API."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://docs.openalex.org/additional-help/faq#how-is-openalex-licensed",
+    "redistribution": "yes",
+    "notes": "All OpenAlex data is CC0."
+  },
+  "size": {
+    "records_estimate": 17700000,
+    "bytes_estimate": 12600000000,
+    "tokens_estimate": 3000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "crossref-works",
+      "arxiv-qfin-econ",
+      "ssrn",
+      "repec",
+      "semantic-scholar-s2orc",
+      "pes2o-hf"
+    ],
+    "method": "Finance and economics prose only (title + reconstructed abstract). API counts (live, filter primary_topic.field.id): field 20 Economics, Econometrics and Finance = 7,345,016 works (4,063,611 with an abstract); field 14 Business, Management and Accounting = 10,373,016 works (6,518,402 with an abstract); a work has one primary topic so the two are disjoint: 17.7M works of 465M (3.8%). 400 random works from the two fields (select=title,abstract_inverted_index, abstract rebuilt from the inverted index): 701 bytes of title+abstract per work on average, 60% carry an abstract = 167 tokens at 4.2 bytes/token. 17.7M x 167 = 3.0B tokens. The earlier 1.85T counted the whole graph as raw JSON (ids, affiliations, citation lists; 465M works x 3.6k tokens plus authors and awards), which is not text. Whole-graph size: 464.8M works (675 GB gz), 101M authors (74 GB gz). Most of these abstracts also exist in crossref-works, repec, ssrn and semantic-scholar-s2orc, so unique_fraction 0.3. kind changed from mixed to text because only the prose is counted.",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "OpenAlex snapshot documentation (official)",
+      "url": "https://docs.openalex.org/download-all-data/openalex-snapshot",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "S3 layout, manifest.json files and partition naming used directly; AWS CLI not needed because the bucket answers plain HTTPS."
+    },
+    {
+      "name": "pyalex",
+      "url": "https://github.com/J535D165/pyalex",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python API client; useful for filtered pulls of the finance subset, not needed for the snapshot."
+    },
+    {
+      "name": "openalex-guts (ourresearch)",
+      "url": "https://github.com/ourresearch/openalex-guts",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "How the data is built; documents the schema."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = works kept from the first 4 MB of the newest works partition (partial gzip is decoded, last cut line dropped), plus the first partition of topics, funders and publishers. Full run downloads every partition of ENTITIES (edit the list; works alone is 675 GB, authors 74 GB). Resumable: finished files are skipped. To keep only finance/economics, filter works lines on primary_topic.field.id == 'https://openalex.org/fields/20' after download."
+  },
+  "edges": [
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex ingests Crossref and adds topics, citations and disambiguated authors."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "joins_on",
+      "via": "arXiv id / DOI",
+      "note": "arXiv preprints appear as works."
+    },
+    {
+      "to": "core-open-access",
+      "type": "joins_on",
+      "via": "DOI / CORE id",
+      "note": "Open-access full texts for works listed here."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "note": "Competing open scholarly graph with full text."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "joins_on",
+      "via": "award id / funder",
+      "note": "OpenAlex awards and funder links tie papers to NSF grants."
+    },
+    {
+      "to": "nih-reporter",
+      "type": "joins_on",
+      "via": "award id / funder",
+      "note": "NIH grants link to the works they funded."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "ROR / Wikidata id",
+      "note": "Institutions and funders carry Wikidata ids."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "note": "RePEc is the economics-specific index; OpenAlex covers the same papers with citations."
+    },
+    {
+      "to": "ssrn",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    },
+    {
+      "to": "pes2o-hf",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ROR research organization registry data dump",
+      "url": "https://ror.org/blog/2023-08-31-data-dump/",
+      "why": "Open (CC0) institution registry, the clean key for affiliations; feeds the entities slice."
+    },
+    {
+      "name": "OpenCitations Index",
+      "url": "https://opencitations.net/download",
+      "why": "CC0 citation links between DOIs, an independent citation graph."
+    },
+    {
+      "name": "DataCite public data file",
+      "url": "https://support.datacite.org/docs/datacite-public-data-file",
+      "why": "CC0 DOI metadata for datasets and preprints (SSRN uses a Crossref DOI, but many economics datasets live here)."
+    },
+    {
+      "name": "Unpaywall data snapshot",
+      "url": "https://unpaywall.org/products/snapshot",
+      "why": "Open-access location per DOI; tells where the free full text of each paper is."
+    },
+    {
+      "name": "DOAJ metadata dump",
+      "url": "https://doaj.org/docs/public-data-dump/",
+      "why": "Open-access journal and article metadata, includes many economics journals outside the big publishers."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "openalex",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

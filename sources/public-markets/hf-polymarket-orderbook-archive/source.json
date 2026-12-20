@@ -1,0 +1,141 @@
+{
+  "id": "hf-polymarket-orderbook-archive",
+  "name": "Polymarket order-book event archive and 1-minute L2 snapshots, 2026-02 to 2026-08 (Hugging Face, CC BY 4.0)",
+  "vertical": "public-markets",
+  "publisher": "Joseph3222 (Hugging Face user), normalising the pmxt archive",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",
+  "description": "Tick-by-tick Polymarket central-limit-order-book events (full book snapshots, price changes, last trades, tick-size changes) for every market from 22 February to 10 August 2026, 217.6 billion rows, plus a derived 1-minute full-depth book roll-up. Genuine limit-order-book microstructure for prediction markets on elections, rates and macro events, released under CC BY 4.0 with attribution to pmxt.",
+  "data_types": [
+    "order book events",
+    "limit order book snapshots",
+    "prediction markets",
+    "structured"
+  ],
+  "formats": [
+    "parquet",
+    "csv"
+  ],
+  "identifiers": [
+    "Polymarket condition_id (0x hash)",
+    "asset_id (outcome token id)",
+    "timestamp (ms)"
+  ],
+  "update_frequency": "stopped (source archive paused 2026-08-10)",
+  "coverage": {
+    "start": "2026-02-22",
+    "end": "2026-08-10"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub CDN; no key for public datasets",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/Joseph3222/polymarket-orderbook/tree/main/orderbook?recursive=true",
+      "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook/resolve/main/orderbook/date={YYYY-MM-DD}/data_0.parquet",
+      "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook/resolve/main/orderbook_1min/date={YYYY-MM-DD}/data_0.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=Joseph3222/polymarket-orderbook&config=orderbook&split=train&offset=0&length=100"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key and 330 daily Parquet files, but 1.37 TB and each day is 3-14 GB; Parquet reader needed to parse."
+  },
+  "license": {
+    "name": "CC BY 4.0 (the pmxt archive is CC BY 4.0; credit pmxt)",
+    "url": "https://huggingface.co/datasets/Joseph3222/polymarket-orderbook",
+    "redistribution": "conditional",
+    "notes": "Attribution required (credit pmxt and the uploader). Polymarket's own terms for its market data were not reviewed."
+  },
+  "size": {
+    "records_estimate": 226345251674,
+    "bytes_estimate": 53000000000000,
+    "tokens_estimate": 23500000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "polymarket-price-history"
+    ],
+    "method": "datasets-server /size: orderbook 217.6 billion rows, orderbook_1min 8.7 billion rows (1.37 TB Parquet). A 200-row CSV rendering of raw events measured 223 bytes per row and the 1-minute snapshot about 300 bytes per row: 217.6e9 x 223 + 8.7e9 x 300 = 5.1e13 bytes. Harness measured 2.18 bytes per token: 2.23e13 tokens for raw events + 1.2e12 for snapshots = 2.35e13. (Audit: the earlier 2.6e13 added an unmeasured 'allowance' on top of the arithmetic.) The 1-minute roll-up is derived from the raw events, so unique_fraction is 1 minus its share (about 5 percent of tokens); marginal as an order-book archive, so it counts zero.",
+    "confidence": "low",
+    "notes": "Marked marginal: most bytes per row are repeated 66-character condition ids and 77-digit asset ids; the information per token is very low and most price_change events do not move the best bid or ask. Kept for the prediction-market microstructure chain."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": [
+      "POLYMARKET_OB_CONFIGS (optional: orderbook, orderbook_1min or both)"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pmxt archive",
+      "url": "https://archive.pmxt.dev/",
+      "license": "CC-BY-4.0",
+      "used": "consulted",
+      "notes": "Original free hourly Polymarket order-book archive that this dataset normalises."
+    },
+    {
+      "name": "Hugging Face datasets-server /rows API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "n/a (documentation)",
+      "used": "yes",
+      "notes": "Used for keyless JSON samples because the stdlib cannot read Parquet."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for order book datasets; pmxt archive",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of 100-row pages from each config written as CSV (offsets spread by 5 million rows). Full run downloads all daily Parquet files of orderbook (1.18 TB) and orderbook_1min (192 GB); POLYMARKET_OB_CONFIGS=orderbook_1min takes only the roll-up. Resumable. Days 2026-06-12 to 2026-06-17 are absent and 2026-08-10 is partial."
+  },
+  "edges": [
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "joins_on",
+      "via": "condition_id, clob token id (asset_id)",
+      "note": "Market question, outcomes, tags and resolution for each order book."
+    },
+    {
+      "to": "polymarket-price-history",
+      "type": "complements",
+      "via": "asset_id",
+      "note": "Price history is a separate API series per outcome token; the order-book events here are the raw feed behind those prices."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "complements",
+      "via": "event topic",
+      "note": "Competing regulated prediction venue for the same events."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "event date",
+      "note": "Macro releases and rate decisions that the markets price."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "meeting date",
+      "note": "Rate-decision markets resolve on FOMC statements."
+    }
+  ],
+  "leads": [
+    {
+      "name": "pmxt archive (original hourly Parquet)",
+      "url": "https://archive.pmxt.dev/",
+      "why": "Primary source of the order-book data, CC BY 4.0, may extend beyond 2026-08-10."
+    },
+    {
+      "name": "mileswangs/polymarket-btc-updown-5m-orderbook-tick-data",
+      "url": "https://huggingface.co/datasets/mileswangs/polymarket-btc-updown-5m-orderbook-tick-data",
+      "why": "CC-BY-4.0 order-book ticks for Polymarket 5-minute BTC up/down markets."
+    },
+    {
+      "name": "KalshiEye/kalshi-order-book-sample",
+      "url": "https://huggingface.co/datasets/KalshiEye/kalshi-order-book-sample",
+      "why": "Kalshi order-book sample, CC-BY-NC-4.0 (non-commercial)."
+    }
+  ]
+}

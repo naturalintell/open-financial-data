@@ -1,0 +1,152 @@
+{
+  "id": "usitc-dataweb",
+  "name": "USITC DataWeb: US import and export statistics with tariff provisions",
+  "vertical": "trade-supply-chain",
+  "publisher": "US International Trade Commission",
+  "jurisdiction": "US",
+  "homepage": "https://dataweb.usitc.gov/",
+  "description": "The USITC's query service over Census customs data: US imports (general, for consumption, landed duty-paid, CIF) and domestic exports by HTS10 or Schedule B, partner country, district, port, mode of transport and month, with tariff programmes (special FTA claims, Section 301/232 duty, Chapter 99 provisions), calculated duty and freight charges. It is how analysts see actual duty collected by programme and country.",
+  "data_types": [
+    "trade flows",
+    "tariff data",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "HTS10",
+    "Schedule B",
+    "country",
+    "district of entry",
+    "tariff programme code"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Not published; per-query size limit (large queries need to be split by year or commodity)",
+    "endpoints": [
+      "https://datawebws.usitc.gov/dataweb/api/v2/savedQuery/getAllSavedQueries",
+      "https://datawebws.usitc.gov/dataweb/api/v2/report2/runReport",
+      "https://www.usitc.gov/applications/dataweb/api/dataweb_query_api.html"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Needs a DataWeb account linked to Login.gov and a bearer token that expires every six months, plus hand-built saved queries; large pulls must be split. Approval-gated registration."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usitc.gov/policies/",
+    "redistribution": "yes",
+    "notes": "Underlying Census data are public domain; DataWeb API terms of use apply to account holders."
+  },
+  "size": {
+    "records_estimate": 300000000,
+    "bytes_estimate": 60000000000,
+    "tokens_estimate": 15000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "census-foreign-trade"
+    ],
+    "method": "Assumption, not measured (no token): ~10M HTS10 x country x month rows per year of imports and exports since 1989 would be ~300M rows at ~200 bytes; DataWeb re-serves the Census series with tariff-programme columns, so only ~30% (the duty, programme and freight fields) is counted as unique over census-foreign-trade. Re-check: census-foreign-trade now holds the same underlying monthly Census rows keylessly (IMDB/EXDB bulk, including duty and freight columns), so unique_fraction was cut from 0.3 to 0.15 (programme and special-rate fields only). Difficulty 3 keeps it out of the headline regardless.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://dataweb.usitc.gov/sign-in and click Sign In; follow https://www.usitc.gov/dataweb_login_process to link a free Login.gov account (use your own details).",
+      "After signing in, click the 'API' tab at the top right, then 'Generate Token' and copy the token (valid six months).",
+      "At https://dataweb.usitc.gov/trade create a 'New Request' per dataset you want (imports for consumption / general imports / exports, HTS-10, all countries displayed separately, full years), and save each with 'Save a Copy'.",
+      "Add the line USITC_DATAWEB_TOKEN=<token> to the .env file in the open-financial-data root.",
+      "Verify: ./ofd test usitc-dataweb --limit 1 and open .samples/usitc-dataweb/*.json."
+    ],
+    "env": [
+      "USITC_DATAWEB_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "USITC DataWeb API user guide (official)",
+      "url": "https://www.usitc.gov/applications/dataweb/api/dataweb_query_api.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Endpoints getAllSavedQueries and runReport and the response layout (dto.tables[].row_groups[].rowsNew) are from the guide."
+    },
+    {
+      "name": "usitc-dataweb-client style notebooks on GitHub",
+      "url": "https://github.com/search?q=datawebws.usitc.gov&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small community scripts around the same two endpoints."
+    }
+  ],
+  "prior_art_searched": "USITC API guide and Swagger, GitHub code search for datawebws.usitc.gov, PyPI usitc",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "UNTESTED (needs a token). limit = number of saved queries to run. The collection run must pre-create queries in the UI, one per flow x year-range to stay under result-size limits."
+  },
+  "edges": [
+    {
+      "to": "census-foreign-trade",
+      "type": "derived_from",
+      "via": "HTS10, country",
+      "note": "DataWeb is built on Census customs data."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "joins_on",
+      "via": "HTS10",
+      "note": "Tariff provision and duty rates by HTS line."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS6"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "HTS Chapter 99",
+      "note": "Tariff actions that change the duty columns are published here."
+    },
+    {
+      "to": "bis-entity-list",
+      "type": "complements",
+      "via": "export controls",
+      "note": "Controls on exports of listed items."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "joins_on",
+      "via": "HTS / Schedule B",
+      "note": "Code schedules for the queried commodities."
+    },
+    {
+      "to": "cbp-cross-rulings",
+      "type": "complements",
+      "via": "HTS",
+      "note": "Classification rulings behind duty treatment."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USITC trade remedy investigations in EDIS",
+      "url": "https://edis.usitc.gov/external/",
+      "why": "Documents behind the tariff programmes shown in DataWeb."
+    },
+    {
+      "name": "USTR Section 301 exclusions docket on Regulations.gov",
+      "url": "https://www.regulations.gov/docket/USTR-2018-0025",
+      "why": "Public comments and exclusion requests that shape tariff lines; part of the regulations-gov catalogue."
+    }
+  ]
+}

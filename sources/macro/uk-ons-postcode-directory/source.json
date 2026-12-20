@@ -1,0 +1,177 @@
+{
+  "id": "uk-ons-postcode-directory",
+  "name": "ONS Postcode Directory (ONSPD): every UK postcode to LSOA, MSOA, ward, local authority, constituency, ITL/NUTS and IMD",
+  "vertical": "macro",
+  "publisher": "UK Office for National Statistics (Open Geography Portal)",
+  "jurisdiction": "GB",
+  "homepage": "https://geoportal.statistics.gov.uk/",
+  "description": "The National Statistics Postcode Directory: about 2.7 million live and terminated UK postcodes with grid reference, latitude/longitude and the code of every statistical and administrative area each sits in (output area, LSOA and MSOA for 2001, 2011 and 2021, ward, parish, local authority, county, region, country, parliamentary constituency, ITL (NUTS) region, ICB, police force, travel-to-work area, rural-urban class and IMD decile). It is the canonical join between postcode-keyed records (companies, property sales, EPCs, loans) and small-area statistics.",
+  "data_types": [
+    "postcode lookup",
+    "geographic reference",
+    "crosswalk",
+    "structured"
+  ],
+  "formats": [
+    "json (ArcGIS REST)",
+    "csv (portal download)"
+  ],
+  "identifiers": [
+    "postcode (PCD7, PCDS)",
+    "LSOA 2011/2021",
+    "MSOA",
+    "OA",
+    "ward",
+    "local authority district (LAD GSS)",
+    "parliamentary constituency",
+    "ITL/NUTS code",
+    "IMD decile"
+  ],
+  "update_frequency": "quarterly (February, May, August, November)",
+  "coverage": {
+    "start": "1980",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; 2,000 records per request, about 1,370 requests for the full table",
+    "endpoints": [
+      "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/ONSPD_Online_latest_Postcode_Centroids/FeatureServer/0/query"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless ArcGIS REST with simple keyset pagination, about 1,370 requests. The portal also offers the ONSPD zip (csv) as a single download, which is cheaper but sits behind an ArcGIS hub item page."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (contains OS and Royal Mail data)",
+    "url": "https://www.ons.gov.uk/methodology/geography/licences",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0 with the mandatory attribution 'Contains OS data (C) Crown copyright and database right; Contains Royal Mail data (C) Royal Mail copyright and database right; Source: Office for National Statistics licensed under the Open Government Licence v3.0'."
+  },
+  "size": {
+    "records_estimate": 2731804,
+    "bytes_estimate": 3520000000,
+    "tokens_estimate": 1590000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.25,
+    "overlaps_with": [
+      "geonames-postal-codes"
+    ],
+    "method": "Service count query = 2,731,804 postcodes; sample of 100 rows = 129,308 bytes of JSON lines (1,293 bytes/row) at 2.21 bytes/token, so 2.73M x 1,293 = 3.52 GB and 1.59B tokens. unique_fraction 0.5 because the JSONL repeats the 56 field names in every row (the portal csv is about a quarter of this size) and the GB postcodes also sit in geonames-postal-codes. Re-check: unique_fraction 0.25 (was 0.5): JSON lines repeat all 56 field names per row so the same information is about a quarter of the volume as csv, and ONSPD stays the primary UK postcode source (geonames-postal-codes GB_full is the overlapping copy).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ONS Open Geography Portal ONSPD item",
+      "url": "https://geoportal.statistics.gov.uk/search?q=ONSPD",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Confirmed the hosted feature service and the field dictionary."
+    },
+    {
+      "name": "ONSPD user guide",
+      "url": "https://geoportal.statistics.gov.uk/documents/ons-postcode-directory-user-guide",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Field definitions."
+    },
+    {
+      "name": "postcodes.io",
+      "url": "https://github.com/ideal-postcodes/postcodes.io",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Open-source API server loaded from ONSPD; not needed for bulk."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "No limit: keyset pagination (OBJECTID>last, 2,000 rows) writing onspd_NNNN.jsonl parts of 100,000 ids each; a rerun resumes after the highest OBJECTID already on disk (later fix: it used to append duplicates); about 1,370 requests at 0.2 s spacing, roughly 3.5 GB. The service name keeps 'latest' while content rolls each quarter: record layer_metadata.json with each run."
+  },
+  "edges": [
+    {
+      "to": "uk-indices-of-deprivation",
+      "type": "joins_on",
+      "via": "LSOA code (LSOA21CD / LSOA11CD)",
+      "note": "IMD ranks are published by LSOA; ONSPD maps each postcode to its LSOA."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "postcode (RegAddress.PostCode)",
+      "note": "Registered office postcode of every live company to LSOA, LAD, ITL region."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Each sale to LSOA/MSOA for small-area price series."
+    },
+    {
+      "to": "uk-epc-register",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Energy certificates by small area."
+    },
+    {
+      "to": "uk-house-price-index",
+      "type": "joins_on",
+      "via": "local authority GSS code (LAD)",
+      "note": "Region and LAD codes used by UK HPI."
+    },
+    {
+      "to": "uk-ons",
+      "type": "joins_on",
+      "via": "LAD / region / ITL code",
+      "note": "ONS statistics keyed by the same area codes."
+    },
+    {
+      "to": "geonames-postal-codes",
+      "type": "complements",
+      "via": "UK postcode",
+      "note": "Worldwide postcode file; ONSPD is the authoritative UK version."
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "complements",
+      "via": "ITL / NUTS code",
+      "note": "ITL regions map to NUTS for comparison with the EU."
+    },
+    {
+      "to": "uk-fca-firm-level-complaints",
+      "type": "complements",
+      "via": "postcode",
+      "note": "Firm addresses to regions for regional complaints analysis."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ONS Open Geography Portal lookups (OA to LSOA to MSOA to LAD, LAD to region)",
+      "url": "https://geoportal.statistics.gov.uk/search?q=lookup",
+      "why": "Official hierarchy lookups between statistical geographies across years."
+    },
+    {
+      "name": "ONS Census 2021 bulk data (LSOA, MSOA, OA tables)",
+      "url": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+      "why": "Small-area census tables keyed by the same codes."
+    },
+    {
+      "name": "NRS Scottish Postcode Directory",
+      "url": "https://www.nrscotland.gov.uk/statistics-and-data/geography/nrs-postcode-index",
+      "why": "Scottish data zones and ward codes."
+    },
+    {
+      "name": "Ordnance Survey Code-Point Open",
+      "url": "https://www.ordnancesurvey.co.uk/products/code-point-open",
+      "why": "Free postcode unit centroids, OGL."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "name": "CFTC Industry Filings: rule, product and clearing submissions by DCMs, SEFs, DCOs and SDRs (Part 40 filings with PDF attachments)",
+  "vertical": "regulation",
+  "publisher": "U.S. Commodity Futures Trading Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.cftc.gov/IndustryOversight/IndustryFilings/index.htm",
+  "description": "The CFTC's Industry Filings search tool: every rule and rule amendment, new product certification and clearing submission filed by designated contract markets (CME, ICE, Cboe, Nodal, MIAX and others), swap execution facilities, derivatives clearing organisations and swap data repositories. Each filing has a detail page with its PDF attachments (the submission letter, the amended rule text with redlines, contract specifications, fee schedules). Together they are the version history of every US futures and swaps rulebook.",
+  "data_types": [
+    "rule submissions",
+    "contract specifications",
+    "rule text exhibits"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "CFTC filing id",
+    "organisation name",
+    "Part 40 submission number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No published limit; robots.txt reserves rights against AI training.",
+    "endpoints": [
+      "https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationRules?page=N (about 239 pages x 50)",
+      "https://www.cftc.gov/IndustryOversight/IndustryFilings/ClearingOrganizationRules?page=N (about 103 pages)",
+      "https://www.cftc.gov/IndustryOversight/IndustryFilings/SwapExecutionFacilityRules?page=N",
+      "https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts?page=N (about 515 pages)",
+      "https://www.cftc.gov/IndustryOversight/IndustryFilings/<list>/<id> -> https://www.cftc.gov/filings/orgrules/rulesNNNN.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The listing and PDFs load with a plain client (checked), so the route is technically a 2, but cftc.gov robots.txt declares 'Content-Signal: search=yes,ai-train=no' and 'ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF RIGHTS UNDER ARTICLE 4 OF THE EU DIRECTIVE 2019/790'. Collecting the text for model training is therefore against the publisher's stated terms, as already recorded for cftc-public-comments. Blocked, no fetcher."
+  },
+  "license": {
+    "name": "Publisher terms (CFTC website)",
+    "url": "https://www.cftc.gov/robots.txt",
+    "redistribution": "unknown",
+    "notes": "US government agency, but the site reserves text-and-data-mining rights (ai-train=no). The attachments are authored by the exchanges and clearing houses."
+  },
+  "size": {
+    "records_estimate": 58000,
+    "bytes_estimate": 15000000000,
+    "tokens_estimate": 350000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real counts from the pager: TradingOrganizationRules 239 pages x 50 = 11,950 filings; ClearingOrganizationRules 103 x 50 = 5,150; SwapExecutionFacilityRules 28 x 50 = 1,400; PTCDCMRules 127 x 50 = 6,350; TradingOrganizationProducts 515 x 50 = 25,750; DataRepositoryRules about 100. Mean PDF bytes per filing from a sample of 96 rule filings (HEAD content-length of every attachment, 3 filings per page across random pages): trading rules 258 KB, clearing 662 KB, SEF 766 KB; products 275 KB (20 filings); PTC rules 55 KB (16 filings); about 25 percent of rows, mostly older than about 2012, have no attachment. Total about 15 GB of PDF. Characters per PDF byte measured with pdftotext on 7 filings: 0.135 (heavy-tailed: two clearing and SEF filings of 400,000-500,000 characters); 0.10 used. 15e9 x 0.10 = 1.5B characters / 4.3 = about 350M tokens. Not collectable (blocked), so does not count; the heavy tail makes this low confidence. Re-check: blocked, so it contributes nothing to the headline regardless of unique_fraction.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "No public scraper found for the Industry Filings tool",
+      "url": "https://www.cftc.gov/IndustryOversight/IndustryFilings/index.htm",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Searched GitHub and PyPI; none."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, cftc.gov (no bulk file or API for filings; the HTML tool is the only route), robots.txt.",
+  "fetch": {
+    "full_fetch_notes": "No fetcher written; see blocked_reason. If the CFTC grants text-and-data-mining permission: page each list with ?page=N (50 rows), open each row's detail page, download every https://www.cftc.gov/filings/ link, then pdftotext.",
+    "declared": "blocked",
+    "blocked_reason": "cftc.gov robots.txt carries 'Content-Signal: search=yes,ai-train=no' with an express Article 4 DSM reservation against AI training. A human could ask the CFTC for text-and-data-mining permission or request the filings through FOIA; the SEC-side SRO releases (sec-sro-rule-filing-releases) and the exchanges' own rulebook sites are the alternative for the exchanges that also file with the SEC."
+  },
+  "edges": [
+    {
+      "to": "cftc-public-comments",
+      "type": "complements",
+      "via": "exchange / rule",
+      "note": "Same agency, same blocked terms; comments on CFTC rules versus exchange rule submissions."
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "complements",
+      "via": "registered entity",
+      "note": "No-action relief often accompanies a rule submission."
+    },
+    {
+      "to": "sec-sro-rule-filing-releases",
+      "type": "complements",
+      "via": "exchange / clearing house",
+      "note": "SEC counterpart for securities exchanges and clearing agencies; CME and ICE entities file on both sides."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "governs",
+      "via": "CME Group contract",
+      "note": "Contract specifications and rules behind CME data."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "governs",
+      "via": "contract market",
+      "note": "Product certifications create the contracts reported in COT."
+    },
+    {
+      "to": "cftc-swaps-report",
+      "type": "governs",
+      "via": "SEF / DCO",
+      "note": "SEF and DCO rules govern the swaps reported weekly."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "governs",
+      "via": "swap data repository",
+      "note": "SDR rule submissions govern public price dissemination."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "influences",
+      "via": "registered entity",
+      "note": "Rule violations are enforced against the entities filing here."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "governs",
+      "via": "Kalshi contract",
+      "note": "Event-contract certifications by KalshiEX and other DCMs are filed here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Exchange-hosted rulebooks (CME Group Rulebook, ICE, Cboe rules)",
+      "url": "https://www.cmegroup.com/rulebook/",
+      "why": "Easier route to the same rule text if their terms permit; cmegroup.com did not respond to a plain client during checks."
+    }
+  ],
+  "id": "cftc-industry-filings-rule-submissions",
+  "construction": {
+    "method": "extract",
+    "summary": "Filing detail pages and attached PDFs converted to text (not run: collection is blocked)",
+    "inputs": [
+      "list pages TradingOrganizationRules, ClearingOrganizationRules, SwapExecutionFacilityRules, TradingOrganizationProducts ?page=N",
+      "filing detail pages and https://www.cftc.gov/filings/ PDFs"
+    ],
+    "steps": [
+      "page each list with ?page=N (50 rows) and collect detail-page links",
+      "open each detail page and download every https://www.cftc.gov/filings/ attachment",
+      "pdftotext <file>.pdf - for each PDF; concatenate per filing id, submission letter first"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, used as a separate tool)"
+    ],
+    "compute": "minutes of CPU per 10,000 PDFs; about 15 GB of downloads"
+  }
+}

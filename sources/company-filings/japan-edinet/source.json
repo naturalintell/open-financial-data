@@ -1,0 +1,199 @@
+{
+  "id": "japan-edinet",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "EDINET_API_KEY"
+    ],
+    "steps": [
+      "1. Open https://api.edinet-fsa.go.jp/api/auth/index.aspx?mode=1 (the official EDINET API key registration/sign-in page; allow pop-ups for api.edinet-fsa.go.jp). The earlier api-portal.edinet-fsa.go.jp address did not resolve when checked.",
+      "2. Choose to create an account with your own email address, complete the verification/multi-factor step, and accept the EDINET API terms of use yourself.",
+      "3. After sign-in, use the API key issuance screen (https://api.edinet-fsa.go.jp/WEEE0090.aspx) to issue a key; copy the Subscription-Key shown. The API is free of charge.",
+      "4. Add the line EDINET_API_KEY=<the key> to .env in the open-financial-data repo root.",
+      "5. Verify with: ./ofd test japan-edinet --limit 5"
+    ]
+  },
+  "leads": [
+    {
+      "name": "TDnet timely disclosure (JPX)",
+      "url": "https://www.release.tdnet.info/inbs/I_main_00.html",
+      "why": "Exchange timely disclosures, last 31 days free (built as tdnet-japan-timely-disclosure)."
+    },
+    {
+      "name": "JPX listed company list (data_j.xls)",
+      "url": "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html",
+      "why": "Securities code, industry, market segment for every TSE issuer."
+    },
+    {
+      "name": "gBizINFO (METI)",
+      "url": "https://info.gbiz.go.jp/",
+      "why": "Corporate-number-keyed open data on subsidies, procurement, certifications; REST API needs token."
+    },
+    {
+      "name": "National Tax Agency corporate number publication",
+      "url": "https://www.houjin-bangou.nta.go.jp/",
+      "why": "Authoritative registry of ~5M Japanese corporate numbers; bulk CSV downloads."
+    },
+    {
+      "name": "EDINET XBRL taxonomy files",
+      "url": "https://www.fsa.go.jp/search/20231211.html",
+      "why": "Taxonomy needed to interpret tags."
+    },
+    {
+      "name": "JPX/TSE 'Corporate governance reports' search",
+      "url": "https://www2.jpx.co.jp/tseHpFront/CGKSuccessSearch.do",
+      "why": "Governance narrative for every listed company."
+    },
+    {
+      "name": "Japan FSA enforcement and administrative actions",
+      "url": "https://www.fsa.go.jp/en/news/",
+      "why": "Regulator actions against issuers and auditors."
+    }
+  ],
+  "name": "Japan FSA EDINET: disclosure documents API (securities reports, quarterly reports, large-holding reports)",
+  "publisher": "Financial Services Agency of Japan (FSA)",
+  "jurisdiction": "JP",
+  "homepage": "https://disclosure2.edinet-fsa.go.jp/",
+  "description": "EDINET is Japan's statutory electronic filing system: every annual securities report (yuho), quarterly/semi-annual report, extraordinary report, tender-offer and large-shareholding report, plus fund and ABS filings, as XBRL, PDF and converted CSV. API v2 lists filings per day and serves each document by docID. It is Japan's equivalent of SEC EDGAR, with rich Japanese narrative (business, risks, governance, pay) and tagged financials.",
+  "data_types": [
+    "annual reports",
+    "quarterly reports",
+    "XBRL financial statements",
+    "large shareholding reports",
+    "disclosure text",
+    "entity master"
+  ],
+  "formats": [
+    "json",
+    "zip",
+    "xbrl",
+    "csv",
+    "pdf"
+  ],
+  "identifiers": [
+    "EDINET code",
+    "securities code (secCode)",
+    "JCN corporate number (filerJCN)",
+    "docID"
+  ],
+  "update_frequency": "continuous (business days)",
+  "coverage": {
+    "start": "2016 (API serves ~10 years; archive site older)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Not formally published; the FSA asks clients to be moderate. Fetcher throttles to ~5 req/s per host.",
+    "endpoints": [
+      "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=YYYY-MM-DD&type=2&Subscription-Key=KEY",
+      "https://api.edinet-fsa.go.jp/api/v2/documents/{docID}?type={1 xbrl|2 pdf|3 attach|4 english|5 csv}&Subscription-Key=KEY",
+      "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key after one-time portal registration; then plain JSON list per day (~2,500 days for 10 years) and one download per document. XBRL/CSV parsing needed for structured data. Rated 2 because of the key."
+  },
+  "license": {
+    "name": "EDINET terms of use (Government of Japan Standard Terms of Use v2.0, CC BY 4.0-compatible)",
+    "url": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html",
+    "redistribution": "conditional",
+    "notes": "Public disclosures re-usable with source attribution under the FSA terms; confirm the current wording on the portal when registering the key. Not verified because the API could not be called without a key. Fetcher untested live because it needs a key (unauthenticated calls return HTTP 401)."
+  },
+  "size": {
+    "records_estimate": 600000,
+    "bytes_estimate": 150000000000,
+    "tokens_estimate": 12000000000,
+    "kind": "mixed",
+    "method": "Not measured (no key). Bottom-up: ~10 years x ~60k filings/year listed by the API = ~600k documents, of which ~150k are full financial reports (yuho ~4k/yr, quarterly ~12k/yr before 2024, plus semi-annual and amendments) at ~80k tokens each of Japanese XBRL text (~12B); ~450k short filings (large-holding, treasury, fund) at ~1k tokens add ~0.5B. Excludes PDFs.",
+    "confidence": "low",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "matthelmer/edinet-tools",
+      "url": "https://github.com/matthelmer/edinet-tools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Maintained v2 client; endpoint and docTypeCode handling checked against the spec."
+    },
+    {
+      "name": "ajtgjmdjp/edinet-mcp",
+      "url": "https://github.com/ajtgjmdjp/edinet-mcp",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "EDINET XBRL parser plus caching client; useful for the parsing stage."
+    },
+    {
+      "name": "chakki-works/xbrr",
+      "url": "https://github.com/chakki-works/xbrr",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "XBRL reader for EDINET documents (API layer is v1)."
+    },
+    {
+      "name": "FSA EDINET API specification v2",
+      "url": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html",
+      "license": "Gov. of Japan terms",
+      "used": "yes",
+      "notes": "Official request/response definitions the fetcher follows."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample mode: N = document-list rows to collect (newest business days first); also downloads 3 CSV zips. Needs EDINET_API_KEY. About 2,500 list requests plus ~150k CSV zip downloads (type=5, only where csvFlag=1). Resumable by file. Edinetcode.zip (CP932 CSV, 11,481 filers) is keyless and downloaded first. Run only after the key is set; the fetcher could not be exercised live without a key, so first run should use --limit 5."
+  },
+  "edges": [
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "complements",
+      "via": "securities code",
+      "note": "TDnet carries the exchange-side timely disclosures for the same issuers."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "JCN corporate number",
+      "note": "LEI records for Japanese entities include the JCN registration id."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "",
+      "note": "Comparable statutory filing archive; Japanese ADR issuers file 20-F too."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "XBRL concepts",
+      "note": "Financials tagged with JPPFS taxonomy vs US-GAAP."
+    },
+    {
+      "to": "japan-e-stat",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "National statistics context for Japanese issuers."
+    },
+    {
+      "to": "boj-documents",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "BoJ policy decisions that drive disclosed results."
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "JGB yields behind reported interest costs."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "securities code (P414)",
+      "note": "Wikidata items carry TSE codes."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

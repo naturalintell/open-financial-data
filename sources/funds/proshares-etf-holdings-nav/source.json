@@ -1,0 +1,168 @@
+{
+  "id": "proshares-etf-holdings-nav",
+  "name": "ProShares ETF daily holdings, full NAV/AUM history, performance and splits (data downloads)",
+  "vertical": "funds",
+  "publisher": "ProShares / ProFunds Group",
+  "jurisdiction": "US",
+  "homepage": "https://www.proshares.com/resources/data-downloads",
+  "description": "Four keyless CSVs behind ProShares' data-downloads page: today's holdings of every ProShares ETF including swaps and futures with notional exposure (psdlyhld.csv), the complete daily NAV, shares outstanding and AUM history of about 166 funds back to 2006 (historical_nav.csv), NAV and market-price returns, and split history with pre/post CUSIPs. ProShares is the largest leveraged and inverse ETF family, so the derivative exposure and daily-reset NAV path are rare, un-lagged data that N-PORT only shows monthly.",
+  "data_types": [
+    "holdings",
+    "nav",
+    "aum",
+    "performance",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker",
+    "CUSIP",
+    "SEDOL"
+  ],
+  "update_frequency": "daily (trading days)",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://accounts.profunds.com/etfdata/psdlyhld.csv",
+      "https://accounts.profunds.com/etfdata/historical_nav.csv",
+      "https://accounts.profunds.com/etfdata/etf_performance.csv",
+      "https://accounts.profunds.com/etfdata/etf_splits.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four keyless static CSV files linked from the data-downloads page. Holdings are a latest-day snapshot only; history accrues only if the fetcher runs daily (the fetcher saves each snapshot under its as-of date). Licence is restrictive (see licence notes); the technical difficulty is 1."
+  },
+  "license": {
+    "name": "ProShares website Terms and Conditions of Use (non-commercial information; copying and mirroring need written permission)",
+    "url": "https://www.proshares.com/legal/terms-and-conditions",
+    "redistribution": "no",
+    "notes": "Terms read 2026-12: content is 'for information, education and non-commercial purposes only' and 'no permission is granted to sell, copy, publish, reproduce, distribute... mirror' without ProShares' written permission. The four CSVs are openly linked from the Data Downloads page for investors, so fetching them is the intended use, but republishing the raw files or training on them commercially needs ProShares' permission."
+  },
+  "size": {
+    "records_estimate": 557000,
+    "bytes_estimate": 55100000,
+    "tokens_estimate": 18900000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Fetched live: historical_nav.csv 53.1 MB / 535,961 rows, psdlyhld.csv 1.8 MB / 19.7k rows, performance 0.13 MB, splits 0.03 MB = 55.1 MB. 2.92 bytes/token measured by ./ofd test on a 116 KB sample gives about 18.9M tokens. NAV history is unique; the holdings snapshot overlaps lagged N-PORT, hence 0.7.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "ProShares data-downloads page",
+      "url": "https://www.proshares.com/resources/data-downloads",
+      "license": "ProShares terms",
+      "used": "yes",
+      "notes": "Official page linking the four CSV endpoints; confirmed by live fetch."
+    },
+    {
+      "name": "etf-scraper (PyPI)",
+      "url": "https://pypi.org/project/etf-scraper/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Multi-issuer holdings scraper (iShares, SSGA, Vanguard, Invesco); does not cover ProShares, not used."
+    }
+  ],
+  "prior_art_searched": "ProShares site, PyPI and GitHub searches for ETF holdings scrapers.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit scales the byte prefix read of each of the 4 files (limit*300 bytes, minimum 30 KB). Full run downloads four files, 55 MB, under a minute. Re-run daily after the US close to accumulate holdings history; historical_nav.csv is replaced in full each run."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP / ticker",
+      "note": "Daily un-lagged swap and futures exposure vs monthly lagged N-PORT holdings of the same ETFs."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Map ETF ticker to series and class ids."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "ProShares Advisors files 13F; compare with daily holdings."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker / CUSIP",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Holding ticker to issuer CIK."
+    },
+    {
+      "to": "ark-invest-etf-holdings",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Same type of issuer-published daily holdings file for another ETF family."
+    },
+    {
+      "to": "direxion-etf-holdings",
+      "type": "complements",
+      "via": "underlying index / swap counterparties",
+      "note": "Competing leveraged ETF family; compare swap exposure."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "reports_on",
+      "via": "underlying index / VIX futures",
+      "note": "Leveraged and VIX ETFs (VIXY, UVXY, SVXY) hold the futures traded at Cboe."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Short interest in leveraged ETFs against their NAV and share creation."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "reports_on",
+      "via": "adviser name",
+      "note": "ProShares Advisors LLC is a registered adviser."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ProShares fund fact sheets and daily premium/discount",
+      "url": "https://www.proshares.com/our-etfs",
+      "why": "Per-fund pages with premium/discount history and distributions."
+    },
+    {
+      "name": "ProShares per-fund historical NAV files (ByFund)",
+      "url": "https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv",
+      "why": "Single-fund slices of the same history, useful for incremental updates."
+    },
+    {
+      "name": "Direxion/ProShares leveraged ETF rebalancing disclosures",
+      "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse",
+      "why": "Daily reset mechanics documents."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "govinfo-billsum-bill-summaries",
+  "name": "CRS bill summaries (govinfo BILLSUM bulk XML, 113th Congress onward)",
+  "vertical": "regulation",
+  "publisher": "US Government Publishing Office / Library of Congress CRS",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/bulkdata/BILLSUM",
+  "description": "One record is the plain-English summary, written by the Congressional Research Service, of one bill or resolution at each legislative stage (introduced, reported, passed House, enacted), with the measure id, origin chamber and dates. It covers every House and Senate measure since 2013. Short, dense summaries are the cleanest way to see what a financial bill actually does before reading the statutory text.",
+  "data_types": [
+    "bill summaries",
+    "legislative text"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "congress",
+    "measure type and number (e.g. 118hr1)",
+    "bill id"
+  ],
+  "update_frequency": "continuous as CRS publishes summaries",
+  "coverage": {
+    "start": "2013 (113th Congress)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. About 89,000 small files, one request each; keep to a few requests per second.",
+    "endpoints": [
+      "https://www.govinfo.gov/bulkdata/BILLSUM",
+      "https://www.govinfo.gov/bulkdata/BILLSUM/{congress}/{type}",
+      "https://www.govinfo.gov/bulkdata/BILLSUM/{congress}/{type}/BILLSUM-{congress}{type}{number}.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key and no limits that matter, but the repository exposes one file per measure (about 89,000 files, 261 MB), so the full run is many small requests rather than a few zips. Listings are HTML pages read with a regex."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "CRS summaries are produced by a legislative-branch agency; GovInfo states no copyright restriction."
+  },
+  "size": {
+    "records_estimate": 89000,
+    "bytes_estimate": 261000000,
+    "tokens_estimate": 63500000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "congress-gov-bills",
+      "congress-gov-api"
+    ],
+    "method": "Summed the data-size of every file in the 7 congress listings (113th-119th, 8 bill types each): 89,307 files, 261 MB. ./ofd test measured 4.11 bytes per token on a sample, so 261 MB / 4.08 = 63.5M tokens. The same CRS summary text is embedded in the BILLSTATUS XML held by congress-gov-bills, so only a small share is unique.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "unitedstates/congress (bill summaries scraper)",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Scrapes summaries from govinfo BILLSUM; the bulk files can be fetched directly so no code was reused."
+    },
+    {
+      "name": "GovInfo bulk data GitHub repo",
+      "url": "https://github.com/usgpo/bulk-data",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Documents the BILLSUM XML schema and repository layout."
+    }
+  ],
+  "prior_art_searched": "github.com/usgpo/bulk-data, unitedstates/congress, PyPI search for billsum",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "About 89,000 files and 261 MB for the 113th-119th Congresses; roughly 8 to 10 hours at the default throttle. Resumable: existing files are skipped. Re-run for the current congress periodically as summaries are revised.",
+    "sample_limit_meaning": "limit = number of summary files, taken from the newest congress and first bill type (15 is enough)."
+  },
+  "edges": [
+    {
+      "to": "congress-gov-bills",
+      "type": "derived_from",
+      "via": "congress + measure type + number",
+      "note": "The same CRS summaries sit inside BILLSTATUS records; BILLSUM is the standalone extract."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "CRS authorship",
+      "note": "Bill summaries from the same research service as the long-form reports."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "via": "public law number",
+      "note": "Enacted-stage summaries describe the laws printed in the Statutes at Large."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "bill number / public law",
+      "note": "Summaries explain which US Code titles an enacted bill amends."
+    },
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "via": "bill number",
+      "note": "Committee reports carry the full analysis behind each reported bill."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "bill number",
+      "note": "LD-2 filings list the bills lobbied on."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "via": "bill number / congress",
+      "note": "Roll-call votes on the measures summarised."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GovInfo BILLS bill text",
+      "url": "https://www.govinfo.gov/bulkdata/BILLS",
+      "why": "Full bill text; already catalogued in congress-gov-bills."
+    },
+    {
+      "name": "CRS Legislative Information System subject terms",
+      "url": "https://www.congress.gov/browse/policy-area",
+      "why": "Policy-area and legislative-subject labels per bill, available via the Congress.gov API."
+    }
+  ]
+}

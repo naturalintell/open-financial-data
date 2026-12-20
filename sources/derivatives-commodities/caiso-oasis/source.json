@@ -1,0 +1,145 @@
+{
+  "id": "caiso-oasis",
+  "name": "CAISO OASIS: day-ahead LMPs, ancillary prices and load forecasts (California ISO)",
+  "vertical": "derivatives-commodities",
+  "publisher": "California Independent System Operator (CAISO)",
+  "jurisdiction": "US",
+  "homepage": "https://oasis.caiso.com/",
+  "description": "CAISO's Open Access Same-time Information System. Via the keyless SingleZip API: day-ahead hourly locational marginal prices for every aggregated pricing node (about 210,000 rows per day with energy, congestion, loss and GHG components), day-ahead ancillary service prices and day-ahead load forecasts by area. The same API serves real-time 15-minute LMPs and dozens of other reports. Day-ahead nodal LMPs are only retained for a rolling window of about 39 months.",
+  "data_types": [
+    "power prices",
+    "nodal prices",
+    "ancillary services",
+    "load forecasts"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "pricing node (APNODE)",
+    "operating date",
+    "hour",
+    "TAC area"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2023-08 for nodal LMPs (rolling 39 months); ancillary prices and load forecasts go back further",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "One request per 5 seconds requested by CAISO; fetcher sleeps 5.2 s",
+    "endpoints": [
+      "https://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&market_run_id=DAM&grp_type=ALL_APNODES&startdatetime=&enddatetime=&version=1&resultformat=6",
+      "queryname=PRC_AS",
+      "queryname=SLD_FCST",
+      "queryname=PRC_INTVL_LMP (real-time, not fetched by default)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but one request per 5 s: about 1,190 days of nodal LMPs plus ancillary prices and load forecasts back to 2014 is roughly 4,700 days x 2-3 requests, about 15 hours of crawling, plus 20 s retries when OASIS answers 'GroupZip DownLoad is in Processing'. Errors come back as an XML-in-zip with HTTP 200, handled by the fetcher. Nodal LMP history is a rolling window, so it must be crawled before it expires."
+  },
+  "license": {
+    "name": "CAISO Terms of Use (public records, credit required)",
+    "url": "https://www.caiso.com/privacy-terms-of-use",
+    "redistribution": "conditional",
+    "notes": "The terms say the Website materials and information are public records under California law and may be used if all copyright and other notices are kept and the California ISO is credited; third-party material excluded. Read 2026-12."
+  },
+  "size": {
+    "records_estimate": 330000000,
+    "bytes_estimate": 57000000000,
+    "tokens_estimate": 23000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured day-ahead PRC_LMP ALL_APNODES days: 212,041 rows and 41.2 MB uncompressed on 2026-12-08, 283,801 rows and 54.9 MB on 2023-12-01 and 2024-06-03. The endpoint only returns data from 2023-08-31 (probed 2026-12-11; 'No data returned' before), so about 1,190 days x about 48 MB = 57 GB; PRC_AS (68 KB/day) and SLD_FCST (15-47 KB/day) add under 0.5 GB. 57 GB / 2.47 bytes/token measured by ./ofd test = 23B tokens. Real-time LMPs are not counted. A later check corrected the earlier 47B figure, which assumed 4,640 days of history that the API does not serve. Low confidence: the window is rolling and source counts vary.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "gridstatus",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "yes",
+      "notes": "CAISO module shows query names and parameters."
+    },
+    {
+      "name": "CAISO OASIS interface specification",
+      "url": "https://www.caiso.com/documents/oasis-interfacespecification_v5_1_1clean_fall2017release.pdf",
+      "license": "CAISO",
+      "used": "consulted",
+      "notes": "API parameters."
+    }
+  ],
+  "prior_art_searched": "gridstatus, CAISO OASIS docs.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit=N is N operating days, 3 requests each. Full run walks back day by day to 2014-04-01 but drops a query after 30 consecutive empty days (PRC_LMP stops at about 2023-08-31), so expect about 1,190 days of nodal LMPs (about 57 GB uncompressed, 2 MB zipped per day) and about 15 hours at 5 s spacing; resumable. The LMP window rolls forward daily, so crawl early. Add PRC_INTVL_LMP hourly requests for real-time prices (20 MB per hour)."
+  },
+  "edges": [
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "note": "Another ISO's nodal prices."
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "Another ISO's nodal prices."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "ieso-ontario-market-reports",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "note": "EIA-930 demand, generation and interchange for CAISO.",
+      "via": "balancing authority CISO"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "joins_on",
+      "note": "Bilateral power sales at CAISO hubs.",
+      "via": "hub NP15 / SP15"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "note": "Resource sources map to EIA plant codes.",
+      "via": "plant / resource"
+    }
+  ],
+  "leads": [
+    {
+      "name": "CAISO real-time 15-minute LMPs (PRC_INTVL_LMP)",
+      "url": "https://oasis.caiso.com/",
+      "why": "Largest report family; about 480 MB/day."
+    },
+    {
+      "name": "CAISO Market Performance reports (DMM)",
+      "url": "https://www.caiso.com/library",
+      "why": "Market monitor annual reports."
+    }
+  ]
+}

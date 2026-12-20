@@ -1,0 +1,202 @@
+{
+  "id": "oecd-data",
+  "name": "OECD Data Explorer (SDMX 2.1 REST API, all dataflows)",
+  "vertical": "macro",
+  "publisher": "Organisation for Economic Co-operation and Development",
+  "jurisdiction": "Global",
+  "homepage": "https://data-explorer.oecd.org",
+  "description": "The OECD's public SDMX API publishes about 1,550 dataflows: national accounts (annual, quarterly, sector), consumer and producer prices, house prices, labour force, trade in value added, tax revenues, pensions, government at a glance, education, health, innovation, regional and environmental statistics. One record is one observation keyed by country, measure and period. It is the main harmonised source for developed-economy macro and public-finance comparisons.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "labour",
+    "public finance",
+    "regional statistics"
+  ],
+  "formats": [
+    "csv",
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "ISO 3166 alpha-3 country code",
+    "OECD dataflow id",
+    "SDMX series key",
+    "NUTS/TL regional codes",
+    "ISIC/COICOP codes"
+  ],
+  "update_frequency": "daily to annual per dataflow",
+  "coverage": {
+    "start": "1947 (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Documented OECD quota: 60 data downloads per hour (an older notice says 20/hour and 20/minute); above it HTTP 429 and a temporary block. Full run is paced at 61 s per flow (OECD_MIN_INTERVAL) with a 10-minute sleep on 429; VPN or anonymised traffic is not allowed.",
+    "endpoints": [
+      "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "https://sdmx.oecd.org/public/rest/data/{agency},{flow},{version}/all?format=csv",
+      "https://sdmx.oecd.org/public/rest/data/{agency},{flow},{version}/{key}?startPeriod=&lastNObservations="
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Raised on re-check from 2. OECD documents a fair-use quota of 60 data downloads per hour (older notice: 20 per hour, 20 per minute) and blocks clients above it with HTTP 429, so 1,557 flows need about 26 hours of paced requests; the fetcher now waits 61 s per flow in the full run and sleeps 10 min on 429. The largest flows (DF_PRICES_ALL 264 MB) may still need key or period slicing."
+  },
+  "license": {
+    "name": "OECD Terms and Conditions (CC BY 4.0 for most data)",
+    "url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "redistribution": "conditional",
+    "notes": "OECD data are generally CC BY 4.0 with attribution; some third-party datasets (e.g. Eurostat HICP copies, proprietary sources) carry their own terms noted in the dataflow. Re-check: per OECD open-by-default policy, content published from 1 July 2024 is CC BY 4.0 by default, older content falls under earlier terms described as broadly similar; third-party data excluded. terms page returns 403 to scripts."
+  },
+  "size": {
+    "records_estimate": 600000000,
+    "bytes_estimate": 53800000000,
+    "tokens_estimate": 22400000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "eurostat",
+      "ecb-data-portal"
+    ],
+    "method": "Random sample of 13 of 1,557 dataflows, full CSV size: mean 34.5 MB (range 0 to 277 MB, strongly skewed; DF_PRICES_ALL alone is 264 MB, 2.78 M rows at 95 bytes/row) x 1,557 = about 54 GB. Divided by 2.4 bytes/token (codes and short numbers; ./ofd test sample measured 1.9 on lastNObservations=1 rows). Heavy-tailed, so +/-50%.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OECD Data API documentation (official)",
+      "url": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf",
+      "license": "OECD terms",
+      "used": "yes",
+      "notes": "Endpoint patterns, csv formats and rate-limit guidance."
+    },
+    {
+      "name": "opensdmx (ondata)",
+      "url": "https://github.com/ondata/opensdmx",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "CLI and library for Eurostat/OECD/ISTAT SDMX; used to cross-check endpoint conventions."
+    },
+    {
+      "name": "sdmx1",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with OECD source definitions."
+    }
+  ],
+  "prior_art_searched": "OECD developer documentation, GitHub (ondata/opensdmx, khaeru/sdmx)",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts dataflows (priority flows first); sample uses lastNObservations=1. Full run: 1,557 gzip CSV files, estimated 54 GB uncompressed (about 8 GB gzipped), resumable (existing files skipped), but paced at 61 s per request because of the 60/hour quota (about 26 hours). Failures (e.g. 413/422 for oversized flows) are logged to data/_failed.txt and should be re-fetched by key or by startPeriod slices."
+  },
+  "edges": [
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF cross-country macro for non-OECD coverage.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "WB panel for non-OECD economies.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "note": "Eurostat is the source for many EU rows in OECD flows (HICP, labour).",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "oecd-pension-statistics",
+      "type": "part_of",
+      "note": "Pension statistics are an OECD dataflow family.",
+      "via": "dataflow id"
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "part_of",
+      "note": "TiVA/ICIO is an OECD trade-in-value-added product.",
+      "via": "country, industry"
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "BIS credit and property price series complement OECD house price and national accounts data.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the OECD provider.",
+      "via": "series key"
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "UK national statistics vs OECD harmonised UK rows.",
+      "via": "UK"
+    },
+    {
+      "to": "oecd-dac-crs-bulk",
+      "type": "complements",
+      "via": "country, year",
+      "note": "ODA flows"
+    },
+    {
+      "to": "oecd-insurance-statistics",
+      "type": "part_of",
+      "via": "dataflow",
+      "note": "insurance dataflows"
+    },
+    {
+      "to": "oecd-pension-entitlements-table29",
+      "type": "part_of",
+      "via": "dataflow",
+      "note": "pension dataflows"
+    },
+    {
+      "to": "un-data",
+      "type": "complements",
+      "via": "ISO country",
+      "note": ""
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD Economic Outlook (full text and database)",
+      "url": "https://www.oecd.org/en/publications/serials/oecd-economic-outlook_16097408.html",
+      "why": "Biannual forecasts with country notes; the database is in the SDMX flows, the narrative is PDF."
+    },
+    {
+      "name": "OECD iLibrary / OECD publications (PDF reports, working papers)",
+      "url": "https://www.oecd.org/en/publications.html",
+      "why": "Large public-policy text corpus with OECD working papers open access."
+    },
+    {
+      "name": "OECD Revenue Statistics and Global Revenue Statistics Database",
+      "url": "https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html",
+      "why": "Tax-to-GDP by country, also an SDMX flow family."
+    },
+    {
+      "name": "OECD Corporate Governance Factbook / Capital Market Review",
+      "url": "https://www.oecd.org/en/topics/corporate-governance.html",
+      "why": "Cross-country capital market and ownership data."
+    },
+    {
+      "name": "OECD Data Explorer search index",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/all",
+      "why": "Source for catalogue metadata (names, descriptions, annotations) of 1,557 flows."
+    }
+  ]
+}

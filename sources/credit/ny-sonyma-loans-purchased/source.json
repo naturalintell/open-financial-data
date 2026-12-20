@@ -1,0 +1,143 @@
+{
+  "id": "ny-sonyma-loans-purchased",
+  "name": "SONYMA (State of New York Mortgage Agency) loans purchased, loan-level, 2004 onward",
+  "vertical": "credit",
+  "publisher": "State of New York Mortgage Agency",
+  "jurisdiction": "US-NY",
+  "homepage": "https://data.ny.gov/Housing-Development/State-of-New-York-Mortgage-Agency-SONYMA-Loans-Purchas/22ew-dxez",
+  "description": "One row per mortgage purchased by SONYMA: bond series, original loan amount, purchase date and year, original LTV, loan type (conventional, FHA, VA), down-payment assistance amount, term, county and FIPS code, number of units, property and housing type and household size. Purchases run 2004 to 2016 (the portal copy has not been updated since July 2016). A small, clean state housing-finance agency loan tape.",
+  "data_types": [
+    "loan-level mortgage purchases",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "County FIPS",
+    "Bond series"
+  ],
+  "update_frequency": "static (portal data last updated July 2016)",
+  "coverage": {
+    "start": "2004",
+    "end": "2016"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.ny.gov/resource/22ew-dxez.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 28.5k loans in two pages."
+  },
+  "license": {
+    "name": "OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)",
+    "url": "https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52",
+    "redistribution": "yes",
+    "notes": "The OPEN-NY terms (PDF, 6 pages, March 2013) allow free reuse with no attribution, share-alike or pre-approval, only lawful use. Individual datasets state no separate licence."
+  },
+  "size": {
+    "records_estimate": 28528,
+    "bytes_estimate": 4171449,
+    "tokens_estimate": 1623132,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from SoQL count(*): loans 28,528. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 4,171,449 bytes; at the measured 2.57 bytes/token that is 1,623,132 tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows. Full run is two pages of 25,000 rows (about 4 MB)."
+  },
+  "edges": [
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "complements",
+      "via": "County / loan type",
+      "note": "FHA loan-level comparison."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "County FIPS / loan amount / LTV",
+      "note": "HMDA also records these originations; a probabilistic match is possible."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "Loan characteristics",
+      "note": "GSE loan tape for comparable loans."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements",
+      "via": "FHA/VA loans",
+      "note": "Government loans from this agency may be pooled in Ginnie Mae securities."
+    },
+    {
+      "to": "ny-local-assessment-rolls",
+      "type": "joins_on",
+      "via": "County FIPS",
+      "note": "Property tax base of the same counties."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "Bond series",
+      "note": "SONYMA mortgage revenue bond series that funded the loans; official statements are on EMMA."
+    },
+    {
+      "to": "fhfa-mirs-interest-rate-survey",
+      "type": "complements",
+      "via": "State / loan characteristics",
+      "note": "Monthly interest-rate survey of new mortgages, for comparison with the state agency loan rates and terms."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "Loan characteristics (LTV, term, amount)",
+      "note": "GSE loan tape for comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other state housing finance agency loan data (CalHFA, MassHousing, Maryland CDA, Texas TDHCA)",
+      "url": "https://www.nchsa.org/",
+      "why": "State HFAs publish bond disclosure and some loan-level data; none catalogued."
+    },
+    {
+      "name": "NYS Homes and Community Renewal (HCR) open data",
+      "url": "https://data.ny.gov/",
+      "why": "Housing finance programme data."
+    }
+  ]
+}

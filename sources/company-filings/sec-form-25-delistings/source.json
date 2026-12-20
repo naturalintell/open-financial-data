@@ -1,0 +1,182 @@
+{
+  "id": "sec-form-25-delistings",
+  "name": "SEC Form 25 and 25-NSE: delisting and exchange-deregistration notices",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "Each Form 25 or 25-NSE is the notice that a security is being removed from a national securities exchange (voluntary delisting by the issuer, or exchange-initiated after a merger, bankruptcy, failure to meet listing standards or a tender offer). Short structured filings naming issuer, exchange, security class and the rule relied on. They fix the date a company stops being publicly traded.",
+  "data_types": [
+    "delisting notices",
+    "listing events"
+  ],
+  "formats": [
+    "txt",
+    "sgml"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number",
+    "exchange",
+    "security class",
+    "SEC file number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index walk plus one request per filing; roughly 45,000 small filings, about 2.5 hours at 6 requests/s. Needs the OFD_CONTACT setup step only. The index parser and form filters were also checked offline against a synthetic form.idx only. Audit re-rating from 2: one filing per request, about 45k requests; same as the sibling per-form slices (the Feed tarballs in sec-edgar-filings are the bulk route)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR content is public; SEC fair-access policy applies (10 requests/second, declared User-Agent)."
+  },
+  "size": {
+    "records_estimate": 45000,
+    "bytes_estimate": 270000000,
+    "tokens_estimate": 54000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Assumed: about 1,500 Form 25/25-NSE filings per year for 1996-2026, about 45,000 filings x about 6 KB complete submission text (SGML header plus a 1-2 page form) / 4 bytes per token assumed = about 54M tokens. Not sampled. Re-check: sec-edgar-filings' 'other forms' remainder is unquantified so no overlap discount is applied. Audit: these filings are inside the whole-archive Feed tarballs counted in sec-edgar-filings (all form types, XML forms included), so unique_fraction is 0 like the other per-form SEC slices.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-form-25-delistings. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Expected result: status passed and a handful of .txt submissions under .samples/sec-form-25-delistings/<year>/QTR<q>/. If it still says needs_setup, check that .env is in the repo root and the line has no quotes."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-proxy-statements fetcher (this repo)",
+      "url": "sources/company-filings/sec-proxy-statements/fetch.py",
+      "license": "repo-internal",
+      "used": "yes",
+      "notes": "Same EDGAR full-index form.idx walk and per-filing .txt download, with different form-type filters."
+    },
+    {
+      "name": "SEC EDGAR full-index (official)",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Quarterly form.gz / form.idx lists every filing with form type, CIK, date and path."
+    },
+    {
+      "name": "sec-api / edgartools / sec-edgar-downloader",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community clients that implement the same index-then-download pattern."
+    }
+  ],
+  "prior_art_searched": "SEC EDGAR full-index docs, edgartools, sec-edgar-downloader, and the sibling fetcher sec-proxy-statements in this repo.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "One request per filing from the quarterly form.idx, resumable; about 45,000 files. Filter is form type exactly 25 or 25-NSE. Cheaper alternative: pull the daily Feed tarballs via sec-edgar-filings and filter locally.",
+    "sample_limit_meaning": "N = filings downloaded from the newest quarter's form.idx (each cut at 400 KB)."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Delisting events against the issuer's complete filing history."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "CIK, Item 3.01",
+      "note": "Item 3.01 (notice of delisting) precedes or accompanies the Form 25."
+    },
+    {
+      "to": "sec-form-15-deregistrations",
+      "type": "complements",
+      "via": "CIK",
+      "note": "A Form 25 is usually followed by a Form 15 ending reporting duties."
+    },
+    {
+      "to": "sec-tender-offers-and-merger-filings",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Acquired targets are delisted after the tender or merger closes."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Halts and suspensions often precede the delisting."
+    },
+    {
+      "to": "sec-trading-suspensions",
+      "type": "complements",
+      "via": "CIK",
+      "note": "SEC trading suspensions precede revocation and forced delisting."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Ticker-to-CIK mapping resolves the delisted symbol."
+    },
+    {
+      "to": "maud-merger-agreements",
+      "type": "complements",
+      "via": "target CIK",
+      "note": "Merger closings end in delisting."
+    },
+    {
+      "to": "us-courts-bankruptcy-statistics",
+      "type": "complements",
+      "via": "year",
+      "note": "Chapter 11 waves coincide with delisting waves."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "company name",
+      "note": "Earlier private raising of the issuer."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "SEC accession number",
+      "note": "Every filing here is also in the whole-archive source, which carries the tokens."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Nasdaq and NYSE delisting notices / non-compliance letters",
+      "url": "https://listingcenter.nasdaq.com/",
+      "why": "Exchange-side deficiency notices that precede Form 25."
+    },
+    {
+      "name": "SEC Section 12(j) revocation orders",
+      "url": "https://www.sec.gov/litigation/admin.shtml",
+      "why": "Involuntary deregistration of delinquent filers."
+    }
+  ]
+}

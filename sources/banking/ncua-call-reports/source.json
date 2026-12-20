@@ -1,0 +1,156 @@
+{
+  "id": "ncua-call-reports",
+  "name": "NCUA Form 5300 Call Report Quarterly Data",
+  "vertical": "banking",
+  "publisher": "National Credit Union Administration",
+  "jurisdiction": "US",
+  "homepage": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data",
+  "description": "Quarterly Call Report (Form 5300) data for every federally insured credit union, 1994 to present: about 3,300 account fields across 17 wide tables (assets, shares, loans by type, delinquency, income, capital, members, employees, branches) plus the account dictionary. It is the credit-union counterpart of the bank Call Report and the only complete source for the ~4,500 US credit unions.",
+  "data_types": [
+    "regulatory filings",
+    "credit union financials",
+    "structured"
+  ],
+  "formats": [
+    "csv/txt in zip"
+  ],
+  "identifiers": [
+    "NCUA CU_NUMBER (charter)",
+    "JOIN_NUMBER",
+    "state",
+    "FIPS (branch)"
+  ],
+  "update_frequency": "quarterly (about 8-9 weeks after quarter end; revisions republished at the same URL)",
+  "coverage": {
+    "start": "1994-03",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No published limit.",
+    "endpoints": [
+      "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data (index)",
+      "https://ncua.gov/files/publications/analysis/call-report-data-YYYY-MM.zip",
+      "https://ncua.gov/files/publications/data-apps/QCRYYYYMM.zip (1994-2015)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain zip links on one index page; no key, no limit. The server omits Content-Length so total size has to be estimated."
+  },
+  "license": {
+    "name": "US Government work (no licence page; presumed public domain)",
+    "url": "https://ncua.gov/",
+    "redistribution": "unknown",
+    "notes": "NCUA states no licence on the download page; as a federal agency work it is presumed public domain, unconfirmed. Branch/officer files contain names of credit union officers (public filings)."
+  },
+  "size": {
+    "records_estimate": 520000,
+    "bytes_estimate": 6200000000,
+    "tokens_estimate": 2700000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "130 quarterly zips; four sampled zips are 6.7-8.6 MB (mean ~7.5 MB, ~1.0 GB total); the newest is 8.16 MB for 51.7 MB uncompressed (6.3x), giving ~6.2 GB; divided by 2.3 bytes/token measured on two members in ./ofd test.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bnovarini/ncua-data-analysis",
+      "url": "https://github.com/bnovarini/ncua-data-analysis",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scrapes zip links from the NCUA quarterly data page and builds tidy tables; confirmed the index page and table layout (FOICU, FS220*)."
+    },
+    {
+      "name": "pipeworx-io/mcp-ncua",
+      "url": "https://github.com/pipeworx-io/mcp-ncua",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Documents the three URL conventions (call-report-data-YYYY-MM.zip, Call-Report-Data-2015-xx.zip, data-apps/QCRYYYYMM.zip) and the ~56-day publication lag."
+    },
+    {
+      "name": "kylelegare/cu_MCP",
+      "url": "https://github.com/kylelegare/cu_MCP",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Polling approach for new and silently revised quarterly zips."
+    }
+  ],
+  "prior_art_searched": "GitHub (NCUA 5300 call report download), the NCUA quarterly data page.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of quarterly zips (1 = newest, 8 MB, <1 s). Full run downloads ~130 zips (~1 GB), resumable. Index page is parsed for hrefs, so new quarters appear automatically. Zips are saved raw; account dictionary files (ACCTDESC*) are inside."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "complements",
+      "via": "geography/state",
+      "note": "Bank half of US depository institutions."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "note": "Bank Call Report counterpart."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Bank branches vs credit union branches."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "NCUA charter / RSSD-LEI mapping",
+      "note": "Credit unions report HMDA."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "note": "Aggregate consumer credit including credit unions."
+    },
+    {
+      "to": "fed-sloos",
+      "type": "complements",
+      "note": "Bank lending standards survey (banks only)."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "complements",
+      "via": "geography",
+      "note": "Bank counterparts of credit unions."
+    },
+    {
+      "to": "ncua-letters-to-credit-unions",
+      "type": "complements",
+      "via": "NCUA charter number",
+      "note": "Supervisory letters addressed to the same filers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NCUA Credit Union and Corporate Call Report Data (corporate credit unions)",
+      "url": "https://ncua.gov/analysis/credit-union-corporate-call-report-data",
+      "why": "Corporate credit union 5310 data and the call report data dictionary pages."
+    },
+    {
+      "name": "NCUA enforcement actions",
+      "url": "https://ncua.gov/regulation-supervision/enforcement-actions",
+      "why": "Administrative orders against credit unions and officers (text)."
+    },
+    {
+      "name": "NCUA Letters to Credit Unions and Regulatory Alerts",
+      "url": "https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance",
+      "why": "Supervisory guidance text corpus."
+    }
+  ]
+}

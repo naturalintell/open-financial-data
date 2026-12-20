@@ -1,0 +1,110 @@
+{
+  "id": "ct-open-pension-payments",
+  "name": "Connecticut Open Pension: state retiree pension payment records 2012-present",
+  "vertical": "pensions",
+  "publisher": "State of Connecticut Office of the State Comptroller",
+  "jurisdiction": "US",
+  "homepage": "https://openpension.ct.gov/",
+  "description": "Pension payment records for retirees of the Connecticut State Employees Retirement System and teachers' plan, one row per payment since 2014: hashed employee id, bargaining unit and union, tier, state of residence, check and pay-end date, pension amount, retiree type. The publisher's table also carries retiree first and last names (real names on about 90 percent of rows; only older rows are masked as UNDISCLOSED); the fetcher does not request the name columns. About 8.3 million rows of benefit outflows from a large public plan.",
+  "data_types": [
+    "transactions",
+    "pension benefit payments",
+    "tabular"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "hashed employee id",
+    "tier",
+    "bargaining unit",
+    "check date"
+  ],
+  "update_frequency": "periodic",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; 50,000 rows per request",
+    "endpoints": [
+      "https://data.ct.gov/resource/rmqj-976w.json?$select=<columns without names>&$where=balance_year='{YYYY}'&$limit=50000&$offset=0&$order=:id"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA API but about 170 paged requests of 50,000 rows (deep offsets are slow, so the fetcher partitions by balance_year). Resumable: each year has a .done marker and an interrupted year continues from its complete lines on disk."
+  },
+  "license": {
+    "name": "No licence declared on data.ct.gov; state open data",
+    "url": "https://data.ct.gov/api/views/rmqj-976w.json",
+    "redistribution": "unknown",
+    "notes": "Metadata has no licence field (checked live). Rows from 2014 onward include named individuals' pension payments in the publisher's table; the fetcher omits the name columns, but redistribution of payment-level records is unclear and personal-data sensitivity is high."
+  },
+  "size": {
+    "records_estimate": 8330790,
+    "bytes_estimate": 3330000000,
+    "tokens_estimate": 1260000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Socrata select count(*) = 8,330,790 rows (live recheck). ./ofd test of 1,000 rows (name columns omitted) measured 400 bytes a row and 2.64 bytes per token, so 3.3 GB and about 1.26B tokens. Re-check: reclassified from supporting to marginal: the table is a repetitive per-payment ledger (hashed id, label strings, one amount) with very little information per token, and it is individual-level payment data; it must not count toward the headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "Socrata docs",
+      "used": "yes",
+      "notes": "$limit/$offset paging; the dataset also has a CSV export at /api/views/rmqj-976w/rows.csv?accessType=DOWNLOAD that is faster for a full pull."
+    }
+  ],
+  "prior_art_searched": "data.ct.gov, openpension.ct.gov, GitHub; the portal's own CSV export is the best bulk route.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows (earliest balance_year first). Full run: 13 year partitions (2014-2026), 8.3M rows, about 3.3 GB of JSON lines in about 170 requests; resumable per year and mid-year. Name columns are not requested (see description)."
+  },
+  "edges": [
+    {
+      "to": "ct-municipal-pension-funding",
+      "type": "complements",
+      "via": "State of Connecticut",
+      "note": "Municipal plan funding data from the same state."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "plan name (Connecticut SERS, TERS), fiscal year",
+      "note": "Plan-level actuarial totals; payments here sum to the benefit outflow reported there."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "via": "state FIPS 09",
+      "note": "Census records total benefit payments of Connecticut systems."
+    },
+    {
+      "to": "census-qspp-govspension-api",
+      "type": "complements",
+      "via": "state FIPS 09, SERS/TERS system",
+      "note": "Quarterly and state-level aggregates of the same flows."
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "complements",
+      "via": "Socrata portal",
+      "note": "Connecticut open expenditure ledger on the same state portal; pension payments are a separate ledger."
+    }
+  ],
+  "leads": []
+}

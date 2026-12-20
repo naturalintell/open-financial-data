@@ -1,0 +1,217 @@
+{
+  "id": "iati-registry-activity-files",
+  "name": "IATI Registry and published IATI activity files (development banks, bilaterals, UN, NGOs)",
+  "vertical": "public-finance",
+  "publisher": "International Aid Transparency Initiative (publisher-hosted files)",
+  "jurisdiction": "Global",
+  "homepage": "https://iatiregistry.org/",
+  "description": "The IATI Registry lists ~13,800 XML datasets from ~1,500 publishers. Each file holds activities with titles and descriptions, sector (DAC/CRS) and recipient-country codes, budgets, and transactions (commitments, disbursements, loan repayments), results and documents. Development-bank publishers include the Asian Development Bank (asdb), African Development Bank, IFC/World Bank Group, EBRD, EIB, IFAD, DFC and FCDO, so this is the cross-lender route into project finance where the banks' own portals block scrapers.",
+  "data_types": [
+    "aid activities",
+    "transactions",
+    "budgets",
+    "results",
+    "project descriptions"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "IATI identifier",
+    "reporting-org ref (XM-DAC code)",
+    "recipient country code",
+    "DAC sector code",
+    "project id of the publisher (e.g. P-number)"
+  ],
+  "update_frequency": "monthly to quarterly per publisher",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; single static ZIP on the IATI Bulk Data Service, refreshed continuously.",
+    "endpoints": [
+      "https://bulk-data.iatistandard.org/iati-data.zip",
+      "https://bulk-data.iatistandard.org/datasets-minimal",
+      "https://bulk-data.iatistandard.org/datasets-full",
+      "https://bulk-data.iatistandard.org/reporting-orgs"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Audit re-rating: IATI publishes an official Bulk Data Service with one ZIP of every registered dataset (0.81 GB zipped, 13.3 GB of XML, about 15,000 files), keyless, plus JSON indices. The fetcher now uses it instead of crawling thousands of publisher hosts; the IATI Datastore API (needs a key) is still not used."
+  },
+  "license": {
+    "name": "Per publisher (mostly CC BY 4.0 / ODC-BY); registry metadata is open",
+    "url": "https://iatistandard.org/en/guidance/preparing-organisation/organisation-account/licences/",
+    "redistribution": "conditional",
+    "notes": "Each package carries its own license_id in the catalogue (cc-by seen for ADB); attribute the publisher. Bulk Data Service code is AGPL, documentation CC BY."
+  },
+  "size": {
+    "records_estimate": 13819,
+    "bytes_estimate": 13300000000,
+    "tokens_estimate": 3700000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "world-bank-projects-operations",
+      "idb-projects-procurement-and-public-debt",
+      "aiib-project-portfolio",
+      "ebrd-investments-list",
+      "usaspending",
+      "adb-projects-and-documents",
+      "afdb-project-portal",
+      "us-foreignassistance-gov",
+      "oecd-dac-crs-bulk"
+    ],
+    "method": "Audit: the official IATI Bulk Data Service zip (iati-data.zip, 0.81 GB) holds 15,146 members with 13.34 GB uncompressed (central directory read by Range, counted; about 52 MB of that is JSON indices). ./ofd test measured 3.58 bytes/token on 5 priority-publisher XML files: 13.3e9 / 3.58 = about 3.7B tokens (earlier 4.2B used registry package sizes and 3.23 bytes/token). Overlap: World Bank, IDB, AIIB, EBRD and US activities are also catalogued separately, and XML markup repeats codes; kind is mixed (markup, codes and narrative), corpus_value supporting, unique fraction 0.5.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IATI Registry CKAN API",
+      "url": "https://iatiregistry.org/api/3/action/package_search",
+      "license": "open",
+      "used": "yes",
+      "notes": "Used for the catalogue."
+    },
+    {
+      "name": "IATI Datastore / iati.cloud",
+      "url": "https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/",
+      "license": "open",
+      "used": "no",
+      "notes": "Datastore API needs a subscription key; iati.cloud returned 502."
+    },
+    {
+      "name": "OECD CRS-IATI XML",
+      "url": "https://webfs.oecd.org/crs-iati-xml/Donors/",
+      "license": "open",
+      "used": "consulted",
+      "notes": "Per-donor CRS conversions for 2018-19."
+    },
+    {
+      "name": "IATI Bulk Data Service",
+      "url": "https://bulk-data.iatistandard.org/",
+      "license": "service code AGPL-3.0, documentation CC BY",
+      "used": "consulted",
+      "notes": "Official ZIP of every registered IATI dataset; the fetcher downloads this zip directly (no code copied)."
+    }
+  ],
+  "prior_art_searched": "iatiregistry.org CKAN, iati.cloud, OECD CRS-IATI directory, IATI Datastore",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of dataset XML files from development-bank publishers (smallest above 20 kB, under 2 MB), read from the remote zip with Range requests, plus the publisher index. Full run downloads iati-data.zip (0.81 GB, resumable) and three JSON indices (datasets-minimal, datasets-full, reporting-orgs); unzipping and parsing are a later stage. The zip is a cached copy of each publisher's file (kept up to 72 hours), so publisher hosts that are offline are still included."
+  },
+  "edges": [
+    {
+      "to": "world-bank-projects-operations",
+      "type": "joins_on",
+      "via": "project id (P-number in iati-identifier)",
+      "note": "World Bank Group IATI files use P-numbers."
+    },
+    {
+      "to": "idb-projects-procurement-and-public-debt",
+      "type": "complements",
+      "via": "IDB operation number",
+      "note": "IDB's own project list for the same operations."
+    },
+    {
+      "to": "aiib-project-portfolio",
+      "type": "complements",
+      "via": "project name / country",
+      "note": "AIIB does not publish IATI; compare coverage."
+    },
+    {
+      "to": "ebrd-investments-list",
+      "type": "complements",
+      "via": "country, sector, year",
+      "note": "EBRD investments reported to IATI (2 datasets)."
+    },
+    {
+      "to": "eib-open-data-projects",
+      "type": "complements",
+      "via": "project id",
+      "note": "EIB IATI (2 datasets) vs its open-data project list."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "recipient country, sector",
+      "note": "US foreign assistance transactions."
+    },
+    {
+      "to": "aiddata-chinese-lending-datasets",
+      "type": "complements",
+      "via": "country",
+      "note": "Traditional donors vs Chinese finance."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI in participating-org refs",
+      "note": "Publishers and implementing orgs increasingly carry LEIs."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "organisation names",
+      "note": "Screening of implementing partners."
+    },
+    {
+      "to": "adb-projects-and-documents",
+      "type": "complements",
+      "via": "ADB project id (asdb publisher files)",
+      "note": "Same lenders/donors reported through another channel; IATI is the keyless route to many of these."
+    },
+    {
+      "to": "afdb-project-portal",
+      "type": "complements",
+      "via": "AfDB project code (afdb publisher files)",
+      "note": "Same lenders/donors reported through another channel; IATI is the keyless route to many of these."
+    },
+    {
+      "to": "us-foreignassistance-gov",
+      "type": "complements",
+      "via": "US agency activity / country",
+      "note": "Same lenders/donors reported through another channel; IATI is the keyless route to many of these."
+    },
+    {
+      "to": "oecd-dac-crs-bulk",
+      "type": "complements",
+      "via": "recipient country, CRS purpose code",
+      "note": "Same lenders/donors reported through another channel; IATI is the keyless route to many of these."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "project id",
+      "note": "Project documents behind the IATI activity records."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD CRS (full parquet)",
+      "url": "https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/CRS.parquet",
+      "why": "Official activity-level aid database; Cloudflare challenge blocks scripts (see oecd-dac-crs-bulk)."
+    },
+    {
+      "name": "IATI Datastore API",
+      "url": "https://developer.iatistandard.org/",
+      "why": "Query-level access with a free subscription key."
+    },
+    {
+      "name": "D-Portal",
+      "url": "https://d-portal.org/",
+      "why": "IATI explorer with CSV export."
+    }
+  ]
+}

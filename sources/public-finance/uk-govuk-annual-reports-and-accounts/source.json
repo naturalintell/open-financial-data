@@ -1,0 +1,159 @@
+{
+  "id": "uk-govuk-annual-reports-and-accounts",
+  "name": "GOV.UK annual reports and accounts of UK departments, agencies, NHS bodies and public corporations (PDF and HTML)",
+  "vertical": "public-finance",
+  "publisher": "UK government (GOV.UK, TSO and Government Digital Service)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/search/research-and-statistics?content_store_document_type=corporate_reports",
+  "description": "The annual report and accounts, resource accounts and statements of accounts that UK central government bodies publish as GOV.UK corporate reports: ministerial departments, executive agencies, non-departmental public bodies, NHS bodies, regulators, research councils, public corporations such as PWLB, National Highways and the Nuclear Decommissioning Authority, pension schemes and funds. Each is a long PDF with a performance report, accountability report, auditor's certificate and audited financial statements with notes, 2001 to present. The accounts PDFs are not counted by the existing GOV.UK publication sources, which carry only the page text.",
+  "data_types": [
+    "annual reports",
+    "resource accounts",
+    "audited financial statements",
+    "remuneration reports",
+    "governance statements"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "GOV.UK content path",
+    "organisation slug",
+    "HC number (laid before Parliament)",
+    "financial year"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK API guidance: no key; the search API caps start at 10,000 so the fetcher queries one year at a time. The helper throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?filter_content_store_document_type=corporate_report&q=annual+report+and+accounts",
+      "https://www.gov.uk/api/content/{path}",
+      "https://assets.publishing.service.gov.uk/media/{id}/{file}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON APIs and static PDFs; about 7,100 documents and 8,000 PDFs (accessible duplicates are common and are deduped by the scraper at processing time). PDF text extraction needed."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (Crown copyright; some third-party material excluded)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "GOV.UK content is under OGL v3.0 unless stated; check the odd annual report that carries a different copyright statement (e.g. BBC)."
+  },
+  "size": {
+    "records_estimate": 7100,
+    "bytes_estimate": 100000000000,
+    "tokens_estimate": 230000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.97,
+    "overlaps_with": [
+      "uk-hm-treasury-publications",
+      "uk-export-finance-publications"
+    ],
+    "method": "Count: the union of six search queries (annual report and accounts, annual report and financial statements, statement of accounts, annual accounts, consolidated financial statements, report and accounts) over document type corporate_report, restricted to titles containing annual report, accounts or financial statements, is 7,093 documents (the queries each report 4,900 to 12,800 hits; the API cap of 10,000 results per query could hide more, so this is a floor). Mean size: pdftotext on every PDF of 18 random documents gave 336k characters per document with accessible-copy duplicates and 230k when only the longest PDF per document is kept (median 117k); about 250k per document used. 7,093 x 250k = 1.8B characters / 3.8 characters per token = 0.47B tokens for the whole corpus. Financial share: 0.51, tokens-weighted over the same 18 documents, pages with 6 or more finance terms (pounds, statement of, notes to the accounts, net expenditure, depreciation, liabilities, audit). tokens_estimate = 0.47B x 0.5 = 0.23B. Re-check: recounted the six-query union over 2001-2026 at 6,967 matching documents; unique_fraction 0.97 because HM Treasury and UKEF annual reports (about 270 documents, under 4 percent) also sit in their own source nodes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GOV.UK search API documentation",
+      "url": "https://docs.publishing.service.gov.uk/repos/search-api.html",
+      "license": "MIT (code), OGL (content)",
+      "used": "yes",
+      "notes": "Search API parameters and filter syntax; the content API for attachment URLs."
+    },
+    {
+      "name": "alphagov/content-store (public /api/content endpoint documentation)",
+      "url": "https://docs.publishing.service.gov.uk/repos/content-store.html",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Content API schema, attachments array."
+    }
+  ],
+  "prior_art_searched": "GOV.UK developer docs and GitHub (alphagov); no bulk PDF archive exists, the APIs are the supported route.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = N documents spread across 2008, 2013 and 2024 (first search page of the first query). Full run: loops the six queries over every year 2001 to now, then fetches the content JSON and all PDF attachments of about 7,100 documents (about 100 GB). Resumable. Accessible-version duplicate PDFs should be removed when processing, keeping the longest. The search cap of 10,000 per query is bypassed by year windows; documents from other queries or non-matching titles (e.g. 'Resource accounts', 'Estimates') are leads."
+  },
+  "edges": [
+    {
+      "to": "uk-nao-reports",
+      "type": "complements",
+      "via": "department and arm's-length body",
+      "note": "NAO audits the bodies whose accounts are published here and reports on them."
+    },
+    {
+      "to": "uk-hm-treasury-publications",
+      "type": "governs",
+      "via": "Government Financial Reporting Manual",
+      "note": "The Treasury sets the accounting rules (FReM) for these accounts and publishes the central ones."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "complements",
+      "via": "company number",
+      "note": "Public corporations and companies owned by government file there as well."
+    },
+    {
+      "to": "uk-local-authority-finance-outturn",
+      "type": "complements",
+      "note": "Central government bodies beside local authority outturn."
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "reports_on",
+      "via": "supplier, contract",
+      "note": "Accounts disclose procurement and contracts that the registers list."
+    },
+    {
+      "to": "uk-obr-forecasts-and-databank",
+      "type": "complements",
+      "note": "Departmental spending in accounts against OBR fiscal forecasts."
+    },
+    {
+      "to": "uk-charity-commission-register",
+      "type": "complements",
+      "note": "Charity-like public bodies (museums, trusts) appear in both."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "influences",
+      "note": "Accounts laid before Parliament feed Public Accounts Committee questioning."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NHS trust and foundation trust annual reports and accounts",
+      "url": "https://www.england.nhs.uk/publication/",
+      "why": "About 215 trusts a year; mostly hosted on each trust's own site, not GOV.UK."
+    },
+    {
+      "name": "Whole of Government Accounts",
+      "url": "https://www.gov.uk/government/collections/whole-of-government-accounts",
+      "why": "Annual consolidated accounts of the UK public sector, one large PDF a year."
+    },
+    {
+      "name": "Local authority statements of accounts (England)",
+      "url": "https://www.gov.uk/government/collections/local-authority-financial-reporting",
+      "why": "Each of 317 authorities publishes its own; PSAA and council sites hold them."
+    },
+    {
+      "name": "Public Expenditure Statistical Analyses and Estimates",
+      "url": "https://www.gov.uk/government/collections/public-expenditure-statistical-analyses-pesa",
+      "why": "Departmental Main and Supplementary Estimates, spending-review documents."
+    }
+  ]
+}

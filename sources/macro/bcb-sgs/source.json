@@ -1,0 +1,165 @@
+{
+  "id": "bcb-sgs",
+  "name": "Banco Central do Brasil SGS time-series system (via open-data catalogue)",
+  "vertical": "macro",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.bcb.gov.br/",
+  "description": "About 3,580 series of Brazil's SGS: Selic and interbank rates, IPCA and other price indices, exchange rates, credit and monetary aggregates, balance of payments, public debt, activity indices. One record is a dated observation of a series; the CKAN catalogue gives title, unit and periodicity for each code.",
+  "data_types": [
+    "time series",
+    "macro",
+    "monetary",
+    "credit",
+    "prices"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "SGS series code"
+  ],
+  "update_frequency": "daily to annual per series",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "no published limit; daily series limited to 10-year windows",
+    "endpoints": [
+      "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json",
+      "https://dadosabertos.bcb.gov.br/api/3/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON; one request per series (several for daily ones), about 3,600 requests."
+  },
+  "license": {
+    "name": "ODbL 1.0 (BCB open data)",
+    "url": "https://dadosabertos.bcb.gov.br/",
+    "redistribution": "conditional",
+    "notes": "Catalogue entries declare odc-odbl; attribute Banco Central do Brasil."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 22000000,
+    "tokens_estimate": 6250000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "dbnomics"
+    ],
+    "method": "3,577 catalogued series: 1,584 monthly (~8 KB), 1,532 quarterly (~3 KB), 451 annual, 9 daily (~450 KB each, measured) giving about 22 MB of JSON; 3.52 bytes/token from the ./ofd test sample. Mean sizes assumed from the sample, not summed.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "python-bcb",
+      "url": "https://github.com/wilsonfreitas/python-bcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the SGS endpoint and 10-year window rule."
+    },
+    {
+      "name": "BCB SGS API docs",
+      "url": "https://dadosabertos.bcb.gov.br/dataset/20542-saldo-da-carteira-de-credito-com-recursos-livres---total",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Catalogue structure."
+    }
+  ],
+  "prior_art_searched": "GitHub (python-bcb, bcb), BCB open-data portal.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of series (default 12), chosen from a policy-relevant priority list, full history each. FULL RUN: One request per series (daily series in 10-year windows); roughly 3,600 requests and ~22 MB. Series with no data in a window return 404 which is skipped."
+  },
+  "edges": [
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "period, credit segment",
+      "note": "SGS credit aggregates vs SCR operation-level data."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "period",
+      "note": "Macro backdrop (Selic, IPCA, FX) for CVM-registered issuers; wanted by that source."
+    },
+    {
+      "to": "brazil-bcb-focus-expectations",
+      "type": "complements",
+      "via": "period, indicator",
+      "note": "Realised SGS values versus Focus forecasts."
+    },
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "complements",
+      "via": "period",
+      "note": "Selic series versus Copom decisions."
+    },
+    {
+      "to": "ibge-sidra",
+      "type": "complements",
+      "via": "period, IPCA/GDP",
+      "note": "IBGE publishes the inflation and GDP series SGS re-hosts."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "period",
+      "note": "Policy rate comparison."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "period",
+      "note": "Trade balance series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids / SDMX",
+      "note": "DBnomics mirrors a subset of national series; the national office is the primary source."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "mexico-banxico-sie",
+      "type": "complements",
+      "via": "period",
+      "note": "Peer central-bank series"
+    },
+    {
+      "to": "inegi-bie-indicators",
+      "type": "complements",
+      "via": "period",
+      "note": "Peer statistics"
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Olinda PTAX exchange rates and other Olinda services",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/aplicacao#!/recursos",
+      "why": "Official daily FX fixing, keyless OData."
+    },
+    {
+      "name": "BCB Time series (SGS) via www3 interface",
+      "url": "https://www3.bcb.gov.br/sgspub/",
+      "why": "Metadata (methodology) per series not in the open-data API."
+    }
+  ]
+}

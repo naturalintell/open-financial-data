@@ -1,0 +1,145 @@
+{
+  "id": "uk-insolvency-service-publications",
+  "name": "Insolvency Service publications: insolvency statistics, director disqualification and enforcement outcomes, guidance",
+  "vertical": "enforcement-legal",
+  "publisher": "The Insolvency Service",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/organisations/insolvency-service",
+  "description": "Insolvency Service documents on GOV.UK: quarterly and monthly company and individual insolvency statistics, director disqualification and bankruptcy-restriction outcomes (press releases and case pages), investigations, enforcement transparency data, guidance for insolvency practitioners and the Official Receiver. One record is a full Content API JSON document. Together with Gazette notices and Companies House insolvency data it forms the UK failure and misconduct record.",
+  "data_types": [
+    "insolvency statistics releases",
+    "enforcement press releases",
+    "guidance",
+    "transparency data"
+  ],
+  "formats": [
+    "json",
+    "html (in JSON body)"
+  ],
+  "identifiers": [
+    "GOV.UK base_path",
+    "company name (in text)",
+    "director name (in text)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK documents a 10 requests per second limit per IP for the search and content APIs; the fetcher's per-host throttle stays far below it.",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?filter_organisations={org}&filter_public_timestamp=from:{y}-01-01,to:{y}-12-31&count=500&start={n}",
+      "https://www.gov.uk/api/content/{base_path}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON, about 1,600 content requests; statistics spreadsheets are attachments fetched separately."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0 allows copying, adapting and commercial use with attribution; some embedded third-party material and personal data (names of individuals) are excluded or carry data-protection duties. GOV.UK content is under OGL unless marked otherwise."
+  },
+  "size": {
+    "records_estimate": 1628,
+    "bytes_estimate": 13500000,
+    "tokens_estimate": 3100000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Search API total 1,628 documents. A later check measured visible text of 40 random documents: mean 1.9k tokens (median 0.5k, heavy tail from statistics releases) x 1,628 = 3.1M.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GOV.UK Search API documentation",
+      "url": "https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html",
+      "license": "MIT (docs repo)",
+      "used": "yes",
+      "notes": "Filters, fields, ordering and paging of search.json."
+    },
+    {
+      "name": "GOV.UK Content API (content-store)",
+      "url": "https://content-api.publishing.service.gov.uk/reference.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "/api/content/<base_path> returns the full document JSON including the body HTML."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the GOV.UK developer docs; the official Search and Content APIs are the supported route, no better maintained bulk dump exists.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = newest N documents. Full run is. Measured in a later check: about 1.8 s per document (listing plus content call), so the full run is roughly 0.8 hours. Current-year file is never refreshed once written (delete it to re-run). Documents that error are skipped silently."
+  },
+  "edges": [
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "reports_on",
+      "note": "Disqualifications and insolvency orders also appear as Gazette notices.",
+      "via": "company number, insolvency practitioner"
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "joins_on",
+      "note": "Insolvency cases and disqualified directors sit on the company profile.",
+      "via": "company number"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "reports_on",
+      "note": "Companies named in enforcement outcomes.",
+      "via": "company name / number"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Statutory basis for the orders and statistics.",
+      "via": "Insolvency Act 1986, CDDA 1986"
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "Judgments on disqualification and winding-up complement agency summaries.",
+      "via": "court judgments"
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "Insolvency counts feed macro dashboards.",
+      "via": "insolvency rate"
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "note": "US bankruptcy docket counterpart."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "note": "US enforcement outcomes counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Individual Insolvency Register",
+      "url": "https://www.insolvencydirect.bis.gov.uk/IESdatabase/viewdetails.asp",
+      "why": "Searchable register of bankruptcies and IVAs; per-person queries, no bulk."
+    },
+    {
+      "name": "Insolvency Service statistics spreadsheets",
+      "url": "https://www.gov.uk/government/collections/company-insolvency-statistics-releases",
+      "why": "Monthly and quarterly tables by sector and region."
+    }
+  ]
+}

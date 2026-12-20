@@ -1,0 +1,153 @@
+{
+  "id": "fara-filings",
+  "name": "FARA (Foreign Agents Registration Act) registrants, foreign principals, short forms and filed documents",
+  "vertical": "politics-influence",
+  "publisher": "US Department of Justice, National Security Division (FARA Unit)",
+  "jurisdiction": "US",
+  "homepage": "https://efile.fara.gov/ords/fara/f?p=1235:10",
+  "description": "The DOJ's full FARA database: every registered foreign agent (registrant), each foreign principal they work for with country, the individual short-form registrants, and an index of every filed document (registration statements, supplemental statements with fees and disbursements, exhibits A/B, informational materials, dissemination reports). It shows who is paid by foreign governments and companies to influence US policy and opinion.",
+  "data_types": [
+    "foreign agent registrations",
+    "foreign principals",
+    "documents (PDF)",
+    "metadata"
+  ],
+  "formats": [
+    "csv (zip)",
+    "pdf"
+  ],
+  "identifiers": [
+    "Registration Number",
+    "Foreign Principal name and country",
+    "Document URL",
+    "short-form name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1942 (index); electronic filings from the 1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; the http helper throttles per host.",
+    "endpoints": [
+      "https://efile.fara.gov/bulk/zip/FARA_All_{Registrants|ForeignPrincipals|ShortForms|RegistrantDocs}.csv.zip",
+      "https://efile.fara.gov/docs/{registration}-{type}-{yyyymmdd}-{n}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Table zips are trivial, but the substance is about 155,000 PDFs (roughly 320 GB, some multi-megabyte scans): a long plain-URL crawl, then PDF text extraction and OCR for the image-only scans. Six index rows have a non-URL value instead of a link and are skipped."
+  },
+  "license": {
+    "name": "US federal public record",
+    "url": "https://www.justice.gov/nsd-fara",
+    "redistribution": "yes",
+    "notes": "Public disclosure under 22 U.S.C. 611 et seq.; no reuse restrictions stated on the bulk-data page."
+  },
+  "size": {
+    "records_estimate": 225000,
+    "bytes_estimate": 320000000000,
+    "tokens_estimate": 280000000,
+    "kind": "mixed",
+    "method": "Tables: 7,116 registrants, 17,810 foreign principals, 44,826 short forms, 155,202 document rows = 35 MB uncompressed, about 10M tokens. PDFs: 155,202 indexed; mean size 2.06 MB over 34 HEAD probes gives about 320 GB. Text yield measured with pdftotext on 33 random PDFs under 6 MB: mean 6.8 KB of text per document (many exhibits and supplemental statements are image-only scans giving about 1.2 KB of stamp text), so 155k x 6.8 KB / 3.9 bytes per token = about 270M tokens; plus tables = 280M. Earlier figure of 2.5B assumed 14 bytes per PDF byte and was about 9x too high. OCR of the scans is not counted.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FARA bulk data page (official)",
+      "url": "https://efile.fara.gov/ords/fara/f?p=API:BULKDATA",
+      "license": "US government work",
+      "used": "yes",
+      "notes": "Zip names and CSV columns."
+    },
+    {
+      "name": "Quick Check: FARA eFile API",
+      "url": "https://efile.fara.gov/api/",
+      "license": "US government work",
+      "used": "consulted",
+      "notes": "Per-registrant JSON API; not required because bulk covers it."
+    }
+  ],
+  "prior_art_searched": "GitHub search for FARA scrapers returned only unrelated results; checked DOJ bulk data and API pages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = rows extracted per table and number of newest PDFs downloaded. Full run extracts the 4 tables and downloads every PDF in RegistrantDocs (newest first, resumable, 403/404 skipped). Expect about 155k requests and 300+ GB of PDFs; only about half carry a text layer, run OCR on the rest."
+  },
+  "edges": [
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Firms register under both FARA and the LDA for the same clients."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Foreign-national contribution ban and straw-donor cases link FARA principals to FEC records."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "joins_on",
+      "note": "Foreign principals include sanctioned governments and entities.",
+      "via": "principal name/country"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "note": "Principal and registrant names resolve to PEPs and sanctioned parties.",
+      "via": "name"
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "note": "DOJ announces FARA prosecutions and unregistered-agent cases.",
+      "via": "registrant name"
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Foreign governments' US lobbying vs federal spending on the same countries."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Foreign principals that are companies can be matched to LEIs.",
+      "via": "name -> LEI"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FARA registrant API (JSON, per-registrant)",
+      "url": "https://efile.fara.gov/api/",
+      "why": "Registrant detail and fee data."
+    },
+    {
+      "name": "OpenSecrets Foreign Lobby Watch",
+      "url": "https://www.opensecrets.org/fara",
+      "why": "Cleaned FARA aggregation."
+    },
+    {
+      "name": "UK Foreign Influence Registration Scheme",
+      "url": "https://www.gov.uk/government/collections/foreign-influence-registration-scheme",
+      "why": "UK equivalent register launched 2025."
+    },
+    {
+      "name": "Australia Foreign Influence Transparency Scheme register",
+      "url": "https://transparency.ag.gov.au/",
+      "why": "Australian foreign-agent register."
+    },
+    {
+      "name": "France HATVP foreign influence register (ARGOS)",
+      "url": "https://www.hatvp.fr/",
+      "why": "French register of foreign influence launched 2025."
+    }
+  ]
+}

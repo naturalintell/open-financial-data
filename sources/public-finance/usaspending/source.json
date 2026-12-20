@@ -1,0 +1,198 @@
+{
+  "id": "usaspending",
+  "name": "USAspending.gov award data archive (prime contract and assistance transactions)",
+  "vertical": "public-finance",
+  "publisher": "US Department of the Treasury, Bureau of the Fiscal Service (USAspending.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://www.usaspending.gov/download_center/award_data_archive",
+  "description": "Every federal prime award transaction by fiscal year: contracts (from FPDS) and financial assistance (grants, loans, direct payments, insurance; from agency submissions), with obligation and outlay amounts, awarding and funding agency, recipient name, UEI/DUNS/parent, place of performance, NAICS/PSC or Assistance Listing, Treasury and federal account, object class and DEFC disaster codes. About 72 million contract, 56 million direct-payment, 30 million loan and 4 million grant awards. It is the master record of where federal money goes, joined to filers by UEI and recipient names.",
+  "data_types": [
+    "spending transactions",
+    "grants",
+    "contracts",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "UEI",
+    "DUNS",
+    "CAGE code",
+    "PIID",
+    "FAIN / URI",
+    "Assistance Listing (CFDA) number",
+    "NAICS",
+    "PSC",
+    "Treasury account symbol",
+    "Federal account",
+    "Recipient parent UEI",
+    "FIPS"
+  ],
+  "update_frequency": "monthly full refresh of archive files; daily in the API",
+  "coverage": {
+    "start": "FY2008 in the archive (FY2001+ via custom download); award search from FY2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. api.usaspending.gov and files.usaspending.gov sit behind a WAF that returns 403 to bursts; the fetcher spaces calls (1.5 s) and backs off.",
+    "endpoints": [
+      "POST https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/",
+      "https://files.usaspending.gov/award_data_archive/FY{yyyy}_All_{Contracts|Assistance}_Full_{yyyymmdd}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "42 keyless zips (21 fiscal years x contracts/assistance), 0.1-2 GB each, 48.5 GB total. Files host does not support Range requests, so partial reads must stream. The only trap is the WAF throttling bursts of API calls."
+  },
+  "license": {
+    "name": "US Government work (public domain); CC0 for the API",
+    "url": "https://www.usaspending.gov/about",
+    "redistribution": "yes",
+    "notes": "Federal spending data is public. Some recipient fields for individuals are redacted by agencies."
+  },
+  "size": {
+    "records_estimate": 600000000,
+    "bytes_estimate": 342000000000,
+    "tokens_estimate": 101000000000,
+    "kind": "tabular",
+    "method": "HEAD Content-Length of the 42 monthly zips (FY2007-FY2027) = 28.9 GB contracts + 19.6 GB assistance = 48.5 GB (a later check re-spot-checked FY2008-FY2026 sizes). A later check re-measured inflation on the first 20 MB of five zips: contracts FY2009 5.7x, FY2015 5.8x, FY2024 7.0x (mean about 6.4x); assistance FY2012 6.6x, FY2020 10.1x (mean about 8x). So about 28.9 x 6.4 + 19.6 x 8 = about 342 GB of CSV (first pass used 7.2x/8.2x from FY2027 only, giving 369 GB). / 3.39 bytes per token measured by ./ofd test on 61 MB of FY2027 CSV (a stricter BPE-style proxy gave about 2.4, so the harness figure is more likely understated than overstated). Prefix ratios: medium-low confidence.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "fedspendingtransparency/usaspending-api",
+      "url": "https://github.com/fedspendingtransparency/usaspending-api",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "Source of the bulk_download/list_monthly_files endpoint and archive file naming."
+    },
+    {
+      "name": "USAspending Download Center / Award Data Archive",
+      "url": "https://www.usaspending.gov/download_center/award_data_archive",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official archive page."
+    },
+    {
+      "name": "USAspending database download (Postgres dump)",
+      "url": "https://onevoicecrm.my.site.com/usaspending/s/database-download",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Full database dumps (hundreds of GB), alternative to the CSV archive."
+    },
+    {
+      "name": "USAspending Data Dictionary",
+      "url": "https://api.usaspending.gov/api/v2/references/data_dictionary/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Field definitions and mapping to DAIMS."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts zip files (newest fiscal year first); the sample streams the first 1 MB of each zip over a plain GET and inflates the first CSV member with zlib, because files.usaspending.gov rejects Range requests. Full run lists FY2027 down to FY2001 with the list_monthly_files API and downloads each Full zip whole (48.5 GB; the host ignores Range so an interrupted file restarts, finished files are skipped). Each Full zip contains several CSV parts (about 1 million rows each). Rerun monthly; new date stamp in file names."
+  },
+  "edges": [
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "joins_on",
+      "via": "solicitation number / PIID",
+      "note": "Notices precede the awards."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "Assistance Listing number / UEI",
+      "note": "Audits of the same federal awards at recipients."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "EIN / recipient name",
+      "note": "Nonprofit recipients' own financial statements."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "Treasury accounts and outlays that these awards disburse."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "UEI / recipient parent name",
+      "note": "Resolve recipients to legal entities and parents."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "recipient name",
+      "note": "Federal contract revenue of listed contractors."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "recipient / client name",
+      "note": "Lobbying spend versus awards won."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "complements",
+      "note": "PPP loans also appear in assistance data."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "complements",
+      "note": "Appropriations and authorisation acts determine which awards are made."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USAspending subaward data (FSRS)",
+      "url": "https://www.usaspending.gov/download_center/custom_award_data",
+      "why": "Subawards under prime contracts and grants; shows second-tier recipients; via custom download or bulk_download/awards API."
+    },
+    {
+      "name": "USAspending account data (budget accounts, outlays)",
+      "url": "https://www.usaspending.gov/download_center/custom_account_data",
+      "why": "Treasury account balances and program activity, joins awards to appropriations."
+    },
+    {
+      "name": "USAspending database dump on S3",
+      "url": "https://files.usaspending.gov/database_download/",
+      "why": "Full Postgres dumps for the whole dataset; alternative bulk route."
+    },
+    {
+      "name": "DATA Act Information Model Schema (DAIMS)",
+      "url": "https://fiscal.treasury.gov/data-transparency/DAIMS-current.html",
+      "why": "Documentation and agency submission files behind the data."
+    },
+    {
+      "name": "Federal Procurement Data System (FPDS) ATOM feed",
+      "url": "https://www.fpds.gov/",
+      "why": "Source for the contracts half; being replaced by SAM.gov Contract Awards API."
+    },
+    {
+      "name": "Oversight.gov / PandemicOversight.gov",
+      "url": "https://www.pandemicoversight.gov/data-interactive-tools/data-resources",
+      "why": "Pandemic spending data with downloadable files."
+    },
+    {
+      "name": "Grants.gov award notices",
+      "url": "https://www.grants.gov/",
+      "why": "Pre-award opportunity side; see grants-gov-opportunities."
+    }
+  ]
+}

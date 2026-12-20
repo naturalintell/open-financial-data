@@ -1,0 +1,148 @@
+{
+  "id": "usda-rma-actuarial-data-master",
+  "name": "USDA RMA Actuarial Data Master (crop insurance rates, yields, prices, coverage levels by county and crop)",
+  "vertical": "insurance",
+  "publisher": "USDA Risk Management Agency (RMA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.rma.usda.gov/tools-reports/actuarial-information-browser",
+  "description": "The full set of pipe-delimited rating tables the US federal crop insurance programme uses each reinsurance year: insurance offers by county, crop, type and practice; base rates, beta and coverage-level differentials; approved yields and transitional yields; projected and harvest prices; subsidy percentages; area-plan (ARPI/SCO/ECO) rates and coverage levels; unit discounts and document builders. It is the price and exposure side of the crop insurance data already catalogued as the Summary of Business, with about 70 billion dollars of liability a year.",
+  "data_types": [
+    "insurance rates",
+    "crop yields",
+    "commodity prices",
+    "insurance coverage"
+  ],
+  "formats": [
+    "txt (pipe-delimited, zipped)"
+  ],
+  "identifiers": [
+    "commodity code",
+    "state/county code (FIPS-like)",
+    "insurance plan code",
+    "type/practice code",
+    "reinsurance year",
+    "ADM insurance offer id"
+  ],
+  "update_frequency": "daily during the filing season; yearly full YTD zips",
+  "coverage": {
+    "start": "2011 (YTD zips in the index)",
+    "end": "2027 reinsurance year"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; large files on pubfs-rma.fpac.usda.gov.",
+    "endpoints": [
+      "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/",
+      "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2026/2026_ADM_YTD.zip",
+      "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2026/ADMLayout.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open HTTP files without auth, but 27 GB compressed across 17 yearly zips, each holding about 55 tables; parsing needs the ADM layout document."
+  },
+  "license": {
+    "name": "US Government work (USDA), public domain",
+    "url": "https://www.usda.gov/policies-and-links",
+    "redistribution": "yes",
+    "notes": "USDA RMA publications are public; no restriction beyond citing RMA."
+  },
+  "size": {
+    "records_estimate": 1300000000,
+    "bytes_estimate": 207900000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real compressed total from content-length of the 2011-2027 YTD zips: 27.08 GB. The 2025 zip's member sizes sum to 17.50 GB against 2.28 GB compressed (ratio 7.68), giving about 208 GB uncompressed; bytes_per_token 2.48 measured by ./ofd test on the first lines of three big tables = 83.9B raw tokens. Adjacent reinsurance years restate mostly unchanged rate, yield and offer tables, so a later check lowered the counted unique share to 0.15: the newest year alone is about 10% of compressed bytes (2.7 of 27.1 GB) and other years add changed rates and prices; this is an assumption, not a measurement (a 6 MB prefix comparison of 2025 vs 2026 BaseRate/Price tables was inconclusive because row order differs). The redundancy is internal; no other catalogued source holds ADM tables. The validator needs overlaps_with when unique_fraction<1, so the internal redundancy is applied to tokens_estimate itself: raw about 83,830,000,000 tokens x 0.15 = 12,574,500,000, unique_fraction 1.0 (no other catalogued source holds this content).",
+    "confidence": "low",
+    "tokens_estimate": 12574500000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "RMA ADM layout documents (ADMLayout.zip)",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2026/ADMLayout.zip",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "Field layout of every table."
+    },
+    {
+      "name": "RMA Actuarial Information Browser",
+      "url": "https://aibpf-rma.fpac.usda.gov/apps/ActuarialInformationBrowser/CropCriteria.aspx",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "Interactive front end over the same data."
+    }
+  ],
+  "prior_art_searched": "GitHub (rma actuarial data master, crop insurance rates), RMA reference pages; no maintained community downloader found.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit is lines of three big tables (BaseRate, Price, InsuranceOffer) read through Range from the newest year's zip, plus the small lookup tables whole. Full run downloads every <year>_ADM_YTD.zip listed in the index (about 27 GB compressed, resumable). The Daily and Filing_MMDD zips are incremental and are skipped. Consider fetching only the last 5-6 years first: older years carry the same tables."
+  },
+  "edges": [
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "complements",
+      "via": "commodity code, state/county code, insurance plan",
+      "note": "ADM rates and prices price the policies whose sales and losses appear in the Summary of Business."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "joins_on",
+      "via": "commodity, county FIPS",
+      "note": "County yields and acreage used in approved-yield and area rates."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "influences",
+      "via": "commodity prices",
+      "note": "Projected and harvest prices are set from futures that WASDE moves."
+    },
+    {
+      "to": "noaa-spc-severe-weather-reports",
+      "type": "influences",
+      "via": "county, hail/wind cause of loss",
+      "note": "Hail and wind losses feed county loss experience behind rates."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "influences",
+      "via": "county, date",
+      "note": "Weather events behind crop losses."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Agricultural hazard exposure against crop rating zones."
+    }
+  ],
+  "leads": [
+    {
+      "name": "RMA Price Discovery projected and harvest prices",
+      "url": "https://www.rma.usda.gov/tools-reports/price-discovery",
+      "why": "Small tables of projected and harvest prices that determine revenue guarantees."
+    },
+    {
+      "name": "RMA Livestock and Dairy participation files",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/livestock_and_dairy_participation/",
+      "why": "LRP, LGM and Dairy Revenue Protection policies, not in the main SOB files."
+    },
+    {
+      "name": "RMA Standard Reinsurance Agreement and approved insurance providers",
+      "url": "https://www.rma.usda.gov/policy-procedure/financial-management/standard-reinsurance-agreement",
+      "why": "Private carriers delivering the programme; ties to NAIC company codes."
+    },
+    {
+      "name": "RMA actuarial data master 1994-2010 (older fixed-format files such as 10admytd.zip)",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2010/",
+      "why": "Year folders before 2011 hold a different file layout (.zip of fixed-width tables); the fetcher only handles the <year>_ADM_YTD.zip era from 2011."
+    }
+  ]
+}

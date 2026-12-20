@@ -1,0 +1,175 @@
+{
+  "id": "cms-medical-loss-ratio",
+  "name": "CMS Medical Loss Ratio (MLR) public use files",
+  "vertical": "insurance",
+  "publisher": "CMS Center for Consumer Information and Insurance Oversight (CCIIO)",
+  "jurisdiction": "US",
+  "homepage": "https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources",
+  "description": "Annual issuer-level filings under the ACA 80/85 percent rule: for every health insurer, state and market (individual, small group, large group) the premium, claims, quality-improvement spend, taxes and fees, expense allocation, MLR and rebate owed, 2011 onward. Each year is a zip of CSV tables with a data dictionary. It is the only public line-by-line view of how health insurers spend premium dollars.",
+  "data_types": [
+    "insurer financial filings",
+    "premiums and claims",
+    "expense allocation",
+    "rebates"
+  ],
+  "formats": [
+    "zip (csv)",
+    "pdf data dictionary"
+  ],
+  "identifiers": [
+    "HIOS issuer ID",
+    "NAIC company code",
+    "state",
+    "market segment",
+    "MLR reporting year"
+  ],
+  "update_frequency": "annual (published around autumn for the prior reporting year)",
+  "coverage": {
+    "start": "2011",
+    "end": "2024 reporting year"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; static files on cms.gov.",
+    "endpoints": [
+      "https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources",
+      "https://www.cms.gov/files/zip/mlr-public-use-file-{year}.zip",
+      "https://www.cms.gov/cciio/resources/data-resources/downloads/mlr_datafilespuf_{date}.zip",
+      "https://www.cms.gov/cciio/resources/data-resources/downloads/mlr-2012-public-use-file-puf.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One landing page lists 14 static zips (144 MB compressed). File names follow three patterns; the fetcher matches any zip link containing mlr or public-use-file."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cms.gov/about-cms/agency-information/aboutwebsite",
+    "redistribution": "yes",
+    "notes": "Data produced by a US federal agency (public domain under 17 USC 105). The MLR page and the CMS website pages carry no explicit licence or reuse statement; no restriction stated."
+  },
+  "size": {
+    "records_estimate": 12000000,
+    "bytes_estimate": 2080000000,
+    "tokens_estimate": 960000000,
+    "kind": "tabular",
+    "method": "Later recount: the page links 14 zips (not 12): 144.3 MB compressed in total (downloaded and summed). Uncompressed content from unzip -l over all 14 zips is 2.08 GB (older zips expand 12-20x, newer 14.7x; about 11 MB of that is PDFs/XLSX forms). 2.08 GB / 2.16 bytes per token (measured by the repo estimator on 300 KB of the 2024 Part1_2 file) = 960M tokens. The 2024 Part1_2 file has about 790k lines.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CMS MLR data dictionary and PUF page (official)",
+      "url": "https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "The fetcher parses the page's zip links; the dictionary PDF ships inside each zip."
+    },
+    {
+      "name": "CMS MLR search app",
+      "url": "https://www.cms.gov/apps/mlr/mlr-search.aspx",
+      "license": "US Gov",
+      "used": "no",
+      "notes": "Interactive per-issuer search; the bulk zips are the complete data."
+    }
+  ],
+  "prior_art_searched": "GitHub (medical loss ratio cms), CMS CCIIO data resources page.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts zips, newest first. Full run is 14 zips, 144 MB, resumable by skipping existing files. Newer years appear as new links on the page."
+  },
+  "edges": [
+    {
+      "to": "cms-marketplace-plan-puf",
+      "type": "joins_on",
+      "via": "HIOS issuer ID",
+      "note": "Same issuers: plan attributes and rates against the loss ratios they produced."
+    },
+    {
+      "to": "naic-data",
+      "type": "joins_on",
+      "via": "NAIC company code",
+      "note": "Statutory annual statements for the same carriers."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "45 CFR Part 158",
+      "note": "The MLR rule defines numerator, denominator and rebate calculation."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "42 USC 300gg-18 (PHSA section 2718)",
+      "note": "ACA statutory basis of the 80/85 percent requirement."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "issuer name / parent company",
+      "note": "UnitedHealth, Elevance, Cigna, CVS/Aetna, Centene, Molina and Humana discuss MLR in filings."
+    },
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "complements",
+      "via": "insurer name / EIN",
+      "note": "Schedule A reports commissions and premiums for group insurance contracts."
+    },
+    {
+      "to": "federal-register",
+      "type": "implements",
+      "via": "CFR citation",
+      "note": "MLR rulemakings and rebate notices are published there."
+    },
+    {
+      "to": "cms-enrollment-medicare-exchanges",
+      "type": "complements",
+      "via": "state, issuer",
+      "note": "Insurer MLR rebates versus effectuated exchange enrolment."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CMS Rate Review public data (ratereview.healthcare.gov)",
+      "url": "https://ratereview.healthcare.gov/",
+      "why": "Proposed vs approved premium increases by insurer and state with justification text."
+    },
+    {
+      "name": "CMS Unified Rate Review Template (URRT) PUF",
+      "url": "https://www.cms.gov/marketplace/resources/data/public-use-files",
+      "why": "Detailed rate filing data for individual and small group markets."
+    },
+    {
+      "name": "CMS Health Insurance Exchanges effectuated enrollment",
+      "url": "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/health-insurance-marketplace/health-insurance-exchanges-monthly-effectuated-enrollment",
+      "why": "Enrollment denominators."
+    },
+    {
+      "name": "CMS Medicare Advantage contract and enrollment data",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantage-part-d-contract-and-enrollment-data",
+      "why": "Monthly enrollment by contract, plan, state and county for Medicare Advantage insurers."
+    },
+    {
+      "name": "CMS Medicare Advantage / Part D plan benefit and bid data",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantage-part-d-contract-and-enrollment-data/benefits-data",
+      "why": "Bids and benefits per plan."
+    },
+    {
+      "name": "KFF Employer Health Benefits Survey and MLR analyses",
+      "url": "https://www.kff.org/health-costs/",
+      "why": "Narrative analysis and data series on health insurer financial performance."
+    },
+    {
+      "name": "MEPS Insurance Component (AHRQ)",
+      "url": "https://meps.ahrq.gov/mepsweb/survey_comp/Insurance.jsp",
+      "why": "Employer-sponsored insurance premiums and enrolment survey data."
+    }
+  ]
+}

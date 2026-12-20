@@ -1,0 +1,221 @@
+{
+  "id": "esef-filings-xbrl-org",
+  "name": "filings.xbrl.org ESEF / UKSEF / UA-IFRS filing index and Inline XBRL annual reports",
+  "vertical": "company-filings",
+  "publisher": "XBRL International (filings.xbrl.org)",
+  "jurisdiction": "EU",
+  "homepage": "https://filings.xbrl.org/",
+  "description": "Open repository of annual financial reports of listed issuers filed in the European Single Electronic Format (ESEF) and UK/UA equivalents: each filing is a validated Inline XBRL report (xhtml) with the full annual report text, IFRS-tagged financial statements and notes, plus a JSON:API index with LEI, country, period and validation counts. About 27,800 filings from the 2021 ESEF mandate onwards, harvested from the national OAMs.",
+  "data_types": [
+    "annual financial reports",
+    "IFRS XBRL facts",
+    "management report text",
+    "filing index"
+  ],
+  "formats": [
+    "json",
+    "xhtml (inline XBRL)",
+    "zip (report package)",
+    "xbrl-json"
+  ],
+  "identifiers": [
+    "LEI",
+    "filing id (fxo_id)",
+    "country",
+    "period end",
+    "SHA-256 of package"
+  ],
+  "update_frequency": "continuous (new filings added daily during reporting season)",
+  "coverage": {
+    "start": "2020 (first ESEF reports for FY2020)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; the server is slow (several seconds per large report) so keep concurrency low.",
+    "endpoints": [
+      "https://filings.xbrl.org/api/filings?include=entity&page[size]=100&page[number]={n}",
+      "https://filings.xbrl.org/api/entities",
+      "https://filings.xbrl.org{report_url}",
+      "https://filings.xbrl.org{package_url}",
+      "https://filings.xbrl.org{json_url}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON:API with predictable pagination and static file URLs; about 280 index pages plus 27.8k report downloads. Audit re-rating from 1: about 28k report downloads of about 10 MB each (about 280 GB) from a slow server, plus about 280 index pages."
+  },
+  "license": {
+    "name": "Not stated per filing; index and viewer by XBRL International, reports are issuers' public regulated information",
+    "url": "https://filings.xbrl.org/",
+    "redistribution": "unknown",
+    "notes": "The site states no explicit licence for the filings; reports are regulated information the issuers had to publish. Confirm with XBRL International before redistributing the corpus."
+  },
+  "size": {
+    "records_estimate": 27839,
+    "bytes_estimate": 280000000000,
+    "tokens_estimate": 4200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Index reports 27,839 filings (meta.count). Audit re-measurement: 30 .xhtml reports drawn at random across the index (random page numbers; FR, GB, NL, BE, DK, SE, IT, MT and UA issuers, period ends 2020-2025; 6 further reports over 25 MB were skipped), ix:header removed, tags stripped, repo estimator: mean 152k tokens per report (median 127k, range 25k-387k). 27,839 x 152k = about 4.2B tokens. Report files average about 10 MB each (embedded images and inline XBRL markup), so about 280 GB for the .xhtml reports alone; the earlier 0.7 MB mean and 70k tokens came from 12 small reports. Full report packages are not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "lsalmela/xbrl-filings-api",
+      "url": "https://github.com/lsalmela/xbrl-filings-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for filings.xbrl.org; confirmed JSON:API paging, include=entity and the report_url / package_url / json_url attributes."
+    },
+    {
+      "name": "filings.xbrl.org JSON:API (official)",
+      "url": "https://filings.xbrl.org/docs/api",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Endpoint and field names."
+    },
+    {
+      "name": "Arelle",
+      "url": "https://github.com/Arelle/Arelle",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Full XBRL processor for the later parsing stage."
+    }
+  ],
+  "prior_art_searched": "GitHub for filings.xbrl.org clients and ESEF crawlers; official API docs.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit counts filings (newest first; latest entries are Ukrainian IFRS reports). Full run pages the index 100 at a time into filings.jsonl, then downloads each .xhtml report into packages/ (kept name from earlier layout); skipped if present. Server is slow (about 1-10 s per report). To also take report packages or xBRL-JSON, swap in package_url or json_url from filings.jsonl: full packages total roughly 400 GB."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Filing entities are identified by LEI."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "complements",
+      "via": "XBRL / company number",
+      "note": "UK statutory accounts in iXBRL; UKSEF filings overlap for listed UK issuers."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "AMF's national OAM publishes the same French ESEF annual reports."
+    },
+    {
+      "to": "norway-oslo-newsweb",
+      "type": "joins_on",
+      "via": "issuer",
+      "note": "Oslo Bors OAM publishes Norwegian annual reports."
+    },
+    {
+      "to": "esma-registers",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "ESMA registers list the same issuers and prospectuses."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Instrument reference data for the reporting issuers."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Transparency Directive and the ESEF Regulation 2019/815 mandate these filings."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "IFRS/US-GAAP concepts",
+      "note": "US structured facts counterpart."
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "complements",
+      "via": "LEI",
+      "note": "German OAM where the same issuers file annual reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ESMA ESAP (European Single Access Point)",
+      "url": "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/european-single-access-point-esap",
+      "why": "Planned EU-wide hub for issuer disclosures (phased from 2027), would supersede country OAMs."
+    },
+    {
+      "name": "OAM national portals (Luxembourg LuxSE, Netherlands AFM, Ireland, Sweden FI)",
+      "url": "https://www.esma.europa.eu/policy-activities/corporate-disclosure/officially-appointed-mechanisms-oams",
+      "why": "Each country's officially appointed mechanism stores the raw reports."
+    },
+    {
+      "name": "xBRL-JSON per filing (json_url)",
+      "url": "https://filings.xbrl.org/",
+      "why": "Machine-readable facts per report, ready to parse without an XBRL engine."
+    },
+    {
+      "name": "Czech Obchodni rejstrik / Sbirka listin open data",
+      "url": "https://dataor.justice.cz/",
+      "why": "Czech commercial register open data and deposited financial statements (JavaScript front end; bulk XML by company)."
+    },
+    {
+      "name": "Belgium NBB Central Balance Sheet Office (CBSO) API",
+      "url": "https://developer.nbb.be/",
+      "why": "All Belgian annual accounts as XBRL/PDF; free subscription key needed."
+    },
+    {
+      "name": "Finland PRH open data (YTJ) API",
+      "url": "https://avoindata.prh.fi/en",
+      "why": "Keyless Finnish business register API (companies, names, addresses; v3 verified live); financial statements are separate paid/limited."
+    },
+    {
+      "name": "Sweden Bolagsverket value-added datasets (annual reports)",
+      "url": "https://bolagsverket.se/en/omoss/opendata.html",
+      "why": "Open API with annual reports of Swedish companies; requires OAuth client registration."
+    },
+    {
+      "name": "Poland KRS Rejestr Dokumentow Finansowych (RDF)",
+      "url": "https://rdf-przegladarka.ms.gov.pl/",
+      "why": "Annual financial statements of Polish companies as XML/PDF, per KRS number (see poland-krs-api)."
+    },
+    {
+      "name": "Luxembourg LBR/RCS open data",
+      "url": "https://data.public.lu/en/datasets/?q=rcs",
+      "why": "Register of commerce and companies and beneficial-owner data as bulk open data."
+    },
+    {
+      "name": "Switzerland SHAB / Zefix",
+      "url": "https://www.zefix.admin.ch/",
+      "why": "Swiss commercial-register gazette and company index; Zefix API needs credentials."
+    },
+    {
+      "name": "Netherlands KvK dataset and Staatscourant",
+      "url": "https://www.kvk.nl/en/ordering-products/kvk-dataservice/",
+      "why": "Dutch business register (paid data service); Staatscourant has open notices."
+    },
+    {
+      "name": "Italy Registro Imprese / InfoCamere",
+      "url": "https://www.registroimprese.it/",
+      "why": "Italian company register and balance sheets, paid per document."
+    },
+    {
+      "name": "Ireland CRO open data",
+      "url": "https://opendata.cro.ie/",
+      "why": "Irish Companies Registration Office company and filing data on a CKAN portal."
+    }
+  ]
+}

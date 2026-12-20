@@ -1,0 +1,164 @@
+{
+  "id": "usda-fas-psd",
+  "name": "USDA FAS Production, Supply and Distribution (PSD) Online",
+  "vertical": "derivatives-commodities",
+  "publisher": "USDA Foreign Agricultural Service",
+  "jurisdiction": "Global",
+  "homepage": "https://apps.fas.usda.gov/psdonline/app/index.html",
+  "description": "USDA's world commodity balance sheets: for each commodity, country and marketing year, production, area harvested, yield, imports, exports, crush and feed use, domestic consumption and ending stocks, with every monthly WASDE-cycle revision stored by calendar month. One row is one commodity-country-year-month-attribute value; the file holds about 2.1 million rows covering grains, oilseeds, cotton, sugar, coffee, livestock and dairy for over 200 countries since 1960.",
+  "data_types": [
+    "commodity balance sheets",
+    "time series",
+    "forecasts"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "PSD commodity code",
+    "country code (GENC-like two-letter)",
+    "attribute ID",
+    "market year"
+  ],
+  "update_frequency": "monthly (WASDE release day)",
+  "coverage": {
+    "start": "1960",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip",
+      "https://apps.fas.usda.gov/psdonline/downloads/psd_{grains_pulses|oilseeds|coffee|...}_csv.zip (subsets)",
+      "https://api.fas.usda.gov/api/psd (keyed OpenData API)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static 10 MB zip with a single CSV, no key."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usda.gov/about-usda/policies-and-links",
+    "redistribution": "yes",
+    "notes": "USDA FAS data are US government works; cite USDA FAS PSD."
+  },
+  "size": {
+    "records_estimate": 2095340,
+    "bytes_estimate": 202289951,
+    "tokens_estimate": 73300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Streamed the whole remote zip member and counted 2,095,340 lines; uncompressed size 202,289,951 bytes from the zip directory; divided by 2.76 bytes/token measured by ./ofd test on 5,000 rows = 73.3M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FAS PSD Online downloads page",
+      "url": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official bulk csv zip used directly."
+    },
+    {
+      "name": "USDA FAS OpenData API",
+      "url": "https://apps.fas.usda.gov/opendatawebv2/",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Keyed REST API for the same PSD data (and ESR export sales); not needed for bulk."
+    },
+    {
+      "name": "psd-python / usda-psd clients",
+      "url": "https://github.com/search?q=usda+psd+online&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Small wrappers around the same csv or the keyed API."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for PSD Online downloaders, FAS OpenData docs.",
+  "fetch": {
+    "sample_limit": 5000,
+    "full_fetch_notes": "limit=N means the first N CSV rows read from the remote zip. Full run: one 10 MB zip (202 MB CSV), seconds. Re-run monthly; the file is replaced in place by FAS."
+  },
+  "edges": [
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "via": "commodity, country, marketing year",
+      "note": "PSD is the country-level database behind the WASDE world tables; WASDE is derived from it (edge reversed by a later check), the two carry the same estimates in different form."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "via": "commodity",
+      "note": "US production detail behind the US rows of PSD."
+    },
+    {
+      "to": "fao-faostat-bulk",
+      "type": "complements",
+      "via": "commodity, country",
+      "note": "FAO global production and trade balances (independent estimates)."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS commodity codes, country",
+      "note": "Customs trade flows versus PSD import and export estimates."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Positioning in the futures markets for PSD commodities."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Prices against global balances and stocks-to-use."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "note": "Port activity and chokepoint flows against grain and oilseed trade."
+    },
+    {
+      "to": "usda-esmis-publications",
+      "type": "complements",
+      "via": "commodity",
+      "note": "US crop reports behind the US rows of PSD."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USDA FAS Export Sales Reporting (weekly)",
+      "url": "https://apps.fas.usda.gov/export-sales/esrd1.html",
+      "why": "Weekly US export sales and shipments by commodity and destination; API needs a free api.data.gov key."
+    },
+    {
+      "name": "USDA FAS GAIN reports (Global Agricultural Information Network)",
+      "url": "https://apps.fas.usda.gov/newgainapi/api/Report",
+      "why": "Tens of thousands of country-level attache reports (PDF/text) on crops, trade policy, biofuels; huge unique agricultural text corpus."
+    },
+    {
+      "name": "USDA FAS Global Agricultural Trade System (GATS)",
+      "url": "https://apps.fas.usda.gov/gats/default.aspx",
+      "why": "US agricultural exports/imports by HS code and partner, BICO; query interface."
+    },
+    {
+      "name": "USDA FAS Circular Series (World Agricultural Production etc.)",
+      "url": "https://www.fas.usda.gov/data/world-agricultural-production",
+      "why": "Monthly PDF circulars with country tables and narrative."
+    }
+  ]
+}

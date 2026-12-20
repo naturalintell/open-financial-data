@@ -1,0 +1,161 @@
+{
+  "id": "open-source-asset-pricing",
+  "name": "Open Source Asset Pricing (Chen-Zimmermann CrossSection)",
+  "vertical": "public-markets",
+  "publisher": "Andrew Y. Chen and Tom Zimmermann (Federal Reserve Board / Pennsylvania State University et al.)",
+  "jurisdiction": "US",
+  "homepage": "https://www.openassetpricing.com/",
+  "description": "Firm-level signal panels and long-short, decile and quintile portfolio returns (monthly and daily) for 200+ cross-sectional stock return predictors from the academic literature, plus placebo signals and documentation. It is the open replication of the 'factor zoo' and lets anyone test which anomalies survive.",
+  "data_types": [
+    "firm characteristics",
+    "portfolio returns",
+    "signal documentation"
+  ],
+  "formats": [
+    "parquet",
+    "xlsx",
+    "csv",
+    "md"
+  ],
+  "identifiers": [
+    "permno",
+    "gvkey",
+    "signal name",
+    "yyyymm"
+  ],
+  "update_frequency": "annual releases plus fixes (latest Data-Release-2026.10)",
+  "coverage": {
+    "start": "1926",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; unauthenticated downloads, no practical limit for this size.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/OpenSourceAP/CrossSection/tree/main?recursive=true",
+      "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/main/{path}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "62 files in one public Hugging Face dataset, 6.7 GB, keyless. Needs a parquet reader later."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Hugging Face dataset metadata states license cc-by-4.0 (checked live). Signals are derived from CRSP/Compustat inputs the authors release as derived signals; cite Chen and Zimmermann (2022)."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 9400000000,
+    "tokens_estimate": 5900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit: row and null counts read from the Parquet footers of the 62-file tree (HTTP Range). Firm-level Predictors.parquet 5.54M rows x 211 columns, 509M non-null of 1.17B cells (signed_predictors_dl_wide holds the same signals and is dropped), about 11 bytes per non-null float plus a comma per cell = 6.8 GB as CSV; Placebos.parquet 5.52M x 115 columns, 311M non-null = 4.1 GB; six DailyPortfolios files (Predictor, PredictorVW, CtsPredictorDecile(VW), CtsPredictorQuintile(VW)) 159M rows at about 43 bytes = 6.9 GB; monthly Portfolios files about 24M rows = 1.2 GB. About 19 GB / 3.0 bytes per token = 6.3B tokens, less 7 percent within-source repeats (monthly portfolios are compounded from the daily ones; the OP and Alt PlaceboPortsFull files are byte-identical) = 5.9B (was 2.9B, which assumed a 2x text expansion). Bytes per cell is assumed (the harness cannot decode Parquet), so confidence stays low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OpenSourceAP/CrossSection (GitHub)",
+      "url": "https://github.com/OpenSourceAP/CrossSection",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "R/Stata/Python code that builds the signals; the data release itself is the Hugging Face dataset."
+    },
+    {
+      "name": "openassetpricing PyPI package",
+      "url": "https://pypi.org/project/openassetpricing/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official Python downloader, which fetches the same files."
+    },
+    {
+      "name": "Hugging Face dataset OpenSourceAP/CrossSection",
+      "url": "https://huggingface.co/datasets/OpenSourceAP/CrossSection",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Tree API and resolve URLs used directly."
+    }
+  ],
+  "prior_art_searched": "openassetpricing.com, GitHub, PyPI, Hugging Face.",
+  "fetch": {
+    "sample_limit": 36,
+    "full_fetch_notes": "limit counts files, smallest first (docs plus small portfolio parquet files). Full run is all 62 files, 6.7 GB, resumable (size check). Files are parquet. Firm Level Characteristics holds three 1-2 GB panels; Predictors.parquet and signed_predictors_dl_wide.parquet hold the same 209 signals (the latter multiplied by each signal's sign), so one of them is redundant."
+  },
+  "edges": [
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "note": "Compare factor returns with the zoo of anomalies."
+    },
+    {
+      "to": "aqr-data-library",
+      "type": "complements",
+      "note": "AQR factor returns."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "note": "Price data outside the US."
+    },
+    {
+      "to": "openalex",
+      "type": "reports_on",
+      "note": "The signals replicate papers catalogued in OpenAlex."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "gvkey/permno -> CIK",
+      "note": "Via CRSP/Compustat crosswalks."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Macro conditioning variables for anomaly returns."
+    },
+    {
+      "to": "global-q-factors",
+      "type": "complements",
+      "via": "factor returns",
+      "note": "Audit: same subject from another angle or jurisdiction as global-q-factors."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "CIK, GVKEY",
+      "note": "Audit: same subject from another angle or jurisdiction as sec-xbrl-company-facts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Global-q factors",
+      "url": "http://global-q.org/factors.html",
+      "why": "q-factor returns."
+    },
+    {
+      "name": "JKP Global Factor Data (Jensen, Kelly, Pedersen)",
+      "url": "https://jkpfactors.com/",
+      "why": "Factors for 93 countries, free download after short registration form."
+    },
+    {
+      "name": "Welch-Goyal equity premium predictors",
+      "url": "https://sites.google.com/view/agoyal145",
+      "why": "Long macro predictor set."
+    },
+    {
+      "name": "Bryan Kelly data and code",
+      "url": "https://bryankellyacademic.org/",
+      "why": "Characteristic-managed portfolios."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ginnie-mae-disclosure",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "Ginnie Mae MBS disclosure data (pool and loan level)",
+  "publisher": "Ginnie Mae (HUD)",
+  "homepage": "https://bulk.ginniemae.gov/",
+  "description": "Ginnie Mae's bulk disclosure files for government-guaranteed MBS (FHA, VA, USDA loans): daily and monthly new issues, portfolio snapshots, pool and loan-level files for single-family and multifamily, HMBS reverse-mortgage pools, factor files, issuer file, loan payment history, forbearance supplements and the quarterly and annual loan performance files. The public catalogue lists each file with size and date; the files need a free login.",
+  "data_types": [
+    "loan-level",
+    "pool-level",
+    "performance"
+  ],
+  "formats": [
+    "zip",
+    "txt (fixed-width/pipe)"
+  ],
+  "identifiers": [
+    "pool number",
+    "CUSIP",
+    "issuer number",
+    "loan sequence"
+  ],
+  "update_frequency": "daily and monthly",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "registration",
+    "rate_limit": "Not published. Download endpoint returns 401 without the session token.",
+    "endpoints": [
+      "https://www.ginniemae.gov/bulk-content/api/disclosure-data",
+      "https://www.ginniemae.gov/disclosure-api/api/download?dlfile=data_bulk/{fileName}"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "The catalogue API is keyless JSON, but the file endpoint returns HTTP 401 unless the request carries the session token of a free Disclosure Data Download account (login page uses reCAPTCHA); Ginnie Mae's own 'Automating File Download Guide' describes replaying that cookie. Single-family loan-level files are about 440 MB zipped per monthly snapshot and the history archive spans 2012 onward. Rated 4 after audit: downloads need a signed-in session token from a free account whose login a person must complete (it sits behind a bot check), and the token expires, so full collection needs a person to renew it."
+  },
+  "license": {
+    "name": "Ginnie Mae disclosure terms of use",
+    "url": "https://www.ginniemae.gov/disclosure/disclosure-resources/terms-data-use",
+    "redistribution": "conditional",
+    "notes": "Terms of Data Use (read 2026-12): single-family loan-level disclosure data is only for analysing Ginnie Mae MBS and the credit performance of Ginnie Mae's mortgage assets; using it to identify any individual, or linking it to other information to discern identity, is prohibited. No warranty. No explicit redistribution grant, so treat redistribution as restricted to that purpose."
+  },
+  "size": {
+    "records_estimate": 1500000000,
+    "bytes_estimate": 190000000000,
+    "tokens_estimate": 24000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumption-based. The public catalogue (re-read live) lists 60 current files totalling 4.9 GB zipped (single-family loan-level portfolio, loan performance, pool supplemental, HMBS, factor files). With zip ratios of about 3.4x for text this is about 17 GB of current files; the monthly history since 2012 is not in the catalogue and is assumed to add about 150 GB (about 170 monthly snapshots averaging 60% of today's size), giving about 190 GB; at about 3.2 bytes per token = about 60B tokens. The history part is an assumption. Not part of the headline (difficulty 3). Audit: tokens_estimate reduced from 60B to 24B (duplication is internal to the source, so unique_fraction stays 1.0): the monthly loan-level portfolio snapshots each repeat every loan's static origination fields, so only the changing fields (balance, delinquency, status) of each later month are new content; share assumed, not measured (login wall). Ginnie loans (FHA/VA/USDA) are not in the Fannie or Freddie files.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "GINNIE_SESSION_TOKEN"
+    ],
+    "steps": [
+      "Open https://www.ginniemae.gov/disclosure/download-login and create a free Disclosure Data Download account with your own details; accept the terms (a CAPTCHA is shown, which only a person can solve).",
+      "Sign in at https://bulk.ginniemae.gov/ and download any one file in the browser so the session is active.",
+      "In the browser developer tools (Application/Storage > Cookies for ginniemae.gov) copy the value of the cookie named gm_up_token.",
+      "Add the line GINNIE_SESSION_TOKEN=<that value> to .env in the repo root (the token expires, so repeat this step for a long crawl).",
+      "Run ./ofd test ginnie-mae-disclosure. If it reports HTTP 401 the token has expired or the endpoint expects different headers: compare with Ginnie Mae's Automating File Download Guide."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Ginnie Mae Automating File Download Guide",
+      "url": "https://www.ginniemae.gov/investors/disclosures_and_reports/Lists/Bulletins/Attachments/570/Automating_File_Download_Guide_03222022_v2.pdf",
+      "license": "Ginnie Mae",
+      "used": "yes",
+      "notes": "Describes replaying the session cookie; the fetcher sends gm_up_token as cookie and bearer."
+    },
+    {
+      "name": "bulk.ginniemae.gov front end",
+      "url": "https://bulk.ginniemae.gov/",
+      "license": "Ginnie Mae",
+      "used": "consulted",
+      "notes": "Its config.prod.json exposed the catalogue and download API roots."
+    }
+  ],
+  "prior_art_searched": "GitHub search 'ginnie mae disclosure download' found no maintained client; Ginnie Mae bulletins.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "The catalogue JSON (about 60 files, current snapshots only) is saved before the token is required and was tested live. The download call itself is untested because it needs a login; header format (cookie plus bearer) is a best reading of the front-end code. History files (data_history_cons) are not in the catalogue and must be added once file names are read from the Disclosure Data History Files page."
+  },
+  "edges": [
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "note": "Conventional GSE loans vs government-insured."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements"
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "purchaser_type",
+      "note": "HMDA marks loans sold into Ginnie Mae pools."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Ginnie Mae pool CUSIPs appear in prospectus supplements and funds' N-PORT holdings."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state"
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "note": "Bank holdings of agency MBS."
+    },
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "joins_on",
+      "via": "FHA case number, lender id",
+      "note": "FHA loans pooled into Ginnie MBS"
+    },
+    {
+      "to": "ginnie-mae-mbs-guide",
+      "type": "reports_on",
+      "via": "",
+      "note": "Disclosure data produced under the MBS Guide"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Ginnie Mae Disclosure Data History Files",
+      "url": "https://ginniemae.gov/doing_business_with_ginniemae/investor_resources/mbs_disclosure_data/Pages/disclosure_history_layout.aspx",
+      "why": "Monthly history archive and layouts needed to extend the fetcher."
+    },
+    {
+      "name": "HUD FHA Single Family Loan Performance",
+      "url": "https://www.hud.gov/program_offices/housing/rmra/oe/rpts/sfsnap/sfsnap",
+      "why": "FHA portfolio snapshots and defaults by state."
+    },
+    {
+      "name": "VA home loan guaranty statistics",
+      "url": "https://www.benefits.va.gov/HOMELOANS/",
+      "why": "Guaranty and foreclosure statistics."
+    }
+  ]
+}

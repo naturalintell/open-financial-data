@@ -1,0 +1,214 @@
+{
+  "id": "gleif-lei",
+  "name": "GLEIF LEI Golden Copy (Level 1 entity reference data)",
+  "vertical": "entities-ownership",
+  "publisher": "Global Legal Entity Identifier Foundation (GLEIF)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.gleif.org/en/lei-data/gleif-golden-copy",
+  "description": "One record per Legal Entity Identifier: legal name, other and transliterated names, legal and headquarters address, registration authority and local registry number, legal form, status, managing LOU and validation level. About 3.5 million entities worldwide; the LEI is the spine that links filings, regulatory reports, fund data and ownership registers across jurisdictions.",
+  "data_types": [
+    "entity reference",
+    "legal entities"
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "LEI",
+    "Registration Authority ID",
+    "Local registry number (e.g. CIK, company number)",
+    "BIC",
+    "legal form code",
+    "ISO 3166 country"
+  ],
+  "update_frequency": "daily (three full publications per day, plus intraday and delta files)",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Be polite on api.gleif.org (60 requests/min per IP documented); the Golden Copy files are static downloads.",
+    "endpoints": [
+      "https://goldencopy.gleif.org/api/v2/golden-copies/publishes/latest",
+      "https://goldencopy.gleif.org/storage/golden-copy-files/{yyyy}/{mm}/{dd}/{id}/{yyyymmdd-hhmm}-gleif-goldencopy-lei2-golden-copy.csv.zip",
+      "https://api.gleif.org/api/v1/lei-records"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Latest-publication JSON manifest gives direct URLs to one 490 MB zip. Keyless and unthrottled for bulk files."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "redistribution": "yes",
+    "notes": "GLEIF publishes all LEI data under CC0; no registration or attribution required."
+  },
+  "size": {
+    "records_estimate": 3525550,
+    "bytes_estimate": 5130360278,
+    "tokens_estimate": 2539782315,
+    "kind": "tabular",
+    "method": "3,525,550 LEI records; the CSV zip member is 5,130,360,278 bytes uncompressed (read from the zip directory). 2.02 bytes/token measured by ./ofd test on the first 200 rows (wide sparse CSV, many empty columns).",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GLEIF Golden Copy API v2 (official)",
+      "url": "https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "The publishes/latest manifest endpoint is what the official download page calls; used to resolve the dated file URL."
+    },
+    {
+      "name": "GLEIF LEI-search API (official)",
+      "url": "https://documenter.getpostman.com/view/7679680/SVYrrxuU",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Per-record JSON:API, slower than the bulk file (3.5M records at up to 200 per page)."
+    },
+    {
+      "name": "openownership/bods-gleif-pipeline",
+      "url": "https://github.com/openownership/bods-gleif-pipeline",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Open Ownership converts the Golden Copy to BODS; see open-ownership-register."
+    }
+  ],
+  "prior_art_searched": "GLEIF developer pages and Golden Copy docs; GitHub search for gleif golden copy clients (openownership/bods-gleif-pipeline, official docs).",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = CSV rows streamed from the remote zip with Range requests. Full run downloads the 490 MB CSV zip (about 5.1 GB unzipped). Fetch the JSON/XML variants only if nested fields are needed; they are about 1.1 GB zipped each. Take one snapshot per day at most."
+  },
+  "edges": [
+    {
+      "to": "gleif-level2-relationships",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Level 2 adds who-owns-whom parent links between the LEIs listed here."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Maps ISINs to the issuing LEI."
+    },
+    {
+      "to": "openfigi",
+      "type": "complements",
+      "via": "ISIN / FIGI",
+      "note": "Security-level identifiers for instruments issued by these entities."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK (Registration Authority RA000665 entity id)",
+      "note": "US SEC registrants carry their CIK in the LEI record."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "UK company number (RA000585)",
+      "note": "UK LEIs carry the Companies House number."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "note": "Open Ownership republishes the Golden Copy as BODS statements (see open-ownership-register); same entities in a different schema."
+    },
+    {
+      "to": "esma-registers",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "ESMA FIRDS, funds and managers registers key on LEI."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Advisers and private funds report LEIs."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Sanctioned entities are matched through LEI."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "LEI (P1278)",
+      "note": "Wikidata company items carry LEI."
+    },
+    {
+      "to": "france-insee-sirene",
+      "type": "joins_on",
+      "via": "SIREN (RA000189)",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    },
+    {
+      "to": "norway-brreg",
+      "type": "joins_on",
+      "via": "organisation number (RA000472)",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    },
+    {
+      "to": "singapore-acra-entities",
+      "type": "joins_on",
+      "via": "UEN",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    },
+    {
+      "to": "irish-cro-company-register",
+      "type": "joins_on",
+      "via": "company number (RA000402)",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    },
+    {
+      "to": "israel-companies-registry",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company number (RA000585)",
+      "note": "LEI records carry the national registration number of this register in registeredAs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GLEIF LEI-CDF delta and intraday files",
+      "url": "https://goldencopy.gleif.org/api/v2/golden-copies/publishes/latest",
+      "why": "Change history for incremental refreshes."
+    },
+    {
+      "name": "GLEIF Business Registries (RA list)",
+      "url": "https://www.gleif.org/en/about-lei/code-lists/gleif-registration-authorities-list",
+      "why": "Maps registration-authority codes to national registers; a lookup table for joining to national company registries."
+    },
+    {
+      "name": "GLEIF BIC-to-LEI mapping",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping/download-bic-to-lei-relationship-files",
+      "why": "SWIFT BIC to LEI join table."
+    },
+    {
+      "name": "GLEIF MIC-to-LEI and OCID-to-LEI mapping",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping",
+      "why": "Exchange MIC and OpenCorporates ID joins."
+    }
+  ]
+}

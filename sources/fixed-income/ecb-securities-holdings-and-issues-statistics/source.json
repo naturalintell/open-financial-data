@@ -1,0 +1,181 @@
+{
+  "id": "ecb-securities-holdings-and-issues-statistics",
+  "name": "ECB Securities Holdings Statistics by Sector (SHSS) and Securities Issues Statistics (CSEC)",
+  "vertical": "fixed-income",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/SHSS",
+  "description": "Two ECB Data Portal flows on euro-area debt securities: SHSS records who holds debt securities, listed shares and fund shares (holder country and sector against issuer country and sector, market value, nominal value, transactions, quarterly), and CSEC records debt securities issued by euro-area residents (stocks, gross issuance, redemptions and net issuance by issuer sector, original maturity, currency, country and rate type, monthly since 1989). Together they show where euro sovereign and corporate bonds are issued and who owns them.",
+  "data_types": [
+    "time series",
+    "holdings by sector",
+    "issuance statistics"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "SDMX series key",
+    "ISO country code",
+    "ESA 2010 sector code",
+    "instrument/maturity codes"
+  ],
+  "update_frequency": "monthly (CSEC), quarterly (SHSS)",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; the server is slow (1-3 minutes) for year-sized requests",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/SHSS?startPeriod=YYYY&endPeriod=YYYY&format=csvdata&detail=dataonly",
+      "https://data-api.ecb.europa.eu/service/data/CSEC?startPeriod=YYYY&endPeriod=YYYY&format=csvdata&detail=dataonly"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX REST but very large: CSEC has 738,819 series and tens of millions of observations, so the full run is about 7 GB in 40+ year-chunks, each taking minutes server-side. Resumable by chunk."
+  },
+  "license": {
+    "name": "ECB statistics reuse policy (CC BY 4.0 for most data)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "ECB statistical data may be reused with attribution; some SHSS cells carry confidentiality flags (CONF_STATUS)."
+  },
+  "size": {
+    "records_estimate": 59000000,
+    "bytes_estimate": 7400000000,
+    "tokens_estimate": 5200000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "ecb-yield-curves",
+      "bis-debt-securities-statistics",
+      "ecb-data-portal"
+    ],
+    "method": "Measured: SHSS 2025 with detail=dataonly is 42.4 MB for 342,644 rows (2021-2026 about 1.97M rows, 245 MB). CSEC has 738,819 series (serieskeysonly query); a streamed partial download of 11.27M rows covered 145,959 series (77 rows per series), so about 57M rows; at 124 bytes per row (measured on the sample) that is 7.1 GB. ./ofd test measured 1.41 bytes/token on the sample (each row repeats a 60-character series key): 7.4 GB / 1.41 = 5.2B tokens. The token count is inflated by repeated keys, so unique_fraction is set to 0.2; CSEC also overlaps the older SEC flow in ecb-yield-curves and BIS debt securities. Re-check: unique_fraction lowered from 0.2 to 0.1 because most of the 7 GB is repeated 60-character series keys and the CSEC stock/issuance series continue the SEC flow already held in ecb-yield-curves (1990-2022) and cover the same euro-area debt issuance as bis-debt-securities-statistics.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB terms",
+      "used": "yes",
+      "notes": "SDMX 2.1 REST; csvdata format and detail=dataonly parameter."
+    },
+    {
+      "name": "sdmx1 (khaeru/sdmx)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with an ECB source."
+    },
+    {
+      "name": "ecbdata",
+      "url": "https://pypi.org/project/ecbdata/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin ECB API wrapper."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for ECB SDMX clients; the ECB API docs and dataflow list.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit=N takes the N newest year-chunks (alternating SHSS and CSEC) cut at 2 MB; each request takes 1-3 minutes because the server builds the whole year first, so a 4-chunk sample takes about 90 seconds. Full run is 6 SHSS years (about 245 MB) and 38 CSEC years (about 7 GB). detail=dataonly drops title/metadata columns (5x smaller); fetch codelists (datastructure) separately to decode keys. Re-run monthly for the current year."
+  },
+  "edges": [
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "issuer country, instrument",
+      "note": "Securities issues statistics (older SEC flow) and euro yield curves in the same portal."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "issuer country, sector",
+      "note": "BIS global debt securities versus euro-area detail."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "SDMX portal",
+      "note": "Short-term debt and money market instruments."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "fund holders",
+      "note": "Fund holders reported in SHSS as investment fund sector."
+    },
+    {
+      "to": "ecb-cspp-pepp-corporate-bond-holdings",
+      "type": "complements",
+      "via": "issuer, ISIN",
+      "note": "Eurosystem corporate bond holdings against sector-level holdings."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "SDMX flow",
+      "note": "Both flows are part of the ECB Data Portal."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "holder sector",
+      "note": "US sectoral holdings of debt securities as the Z.1 analogue of SHSS."
+    },
+    {
+      "to": "ecb-fvc-securitisation-statistics",
+      "type": "complements",
+      "via": "issuer sector, ABS",
+      "note": "Securitisation vehicle statistics, a subset of the debt issuers."
+    },
+    {
+      "to": "covered-bond-label-htt-database",
+      "type": "complements",
+      "via": "issuer country",
+      "note": "Covered bonds within euro-area debt issuance."
+    },
+    {
+      "to": "esma-sts-securitisation-register",
+      "type": "complements",
+      "via": "securitisation",
+      "note": "STS securitisation register for ABS issuers."
+    },
+    {
+      "to": "ecb-investment-fund-statistics",
+      "type": "complements",
+      "via": "holder sector (S124 investment funds), ESA 2010 sector code",
+      "note": "SHSS holdings by investment funds against the fund balance sheets and flows."
+    },
+    {
+      "to": "ecb-pension-fund-statistics",
+      "type": "complements",
+      "via": "holder sector (S129 pension funds), ESA 2010 sector code",
+      "note": "SHSS holdings of pension funds against their balance sheets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB SDMX datastructure and codelists for CSEC/SHSS",
+      "url": "https://data-api.ecb.europa.eu/service/datastructure/ECB",
+      "why": "Needed to decode the sector, instrument and maturity codes in these flows."
+    },
+    {
+      "name": "ECB Debt securities issuance statistics (SEC successor press releases)",
+      "url": "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/securities_issues/html/index.en.html",
+      "why": "Monthly narrative on euro-area bond issuance."
+    }
+  ]
+}

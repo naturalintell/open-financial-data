@@ -1,0 +1,132 @@
+{
+  "id": "france-balo",
+  "name": "BALO: French mandatory legal notices of listed issuers (DILA open data)",
+  "vertical": "company-filings",
+  "publisher": "DILA (Direction de l'information legale et administrative) / Journal officiel",
+  "jurisdiction": "FR",
+  "homepage": "https://www.data.gouv.fr/datasets/balo/",
+  "description": "Bulletin des annonces legales obligatoires: one archive per issue holding an XML index of notices (company name, RCS number, category) and the notice PDFs. It carries annual and quarterly accounts of French listed companies and banks, general meeting convocations, capital operations, mergers and bond issues, making it a primary record of corporate actions and financial statements of French issuers back to 2005.",
+  "data_types": [
+    "filings",
+    "legal-notices",
+    "pdf"
+  ],
+  "formats": [
+    "xml",
+    "pdf",
+    "tar.gz",
+    "zip"
+  ],
+  "identifiers": [
+    "RCS / SIREN (rcs attribute)",
+    "NUMERO_AFFAIRE (notice id)"
+  ],
+  "update_frequency": "three issues a week",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; fetcher throttles per host",
+    "endpoints": [
+      "https://echanges.dila.gouv.fr/OPENDATA/BALO/balo_{YYYYMMDD}{nnn}.taz",
+      "https://echanges.dila.gouv.fr/OPENDATA/BALO/FluxHistorique/{year}/",
+      "https://echanges.dila.gouv.fr/OPENDATA/BALO/Documentation/DILA_Documentation_technique_BALO_20240722.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain directory listing and static archives, no key. About 13 GB of mostly PDFs; text needs PDF extraction (parse stage), and some older notices are scanned."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Published by DILA as open data on data.gouv.fr; reuse requires attribution."
+  },
+  "size": {
+    "records_estimate": 170000,
+    "bytes_estimate": 23000000000,
+    "tokens_estimate": 800000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "france-amf-bdif-regulated-information"
+    ],
+    "method": "Audit re-derivation with pdftotext. PDF archive size from the directory listings is about 23 GB, not 12.7 GB: 2005-2016 pdf.zip files sum to 13.0 GB (2005 3.2 GB, 2006-2008 1.4-1.7 GB each, 2009-2016 0.6-0.8 GB each), 2022-2025 annual tars about 1.7 GB each, 2017-2021 and 2026 dailies about 3 MB each. Per-notice PDFs measured by pdftotext: 25 random PDFs from each of the 2005, 2008, 2012 and 2016 zips gave 21.8k, 19.9k, 16.1k and 11.6k characters per notice (no near-empty files), and the 29 notices of the 2026-12-09 issue gave 14.3k; file counts from the zip directories are 14.5k (2005), 13.9k (2008), 5.6k (2012), 5.2k (2016) per year. About 100k notices for 2005-2016 plus about 70k for 2017-2026 = about 170k notices x about 16k characters = 2.8G characters, at 3.6 characters per token about 0.78B. Earlier 0.9B used 14 PDF bytes per token on file size; the new figure rests on extracted text. The old-year zips also carry html.zip (about 60-125 MB each) and xml unitaire zips not counted here.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DILA BALO open data documentation",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BALO/Documentation/DILA_Documentation_technique_BALO_20240722.pdf",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "File naming and XML schema from the technical documentation."
+    }
+  ],
+  "prior_art_searched": "data.gouv.fr dataset page, DILA open data directory, GitHub search for BALO scrapers (community scripts target the older HTML site).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of latest daily issues. Full run downloads the root dailies plus FluxHistorique (about 13 GB total); resumable by file. Unpack .taz/.tar.gz in the parse stage. Not fetched: FluxHistorique/old/ holds BALO_2009-2016.tar yearly archives (about 1 GB each), which overlap the 2005-2016 zips."
+  },
+  "edges": [
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "complements",
+      "via": "issuer name / SIREN",
+      "note": "BDIF carries the same issuers' regulated information in the AMF repository."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "joins_on",
+      "via": "RCS / SIREN",
+      "note": "BODACC covers registry events of all companies; BALO covers listed issuers."
+    },
+    {
+      "to": "france-insee-sirene",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "RCS number in the notice index is the SIREN."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Registry record for the issuing company."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI via SIREN/name",
+      "note": "French issuers' ESEF annual reports vs BALO accounts notices."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name / SIREN registration id",
+      "note": "Link French issuers to LEI."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Equivalent issuer notices in the US system."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DILA BALO API presentation",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BALO/DILA_API_BALO_Presentation-20240722.pdf",
+      "why": "Describes query access by company, an alternative to bulk."
+    }
+  ]
+}

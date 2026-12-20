@@ -1,0 +1,172 @@
+{
+  "id": "osfi-open-government-financial-data",
+  "name": "OSFI Financial Data on Open Government (banks, trust, loan, insurance returns of federally regulated institutions)",
+  "vertical": "banking",
+  "publisher": "Office of the Superintendent of Financial Institutions (Canada)",
+  "jurisdiction": "CA",
+  "homepage": "https://www.osfi-bsif.gc.ca/en/data-forms/open-government-osfi-financial-data",
+  "description": "Institution-level regulatory returns for every federally regulated Canadian financial institution, as long-format CSVs (one row per institution, period and data point address): bank monthly balance sheets (M4), Basel III capital adequacy (BCAR), expected credit losses (E3), leverage (LR) and income statements (P3), plus the equivalent returns for foreign bank branches, trust and loan companies, retail associations, life insurers, property and casualty insurers and fraternal societies. It is Canada's counterpart to the Call Report and FR Y-9C and the first complete public release of OSFI supervisory data.",
+  "data_types": [
+    "regulatory returns",
+    "balance sheets",
+    "capital adequacy",
+    "income statements",
+    "institution register"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "OSFI institution Id",
+    "Return code (M4, BA, E3, LR, P3...)",
+    "Data point address"
+  ],
+  "update_frequency": "monthly and quarterly",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; the files are served from Azure blob storage via CKAN redirects.",
+    "endpoints": [
+      "https://open.canada.ca/data/api/action/package_show?id=<dataset uuid>",
+      "https://open.canada.ca/data/dataset/<uuid>/resource/<uuid>/download/<file>.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API lists the CSV resources; downloads redirect to signed blob URLs (re-request the CKAN URL rather than caching the redirect). Files are large (up to 3 GB for the P&C dataset), so the full run is bandwidth-bound, not request-bound."
+  },
+  "license": {
+    "name": "Open Government Licence - Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "redistribution": "conditional",
+    "notes": "Attribution to OSFI and a link to the licence are required; otherwise unrestricted use including commercial."
+  },
+  "size": {
+    "records_estimate": 14000000,
+    "bytes_estimate": 6557630817,
+    "tokens_estimate": 1900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "CKAN resource sizes for the CSVs of the nine datasets sum to 6,557,630,817 bytes (banks 1.30 GB, foreign branches 0.51, loan 0.25, trust 0.75, retail 0.02, life 0.61, P&C 3.04, fraternal 0.08). Sample of 2.1 MB measured 3.44 bytes/token, so 6.56 GB / 3.44 = 1.9B tokens; rows ~470 bytes each from sampled files give ~14M rows. Bilingual labels repeat on every row, so the sample is representative.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OSFI Step by Step Guide: reporting tools such as Power BI and the Open Government API",
+      "url": "https://open.canada.ca/data/en/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de",
+      "license": "OGL-Canada",
+      "used": "consulted",
+      "notes": "Official guide; confirms the CKAN resources are the complete datasets."
+    },
+    {
+      "name": "open.canada.ca CKAN API",
+      "url": "https://open.canada.ca/en/access-our-application-programming-interface-api",
+      "license": "OGL-Canada",
+      "used": "yes",
+      "notes": "package_show lists the resources; fetcher follows the redirect to blob storage."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for OSFI FINDAT / Open Government scrapers; only generic CKAN clients exist, so the fetcher uses package_show directly.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = KB read from the first two CSVs of each of nine datasets. Full run streams about 6.6 GB of CSV plus the dictionaries (xlsx) and English manuals (pdf); resumable per file. Banks alone are 1.3 GB."
+  },
+  "edges": [
+    {
+      "to": "osfi-guidance-library",
+      "type": "governs",
+      "via": "institution type, return code",
+      "note": "OSFI guidelines (B-20, CAR, LAR) define the capital and liquidity returns published here."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "balance sheet and capital items",
+      "note": "US counterpart: institution-level regulatory returns."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "via": "consolidated capital and income",
+      "note": "US holding-company counterpart to bank-group returns."
+    },
+    {
+      "to": "apra-adi-statistics",
+      "type": "complements",
+      "via": "ADI/bank capital and balance sheet",
+      "note": "Australian counterpart."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "bank balance sheet and capital",
+      "note": "Euro-area counterpart."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "via": "bank name, CET1 and exposures",
+      "note": "EU bank-level disclosure; compare Canadian D-SIBs."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "reporting country CA",
+      "note": "Canadian banks' cross-border claims in BIS statistics."
+    },
+    {
+      "to": "bank-of-canada-valet-groups",
+      "type": "complements",
+      "via": "period",
+      "note": "Bank of Canada rates and aggregates for the same sector."
+    },
+    {
+      "to": "canada-open-government-ckan-finance",
+      "type": "part_of",
+      "via": "CKAN dataset id",
+      "note": "Published through the open.canada.ca catalogue."
+    },
+    {
+      "to": "canada-sedar-plus",
+      "type": "reports_on",
+      "via": "institution name",
+      "note": "Listed Canadian banks and insurers file on SEDAR+."
+    },
+    {
+      "to": "eba-eu-wide-stress-test",
+      "type": "complements",
+      "via": "bank capital (CET1) and exposures",
+      "note": "EU bank-level stress projections to compare with Canadian D-SIB capital returns."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OSFI Appearances and briefing packages (committee testimony)",
+      "url": "https://search.open.canada.ca/opendata/?owner_org=osfi-bsif",
+      "why": "Superintendent testimony text on bank supervision, on the same CKAN."
+    },
+    {
+      "name": "CDIC (Canada Deposit Insurance Corporation) member institution data",
+      "url": "https://www.cdic.ca/",
+      "why": "Insured deposit statistics and member list for Canadian banks."
+    },
+    {
+      "name": "OSFI mapping of legacy FINDAT reports to Open Government datasets",
+      "url": "https://open.canada.ca/data/en/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de",
+      "why": "Needed to splice the pre-2025 FINDAT history, which is not in these files."
+    }
+  ]
+}

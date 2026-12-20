@@ -1,0 +1,189 @@
+{
+  "id": "osha-enforcement-data",
+  "name": "OSHA enforcement data (inspections, violations, penalties, accidents) via DOL Open Data Portal",
+  "vertical": "esg-climate",
+  "publisher": "US Department of Labor, Occupational Safety and Health Administration",
+  "jurisdiction": "US",
+  "homepage": "https://data.dol.gov/data-catalog/OSHA/inspection",
+  "description": "OSHA inspection case details (establishment, NAICS/SIC, inspection type and scope, union status, dates), violations with standards cited, initial and current penalties and abatement dates, accident investigations with narrative abstracts, injury and body-part detail, general-duty-clause violations and related activity, from 1970s to today. The main source for workplace safety enforcement by named employer.",
+  "data_types": [
+    "inspections",
+    "violations",
+    "penalties",
+    "accident narratives",
+    "injuries"
+  ],
+  "formats": [
+    "json (API)",
+    "csv (portal)"
+  ],
+  "identifiers": [
+    "activity number (inspection)",
+    "establishment name and address",
+    "NAICS / SIC",
+    "reporting id (OSHA area office)",
+    "citation id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1972",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free key. DOL v4 returns at most 10,000 records or 5 MB per request, whichever comes first (default limit 10); per-key throttling not published.",
+    "endpoints": [
+      "https://apiprod.dol.gov/v4/get/OSHA/{table}/json?limit=&offset=",
+      "https://data.dol.gov/data-catalog/OSHA/inspection"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key needed. The old keyless bulk URLs (enfxfr.dol.gov/data_catalog/OSHA/osha_{table}_{date}.csv.zip, used by many public scripts) now redirect to the portal; osha.gov itself returns 403 to non-browser clients."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "redistribution": "yes",
+    "notes": "Establishment names include small businesses and sole proprietors; accident abstracts avoid victim names."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 9000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "NOT MEASURED (needs key). DOL's developer page says about 90,000 inspections a year (about 4.5M since 1972) and violations run 3-4 per inspection; at roughly 0.6 KB per inspection row, 0.5 KB per violation row and 2 KB per accident abstract the total is about 9 GB; assumed 3.0 bytes per token. Treat as an order of magnitude. Re-check: still unmeasured; excluded from any claim of measured tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "DOL_API_KEY"
+    ],
+    "steps": [
+      "Open https://dataportal.dol.gov/registration in a browser and complete the registration form (name, email, short questionnaire); confirm the email if asked.",
+      "Sign in, open https://dataportal.dol.gov/api-keys and create/copy your API key (it can take a few minutes to become active). Do not share it or commit it.",
+      "In the repo root create or edit .env (git-ignored) and add the line DOL_API_KEY=<your key>.",
+      "Run ./ofd test osha-enforcement-data --limit 5 and check that .samples/osha-enforcement-data/inspection/ holds JSON lines. The fetcher sends the key both as the documented X-API-KEY query parameter and as an X-API-KEY header; if a 401 persists, check the key is active on the API keys page.",
+      "Optional sanity check without the fetcher: curl 'https://apiprod.dol.gov/v4/get/OSHA/inspection/json?limit=2&X-API-KEY=<your key>'"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "DOL Open Data Portal API v4 (official)",
+      "url": "https://data.dol.gov/data-catalog/OSHA/inspection",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Endpoint pattern apiprod.dol.gov/v4/get/{agency}/{table}/json with limit/offset, per the portal's query builder; not run live."
+    },
+    {
+      "name": "TheOregonian/osha",
+      "url": "https://github.com/TheOregonian/osha",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Downloads and concatenates the legacy enfxfr bulk zips (now redirected)."
+    },
+    {
+      "name": "storydrivendatasets-pre-2022-archive/osha-enforcement-wrangler",
+      "url": "https://github.com/storydrivendatasets-pre-2022-archive/osha-enforcement-wrangler",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Mirror/wrangler of all enforcement catalogue CSVs into SQLite."
+    },
+    {
+      "name": "PublicI/osha-fatality-inspections",
+      "url": "https://github.com/PublicI/osha-fatality-inspections",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Center for Public Integrity's fatality inspection pipeline using the same files."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for OSHA enforcement downloaders; DOL developer portal and OSHA data page.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Not live-tested (needs a key): written against the documented v4 API. limit = rows per table. Full run pages 10 tables in 10,000-row JSON-lines blocks, resumable. The API caps a response at 10,000 rows or 5 MB; a later check fixed the pager so a short page no longer ends the table early (it advances by rows returned and stops only on an empty page). The key is sent per the DOL API user guide as the X-API-KEY query parameter. OSHA's severe injury reports and ITA 300A injury data are on osha.gov, which blocks scripted clients (see leads)."
+  },
+  "edges": [
+    {
+      "to": "msha-open-government-data",
+      "type": "complements",
+      "note": "Mining-sector equivalent with the same inspection-violation-penalty structure."
+    },
+    {
+      "to": "nlrb-cases",
+      "type": "complements",
+      "note": "Labour relations cases against the same employers.",
+      "via": "employer name / address"
+    },
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "Environmental compliance of the same establishments.",
+      "via": "establishment name / address"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "Establishments can be matched to FRS sites by address, name and NAICS.",
+      "via": "address + NAICS"
+    },
+    {
+      "to": "ny-workers-compensation-claims",
+      "type": "complements",
+      "note": "Injury claims for New York employers; outcomes of unsafe conditions.",
+      "via": "employer"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "note": "Subsidiary and establishment names roll up to registrants whose 10-Ks mention OSHA penalties.",
+      "via": "establishment name"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "29 CFR 1903 (inspections), 1904 (recordkeeping) and 1910 (standards)."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "note": "OSH Act, 29 U.S.C. 651 et seq."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OSHA Injury Tracking Application (ITA) establishment injury and illness data (Forms 300A, 300, 301)",
+      "url": "https://www.osha.gov/Establishment-Specific-Injury-and-Illness-Data",
+      "why": "Annual CSV zips by year with employer-level injury rates; osha.gov returned HTTP 403 to scripted clients, so needs browser-assisted access."
+    },
+    {
+      "name": "OSHA Severe Injury Reports",
+      "url": "https://www.osha.gov/severeinjury",
+      "why": "Employer-reported amputations, hospitalisations and fatalities since 2015, with narratives; CSV on osha.gov (403 to scripts)."
+    },
+    {
+      "name": "OSHA Chemical Exposure Health Data (CEHD)",
+      "url": "https://www.osha.gov/chemicaldata",
+      "why": "Sampling results by establishment."
+    },
+    {
+      "name": "DOL Wage and Hour Division compliance actions (WHISARD)",
+      "url": "https://enforcedata.dol.gov/views/data_catalogs.php",
+      "why": "Back-wage and child-labour cases by employer; same DOL API key."
+    },
+    {
+      "name": "DOL Mine and EBSA enforcement datasets on the same API",
+      "url": "https://data.dol.gov/data-catalog",
+      "why": "The portal exposes MSHA, WHD, OFCCP and EBSA tables under the same key."
+    },
+    {
+      "name": "OSHA penalties by company (Good Jobs First Violation Tracker)",
+      "url": "https://violationtracker.goodjobsfirst.org/",
+      "why": "Parent-company rollups of penalties; licensed/aggregated, check terms."
+    }
+  ]
+}

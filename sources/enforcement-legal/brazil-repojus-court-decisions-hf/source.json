@@ -1,0 +1,154 @@
+{
+  "id": "brazil-repojus-court-decisions-hf",
+  "name": "Brazil RepoJus: 13.5M court and administrative decisions in full text (state courts, TRFs, CARF tax appeals, CVM), Hugging Face parquet",
+  "vertical": "enforcement-legal",
+  "publisher": "RepoJus / JusAgora (Hugging Face dataset andrebadini/repojus), compiled from the courts' own public portals",
+  "jurisdiction": "BR",
+  "homepage": "https://huggingface.co/datasets/andrebadini/repojus",
+  "description": "Deduplicated full-text corpus (schema 3.0.0) of 13.48 million Brazilian decisions: 22 state courts of justice (TJSP, TJMG, TJDFT, TJRS and others), federal regional courts (TRF2, TRF3, TRF4, TRF6), the Supreme Federal Court, the STJ, labour courts, audit courts, and administrative bodies including CARF (172,800 federal tax-appeal decisions) and CVM (securities regulator tribunal). Each row has the decision text, process number, rapporteur, panel, class, legal branch and source URL. The state-court and federal appeals decisions carry large volumes of banking, consumer-credit, insurance, tax and bankruptcy disputes.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "administrative decisions",
+    "metadata"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "process number (CNJ)",
+    "doc_id",
+    "tribunal code",
+    "rapporteur",
+    "legal branch"
+  ],
+  "update_frequency": "continuous (dataset revised several times a month)",
+  "coverage": {
+    "start": "1999 (dense from about 2010)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; ungated. The datasets-server row API rate-limits (HTTP 429) after a few dozen calls, so use the parquet files directly.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/andrebadini/repojus/tree/main/data/v3",
+      "https://huggingface.co/datasets/andrebadini/repojus/resolve/main/data/v3/p_tribunal={SIGLA}/p_ano={YYYY}/part-00000.parquet",
+      "https://huggingface.co/datasets/andrebadini/repojus/resolve/main/counts.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static parquet shards on the Hugging Face CDN, no key; 518 shards, about 32 GB after the exclusions (checked against the Hub tree). Needs a parquet reader (pyarrow or duckdb) in the later parsing stage. Dataset is third-party maintained, so pin a commit."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (dataset card)",
+    "url": "https://huggingface.co/datasets/andrebadini/repojus",
+    "redistribution": "yes",
+    "notes": "Compiler's licence for the compilation; the underlying decisions are public acts of Brazilian courts. Attribute the dataset and the courts. Pseudonymisation is as published by each court."
+  },
+  "size": {
+    "records_estimate": 13483427,
+    "bytes_estimate": 168000000000,
+    "tokens_estimate": 7400000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "brazil-stj-integras-decisoes"
+    ],
+    "method": "counts.csv gives 13,483,427 decisions by tribunal and year. The datasets-server statistics endpoint gives the exact mean texto_chars per tribunal (for example CARF 26,228, TJMG 14,067, TJSC 23,554, TJCE 18,722, TST 23,104; partial 5k-row means for the largest); n x mean over the 52 tribunal partitions = 158 G characters, about 40B tokens at 4.0 characters per token (Portuguese, assumed). Financial share: a keyword screen (bank, financing, interest, tax, bankruptcy, insurance, credit, consumer, FGTS etc., at least 3 hits) on 75 random rows per tribunal flagged TJMG 67%, TJSC 65%, TJPI 60%, TJRN 56%, TJES 49%, TJRO 27%, TJPR 21%, TJSP 20%, TJDFT 9%, STF 3%, TRF3 72%, TRF4 36%; the screen is generous, so the counted shares are discounted to 35% for state courts (62.1 G chars), 40% for the TRFs (7.6 G), 10% for STF (5.1 G), 100% for CARF (4.5 G, all tax) and CVM (0.1 G); labour, electoral, military, audit-court and STJ partitions are excluded (STJ, 7.6 G chars, is built separately). Counted: 29.8 G chars / 4.0 = 7.4B tokens. AUDIT: the Hub has 52 tribunal partitions (not 63); counted partitions total 7.68M decisions after the fetcher exclusions. The financial shares come from a generous keyword screen and the 30-40% discounts are unverified, so the figure stays low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "andrebadini/repojus dataset card (loaders for datasets, DuckDB, Polars)",
+      "url": "https://huggingface.co/datasets/andrebadini/repojus",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "Partition layout and counts.csv; fetcher lists shards through the Hub tree API and downloads the raw parquet."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (Brazilian court decisions: mrhewbuc, projetomemoreba, lextreme subsets are small); STJ and tribunal portals.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts parquet shards (the smallest of CVM and CARF). Full run lists data/v3 through the Hub tree API and downloads every shard except labour (TRT, TST), electoral (TRE), military (STM, TJMMG, TJMRS, TJMSP), audit-court (TCU has its own source brazil-tcu-acordaos; TCE-MT, TCE-SP), ANEEL and STJ partitions (EXCLUDE lists in fetch.py); 518 shards, 32 GB, 7.7M decisions. Audit fix: the earlier prefix filter \"TJM\" also excluded the state courts TJMG, TJMT and TJMS, which the size estimate counts; now fixed. Decode with pyarrow or duckdb; filter by tribunal and by the financial subject (CARF all; state courts by keyword or class) in the parsing stage. Pin the dataset revision."
+  },
+  "edges": [
+    {
+      "to": "brazil-stj-integras-decisoes",
+      "type": "complements",
+      "via": "process number",
+      "note": "STJ partition of RepoJus duplicates the STJ's own full-text release; the official files are primary."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "reports_on",
+      "via": "processo number (CVM PAS)",
+      "note": "CVM tribunal acordaos in RepoJus are the decisions of the sanctioning proceedings."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "company name",
+      "note": "Securities disputes and tax appeals about listed issuers."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ in CARF decisions",
+      "note": "CARF decisions name taxpayers with CNPJ numbers."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "Large national case-law corpora."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "reports_on",
+      "via": "credit contracts",
+      "note": "Bank credit disputes litigated in state courts versus central-bank credit register."
+    },
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "process number",
+      "note": "TCU audit decisions are in the RepoJus tree too but are excluded here and collected from the TCU portal."
+    },
+    {
+      "to": "brazil-bcb-interest-rates-by-institution",
+      "type": "complements",
+      "via": "financial institution name",
+      "note": "Bank-credit disputes in state courts versus published lending rates by institution."
+    }
+  ],
+  "leads": [
+    {
+      "name": "STF Corte Aberta open data",
+      "url": "https://portal.stf.jus.br/hotsites/corte-aberta/",
+      "why": "Supreme Federal Court decisions and docket statistics from the court itself."
+    },
+    {
+      "name": "CARF open data (acordaos)",
+      "url": "https://carf.economia.gov.br/dados-abertos",
+      "why": "Official source of the tax-appeal decisions that RepoJus mirrors."
+    },
+    {
+      "name": "CNJ Datajud public API",
+      "url": "https://datajud-wiki.cnj.jus.br/api-publica/",
+      "why": "Docket metadata of every Brazilian court."
+    },
+    {
+      "name": "TJRS, TJSP e-SAJ jurisprudence search",
+      "url": "https://esaj.tjsp.jus.br/cjsg/consultaCompleta.do",
+      "why": "Primary portals (scrape, session needed) for state courts."
+    }
+  ]
+}

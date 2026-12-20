@@ -1,0 +1,132 @@
+{
+  "id": "irs-form-990n-epostcard",
+  "name": "IRS Form 990-N (e-Postcard) filings by small tax-exempt organisations",
+  "vertical": "public-finance",
+  "publisher": "Internal Revenue Service (Tax Exempt and Government Entities)",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+  "description": "One row per annual Form 990-N e-Postcard filed by tax-exempt organisations with gross receipts normally at or below $50,000: EIN, tax year, legal name, tax-period dates, website, principal officer and addresses. It fills the long tail of the nonprofit universe that the full 990 e-file XML does not reach, and gives filing-status and address history for the IRS exempt-organisation registry.",
+  "data_types": [
+    "nonprofit annual filings",
+    "entity register"
+  ],
+  "formats": [
+    "txt (pipe-delimited)",
+    "zip"
+  ],
+  "identifiers": [
+    "EIN"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; single 94 MB file.",
+    "endpoints": [
+      "https://apps.irs.gov/pub/epostcard/data-download-epostcard.zip",
+      "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless zip (94 MB compressed, 287 MB text). Sample read with Range requests."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usa.gov/government-works",
+    "redistribution": "yes",
+    "notes": "US federal government work (17 USC 105), no copyright. Public record by statute (IRC 6104). Contains officer names and addresses (often home addresses of small-charity officers); treat as personal data when redistributing."
+  },
+  "size": {
+    "records_estimate": 1550000,
+    "bytes_estimate": 287489799,
+    "tokens_estimate": 100000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Uncompressed member size 287,489,799 bytes (zip central directory) / 2.87 bytes per token measured by ./ofd test on 20,000 rows (184 bytes/row, about 1.55M rows).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IRS Form 990-N data download page (official)",
+      "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Layout and URL."
+    },
+    {
+      "name": "Urban Institute NCCS",
+      "url": "https://nccs.urban.org/nccs/datasets/",
+      "license": "open data (Urban Institute; site blocks scripted clients, 403)",
+      "used": "consulted",
+      "notes": "Cleaned derivatives of the same files."
+    }
+  ],
+  "prior_art_searched": "IRS download page, GitHub search for epostcard parsers, Urban Institute NCCS.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = rows; sample reads only the first rows through HTTP Range. Full run downloads the 94 MB zip once; refresh monthly (file is regenerated whole). Pipe-delimited, no header row, CRLF endings, blank lines at the top."
+  },
+  "edges": [
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Registry of exempt organisations that file these postcards."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "complements",
+      "via": "EIN",
+      "note": "Larger organisations file full 990s; 990-N covers those under the threshold."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Nonprofits that spent federal awards are audited."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "recipient name (EIN is not carried in USAspending)",
+      "note": "Small nonprofits that receive federal assistance; join by name and UEI via SAM, not by EIN."
+    },
+    {
+      "to": "acnc-charity-register",
+      "type": "complements",
+      "via": "concept",
+      "note": "Australian equivalent registry of small charities."
+    },
+    {
+      "to": "uk-charity-commission-register",
+      "type": "complements",
+      "via": "concept",
+      "note": "UK equivalent."
+    },
+    {
+      "to": "sam-gov-exclusions",
+      "type": "complements",
+      "via": "name / UEI",
+      "note": "Check small-charity officers and entities against federal exclusions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS 990-N field layout and revocation notices",
+      "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-automatic-revocation-of-exemption-for-failure-to-file",
+      "why": "Automatic revocation list for three missed filings; already partly in irs-eo-business-master-file."
+    }
+  ]
+}

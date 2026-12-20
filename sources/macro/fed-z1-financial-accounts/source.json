@@ -1,0 +1,150 @@
+{
+  "id": "fed-z1-financial-accounts",
+  "name": "Federal Reserve Z.1 Financial Accounts of the United States",
+  "vertical": "macro",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/releases/z1/",
+  "description": "Quarterly and annual flow-of-funds and balance-sheet accounts for US households, nonfinancial and financial businesses, government and the rest of the world, from 1945. One record is one series-date observation (for example household net worth, Treasury securities held by sector, or mortgage debt outstanding) with sector, instrument and unit metadata. It is the main source for who owns and owes what across the US financial system.",
+  "data_types": [
+    "time series",
+    "balance sheets",
+    "flow of funds"
+  ],
+  "formats": [
+    "csv",
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "Z.1 series mnemonic (e.g. FA386000105.Q)",
+    "sector code",
+    "instrument code"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1945",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; single static file",
+    "endpoints": [
+      "https://www.federalreserve.gov/releases/z1/data/FRB_Z1_csv.zip",
+      "https://www.federalreserve.gov/releases/z1/data/FRB_Z1_xml.zip",
+      "https://www.federalreserve.gov/releases/z1/data/FRB_Z1_json.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static zip (64 MB compressed) on a keyless host; the sample reads one member through HTTP Range."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are federal government works; the Board asks for source citation."
+  },
+  "size": {
+    "records_estimate": 8300000,
+    "bytes_estimate": 3300376729,
+    "tokens_estimate": 180000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "fed-data-download-program",
+      "fred"
+    ],
+    "method": "FRB_Z1_csv.zip holds Z1.csv of 3,300,376,729 bytes; sample rows average 396 bytes so about 8.3M rows. Raw tokens would be about 760M (4.34 bytes/token measured) but about 80% is long metadata repeated on every row, so the estimate counts only series id, date and value (about 22 tokens/row). unique_fraction 0.5 because the Data Download Program and FRED carry the same Z.1 series.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve Z.1 bulk data page",
+      "url": "https://www.federalreserve.gov/releases/z1/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official CSV/XML/JSON release zips; fetcher uses the CSV zip URL listed there."
+    },
+    {
+      "name": "fredapi / pandas-datareader (Z.1 series via FRED)",
+      "url": "https://github.com/mortada/fredapi",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Pulls Z.1 series one at a time through FRED; the official bulk file is simpler and complete."
+    }
+  ],
+  "prior_art_searched": "Fed release page, GitHub (federalreserve z1 financial accounts), PyPI",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = number of CSV rows, read from inside the remote zip with Range requests. Full run downloads the 64 MB zip (one request, resumable). Past releases are archived under /releases/z1/ by date; only the current vintage is fetched. Z1.csv is 3.3 GB uncompressed because the series description is repeated on each row."
+  },
+  "edges": [
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "Z.1 series mnemonic",
+      "note": "The Data Download Program serves the same Z.1 release in its own XML package."
+    },
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series id",
+      "note": "FRED republishes Z.1 series under the same mnemonics."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "via": "consumer credit",
+      "note": "G.19 gives monthly consumer credit that Z.1 aggregates quarterly."
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "via": "foreign holdings of Treasuries",
+      "note": "Rest-of-world holdings in Z.1 reconcile to TIC."
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "NIPA saving and investment",
+      "note": "Z.1 integrates with BEA national accounts (flows) and capital stock."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "bank balance sheets",
+      "note": "Commercial bank sector rows are built from Call Reports and H.8."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "household real estate",
+      "note": "Household real-estate asset values in Z.1."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Z.1 historical releases archive",
+      "url": "https://www.federalreserve.gov/releases/z1/default.htm",
+      "why": "Each past quarterly vintage is kept at /releases/z1/YYYYMMDD/ and enables real-time analysis of revisions."
+    },
+    {
+      "name": "Z.1 Financial Accounts Guide and technical Q&A",
+      "url": "https://www.federalreserve.gov/apps/fof/",
+      "why": "Explains series construction; useful text and a browsable data viewer."
+    },
+    {
+      "name": "Fed Financial Accounts of the US Distributional Financial Accounts (DFA)",
+      "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
+      "why": "Wealth by percentile; links Z.1 to household surveys (SCF)."
+    }
+  ]
+}

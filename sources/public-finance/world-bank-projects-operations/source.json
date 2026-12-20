@@ -1,0 +1,229 @@
+{
+  "id": "world-bank-projects-operations",
+  "name": "World Bank Projects & Operations (lending and grant projects since 1947)",
+  "vertical": "public-finance",
+  "publisher": "World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://projects.worldbank.org/en/projects-operations/projects-home",
+  "description": "One record per World Bank (IBRD, IDA, trust-fund) project: P-number, borrower country, borrower and implementing agency, lending instrument, sectors and themes, board approval and closing dates, commitment amounts by IBRD/IDA/grant, status, cancellations, and the written project development objective. The P-number is the join key to every World Bank document, procurement notice, ISR and audit, so this is the spine for tying sovereign borrowing to what the money financed.",
+  "data_types": [
+    "projects",
+    "sovereign lending",
+    "commitments",
+    "development objectives"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "World Bank project id (P-number)",
+    "ISO 3166 alpha-2 country code",
+    "loan/credit id",
+    "sector and theme codes"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1947",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; fetcher paces 0.2 s/request, 500 records per request",
+    "endpoints": [
+      "https://search.worldbank.org/api/v2/projects?format=json&rows=500&os={offset}&fl={fields}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 46 requests for the whole set. Team-lead e-mail fields are deliberately not requested."
+  },
+  "license": {
+    "name": "CC BY 4.0 (World Bank Terms of Use for Datasets)",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "conditional",
+    "notes": "Attribution to the World Bank required; confirm the terms page before redistributing."
+  },
+  "size": {
+    "records_estimate": 22729,
+    "bytes_estimate": 84000000,
+    "tokens_estimate": 28000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "./ofd test measured 2.93 bytes/token on 600 records (2.56 MB, 4.3 KB/record, newest first). 22,729 projects reported by the API x ~3.7 KB average (older projects have shorter records) = ~84 MB / 2.93 = ~28M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "wbgapi / wbdata (PyPI)",
+      "url": "https://pypi.org/project/wbgapi/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Clients for the indicators API, not the projects search API."
+    },
+    {
+      "name": "World Bank Projects API docs",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "license": "World Bank terms",
+      "used": "yes",
+      "notes": "Official search.worldbank.org projects endpoint used directly."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI (wbgapi), World Bank Projects & Operations API documentation",
+  "fetch": {
+    "sample_limit": 600,
+    "full_fetch_notes": "limit = number of projects. Full run is 46 requests of 500 into projects/page-<offset>.jsonl and is resumable; about 100 MB. Project documents (PADs, ICRs, agreements) are separate: use the World Bank WDS documents source with the same P-number."
+  },
+  "edges": [
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country code",
+      "note": "IDS stocks of World Bank debt per country; this lists the individual operations behind the IBRD/IDA creditor lines."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "joins_on",
+      "via": "World Bank project id (P-number)",
+      "note": "WDS documents carry projectid; every PAD, ICR, ISR and agreement hangs off a project here."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Macro and social indicators for the borrowing country around approval year."
+    },
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "reports_on",
+      "via": "P-number / country",
+      "note": "Flagship reports and evaluations analyse these operations."
+    },
+    {
+      "to": "iati-registry-activity-files",
+      "type": "complements",
+      "via": "World Bank project id",
+      "note": "The World Bank Group publishes its activities to IATI under the same P-numbers (WB-CI, IFC publisher files)."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "country",
+      "note": "US foreign assistance and contributions to IDA sit alongside the borrowers' World Bank commitments."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "IMF programme and fiscal series for the same sovereigns."
+    },
+    {
+      "to": "paris-club-debt-treatments",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Bilateral restructuring of countries that also borrow from the World Bank."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "country / project id",
+      "note": "Procurement under Bank-financed projects appears in national OCDS feeds."
+    },
+    {
+      "to": "idb-projects-procurement-and-public-debt",
+      "type": "complements",
+      "via": "country",
+      "note": "Peer multilateral lender's operations list."
+    },
+    {
+      "to": "world-bank-quarterly-public-sector-and-external-debt",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Quarterly government debt of the same borrowers."
+    },
+    {
+      "to": "oecd-dac-crs-bulk",
+      "type": "complements",
+      "via": "recipient country, sector",
+      "note": "CRS records IDA/IBRD flows as a reporting donor."
+    },
+    {
+      "to": "imf-article-iv-country-reports-dsa",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Joint IMF/WB debt sustainability analyses and programme documents."
+    },
+    {
+      "to": "adb-projects-and-documents",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Peer MDB."
+    },
+    {
+      "to": "afdb-project-portal",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Peer MDB."
+    },
+    {
+      "to": "aiib-project-portfolio",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Peer MDB; co-financed projects."
+    },
+    {
+      "to": "ebrd-investments-list",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Peer MDB."
+    },
+    {
+      "to": "aiddata-chinese-lending-datasets",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Chinese finance in the same countries."
+    },
+    {
+      "to": "bu-gdp-chinese-overseas-lending",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Chinese loans in the same countries."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Sovereign ratings of the borrowers."
+    },
+    {
+      "to": "us-budget-of-the-us-government",
+      "type": "influences",
+      "via": "IDA contribution",
+      "note": "US budget lines fund IDA."
+    }
+  ],
+  "leads": [
+    {
+      "name": "World Bank Finances One / IBRD and IDA loan-level statements",
+      "url": "https://financesone.worldbank.org/",
+      "why": "Loan-by-loan commitments, disbursements and repayment schedules; the Socrata endpoints moved and need re-discovery."
+    },
+    {
+      "name": "World Bank Procurement: major contract awards",
+      "url": "https://projects.worldbank.org/en/projects-operations/procurement",
+      "why": "Contract awards by project; no keyless bulk route found yet."
+    },
+    {
+      "name": "IEG project performance ratings",
+      "url": "https://ieg.worldbankgroup.org/data",
+      "why": "Evaluation ratings per project."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "fhfa-nmdb-aggregate-statistics",
+  "name": "FHFA National Mortgage Database (NMDB) aggregate statistics",
+  "vertical": "credit",
+  "publisher": "Federal Housing Finance Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.fhfa.gov/data/nmdb",
+  "description": "Aggregates from the National Mortgage Database, a 5 percent sample of US first-lien mortgages built from credit-bureau tradelines: new mortgages (counts, amounts, credit score, LTV, DTI, rate), outstanding mortgages, and performance (30-60 and 90+ days past due, foreclosure, bankruptcy, forbearance), by national, rural/non-rural, census region and division, state and 100 metros and by submarket (purchase, refinance, Enterprise, FHA/VA, other). Quarterly from 2002, monthly for national new-mortgage series, in long and wide CSV, with the data dictionary.",
+  "data_types": [
+    "aggregate statistics",
+    "mortgage performance"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "pdf"
+  ],
+  "identifiers": [
+    "GEOID (state FIPS / CBSA)",
+    "SERIESID",
+    "MARKET"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1998",
+    "end": "2026-Q2"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://www.fhfa.gov/data/nmdb",
+      "https://www.fhfa.gov/document/d/nmdb/nmdb-mortgage-performance-statistics-all-quarterly.zip",
+      "https://www.fhfa.gov/document/d/nmdb/nmdb-new-mortgage-statistics-national-census-areas-monthly.zip",
+      "https://www.fhfa.gov/document/d/nmdb/nmdb-outstanding-mortgage-statistics-all-quarterly.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Fifteen static zips and PDFs linked from one page, keyless. The page moved (the older national-mortgage-database-aggregate-data URL is a 404), so the fetcher reads the links from /data/nmdb."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fhfa.gov/about/privacy-policy",
+    "redistribution": "yes",
+    "notes": "FHFA statistical product; suppressed cells (fewer than 3 loans) are flagged."
+  },
+  "size": {
+    "records_estimate": 23000000,
+    "bytes_estimate": 2365000000,
+    "tokens_estimate": 612000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Uncompressed member sizes read from the zip central directories of all 15 zips (HTTP Range): 2,365 MB of CSV. The sampled file has about 101 bytes per row (23M rows) and the harness token table gives 2.9 bytes per token for CSV, so 2,365 MB / 2.9 = 816M tokens. The wide-column zips (222 MB) re-encode the long files and the 'all' files contain the geography-specific files, about 25 percent duplicated within the source, Because duplication is internal to the source (no other catalogued source holds it), tokens_estimate is already reduced by 25 percent to 612M and unique_fraction is 1.0.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FHFA NMDB data dictionary and technical notes",
+      "url": "https://www.fhfa.gov/document/nmdb-aggregate-mortgage-statistics-data-dictionary-and-technical-notes",
+      "license": "public",
+      "used": "consulted",
+      "notes": "Field layout (SOURCE, FREQUENCY, GEOLEVEL, GEOID, MARKET, PERIOD, SERIESID, VALUE1)."
+    }
+  ],
+  "prior_art_searched": "FHFA NMDB page, GitHub search 'nmdb aggregate fhfa' (none maintained).",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = N smallest linked files (performance statistics zips and PDFs). Full run downloads all 15 zips and 4 PDFs (about 216 MB zipped, 2.4 GB of CSV); skip the wide-column zips and the 'all' files if only unique content is wanted."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "mortgage originations by geography",
+      "note": "Lender-reported originations versus credit-bureau view of new mortgages."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "Enterprise acquisitions",
+      "note": "The Enterprise submarket here is the same loans as the GSE public use databases."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state and metro",
+      "note": "House prices for the same geographies."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "delinquency",
+      "note": "Loan-level Enterprise performance versus the whole-market sample."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "delinquency",
+      "note": "Same, Fannie Mae."
+    },
+    {
+      "to": "nyfed-household-debt-credit",
+      "type": "complements",
+      "via": "mortgage delinquency",
+      "note": "Both derive from credit-bureau data; compare delinquency rates."
+    },
+    {
+      "to": "freddie-mac-pmms",
+      "type": "complements",
+      "via": "mortgage rates",
+      "note": "Market rate series behind the interest-rate statistics for new loans."
+    },
+    {
+      "to": "fhfa-conforming-loan-limits",
+      "type": "complements",
+      "via": "county / state",
+      "note": "Loan limits determine which NMDB submarket (conforming versus jumbo) a mortgage falls in; no mandate relationship."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FHA/VA submarkets",
+      "note": "Government-insured loan statistics."
+    },
+    {
+      "to": "fhfa-mirs-interest-rate-survey",
+      "type": "complements",
+      "via": "mortgage rate",
+      "note": "MIRS gives contract rates on newly originated loans to 2019; NMDB carries note rates from credit-bureau files."
+    },
+    {
+      "to": "fhfa-gse-credit-and-mbs-reports",
+      "type": "complements",
+      "via": "Enterprise loss mitigation and delinquency",
+      "note": "GSE-reported delinquency and loss mitigation versus the NMDB all-lender view."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FHFA NMDB technical documentation",
+      "url": "https://www.fhfa.gov/document/d/nmdb/national-mortgage-database-technical-documentation",
+      "why": "2.7 MB PDF linked from the page (extensionless link, not fetched here)."
+    },
+    {
+      "name": "FHFA Foreclosure Prevention Report",
+      "url": "https://www.fhfa.gov/data/foreclosure-prevention-report",
+      "why": "Quarterly GSE loss mitigation statistics."
+    }
+  ]
+}

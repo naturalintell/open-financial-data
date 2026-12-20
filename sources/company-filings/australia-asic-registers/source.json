@@ -1,0 +1,174 @@
+{
+  "id": "australia-asic-registers",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "ABN Bulk Extract (ABR)",
+      "url": "https://data.gov.au/data/dataset/abn-bulk-extract",
+      "why": "Every Australian Business Number entity, weekly XML; the join key for most Australian datasets."
+    },
+    {
+      "name": "ASIC insolvency notices and statistics",
+      "url": "https://asic.gov.au/regulatory-resources/insolvency/insolvency-statistics/",
+      "why": "Corporate insolvency counts by industry."
+    },
+    {
+      "name": "ASIC enforcement actions and media releases",
+      "url": "https://asic.gov.au/about-asic/news-centre/",
+      "why": "Enforcement text corpus."
+    },
+    {
+      "name": "ASIC Connect document search (annual reports of unlisted companies)",
+      "url": "https://connectonline.asic.gov.au/",
+      "why": "Paid per document; blocked for bulk."
+    },
+    {
+      "name": "AUSTRAC / APRA registers (ADI statistics)",
+      "url": "https://www.apra.gov.au/quarterly-authorised-deposit-taking-institution-statistics",
+      "why": "Bank financial statistics."
+    },
+    {
+      "name": "AFCA complaints data",
+      "url": "https://www.afca.org.au/about-afca/publications/datacube",
+      "why": "Dispute data for financial firms."
+    }
+  ],
+  "name": "ASIC registers on data.gov.au (companies, business names, AFS and credit licensees, advisers, auditors, banned persons)",
+  "publisher": "Australian Securities and Investments Commission (ASIC)",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/data/organization/australian-securities-and-investments-commission-asic",
+  "description": "Weekly CSV snapshots of ASIC's public registers: every Australian company (name, ACN, type, status, registration and deregistration dates, ABN), all registered business names, financial services (AFS) and credit licensees and their authorised representatives, the Financial Advisers Register, registered company auditors, SMSF auditors, liquidators, and banned or disqualified persons and organisations. Together they are the backbone entity and regulated-person graph for Australian finance.",
+  "data_types": [
+    "entity master",
+    "registers",
+    "regulated persons",
+    "enforcement outcomes",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "tsv",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "ACN",
+    "ABN",
+    "AFS licence number",
+    "credit licence number",
+    "business name registration number",
+    "adviser number (FAR)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "current register (companies back to 1900s incl. deregistered)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; CKAN API and static CSV downloads.",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_show?id=asic-companies",
+      "https://data.gov.au/data/dataset/asic-companies",
+      "https://data.gov.au/data/dataset/asic-business-names",
+      "https://data.gov.au/data/dataset/asic-afs-licensee",
+      "https://data.gov.au/data/dataset/asic-financial-adviser"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open CKAN datasets with direct CSV links; twelve files totalling ~800 MB."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU)",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "redistribution": "yes",
+    "notes": "Reuse allowed with attribution to ASIC; the dataset pages state CC BY 3.0 AU."
+  },
+  "size": {
+    "records_estimate": 8000000,
+    "bytes_estimate": 796400565,
+    "tokens_estimate": 216000000,
+    "kind": "tabular",
+    "method": "Summed content-length of the twelve current CSV resources (companies 402 MB, business names 248 MB, financial advisers 55 MB, authorised reps 53 MB, others ~38 MB = 796 MB) divided by 3.68 bytes/token measured by ./ofd test on the sample. Records ~3.6M companies + ~2.5M business names + ~1.5M others, rough.",
+    "confidence": "high",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "data.gov.au CKAN API",
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=asic-companies",
+      "license": "CC BY 3.0 AU",
+      "used": "yes",
+      "notes": "Official API used to discover current resource URLs, so the fetcher survives file renames."
+    },
+    {
+      "name": "ASIC dataset help files (PDF)",
+      "url": "https://data.gov.au/data/dataset/asic-companies",
+      "license": "CC BY 3.0 AU",
+      "used": "consulted",
+      "notes": "Field dictionaries; downloaded with the full run."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Sample mode: N = thousands of bytes taken from the head of each dataset's CSV (sample 100 = first 100 KB of 12 files). 12 CSVs (~800 MB) plus 12 help PDFs; tab-separated despite the .csv name, UTF-8 BOM. Snapshots are weekly and replace each other, so schedule weekly runs to build history."
+  },
+  "edges": [
+    {
+      "to": "australia-asx-announcements",
+      "type": "joins_on",
+      "via": "ACN / company name",
+      "note": "Listed issuers are ASIC-registered companies."
+    },
+    {
+      "to": "australia-austender",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Contract suppliers keyed by ABN."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ACN/ABN",
+      "note": "LEI registration authority codes include ASIC/ABN."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "ACN",
+      "note": "OpenCorporates mirrors ASIC."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "",
+      "note": "Beneficial ownership data (Australia has none public)."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name",
+      "note": "Banned/disqualified persons appear in sanctions-style lists."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "",
+      "note": "Adviser registers: ASIC FAR vs SEC IARD."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "",
+      "note": "Equivalent national company register."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "uspto-patent-assignments",
+  "name": "USPTO Patent Assignment Dataset (ownership transactions)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Patent and Trademark Office",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/pasyr",
+  "description": "Every patent assignment, security interest, merger, name change and release recorded at the USPTO since 1980: assignor and assignee names and addresses, execution and recordation dates, conveyance text, reel/frame and the patents and applications covered. It reveals who really owns patents, patent sales between companies, and liens that pledge IP to lenders, which makes it a core link between innovation, M&A and credit.",
+  "data_types": [
+    "ownership transactions",
+    "structured"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "reel/frame",
+    "patent number",
+    "application number",
+    "assignor/assignee names",
+    "conveyance type",
+    "execution and recordation dates"
+  ],
+  "update_frequency": "daily (PASDL) and annual (PASYR)",
+  "coverage": {
+    "start": "1980",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "ODP per-key fair-use thresholds; bulk files are large single downloads, not many small calls",
+    "endpoints": [
+      "https://api.uspto.gov/api/v1/datasets/products/{productIdentifier}?includeFiles=true",
+      "https://api.uspto.gov/api/v1/datasets/products/files/{productIdentifier}/{fileName}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Level 3: the key needs a USPTO.gov account with MFA plus ID.me identity verification (approval-gated registration); after that it is a plain keyed API with one download per file. Not live-tested: without a key api.uspto.gov answers 401/403, so the request shape follows the official docs and pyUSPTO. The annual backfile PASYR is about 46 zips; daily files cover the current year."
+  },
+  "license": {
+    "name": "US Government work (public domain mark)",
+    "url": "https://www.uspto.gov/terms-use-uspto-websites",
+    "redistribution": "yes",
+    "notes": "USPTO bulk data products carry a public-domain mark; ODP account terms of use govern API access."
+  },
+  "size": {
+    "records_estimate": 10500000,
+    "bytes_estimate": 28000000000,
+    "tokens_estimate": 8200000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (no key). About 10.5M recorded transactions (ECORSEXC description: about 10M assignments covering 17.8M properties) x about 2.7 KB XML per transaction = about 28 GB; divided by 3.4 bytes/token (tokens.BYTES_PER_TOKEN xml convention). Audit 2026-12: Audit: kind changed from mixed to tabular; assignment records are party names, addresses, dates and a one-line conveyance description. Token figure counts XML tags at 3.4 bytes per token and is an upper bound.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://data.uspto.gov and choose Sign in, then create a USPTO.gov account at https://account.uspto.gov if you do not have one (email activation code valid 48 hours, and mandatory multi-factor authentication such as Okta Verify).",
+      "In the USPTO.gov account settings open the Open Data Portal section and fill the four required profile fields (Job Title, Organization Name, Organization Type, Intended Use). API keys of accounts missing them were deactivated on 2026-10-08.",
+      "Create or reuse an ID.me account and verify your identity there (government-issued ID; people outside the US verify on a video call), then in the USPTO.gov dashboard choose Verify USPTO account with ID.me. This is a one-time link.",
+      "Open https://data.uspto.gov/apikey (Manage API Key), click the button to request API key access, and copy the key. If it shows Activate API Key, click that.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line USPTO_API_KEY=<your key>.",
+      "Run ./ofd test <this source id>. The key is sent only to api.uspto.gov in the X-API-KEY header. Keys expire if unused for a year."
+    ],
+    "env": [
+      "USPTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pyUSPTO (DunlapCoddingPC)",
+      "url": "https://github.com/DunlapCoddingPC/pyUSPTO",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Bulk Data client: endpoints api/v1/datasets/products/{id}, includeFiles/offset/limit/latest parameters, X-API-KEY header and download path; re-implemented with the shared http helper."
+    },
+    {
+      "name": "USPTO ODP Bulk Data API documentation",
+      "url": "https://data.uspto.gov/apis/bulk-data/product",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Product metadata schema (productFileBag.fileDataBag, fileDownloadURI)."
+    },
+    {
+      "name": "BDSS to ODP mapping (USPTO)",
+      "url": "https://data.uspto.gov/documents/documents/BDSS-to-ODP-API-Mapping.pdf",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Maps retired bulkdata.uspto.gov (BDSS) product names to ODP product IDs. The BDSS host no longer answers."
+    }
+  ],
+  "prior_art_searched": "USPTO ODP docs and Swagger, GitHub (pyUSPTO and other ODP clients), PyPI, archive.org and Hugging Face for keyless mirrors (none current; the old BDSS host bulkdata.uspto.gov and the PatentsView S3 buckets no longer serve files).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "After USPTO_API_KEY is set: PASYR (1980-2025 annual) plus PASDL (daily, current year); about 5 GB compressed. Resumable by file. ECORSEXC (academic TSV) overlaps and is left out."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Transactions per granted patent."
+    },
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Assignments recorded on applications."
+    },
+    {
+      "to": "patentsview",
+      "type": "complements",
+      "via": "patent number",
+      "note": "Front-page assignee versus later transfers."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "assignee / assignor name",
+      "note": "Patent acquisitions and liens connected to listed companies."
+    },
+    {
+      "to": "ucc-filings",
+      "type": "complements",
+      "via": "debtor name",
+      "note": "Security interests in IP recorded here versus UCC-1 filings."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "assignee name",
+      "note": "IP-secured debt and patent purchases disclosed in 10-Ks."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "organisation name",
+      "note": "Name matching to legal entities."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "company name",
+      "note": "Exits of SBIR firms show up as assignments."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "35 U.S.C. 261",
+      "note": "Recording of assignments."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USPTO Patent Assignment Data for Academia and Researchers (ECOPAIR/ECORSEXC)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Stata/TSV research version, 1970 to 2023, cleaned fields."
+    },
+    {
+      "name": "Trademark assignments (TRASECO, TRTYRAG)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Same ownership data for marks."
+    },
+    {
+      "name": "USPTO Patent Litigation Docket Report Data (PTLITIG)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Who sued whom on which patents."
+    },
+    {
+      "name": "PTAB (Patent Trial and Appeal Board) decisions API",
+      "url": "https://developer.uspto.gov/ptab-web/",
+      "why": "Inter partes review outcomes that change patent value; separate USPTO system."
+    }
+  ]
+}

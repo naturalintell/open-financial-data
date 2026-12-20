@@ -1,0 +1,152 @@
+{
+  "id": "sec-edgar-company-submissions",
+  "name": "EDGAR bulk submissions (filing history per CIK)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "description": "submissions.zip holds one JSON per EDGAR filer: name, SIC, state, fiscal year end, former names, addresses, tickers, exchanges, and the recent filing list (accession, form, dates, primary document, XBRL flags) with overflow files for older history. It is the cheapest complete index of what every filer has filed, nightly refreshed.",
+  "data_types": [
+    "filings",
+    "structured",
+    "reference"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "ticker",
+    "EIN",
+    "SIC",
+    "LEI (some)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+      "https://data.sec.gov/submissions/CIK{cik10}.json",
+      "https://data.sec.gov/submissions/CIK{cik10}-submissions-{nnn}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One zip of roughly 1.5 GB; sample read by HTTP Range without downloading it."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 1800000000,
+    "kind": "tabular",
+    "method": "PRELIMINARY: roughly 900k-1M filer files; zip about 1.3-1.5 GB, JSON compresses about 4-5x so about 6 GB raw; /3.4 bytes per token (JSON). Not measured on a sample.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-edgar-company-submissions. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    },
+    {
+      "name": "sec-edgar (secedgar)",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Its daily/quarterly index plus per-filing download approach (form.idx parsing, rate limiting) is what fetch.py reimplements with the shared http helper."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "sample_limit_meaning": "N = number of zip members extracted (evenly spaced across the zip); sample value 20.",
+    "full_fetch_notes": "Full run downloads the single zip (resumable, about 1.5 GB) and keeps it zipped. Rebuild nightly; for incremental updates use data.sec.gov/submissions per CIK."
+  },
+  "edges": [
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "note": "Summarises the filing index per filer."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "joins_on",
+      "via": "SEC accession number"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Some filers report a LEI."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "complements",
+      "note": "Auditor of each issuer (via issuer CIK)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDGAR daily-index / bulkdata directory",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/",
+      "why": "Check for further nightly bulk archives SEC publishes there."
+    },
+    {
+      "name": "EDGAR company names and former names in sec-api.io mapping",
+      "url": "https://sec-api.io/docs/mapping-api",
+      "why": "Commercial mapping; use only to validate CIK-ticker history, not as a source."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

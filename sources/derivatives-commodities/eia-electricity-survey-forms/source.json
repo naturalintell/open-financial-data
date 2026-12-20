@@ -1,0 +1,169 @@
+{
+  "id": "eia-electricity-survey-forms",
+  "name": "EIA electricity survey microdata: Forms EIA-860, EIA-861 and EIA-923 (annual zips)",
+  "vertical": "derivatives-commodities",
+  "publisher": "U.S. Energy Information Administration (EIA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.eia.gov/electricity/data.php",
+  "description": "Annual zips of the survey workbooks behind US electricity statistics: EIA-860 (every generator and plant, owners, capacity, fuels, retirements), EIA-861 (utility sales, revenue, customers, net metering, reliability) and EIA-923 (monthly plant-level generation, fuel receipts, cost and stocks, environmental data), with history back to 1989-1990. One file is one survey year.",
+  "data_types": [
+    "power plants",
+    "utility sales",
+    "fuel costs",
+    "generation"
+  ],
+  "formats": [
+    "zip",
+    "xlsx",
+    "xls"
+  ],
+  "identifiers": [
+    "EIA plant code",
+    "EIA utility ID",
+    "balancing authority code",
+    "ORIS code",
+    "state"
+  ],
+  "update_frequency": "annual and monthly",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.eia.gov/electricity/data/eia860/",
+      "https://www.eia.gov/electricity/data/eia861/",
+      "https://www.eia.gov/electricity/data/eia923/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Zip links on three landing pages; fetcher scrapes them. Payload is Excel (parsing is a later stage)."
+  },
+  "license": {
+    "name": "US government work, public domain",
+    "url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "redistribution": "yes",
+    "notes": "EIA data is free to reuse; cite EIA."
+  },
+  "size": {
+    "records_estimate": 7000000,
+    "bytes_estimate": 851000000,
+    "tokens_estimate": 290000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "eia-open-data"
+    ],
+    "method": "Summed Content-Length of 128 zips (rechecked 2026-12-11): 40 EIA-860 = 317 MB, 59 EIA-861 = 143 MB, 29 EIA-923 = 390 MB, total 851 MB. Measured on the 2023 zips by parsing the xlsx cell values and shared strings: csv-equivalent text is 0.94x (EIA-860), 0.79x (EIA-861) and 1.09x (EIA-923) of the zip bytes, so about 0.9 x 851 MB = 770 MB of text at 2.9 bytes/token (csv rate from ofd/tokens.py) = about 265M tokens, rounded to the earlier 290M because pre-2000 files are legacy .xls/dBase that were not measured. Unique fraction 0.7: part of the plant-level series is also in the EIA API bulk files (eia-open-data).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PUDL (Catalyst Cooperative)",
+      "url": "https://github.com/catalyst-cooperative/pudl",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Cleans EIA-860/861/923; its extraction logic informs the later parsing stage."
+    }
+  ],
+  "prior_art_searched": "PUDL, GitHub, EIA site.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N is the N oldest zips of each form (small ones). Full run downloads 128 zips, 851 MB, resumable. Landing pages must be re-scraped for new years; URLs with spaces are percent-encoded."
+  },
+  "edges": [
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "API series built from the same surveys.",
+      "via": "plant code / state"
+    },
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "note": "FERC Form 1 respondents map to EIA utility IDs (as in PUDL).",
+      "via": "EIA plant code / utility ID"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "joins_on",
+      "note": "EQR sellers versus EIA utility identities.",
+      "via": "seller / utility"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "joins_on",
+      "note": "Power plant emissions versus plant inventory.",
+      "via": "ORIS code / facility"
+    },
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "note": "Generators that clear in MISO.",
+      "via": "plant / source"
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "Generators in NYISO.",
+      "via": "plant / source"
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "note": "Generators in CAISO.",
+      "via": "plant / resource"
+    },
+    {
+      "to": "wri-global-power-plant-database",
+      "type": "complements",
+      "via": "plant name / coordinates / country (no shared id)",
+      "note": "Global plant register that includes US plants from EIA-860."
+    },
+    {
+      "to": "ember-electricity-data",
+      "type": "complements",
+      "via": "country / year generation by fuel",
+      "note": "Annual US generation totals in Ember against EIA-923 plant-level detail."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "via": "plant / resource",
+      "note": "ERCOT resource-level data against EIA-860 generator inventory."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "via": "plant / source",
+      "note": "PJM nodal prices for the plants listed in EIA-860."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EIA-930 hourly grid monitor",
+      "url": "https://www.eia.gov/electricity/gridmonitor/",
+      "why": "Hourly balancing-authority data."
+    },
+    {
+      "name": "EIA Form 7A / 914 coal and gas production",
+      "url": "https://www.eia.gov/naturalgas/ngqs/",
+      "why": "Gas production survey."
+    },
+    {
+      "name": "EIA-176 natural gas annual",
+      "url": "https://www.eia.gov/naturalgas/ngqs/",
+      "why": "Gas company sales and deliveries."
+    }
+  ]
+}

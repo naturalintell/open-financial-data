@@ -1,0 +1,141 @@
+{
+  "id": "norway-regnskapsregisteret",
+  "name": "Norway Regnskapsregisteret: structured annual accounts of Norwegian companies",
+  "vertical": "company-filings",
+  "publisher": "Bronnoysundregistrene (Norwegian Register Centre)",
+  "jurisdiction": "NO",
+  "homepage": "https://data.brreg.no/regnskapsregisteret/regnskap/swagger-ui/index.html",
+  "description": "Keyless REST API returning machine-readable annual accounts (profit and loss, assets, equity and liabilities, accounting principles, audit exemption flags, parent or consolidated type) for Norwegian companies that have filed since about 2013. One JSON record per filing; covers private firms as well as listed groups, making it one of the few open full-population European company-financial datasets.",
+  "data_types": [
+    "financial statements",
+    "balance sheets",
+    "income statements",
+    "audit flags"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "organisasjonsnummer",
+    "journalnr",
+    "accounting period",
+    "currency"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None stated; fair use. About 1 request per second was comfortable.",
+    "endpoints": [
+      "https://data.brreg.no/regnskapsregisteret/regnskap/{organisasjonsnummer}",
+      "https://data.brreg.no/regnskapsregisteret/regnskap/{organisasjonsnummer}?regnskapstype=SELSKAP",
+      "https://data.brreg.no/enhetsregisteret/api/enheter"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No bulk file: one request per organisation number (0.5-1M requests, most 404 for entities without accounts) after enumerating entities from the Enhetsregisteret, whose list API caps a query at 10,000 results so month windows are needed; a few organisations return HTTP 500."
+  },
+  "license": {
+    "name": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+    "url": "https://data.norge.no/nlod/en/2.0",
+    "redistribution": "yes",
+    "notes": "Attribution to Bronnoysundregistrene required."
+  },
+  "size": {
+    "records_estimate": 490000,
+    "bytes_estimate": 2300000000,
+    "tokens_estimate": 550000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Entity counts from the Enhetsregisteret API by organisation form (AS 433,378; SA 6,851; DA 9,943; ANS 6,716; ASA 209; others small; NUF and FLI only partly file accounts) give about 490,000 entities that file accounts. A later check drew 160 AS entities from four registration months (2008-2022): all 160 returned accounts, mean 4.5 KB of JSON; 25 listed ASA entities measured 9.9 KB. 490k x 4.7 KB = 2.3 GB; / 4.22 bytes per token (./ofd test) = about 0.55B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sondreskarsten/regnskapsregisteret-dataset",
+      "url": "https://github.com/sondreskarsten/regnskapsregisteret-dataset",
+      "license": "other (see repo)",
+      "used": "consulted",
+      "notes": "Cloud Run job fetching the same API for a manifest of organisation numbers; confirms the per-org approach."
+    },
+    {
+      "name": "Regnskapsregisteret API docs (official)",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/swagger-ui/index.html",
+      "license": "NLOD 2.0",
+      "used": "yes",
+      "notes": "Endpoint and filters."
+    }
+  ],
+  "prior_art_searched": "GitHub (regnskapsregisteret, brreg) and the official swagger.",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit counts listed (ASA) entities with accounts (the sample took about 65 s because many have none). Full run enumerates entities by organisation form and registration month, writes regnskap/<form>.jsonl, resumable through done_windows.txt. Expect hundreds of thousands of requests."
+  },
+  "edges": [
+    {
+      "to": "norway-brreg",
+      "type": "joins_on",
+      "via": "organisasjonsnummer",
+      "note": "Entity register that lists who exists and who has filed."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "organisasjonsnummer",
+      "note": "LEI records carry the Norwegian register id."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "via": "company name",
+      "note": "Fundamentals for companies held by the Norwegian oil fund."
+    },
+    {
+      "to": "norway-oslo-newsweb",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Listed issuers' announcements and reports."
+    },
+    {
+      "to": "denmark-cvr",
+      "type": "complements",
+      "via": "register structure",
+      "note": "Danish annual accounts service."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EEA Accounting Directive incorporated in Norwegian law."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Listed Norwegian companies' ESEF reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Norway annual report PDFs (Regnskapsregisteret document download)",
+      "url": "https://virksomhet.brreg.no/oppslag/enheter/",
+      "why": "Scanned or PDF annual reports and notes behind the structured accounts."
+    },
+    {
+      "name": "SSB structural business statistics (Norway)",
+      "url": "https://www.ssb.no/en/statbank",
+      "why": "Aggregates to cross-check the accounts population."
+    }
+  ]
+}

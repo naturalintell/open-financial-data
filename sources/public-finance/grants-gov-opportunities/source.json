@@ -1,0 +1,163 @@
+{
+  "id": "grants-gov-opportunities",
+  "name": "Grants.gov opportunity database (daily XML extract)",
+  "vertical": "public-finance",
+  "publisher": "US Department of Health and Human Services / Grants.gov",
+  "jurisdiction": "US",
+  "homepage": "https://www.grants.gov/xml-extract",
+  "description": "The complete database of federal grant opportunities (forecasted, posted, closed, archived) as one XML file: title, number, agency, Assistance Listing (CFDA) numbers, funding instrument and category, eligible applicant types, award floor and ceiling, estimated program funding, expected number of awards, post and close dates, and the full synopsis text. It is the pre-award side of federal assistance spending and the demand side for the USAspending grants data.",
+  "data_types": [
+    "grant opportunities",
+    "free text",
+    "structured"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "Opportunity ID",
+    "Opportunity number",
+    "Assistance Listing (CFDA) number",
+    "Agency code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000s (earliest opportunities in the file)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; S3 static file. Only the last 7 daily extracts stay online and each holds the whole database.",
+    "endpoints": [
+      "https://www.grants.gov/xml-extract",
+      "https://prod-grants-gov-chatbot.s3.amazonaws.com/extracts/GrantsDBExtract{yyyymmdd}v2.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 78 MB zip (322 MB XML) per day, replaced daily; Range requests supported. The page is parsed for the newest link."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.grants.gov/connect/terms-of-use",
+    "redistribution": "yes",
+    "notes": "Opportunity notices are public. Grants.gov asks that automated users not overload the service."
+  },
+  "size": {
+    "records_estimate": 83000,
+    "bytes_estimate": 322304594,
+    "tokens_estimate": 60400000,
+    "kind": "mixed",
+    "method": "Zip member size 322,304,594 bytes (central directory) / 5.34 bytes per token measured by ./ofd test on the first 8 MB (2,164 opportunities, about 3.9 KB each, so about 83,000 in total). The sample is the oldest part of the file.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Grants.gov XML Extract (official)",
+      "url": "https://www.grants.gov/xml-extract",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Download links parsed from the page."
+    },
+    {
+      "name": "HHS/simpler-grants-gov (Simpler.Grants.gov API)",
+      "url": "https://github.com/HHS/simpler-grants-gov",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "New REST API (api.simpler.grants.gov) needs an API key; the XML extract avoids it."
+    },
+    {
+      "name": "Grants.gov Applicant API (S2S)",
+      "url": "https://grants.gov/api/api-guide",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs registration for applicant functions."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts MB of the XML (first part of the file, Range read from the remote zip). Full run downloads the single newest zip (78 MB) and, if daily history is wanted, must be run every day because only 7 days are kept online. Contains two record kinds: OpportunitySynopsisDetail and OpportunityForecastDetail."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "Assistance Listing number",
+      "note": "Awards made from these opportunities appear as assistance transactions."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "Assistance Listing number",
+      "note": "Audits of the programs."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "complements",
+      "note": "NSF solicitations and their awards."
+    },
+    {
+      "to": "nih-reporter",
+      "type": "complements",
+      "note": "NIH funding opportunities and funded projects."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "note": "SBIR/STTR solicitations."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Notices of funding opportunity are also published in the Register."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "complements",
+      "note": "Appropriations and authorising acts set programs and ceilings."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "influences",
+      "note": "Federal grants are a revenue line for nonprofits."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Simpler.Grants.gov API and bulk data",
+      "url": "https://simpler.grants.gov/developer",
+      "why": "Successor system with a keyed JSON API and possibly bulk exports."
+    },
+    {
+      "name": "Catalog of Federal Domestic Assistance (Assistance Listings)",
+      "url": "https://sam.gov/content/assistance-listings",
+      "why": "Program descriptions for every Assistance Listing number; data extract on SAM.gov."
+    },
+    {
+      "name": "EU Funding & Tenders portal calls",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/referenceData/grantsTenders.json",
+      "why": "EU grant and tender call data as JSON, keyless."
+    },
+    {
+      "name": "UK GOV.UK Find a Grant",
+      "url": "https://www.find-government-grants.service.gov.uk/",
+      "why": "UK government grant opportunities."
+    },
+    {
+      "name": "Candid Foundation Directory / Grants",
+      "url": "https://candid.org/",
+      "why": "Private foundation grants (paid)."
+    }
+  ]
+}

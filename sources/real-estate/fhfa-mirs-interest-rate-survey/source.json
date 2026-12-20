@@ -1,0 +1,148 @@
+{
+  "id": "fhfa-mirs-interest-rate-survey",
+  "name": "FHFA Monthly Interest Rate Survey (MIRS) loan-level public use file, 1973-2019",
+  "vertical": "real-estate",
+  "publisher": "Federal Housing Finance Agency (FHFA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fhfa.gov/data/mirs",
+  "description": "About 6 million rows, one per conventional single-family mortgage closed in the survey month, as reported by a sample of lenders: loan amount, contract and effective interest rate, fees and points, term, loan-to-value, purchase price, purpose, fixed or adjustable terms and caps, lender type, ZIP, state and CBSA, from 1973 to the survey's end in May 2019. It is the longest open loan-pricing record upstream of securitisation, showing the note rates and fees on mortgages later pooled into MBS.",
+  "data_types": [
+    "loan-level survey",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "pdf (data dictionary)"
+  ],
+  "identifiers": [
+    "ZIP",
+    "state",
+    "CBSA",
+    "CSA",
+    "survey cycle (YYYYMM)"
+  ],
+  "update_frequency": "discontinued (final survey May 2019); MIRS Transition Index published monthly",
+  "coverage": {
+    "start": "1973-06",
+    "end": "2019-05"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://www.fhfa.gov/document/d/mirs/mirs-public-use-file.csv",
+      "https://www.fhfa.gov/document/d/mirs/mirs-data-dictionary"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 628 MB CSV (newest cycles first, so a ranged read gives recent data) plus a data dictionary PDF."
+  },
+  "license": {
+    "name": "US Government work (FHFA)",
+    "url": "https://www.fhfa.gov/data/mirs",
+    "redistribution": "yes",
+    "notes": "Federal public use file; no restriction stated. Lender identities are not included."
+  },
+  "size": {
+    "records_estimate": 6500000,
+    "bytes_estimate": 628062477,
+    "tokens_estimate": 308000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the CSV is 628,062,477 bytes (checked 2026-12). ./ofd test on the first 3 MB (27,284 rows of the newest cycle, about 110 bytes/row) measured 2.04 bytes per token, so 628 MB / 2.04 = 308M tokens. Older rows are shorter (a ranged read at the file midpoint, cycle 199906, shows about 85 bytes/row), so rows are about 6.5M rather than 5.7M; the token figure rests on bytes, not rows.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "FHFA page, data.gov, GitHub (no loaders found).",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit is kilobytes of the CSV (3000 = 3 MB, newest cycles first, cut at a line). Full run: one resumable 628 MB download plus the dictionary PDF; rows run from 2019 back to 1973 (file is sorted newest first). Column meanings are in the dictionary."
+  },
+  "edges": [
+    {
+      "to": "freddie-mac-pmms",
+      "type": "complements",
+      "via": "month (survey cycle)",
+      "note": "PMMS is the successor reference rate; the MIRS Transition Index is built from the PMMS 30-year rate."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "origination month / ZIP3 / rate",
+      "note": "Note rate, LTV and fee distributions at origination can be compared with Freddie Mac acquisitions."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "year / state / loan amount",
+      "note": "Survey of all conventional loans versus GSE-acquired subset."
+    },
+    {
+      "to": "hmda-historic-lar-2007-2017",
+      "type": "complements",
+      "via": "year / state / CBSA",
+      "note": "HMDA covers applications and originations; MIRS adds contract rate and fees."
+    },
+    {
+      "to": "fhfa-conforming-loan-limits",
+      "type": "joins_on",
+      "via": "county / year (jumbo flag)",
+      "note": "MIRS jumbo flag is relative to the conforming limit."
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "joins_on",
+      "via": "ZIP",
+      "note": "ZIP to tract and county for geographic joins."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state / CBSA / month",
+      "note": "Price context for purchase price and LTV."
+    },
+    {
+      "to": "fed-sloos",
+      "type": "complements",
+      "via": "quarter",
+      "note": "Lender standards survey alongside realised loan terms."
+    },
+    {
+      "to": "fhfa-nmdb-aggregate-statistics",
+      "type": "complements",
+      "via": "year / state",
+      "note": "NMDB covers mortgages from 1998 on with performance; MIRS gives the earlier note-rate record."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FHFA National Survey of Mortgage Originations (NSMO) public use file",
+      "url": "https://www.fhfa.gov/data/nsmo/puf",
+      "why": "Borrower-level survey linked to NMDB; the download sits behind a terms-of-service acceptance page, so not built."
+    },
+    {
+      "name": "FHFA National Mortgage Database (NMDB) aggregate statistics",
+      "url": "https://www.fhfa.gov/data/nmdb",
+      "why": "Loan-level credit-bureau panel is restricted to approved researchers; aggregates are public."
+    },
+    {
+      "name": "FHFA Credit Risk Transfer Progress Report and Prepayment Monitoring Report",
+      "url": "https://www.fhfa.gov/reports/credit-risk-transfer-progress-report",
+      "why": "Quarterly PDF reports on GSE CRT volumes and agency MBS prepayment speeds."
+    },
+    {
+      "name": "FHFA single-family guarantee fee report and non-performing loan sales report",
+      "url": "https://www.fhfa.gov/reports/single-family-guarantee-fees",
+      "why": "Annual PDF reports on pricing of GSE credit risk."
+    }
+  ]
+}

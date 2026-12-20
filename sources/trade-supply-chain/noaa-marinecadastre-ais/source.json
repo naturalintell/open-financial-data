@@ -1,0 +1,156 @@
+{
+  "id": "noaa-marinecadastre-ais",
+  "name": "MarineCadastre US AIS vessel traffic (NOAA / BOEM)",
+  "vertical": "trade-supply-chain",
+  "publisher": "NOAA Office for Coastal Management and BOEM (MarineCadastre.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://marinecadastre.gov/ais/",
+  "description": "Daily CSV extracts of AIS transponder broadcasts received by the US Coast Guard in US waters: one row per vessel position report with MMSI, timestamp, latitude and longitude, speed and course over ground, vessel name, IMO number, call sign, vessel type, length, width, draft and cargo class. It is the raw ground truth behind port-congestion, shipping and sanctions-evasion analysis, but as position telemetry it carries almost no financial text of its own.",
+  "data_types": [
+    "vessel positions",
+    "geospatial",
+    "time series"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "MMSI",
+    "IMO number",
+    "call sign"
+  ],
+  "update_frequency": "annual releases of daily files (about 6-12 months lag)",
+  "coverage": {
+    "start": "2009",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; plain HTTPS files of ~300 MB",
+    "endpoints": [
+      "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/{year}/AIS_{year}_{mm}_{dd}.zip",
+      "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/{year}/index.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open daily zips, no registration; the only difficulty is volume (~1.2 TB compressed). Some files listed in the 2024 index were 404 at test time."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://marinecadastre.gov/data/",
+    "redistribution": "yes",
+    "notes": "NOAA/BOEM data with no use restrictions; AIS identifiers are public broadcasts."
+  },
+  "size": {
+    "records_estimate": 22000000000,
+    "bytes_estimate": 3390000000000,
+    "tokens_estimate": 1490000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Year index pages state total download size: 2009-2024 sum to ~1,232 GB of zips. The 2023-01-01 zip is 319 MB for 877 MB of CSV (2.75x), so ~3.39 TB of CSV, at 2.27 bytes/token measured on 200 rows = ~1.5 trillion tokens. Counted as marginal (generic position telemetry), so it contributes zero to the headline figure.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MarineCadastre AIS Data Handler pages (official)",
+      "url": "https://hub.marinecadastre.gov/pages/vesseltraffic",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory index pages and file naming used by the fetcher."
+    },
+    {
+      "name": "AISdb / ais-tools",
+      "url": "https://github.com/AISViz/AISdb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Parsing and database loading for AIS data, relevant to the later parsing stage."
+    },
+    {
+      "name": "noaa-ais-downloader scripts on GitHub",
+      "url": "https://github.com/search?q=AISDataHandler+coast.noaa.gov&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Several short wget loops over the same URLs."
+    }
+  ],
+  "prior_art_searched": "MarineCadastre hub, GitHub code search for AISDataHandler, AISdb",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = data rows read from the first downloadable daily file of the newest year (via Range requests inside the remote zip). Full run downloads every file in the year indexes, newest first, ~1.2 TB; set AIS_YEARS=2023,2022 to restrict. Probably only worthwhile for a filtered extract (cargo and tanker vessel types, port boxes) rather than the full TB."
+  },
+  "edges": [
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "port / vessel traffic",
+      "note": "PortWatch derives global port calls from satellite AIS; this is the US-only coastal AIS feed. Not a derivation."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "port of entry",
+      "note": "Vessel arrivals at US ports versus recorded imports by district."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "port location",
+      "note": "Port polygons can be matched to UN/LOCODE."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "IMO number",
+      "note": "Sanctioned vessels are listed by IMO."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "tanker voyages",
+      "note": "Tanker movements versus petroleum import statistics."
+    },
+    {
+      "to": "fhwa-faf5-freight-flows",
+      "type": "complements",
+      "via": "port",
+      "note": "Freight flow volumes to compare with vessel traffic."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Global Fishing Watch AIS-based datasets (apparent fishing effort, vessel identity)",
+      "url": "https://globalfishingwatch.org/data-download/",
+      "why": "Global AIS-derived tables; free with registration."
+    },
+    {
+      "name": "Danish Maritime Authority AIS data",
+      "url": "https://web.ais.dk/aisdata/",
+      "why": "Daily open AIS CSV for Danish waters, keyless."
+    },
+    {
+      "name": "Norwegian Coastal Administration AIS open data",
+      "url": "https://www.kystverket.no/en/navigation-and-monitoring/ais/access-to-ais-data/",
+      "why": "Open AIS feed and historical files."
+    },
+    {
+      "name": "US Army Corps of Engineers Waterborne Commerce statistics (WCSC)",
+      "url": "https://www.iwr.usace.army.mil/About/Technical-Centers/WCSC-Waterborne-Commerce-Statistics-Center-2/",
+      "why": "Tonnage by port, commodity and waterway; the financial-relevant counterpart to AIS."
+    },
+    {
+      "name": "UN/CEFACT and IMO GISIS ship registries; Equasis",
+      "url": "https://www.imo.org/en/OurWork/MSAS/Pages/GISIS.aspx",
+      "why": "Ship ownership and flag data linking IMO numbers to companies (some need registration)."
+    }
+  ]
+}

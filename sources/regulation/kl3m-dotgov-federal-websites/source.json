@@ -1,0 +1,183 @@
+{
+  "id": "kl3m-dotgov-federal-websites",
+  "name": "KL3M .gov crawl (US federal agency websites, pre-tokenized)",
+  "vertical": "regulation",
+  "publisher": "ALEA Institute (KL3M Data Project)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/alea-institute/kl3m-data-dotgov",
+  "description": "Page and document text of the websites of the US financial regulators and statistics agencies, from the KL3M .gov crawl: cftc.gov, federalreserve.gov, irs.gov, occ.gov, fdic.gov, sec.gov, home.treasury.gov, fiscal.treasury.gov and stats.bls.gov, about 640,000 rows (HTML pages and PDF attachments converted to markdown or plain text, stored as token ids). It adds the long tail the directory's curated sources miss: legacy PDFs, FOIA documents, press and speech archives, filings, guidance pages and data-release text.",
+  "data_types": [
+    "agency web pages",
+    "PDF documents",
+    "speeches",
+    "press releases",
+    "guidance",
+    "orders",
+    "forms and instructions"
+  ],
+  "formats": [
+    "parquet (kl3m-004-128k-cased token ids)"
+  ],
+  "identifiers": [
+    "URL path (in identifier)",
+    "host"
+  ],
+  "update_frequency": "static snapshot (kl3m-data 2025)",
+  "coverage": {
+    "start": "1990s",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key",
+    "endpoints": [
+      "https://huggingface.co/datasets/alea-institute/kl3m-data-dotgov-{hostname}/resolve/main/data/train-{nnnnn}-of-{mmmmm}.parquet",
+      "https://huggingface.co/api/datasets/alea-institute/kl3m-data-dotgov-{hostname}/tree/main/data",
+      "https://huggingface.co/alea-institute/kl3m-004-128k-cased/resolve/main/tokenizer.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One public repo per hostname (about 600 hosts), public parquet, no key. Text is stored as token ids (pyarrow plus tokenizers needed in the collection run); about half the tokens are tables (CFTC Commitments of Traders archives, BLS and Fed data pages) that need filtering."
+  },
+  "license": {
+    "name": "CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material",
+    "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-snapshot-20250324",
+    "redistribution": "yes",
+    "notes": "Dataset card says CC-BY-4.0 and that every source was screened as public domain, US government work or permissively licensed; the KL3M paper (arXiv 2504.07854) documents the legal basis."
+  },
+  "size": {
+    "records_estimate": 640000,
+    "bytes_estimate": 20000000000,
+    "tokens_estimate": 2560000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "fed-speeches-testimony",
+      "fed-board-press-releases",
+      "cftc-staff-letters",
+      "irs-forms-instructions-publications",
+      "occ-bulletins",
+      "fdic-financial-institution-letters",
+      "us-treasury-press-releases",
+      "sec-corpfin-staff-guidance"
+    ],
+    "method": "Exact token counts from the parquet footers of the per-host repos (kl3m tokens): cftc.gov 1.51B, federalreserve.gov 2.47B, irs.gov 1.14B, occ.gov 0.60B, fdic.gov 0.48B, sec.gov 0.10B, home.treasury.gov 0.28B, fiscal.treasury.gov 0.17B, stats.bls.gov 0.87B = 7.61B, 640k rows. Per-host samples (3 random files x 1 row group each, 600-3,000 rows per host, 5 hosts decoded) show 14-49% of ids appear twice (text/plain and text/markdown extractions of one file), so unique tokens are about 5.4B; a prose test on the first 400 tokens of each row (letter share >= 62% of non-space characters, no table rules) keeps 40-80% of tokens (Fed 40%, CFTC 48%, others 70-80%), giving about 3.0B prose tokens of which stats.bls.gov (0.40B, mostly data-release tables) is left out: 2.56B for the 8 regulator hosts. 3.64 bytes per token measured by ./ofd test. unique_fraction 0.4 because several curated sources already carry speeches, press releases, guidance, bulletins and forms from the same sites at difficulty 1-2. Medium-low confidence (prose test is a heuristic).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "alea-institute/kl3m-data (acquisition pipeline)",
+      "url": "https://github.com/alea-institute/kl3m-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Source code that produced the corpus; the S3 originals (s3://data.kl3m.ai) are requester-pays, so the Hugging Face parquet is the easy route."
+    },
+    {
+      "name": "alea-institute/kl3m-004-128k-cased tokenizer",
+      "url": "https://huggingface.co/alea-institute/kl3m-004-128k-cased",
+      "license": "CC-BY-4.0 (model card)",
+      "used": "yes",
+      "notes": "tokenizer.json is a byte-level BPE; fetch.py contains a stdlib decoder that turns token ids back into text."
+    },
+    {
+      "name": "Per-host KL3M repos on Hugging Face",
+      "url": "https://huggingface.co/alea-institute",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "The fetcher addresses these repos directly."
+    }
+  ],
+  "prior_art_searched": "Hugging Face org alea-institute (953 repos), GitHub alea-institute/kl3m-data, dataset cards.",
+  "fetch": {
+    "sample_limit": 27,
+    "full_fetch_notes": "Sample mode: limit=N rows spread evenly over the 9 host repos (3 per host at limit 27). Nine repos, 133 parquet files in all, about 14 GB. The main repo alea-institute/kl3m-data-dotgov (2.37M rows, 15.7B tokens, 133 files) is a different, smaller cut of the crawl; the per-host repos are the complete ones. Drop rows whose identifier looks like data tables (cot/ archives, /data/ pages) and one of each plain/markdown pair. Other finance-relevant hosts exist (ftc.gov, fec.gov, huduser.gov, stb.gov, ssa.gov, dol.gov, census.gov): add their repos to REPOS."
+  },
+  "edges": [
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "via": "federalreserve.gov URL",
+      "note": "Curated speeches vs the full site crawl."
+    },
+    {
+      "to": "fed-board-press-releases",
+      "type": "complements",
+      "via": "federalreserve.gov URL",
+      "note": ""
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "complements",
+      "via": "cftc.gov URL",
+      "note": ""
+    },
+    {
+      "to": "cftc-public-comments",
+      "type": "complements",
+      "via": "cftc.gov URL",
+      "note": "Comment-letter PDFs are among the crawled files."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "irs.gov URL",
+      "note": ""
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "irs.gov URL",
+      "note": ""
+    },
+    {
+      "to": "occ-bulletins",
+      "type": "complements",
+      "via": "occ.gov URL",
+      "note": ""
+    },
+    {
+      "to": "fdic-financial-institution-letters",
+      "type": "complements",
+      "via": "fdic.gov URL",
+      "note": ""
+    },
+    {
+      "to": "us-treasury-press-releases",
+      "type": "complements",
+      "via": "treasury.gov URL",
+      "note": ""
+    },
+    {
+      "to": "sec-corpfin-staff-guidance",
+      "type": "complements",
+      "via": "sec.gov URL",
+      "note": ""
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "reports_on",
+      "via": "fiscal.treasury.gov URL",
+      "note": "Narrative pages around the Fiscal Data series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KL3M per-host repos for ftc.gov, fec.gov, huduser.gov, ssa.gov, dol.gov, census.gov, stb.gov, ahrq.gov",
+      "url": "https://huggingface.co/alea-institute",
+      "why": "Economic-regulation and statistics agencies; add to REPOS once their finance share is measured."
+    },
+    {
+      "name": "KL3M dotgov main repo (all hosts, 2.37M rows)",
+      "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-dotgov",
+      "why": "Row groups are sorted by host so a footer scan gives exact token counts per host."
+    }
+  ]
+}

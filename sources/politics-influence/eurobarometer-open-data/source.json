@@ -1,0 +1,160 @@
+{
+  "id": "eurobarometer-open-data",
+  "name": "Eurobarometer surveys on the economy, the euro and household finances (reports, data annexes, results)",
+  "vertical": "politics-influence",
+  "publisher": "European Commission (DG COMM)",
+  "jurisdiction": "EU",
+  "homepage": "https://europa.eu/eurobarometer/surveys/browse/all",
+  "description": "Standard, Special and Flash Eurobarometer public-opinion surveys whose EuroVoc themes are economic or financial (economic policy and conditions, monetary relations, the euro, prices, consumption, financial institutions and credit, taxation, EU budget): one record is a survey with its English report, summary, first results and data annex PDFs. They hold what Europeans say about trust in banks, the euro, inflation, cost of living and consumer finance, by country and demographic, as the polled counterpart to consultation responses.",
+  "data_types": [
+    "survey reports",
+    "survey tables",
+    "public opinion"
+  ],
+  "formats": [
+    "JSON",
+    "PDF"
+  ],
+  "identifiers": [
+    "Eurobarometer survey id",
+    "survey reference (e.g. STD105, SP580)",
+    "EuroVoc theme code",
+    "country code"
+  ],
+  "update_frequency": "semi-annual (Standard), irregular (Special, Flash)",
+  "coverage": {
+    "start": "1974",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher uses the shared throttle. The portal is an Angular app backed by an undocumented JSON API under /eurobarometer/api/ (found in the app's JavaScript chunks). The old data.europa.eu download keys (webgate.ec.europa.eu/ebsm/api/public/odp/download) return 404 and are not used.",
+    "endpoints": [
+      "https://europa.eu/eurobarometer/api/survey/get/latest?nb=10000",
+      "https://europa.eu/eurobarometer/api/survey/get/one?id={surveyId}",
+      "https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId={id}",
+      "https://europa.eu/eurobarometer/api/metadata/deliverable_type/get/all"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but undocumented JSON API (may change); 468 survey-detail requests plus about 960 PDF downloads totalling about 4 GB, many of them 5-25 MB image-heavy reports. Microdata (SPSS/CSV raw data) is not offered through this API, only through GESIS (free registration, terms to accept), so respondent-level data is out of reach here. The earlier 'blocked' status was caused by dead data.europa.eu download keys; this route works."
+  },
+  "license": {
+    "name": "Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "Read in a later check: EU-owned content on Commission sites is licensed CC BY 4.0 (credit given, changes indicated); third-party content may need rightholder permission. Eurobarometer reports are Commission/Parliament publications; check individual report notices."
+  },
+  "size": {
+    "records_estimate": 468,
+    "bytes_estimate": 4300000000,
+    "tokens_estimate": 30000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "get/latest lists 1,299 published surveys, of which 468 carry a finance or economy EuroVoc theme (the fetcher keeps only those). A 43-survey sample (every 11th) has 88 wanted English EU-level files (about 2 per survey) totalling 399 MB, so about 960 files and 4.3 GB overall. pdftotext on 20 of the sampled PDFs gave a mean of about 275k characters per survey (reports about 100-170k, summaries 26-62k, data annexes 120-300k); 275k x 468 = 128M characters, about 30M tokens at about 4.3 characters per token. Roughly half of the characters are data-annex numeric tables, so kind is mixed rather than text. Many are image-heavy PDFs, so low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.europa.eu Eurobarometer datasets",
+      "url": "https://data.europa.eu/data/datasets?query=eurobarometer",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Catalogue records (983 in the commu catalogue) list download keys that return 404 on 2026-12-11, which is why the portal API is used instead."
+    },
+    {
+      "name": "GESIS Eurobarometer Data Service",
+      "url": "https://www.gesis.org/eurobarometer-data-service",
+      "license": "registration and terms required",
+      "used": "no",
+      "notes": "Harmonised microdata; needs a free account and accepted terms, so left to a human."
+    }
+  ],
+  "prior_art_searched": "data.europa.eu catalogue search API, the GESIS data service, and the Eurobarometer portal's Angular bundles (for the API endpoints). No maintained public scraper was found.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Sample (limit=3): the 3 newest finance/economy-theme surveys, at most 3 files each, each capped at 3 MB (truncated PDFs are not valid). Full run: 468 survey-detail requests plus about 960 PDFs (about 4.3 GB) at the shared throttle, resumable by file. Selection: EuroVoc theme codes in FINANCE_THEMES of fetch.py (drop the filter for all 1,299 surveys, about 3x larger and mostly not financial). Only English, EU-level deliverables of types report, summary, first results, data annex and results tables are kept; country factsheets, national reports and infographics are skipped. Survey JSON includes key findings text."
+  },
+  "edges": [
+    {
+      "to": "eurostat-dg-ecfin-consumer-surveys",
+      "type": "complements",
+      "via": "country, period",
+      "note": "Consumer confidence from the Commission's own surveys."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "country",
+      "note": "Bank-side view of credit conditions."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "complements",
+      "via": "EU policy topic",
+      "note": "Public consultation versus polled opinion."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "country, date",
+      "note": "News attention."
+    },
+    {
+      "to": "wikimedia-pageviews-finance-articles",
+      "type": "complements",
+      "via": "country, date",
+      "note": "Attention data."
+    },
+    {
+      "to": "umich-surveys-of-consumers",
+      "type": "complements",
+      "via": "time",
+      "note": "US counterpart sentiment."
+    },
+    {
+      "to": "boe-inflation-attitudes-survey",
+      "type": "complements",
+      "via": "period",
+      "note": "UK counterpart on household inflation attitudes."
+    },
+    {
+      "to": "ecb-research-publications",
+      "type": "complements",
+      "via": "euro area household and country topic",
+      "note": "ECB research that uses Eurobarometer data."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "country, period",
+      "note": "Official statistics behind the opinions polled."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GESIS Eurobarometer Data Service",
+      "url": "https://www.gesis.org/eurobarometer-data-service",
+      "why": "Harmonised respondent-level microdata, free registration."
+    },
+    {
+      "name": "ECB Consumer Expectations Survey",
+      "url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/index.en.html",
+      "why": "Monthly household expectations."
+    },
+    {
+      "name": "Eurobarometer surveys on non-financial themes",
+      "url": "https://europa.eu/eurobarometer/surveys/browse/all",
+      "why": "The other 830 surveys (politics, health, environment); drop the theme filter to fetch them."
+    }
+  ]
+}

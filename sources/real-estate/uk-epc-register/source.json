@@ -1,0 +1,163 @@
+{
+  "id": "uk-epc-register",
+  "name": "England and Wales Energy Performance Certificates (EPC and DEC register)",
+  "vertical": "real-estate",
+  "publisher": "Department for Levelling Up, Housing and Communities (MHCLG)",
+  "jurisdiction": "GB",
+  "homepage": "https://get-energy-performance-data.communities.gov.uk/",
+  "description": "Every Energy Performance Certificate lodged for a dwelling or non-domestic building in England and Wales since 2008, plus Display Energy Certificates: full address and UPRN, floor area, property type, built form, construction age band, energy rating and efficiency scores, running cost estimates, fabric and heating descriptions and improvement recommendations. Tens of millions of rows; the key open dataset for the physical characteristics of the UK housing stock.",
+  "data_types": [
+    "property characteristics",
+    "energy performance",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "certificate number (LMK key)",
+    "UPRN",
+    "postcode",
+    "local authority code"
+  ],
+  "update_frequency": "monthly (bulk files regenerated on the 1st)",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "6,000 requests per 5 minutes per IP and token",
+    "endpoints": [
+      "https://api.get-energy-performance-data.communities.gov.uk/api/files/domestic/csv",
+      "https://api.get-energy-performance-data.communities.gov.uk/api/files/non-domestic/csv",
+      "https://api.get-energy-performance-data.communities.gov.uk/api/files/display/csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Bulk zips are one request each once a free GOV.UK One Login bearer token exists; the account step must be done by a person. Not live-tested: needs a token that only a person can request."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (with address data conditions)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0. Addresses include Royal Mail and OS derived data; the service's terms and the guidance on making EPC data publicly available apply, and owners can opt out of publication."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 25000000000,
+    "tokens_estimate": 8300000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "uk-land-registry-price-paid"
+    ],
+    "method": "NOT MEASURED (needs a token). The API docs' example for GET /api/files/domestic/csv/info reports a file size of 2,923,946,932 bytes (compressed zip, Aug 2025). Assumption: about 25 million domestic and non-domestic certificates at roughly 1 KB per wide CSV row = ~25 GB uncompressed, divided by 3.0 bytes/token. 0.6 allows for many properties having several certificates over time. Order-of-magnitude only; replace with the /info fileSize values once a token exists.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "EPC_BEARER_TOKEN"
+    ],
+    "steps": [
+      "Open https://get-energy-performance-data.communities.gov.uk/ and choose to sign in or create a GOV.UK One Login (an email and a second factor are required).",
+      "After signing in, open your account page and copy the API bearer token.",
+      "In the repo root create or edit .env and add the line EPC_BEARER_TOKEN=<paste the token>.",
+      "Run ./ofd test uk-epc-register --limit 100 and check .samples/uk-epc-register/ contains domestic_certificates.sample.csv with rows."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Energy certificate data API documentation (official)",
+      "url": "https://get-energy-performance-data.communities.gov.uk/api-technical-documentation",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "File endpoints and bearer-token header taken from the documentation; redirect to a signed S3 URL is handled without forwarding the token."
+    },
+    {
+      "name": "epc-api / community EPC clients",
+      "url": "https://github.com/search?q=epc+opendatacommunities",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Clients target the old epc.opendatacommunities.org API, which has been replaced."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = CSV rows from the first file inside the domestic zip (HTTP Range on the signed URL). Full run: five zips (domestic, non-domestic, display CSVs plus non-domestic and display recommendation JSON zips; domestic ~2.9 GB compressed), regenerated on the 1st of each month; resumable. Endpoints confirmed against the official API docs but not run live (no token)."
+  },
+  "edges": [
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "joins_on",
+      "via": "postcode / address (UPRN via address match)",
+      "note": "Join sale prices to dwelling size and condition."
+    },
+    {
+      "to": "uk-house-price-index",
+      "type": "complements",
+      "note": "Price index vs energy efficiency premium."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "Green mortgage lenders and lenders regulated by FCA."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "note": "Non-domestic EPCs for company-owned buildings."
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "Building energy policy and emissions trading context."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Maps EPC postcodes to ONS geographies."
+    },
+    {
+      "to": "uk-hmlr-ccod-ocod-title-ownership",
+      "type": "joins_on",
+      "via": "UPRN / address",
+      "note": "Ownership of the buildings certified."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": null,
+      "note": "Housing-stock characteristics, US counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Scottish EPC register data",
+      "url": "https://statistics.gov.scot/data/domestic-energy-performance-certificates",
+      "why": "Scottish EPC statistics and open data."
+    },
+    {
+      "name": "MHCLG English Housing Survey data",
+      "url": "https://www.gov.uk/government/collections/english-housing-survey",
+      "why": "Household survey on housing conditions and finance (UK Data Service)."
+    },
+    {
+      "name": "Non-domestic EPC and DEC recommendations files",
+      "url": "https://get-energy-performance-data.communities.gov.uk/api-technical-documentation/download/non-domestic-recommendations",
+      "why": "Recommendations text files, same token."
+    },
+    {
+      "name": "Ofgem / BEIS NEED National Energy Efficiency Data",
+      "url": "https://www.gov.uk/government/collections/national-energy-efficiency-data-need-framework",
+      "why": "Energy consumption by property type linked to EPCs."
+    }
+  ]
+}

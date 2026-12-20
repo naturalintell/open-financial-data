@@ -1,0 +1,165 @@
+{
+  "id": "legistar-event-agendas-and-minutes",
+  "name": "Legistar meeting agendas and minutes PDFs (all council, committee and board meetings, Legistar Web API)",
+  "vertical": "public-finance",
+  "publisher": "Granicus (Legistar Web API); documents published by each city or county clerk",
+  "jurisdiction": "US",
+  "homepage": "https://webapi.legistar.com/",
+  "description": "One row per meeting of a city, county or special district on Granicus Legistar, with links to the published agenda and minutes PDFs. Agendas list every item, with budget, contract, bond and rate actions; minutes record what was moved, voted and sometimes summarised. About 120 Legistar clients answer without a token.",
+  "data_types": [
+    "meeting agendas",
+    "meeting minutes",
+    "event index"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "Legistar client name",
+    "EventId",
+    "EventBodyId",
+    "EventDate"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008 (varies by client)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; the shared 0.2 s per-host throttle applies. Some clients (nyc, chicago, phila, lacity, houston, dallas, portland, austintexas) return an empty body or an Akamai 'Access Denied' and need a token.",
+    "endpoints": [
+      "https://webapi.legistar.com/v1/{client}/events?$filter=EventDate ge datetime'YYYY-01-01' and EventDate lt datetime'YYYY+1-01-01'",
+      "https://legistar2.granicus.com/{client}/meetings/{year}/{month}/{EventId}_{A|M}_*.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless API but a client-by-client crawl with one PDF request per document (about 61k PDFs for the 22 clients over ten years) and pdftotext parsing; clients differ in what they fill in. Level 3 for the PDF extraction."
+  },
+  "license": {
+    "name": "US local government public records (no licence statement); the Legistar Web API site publishes no terms",
+    "url": "https://webapi.legistar.com/",
+    "redistribution": "unknown",
+    "notes": "Agendas and minutes are public records; webapi.legistar.com (checked Dec 2026) states no terms of use or licence. Do not assume a licence."
+  },
+  "size": {
+    "records_estimate": 61000,
+    "bytes_estimate": 7000000000,
+    "tokens_estimate": 3000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count (2023 events from the API, re-run later for 25 clients; 22 of them have agenda or minutes links and are in CLIENTS): agenda PDFs 3,740 and minutes PDFs 2,388 in 2023 (seattle 297/218, kingcounty 249/192, denver 365/274, milwaukee 475/392, stpaul 220/210, longbeach 250/190, and 16 others). sfgov errors on the date filter, sacramento, detroit and miamidade have no document links, so they are left out. Text per document, pdftotext on the 16 Seattle PDFs in the sample: agendas 490 words median (729 for the first), minutes 1,500 words at most; the earlier 32-PDF Seattle measurement gave 700 and 1,500 words means. Words per year: 3,740 x 0.7k + 2,388 x 1.5k = 6.2M words; x 10 years of coverage = 62M words = about 87M tokens at 1.4 per word; the finance share of 3.3 percent (100-word windows with at least 3 finance terms, on 16 Seattle PDFs) gives about 2.9M, recorded as 3M. The earlier figure of 9M extrapolated to 123 Common Crawl host names that were never probed; only the clients probed above are in the fetcher, so the estimate now matches what the full run collects. Seattle is the largest-document client, the finance share comes from one city, so confidence is low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Legistar Web API reference",
+      "url": "https://webapi.legistar.com/Help",
+      "license": "public API, terms on the site",
+      "used": "yes",
+      "notes": "events endpoint and $filter syntax tested live."
+    },
+    {
+      "name": "opencivicdata/python-legistar-scraper",
+      "url": "https://github.com/opencivicdata/python-legistar-scraper",
+      "license": "BSD-3-Clause (not re-checked)",
+      "used": "consulted",
+      "notes": "Community scraper for Legistar sites; not run. Endpoints here come from the official API help page and live tests."
+    }
+  ],
+  "prior_art_searched": "GitHub for legistar scrapers, Legistar Web API help pages, Apify actors for Legistar, Google group open-civic-data.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = meetings with minutes in the newest Seattle year (agenda + minutes PDFs each). Full run loops the 22 CLIENTS year by year from 2005 and saves events JSON and PDFs; the events JSON for a year is written last and only when every PDF arrived, so a rerun skips finished years and retries broken ones (the current year is always redone). Extend CLIENTS with any <name>.legistar.com whose events endpoint answers keyless. Matters and their attachments are legistar-municipal-legislation."
+  },
+  "edges": [
+    {
+      "to": "legistar-municipal-legislation",
+      "type": "complements",
+      "via": "Legistar client name; EventItem/MatterId",
+      "note": "Matters and attachment PDFs; this source holds the meeting-level agenda and minutes documents."
+    },
+    {
+      "to": "meetingbank-city-council-transcripts",
+      "type": "joins_on",
+      "via": "meeting date and body",
+      "note": "Transcripts of the same meetings for Seattle, King County, Boston, Denver."
+    },
+    {
+      "to": "localview-public-meeting-transcripts",
+      "type": "joins_on",
+      "via": "meeting date and city (EventVideoPath)",
+      "note": "YouTube-caption transcripts of the meetings listed here."
+    },
+    {
+      "to": "primegov-public-portal-agenda-packets",
+      "type": "complements",
+      "via": "none (other portal vendor)",
+      "note": "Same documents for PrimeGov cities."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "influences",
+      "via": "issuer name",
+      "note": "Bond authorisations on agendas precede EMMA disclosures."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "reports_on",
+      "via": "government name and state",
+      "note": "Budget actions decided in these meetings."
+    },
+    {
+      "to": "archive-org-government-acfr-and-audited-reports",
+      "type": "complements",
+      "via": "government name and state",
+      "note": "Annual financial reports of the governments whose agendas are here."
+    },
+    {
+      "to": "fac-single-audit-report-pdfs",
+      "type": "complements",
+      "via": "government name and state",
+      "note": "Audit findings of the same local governments; audit items also appear on agendas."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Legistar clients behind tokens (NYC, Chicago, Philadelphia, LA, Houston, Dallas, Portland)",
+      "url": "https://webapi.legistar.com/Home/Examples",
+      "why": "Largest cities; a token is issued by each clerk's office, a human step."
+    },
+    {
+      "name": "Legistar eventitems with MinutesNote and ActionText",
+      "url": "https://webapi.legistar.com/v1/seattle/events/6509/eventitems",
+      "why": "Per-item action text and minutes notes; one request per meeting."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Agenda and minutes PDFs linked from the Legistar events index are downloaded and converted to text with pdftotext.",
+    "inputs": [
+      "events JSON per client and year (EventAgendaFile, EventMinutesFile links)",
+      "agenda and minutes PDFs from legistar2.granicus.com"
+    ],
+    "steps": [
+      "./ofd fetch legistar-event-agendas-and-minutes (full run) writes events/<client>_<year>.json and pdf/<client>_<year>_<EventId>_{A,M}.pdf",
+      "for f in pdf/*.pdf; do pdftotext -layout \"$f\" \"${f%.pdf}.txt\"; done",
+      "drop files under 200 words (cancellation notices)",
+      "join to the events JSON on EventId for body, date and video link"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, separate binary)"
+    ],
+    "compute": "About 61k PDF requests (about 3 hours at 5 per second) and 1 CPU-hour of pdftotext."
+  }
+}

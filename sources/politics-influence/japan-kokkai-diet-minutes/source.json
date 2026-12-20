@@ -1,0 +1,148 @@
+{
+  "id": "japan-kokkai-diet-minutes",
+  "name": "Japan National Diet proceedings (Kokkai kaigiroku), NDL search API",
+  "vertical": "politics-influence",
+  "publisher": "National Diet Library, Japan",
+  "jurisdiction": "JP",
+  "homepage": "https://kokkai.ndl.go.jp/",
+  "description": "Verbatim minutes of every plenary and committee meeting of the House of Representatives, House of Councillors and joint committees since 1947, one record per meeting with every speech (speaker, party, role, text). Covers the Financial Affairs, Budget and Finance committees where banking, securities and BoJ policy are debated; Japanese only (no official English text).",
+  "data_types": [
+    "parliamentary proceedings",
+    "speeches",
+    "committee minutes"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "issueID",
+    "speechID",
+    "session number",
+    "committee name",
+    "speaker name",
+    "speaker group (party)"
+  ],
+  "update_frequency": "daily during Diet sessions",
+  "coverage": {
+    "start": "1947",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "NDL asks for gentle use; fetcher throttles to one request per 0.2 s; max 10 full-text meetings per request",
+    "endpoints": [
+      "https://kokkai.ndl.go.jp/api/meeting?from=YYYY-MM-DD&until=YYYY-MM-DD&maximumRecords=10&startRecord=N&recordPacking=json",
+      "https://kokkai.ndl.go.jp/api/meeting_list",
+      "https://kokkai.ndl.go.jp/api/speech"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless documented JSON API; about 11k requests of 10 meetings for the full run, windowed by month."
+  },
+  "license": {
+    "name": "NDL Kokkai API terms (free use with source credit; speeches are public records)",
+    "url": "https://kokkai.ndl.go.jp/api.html",
+    "redistribution": "conditional",
+    "notes": "NDL permits use of the data and asks users to indicate the source and avoid load on the service; no separate licence file. Language: Japanese only."
+  },
+  "size": {
+    "records_estimate": 109295,
+    "bytes_estimate": 20800000000,
+    "tokens_estimate": 780000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "109,295 meetings 1947-2026 (meeting_list, verified). JSON bytes per meeting re-measured on 671 meetings: 151 drawn at random from random dates 1947-2026 (mean 207 KB) and 520 from 24 in-session windows of 8 years (mean 181 KB); the earlier 98 KB came from only 80 meetings; about 190 KB x 109,295 = 20.8 GB. Speech text is 0.74 of the JSON (the rest is speaker, URL and timestamp fields), 15.4 GB of Japanese at 2.97 bytes per character = 5.2B characters, taken as 1 token per character (the harness's English-word estimator does not measure Japanese, so its 4.36 bytes per token was wrong; library convention for CJK is 2.6 bytes per token, which would give 5.9B) = about 5.2B tokens whole. General parliamentary debate, so only the finance share counts: dedicated finance committees (Okurasho/Zaimu-kinyu/Zaisei-kinyu) are 10% of the text, Budget committee 17%, Settlement 5%, economy and industry 5%; finance-term density at the meeting level gives 12-19%. 15% taken: 5.2B x 0.15 = 780M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NDL Kokkai API official specification",
+      "url": "https://kokkai.ndl.go.jp/api.html",
+      "license": "NDL terms",
+      "used": "yes",
+      "notes": "Endpoint and parameters taken from the spec."
+    }
+  ],
+  "prior_art_searched": "NDL API documentation; GitHub/PyPI search for kokkai API wrappers (small unmaintained wrappers only).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = newest N meetings. Full run walks month windows from 1947-01 and writes one JSONL per month (resumable, .part files renamed on completion); about 11k requests, roughly 40 minutes, about 20 GB of JSON. Month windows with >1000 meetings do not occur (max about 1,100 per year)."
+  },
+  "edges": [
+    {
+      "to": "japan-egov-laws",
+      "type": "influences",
+      "via": "statute names and law numbers cited in debate",
+      "note": "Diet debates precede enactment of the statutes in e-Gov."
+    },
+    {
+      "to": "boj-documents",
+      "type": "complements",
+      "via": "Governor testimony dates",
+      "note": "BoJ governor appearances before Diet committees complement BoJ statements."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US legislative floor and committee record equivalent."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "UK Hansard equivalent."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "reports_on",
+      "via": "company names in speech text",
+      "note": "Debates on named listed companies and scandals."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "Committee hearings in the US."
+    },
+    {
+      "to": "japan-fsa-administrative-actions",
+      "type": "complements",
+      "note": "Diet questioning on the supervisory actions the FSA publishes.",
+      "via": "topic, date"
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "note": "Budget and finance committee debate against the JGB yields of the day.",
+      "via": "date"
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "Legislator-level behaviour (US roll calls) beside Japanese Diet speeches.",
+      "via": "member, session"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Japan Diet bills database (Shugiin legislative information)",
+      "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/menu.htm",
+      "why": "Bills, sponsors and passage status to join with the minutes."
+    },
+    {
+      "name": "Japan Cabinet Office public comment (e-Gov Public Comment)",
+      "url": "https://public-comment.e-gov.go.jp/",
+      "why": "Consultations on FSA ordinances; equivalent of regulations.gov comments."
+    }
+  ]
+}

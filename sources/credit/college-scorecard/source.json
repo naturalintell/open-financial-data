@@ -1,0 +1,126 @@
+{
+  "id": "college-scorecard",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "College Scorecard (US Department of Education)",
+  "publisher": "U.S. Department of Education",
+  "homepage": "https://collegescorecard.ed.gov/data/",
+  "description": "Institution-year and field-of-study-year tables for US colleges from 1996-97 on: federal student loan debt at graduation, repayment and default rates, earnings by cohort, net price, completion, admissions, with thousands of columns. Links student borrowing and repayment to specific schools and programs, so it is the open complement to the Federal Student Aid portfolio data.",
+  "data_types": [
+    "structured",
+    "education outcomes",
+    "student debt"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "UNITID",
+    "OPEID",
+    "OPEID6",
+    "CIP code"
+  ],
+  "update_frequency": "annual (major releases around autumn)",
+  "coverage": {
+    "start": "1996",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None. Files on ed-public-download.scorecard.network; an API (api.data.gov key) also exists.",
+    "endpoints": [
+      "https://collegescorecard.ed.gov/data/",
+      "https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_{mmddyyyy}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Zips on a CDN, names carry the release date so links are scraped from the data page; no key."
+  },
+  "license": {
+    "name": "US Government work (public domain) (US Department of Education)",
+    "url": "https://collegescorecard.ed.gov/data/",
+    "redistribution": "yes",
+    "notes": "Some fields originate from IPEDS, NSLDS and IRS but are published by ED without restriction."
+  },
+  "size": {
+    "records_estimate": 300000,
+    "bytes_estimate": 4580000000,
+    "tokens_estimate": 550000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Raw-data zip lists 135 members totalling 4.58 GB uncompressed: MERGED institution-year CSVs 2.55 GB, FieldOfStudy CSVs 1.67 GB, the rest duplicated Most-Recent files and crosswalk workbooks. The cells are mostly 'NA'/'PS' (privacy suppressed): measured on 400-500 rows per file, non-null content is 19-47% of the bytes of MERGED files (about 40% for recent years) and 19-23% for FieldOfStudy files. Usable content is therefore about 2.55 x 0.38 + 1.67 x 0.2 = about 1.3 GB, at about 2.4 bytes/token (digits, no padding cells) = about 550M tokens. The raw-bytes figure would be 2.5B tokens but most of that is NA/PS padding, so it is not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "College Scorecard data page and documentation",
+      "url": "https://collegescorecard.ed.gov/data/data-documentation/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official zips; file links scraped from the data page."
+    },
+    {
+      "name": "btskinner/rscorecard",
+      "url": "https://github.com/btskinner/rscorecard",
+      "license": "MIT",
+      "used": "no",
+      "notes": "R wrapper for the College Scorecard API (api.data.gov key); the bulk zips need no key."
+    }
+  ],
+  "prior_art_searched": "Scorecard documentation, GitHub 'college scorecard', CRAN.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit = rows of the newest MERGED CSV, read inside the 560 MB raw-data zip via Range. Full run downloads the raw-data zip (0.56 GB) and the two Most-Recent zips (0.06 GB). Most cells are NA/PS (suppressed), so downstream parsing should drop them."
+  },
+  "edges": [
+    {
+      "to": "fsa-student-aid-data",
+      "type": "complements",
+      "via": "OPEID",
+      "note": "School-level federal loan volumes and default rates."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "earnings",
+      "note": "Earnings outcomes are drawn from IRS tax records."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "note": "Student loan complaints."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS"
+    },
+    {
+      "to": "nyfed-household-debt-credit",
+      "type": "complements",
+      "note": "Aggregate student debt balances and delinquency."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IPEDS Data Center",
+      "url": "https://nces.ed.gov/ipeds/use-the-data",
+      "why": "Institution finances, enrolment and aid for all Title IV schools."
+    },
+    {
+      "name": "FSA cohort default rates by school",
+      "url": "https://studentaid.gov/data-center/student/default",
+      "why": "School-level three-year default rates (JavaScript-rendered page)."
+    }
+  ]
+}

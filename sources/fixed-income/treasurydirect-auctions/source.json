@@ -1,0 +1,144 @@
+{
+  "id": "treasurydirect-auctions",
+  "vertical": "fixed-income",
+  "name": "TreasuryDirect Securities and Auction Results",
+  "publisher": "US Department of the Treasury, Bureau of the Fiscal Service (TreasuryDirect)",
+  "jurisdiction": "US",
+  "homepage": "https://www.treasurydirect.gov/instit/annceresult/annceresult.htm",
+  "description": "One record per Treasury security (bills, notes, bonds, TIPS, FRNs, CMBs) with CUSIP, announcement/auction/issue/maturity dates, coupon, high/low/median yield, bid-to-cover, amounts awarded by bidder class (primary dealers, direct, indirect, SOMA, FIMA), strips, outstanding and SOMA holdings, plus file names of the announcement and results press releases and XML. About 10,000 securities since 1979.",
+  "data_types": [
+    "securities master",
+    "auction results",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CUSIP",
+    "security type/term",
+    "announcement and results file names"
+  ],
+  "update_frequency": "daily (after each auction)",
+  "coverage": {
+    "start": "1979",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; pagesize up to at least 1,000",
+    "endpoints": [
+      "https://www.treasurydirect.gov/TA_WS/securities/search?format=json&pagesize=1000&pagenum=N",
+      "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json",
+      "https://www.treasurydirect.gov/TA_WS/securities/announced?format=json",
+      "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON; the whole history is 11 requests of 1,000 records."
+  },
+  "license": {
+    "name": "US Government work (17 USC 105); TreasuryDirect site terms",
+    "url": "https://www.treasurydirect.gov/legal-information/terms",
+    "redistribution": "conditional",
+    "notes": "Auction data are works of the US Treasury (no US copyright), but the TreasuryDirect terms page warns not to assume everything on the site is public domain. The securities web service is documented for public use at treasurydirect.gov/webapis/webapisecurities.htm."
+  },
+  "size": {
+    "records_estimate": 10222,
+    "bytes_estimate": 72600000,
+    "tokens_estimate": 12300000,
+    "kind": "tabular",
+    "method": "Page 11 of the search endpoint at pagesize=1000 holds 222 records, so 10,222 securities in total. ./ofd test on 300 records measured 7.1 KB of JSON per record (most fields are empty strings) at 5.92 bytes/token: 10,222 x 7.1 KB = 72.6 MB = 12.3M tokens.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "TreasuryDirect Web API documentation",
+      "url": "https://www.treasurydirect.gov/webapis/webapisecurities.htm",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Official endpoint docs; fetcher follows the documented search endpoint."
+    },
+    {
+      "name": "areed1192/us-federal-treasury-python-api",
+      "url": "https://github.com/areed1192/us-federal-treasury-python-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Checks of response field names."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit=N takes the newest N securities in a single page. Full run is 11 pages of 1,000 (about 73 MB) and also saves upcoming.json. Re-run daily or weekly; results appear after each auction."
+  },
+  "edges": [
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Fiscal Data auctions_query table duplicates part of this feed; MSPD gives outstanding by CUSIP."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "maturity",
+      "note": "Auction yields against daily par curve."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "SOMA holdings and Fed operations in the same CUSIPs."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "via": "security type",
+      "note": "Secondary-market Treasury volumes by sector."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Map Treasury CUSIPs to FIGIs."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "Treasury ETF and money fund filings hold these securities."
+    },
+    {
+      "to": "treasury-quarterly-refunding-and-tbac-documents",
+      "type": "influences",
+      "via": "auction sizes",
+      "note": "Refunding statements set auction sizes"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury auction announcement and result XML/PDF files",
+      "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/",
+      "why": "Per-auction press releases and bidder-level XML named in the records; text and tables for 1990s-present."
+    },
+    {
+      "name": "Treasury Buybacks results",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/buybacks",
+      "why": "Buyback operations since 2024; small table."
+    },
+    {
+      "name": "Treasury Borrowing Advisory Committee minutes and charges",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding",
+      "why": "Quarterly refunding statements and TBAC minutes: policy text about issuance."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

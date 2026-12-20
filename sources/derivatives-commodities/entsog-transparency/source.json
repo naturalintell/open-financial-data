@@ -1,0 +1,153 @@
+{
+  "id": "entsog-transparency",
+  "name": "ENTSOG Transparency Platform (European gas network flows, nominations, capacities)",
+  "vertical": "derivatives-commodities",
+  "publisher": "ENTSOG (European Network of Transmission System Operators for Gas)",
+  "jurisdiction": "EU",
+  "homepage": "https://transparency.entsog.eu/",
+  "description": "Operational data that every EU gas transmission operator must publish under Regulation 715/2009: daily physical flows, nominations and renominations, allocations, technical/booked/available firm and interruptible capacity, calorific value, Wobbe index and gas quality, planned and unplanned interruptions, and UIOLI, at every interconnection, storage, LNG, production and distribution point, plus operators, interconnections and urgent market messages. It is the primary open record of European gas flows, central to commodity price work.",
+  "data_types": [
+    "gas flows",
+    "capacity",
+    "nominations",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "operatorKey (e.g. DE-TSO-0001)",
+    "pointKey",
+    "TSO EIC code",
+    "tsoItemIdentifier",
+    "balancing zone"
+  ],
+  "update_frequency": "hourly to daily",
+  "coverage": {
+    "start": "rolling 5 years (2021-01 at test date)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Heavy queries are slow (about 40 s per gas day); fetcher issues one call per day and throttles to 5 requests/s",
+    "endpoints": [
+      "https://transparency.entsog.eu/api/v1/operationaldatas?from=&to=&periodType=day&limit=-1",
+      "https://transparency.entsog.eu/api/v1/{operators|interconnections|connectionpoints|operatorpointdirections|balancingZones|urgentmarketmessages}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API; each gas day is a single 21 MB response taking about 40 s, so the full run is about 2,170 slow requests (a day or two). Daily history before 2021-01 returns 404 on this API."
+  },
+  "license": {
+    "name": "ENTSOG Transparency Platform terms (free use with attribution)",
+    "url": "https://transparency.entsog.eu/#/legal",
+    "redistribution": "conditional",
+    "notes": "Data is public under EU transparency law; ENTSOG's platform terms allow free use with source acknowledgement. Check the legal page for redistribution wording."
+  },
+  "size": {
+    "records_estimate": 45000000,
+    "bytes_estimate": 45600000000,
+    "tokens_estimate": 5300000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "One full gas day measured at 20.9 MB / 20,929 rows (2026-12-01) and about 20-22 MB on five other days 2021-2025; 2,171 days since 2021-01-01 = about 45.6 GB, and 3.42 bytes/token measured by ./ofd test on 16,000 sampled rows = 13.3B raw tokens. Two sampled consecutive days shared 99% of their first 8,000 rows (capacity rows with multi-year validity are repeated daily), so the estimate counts only about 40% of raw tokens as distinct = 5.3B. Low confidence: the 40% is extrapolated from the first 8,000 rows only.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "nhcb/entsog-py",
+      "url": "https://github.com/nhcb/entsog-py",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the ENTSOG API (MIT); confirmed endpoint names and parameters (periodType, indicator, limit=-1). Fetcher written fresh with stdlib only."
+    },
+    {
+      "name": "ENTSOG Transparency Platform API manual (v2.1)",
+      "url": "https://transparency.entsog.eu/api/archiveDirectories/8/api-manual/TP_REG715_Documentation_TP_API%20-%20v2.1.pdf",
+      "license": "ENTSOG",
+      "used": "yes",
+      "notes": "Parameter reference."
+    }
+  ],
+  "prior_art_searched": "GitHub (entsog-py, entsog scrapers), PyPI, ENTSOG API documentation.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N means the N newest gas days, capped at 8,000 rows each (full days are about 21 MB), plus the five reference tables and urgent market messages (11 MB total). Full run: one request per gas day since 2021-01-01 (about 2,170 requests, 40 s each, 45 GB), resumable; stops after 14 consecutive 404s. The API accepts indicator, operatorKey and pointDirection filters to split heavy days if timeouts occur. The platform keeps a rolling five-year window on the API (older days answer 404 with 'archived on a rolling basis; see the TP Archives in the Help section'), so history before the window must come from ENTSOG's archive downloads; run the full fetch regularly or the oldest days are lost. Heavy periods occasionally return 503 'too many exports running': re-run, it resumes."
+  },
+  "edges": [
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "note": "European electricity generation, load and prices; gas flows drive marginal power prices."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "US natural gas storage, production, trade and prices."
+    },
+    {
+      "to": "jodi-oil-gas",
+      "type": "complements",
+      "via": "country",
+      "note": "Monthly national gas production, trade and stocks from JODI."
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "note": "GB power market and gas-fired generation."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "Regulation (EC) 715/2009; Regulation (EU) 2022/1032",
+      "note": "EU law mandating gas transparency and storage filling (eur-lex governs the dataset)."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "European gas benchmark price in the Pink Sheet."
+    },
+    {
+      "to": "gie-agsi-alsi",
+      "type": "complements",
+      "via": "country / storage operator",
+      "note": "Storage inventory against pipeline flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GIE AGSI+ (gas storage) and ALSI (LNG terminals)",
+      "url": "https://agsi.gie.eu/api",
+      "why": "Daily EU gas storage and LNG send-out by facility; free API key on registration."
+    },
+    {
+      "name": "ACER REMIT public data and market monitoring reports",
+      "url": "https://www.acer.europa.eu/remit-documents",
+      "why": "Wholesale energy market monitoring; REMIT inside information."
+    },
+    {
+      "name": "EEX Transparency Platform",
+      "url": "https://www.eex-transparency.com/",
+      "why": "European power and gas fundamentals; registration for API."
+    },
+    {
+      "name": "ENTSOG TYNDP and Summer/Winter Supply Outlook datasets",
+      "url": "https://www.entsog.eu/tyndp",
+      "why": "Scenario datasets for network planning (xlsx/pdf)."
+    },
+    {
+      "name": "Gas Infrastructure Europe LNG Map and storage data",
+      "url": "https://www.gie.eu/",
+      "why": "Infrastructure maps and capacities."
+    }
+  ]
+}

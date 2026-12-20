@@ -1,0 +1,170 @@
+{
+  "id": "uk-ministerial-meetings-gifts-hospitality",
+  "name": "UK ministers' and special advisers' external meetings, gifts, hospitality and overseas travel (departmental transparency returns)",
+  "vertical": "politics-influence",
+  "publisher": "UK government departments (via GOV.UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/search/transparency-and-freedom-of-information-releases?keywords=ministerial+gifts+hospitality",
+  "description": "The UK's de facto lobbying record: every ministerial department publishes quarterly returns listing which minister, special adviser or permanent secretary met which external organisation or individual (banks, trade bodies, consultancies, media), the date and stated purpose, plus gifts, hospitality and overseas travel. About 1,870 publications from 2010 with CSV/XLSX/ODS attachments. Because the UK has only a narrow statutory lobbying register, these returns are the main way to see who lobbied the Treasury and regulators-sponsoring departments.",
+  "data_types": [
+    "ministerial meetings",
+    "gifts and hospitality",
+    "overseas travel"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "ods",
+    "json (index)"
+  ],
+  "identifiers": [
+    "minister name",
+    "organisation name (free text)",
+    "department",
+    "date"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK search/content APIs: 10 requests per second documented; throttled in the helper. Attachments come from assets.publishing.service.gov.uk.",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?q=ministerial+gifts+hospitality+travel+meetings&filter_format=transparency&filter_public_timestamp=from:{y}-01-01,to:{y}-12-31",
+      "https://www.gov.uk/api/content/{base_path}",
+      "https://assets.publishing.service.gov.uk/media/{id}/{file}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless and well structured to find, but about 1,900 publications with several attachments each, and the spreadsheets have inconsistent columns (templates changed over time, padded empty columns, xlsx/ods for older years). Parsing, not collecting, is the cost."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0 allows copying, adapting and commercial use with attribution; some embedded third-party material and personal data (names of individuals) are excluded or carry data-protection duties. GOV.UK content is under OGL unless marked otherwise."
+  },
+  "size": {
+    "records_estimate": 1871,
+    "bytes_estimate": 100000000,
+    "tokens_estimate": 8000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "About 1,871 publications. A later check fetched all attachments of 30 random publications (csv, xlsx and ods text, empty padding removed): median about 1.4k tokens, mean 2.8k excluding one 1.2M-token outlier (a 2017 publication with a very large sheet), so assume 3k to 4k typical plus tail: about 8M, up from 10M but with wide uncertainty. The newest-12 sample was dominated by two 48-attachment registers. Title regex now also matches Ministerial Transparency Return.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GOV.UK Search API documentation",
+      "url": "https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html",
+      "license": "MIT (docs repo)",
+      "used": "yes",
+      "notes": "Filters, fields, ordering and paging of search.json."
+    },
+    {
+      "name": "GOV.UK Content API (content-store)",
+      "url": "https://content-api.publishing.service.gov.uk/reference.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "/api/content/<base_path> returns the full document JSON including the body HTML."
+    }
+  ],
+  "prior_art_searched": "GitHub for ministerial meetings and hospitality scrapers; none maintained that handle the per-department templates. GOV.UK Search and Content APIs used.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = newest N publications, with all their csv/xlsx/xls/ods attachments (about 12 attachments each). Full run: year-by-year listing, about 1,900 content calls and 8,000-10,000 attachment downloads (about 2 hours). publications.jsonl is appended per run, so delete it before a clean restart; downloads are skipped when present."
+  },
+  "edges": [
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "US Lobbying Disclosure Act counterpart; the UK has no equivalent statutory register for ministerial lobbying."
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "complements",
+      "note": "Canadian lobbyist communication reports counterpart."
+    },
+    {
+      "to": "ireland-lobbying-register",
+      "type": "complements",
+      "note": "Irish lobbying register counterpart."
+    },
+    {
+      "to": "uk-hm-treasury-publications",
+      "type": "reports_on",
+      "note": "Meetings with banks and trade bodies precede HMT consultations and policy.",
+      "via": "HM Treasury ministers"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Ministerial statements and debates after the meetings.",
+      "via": "minister name"
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "complements",
+      "note": "Questions about ministerial meetings and gifts.",
+      "via": "minister name"
+    },
+    {
+      "to": "uk-electoral-commission-donations",
+      "type": "joins_on",
+      "note": "Organisations met by ministers also donate to parties.",
+      "via": "organisation or donor name"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Companies and trade bodies met map to Companies House names.",
+      "via": "organisation name"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "influences",
+      "note": "Meetings precede legislation affecting the met sector.",
+      "via": "Bills and SIs"
+    },
+    {
+      "to": "uk-acoba-business-appointment-advice",
+      "type": "complements",
+      "via": "minister / official name",
+      "note": "Revolving-door advice about the same people."
+    },
+    {
+      "to": "uk-register-of-consultant-lobbyists",
+      "type": "complements",
+      "via": "client / organisation name",
+      "note": "Statutory lobbying register counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Register of Consultant Lobbyists (ORCL)",
+      "url": "https://orcl.org.uk/",
+      "why": "Statutory but narrow lobbying register; returns Access Denied to scripted clients."
+    },
+    {
+      "name": "Registers of ministers' and Lords' interests",
+      "url": "https://www.gov.uk/government/publications/list-of-ministers-interests",
+      "why": "Financial interests of ministers."
+    },
+    {
+      "name": "Advisory Committee on Business Appointments (ACOBA) advice",
+      "url": "https://www.gov.uk/government/organisations/advisory-committee-on-business-appointments",
+      "why": "Revolving door from ministers and civil servants into finance."
+    }
+  ]
+}

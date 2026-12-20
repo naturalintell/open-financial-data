@@ -1,0 +1,161 @@
+{
+  "id": "cfpb-consumer-complaints",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "CFPB Consumer Complaint Database",
+  "publisher": "Consumer Financial Protection Bureau",
+  "homepage": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "description": "Every consumer complaint about a financial product that the CFPB has sent to companies and published since 2011, about 19.8 million rows: product and sub-product, issue, company, state and ZIP, submission channel, company response and timeliness. Covers credit reporting, debt collection, mortgages, credit cards, student loans, payday and auto lending, and is a leading indicator of misconduct at named lenders. The export no longer includes consumer narrative text.",
+  "data_types": [
+    "complaints",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "complaint id",
+    "company name",
+    "state",
+    "ZIP code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2011-12",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No documented limit on files.consumerfinance.gov. The search API (/data-research/consumer-complaints/search/api/v1/) is on a host that blocks unknown User-Agents.",
+    "endpoints": [
+      "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+      "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 378 MB zip (6.0 GB CSV) at a stable URL, refreshed nightly; no key, no pagination. The old complaints.json.zip is gone (404)."
+  },
+  "license": {
+    "name": "CC0 1.0 (as stated in the API metadata)",
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+    "redistribution": "yes",
+    "notes": "The search API's _meta block states license CC0."
+  },
+  "size": {
+    "records_estimate": 19800000,
+    "bytes_estimate": 6012857821,
+    "tokens_estimate": 1510000000,
+    "kind": "tabular",
+    "method": "Zip central directory reports complaints.csv = 6,012,857,821 bytes; API hit total = 19,800,686 records. ./ofd test measured 3.99 bytes/token on 300 rows, so 6.01 GB / 3.99 = 1.51B tokens.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cfpb/consumerfinance.gov (complaint search app)",
+      "url": "https://github.com/cfpb/consumerfinance.gov",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Source of the public search API and export pipeline."
+    },
+    {
+      "name": "CFPB open data page",
+      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Official bulk export used directly."
+    }
+  ],
+  "prior_art_searched": "CFPB developer docs, GitHub cfpb org, data.gov.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = CSV rows read from inside the zip by Range request (rows are not date-ordered). Full run downloads the 378 MB zip once; refresh nightly. Narrative text was removed from the export; the API ('has_narrative' filter) returned the same total, so narratives could not be confirmed available."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "company / lender",
+      "note": "Mortgage complaints against the same institutions."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "influences",
+      "via": "company",
+      "note": "Complaint volume feeds supervision and enforcement."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Public companies named in complaints (credit bureaus, banks, servicers); needs name matching."
+    },
+    {
+      "to": "fsa-student-aid-data",
+      "type": "complements",
+      "via": "company (loan servicers)",
+      "note": "Student loan servicer complaints (MOHELA, Nelnet) alongside the FSA portfolio."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Entity resolution of complaint targets to LEIs."
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "complements",
+      "via": "company"
+    },
+    {
+      "to": "cfpb-supervision-examination-manual",
+      "type": "complements",
+      "via": "",
+      "note": "Examination procedures for the practices complained about"
+    },
+    {
+      "to": "uk-fos-half-yearly-complaints-data",
+      "type": "complements",
+      "via": "company",
+      "note": "UK counterpart complaints statistics"
+    },
+    {
+      "to": "cfpb-credit-card-agreements",
+      "type": "complements",
+      "via": "company",
+      "note": "Issuer agreements for card complaints"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FTC Consumer Sentinel Network data books",
+      "url": "https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024",
+      "why": "Fraud, identity theft and credit-related reports (aggregate)."
+    },
+    {
+      "name": "FCA UK complaints data",
+      "url": "https://www.fca.org.uk/data/complaints-data",
+      "why": "Half-yearly firm-level complaint statistics for UK financial firms."
+    },
+    {
+      "name": "AFCA datacube (Australia)",
+      "url": "https://data.afca.org.au/",
+      "why": "Australian Financial Complaints Authority complaint statistics by firm."
+    },
+    {
+      "name": "CFPB Consumer Credit Trends",
+      "url": "https://www.consumerfinance.gov/data-research/consumer-credit-trends/",
+      "why": "Aggregate credit market trends from a credit-bureau panel."
+    }
+  ]
+}

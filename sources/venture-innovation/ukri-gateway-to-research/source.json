@@ -1,0 +1,172 @@
+{
+  "id": "ukri-gateway-to-research",
+  "name": "UKRI Gateway to Research (GtR)",
+  "vertical": "venture-innovation",
+  "publisher": "UK Research and Innovation",
+  "jurisdiction": "GB",
+  "homepage": "https://gtr.ukri.org/resources/GtR-2-API-v1.7.5.pdf",
+  "description": "The UK public research-funding record: about 159,000 projects funded by the research councils, Innovate UK and others since 2006, with abstracts, funders, amounts, lead and partner organisations, people, and outcomes including 2,000 declared university spin-out companies (with Companies House numbers), IP, further funding, products and about 1.4 million publications. It is the UK counterpart to SBIR/NSF/NIH and ties research grants to companies and later commercialisation.",
+  "data_types": [
+    "project records",
+    "funding records",
+    "outcomes (spinouts, IP, further funding)",
+    "research text",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "GtR project UUID",
+    "UKRI grant reference",
+    "organisation UUID",
+    "Companies House registration number (spinouts)",
+    "DOI (publications)",
+    "ORCID (persons)",
+    "fund UUID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; one bulk zip (about 900 MB), rebuilt by UKRI from the live data.",
+    "endpoints": [
+      "https://gtr.ukri.org/downloads/gtr-bulk.zip",
+      "https://gtr.ukri.org/downloads/gtr-sqlite.zip",
+      "https://gtr.ukri.org/api/v3/awards?query={q}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official bulk download (JSON Lines zip, about 900 MB; a SQLite build is also offered). The legacy /gtr/api/ was retired in favour of a new v3 API."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (UK)",
+    "url": "https://www.ukri.org/about-us/terms-of-use/",
+    "redistribution": "conditional",
+    "notes": "UKRI publishes GtR under the Open Government Licence; attribution required. Some abstracts are written by applicants."
+  },
+  "size": {
+    "records_estimate": 2200000,
+    "bytes_estimate": 3200000000,
+    "tokens_estimate": 975000000,
+    "kind": "mixed",
+    "method": "totalSize per resource from the API (projects 158,710; funds 158,710; organisations 97,102; persons 95,176; spinouts 2,088; IP 5,256; further funding 108,663; products 1,990; key findings 48,475; collaborations 160,306; publications 1,373,241 = 2.2M records) x mean JSON bytes per record measured on a 10-record page of each resource (projects 5.9 KB, publications 1.2 KB, key findings 2.4 KB, others 0.7-1.4 KB) = 3.2 GB, divided by 3.28 bytes/token measured by ./ofd test.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GtR API v2 documentation (UKRI)",
+      "url": "https://gtr.ukri.org/resources/api.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Endpoints, p/s paging and JSON Accept header taken from docs and confirmed live."
+    },
+    {
+      "name": "UKRI GtR bulk CSV exports and datasets on data.gov.uk",
+      "url": "https://gtr.ukri.org/resources/OData.html",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Alternative OData and CSV exports exist but API gives full outcomes."
+    }
+  ],
+  "prior_art_searched": "gtr.ukri.org resources pages, data.gov.uk, GitHub search for GtR API clients (several R and Python wrappers).",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "No limit: downloads the whole bulk zip (about 900 MB, resumable) as-is. It holds one JSONL file each for awards (projects and funding), organisations, persons and outcomes, with mapping files. Spinout registrationNumber is the Companies House number where declared."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "registrationNumber (Companies House number)",
+      "note": "Spin-out companies declared as project outcomes."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "note": "US counterpart; Innovate UK Smart grants play the SBIR role."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "complements",
+      "note": "EU framework-programme counterpart."
+    },
+    {
+      "to": "epo-open-patent-services",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "IP outcomes reference patents."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Publication outcomes resolve to OpenAlex works."
+    },
+    {
+      "to": "360giving-grants-uk",
+      "type": "complements",
+      "note": "360Giving carries other UK grant-makers; GtR covers research councils and Innovate UK."
+    },
+    {
+      "to": "uk-hmrc-venture-capital-schemes-statistics",
+      "type": "complements",
+      "note": "UK tax-advantaged venture schemes (EIS/SEIS/VCT) funding the same startup ecosystem."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Science and Technology Act and the Higher Education and Research Act establish UKRI."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Innovate UK funded projects (Gateway to Research subset and Innovate UK funding data)",
+      "url": "https://www.ukri.org/councils/innovate-uk/",
+      "why": "Startup and SME grant funding with company-level data."
+    },
+    {
+      "name": "British Business Bank data and reports (Start Up Loans, BBB venture programmes)",
+      "url": "https://www.british-business-bank.co.uk/",
+      "why": "State-backed venture and loan programmes with published annual datasets."
+    },
+    {
+      "name": "UK IPO IPSUM / Intellectual Property Office open data",
+      "url": "https://www.gov.uk/government/organisations/intellectual-property-office",
+      "why": "UK patent, trade mark and design registrations and bulk dumps."
+    },
+    {
+      "name": "HESA Higher Education Business and Community Interaction survey (spin-offs, licences)",
+      "url": "https://www.hesa.ac.uk/data-and-analysis/business-community",
+      "why": "University spin-off and IP income statistics by institution."
+    },
+    {
+      "name": "Beauhurst / Tracxn style UK startup data (commercial)",
+      "url": "https://www.beauhurst.com/",
+      "why": "Commercial equity-funding data; catalogue as blocked unless licensed."
+    },
+    {
+      "name": "Kickstarter datasets by Web Robots",
+      "url": "https://webrobots.io/kickstarter-datasets/",
+      "why": "Monthly full crawls of Kickstarter projects (rewards crowdfunding), links to the crowdfunding edge of venture."
+    },
+    {
+      "name": "GH Archive (open-source activity)",
+      "url": "https://www.gharchive.org/",
+      "why": "Hourly GitHub events since 2011, a proxy for developer traction of startups; very large."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ecb-supervisory-banking-statistics",
+  "name": "ECB Supervisory Banking Statistics (SUP)",
+  "vertical": "banking",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/SUP",
+  "description": "Quarterly prudential data on significant and less significant banks supervised by the ECB under the SSM: own funds, capital ratios, leverage, liquidity, asset quality (NPLs, stages), profitability, by country and bank group, with long-form series titles. The only public window onto SSM-wide supervisory aggregates.",
+  "data_types": [
+    "statistics",
+    "time series"
+  ],
+  "formats": [
+    "csv (SDMX csvdata)"
+  ],
+  "identifiers": [
+    "REF_AREA (country)",
+    "SDMX series key"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2015-Q2",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; large responses are slow (8-20 s per country).",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/SUP/<key>?format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API. Whole-dataflow requests time out, so the fetcher issues one request per reporting area (22 areas, read from the dataflow's own series keys); each takes 5-15 s."
+  },
+  "license": {
+    "name": "ECB reuse policy (attribution)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reproduction permitted with acknowledgement of the ECB as source."
+  },
+  "size": {
+    "records_estimate": 740000,
+    "bytes_estimate": 354000000,
+    "tokens_estimate": 121000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: the aggregate area B01 (12,008 of the 28,140 series) is 192.5 MB / 332,076 rows over the API; Austria is 7.7 MB / 19,518 rows and the other 20 member-state areas have 768 series each, so ~21 x 7.7 MB = 162 MB. Total ~354 MB, divided by 2.92 bytes/token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub/PyPI SDMX clients (sdmx1, pandaSDMX) were considered; the API is plain GETs returning CSV, so none was needed. ECB Data Portal SDMX docs (https://data.ecb.europa.eu/help/api/overview)",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = reporting areas (sample uses lastNObservations=1). Areas are discovered with detail=serieskeysonly (22 areas incl. the aggregate B01). Full run: one CSV per area with full history, ~354 MB, resumable; B01 alone is ~190 MB, so allow a long timeout."
+  },
+  "edges": [
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "via": "LEI/country",
+      "note": "EU-wide bank-level disclosure."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "REF_AREA",
+      "note": "Broader EU banking sector indicators."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Cross-border banking positions."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "REF_AREA",
+      "note": "Lending standards from the same banks."
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "influences",
+      "note": "Supervisory communication and speeches."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "note": "US holding-company analogue."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "note": "Implements SSM Regulation 1024/2013 and CRR reporting rules.",
+      "via": null
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "SDMX flow SUP",
+      "note": "One SDMX dataflow of the ECB Data Portal (skipped by default there)."
+    },
+    {
+      "to": "ecb-ssm-list-of-supervised-entities",
+      "type": "reports_on",
+      "via": "SSM significant institutions",
+      "note": "Aggregates over the supervised population."
+    },
+    {
+      "to": "ecb-banking-supervision-communications",
+      "type": "complements",
+      "via": "SSM",
+      "note": "Supervisory communications that interpret the statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB list of supervised entities",
+      "url": "https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html",
+      "why": "Entity master (LEI, country, significance) for SSM banks."
+    },
+    {
+      "name": "ECB Supervisory Newsletter and SSM publications",
+      "url": "https://www.bankingsupervision.europa.eu/press/publications/html/index.en.html",
+      "why": "Text corpus on supervisory priorities."
+    },
+    {
+      "name": "ECB MFI list (monetary financial institutions)",
+      "url": "https://www.ecb.europa.eu/stats/financial_corporations/list_of_financial_institutions/html/index.en.html",
+      "why": "Daily CSV list of EU credit institutions and MFIs with identifiers."
+    },
+    {
+      "name": "ECB BSI and MIR datasets (balance sheet items, MFI interest rates)",
+      "url": "https://data.ecb.europa.eu/data/datasets/BSI",
+      "why": "Large euro-area bank balance-sheet and lending-rate series on the same API."
+    }
+  ]
+}

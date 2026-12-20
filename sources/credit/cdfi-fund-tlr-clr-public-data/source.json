@@ -1,0 +1,142 @@
+{
+  "id": "cdfi-fund-tlr-clr-public-data",
+  "name": "US Treasury CDFI Fund public data releases (TLR, CLR and NMTC)",
+  "vertical": "credit",
+  "publisher": "US Department of the Treasury, Community Development Financial Institutions Fund",
+  "jurisdiction": "US",
+  "homepage": "https://www.cdfifund.gov/documents/data-releases",
+  "description": "Annual public releases of the CDFI Fund's compliance data: the Transaction Level Report (about 1M loans and investments per year with amount, rate, term, purpose, borrower type, minority and low-income targeting and census tract, institution masked) and the Consumer Loan Report (consumer loans aggregated to tract), for FY2003-FY2022, plus performance snapshot PDFs and the New Markets Tax Credit (NMTC) cumulative transaction file (2003-2023). It is the main open record of lending by community lenders in low-income areas.",
+  "data_types": [
+    "loan-level records",
+    "aggregate statistics",
+    "reports"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "fipscode_2010 (census tract)",
+    "org_id (masked)",
+    "trans_id"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2003",
+    "end": "FY2022 (released Dec 2024)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://www.cdfifund.gov/documents/data-releases",
+      "https://www.cdfifund.gov/system/files/2024-12/FY2022_Data_Documentation_Instruction.zip",
+      "https://www.cdfifund.gov/system/files/2026-08/NMTC_Public_Data_Release_includes_FY2003_FY_2023_Data_Final_08062026.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "28 static files on one page (about 96 MB; the TLR/CLR CSVs are inside zips that expand about 8 times). The links use unquoted HTML attributes, which the fetcher's regex accounts for."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cdfifund.gov/",
+    "redistribution": "yes",
+    "notes": "Federal data with CDFI identities masked."
+  },
+  "size": {
+    "records_estimate": 6000000,
+    "bytes_estimate": 780000000,
+    "tokens_estimate": 243000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directories read via Range: FY22 TLR 310.6 MB + CLR 30.7 MB, FY21 72.2 + 6.9, FY20 84.2 + 4.8, FY19 92.7 + 6.4, FY18 38.7 + 4.1, FY03-15 TLR about 78 MB + ILR 2.3 MB = about 730 MB of CSV; plus about 30 PDFs and 7 NMTC xlsx (about 20 MB). Measured 2.68 bytes per token on the CLR CSV (30.7 MB read) and the harness table says 2.9 for CSV, so 780 MB / 2.8 = 280M tokens, reduced to 270M. Records: about 1M TLR rows per year over the recent years plus 3.2M CLR in FY22 (CDFI Fund figures); estimate 6M. Cumulative NMTC files and restated late submissions repeat earlier years, so tokens_estimate is reduced by 10 percent to 243M and unique_fraction is 1.0 (duplication is internal).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Jaypatel1511/cdfi-data (cdfidata on PyPI)",
+      "url": "https://github.com/Jaypatel1511/cdfi-data",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "ETL for TLR/CLR/Awards; checked the file layout and release-overlap caveat; code not copied."
+    }
+  ],
+  "prior_art_searched": "CDFI Fund data release pages, GitHub (cdfi-data), PyPI.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = N smallest linked files (PDFs). Full run downloads all 28 files (96 MB); then unzip the TLR/CLR CSVs. Each annual release restates prior-year late submissions, so deduplicate by fiscal year when building a corpus."
+  },
+  "edges": [
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "small business loans",
+      "note": "Government-guaranteed small business lending versus community lender lending."
+    },
+    {
+      "to": "ssbci-transactions-dataset",
+      "type": "complements",
+      "via": "small business credit programmes",
+      "note": "State small business credit initiative transactions."
+    },
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "complements",
+      "via": "census tract",
+      "note": "CRA small business lending by tract for banks; CDFIs fill the gap."
+    },
+    {
+      "to": "occ-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CDFI investments",
+      "note": "CDFI investments earn CRA credit for banks."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract",
+      "note": "Mortgage lending by tract."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "census tract (fipscode_2010)",
+      "note": "Tract demographics for the low-income targeting."
+    },
+    {
+      "to": "kiva-loan-snapshots",
+      "type": "complements",
+      "via": "microloans",
+      "note": "International microfinance analogue."
+    },
+    {
+      "to": "ncua-call-reports",
+      "type": "complements",
+      "via": "credit union CDFIs",
+      "note": "TLR institution identities are masked, so there is no charter-number join; credit unions are one CDFI type, with balance-sheet data in the 5300 reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CDFI Fund awards database and certified CDFI list",
+      "url": "https://www.cdfifund.gov/awards",
+      "why": "Award amounts by recipient; organisation names are masked in TLR so the award list is the identity link."
+    },
+    {
+      "name": "CDFI Fund geographic reports (NMTC investments by tract)",
+      "url": "https://www.cdfifund.gov/documents/geographic-reports",
+      "why": "Tract-level investment tables."
+    }
+  ]
+}

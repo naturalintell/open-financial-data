@@ -1,0 +1,191 @@
+{
+  "id": "us-texas-puc-interchange-filings",
+  "name": "Public Utility Commission of Texas Interchange: docket filings, expert testimony and orders (1990 to date)",
+  "vertical": "regulation",
+  "publisher": "Public Utility Commission of Texas (PUCT)",
+  "jurisdiction": "US",
+  "homepage": "https://interchange.puc.texas.gov/",
+  "description": "Every public filing in the PUCT docket system, organised by Control Number (docket) and item: utility rate-case applications and the pre-filed direct and rebuttal testimony of expert witnesses (cost of capital, capital structure, rate base, depreciation, revenue requirement, rate design), cost-of-service schedules, intervenor testimony, briefs, proposals for decision and final orders, plus ERCOT market filings, transmission CCN applications and rulemakings. Verbatim regulatory evidence on how electric, water and telecom utilities are financed and priced, never assembled as a corpus.",
+  "data_types": [
+    "regulatory filings",
+    "expert testimony",
+    "commission orders",
+    "rate case exhibits"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "control number (docket)",
+    "item number",
+    "party name",
+    "utility name",
+    "filing date",
+    "document id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No robots.txt (404) and no stated limit; the fetcher keeps the helper's per-host throttle (about one request per second).",
+    "endpoints": [
+      "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber={cn}&ItemMatch=Equal&DocumentType=ALL&SortOrder=Ascending",
+      "https://interchange.puc.texas.gov/search/documents/?controlNumber={cn}&itemNumber={item}",
+      "https://interchange.puc.texas.gov/Documents/{cn}_{item}_{docid}.PDF",
+      "https://interchange.puc.texas.gov/search/exportfilings/?UtilityType=A&ControlNumber={cn}&ItemMatch=Equal&DocumentType=ALL&SortBy=ItemNumber&SortOrder=Ascending"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Server-rendered HTML, no key, no JavaScript, but it is a per-docket crawl: about 60,500 control numbers, an estimated 680,000 items each needing a document-page request, and roughly 600,000 PDF downloads, so around 1.3 million requests (two weeks at one request per second). Rated 3 for the request count, not for any barrier. Construction adds pdftotext on the PDFs (scanned TIF attachments and ZIPs are skipped)."
+  },
+  "license": {
+    "name": "Texas public information (no licence statement on the site)",
+    "url": "https://www.puc.texas.gov/agency/about/policies/Default.aspx",
+    "redistribution": "unknown",
+    "notes": "Filings are public records of a state agency; the site policy page states no reuse terms. Filings by private parties may carry their own copyright, and some filings are marked confidential or highly sensitive and appear only as placeholder pages. Not read as public domain."
+  },
+  "size": {
+    "records_estimate": 678000,
+    "bytes_estimate": 1300000000000,
+    "tokens_estimate": 470000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count x measured mean, both from random samples. (1) Items: 245 control numbers drawn at random from 1..60,500 (200 uniform, 45 from 10,000+); 202 non-empty; mean 11.2 items per control number (maximum 947, docket 53601) x about 60,500 control numbers = about 678,000 items. Scanning stops near control number 60,500 (60,000 holds a July 2026 filing; 61,000 is empty). (2) Text: 180 items drawn at random from the sampled dockets, every PDF downloaded and run through pdftotext -layout, tokens.estimate_text: mean 2,883 tokens per item (standard error 795, heavy tail up to 120,000), 0.89 PDFs per item, 13 of 98 PDFs scanned with no text layer. Whole corpus 678,000 x 2,883 = about 1.95B tokens. (3) Finance share: general utility regulation (transmission line siting, ERCOT protocol revisions, telecom registrations) is not finance, so only documents with a finance-lexicon density of at least 0.4% of words (rate of return, cost of capital, capital structure, rate base, revenue requirement, depreciation, debt, equity, bond, dividend, securitization and similar, 22 terms) are counted: 24% of sampled tokens -> 0.24 x 1.95B = about 470M tokens. ZIP, DOC, XLS and TIF attachments (about 40% of files by count) are excluded from the count.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PUCT Interchange 'Export to Excel' per docket",
+      "url": "https://interchange.puc.texas.gov/search/exportfilings/",
+      "license": "none stated (state public records)",
+      "used": "consulted",
+      "notes": "The same item list as an .xlsx per control number; the HTML list is used instead because it needs no zip parser."
+    },
+    {
+      "name": "Pile of Law (Henderson et al., NeurIPS 2022)",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "license": "CC BY-NC-SA 4.0",
+      "used": "consulted",
+      "notes": "Built a 256 GB legal and administrative corpus by scraping agency document registers; confirms that docket-by-docket crawls of regulators are an accepted construction route. Contains no state utility commission dockets."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for PUCT/Interchange scrapers (only small per-docket scripts, none maintained), the PUCT open-records page, Pile of Law and FERC eLibrary tooling.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "Sample mode (limit=12): 12 PDFs, at most 2 per docket, taken from the first ten sample dockets in order (Oncor 2022 rate case 53601 first); PDFs over 1.5 MB are skipped in sample mode only. Whole control-number range 1 to about 60,500 (stops after 600 consecutive empty numbers above 55,000). Resumable: done.txt lists finished dockets. Needs poppler's pdftotext on PATH for the .txt companions; without it only the PDFs and filings.jsonl are written. About 1.3 TB of PDFs; consider fetching only items whose description contains TESTIMONY, DIRECT, REBUTTAL or ORDER (filings.jsonl lets you select before downloading)."
+  },
+  "edges": [
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "complements",
+      "via": "utility names, rate-case and transmission topics",
+      "note": "Federal counterpart: FERC dockets with wholesale and transmission rate testimony."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "reports_on",
+      "via": "ERCOT revision requests and market rules in PRJ dockets",
+      "note": "PUCT orders approve ERCOT rule changes whose operating data is in ERCOT public reports."
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "complements",
+      "via": "utility name, EIA utility id",
+      "note": "Utility financials and sales that rate cases reason about."
+    },
+    {
+      "to": "ferc-forms",
+      "type": "complements",
+      "via": "utility name, FERC Form 1 line items cited as exhibits",
+      "note": "Rate-case schedules reproduce FERC Form 1 data."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "utility holding-company name (Oncor/Sempra, CenterPoint, AEP, Entergy, NRG) to CIK",
+      "note": "Same companies' 10-K risk and financing discussion versus the regulatory evidence."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "state of Texas electricity series",
+      "note": "Prices and generation that dockets set or react to."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "topic: regulatory comment and testimony records",
+      "note": "Federal rulemaking record; PUCT holds the state utility equivalent."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "party names to LEI legal names",
+      "note": "Resolve utility and intervenor party names to legal entities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Pennsylvania PUC docket pages (puc.pa.gov/docket/R-YYYY-NNNNNNN)",
+      "url": "https://www.puc.pa.gov/docket/R-2024-3046523",
+      "why": "Docket pages list every filing with /pcdocs/<id>.pdf links, no JavaScript. Docket numbers are not sequential, so enumeration needs the docket search or Wayback."
+    },
+    {
+      "name": "Kentucky PSC case filings",
+      "url": "https://psc.ky.gov/Case/ViewCaseFilings/2023-00001",
+      "why": "Case pages with PDF filings, sequential case numbers by year; reachable, not tested."
+    },
+    {
+      "name": "California CPUC proceedings documents",
+      "url": "https://docs.cpuc.ca.gov/",
+      "why": "Largest state utility record (testimony, decisions); search form driven, not tested."
+    },
+    {
+      "name": "NY DPS Matter Management",
+      "url": "https://documents.dps.ny.gov/public/MatterManagement/",
+      "why": "Case files of the NY PSC; returned 503 on test day."
+    },
+    {
+      "name": "Ontario Energy Board RDS",
+      "url": "https://www.rds.oeb.ca/",
+      "why": "Canadian rate-case evidence, interrogatories and decisions."
+    },
+    {
+      "name": "Australian Energy Regulator determinations and submissions",
+      "url": "https://www.aer.gov.au/",
+      "why": "Rate-of-return and revenue proposals with expert reports; blocked to non-browser clients on test day."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Rate-case and docket PDFs on PUC Interchange are turned into text by pdftotext, after the docket and item listings are enumerated from the site's HTML.",
+    "inputs": [
+      "filings.jsonl: one line per docket item with filing date, party, item type and description (from the filings listing pages)",
+      "pdf/<control number>/<cn>_<item>_<docid>.PDF: every PDF attachment of every item"
+    ],
+    "steps": [
+      "./ofd fetch us-texas-puc-interchange-filings   (full run; resumable via done.txt)",
+      "for f in pdf/*/*.PDF; do pdftotext -layout \"$f\" \"${f%.PDF}.txt\"; done   (fetch.py already does this when pdftotext is on PATH)",
+      "drop .txt files under 200 characters (scanned images, confidential placeholders); optionally OCR those PDFs with ocrmypdf --skip-text",
+      "join each text to its filings.jsonl row on (cn, item) to keep party, date and filing type"
+    ],
+    "tools": [
+      "pdftotext (poppler, GPL-2.0, used as an external binary, not copied)",
+      "ocrmypdf (MPL-2.0) for the scanned remainder, optional"
+    ],
+    "compute": "CPU only: about 600,000 PDFs averaging 2 MB (1.3 TB raw), pdftotext about 0.2 s per file -> roughly 35 CPU-hours; the download time (about two weeks at one request per second, faster with polite parallelism) dominates."
+  }
+}

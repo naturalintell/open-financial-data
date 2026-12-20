@@ -1,0 +1,148 @@
+{
+  "id": "tdnet-japan-timely-disclosure",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Contact: prior permission from JPX or a paid TDnet data contract (the TDnet API and historical archive); EDINET (japan-edinet) covers statutory filings meanwhile."
+    ]
+  },
+  "leads": [
+    {
+      "name": "JPX Historical TDnet data (paid)",
+      "url": "https://www.jpx.co.jp/english/markets/paid-info-equities/",
+      "why": "Complete archive since 2008 if a licence is purchased."
+    },
+    {
+      "name": "JPX listed issuers list (data_j.xls)",
+      "url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/01.html",
+      "why": "Code to sector and segment mapping; free Excel."
+    },
+    {
+      "name": "JPX Corporate Governance report search",
+      "url": "https://www2.jpx.co.jp/tseHpFront/CGKSearch.do",
+      "why": "Governance reports for all listed firms."
+    },
+    {
+      "name": "JPX short-selling and margin statistics",
+      "url": "https://www.jpx.co.jp/english/markets/statistics-equities/",
+      "why": "Market data tied to disclosure events."
+    }
+  ],
+  "name": "JPX TDnet: timely disclosure of Tokyo Stock Exchange listed companies",
+  "publisher": "Japan Exchange Group / Tokyo Stock Exchange",
+  "jurisdiction": "JP",
+  "homepage": "https://www.release.tdnet.info/inbs/I_main_00.html",
+  "description": "Every timely disclosure notice from companies listed on the Tokyo Stock Exchange and other Japanese exchanges: earnings summaries (kessan tanshin), dividend and buyback decisions, M&A, offerings, forecast revisions, delisting warnings, each as a PDF, with an XBRL package for earnings summaries. Only about 31 days are kept online, so history must be accumulated by scheduled runs. Complements EDINET, which carries the statutory reports.",
+  "data_types": [
+    "announcements",
+    "earnings releases",
+    "XBRL financial statements",
+    "document index"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "xbrl",
+    "zip"
+  ],
+  "identifiers": [
+    "TSE securities code (4-5 char)",
+    "company name",
+    "PDF file id"
+  ],
+  "update_frequency": "continuous (intraday on business days)",
+  "coverage": {
+    "start": "rolling last ~31 days",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to ~5 req/s.",
+    "endpoints": [
+      "https://www.release.tdnet.info/inbs/I_list_{001..N}_{YYYYMMDD}.html",
+      "https://www.release.tdnet.info/inbs/{pdf or xbrl zip name}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Blocked by the publisher's terms, not by technical effort. JPX Terms of Use state that collection of data or secondary use of information from the website for commercial purposes is strictly prohibited without JPX's prior permission or a paid contract, and ask users to refrain from automatic information retrieval; TDnet history is a paid JPX product."
+  },
+  "license": {
+    "name": "JPX website terms of use (JPX compilation copyright; issuer documents are issuer copyright)",
+    "url": "https://www.jpx.co.jp/english/term-of-use/index.html",
+    "redistribution": "no",
+    "notes": "Per the JPX terms (checked 2026-12 via search excerpts, page not read in full): the site is a copyrighted compilation, modification needs permission, and collecting data for commercial purposes needs JPX permission or a paid contract. Historical TDnet data and the TDnet API are paid JPX products. Research use only until JPX confirms."
+  },
+  "size": {
+    "records_estimate": 6300,
+    "bytes_estimate": 900000000,
+    "tokens_estimate": 20000000,
+    "kind": "text",
+    "method": "Live count of list rows over the last 31 online days = ~6,300 disclosures (Nov 2026 incl. earnings season); 3 sampled PDFs gave 1.3-8.4 KB of Japanese text each (about 0.5k-3k tokens at 2.6 bytes/token, mean ~3k) => ~20M tokens for the retained window. Growth ~70-80k disclosures/year (~0.2B tokens/yr) if the job runs continuously.",
+    "confidence": "low",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "JPX TDnet official viewer",
+      "url": "https://www.release.tdnet.info/inbs/I_main_00.html",
+      "license": "JPX terms",
+      "used": "yes",
+      "notes": "The URL pattern of the list pages is the public interface."
+    },
+    {
+      "name": "GitHub search: tdnet scraper",
+      "url": "https://github.com/search?q=tdnet+scraper&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Several unofficial scrapers exist; none clearly licensed, so a small HTML parser was written for the public list pages."
+    }
+  ],
+  "fetch": {
+    "full_fetch_notes": "No fetcher kept (audit): the publisher's terms forbid automated collection. prior permission from JPX or a paid TDnet data contract (the TDnet API and historical archive); EDINET (japan-edinet) covers statutory filings meanwhile.",
+    "declared": "blocked",
+    "blocked_reason": "JPX Terms of Use state that collection of data or secondary use of information from the website for commercial purposes is strictly prohibited without JPX's prior permission or a paid contract, and ask users to refrain from automatic information retrieval; TDnet history is a paid JPX product. Human route: prior permission from JPX or a paid TDnet data contract (the TDnet API and historical archive); EDINET (japan-edinet) covers statutory filings meanwhile."
+  },
+  "edges": [
+    {
+      "to": "japan-edinet",
+      "type": "complements",
+      "via": "securities code / EDINET code",
+      "note": "Statutory reports for the same issuers."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "",
+      "note": "Regional exchange disclosure feed."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "",
+      "note": "US analogue: event-driven current reports."
+    },
+    {
+      "to": "boj-documents",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "BoJ decisions move dividends/buyback announcements and forecasts."
+    },
+    {
+      "to": "japan-e-stat",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "Macro statistics referenced in forecasts."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "securities code",
+      "note": "Wikidata carries TSE codes."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

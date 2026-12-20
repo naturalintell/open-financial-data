@@ -1,0 +1,174 @@
+{
+  "id": "ny-workers-compensation-claims",
+  "name": "New York Workers' Compensation Board assembled claims (2000-present)",
+  "vertical": "insurance",
+  "publisher": "New York State Workers' Compensation Board",
+  "jurisdiction": "US",
+  "homepage": "https://data.ny.gov/Government-Finance/Assembled-Workers-Compensation-Claims-Beginning-200/jshw-gkgu",
+  "description": "One row per assembled New York workers' compensation claim since 2000: 5.66 million claims with accident and assembly dates, injury type and body part (OIICS codes), industry, carrier name and type (private, state fund, self-insured public), claim type and status, hearings held, attorney representation, average weekly wage, age, gender, county and ZIP. It is the largest open claim-level workers' compensation dataset and links carriers and industries to injury severity and dispute rates.",
+  "data_types": [
+    "insurance claims",
+    "workers compensation",
+    "injury statistics"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "claim identifier",
+    "carrier name",
+    "county",
+    "ZIP",
+    "industry code (NAICS)",
+    "OIICS codes"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA API without an app token is throttled per IP; the shared fetcher spacing and 50,000-row pages keep within it. A free app token raises limits but is not needed.",
+    "endpoints": [
+      "https://data.ny.gov/resource/jshw-gkgu.csv?$limit=50000&$offset={n}&$order=:id",
+      "https://data.ny.gov/resource/jshw-gkgu.json?$select=count(*)",
+      "https://data.ny.gov/api/views/jshw-gkgu/rows.csv?accessType=DOWNLOAD"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata paging, 114 requests of 50,000 rows; each page takes tens of seconds server-side, so the full pull is a few hours. A rows.csv export link also exists."
+  },
+  "license": {
+    "name": "No licence stated on dataset (attribution: New York State Workers' Compensation Board)",
+    "url": "https://data.ny.gov/",
+    "redistribution": "unknown",
+    "notes": "data.ny.gov metadata shows no licence id; attribution field names the NYS Workers' Compensation Board. No usable terms-of-use page was found at the URLs tried (several 404). Claimants are not named. Treat as open government data but confirm before redistributing."
+  },
+  "size": {
+    "records_estimate": 5655563,
+    "bytes_estimate": 2770000000,
+    "tokens_estimate": 1100000000,
+    "kind": "tabular",
+    "method": "SODA count(*) returns 5,655,563 rows. First 20,000 rows measured by ./ofd test: 9,815,209 bytes (490 bytes per row) and 2.51 bytes per token. 5,655,563 x 490 = 2.77 GB / 2.51 = 1.10B tokens. Later rows may be wider or narrower than the earliest 2000-era rows. AUDIT re-sample: 1,000 rows at each of 11 offsets spread over 0-5.65M by :id gave 489 bytes per row (470-506) and 2.52 bytes per token (2.51-2.54), so the early-row measurement holds: 1.10B tokens confirmed.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "public",
+      "used": "yes",
+      "notes": "$limit/$offset/$order paging pattern and count(*) aggregation."
+    },
+    {
+      "name": "NYS WCB data page",
+      "url": "https://www.wcb.ny.gov/content/main/Research/research.jsp",
+      "license": "NY open data",
+      "used": "consulted",
+      "notes": "Board research pages that describe the claim fields."
+    }
+  ],
+  "prior_art_searched": "GitHub for NY WCB claims scrapers (none relevant), Socrata documentation, data.ny.gov catalogue.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit counts rows. Full run is 114 CSV pages of 50,000 rows ordered by :id, about 2.8 GB, resumable (existing pages skipped). Rows appended after the first run shift nothing because order is by the stable :id, but refreshes need the last page re-fetched."
+  },
+  "edges": [
+    {
+      "to": "bls-qcew",
+      "type": "joins_on",
+      "via": "NAICS industry code, county",
+      "note": "Employment and wages by industry and county to turn claims into incidence rates."
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "via": "industry, establishment",
+      "note": "Workplace inspections and violations behind the injuries."
+    },
+    {
+      "to": "naic-data",
+      "type": "joins_on",
+      "via": "carrier name",
+      "note": "Carrier financials and workers' compensation market share for the insurers named here."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "county, ZIP",
+      "note": "Worker demographics and wage context."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "industry",
+      "note": "Industry activity versus claim counts."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "complements",
+      "via": "employer",
+      "note": "Employer benefit plans alongside workers' compensation exposure."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "claim disputes",
+      "note": "Court decisions on compensation cases."
+    },
+    {
+      "to": "ny-dfs-insurance-premiums-and-complaints",
+      "type": "complements",
+      "via": "New York, year",
+      "note": "Workers compensation claims versus premiums written by line in New York."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NY DFS insurance datasets on data.ny.gov (premiums written, complaint rankings)",
+      "url": "https://data.ny.gov/browse?q=insurance&sortBy=relevance&datatypes=dataset",
+      "why": "Auto complaint rankings (2,589 rows), property, title and health premiums written, life insurance in force: state regulator series on the same Socrata API."
+    },
+    {
+      "name": "NYSWCB claim details datasets",
+      "url": "https://data.ny.gov/browse?q=workers%20compensation",
+      "why": "Related WCB datasets including multiple body part claims and permanency awards."
+    },
+    {
+      "name": "California DWC and WCIRB workers' compensation data",
+      "url": "https://www.dir.ca.gov/dwc/DWCPropRegs/DWC-Data.htm",
+      "why": "Largest state; claim-level files and statistical reports."
+    },
+    {
+      "name": "Texas Department of Insurance data portal",
+      "url": "https://data.texas.gov/",
+      "why": "Socrata datasets on Texas insurers, complaints and workers' compensation."
+    },
+    {
+      "name": "Washington L&I workers' compensation claims data",
+      "url": "https://lni.wa.gov/data-research/",
+      "why": "State-fund claim and employer data."
+    },
+    {
+      "name": "NCCI workers compensation statistics (State of the Line)",
+      "url": "https://www.ncci.com/",
+      "why": "National reports (many public PDFs); data licensed."
+    },
+    {
+      "name": "BLS Survey of Occupational Injuries and Illnesses",
+      "url": "https://www.bls.gov/iif/",
+      "why": "National injury statistics to benchmark state claims."
+    }
+  ]
+}

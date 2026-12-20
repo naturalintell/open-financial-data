@@ -1,0 +1,139 @@
+{
+  "id": "oapen-library-books",
+  "name": "OAPEN Library: open-access academic books and chapters (full text), economics, finance, business and law share",
+  "vertical": "research-text",
+  "publisher": "OAPEN Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://library.oapen.org",
+  "description": "DSpace repository of ~59,700 peer-reviewed open-access books and chapters with PDFs and server-side text extractions (.pdf.txt). Thema subject codes make the economics, finance, business and management (K) and law (L) part selectable; one record is a book or chapter with title, abstract, ISBN/DOI, licence and bitstream links.",
+  "data_types": [
+    "book full text",
+    "book metadata",
+    "abstracts"
+  ],
+  "formats": [
+    "xml (OAI-PMH xoai)",
+    "txt",
+    "pdf"
+  ],
+  "identifiers": [
+    "handle",
+    "DOI",
+    "ISBN",
+    "Thema code",
+    "DOAB id"
+  ],
+  "update_frequency": "continuous (new titles weekly)",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "OAI-PMH fine at ~1 request per 1.5 s; bitstream downloads answer 429 to bursts and to HTTP Range requests, and can take 10-15 s per file.",
+    "endpoints": [
+      "https://library.oapen.org/oai/request?verb=ListRecords&metadataPrefix=xoai",
+      "https://library.oapen.org/bitstream/20.500.12657/{id}/{seq}/{file}.pdf.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open OAI-PMH, but one slow request per book and 429s on bursts; no key. Text extractions exist so no PDF parsing for most records."
+  },
+  "license": {
+    "name": "Mostly CC BY, CC BY-SA, CC BY-NC(-ND); per-record licence in oaire:licenseCondition",
+    "url": "https://library.oapen.org/page/oapen-open-access-policy",
+    "redistribution": "conditional",
+    "notes": "Attribution; NC/ND variants restrict commercial reuse and derivatives; filter on licence before building a commercial corpus."
+  },
+  "size": {
+    "records_estimate": 7200,
+    "bytes_estimate": 1500000000,
+    "tokens_estimate": 200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "common-pile-books-scholarly"
+    ],
+    "method": "OAI completeListSize 59,751 records. Thema code share measured on the first 600 records: K (economics, finance, business, management) 6.3% plus L (law) 5.5%. Audit: law counts only where it is financial, so K in full plus about 10% of L (commercial and corporate law) = 6.85% of the library. Mean text extraction measured on two samples (13.6 KB chapter, 465 KB book); assumed 40% books x 450 KB + 60% chapters x 40 KB = ~12 GB for the whole library; 6.85% share = 0.82 GB at 4.2 bytes/token = 0.20B tokens (earlier 0.35B counted all of L). The mean rests on two samples, hence low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Sickle (OAI-PMH client)",
+      "url": "https://github.com/mloesch/sickle",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Resumption-token loop re-implemented with http helpers."
+    },
+    {
+      "name": "oai-pmh protocol spec",
+      "url": "https://www.openarchives.org/OAI/openarchivesprotocol.html",
+      "license": "open standard",
+      "used": "consulted",
+      "notes": "verb=ListRecords with resumptionToken."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit meaning: records harvested; 100 = one OAI page, plus 3 text files. Whole OAI harvest is 600 pages (~1 GB xml). Full text is downloaded only for Thema K and L records by default (OFD_FULLTEXT_FILTER=. for all). ~7k files at ~5 s each is ~10 hours."
+  },
+  "edges": [
+    {
+      "to": "doab-books-directory",
+      "type": "complements",
+      "via": "handle / ISBN / DOI",
+      "note": "DOAB indexes the same OAPEN titles plus ~70k other publishers' books."
+    },
+    {
+      "to": "common-pile-books-scholarly",
+      "type": "derived_from",
+      "via": "book_id / URL",
+      "note": "Common Pile's DOAB component is OAPEN and publisher PDFs converted to text; this source is the primary."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex lists the books and chapters with topics and citations."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Crossref holds DOI metadata for the same books and chapters."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI / handle",
+      "note": "CORE aggregates OAPEN full texts."
+    },
+    {
+      "to": "openstax-textbooks",
+      "type": "complements",
+      "via": "subject",
+      "note": "Open textbooks versus open research monographs in the same subjects."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OAPEN Library REST (/rest) bitstream and Thema browsing",
+      "url": "https://library.oapen.org/rest",
+      "why": "Alternative to OAI for bitstream metadata"
+    },
+    {
+      "name": "Open Research Library (ORL)",
+      "url": "https://openresearchlibrary.org",
+      "why": "Aggregates open-access books from many publishers with usage data"
+    }
+  ]
+}

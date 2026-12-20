@@ -1,0 +1,174 @@
+{
+  "id": "cdp-open-data-portal",
+  "name": "CDP open data portal (data.cdp.net): city, state and region climate disclosures, plus historic corporate water, forests and climate tables",
+  "vertical": "esg-climate",
+  "publisher": "CDP (formerly Carbon Disclosure Project)",
+  "jurisdiction": "Global",
+  "homepage": "https://data.cdp.net/",
+  "description": "CDP's public Socrata portal: 292 tabular datasets and 48 uploaded workbooks of questionnaire responses by cities, states and regions (greenhouse gas inventories, targets, climate hazards, adaptation actions, projects, A-list scores, Covenant of Mayors and GCoM data, 2011 to 2026), plus older corporate summaries on water, forests and climate (2011-2016) and company scores. Subnational disclosures bear on municipal and sub-sovereign credit and infrastructure risk; the corporate questionnaires CDP scores today are licensed on cdp.net, not published here.",
+  "data_types": [
+    "subnational climate disclosures",
+    "emissions inventories",
+    "climate hazards and adaptation",
+    "targets and projects",
+    "historic corporate disclosure summaries"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "CDP account number",
+    "city / state name",
+    "country",
+    "GCoM id",
+    "company name (historic corporate tables)"
+  ],
+  "update_frequency": "annual (2026 cycle published late 2026)",
+  "coverage": {
+    "start": "2011",
+    "end": "2026"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata public access; no key needed for downloads. Be polite (a few requests per second).",
+    "endpoints": [
+      "https://data.cdp.net/api/views.json?limit=200&page={n}",
+      "https://data.cdp.net/resource/{id}.csv?$limit=50000&$offset={n}&$order=:id",
+      "https://data.cdp.net/api/views/{id}/files/{blobId}?download=true"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata catalogue and download URLs; 340 downloads, about 3 GB, with the large workbooks needing a spreadsheet parser later."
+  },
+  "license": {
+    "name": "CDP open data terms (see portal)",
+    "url": "https://data.cdp.net/",
+    "redistribution": "unknown",
+    "notes": "The portal states no machine-readable licence (licenseId empty on every view). Data were published by CDP and the reporting governments for public use; read the portal terms of use before redistributing."
+  },
+  "size": {
+    "records_estimate": 9000000,
+    "bytes_estimate": 3100000000,
+    "tokens_estimate": 770000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from Socrata count(*) for 97 of 292 tabular datasets = 3.95M rows, extrapolated to about 9M rows x 283 bytes per row measured on a sample = 2.5 GB; / 3.97 bytes per token (./ofd test) = 640M tokens. Plus 48 uploaded xlsx workbooks totalling 632 MB (blobFileSize), assumed 2.5 characters of cell text per xlsx byte / 3.5 = 450M tokens. Workbooks and tabular datasets partly repeat the same responses, so true distinct content is perhaps 70% of the figure (intra-source repetition cannot be expressed in unique_fraction). Audit: tokens_estimate cut from 1,100M to 770M (70%) to apply an earlier review note that the workbooks and tabular datasets repeat the same responses; unique_fraction is for overlap with other sources, so the intra-source repetition belongs in the token count. Not re-measured.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CDP open data portal (Socrata)",
+      "url": "https://data.cdp.net/",
+      "license": "unknown",
+      "used": "yes",
+      "notes": "Socrata views.json catalogue and rows.csv export URLs."
+    },
+    {
+      "name": "CDP Cities, States and Regions open data announcements",
+      "url": "https://www.cdp.net/en/data",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Describes what is public versus licensed."
+    }
+  ],
+  "prior_art_searched": "CDP data pages, Socrata API docs, GitHub search for data.cdp.net scrapers.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows of one tabular dataset (the 2014 company water dataset) plus the smallest workbook whole. Full run: catalogue (538 views), 292 tabular CSV exports and 48 workbooks (up to 76 MB each), resumable per file. CDP corporate questionnaire responses and scores for current years are not on this portal (paid/licensed or request via cdp.net)."
+  },
+  "edges": [
+    {
+      "to": "sbti-targets",
+      "type": "complements",
+      "note": "SBTi corporate targets; CDP is the main disclosure channel that the targets feed (corporate side is licensed, not here).",
+      "via": "company name / ISIN"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "US city inventories against facility emissions within the same area.",
+      "via": "city / county"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Climate TRACE city-level and asset emissions versus self-reported city inventories.",
+      "via": "country, city"
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "note": "Self-reported hazards versus modelled risk.",
+      "via": "US city / county"
+    },
+    {
+      "to": "climate-policy-radar-navigator",
+      "type": "complements",
+      "note": "National policy context for subnational action.",
+      "via": "country"
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "joins_on",
+      "note": "Match US cities to FIPS and coordinates.",
+      "via": "place name, state"
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "note": "Municipal finances against climate hazards and adaptation spend.",
+      "via": "city / state"
+    },
+    {
+      "to": "efrag-esrs-xbrl-taxonomy",
+      "type": "complements",
+      "note": "ESRS climate disclosure requirements parallel CDP questions.",
+      "via": "concept"
+    },
+    {
+      "to": "ifrs-sustainability-disclosure-taxonomy",
+      "type": "complements",
+      "note": "IFRS S2 aligns with CDP's questionnaire structure.",
+      "via": "concept"
+    },
+    {
+      "to": "wqp-water-quality-portal",
+      "type": "complements",
+      "note": "City water security risks versus measured water quality.",
+      "via": "city"
+    },
+    {
+      "to": "au-cer-nger-corporate-emissions",
+      "type": "complements",
+      "via": "company, reporting year",
+      "note": "Corporate emissions disclosed to CDP versus the Australian NGER statutory reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CDP corporate questionnaire data and scores (licensed)",
+      "url": "https://www.cdp.net/en/data",
+      "why": "Company climate, water and forests responses and scores for thousands of listed firms; licence or request required."
+    },
+    {
+      "name": "CDP Climate Change A List",
+      "url": "https://www.cdp.net/en/companies/companies-scores",
+      "why": "Annual list of top-scoring companies, published as a web table and PDF."
+    },
+    {
+      "name": "Global Covenant of Mayors data",
+      "url": "https://www.globalcovenantofmayors.org/our-cities/",
+      "why": "City commitments and emissions inventories."
+    }
+  ]
+}

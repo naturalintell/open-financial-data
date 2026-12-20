@@ -1,0 +1,172 @@
+{
+  "id": "swiss-entscheidsuche-court-decisions",
+  "name": "Switzerland: entscheidsuche.ch court and tribunal decisions (federal and cantonal)",
+  "vertical": "enforcement-legal",
+  "publisher": "entscheidsuche.ch (independent open legal data project; decisions from Swiss federal and cantonal courts)",
+  "jurisdiction": "CH",
+  "homepage": "https://entscheidsuche.ch/",
+  "description": "An open web directory of about 1.34 million Swiss court and tribunal decisions in German, French and Italian: Federal Supreme Court (228,538 decisions incl. leading cases BGE), Federal Administrative Court (appeals from federal regulators and agencies), Federal Criminal Court, Federal Patent Court, the Competition Commission (WEKO), and some 40 cantonal courts and tax appeal commissions (Zurich, Geneva, Bern, Vaud, Ticino and more). Each decision has a JSON metadata file (court, date, case numbers, language) and the text as HTML or PDF. The largest open case-law corpus of a major financial centre.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "json"
+  ],
+  "identifiers": [
+    "case number (Num)",
+    "court signature (Signatur, e.g. CH_BGer_001)",
+    "decision date",
+    "spider/court code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990s-2000s (varies by court; leading cases BGE older)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None stated. Open nginx directory listings and sitemaps; keep to a few requests per second.",
+    "endpoints": [
+      "https://entscheidsuche.ch/docs/Sitemaps/{SPIDER}_{n}.xml",
+      "https://entscheidsuche.ch/docs/{SPIDER}/{id}.json",
+      "https://entscheidsuche.ch/docs/{SPIDER}/{id}.html",
+      "https://entscheidsuche.ch/docs/{SPIDER}/{id}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Everything is a static file behind sitemaps, but there are about 2.8 million files (1.34M JSON plus 0.77M HTML and 0.69M PDF), roughly 198 GB, and PDF text extraction is needed for about half the courts. Some cantonal PDFs look like scans (ZH_Obergericht averages 770 KB per decision), which would need OCR."
+  },
+  "license": {
+    "name": "Not stated by the project; Swiss court decisions are public (no copyright under Swiss law, URG art. 5)",
+    "url": "https://entscheidsuche.ch/",
+    "redistribution": "unknown",
+    "notes": "The site states no data licence. Third-party tooling says decisions are public domain under Swiss law and asks users to credit entscheidsuche.ch and be kind to the server. A Blockliste.json at /docs/ lists decisions withdrawn from publication; honour it."
+  },
+  "size": {
+    "records_estimate": 1340858,
+    "bytes_estimate": 197600000000,
+    "tokens_estimate": 1440000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). Whole corpus: 1,340,858 decisions (sitemaps/listings). 201 decisions sampled across sitemaps weighted by size (federal, cantonal, DE/FR/IT; HTML read as visible text, PDFs through pdftotext): mean 22.5K characters, so ~30B characters, ~7.2B tokens at 4.2 chars/token (earlier 6.5B). General courts (social insurance, criminal, administrative, civil), so only the finance share counts: per-language vocabulary (tax, bank, loan, mortgage, bankruptcy and debt enforcement, shareholder, commercial register, securities, FINMA, customs; >= 6 hits per 10k chars) = 20% of characters (cantonal tax appeal courts and Zivil/Obergericht chambers high, social insurance and administrative low). tokens_estimate = 20% x 7.2B = ~1.44B. Non-English tokenises worse, so +/-30%.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "rnckp/entscheidsuche-client (Python client)",
+      "url": "https://github.com/rnckp/entscheidsuche-client",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents the JSON metadata fields and the search API; the client does not cover the licence of the data."
+    },
+    {
+      "name": "entscheidsuche/scraper and Neue Scraper (project GitHub)",
+      "url": "https://github.com/entscheidsuche/scraper",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Spiders that fill the directory; shows spider names."
+    },
+    {
+      "name": "rnckp/awesome-open-legal-switzerland",
+      "url": "https://github.com/rnckp/awesome-open-legal-switzerland",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Index of Swiss open legal data incl. Zenodo dumps."
+    }
+  ],
+  "prior_art_searched": "GitHub (entscheidsuche, swiss caselaw), Hugging Face (liechticonsulting/entscheidsuche.ch), Zenodo.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts decisions (json + text file each), CH_BVGer first, then CH_WEKO, then CH_BGer, then the rest in alphabetical order. Full run reads the Sitemaps index (sitemaps split at 50,000 URLs) and downloads each decision's json and html/pdf; resumable by file. Consider limiting to CH_* federal spiders (about 330k decisions, 8 GB of HTML mostly) first."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU law cited by Swiss courts and the Bilaterals acquis.",
+      "via": "ECLI / treaty citations"
+    },
+    {
+      "to": "snb-data-portal",
+      "type": "complements",
+      "note": "Swiss National Bank data; court decisions on banking law and monetary matters."
+    },
+    {
+      "to": "switzerland-ser-management-transactions",
+      "type": "reports_on",
+      "note": "Disputes involving SIX-listed issuers.",
+      "via": "issuer name"
+    },
+    {
+      "to": "switzerland-ser-significant-shareholders",
+      "type": "reports_on",
+      "note": "Disclosure-of-holdings disputes.",
+      "via": "issuer name"
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "note": "French case law; Swiss French-language decisions."
+    },
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "note": "German tax court decisions versus Swiss cantonal tax appeal decisions."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "note": "Dutch case law."
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "UK judgments."
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "complements",
+      "note": "Supervisory sanctions; FINMA appeals reach the Federal Administrative Court."
+    },
+    {
+      "to": "wto-dispute-settlement-cases",
+      "type": "complements",
+      "note": "Competition (WEKO) and trade disputes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINMA enforcement rulings and Aufsichtsrecht publications",
+      "url": "https://www.finma.ch/en/enforcement/",
+      "why": "Swiss financial regulator's published decisions; supervisory side of the chain."
+    },
+    {
+      "name": "Fedlex (Swiss federal law, SPARQL and ELI)",
+      "url": "https://www.fedlex.admin.ch/",
+      "why": "Official federal legislation with a SPARQL endpoint; the law behind these decisions."
+    },
+    {
+      "name": "Swiss Court Dump on Zenodo (CC BY)",
+      "url": "https://zenodo.org/records/14867950",
+      "why": "Pre-packaged snapshot of Swiss decisions cited by third-party tooling."
+    },
+    {
+      "name": "Swiss Federal Supreme Court bger.ch decision database",
+      "url": "https://www.bger.ch/",
+      "why": "Primary source of the CH_BGer spider."
+    }
+  ]
+}

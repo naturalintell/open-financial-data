@@ -1,0 +1,142 @@
+{
+  "id": "ireland-lobbying-register",
+  "name": "Ireland lobbying.ie register: returns, lobbying activities, DPOs contacted",
+  "vertical": "politics-influence",
+  "publisher": "Standards in Public Office Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.lobbying.ie/",
+  "description": "Ireland's statutory Register of Lobbying: every return filed three times a year since 2015 naming the lobbyist (company, trade body or consultant), the client, the subject matter and policy area (including Finance and Financial Services), the intended result sought, the lobbying activity, and the designated public officials (ministers, TDs, civil servants) contacted. It records exactly who lobbied which Irish decision-maker about which bill or policy, which makes it the link between Irish legislation and the interests that shaped it.",
+  "data_types": [
+    "lobbying returns",
+    "designated public officials contacted",
+    "lobbyist register"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "return Id",
+    "LobbyistId",
+    "PeriodId",
+    "Dpoid + name + public body",
+    "CompanyRegistrationNumber",
+    "subject matter area"
+  ],
+  "update_frequency": "three reporting periods a year, returns published continuously",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published. All Search parameters must be sent (empty values) or the gateway returns 404; the CSV export route returned 404 to scripted calls, so the JSON Search used by the public web app is used instead.",
+    "endpoints": [
+      "https://api.lobbying.ie/api/SubmitPeriod/Get",
+      "https://api.lobbying.ie/api/Search?period={id}&currentPage={n}&pageSize=100&queryText=&subjectMatters=&subjectMatterAreas=&publicBodys=&jobTitles=&returnDateFrom=&returnDateTo=&dpo=&client=&responsible=&lobbyist=&lobbyistId="
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON endpoint behind the public site, simple paging; about 1,200 requests at 100 per page. The API is the one the lobbying.ie web app itself calls, not a documented developer API, so it could change. Search paging is 1-based (currentPage 0 and 1 return the same page)."
+  },
+  "license": {
+    "name": "Reuse of Public Sector Information (CC-BY 4.0 style)",
+    "url": "https://www.lobbying.ie/about-us/our-policies/reuse-of-public-sector-information/",
+    "redistribution": "conditional",
+    "notes": "SIPO publishes the register for public inspection and reuse under the Irish PSI regime; attribution required. Read the reuse page before redistribution."
+  },
+  "size": {
+    "records_estimate": 121000,
+    "bytes_estimate": 860000000,
+    "tokens_estimate": 47000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Search Total summed over the 33 periods (7-48) = 120,982 returns (counted by API, verified). Mean JSON per return measured on 396 returns drawn at random from every period (12 per period): 7.1 KB (the earlier 9.3 KB came from one page); 120,982 x 7.1 KB = 0.86 GB. Most of each record is null fields, flags and the repeated lobbyist block, so tokens are taken from the string values only (names, addresses, subject text, intended result, activity, DPO names and bodies, dates excluded): 1.44 KB per return across the sample, rising from 0.6 KB in periods 7-9 to 1.8 KB in periods 40-48, about 1.6 KB weighted to the recent periods = about 194 MB at 4.1 bytes per token = 47M tokens. The earlier 275M counted JSON structure. Free-text fields (subject matter, intended result) are a minority of the strings, the rest are names, codes and addresses, so kind is mixed rather than text.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "lobbying.ie Search web app (index.js)",
+      "url": "https://www.lobbying.ie/app/home/search",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Endpoints and parameter names read from the public front-end bundle."
+    }
+  ],
+  "prior_art_searched": "GitHub search for lobbying.ie scrapers found nothing maintained; endpoints taken from the public site app",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit = returns from the newest period with returns. Full run walks every period from newest, 100 returns per page, resumable per page file; ~1,250 requests, ~1.1 GB."
+  },
+  "edges": [
+    {
+      "to": "ireland-oireachtas-api",
+      "type": "influences",
+      "via": "DPO name/office to memberCode; policy area/bill title",
+      "note": "Lobbying returns name TDs/ministers and legislation lobbied."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "Many Irish lobbyists are also EU-registered."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "organisation name (fuzzy)",
+      "note": "Same firms lobbying in the US."
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "complements",
+      "via": "concept",
+      "note": "Comparable register."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "concept",
+      "note": "French lobbying register."
+    },
+    {
+      "to": "irish-cro-company-register",
+      "type": "joins_on",
+      "via": "CompanyRegistrationNumber",
+      "note": "Lobbyists give CRO numbers."
+    },
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "complements",
+      "via": "concept",
+      "note": "German register."
+    },
+    {
+      "to": "uk-register-of-consultant-lobbyists",
+      "type": "complements",
+      "via": "concept",
+      "note": "UK lobbyist register."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Comparable record of who seeks to shape finance legislation.",
+      "via": "topic"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Irish Statute Book",
+      "url": "https://www.irishstatutebook.ie/",
+      "why": "Enacted Irish law, to join lobbying subjects with outcomes."
+    }
+  ]
+}

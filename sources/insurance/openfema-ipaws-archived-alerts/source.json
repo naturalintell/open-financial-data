@@ -1,0 +1,136 @@
+{
+  "id": "openfema-ipaws-archived-alerts",
+  "name": "OpenFEMA IPAWS archived alerts (CAP emergency alert messages)",
+  "vertical": "insurance",
+  "publisher": "FEMA Integrated Public Alert and Warning System (OpenFEMA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1",
+  "description": "Archive of Common Alerting Protocol messages sent through IPAWS since 2012: National Weather Service warnings, watches and advisories, AMBER alerts and local emergency notices, each with the original CAP XML (event, severity, urgency, headline, description, instructions, effective and expiry time, affected area geocodes and polygons). It is a time-stamped text record of hazard exposure by county that can be lined up against insurance claims and catastrophe events.",
+  "data_types": [
+    "emergency alerts",
+    "hazard events",
+    "text"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "CAP identifier",
+    "sender",
+    "SAME/FIPS geocodes",
+    "event code",
+    "sent time"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless; deep $skip (beyond ~1-2M) returns 503, so the fetcher filters by sent-month windows. Each row is about 9 KB; use 1,000-row pages.",
+    "endpoints": [
+      "https://www.fema.gov/api/open/v1/IpawsArchivedAlerts"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless OpenFEMA file download: the dataset is published as a .jsonl file endpoint that honours $filter, so the fetcher downloads one file per sent-time window (month, bisected to at most 20,000 rows, about 190 MB) in about 400 requests instead of about 4,900 paged ones. The whole-dataset stream (46 GB, no resume) and a plain $skip walk (503 after 1-2M rows) are both avoided. Volume is large (46 GB) but each step is simple, so 2."
+  },
+  "license": {
+    "name": "OpenFEMA terms of use (US Government data)",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions",
+    "redistribution": "conditional",
+    "notes": "Cite the endpoint/version and access date and include 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.' Do not use the data to decide an individual's rights; FEMA logos need permission."
+  },
+  "size": {
+    "records_estimate": 4889000,
+    "bytes_estimate": 45751262000,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count 4.89M rows via $filter on sent (the unfiltered $inlinecount of 4.87M is stale); 9,358 B per record measured on the sample = about 45.8 GB; bytes_per_token 3.52 measured by ./ofd test gives about 13B raw tokens. Marked marginal in a later check: heavily templated NWS warning text, and each row stores the CAP XML (originalMessage, about 60% of bytes) beside parsed copies of the same fields (info). The 0.3 unique_fraction reflects that internal redundancy only; no other catalogued source holds these alerts. The validator needs overlaps_with when unique_fraction<1, so the internal redundancy is applied to tokens_estimate itself: raw about 12,997,517,613 tokens x 0.3 = 3,899,255,283, unique_fraction 1.0 (no other catalogued source holds this content). AUDIT: fetcher switched to the official .jsonl file download with $filter; token figure unchanged.",
+    "confidence": "low",
+    "tokens_estimate": 3899255283
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FEMA/openfema-samples",
+      "url": "https://github.com/FEMA/openfema-samples",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Official examples for the paged OpenFEMA API ($top/$skip, $inlinecount)."
+    },
+    {
+      "name": "OpenFEMA metadata API (OpenFemaDataSets)",
+      "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Entity names, versions and record counts used below."
+    },
+    {
+      "name": "FEMA IPAWS-OPEN CAP specification",
+      "url": "https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "CAP 1.2 element meanings."
+    }
+  ],
+  "prior_art_searched": "GitHub (ipaws archived alerts), OpenFEMA data page.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit is rows from the oldest month window (one .jsonl request, cut after N lines). Full run walks month windows from 2012-06 (bisected when over 20,000 rows) and downloads each window as one .jsonl file with $filter on `sent`, ordered by sent,id, resumable (existing window files are skipped, partial downloads resume). Counting the windows takes a few hundred small requests first. About 46 GB in all; consider keeping only originalMessage. Data is published with a 24-hour delay."
+  },
+  "edges": [
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "via": "event type, county FIPS (SAME codes), date",
+      "note": "Alert text and times for the same weather events as the Storm Events database."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "reports_on",
+      "via": "state, area, date",
+      "note": "Alerts preceding declared disasters."
+    },
+    {
+      "to": "noaa-spc-severe-weather-reports",
+      "type": "complements",
+      "via": "tornado/severe thunderstorm warnings, county, time",
+      "note": "Warnings versus verified reports."
+    },
+    {
+      "to": "nhc-hurdat2-hurricane-tracks",
+      "type": "complements",
+      "via": "hurricane/storm surge warnings, storm name",
+      "note": "Warning text and timing for the tracked storms."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Hazard exposure frequency by county."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Iowa Environmental Mesonet NWS watch/warning archive (shapefiles)",
+      "url": "https://mesonet.agron.iastate.edu/request/gis/watchwarn.phtml",
+      "why": "NWS polygons since 1986, a richer warning history than IPAWS."
+    },
+    {
+      "name": "NWS CAP alerts API",
+      "url": "https://www.weather.gov/documentation/services-web-api",
+      "why": "Live alert feed for future capture."
+    }
+  ]
+}

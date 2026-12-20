@@ -1,0 +1,208 @@
+{
+  "id": "eurostat",
+  "name": "Eurostat dissemination database (bulk TSV via SDMX 2.1, ~7,650 datasets)",
+  "vertical": "macro",
+  "publisher": "Eurostat (European Commission)",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/eurostat/data/database",
+  "description": "Eurostat's online database holds about 7,650 statistical datasets on the EU, euro area, EFTA and candidate countries: national accounts, HICP inflation, government deficit and debt, labour force, balance of payments, business and trade statistics, regional (NUTS) data, energy, population, migration, health and agriculture. One record is one observation keyed by dimensions such as freq, unit, na_item and geo. It is the primary open source for euro-area macro and public-finance data.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "public finance",
+    "labour",
+    "regional statistics"
+  ],
+  "formats": [
+    "tsv",
+    "sdmx-xml",
+    "json"
+  ],
+  "identifiers": [
+    "Eurostat dataset code",
+    "geo (country/NUTS code)",
+    "NACE/CPA/COICOP codes",
+    "ESA 2010 item codes"
+  ],
+  "update_frequency": "continuous (daily table of contents refresh)",
+  "coverage": {
+    "start": "1950s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Large datasets are served synchronously and slowly (a 143-million-value table streamed at ~0.4 MB/s in testing); the shared client throttles to 0.2 s per request.",
+    "endpoints": [
+      "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en",
+      "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{code}?format=TSV&compressed=true",
+      "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{code}?format=JSON"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless and one request per dataset, but the old files?file=data/{code}.tsv.gz bulk route currently redirects to an internal IP (302 to 10.x) and is unusable, so the SDMX 2.1 TSV route is used; the 20 largest tables have 100-490 million values and stream for many minutes each, so timeouts and retries must be managed."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)",
+    "url": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice",
+    "redistribution": "yes",
+    "notes": "Free reuse with acknowledgement of Eurostat as source."
+  },
+  "size": {
+    "records_estimate": 6981106414,
+    "bytes_estimate": 56000000000,
+    "tokens_estimate": 16400000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "eurostat-comext",
+      "eurostat-housing-statistics",
+      "oecd-data"
+    ],
+    "method": "TOC lists 7,651 unique dataset codes with 6,981,106,414 non-missing values in total (de-duplicated: the raw TOC lists datasets once per folder). Wide TSV costs 6.2 to 10.8 bytes per value measured on three downloads (une_rt_m, nama_10_gdp, ei_mfir_m; prc_hicp_midx 8.6 B/value); taking 8 B/value = 56 GB uncompressed, divided by 3.4 bytes/token measured on the sample. The biggest tables are non-financial (aviation, migration, health), hence corpus_value supporting.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Eurostat API documentation (official)",
+      "url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access",
+      "license": "Eurostat reuse policy",
+      "used": "yes",
+      "notes": "SDMX 2.1 data endpoint, TOC file and format=TSV&compressed=true."
+    },
+    {
+      "name": "rOpenGov/eurostat",
+      "url": "https://github.com/rOpenGov/eurostat",
+      "license": "BSD-style (NOASSERTION on GitHub)",
+      "used": "consulted",
+      "notes": "R client; confirms toc and dataset endpoints; not used (R)."
+    },
+    {
+      "name": "opensdmx",
+      "url": "https://github.com/ondata/opensdmx",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Generic SDMX CLI that supports Eurostat."
+    }
+  ],
+  "prior_art_searched": "Eurostat user guides, GitHub (rOpenGov/eurostat, ondata/opensdmx), PyPI 'eurostat'",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts datasets (priority list first: nama_10_gdp, une_rt_m, ei_mfir_m, ...). Full run: 7,651 gzip TSV files, roughly 56 GB uncompressed (~8 GB gzipped), resumable. Order is by size ascending after the priority list, so the 20 giant tables come last and can be skipped or run separately."
+  },
+  "edges": [
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "note": "EU trade by product (Comext) is a sister Eurostat database.",
+      "via": "CN8/HS code, geo"
+    },
+    {
+      "to": "eurostat-housing-statistics",
+      "type": "part_of",
+      "note": "Housing price and rent indices are Eurostat datasets.",
+      "via": "dataset code"
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "ECB and Eurostat jointly produce euro-area HICP, BoP and monetary statistics.",
+      "via": "geo"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD republishes harmonised Eurostat series.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF cross-country comparison for EU members.",
+      "via": "geo"
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU regulations mandate the statistical reporting behind many datasets (ESA 2010, EDP).",
+      "via": "regulation number"
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "note": "Public procurement notices vs government expenditure statistics.",
+      "via": "country"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the Eurostat provider (895 M series).",
+      "via": "dataset code"
+    },
+    {
+      "to": "destatis-genesis",
+      "type": "complements",
+      "via": "NUTS/GEO",
+      "note": "German national data"
+    },
+    {
+      "to": "istat-sdmx",
+      "type": "complements",
+      "via": "NUTS",
+      "note": "Italian national data"
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "joins_on",
+      "via": "NUTS code",
+      "note": "geo codes"
+    },
+    {
+      "to": "eurostat-dg-ecfin-consumer-surveys",
+      "type": "complements",
+      "via": "",
+      "note": ""
+    },
+    {
+      "to": "statistics-netherlands-cbs",
+      "type": "complements",
+      "via": "NUTS",
+      "note": "Dutch national data"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Eurostat Statistics Explained articles",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Main_Page",
+      "why": "Narrative text interpreting the datasets; HTML, easy to crawl."
+    },
+    {
+      "name": "Eurostat GISCO geographic reference (NUTS boundaries)",
+      "url": "https://ec.europa.eu/eurostat/web/gisco",
+      "why": "Geospatial NUTS regions for joining regional data."
+    },
+    {
+      "name": "Eurostat Comext bulk (international trade in goods)",
+      "url": "https://ec.europa.eu/eurostat/estat-navtree-portlet-prod/BulkDownloadListing?dir=comext",
+      "why": "Monthly bulk 7z files; already catalogued as eurostat-comext."
+    },
+    {
+      "name": "Eurostat microdata (EU-SILC, LFS, HFCS)",
+      "url": "https://ec.europa.eu/eurostat/web/microdata",
+      "why": "Household finance and income microdata, requires research application ."
+    },
+    {
+      "name": "Eurostat government finance statistics notification tables (EDP)",
+      "url": "https://ec.europa.eu/eurostat/web/government-finance-statistics/excessive-deficit/edp-notification-tables",
+      "why": "Excessive deficit procedure notification tables, tied to EU fiscal rules."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "coingecko-api",
+  "name": "CoinGecko API (coins, markets, exchanges, categories, descriptions)",
+  "publisher": "CoinGecko",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.coingecko.com/",
+  "description": "CoinGecko's crypto asset directory: every listed coin and token (about 20,900) with contract addresses per chain, current price, market cap, volume and supply, descriptions, category tags, links, one year of daily price history, and about 1,500 exchanges with trust scores. The de facto reference and identifier map for crypto assets, used to join on-chain contracts to prices.",
+  "data_types": [
+    "asset reference data",
+    "market data",
+    "exchange directory",
+    "descriptions",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CoinGecko coin id",
+    "token contract address (per chain)",
+    "ticker symbol"
+  ],
+  "update_frequency": "continuous (prices every minute or so)",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Public keyless tier about 5-15 calls/min and 365 days of history; a free Demo key (30 calls/min, optional) is accepted via COINGECKO_DEMO_API_KEY",
+    "endpoints": [
+      "https://api.coingecko.com/api/v3/coins/list?include_platform=true",
+      "https://api.coingecko.com/api/v3/coins/markets",
+      "https://api.coingecko.com/api/v3/coins/{id}",
+      "https://api.coingecko.com/api/v3/coins/{id}/market_chart?days=365",
+      "https://api.coingecko.com/api/v3/exchanges",
+      "https://api.coingecko.com/api/v3/coins/categories"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and simple JSON, but about 40,000 calls for per-coin details and charts at 5-15 calls/min means days of paced crawling (about 22 hours with the free Demo key). Full price history beyond 365 days needs a paid plan."
+  },
+  "license": {
+    "name": "CoinGecko API Terms of Service",
+    "url": "https://www.coingecko.com/en/api_terms",
+    "redistribution": "conditional",
+    "notes": "The terms page was behind a Cloudflare challenge and could not be read during cataloguing. CoinGecko's public API asks for attribution ('Powered by CoinGecko API') and restricts commercial use of the free tiers; verify the terms before redistributing the data."
+  },
+  "size": {
+    "records_estimate": 480000,
+    "bytes_estimate": 535000000,
+    "tokens_estimate": 205000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "coins/list is 20,920 coins (4.0 MB measured). Sample measured: markets row 1.1 KB (x about 17,000 ranked coins = 19 MB), coin detail 4-8 KB (x 20,920 = 84 MB), 365-day chart 40 KB for large coins (assume 25 KB average x 17,000 = 425 MB), exchanges 1.0 KB x 1,523 and categories 0.37 MB. Total about 535 MB; the harness measured 2.6 bytes/token on the sample, so 535e6 / 2.6 = 2.05e8 tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "coingecko/coingecko-typescript and coingecko-python official SDKs",
+      "url": "https://github.com/coingecko/coingecko-python",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official client; confirmed endpoint names, parameters and the x-cg-demo-api-key header. The fetcher uses plain GETs."
+    },
+    {
+      "name": "pycoingecko",
+      "url": "https://github.com/man-c/pycoingecko",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community wrapper; same endpoints."
+    },
+    {
+      "name": "Kaggle CoinGecko historical datasets",
+      "url": "https://www.kaggle.com/datasets?search=coingecko",
+      "license": "varies",
+      "used": "no",
+      "notes": "Static snapshots of older history; licences vary."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of ranked coins that get detail and chart files (markets and exchanges pages trimmed to 50 rows in sample). Full run: coins_list, categories, all markets pages (about 70), all exchange pages, then details and chart for each of about 20,900 coins in market-cap order. Calls are paced 6.5 s (2.2 s with COINGECKO_DEMO_API_KEY). Resumable: existing detail/chart files are skipped. Budget about 75 hours keyless or 22 hours with a Demo key; or cap by killing after the top N coins."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "joins_on",
+      "via": "token contract address",
+      "note": "coins/list platforms map each token to its contract address on each chain."
+    },
+    {
+      "to": "bitcoin-blockchain",
+      "type": "complements",
+      "note": "Price and market cap for BTC."
+    },
+    {
+      "to": "defillama-api",
+      "type": "joins_on",
+      "via": "CoinGecko coin id",
+      "note": "DefiLlama protocols and stablecoins carry gecko_id."
+    },
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "note": "Exchange tick and kline data for assets priced here."
+    },
+    {
+      "to": "coinmetrics-community-data",
+      "type": "complements",
+      "note": "Asset-level network metrics keyed by asset ticker."
+    },
+    {
+      "to": "esma-mica-register",
+      "type": "complements",
+      "note": "Regulated crypto-asset service providers and white papers for the same assets."
+    },
+    {
+      "to": "yc-oss-companies",
+      "type": "complements",
+      "note": "Crypto startups that issue tokens."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CoinGecko Pro API (paid): full history, tickers, derivatives, onchain DEX data",
+      "url": "https://www.coingecko.com/en/api/pricing",
+      "why": "Complete OHLC and market-chart history back to 2013 plus onchain pool data; requires a paid key."
+    },
+    {
+      "name": "CoinMarketCap API and historical snapshots",
+      "url": "https://coinmarketcap.com/api/",
+      "why": "Second major asset directory and historical market-cap snapshots; free tier needs registration."
+    },
+    {
+      "name": "CryptoCompare / CoinDesk Data API",
+      "url": "https://developers.coindesk.com/",
+      "why": "Historical OHLCV and news; free key."
+    },
+    {
+      "name": "Messari asset and research data",
+      "url": "https://messari.io/",
+      "why": "Asset profiles and research reports; free tier limited."
+    },
+    {
+      "name": "coingecko-markets and crypto-OHLCV datasets on Hugging Face",
+      "url": "https://huggingface.co/datasets?search=crypto",
+      "why": "Prebuilt crypto price and text datasets for cross-checks."
+    }
+  ],
+  "vertical": "crypto"
+}

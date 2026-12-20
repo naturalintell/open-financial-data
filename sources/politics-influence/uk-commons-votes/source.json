@@ -1,0 +1,173 @@
+{
+  "id": "uk-commons-votes",
+  "name": "UK House of Commons divisions with every member's recorded vote (Commons Votes API)",
+  "vertical": "politics-influence",
+  "publisher": "UK Parliament (House of Commons)",
+  "jurisdiction": "GB",
+  "homepage": "https://commonsvotes-api.parliament.uk/swagger/ui/index",
+  "description": "One record is a Commons division (recorded vote) with the full lists of Ayes, Noes and members with no vote recorded, plus tellers, party, constituency and member id. Coverage runs from 2016 onward with about 2,500 divisions. It is the vote-level record of how MPs treated finance bills, Treasury statutory instruments and regulatory legislation.",
+  "data_types": [
+    "roll-call votes",
+    "member voting records"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "DivisionId",
+    "MemberId (Parliament Members API)",
+    "bill title"
+  ],
+  "update_frequency": "after each division (daily when the House sits)",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; the http helper throttles per host.",
+    "endpoints": [
+      "https://commonsvotes-api.parliament.uk/data/divisions.json/search?queryParameters.take=100&queryParameters.skip=0&queryParameters.startDate=1900-01-01",
+      "https://commonsvotes-api.parliament.uk/data/division/{DivisionId}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API. Full run is about 25 search pages plus roughly 2,500 detail calls; the search list does not carry member votes, so one detail call per division is needed."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution required; includes Crown and Parliament copyright material."
+  },
+  "size": {
+    "records_estimate": 2465,
+    "bytes_estimate": 355000000,
+    "tokens_estimate": 100000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "searchTotalResults reports 2,465 divisions. Eight sampled detail records averaged 144 KB (about 3.57 bytes per token from ./ofd test), so 2,465 x 144 KB = 355 MB, about 100M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Commons Votes API (official swagger)",
+      "url": "https://commonsvotes-api.parliament.uk/swagger/ui/index",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "Endpoints and paging parameters taken from the official swagger and verified live."
+    },
+    {
+      "name": "mySociety TheyWorkForYou / parlparse",
+      "url": "https://github.com/mysociety/parlparse",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "Older scraped votes; AGPL so not copied."
+    }
+  ],
+  "prior_art_searched": "GitHub search for Commons Votes API clients, developer.parliament.uk docs.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of divisions (newest first). Full run about 2,500 detail requests, resumable by skipping existing <DivisionId>.json. Takes about an hour at default throttle."
+  },
+  "edges": [
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "division date, bill title",
+      "note": "Divisions are the vote outcome of debates recorded in Hansard."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "influences",
+      "via": "bill title -> Act",
+      "note": "Votes on bills determine which finance acts reach legislation.gov.uk."
+    },
+    {
+      "to": "uk-electoral-commission-donations",
+      "type": "complements",
+      "via": "party / member name",
+      "note": "Party donors alongside party voting behaviour."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "via": "roll-call vote",
+      "note": "US roll-call counterpart for cross-country legislator-behaviour studies."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "influences",
+      "via": "statutory instrument title -> FCA rule basis",
+      "note": "Financial-services statutory instruments approved or rejected by division change the legal basis of FCA and PRA rules."
+    },
+    {
+      "to": "uk-lords-votes",
+      "type": "complements",
+      "via": "bill title, date",
+      "note": "Same bills voted in the revising chamber."
+    },
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "joins_on",
+      "via": "MemberId",
+      "note": "Register of Members' Financial Interests uses the same Parliament member id as division votes."
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "complements",
+      "via": "MemberId, bill title",
+      "note": "Questions tabled by the members who vote."
+    },
+    {
+      "to": "uk-parliament-committee-evidence",
+      "type": "complements",
+      "via": "bill title, committee members",
+      "note": "Evidence taken on bills that are later divided on."
+    },
+    {
+      "to": "france-assemblee-nationale-open-data",
+      "type": "complements",
+      "via": "roll-call vote",
+      "note": "French roll-call counterpart (scrutins)."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "roll-call vote",
+      "note": "Canadian roll-call counterpart (votes and ballots)."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party",
+      "note": "Party family and cabinet context for UK parties."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Lords Votes API",
+      "url": "https://lordsvotes-api.parliament.uk/",
+      "why": "Companion Lords divisions with member lists."
+    },
+    {
+      "name": "UK Parliament Members API",
+      "url": "https://members-api.parliament.uk/",
+      "why": "Member biographies, constituencies and interests keyed on MemberId."
+    },
+    {
+      "name": "UK Bills API",
+      "url": "https://bills-api.parliament.uk/",
+      "why": "Bill stages, sponsors and publications to join to divisions."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "brazil-cvm-fund-profiles-and-documents",
+  "name": "Brazil CVM Investment Funds: Monthly Profiles, Key-Information Sheets, Trial Balances",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/",
+  "description": "Monthly investor-base profile (shareholders by type and share of net assets), the standardised key-information sheet (lamina: costs, returns by month and year, top holdings), the monthly trial balance (balancete, account-level balance sheet and P&L) and the complementary information reports (COMPL) and fund statements (extrato) for Brazilian investment funds. Gives who owns Brazilian funds, what they cost and how they account.",
+  "data_types": [
+    "fund investor profile",
+    "fund fees and performance",
+    "fund accounting",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_FUNDO_CLASSE"
+  ],
+  "update_frequency": "daily to monthly (files rebuilt on a daily schedule)",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to one request per 0.2 s",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FI/DOC/PERFIL_MENSAL/DADOS/perfil_mensal_fi_{yyyymm}.csv",
+      "https://dados.cvm.gov.br/dados/FI/DOC/LAMINA/DADOS/lamina_fi_{yyyymm}.zip",
+      "https://dados.cvm.gov.br/dados/FI/DOC/BALANCETE/DADOS/balancete_fi_{yyyymm}.zip",
+      "https://dados.cvm.gov.br/dados/FI/DOC/COMPL/DADOS/compl_fi_{yyyymm}.zip",
+      "https://dados.cvm.gov.br/dados/FI/DOC/EXTRATO/DADOS/extrato_fi.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless static files, mixture of plain CSVs (perfil_mensal, extrato) and zips. About 360 files, 2.9 GB as published."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0",
+    "url": "https://dados.cvm.gov.br/dataset/fi-doc-perfil_mensal",
+    "redistribution": "conditional",
+    "notes": "The CVM CKAN portal lists license_id odc-odbl for this dataset (API: dados.cvm.gov.br/api/3/action/package_search). ODbL permits copying and redistribution with attribution to CVM and share-alike on adapted databases. Same licence on the lamina, balancete, compl and extrato datasets (checked via the CKAN API)."
+  },
+  "size": {
+    "records_estimate": 178000000,
+    "bytes_estimate": 16900000000,
+    "tokens_estimate": 5630000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listing sizes plus ratios measured from zip central directories (4 zips each): lamina 0.22 GB x10.0 = 2.19 GB, balancete 1.56 GB x8.6 = 13.4 GB, compl 0.017 GB x7.9 = 0.13 GB, perfil_mensal 1.08 GB plain CSV (95 files), extrato ~0.13 GB; total ~16.9 GB. 3.0 bytes/token blended (./ofd test measured 3.67 on a text-heavy sample; numeric balancete rows tokenize nearer 2.6); rows assume ~95 bytes/row.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "eduresser/cvm-sqlite (PyPI cvm-sqlite)",
+      "url": "https://github.com/eduresser/cvm-sqlite",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads CVM datasets into SQLite; confirmed directory names, not adapted (the CVM files are plain static CSV/zip so no client is needed)."
+    },
+    {
+      "name": "lucasan93/dadosCVM (R)",
+      "url": "https://github.com/lucasan93/dadosCVM",
+      "license": "none declared on GitHub",
+      "used": "no",
+      "notes": "R package for fund registration data; no licence, so not adapted."
+    }
+  ],
+  "prior_art_searched": "GitHub (gh search repos 'cvm dados abertos fundos'), PyPI, and the portal's own CKAN API and directory listings. Official bulk files exist, so no scraper is needed.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every file in the four listed directories plus extrato_fi.csv (~2.9 GB as published, resumable). ISO-8859-1, semicolon-separated. The EVENTUAL and ENTREGA directories are not included (leads)."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE"
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE",
+      "note": "Lamina top holdings overlap with CDA at a coarser level."
+    },
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "complements",
+      "note": "US counterpart for fund-level structural and cost information."
+    },
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "complements",
+      "note": "US fee and expense disclosure."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM FI DOC EVENTUAL and ENTREGA",
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/",
+      "why": "Event notices and document-delivery log for funds."
+    }
+  ]
+}

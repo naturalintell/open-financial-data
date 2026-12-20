@@ -1,0 +1,188 @@
+{
+  "id": "cme-group-market-data",
+  "name": "CME Group public FTP data (swap data repository public price dissemination, volume reports, Treasury conversion factors)",
+  "vertical": "derivatives-commodities",
+  "publisher": "CME Group (CME, CBOT, NYMEX, COMEX)",
+  "jurisdiction": "US",
+  "homepage": "https://www.cmegroup.com/market-data.html",
+  "description": "CME Group is the largest derivatives exchange group (CME, CBOT, NYMEX, COMEX). Its paid products (DataMine tick history, settlement and real-time feeds) are licensed, but its anonymous FTP site publishes, free of charge, the CME Swap Data Repository public price dissemination (one CSV row per disseminated swap event across commodity, FX, rates, credit and equity swaps, as mandated by CFTC Part 43), daily exchange volume and open-interest workbooks, and Treasury futures invoice conversion factors by CUSIP. These are the CME-side counterpart to DTCC's swap dissemination and give exchange volume context for the CFTC positioning reports.",
+  "data_types": [
+    "swap trades (public price dissemination)",
+    "exchange volume and open interest",
+    "Treasury futures conversion factors"
+  ],
+  "formats": [
+    "csv (zipped)",
+    "xlsx"
+  ],
+  "identifiers": [
+    "CME product code",
+    "UPI",
+    "CUSIP (Treasury conversion factors)",
+    "dissemination identifier"
+  ],
+  "update_frequency": "daily (SDR files also intraday cut-offs)",
+  "coverage": {
+    "start": "2008 (commodity swaps), 2009 (FX, rates), 2014 (credit, daily volume), 2020 (equity), 2023 (TCF)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; anonymous FTP, fetcher pauses 0.2 s between files on one connection",
+    "endpoints": [
+      "ftp://ftp.cmegroup.com/pub/sdr/{commodities|credit|equity|fx|rates}/{YYYY}/{MM}/RT.{COMMODITY|CDS|EQUITY|FX|IRS}.{YYYYMMDD}[.HHMM].csv.zip",
+      "ftp://ftp.cmegroup.com/pub/daily_volume/daily_volume_{YYYYMMDD}.xlsx",
+      "ftp://ftp.cmegroup.com/pub/settle/TCF/TCF_{YYYYMMDD}.csv",
+      "https://www.cmegroup.com/market-data/datamine-historical-data.html (paid DataMine, not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The free route is anonymous FTP with a regular layout (stdlib ftplib), so technically easy; rated 2 for the volume (about 12,200 SDR zips, 3,300 workbooks, 790 CSVs, 0.9 GB downloaded) and for connection handling on a long FTP walk. cmegroup.com itself returns HTTP 403 to scripts and its Data Terms of Use forbid scraping the website, so the website, settlement prices and tick history are NOT collected here; those need a paid DataMine licence."
+  },
+  "license": {
+    "name": "CME Group data terms (unconfirmed for the FTP files)",
+    "url": "https://www.cmegroup.com/market-data/license-data.html",
+    "redistribution": "unknown",
+    "notes": "The SDR files are public price dissemination data that CME must publish under CFTC Part 43, but no licence text accompanies the FTP site and cmegroup.com blocked this project's requests, so the terms page could not be read. CME's website Data Terms of Use prohibit scraping the website and its market data is proprietary; treat redistribution as unconfirmed and clear redistribution with CME (gcc@cmegroup.com is named in their block message) before bulk use or republication."
+  },
+  "size": {
+    "records_estimate": 12600000,
+    "bytes_estimate": 10400000000,
+    "tokens_estimate": 3800000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Walked the whole /pub/sdr tree: 12,243 zips, 658 MB zipped (fx 558 MB in 4,038 files, commodities 96 MB in 5,313, rates 4.3 MB, credit 0.1 MB, equity 0.1 MB). Downloaded 23 random daily zips and measured unzip ratios of about 15x for commodities and FX (3x-17x per file, with heavy-tailed outliers such as a 2 MB FX zip from 2013 holding 33 MB) giving about 10 GB of CSV; 2.7 bytes/token measured with tokens.estimate_text on those files = 3.7B tokens. Plus 3,260 volume workbooks (245 MB, about 33k text tokens each for 2026, assumed 0.7x on average = about 70M) and 786 conversion-factor CSVs (13.9 MB at 2.3 bytes/token = 6M). Total about 3.8B. Dominated by the FX zips, so the figure is only as good as that 15x ratio.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CME Group FTP site (anonymous)",
+      "url": "ftp://ftp.cmegroup.com/pub/",
+      "license": "CME Group terms (not published with the files)",
+      "used": "yes",
+      "notes": "The directory layout under /pub/sdr, /pub/daily_volume and /pub/settle/TCF was listed and used directly with stdlib ftplib."
+    },
+    {
+      "name": "CME Group Market Data API / DataMine",
+      "url": "https://www.cmegroup.com/market-data/market-data-api.html",
+      "license": "CME proprietary",
+      "used": "consulted",
+      "notes": "Paid routes for settlements, tick history and real-time data; not usable without a licence and not used."
+    },
+    {
+      "name": "GitHub and PyPI search for CME scrapers",
+      "url": "https://github.com/search?q=cmegroup+ftp+sdr&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Found only website scrapers (which CME blocks and its terms forbid) and quote scripts; none for the FTP SDR files, so a small ftplib walker was written."
+    }
+  ],
+  "prior_art_searched": "GitHub (cmegroup ftp, cme scrapers, DataMine clients), PyPI, CME terms pages (blocked to scripts, not readable).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N means the N newest files of each group: each of the 5 SDR asset classes, daily volume workbooks, and Treasury conversion-factor CSVs (about 0.3 MB at N=2). Full run: every SDR zip (about 12,200 files, 0.66 GB), daily volume workbooks (3,260 files, 245 MB) and TCF CSVs (786 files), over one anonymous FTP connection that reconnects on drops; resumable (a file is skipped when its size matches the listing). Partial-day files named RT.*.YYYYMMDD.HHMM.csv.zip are kept. Not fetched: /pub/fprf (77 GB of daily product-reference dumps), /pub/webmthly (monthly PDF reports), /pub/span, /pub/delivery_reports, /pub/irs. The website, settlement prices and tick history remain licensed and are not collected."
+  },
+  "edges": [
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "CFTC contract market code / CME product",
+      "note": "COT positions are in CME-listed contracts; settlement prices would give the price context."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "via": "underlier / product",
+      "note": "OTC swaps referencing CME futures prices."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "via": "ISIN/MIC XCME",
+      "note": "EU reference data lists CME futures traded on EU venues."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "EIA spot prices versus NYMEX futures."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "note": "WASDE releases move CBOT grain futures."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "17 CFR Part 43 (real-time public reporting) is the rule that requires the swap price dissemination files.",
+      "via": "17 CFR Part 43"
+    },
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "CFTC weekly swaps report aggregates SDR data including CME's repository."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "joins_on",
+      "note": "Treasury conversion-factor CUSIPs match the notes and bonds auctioned.",
+      "via": "CUSIP"
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Enforcement of swap data reporting failures."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Rates and FX series for reading the swap prices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFTC Commodity Index Trader and Disaggregated reports",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "why": "Free positioning data for CME markets."
+    },
+    {
+      "name": "Stooq historical futures and indices",
+      "url": "https://stooq.com/db/h/",
+      "why": "Free bulk daily price history (terms restrict redistribution)."
+    },
+    {
+      "name": "Nasdaq Data Link CHRIS (continuous futures)",
+      "url": "https://data.nasdaq.com/data/CHRIS-wiki-continuous-futures",
+      "why": "Wiki continuous futures series, API key needed (archived)."
+    },
+    {
+      "name": "Yahoo Finance futures history",
+      "url": "https://finance.yahoo.com/commodities/",
+      "why": "Delayed continuous futures series; terms restrict scraping."
+    },
+    {
+      "name": "ICE Futures daily reports and COT (ICE Futures Europe and US)",
+      "url": "https://www.ice.com/marketdata/reports/",
+      "why": "Brent, gas, softs settlement and positions; part public."
+    },
+    {
+      "name": "LME and SHFE public daily reports",
+      "url": "https://www.lme.com/en/market-data",
+      "why": "Metals warehouse stocks and prices (delayed/free parts)."
+    },
+    {
+      "name": "EIA spot prices (WTI, Brent, Henry Hub)",
+      "url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
+      "why": "Free daily spot series."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "sec-vip-data-sets",
+  "name": "SEC Variable Insurance Product (VIP) Data Sets: variable annuity and index-linked contract registrations",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission (DERA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/variable-insurance-product-data-sets",
+  "description": "Monthly (2026) and annual (2023-2025) zips extracted from the registration statements of variable annuities, variable life and registered index-linked annuities: sub (filing), num (numeric facts such as fees and charges), txt (text blocks), tag and contract-level tables, with a readme on the schema. It links the insurance and investment-fund worlds: the contract fees, investment options and risk descriptions behind a large retail savings product.",
+  "data_types": [
+    "prospectus_data",
+    "insurance",
+    "fees",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number",
+    "contract id",
+    "series id"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2023",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/variable-insurance-product-data-sets/{YYYY}_vip.zip",
+      "https://www.sec.gov/files/dera/data/variable-insurance-product-data-sets/{YYYY}-{MM}_vip.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static zips (monthly for the current year, annual 2023-2025, 49-54 MB each); needs the SEC contact-email User-Agent. File names confirmed on the live page: YYYY_vip.zip and YYYY-MM_vip.zip under /files/dera/data/variable-insurance-product-data-sets/; the fetcher reads them from the page. XBRL-derived tab-delimited tables need parsing."
+  },
+  "license": {
+    "name": "US federal government work (SEC website policy)",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "Public domain as a US government publication; SEC fair-access limit of 10 requests per second applies."
+  },
+  "size": {
+    "records_estimate": 11000000,
+    "bytes_estimate": 1100000000,
+    "tokens_estimate": 275000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "sec-prospectuses-registration-statements",
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes listed on the page: 2023 49.2 MB, 2024 54.4 MB, 2025 50.5 MB, 2026 monthly zips about 66 MB (Apr 51.7 MB, May 11.4 MB, rest small) = about 220 MB zipped. Uncompressed ASSUMED at about 5x (tab-delimited XBRL facts and text blocks) = about 1.1 GB; 4 bytes/token assumed (not measured) = about 275M tokens, about 100 bytes per row = 11M rows. Low confidence; re-measure with open_remote_zip. Text blocks partly duplicate the registration statements on EDGAR, hence 0.6. AUDIT 2026-12-11: unique_fraction 0.6 -> 0.2: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com, replacing the address with one SEC can reach you at. Nothing else is needed: no key, no account.",
+      "Run ./ofd test sec-vip-data-sets. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair-access policy requires.",
+      "Expect status 'passed' with 3 files in .samples/sec-vip-data-sets/. The fetcher reads the file links from the SEC page, so if it reports no links found, open the page URL in a browser and check the layout."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC VIP data sets page and readme",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/variable-insurance-product-data-sets",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File patterns from the page."
+    }
+  ],
+  "prior_art_searched": "SEC page; GitHub search found nothing specific.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = newest N zips (a sample downloads up to 20 MB of each; zips over that are truncated). Full run downloads every zip link on the page (13 files, about 220 MB; the 2026 monthly zips are consolidated into one annual zip after year end, so re-run in January). Records count is 1 per zip."
+  },
+  "edges": [
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "complements",
+      "via": "CIK, series id",
+      "note": "Same structured-risk/return approach for mutual funds."
+    },
+    {
+      "to": "sec-fund-prospectuses-485",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Prospectus filings of the underlying investment options."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "series id",
+      "note": "Underlying variable-product separate accounts."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "series id",
+      "note": "Holdings of underlying funds."
+    },
+    {
+      "to": "naic-data",
+      "type": "complements",
+      "via": "insurer name / NAIC company code",
+      "note": "Statutory financials of the insurers that issue the contracts."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Insurer and separate-account registrants."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "note": "Parsed extract of filings held in the full archive."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "derived_from"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC VIP readme (table definitions)",
+      "url": "https://www.sec.gov/files/variable-insurance-product-data-sets.pdf",
+      "why": "Schema needed before parsing."
+    }
+  ]
+}

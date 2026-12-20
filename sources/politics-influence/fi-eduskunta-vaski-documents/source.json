@@ -1,0 +1,146 @@
+{
+  "id": "fi-eduskunta-vaski-documents",
+  "name": "Finnish Parliament (Eduskunta) documents: government proposals, committee reports, plenary minutes, questions (Open Data API, Vaski XML)",
+  "vertical": "politics-influence",
+  "publisher": "Eduskunta (Parliament of Finland)",
+  "jurisdiction": "FI",
+  "homepage": "https://avoindata.eduskunta.fi/",
+  "description": "About 359,000 parliamentary documents as Vaski XML in the open data API table VaskiData: government proposals (HE), committee reports and statements, plenary minutes (PTK) and their articles, written questions and answers, budget motions, expert statements. Finnish and Swedish versions. The Finance Committee (valtiovarainvaliokunta) reports on the budget, taxes and financial regulation. Counted here is the finance share, selected as documents referring to the Finance Committee.",
+  "data_types": [
+    "government bills",
+    "committee reports",
+    "plenary minutes",
+    "parliamentary questions",
+    "expert statements"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "Eduskuntatunnus (e.g. HE 123/2020 vp)",
+    "Id",
+    "document type (SanomatyyppiNimi)",
+    "henkilonumero (MP)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; 100 rows per page, ~3,590 pages, ~1 s per page.",
+    "endpoints": [
+      "https://avoindata.eduskunta.fi/api/v1/tables/VaskiData/rows?perPage=100&page=N",
+      "https://avoindata.eduskunta.fi/api/v1/tables/",
+      "https://avoindata.eduskunta.fi/api/v1/tables/SaliDBPuheenvuoro/rows",
+      "https://avoindata.eduskunta.fi/api/v1/tables/MemberOfParliament/rows"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official API with simple page numbering; there is no count endpoint, so page until an empty page. XML is verbose Vaski markup (about 59% markup by bytes) and the Finnish/Swedish versions are separate rows. A full run is ~3,600 requests."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Eduskunta open data)",
+    "url": "https://eduskunta.fi/fi/avoin-data/mita-on-avoin-data",
+    "redistribution": "conditional",
+    "notes": "The Eduskunta page on open data (Kayttoehdot section, re-read later) states that the open data is offered under the CC Nimea 4.0 (CC BY 4.0) licence: free use and modification, the source must be named. The old service avoindata.eduskunta.fi is announced to be retired during 2027 and its content moved to the new open data service on eduskunta.fi, so the endpoint in fetch.py will need to be re-pointed."
+  },
+  "size": {
+    "records_estimate": 359000,
+    "bytes_estimate": 200000000,
+    "tokens_estimate": 42000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "parlamint-parliamentary-debates"
+    ],
+    "method": "Paging probe: last non-empty page of 100 rows is 3,587 (ids up to 366,113), so ~359,000 rows. Random sample of 60 pages (6,000 rows, 128 MB XML, mean 21.4 KB per row): the Finnish-language documents' visible text is 22.5M characters = 3,740 characters per row, so the whole corpus holds ~1.34G Finnish characters (Swedish versions excluded as translations) = ~420M tokens at 3.2 characters per token. Finance share: text of documents that mention valtiovarainvaliokunta (the Finance Committee: bills and reports it handles) = 15.4% of characters; the type mix is heavy-tailed (government proposals 21.5%, plenary minutes 34%, expert statements 6.5%), so confidence is low. Documents that merely mention the committee (plenary minutes and agendas list committee referrals) are counted whole, so 15.4% is an upper bound. A later check re-measured on 10 random pages (Finnish documents only): 24% of characters mention valtiovarainvaliokunta, concentrated in plenary records and record articles (50 to 69%) while questions, replies and statements are 0 to 22%, which confirms the proxy overstates the finance share. Haircut to 10%: tokens = 420M x 0.10 = ~42M. unique 0.8: ParlaMint-FI holds the 2015-2022 plenary minutes (34% of this corpus by characters), whose finance part is also counted at parlamint-parliamentary-debates.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Eduskunta open data API documentation",
+      "url": "https://avoindata.eduskunta.fi/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Table list and paging parameters."
+    },
+    {
+      "name": "eduskunta-vaski-tools / community clients",
+      "url": "https://github.com/search?q=avoindata.eduskunta.fi",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several GitHub projects scrape VaskiData for plenary minutes; the fetcher stores raw rows instead of parsing."
+    }
+  ],
+  "prior_art_searched": "avoindata.eduskunta.fi API, GitHub search avoindata.eduskunta.fi, ParlaMint-FI.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Full run: ~3,590 page requests of 100 rows (~7.7 GB of XML JSON-wrapped, ~1 hour), written in blocks of 50 pages, resumable by block. To keep only Finnish text and the finance subset, filter on SanomatyyppiNimi ending _fi and on the presence of valtiovarainvaliokunta. Speech-level records are in SaliDBPuheenvuoro (speaker rows, XmlData per speech) and are not fetched here. Sample mode reads one page (2000) which holds mixed document types (the first rows are Swedish meeting plans); the full run is the same request over all pages. The old API is to be switched off during 2027 (see licence note)."
+  },
+  "edges": [
+    {
+      "to": "parlamint-parliamentary-debates",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "ParlaMint-FI covers plenary minutes 2015-2022."
+    },
+    {
+      "to": "statfin-finland",
+      "type": "reports_on",
+      "via": "budget, taxation statistics",
+      "note": "Budget and Finance Committee reports rest on Statistics Finland data."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive numbers in HE bills",
+      "note": "Government proposals (HE) implement EU directives."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "complements",
+      "via": "EU procedure",
+      "note": "EU affairs committee documents (U/E) follow EU procedures."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "topic",
+      "note": "Another national legislature."
+    },
+    {
+      "to": "se-riksdag-open-data-documents",
+      "type": "complements",
+      "via": "topic",
+      "note": "Nordic neighbour parliament documents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Eduskunta SaliDBPuheenvuoro (speech rows) and SaliDBAanestys (votes)",
+      "url": "https://avoindata.eduskunta.fi/api/v1/tables/SaliDBPuheenvuoro/rows",
+      "why": "One row per plenary speech with XmlData; finer-grained than the PTK minutes."
+    },
+    {
+      "name": "Eduskunta Attachment and AttachmentGroup tables",
+      "url": "https://avoindata.eduskunta.fi/api/v1/tables/Attachment/rows",
+      "why": "PDF attachments to bills and reports (budget annexes)."
+    },
+    {
+      "name": "Valtioneuvosto (Finnish Government) publications",
+      "url": "https://julkaisut.valtioneuvosto.fi/",
+      "why": "Ministry of Finance reports, Budget Review PDF series."
+    }
+  ]
+}

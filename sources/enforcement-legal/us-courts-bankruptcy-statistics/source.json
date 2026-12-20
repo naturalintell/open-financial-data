@@ -1,0 +1,141 @@
+{
+  "id": "us-courts-bankruptcy-statistics",
+  "name": "US Courts bankruptcy filing statistics (quarterly tables F, F-2, F-5A by district and chapter)",
+  "vertical": "enforcement-legal",
+  "publisher": "Administrative Office of the US Courts",
+  "jurisdiction": "US",
+  "homepage": "https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics",
+  "description": "Quarterly Excel tables of bankruptcy petitions filed in the 90 federal bankruptcy districts: totals by chapter (7, 11, 13), business versus non-business filers, twelve-month and one/three-month windows, and the long F-5A district-level series. Releases run from March 2007 to date. The macro heartbeat of corporate failure: Chapter 11 business filings are the demand side of every restructuring docket.",
+  "data_types": [
+    "statistics",
+    "bankruptcy filings",
+    "time series"
+  ],
+  "formats": [
+    "xlsx"
+  ],
+  "identifiers": [
+    "bankruptcy district code",
+    "circuit",
+    "chapter",
+    "quarter"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2007",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No stated limit; keep to the shared 1 request/s throttle",
+    "endpoints": [
+      "https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics",
+      "https://www.uscourts.gov/data-news/data-tables/{yyyy}/{mm}/{dd}/bankruptcy-filings/{table}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static HTML release pages link static xlsx (xls before about 2018) files; 79 quarterly releases x 3-5 tables = about 380 files, one request per workbook plus one per table page (about 800 requests)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.uscourts.gov/privacy-security-policy",
+    "redistribution": "yes",
+    "notes": "Federal judiciary statistics (work of the Administrative Office of the US Courts). No explicit licence statement on the site; treated as US government work, not subject to copyright. The earlier cited /website-policies URL returns 404."
+  },
+  "size": {
+    "records_estimate": 380,
+    "bytes_estimate": 150000000,
+    "tokens_estimate": 10000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "us-courts-caseload-statistics"
+    ],
+    "method": "Sample of 2 releases = 10 workbooks, 1.6 MB; stripping the xlsx XML to cell text gives 949k characters (F-5A county table 416k per release, other tables 10-27k). 475k characters x 79 releases = 37.5M characters / 2.9 bytes per token (tokens.BYTES_PER_TOKEN csv) = about 13M; reduced to 10M because older releases are xls with fewer county rows. Unique fraction 0.4: successive quarters overlap in 12-month windows and F-2 duplicates the annual table in us-courts-caseload-statistics.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "uscourts.gov data tables (official)",
+      "url": "https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Release pages and table naming scheme."
+    }
+  ],
+  "prior_art_searched": "uscourts.gov statistics pages, GitHub for bankruptcy statistics scrapers (none maintained); the FJC IDB carries case-level records and is catalogued separately.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "About 79 release pages, 3-5 table pages each and one workbook per table (.xlsx from 2018, .xls before; the xls are legacy binary and need xlrd or LibreOffice later). Resumable by skipping existing files. Landing page lists releases from December 2007.",
+    "sample_limit_meaning": "N = newest quarterly release pages; each yields 5 xlsx tables"
+  },
+  "edges": [
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "district, chapter, filing year",
+      "note": "The IDB is the case-level record behind these aggregate counts."
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "bankruptcy court district",
+      "note": "Docket-level view of the same filings."
+    },
+    {
+      "to": "us-bankruptcy-claims-registers",
+      "type": "complements",
+      "via": "Chapter 11 filings",
+      "note": "Claims agents administer the large Chapter 11 cases counted here."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "Item 1.03",
+      "note": "Public-company bankruptcies are announced under 8-K Item 1.03."
+    },
+    {
+      "to": "nyfed-household-debt-credit",
+      "type": "complements",
+      "via": "consumer bankruptcy notations",
+      "note": "Household credit: the nonbusiness side of the same filings."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "complements",
+      "via": "failure year",
+      "note": "Bank failures are resolved outside the bankruptcy code but cluster in the same cycles."
+    },
+    {
+      "to": "us-courts-caseload-statistics",
+      "type": "complements",
+      "via": "district, chapter, 12 months ended 30 Sep",
+      "note": "Annual caseload tables repeat the F-2 district table; same publisher."
+    }
+  ],
+  "leads": [
+    {
+      "name": "American Bankruptcy Institute / Epiq AACER filing statistics",
+      "url": "https://www.abi.org/newsroom/bankruptcy-statistics",
+      "why": "Monthly commercial Chapter 11 counts; press release text."
+    },
+    {
+      "name": "US Trustee Program statistics",
+      "url": "https://www.justice.gov/ust/data",
+      "why": "Chapter 7/13 trustee data, means-test statistics."
+    },
+    {
+      "name": "UCLA-LoPucki Bankruptcy Research Database",
+      "url": "https://lopucki.law.ucla.edu/",
+      "why": "Large public-company Chapter 11 cases 1980-present; request-only."
+    }
+  ]
+}

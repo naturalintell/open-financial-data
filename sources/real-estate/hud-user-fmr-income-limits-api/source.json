@@ -1,0 +1,154 @@
+{
+  "id": "hud-user-fmr-income-limits-api",
+  "name": "HUD USER API: Fair Market Rents and Income Limits by county and metro area",
+  "vertical": "real-estate",
+  "publisher": "US Department of Housing and Urban Development (HUD USER)",
+  "jurisdiction": "US",
+  "homepage": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+  "description": "HUD's annual Fair Market Rents (the 40th or 50th percentile gross rent for efficiency to four-bedroom units, by county and metro area) and Income Limits (very low, extremely low and low income thresholds by household size). One record is an area-year. FMRs set Section 8 voucher payment standards and cap many housing assistance payments; income limits define eligibility for subsidised housing and LIHTC rents.",
+  "data_types": [
+    "fair market rents",
+    "income limits"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "state code",
+    "FIPS county code",
+    "HUD metro area code (CBSA based)",
+    "entity id"
+  ],
+  "update_frequency": "annual (new fiscal year each autumn)",
+  "coverage": {
+    "start": "2017 (unverified)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Documented as 1,200 requests per minute per token; the fetcher makes about 100 requests per year.",
+    "endpoints": [
+      "https://www.huduser.gov/hudapi/public/fmr/listStates",
+      "https://www.huduser.gov/hudapi/public/fmr/statedata/<state>",
+      "https://www.huduser.gov/hudapi/public/il/statedata/<state>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free token needed (registration); then about 55 states x years requests. HUD's own web pages answer automated requests with an empty 202 challenge, so the API is the practical route. Keyless fallback for current-year FMR only: Fair_Market_Rents and SAFMR layers in hud-user-datasets; huduser.gov file downloads return a 202 bot challenge, and the API answers 401 without a token (checked)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+    "redistribution": "yes",
+    "notes": "HUD data; HUD USER registration terms apply to the token (no resale of the access itself). The data are federal public information."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 70000000,
+    "tokens_estimate": 25000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "hud-user-datasets"
+    ],
+    "method": "Not measured (token required): about 4,700 county and metro areas x 2 tables x 16 fiscal years = 150,000 area-year rows at roughly 450 bytes of JSON, about 70 MB; divided by about 3 bytes per token. 0.6 because hud-user-datasets already lists HUD Open Data FMR and income limit layers for recent years.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://www.huduser.gov/hudapi/public/register and create a free HUD USER account (name, email, password); confirm the email HUD sends.",
+      "Sign in at https://www.huduser.gov/hudapi/public/login, choose 'Create New Token', give it any name, and copy the long token string that appears.",
+      "In the repo root create or open the git-ignored file .env and add the line HUD_USER_TOKEN=<the token> .",
+      "Run ./ofd test hud-user-fmr-income-limits-api to verify; the status should change from needs_setup to tested. If the response shape differs from fetch.py's assumptions (a 'data' wrapper with 'counties' and 'metroareas'), open .samples/hud-user-fmr-income-limits-api and adjust the record counting."
+    ],
+    "env": [
+      "HUD_USER_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "HUD USER FMR and Income Limits API documentation",
+      "url": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Endpoint names, state-level data calls and bearer token authentication."
+    },
+    {
+      "name": "mimilabs/mimi-huduser (HUD USER ingestion scripts)",
+      "url": "https://github.com/mimilabs/mimi-huduser",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Ingests HUD USER crosswalks and related files, not the FMR/IL API; used only as a pointer to community code."
+    }
+  ],
+  "prior_art_searched": "GitHub, HUD USER API docs (web pages answer scripted requests with an empty challenge, so response shapes were not verified)",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of states (latest year, FMR and IL). Full run: about 55 states x 2 endpoints x 17 fiscal years, resumable by file. Untested without a token: verify response shapes on first run. FIRST_YEAR is 2010 but the API may only serve recent fiscal years: 400/404 years are skipped, so check which years return data on the first run."
+  },
+  "edges": [
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FIPS / FMR area",
+      "note": "hud-user-datasets carries the current-year Fair_Market_Rents and Small Area FMR layers keyless; this API adds Income Limits and prior fiscal years (needs a token)."
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "joins_on",
+      "via": "ZIP / county FIPS",
+      "note": "Map FMR areas to ZIP codes."
+    },
+    {
+      "to": "census-american-housing-survey",
+      "type": "complements",
+      "via": "metro area",
+      "note": "Rent distributions behind the FMR percentile."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "ACS gross rent estimates are the FMR base data."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "metro area",
+      "note": "CPI rent indices used to trend FMRs forward."
+    },
+    {
+      "to": "fhfa-conforming-loan-limits",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Parallel county-level housing finance thresholds."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "via": "metro / county",
+      "note": "Market rents vs administrative FMR."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HUD CHAS (Comprehensive Housing Affordability Strategy) data",
+      "url": "https://www.huduser.gov/portal/datasets/cp.html",
+      "why": "Housing cost burden tables by income band; also in the same API."
+    },
+    {
+      "name": "HUD Picture of Subsidized Households",
+      "url": "https://www.huduser.gov/portal/datasets/assthsg.html",
+      "why": "Subsidised units and tenant characteristics by project and area."
+    },
+    {
+      "name": "HUD AHAR point-in-time homeless counts",
+      "url": "https://www.huduser.gov/portal/datasets/ahar.html",
+      "why": "Annual homelessness counts by continuum of care."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "uscis-h1b-employer-data-hub",
+  "name": "USCIS H-1B Employer Data Hub (petition approvals and denials by employer)",
+  "vertical": "households-labor",
+  "publisher": "US Citizenship and Immigration Services",
+  "jurisdiction": "US",
+  "homepage": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+  "description": "Annual files listing, for every employer that filed H-1B petitions, the numbers of initial and continuing approvals and denials, with the employer's NAICS code, state, city, ZIP and the last four digits of the tax id, fiscal years 2009 onward. One row is an employer-location-year. It shows which public companies and staffing firms import skilled labour and how often USCIS rejects them.",
+  "data_types": [
+    "H-1B approvals and denials by employer",
+    "skilled immigration",
+    "employer location"
+  ],
+  "formats": [
+    "csv (UTF-16)"
+  ],
+  "identifiers": [
+    "employer name",
+    "tax id last 4",
+    "NAICS",
+    "state",
+    "ZIP",
+    "fiscal year"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "FY2009",
+    "end": "FY2023 (page lists through 2023)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-{year}.csv",
+      "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/h-1b-employer-data-hub-files"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "15 plain csv downloads, no key. Files are UTF-16 little-endian (fetcher converts). Employer names are free text with no company id, so joining to filings needs fuzzy matching."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.uscis.gov/website-policies",
+    "redistribution": "yes",
+    "notes": "USCIS public data (US federal government work, see https://www.usa.gov/government-works)."
+  },
+  "size": {
+    "records_estimate": 832000,
+    "bytes_estimate": 67000000,
+    "tokens_estimate": 26000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: full fetch of 15 yearly files converted to UTF-8 = 67.0 MB and 832,059 rows; tokens.estimate_text = 26.4 M (2.54 bytes/token).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "USCIS H-1B Employer Data Hub files page (official)",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/h-1b-employer-data-hub-files",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File link pattern parsed from the page."
+    }
+  ],
+  "prior_art_searched": "USCIS pages and GitHub (h1b datahub). Direct csv links are the whole story.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = rows of the newest year's file (a head Range read, converted from UTF-16). Full run: all 15 yearly files, 67 MB as UTF-8, resumable. The page link list is parsed live so new years are picked up."
+  },
+  "edges": [
+    {
+      "to": "dol-h1b-lca-disclosure",
+      "type": "complements",
+      "via": "employer name, NAICS, state",
+      "note": "LCAs are the employer's wage attestation; USCIS shows what was actually approved."
+    },
+    {
+      "to": "dol-oflc-prevailing-wage-data",
+      "type": "complements",
+      "via": "NAICS, state",
+      "note": "Prevailing wage levels for the sponsored occupations."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "employer name (fuzzy)",
+      "note": "Map sponsoring employers to listed companies."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "employer name (fuzzy), city",
+      "note": "Legal entity matching."
+    },
+    {
+      "to": "census-lehd-j2j",
+      "type": "complements",
+      "via": "state, NAICS",
+      "note": "Skilled worker mobility versus sponsored hires."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "employer name",
+      "note": "Federal contractors that sponsor visas."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOL PERM and H-2A/H-2B disclosure data",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "why": "Employer-level certification cases; dol.gov blocks scripted clients."
+    },
+    {
+      "name": "USCIS H-1B cap reports",
+      "url": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations",
+      "why": "Registration and selection statistics."
+    }
+  ]
+}

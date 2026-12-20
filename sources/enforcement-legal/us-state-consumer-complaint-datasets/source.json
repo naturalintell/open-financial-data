@@ -1,0 +1,139 @@
+{
+  "id": "us-state-consumer-complaint-datasets",
+  "name": "US state consumer complaint tables: NY DFS and CT insurance complaints, WA and OR attorney-general consumer complaints",
+  "vertical": "enforcement-legal",
+  "publisher": "NY Dept of Financial Services; CT Insurance Dept; WA Attorney General; Oregon DOJ",
+  "jurisdiction": "US",
+  "homepage": "https://data.ny.gov/d/h2wd-9xfe",
+  "description": "Four state open-data tables of consumer complaints against firms: NY DFS auto-insurer complaint rankings since 2009 (upheld complaints per premium, with NAIC code), Connecticut Insurance Department complaint files (company, coverage, reason, disposition, recovery; 93K rows), Washington Attorney General consumer complaints (business name, NAICS category, savings; 290K rows incl. banks, lenders, debt collectors) and Oregon DOJ consumer complaints by respondent (18K rows incl. elder financial exploitation). The state layer below the CFPB: firm names and NAIC codes join to insurer and bank registers.",
+  "data_types": [
+    "complaints",
+    "statistics"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "NAIC company code (NY)",
+    "company name",
+    "business_id (WA)",
+    "NAICS code (WA)",
+    "file_no (CT)"
+  ],
+  "update_frequency": "monthly to daily, per dataset",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA anonymous throttling; 50,000 rows per request; no key used",
+    "endpoints": [
+      "https://data.ny.gov/resource/h2wd-9xfe.json",
+      "https://data.ct.gov/resource/t64r-mt64.json",
+      "https://data.wa.gov/resource/gpri-47xz.json",
+      "https://data.oregon.gov/resource/2ix7-8hwk.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata JSON endpoints, paged with $limit/$offset ordered by :id; full pull is about 8 requests and a few minutes. Level 1."
+  },
+  "license": {
+    "name": "State open-data portals: CT Public Domain, OR 'Public Domain U.S. Government' (as labelled); NY DFS and WA AG datasets state no licence",
+    "url": "https://data.ct.gov/api/views/t64r-mt64.json",
+    "redistribution": "conditional",
+    "notes": "Read each dataset's Socrata metadata (api/views/<id>.json): Connecticut Insurance Department table is licensed Public Domain; Oregon DOJ table carries 'Public Domain U.S. Government' (terms link usa.gov/government-works); the NY DFS and Washington AG tables have no licence field, only attribution to the agency. Public agency records with no stated restriction, but two of four are not explicitly licensed."
+  },
+  "size": {
+    "records_estimate": 404312,
+    "bytes_estimate": 194000000,
+    "tokens_estimate": 17000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.99,
+    "overlaps_with": [
+      "ny-dfs-insurance-premiums-and-complaints"
+    ],
+    "method": "Row counts from SODA count(*): NY 2,589 + CT 93,329 + OR 18,281 + WA 290,113 = 404,312 rows, about 194 MB (measured 293/346/641/513 bytes per row on 300-row samples; 3.23 bytes per token measured). That is about 60M tokens in total, but the WA and OR tables are general consumer complaints: only about 40.5K WA rows (NAICS 52, 5241 or 5313) and about 1.9K OR rows (respondent business type finance, bank, insurance, credit, collection or loan) are financial. Counted tokens = CT 93.3K x 346 / 3.23 = 10.0M + NY 0.23M + WA financial 40.5K x 513 / 3.23 = 6.4M + OR financial 0.4M = about 17M; the full pull still downloads all rows. NY auto rankings (h2wd-9xfe, 0.23M tokens) also appear in ny-dfs-insurance-premiums-and-complaints, hence unique_fraction 0.99.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EvanOchsner/insurance-complaint-data",
+      "url": "https://github.com/EvanOchsner/insurance-complaint-data",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Pulls NY DFS auto complaints via Socrata and parses health PDFs; confirms the endpoint."
+    },
+    {
+      "name": "InsurerScore state insurance complaint dataset",
+      "url": "https://insurerscore.com/data/v1.0/",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Derived carrier-level extracts from state regulators; not used (derived)."
+    }
+  ],
+  "prior_art_searched": "Web search and Socrata catalog API for state complaint datasets; plain SODA paging suffices.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "About 8 requests of up to 50,000 rows (404K rows, about 194 MB JSONL), a few minutes; unauthenticated SODA throttling is fine at this volume (no app token). Paging is by $offset with $order=:id and every dataset is rewritten from scratch on a re-run, so repeat after dataset updates (WA and CT daily or monthly). WA and OR are general consumer complaints: filter on WA naics starting with 52 and OR business_type when a financial-only corpus is wanted."
+  },
+  "edges": [
+    {
+      "to": "naic-data",
+      "type": "joins_on",
+      "via": "NAIC company code / insurer name",
+      "note": "NY rows carry the NAIC code; CT rows carry company names."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company name, product",
+      "note": "State-level complaints versus federal CFPB complaints."
+    },
+    {
+      "to": "tx-tdi-insurance-open-data",
+      "type": "complements",
+      "via": "insurer name / NAIC code",
+      "note": "Texas TDI complaint tables, same structure."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "respondent business name",
+      "note": "AG complaints precede enforcement actions."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name (fuzzy)",
+      "note": "Resolve business names to legal entities."
+    },
+    {
+      "to": "ny-dfs-insurance-premiums-and-complaints",
+      "type": "complements",
+      "via": "NAIC company code (dataset h2wd-9xfe is in both)",
+      "note": "The NY DFS auto complaint rankings table is also fetched there with the premium tables."
+    }
+  ],
+  "leads": [
+    {
+      "name": "California Dept of Insurance complaint data",
+      "url": "https://www.insurance.ca.gov/01-consumers/101-help/",
+      "why": "Complaint ratio tables by insurer; not tested."
+    },
+    {
+      "name": "Other state AG complaint portals (MA, NJ, IA, TX)",
+      "url": "https://catalog.data.gov/dataset?q=consumer+complaints",
+      "why": "Further state tables; Socrata catalog search by domain finds them."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "pcaob-form-ap",
+  "name": "PCAOB AuditorSearch Form AP data (audit firm and engagement partner per audit report)",
+  "vertical": "entities-ownership",
+  "publisher": "Public Company Accounting Oversight Board (PCAOB)",
+  "jurisdiction": "US",
+  "homepage": "https://pcaobus.org/resources/auditorsearch",
+  "description": "One row per Form AP filing: for every audit report on a US public company (issuer), broker-dealer or investment company since 2017, the audit firm, the named engagement partner and partner ID, issuer name and CIK, report and fiscal period-end dates, the audit firm office, and other accounting firms that took part (with shares of audit hours). Lets you compute auditor changes, partner rotation and tenure, and concentration.",
+  "data_types": [
+    "auditor appointments",
+    "audit participants"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "PCAOB Firm ID",
+    "Engagement Partner ID",
+    "Issuer CIK",
+    "Issuer ID",
+    "Form Filing ID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2017-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; one static 13 MB zip. pcaobus.org pages are behind a Cloudflare challenge, assets.pcaobus.org is not.",
+    "endpoints": [
+      "https://assets.pcaobus.org/firm-filings/FirmFilings.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Single keyless zip with the full dataset, refreshed daily."
+  },
+  "license": {
+    "name": "PCAOB website terms of use (public data, no stated redistribution licence)",
+    "url": "https://pcaobus.org/about/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "PCAOB publishes the file for public download; no explicit open licence is stated. Contains filer contact names, phone numbers and e-mail addresses of the signing officers (public filings): drop those columns when redistributing."
+  },
+  "size": {
+    "records_estimate": 156000,
+    "bytes_estimate": 95052343,
+    "tokens_estimate": 31267218,
+    "kind": "tabular",
+    "method": "Downloaded zip directory: FirmFilings.csv is 95,052,343 bytes uncompressed; about 156,000 filings; 3.04 bytes/token measured by ./ofd test on 300 rows.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "iangow/notes get_form_aps.R",
+      "url": "https://github.com/iangow/notes/blob/main/get_form_aps.R",
+      "license": "unspecified",
+      "used": "yes",
+      "notes": "Source of the assets.pcaobus.org/firm-filings/FirmFilings.zip URL and date-format caveats."
+    },
+    {
+      "name": "PCAOB AuditorSearch data reference (official PDF)",
+      "url": "https://assets.pcaobus.org/pcaob-dev/docs/default-source/rusdocuments/auditorsearch-form-ap-data-references.pdf",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Column dictionary."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = CSV lines. Full run is a single 13 MB zip; fields hold embedded newlines and JSON-in-CSV (use a real CSV parser); dates mix MM/DD/YYYY and ISO."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "Issuer CIK",
+      "note": "Issuer of each audited report."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Financial data of the audited issuer."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Fiscal period and auditor per filing (also contains auditor name from 2021)."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "firm name / country",
+      "note": "Audit firms are LEI-registrable legal entities."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "via": "CIK",
+      "note": "SEC review of the same issuers."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "Firm ID / firm name",
+      "note": "AAERs and PCAOB sanctions concern these auditors."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "Series ID",
+      "note": "Fund series appear in fund audit filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PCAOB firm inspection reports (JSON/CSV list + PDF reports)",
+      "url": "https://pcaobus.org/oversight/inspections/firm-inspection-reports",
+      "why": "Per-firm inspection reports with deficiency text; PDFs behind Cloudflare, listing downloadable as dataset."
+    },
+    {
+      "name": "PCAOB enforcement: settled disciplinary orders",
+      "url": "https://pcaobus.org/oversight/enforcement/enforcement-actions",
+      "why": "Orders against audit firms and partners; links to enforcement-legal."
+    },
+    {
+      "name": "PCAOB Registered Firms list (Form 1) and annual reports (Form 2)",
+      "url": "https://pcaobus.org/resources/registered-firms",
+      "why": "Firm registry with country, offices, issuer audit counts and fees."
+    },
+    {
+      "name": "PCAOB Form AP Tableau/other mirrors",
+      "url": "https://github.com/nargessgolshan/formap-tableau-wdc",
+      "why": "Community client for the Form AP data."
+    },
+    {
+      "name": "SEC audit fees in proxy statements (DEF 14A Item 9)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Audit and non-audit fee tables per issuer; extract from proxy text."
+    }
+  ]
+}

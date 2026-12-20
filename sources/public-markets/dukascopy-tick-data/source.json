@@ -1,0 +1,162 @@
+{
+  "id": "dukascopy-tick-data",
+  "name": "Dukascopy Historical Tick Data (FX, metals, indices, commodities, bonds, stock CFDs, crypto)",
+  "vertical": "public-markets",
+  "publisher": "Dukascopy Bank SA",
+  "jurisdiction": "Global",
+  "homepage": "https://www.dukascopy.com/swiss/english/marketwatch/historical/",
+  "description": "Hourly files of bid/ask ticks (millisecond timestamps, prices and volumes) for about 1,500 instruments: all major and minor FX pairs from 2003, metals, energy, equity indices, US and European stock CFDs, bonds and crypto. It is the largest free tick-level price archive for FX and CFDs and the main open source for intraday research outside US equities.",
+  "data_types": [
+    "tick prices",
+    "bid/ask quotes",
+    "FX",
+    "indices",
+    "commodities"
+  ],
+  "formats": [
+    "lzma-compressed binary (.bi5), decoded to csv"
+  ],
+  "identifiers": [
+    "Dukascopy instrument id"
+  ],
+  "update_frequency": "hourly files appear shortly after each hour closes",
+  "coverage": {
+    "start": "2003 for major FX; instrument dependent (some 1973-2026 daily history)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Undocumented; the feed answers 429 and 503 under bursts. Tested here: a request every 0.8 s still triggered back-off and sample runs took over two minutes for three files. dukascopy-node uses batches of 10 with 1 s pauses.",
+    "endpoints": [
+      "https://datafeed.dukascopy.com/datafeed/{INSTRUMENT}/{YYYY}/{MM-1}/{DD}/{HH}h_ticks.bi5",
+      "https://datafeed.dukascopy.com/datafeed/{INSTRUMENT}/{YYYY}/{MM-1}/{DD}/BID_candles_min_1.bi5"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Terms prohibit automated access and database building; technically also rate-limited and about 140,000 hourly files per major pair."
+  },
+  "license": {
+    "name": "Dukascopy Bank SA Terms of Use (personal non-commercial; no bots, no databases)",
+    "url": "https://www.dukascopy.com/swiss/english/legal-pages/terms-of-use/",
+    "redistribution": "no",
+    "notes": "The Terms of Use say downloads are licensed for your own personal, non-commercial use only, ban scrapers, bots and any automated tool without prior express written consent, ban using the site to construct a database, and ban redistribution. The historical data page carries no separate licence."
+  },
+  "size": {
+    "records_estimate": 30000000000,
+    "bytes_estimate": 900000000000,
+    "tokens_estimate": 400000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED from measured pieces. ./ofd test: 3 EURUSD hourly files (Friday evening, UTC 19-21) held 11,222 ticks and measured 13.5 tokens per tick as csv (2.35 bytes/token). EURUSD averages perhaps 3,500 ticks/hour over 2003-2026 = about 20M ticks a year; about 15,000 instrument-years (1,499 instruments, README start dates, many CFDs far thinner than EURUSD) x 20M x 0.1 relative activity = 3e10 ticks x 13.5 = 4e11 tokens. Uncertain by 5x either way. (Node is blocked on terms; the 400B figure is a 5x-uncertain assumption and is excluded from the headline by difficulty 5.) Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Leo4815162342/dukascopy-node",
+      "url": "https://github.com/Leo4815162342/dukascopy-node",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "URL scheme (zero-based month), tick record layout, batching advice, and the instrument/start-date table in its README, which fetch.py parses."
+    },
+    {
+      "name": "Dukascopy data export wiki (official)",
+      "url": "https://wiki.dukascopy.com/en/development/data-export",
+      "license": "Dukascopy terms",
+      "used": "consulted",
+      "notes": "Linked from the feed's 429 response body."
+    },
+    {
+      "name": "ejtraderLabs/historical-data and duka (PyPI)",
+      "url": "https://pypi.org/project/duka/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python downloaders for the same bi5 files."
+    }
+  ],
+  "prior_art_searched": "GitHub (dukascopy-node, duka, ejtraderLabs), Dukascopy wiki.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Blocked on terms, not on technology: the static files were reachable and a fetcher worked technically, but none is shipped. A fetcher would be appropriate only after the publisher gives written consent. Size figures below describe the data if it were permitted; the source is difficulty 5 so it is excluded from the headline.",
+    "declared": "blocked",
+    "blocked_reason": "Dukascopy's Terms of Use forbid any scraper, robot, bot or automated tool to access or copy website data without written consent, forbid building a database from the site, and license downloads for personal non-commercial use only. The datafeed.dukascopy.com files are the back end of its interactive export tool, not a published bulk download, and the feed also rate-limits (429/503) hard. Human route: use Dukascopy's own interactive historical data export for personal research, or request written consent for bulk access."
+  },
+  "edges": [
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "note": "Volatility indices alongside intraday index CFDs."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Daily macro series for FX and rates context."
+    },
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "note": "Crypto tick and kline archives."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "note": "FOMC decisions move FX ticks within milliseconds."
+    },
+    {
+      "to": "nasdaq-itch-historical",
+      "type": "complements",
+      "note": "Equity order book data at similar granularity."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "BIS FX turnover surveys give the market size context."
+    },
+    {
+      "to": "histdata-fx-tick-archive",
+      "type": "complements",
+      "via": "FX pair",
+      "note": "Audit: same subject from another angle or jurisdiction as histdata-fx-tick-archive."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HistData.com free FX data",
+      "url": "https://www.histdata.com/download-free-forex-data/",
+      "why": "Free 1-minute and tick FX history, monthly zips behind a token form (needs form emulation)."
+    },
+    {
+      "name": "Deutsche Boerse Public Data Set on AWS (Xetra, Eurex)",
+      "url": "https://registry.opendata.aws/deutsche-boerse-pds/",
+      "why": "Minute-level European equity and futures data; the S3 bucket listing returned 403 here so object keys need a documented index."
+    },
+    {
+      "name": "TrueFX",
+      "url": "https://www.truefx.com/",
+      "why": "Free tick FX but registration is required."
+    },
+    {
+      "name": "Stooq intraday",
+      "url": "https://stooq.com/db/h/",
+      "why": "Blocked by browser verification (see stooq-historical-prices)."
+    },
+    {
+      "name": "IEX historical DEEP/TOPS",
+      "url": "https://iextrading.com/trading/market-data/",
+      "why": "Free pcap order feed; hist API URL returned 403, needs manual check."
+    },
+    {
+      "name": "HKEX daily quotations and short selling turnover",
+      "url": "https://www.hkex.com.hk/Market-Data/Statistics/Securities-Market",
+      "why": "Hong Kong; the old dayquot URL pattern returns 404 and current pages are dynamic."
+    }
+  ]
+}

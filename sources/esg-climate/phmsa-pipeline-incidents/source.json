@@ -1,0 +1,183 @@
+{
+  "id": "phmsa-pipeline-incidents",
+  "name": "PHMSA pipeline incident reports (gas distribution, gas transmission and gathering, hazardous liquid, LNG), 1986-present",
+  "vertical": "esg-climate",
+  "publisher": "US DOT Pipeline and Hazardous Materials Safety Administration (PHMSA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+  "description": "Operator-filed incident reports for every reportable US pipeline release or accident: operator name and ID, location, commodity released, volume, cause and subcause, fatalities, injuries, ignition and explosion, emergency response and property damage and clean-up costs. It is the main open record of pipeline spills and explosions for midstream and utility operators, and a direct source of environmental and safety liabilities.",
+  "data_types": [
+    "incident reports",
+    "pipeline operators",
+    "release volumes and damages",
+    "causes"
+  ],
+  "formats": [
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "PHMSA operator ID (OPID)",
+    "report number",
+    "operator name",
+    "latitude/longitude",
+    "state / county"
+  ],
+  "update_frequency": "monthly refresh of the flagged files",
+  "coverage": {
+    "start": "1986",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated. The landing page is behind an Akamai wall that rejects scripted clients (HTTP 403), but the zip is a static file that downloads normally.",
+    "endpoints": [
+      "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/data_statistics/pipeline/PHMSA_Pipeline_Safety_Flagged_Incidents.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One 26 MB static zip, no key; the work is parsing 16 Excel workbooks with differing layouts by era (1986-2001, 2002-2009, 2010-present), and the human landing page cannot be scraped."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+    "redistribution": "yes",
+    "notes": "Federal government data; listed as public domain on Data.gov."
+  },
+  "size": {
+    "records_estimate": 24700,
+    "bytes_estimate": 26000000,
+    "tokens_estimate": 12000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counted rows in every sheet of the 12 workbooks in the 26.1 MB zip: 24,700 incident rows (plus about 730 rows of two cause-mapping tables), 2.21M non-empty cells, 41.0M characters of cell text (shared strings resolved) incl. one delimiter per cell; / 3.3 characters per token = about 12M tokens. ./ofd test cannot measure xlsx, so this is a direct count of the cell text, not a bytes-per-token ratio. The earlier 120,000-record figure was about 5x too high.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PHMSA Pipeline Incident Flagged Files (Data.gov listing)",
+      "url": "https://catalog.data.gov/dataset/pipeline-incident-flagged-files",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official zip URL and member list."
+    },
+    {
+      "name": "PHMSA operator-submitted incident files",
+      "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Same reports as submitted rather than normalised; flagged files add cause mapping and significance flags."
+    }
+  ],
+  "prior_art_searched": "Data.gov, PHMSA data pages, GitHub search for PHMSA incident loaders.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of zip members read via Range requests (smallest first; 4 gives the LNG workbook, two cause-mapping workbooks and the index). Full run downloads the single 26 MB zip. Parse the .xlsx with a later-stage reader (openpyxl); layouts differ between 1986-2001, 2002-2009 and 2010-present files and each ships a *FormFields.pdf data dictionary. Sample mode takes the N smallest zip members, which are cause-mapping and LNG sheets; use --limit 12 to include the large incident workbooks (e.g. hl2010toPresent.xlsx, 8 MB)."
+  },
+  "edges": [
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "Pipeline releases to water and land also appear in ECHO compliance and enforcement for operators' facilities.",
+      "via": "facility / operator name, FRS ID"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "Same midstream parents report toxic releases for gas plants and terminals.",
+      "via": "parent company"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Operators' reported methane and combustion emissions sit beside their incident histories.",
+      "via": "parent company"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Pipeline throughput and gas prices alongside incident rates.",
+      "via": "operator / pipeline system"
+    },
+    {
+      "to": "ferc-enforcement-actions",
+      "type": "complements",
+      "note": "FERC and PHMSA both act against interstate pipeline operators.",
+      "via": "operator name"
+    },
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "note": "FERC Form 6 and Form 2 financials of the same pipeline operators.",
+      "via": "operator name"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "note": "Material pipeline incidents, penalties and remediation reserves are disclosed in 10-K legal and environmental items.",
+      "via": "operator parent company name"
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "note": "Major ruptures and explosions trigger 8-K disclosures.",
+      "via": "operator parent company name"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Pipeline safety regulations (49 CFR 191 gas, 195 hazardous liquids) mandate incident reporting.",
+      "via": "49 CFR Parts 191-195"
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "note": "Weather and flood events linked to pipeline failures.",
+      "via": "date, county"
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "Workplace safety enforcement against the same energy companies.",
+      "via": "operator name"
+    },
+    {
+      "to": "global-energy-monitor",
+      "type": "reports_on",
+      "note": "GEM's oil and gas pipeline trackers describe the assets that these incidents occur on.",
+      "via": "operator, pipeline"
+    },
+    {
+      "to": "nhtsa-complaints-recalls",
+      "type": "complements",
+      "via": "DOT agency, company name",
+      "note": "Sibling US DOT safety regulator; NHTSA lead listed PHMSA incident files."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PHMSA pipeline enforcement actions and civil penalty cases",
+      "url": "https://primis.phmsa.dot.gov/comm/reports/enforce/Enforcement.html",
+      "why": "Notices of probable violation and penalties by operator."
+    },
+    {
+      "name": "PHMSA annual report data (operator mileage and inventory)",
+      "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/gas-distribution-gas-gathering-gas-transmission-hazardous-liquids",
+      "why": "Miles of pipe by operator and year; denominators for incident rates."
+    },
+    {
+      "name": "US Chemical Safety Board investigation reports",
+      "url": "https://www.csb.gov/investigations/",
+      "why": "Text of major industrial accident investigations."
+    }
+  ]
+}

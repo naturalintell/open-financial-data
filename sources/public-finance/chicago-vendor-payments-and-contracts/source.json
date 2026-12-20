@@ -1,0 +1,144 @@
+{
+  "id": "chicago-vendor-payments-and-contracts",
+  "name": "City of Chicago vendor payments and city contracts",
+  "vertical": "public-finance",
+  "publisher": "City of Chicago",
+  "jurisdiction": "US-IL",
+  "homepage": "https://data.cityofchicago.org/Administration-Finance/Payments/s4vu-giwb",
+  "description": "Two linked City of Chicago finance ledgers: Payments (vendor, amount, voucher, check date, contract number, department; about 494,000 rows) and Contracts (purchase order and contract number, type, department, vendor, address, start and end dates, award amount; about 189,000 rows). The contract number joins them, giving a payment-to-award trail for a large US city.",
+  "data_types": [
+    "vendor payments",
+    "contract awards",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "Contract/PO number",
+    "Vendor name",
+    "Vendor ID",
+    "Voucher number",
+    "Department"
+  ],
+  "update_frequency": "daily (contracts) / periodic (payments)",
+  "coverage": {
+    "start": "1993 (contracts) / 1996 (payments, 1996-2002 rolled up)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.cityofchicago.org/resource/s4vu-giwb.csv",
+      "https://data.cityofchicago.org/resource/rsxa-ify5.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 684k rows in about 14 pages of 50,000. The Chicago portal sometimes answers slowly (up to 15 s)."
+  },
+  "license": {
+    "name": "City of Chicago open data terms",
+    "url": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "redistribution": "unknown",
+    "notes": "The portal metadata for Payments says only \"See Terms of Use\" and Contracts states no licence; the City of Chicago data disclaimer page gives no reuse licence, so redistribution is left unknown."
+  },
+  "size": {
+    "records_estimate": 683542,
+    "bytes_estimate": 89528247,
+    "tokens_estimate": 33158610,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "us-socrata-payments-contracts-payroll"
+    ],
+    "method": "Row counts from SoQL count(*): payments 494,055, contracts 189,487. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 89,528,247 bytes; at the measured 2.70 bytes/token that is 33,158,610 tokens. DUPLICATE: the identical Socrata dataset(s) (Chicago payments s4vu-giwb and contracts rsxa-ify5) are also fetched by us-socrata-payments-contracts-payroll (built separately), which is counted instead, so unique_fraction is 0 here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows per dataset. Full run is about 10 CSV pages of 50,000 rows per dataset (payments 494k rows, contracts 189k rows; about 90 MB in all). Resumable by skipping pages already on disk. Fully duplicated in us-socrata-payments-contracts-payroll."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "Vendor name / UEI",
+      "note": "Federal awards to the same vendors."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "City finances",
+      "note": "Annual aggregate of local spending."
+    },
+    {
+      "to": "us-open-checkbooks-socrata",
+      "type": "complements",
+      "via": "Vendor payments",
+      "note": "Other cities and states' checkbooks."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "via": "City / county",
+      "note": "Property-tax base in the same jurisdiction."
+    },
+    {
+      "to": "us-city-business-licenses",
+      "type": "joins_on",
+      "via": "Vendor name / address",
+      "note": "Business licences of vendors (name match)."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "City of Chicago bonds",
+      "note": "Municipal bond disclosures from the same issuer."
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "part_of",
+      "via": "Socrata dataset id",
+      "note": "Same dataset is fetched there too; this source is the narrower, single-publisher view."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Chicago Employee Names, Salaries, and Position Titles",
+      "url": "https://data.cityofchicago.org/Administration-Finance/Current-Employee-Names-Salaries-and-Position-Title/xzkq-xp2w",
+      "why": "City payroll."
+    },
+    {
+      "name": "Chicago Budget Ordinance appropriations",
+      "url": "https://data.cityofchicago.org/Administration-Finance/Budget-Ordinance-Appropriations/ubqg-dkck",
+      "why": "Budget lines by fund and department; compare with payments."
+    }
+  ]
+}

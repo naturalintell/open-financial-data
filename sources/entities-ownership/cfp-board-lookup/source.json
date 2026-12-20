@@ -1,0 +1,120 @@
+{
+  "id": "cfp-board-lookup",
+  "name": "CFP Board Lookup and Verification Tool (certified financial planner professionals and their public disciplinary records)",
+  "vertical": "entities-ownership",
+  "publisher": "Certified Financial Planner Board of Standards, Inc.",
+  "jurisdiction": "US",
+  "homepage": "https://www.cfp.net/verify-a-cfp-professional",
+  "description": "The CFP Board's public lookup of individuals who hold or held the CFP certification: certification status, firm, and the public record of sanctions and disciplinary actions CFP Board has published. The professional-credential layer for personal financial advisers, which sits above SEC/FINRA registration and joins to them by name and firm.",
+  "data_types": [
+    "professional credentials",
+    "disciplinary history",
+    "people"
+  ],
+  "formats": [
+    "html (JavaScript lookup tool)"
+  ],
+  "identifiers": [
+    "person name",
+    "CFP certification status",
+    "firm name"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "unknown",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not documented.",
+    "endpoints": [
+      "https://www.cfp.net/verify-a-cfp-professional"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Per-person JavaScript lookup tool with no bulk file or documented API. Enumerating about 100,000 professionals would mean automated crawling of a tool built for individual consumer checks, and permission for that was not found."
+  },
+  "license": {
+    "name": "CFP Board website terms (not reviewed in full)",
+    "url": "https://www.cfp.net/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "No licence for data reuse found. Treat bulk collection as not permitted without written consent."
+  },
+  "size": {
+    "records_estimate": 100000,
+    "bytes_estimate": 100000000,
+    "tokens_estimate": 30000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED, not measured (blocked): roughly 100,000 CFP professionals x ~1 kB of lookup output / ~3.3 bytes per token = ~30M tokens. Not counted toward the headline (difficulty 5).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Contact CFP Board (see the contact page on cfp.net) and ask whether a data licence or bulk export of public certification and discipline records exists.",
+      "If granted, record the delivery method here and implement the fetcher against it.",
+      "Otherwise use the SEC IAPD feeds (sec-iapd-compilation-feeds) and FINRA data, which carry the same advisers with CRD numbers."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CFP Board Terms of Use (read in full by a later check)",
+      "url": "https://www.cfp.net/terms-of-use",
+      "license": "proprietary",
+      "used": "consulted",
+      "notes": "Prohibits copying/republishing site content without written consent and any use for machine learning or AI model training; bulk collection is therefore not permitted."
+    }
+  ],
+  "prior_art_searched": "CFP Board site and terms; no public scraper or dataset located.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If CFP Board grants a data feed or written permission, enumerate by state or name prefix through whatever interface they provide and key rows to firm names and CRD numbers.",
+    "declared": "blocked",
+    "blocked_reason": "No bulk download or API: the lookup is a JavaScript per-person tool. A later check read the CFP Board Terms of Use (cfp.net/terms-of-use): content may not be copied, republished or otherwise exploited without written consent, and use of site content for machine learning or AI training is listed as Prohibited Conduct. A human could ask CFP Board for a licensed data feed in writing."
+  },
+  "edges": [
+    {
+      "to": "sec-iapd-compilation-feeds",
+      "type": "joins_on",
+      "via": "person name + firm",
+      "note": "CFP holders are usually registered advisers or reps with an IAPD record"
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "person name + firm",
+      "note": "Broker side registration of the same people (blocked)"
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "complements",
+      "via": "person name",
+      "note": "Per-adviser JSON detail"
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "firm name",
+      "note": "Firms where CFP holders work"
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "reports_on",
+      "via": "individual name / CRD",
+      "note": "Disciplinary actions against CFP holders overlap FINRA and SEC records"
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFP Board sanctions and disciplinary notices",
+      "url": "https://www.cfp.net/ethics/enforcement",
+      "why": "Published disciplinary orders; a smaller scrapeable list if the terms allow."
+    }
+  ]
+}

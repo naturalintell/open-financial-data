@@ -1,0 +1,134 @@
+{
+  "id": "kiva-loan-snapshots",
+  "name": "Kiva loan data snapshots (microfinance loans, lenders, partners)",
+  "vertical": "credit",
+  "publisher": "Kiva",
+  "jurisdiction": "Global",
+  "homepage": "https://www.kiva.org/build/data-snapshots",
+  "description": "Kiva is a crowdfunded microfinance platform: each loan record has the borrower story (free text), amount, sector, activity, country and town, repayment term and interval, number of lenders, funding and repayment status, delinquency and default dates. About 3.2M loans in 80 countries since 2005 make it the largest open microfinance loan corpus, and the borrower descriptions are rare prose about small-scale credit use. The official ZIP snapshots are no longer reachable (s3.kiva.org does not resolve), so this source reads the public GraphQL gateway loan by loan.",
+  "data_types": [
+    "loan records",
+    "borrower narratives"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "loan id",
+    "country iso code",
+    "activity",
+    "sector"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Not documented. The gateway caps query complexity at 230 (about 7 loans per request); Kiva itself says hundreds of thousands of API requests are 'overbearing'.",
+    "endpoints": [
+      "https://gateway.production.kiva.org/graphql",
+      "http://s3.kiva.org/snapshots/kiva_ds_json.zip (dead: NXDOMAIN)",
+      "https://www.kiva.org/build/data-snapshots"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "No working bulk file. The GraphQL gateway needs about 460,000 requests for 3.2M loans (days at one request per second), Kiva asks consumers not to do this, and some UA strings (python-urllib) get 403. A polite full run needs Kiva's agreement or a revived snapshot."
+  },
+  "license": {
+    "name": "Kiva Terms of Use / API terms",
+    "url": "https://www.kiva.org/legal/terms",
+    "redistribution": "unknown",
+    "notes": "Kiva's snapshots page links the Terms of Service; no explicit open licence was found for the loan descriptions. Borrower names are first names only. Check terms before redistribution."
+  },
+  "size": {
+    "records_estimate": 3200000,
+    "bytes_estimate": 3800000000,
+    "tokens_estimate": 1050000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Newest loan id probed at about 3.29M (ids are dense from about 0.3M; id 10 absent); assume 3.2M loans. ./ofd test sample of 90 loans from id 3,000,000 = 124 KB (1.38 KB per loan, 3.63 bytes per token); older loans have shorter descriptions (462 vs 830 chars at ids 0.5M vs 2.5M), so assume 1.2 KB average = 3.8 GB / 3.63 = 1.05B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Kiva data snapshots page",
+      "url": "https://www.kiva.org/build/data-snapshots",
+      "license": "Kiva terms",
+      "used": "consulted",
+      "notes": "Documents the original kiva_ds_csv/json zips; the S3 host no longer resolves."
+    },
+    {
+      "name": "Kaggle 'Kiva Crowdfunding' and 'Data Science for Good: Kiva'",
+      "url": "https://www.kaggle.com/kiva/data-science-for-good-kiva-crowdfunding",
+      "license": "CC0 on Kaggle",
+      "used": "consulted",
+      "notes": "Older snapshot mirrors (account needed)."
+    }
+  ],
+  "prior_art_searched": "Kiva developer pages, GitHub (kiva API clients), Kaggle.",
+  "fetch": {
+    "sample_limit": 91,
+    "full_fetch_notes": "limit = consecutive loan ids from 3,000,000. Full run: ids 1 to the newest (found by probing), 7 loans per request, 910-id files, resumable; about 460k requests. Prefer asking Kiva for a snapshot, or checking whether the zips come back."
+  },
+  "edges": [
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "country",
+      "note": "Survey of household borrowing in the countries where Kiva lends."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "microcredit",
+      "note": "Formal-sector credit statistics in a major Kiva-adjacent market."
+    },
+    {
+      "to": "colombia-sfc-credit-interest-rates",
+      "type": "complements",
+      "via": "microcredito",
+      "note": "Microcredit pricing in Colombia, a large Kiva country."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "small business loans",
+      "note": "US small-business lending versus peer-funded microloans."
+    },
+    {
+      "to": "cdfi-fund-tlr-clr-public-data",
+      "type": "complements",
+      "via": "microloans",
+      "note": "US CDFI microloans analogue."
+    },
+    {
+      "to": "lendingclub-loan-book-2007-2018",
+      "type": "complements",
+      "via": "peer-to-peer lending",
+      "note": "Another peer-funded loan book with borrower text."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Kiva loan lenders and teams via GraphQL",
+      "url": "https://gateway.production.kiva.org/graphql",
+      "why": "Lender and team data (lenders { values }) and loan repayment schedules are exposed but cost more query complexity."
+    },
+    {
+      "name": "MIX Market / Microfinance Information Exchange",
+      "url": "https://www.themix.org/",
+      "why": "Microfinance institution financials; mostly paid."
+    }
+  ]
+}

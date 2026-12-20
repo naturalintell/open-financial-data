@@ -1,0 +1,141 @@
+{
+  "id": "fac-audit-findings-and-sefa-notes-prose",
+  "name": "Federal Audit Clearinghouse single-audit prose: finding texts and notes to the schedule of federal awards",
+  "vertical": "public-finance",
+  "publisher": "General Services Administration, Federal Audit Clearinghouse (FAC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fac.gov/data/download/",
+  "description": "Auditor-written text of every audit finding (condition, criteria, cause, effect, questioned costs) and the auditee notes to the schedule of expenditures of federal awards (basis of accounting, indirect cost rate policy) from single audits of non-federal entities. Real audit and accounting prose on compliance, internal control and public-money accounting.",
+  "data_types": [
+    "audit findings",
+    "accounting policy notes"
+  ],
+  "formats": [
+    "csv",
+    "jsonl"
+  ],
+  "identifiers": [
+    "FAC report_id",
+    "UEI",
+    "audit year"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static CSVs on app.fac.gov; no key.",
+    "endpoints": [
+      "https://app.fac.gov/dissemination/public-data/gsa/full/findings_text.csv",
+      "https://app.fac.gov/dissemination/public-data/gsa/full/notes_to_sefa.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless CSV files (0.26 GB and 0.74 GB). The extraction keeps the text columns and drops migration placeholders."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fac.gov/data/download/",
+    "redistribution": "yes",
+    "notes": "Public record under the Single Audit Act; contact fields are not in these tables."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 440000000,
+    "tokens_estimate": 105000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "fac-single-audit-report-pdfs",
+      "federal-audit-clearinghouse"
+    ],
+    "method": "Counts: Content-Length of findings_text.csv 261,553,500 bytes and notes_to_sefa.csv 735,499,452 bytes (HEAD). Prose share measured by Range requests of 1.5 MB at 5, 30, 60 and 90 percent of each file: findings_text 0.96 prose characters per byte (0.962-0.967 at all four offsets) = 250M chars; notes_to_sefa 0.21-0.32 (rising with offset; mean 0.27) = 199M chars. Total 449M chars / 4.3 chars per token (./ofd test on this text) = 105M tokens. unique_fraction 0.6 because notes to the SEFA repeat nearly verbatim each year for the same auditee and findings recur. The parent federal-audit-clearinghouse is tabular so is outside the text headline; this source carries the prose. Re-check: the finding text and the notes to the SEFA are required parts of every single-audit report, so they are also inside the report PDFs catalogued as fac-single-audit-report-pdfs (difficulty 3, 12B tokens) and in the tabular federal-audit-clearinghouse CSVs; this source is a clean structured extract of the same words, so unique_fraction is 0.1 (the PDFs are the more complete, primary source), down from 0.6.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FAC data download page and data dictionary",
+      "url": "https://www.fac.gov/data/download/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names and column layout from the FAC documentation and the federal-audit-clearinghouse source."
+    },
+    {
+      "name": "GSA-TTS/FAC",
+      "url": "https://github.com/GSA-TTS/FAC",
+      "license": "CC0-1.0 (public domain, per repository)",
+      "used": "consulted",
+      "notes": "Platform code and dissemination table definitions."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 80,
+    "full_fetch_notes": "limit = rows per table in four equal groups from 400 kB byte ranges at 5/30/60/90 percent of the CSV. 1 GB of CSV downloaded, jsonl output about 450 MB; resumable per table. Rows migrated from the census system before 2023 may carry placeholder text and are dropped."
+  },
+  "edges": [
+    {
+      "to": "irs-form-990-prose",
+      "type": "joins_on",
+      "via": "EIN / UEI",
+      "note": "Nonprofit auditees also file 990 narratives."
+    },
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "UEI, Assistance Listing number",
+      "note": "Awards that the audit tests."
+    },
+    {
+      "to": "sam-gov-assistance-listings",
+      "type": "joins_on",
+      "via": "Assistance Listing number",
+      "note": "Programme definitions named in findings."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "via": "2 CFR 200",
+      "note": "Findings cite Uniform Guidance sections."
+    },
+    {
+      "to": "fac-single-audit-report-pdfs",
+      "type": "complements",
+      "via": "report_id",
+      "note": "Same audits: the PDFs hold the full audited report, this source the finding and SEFA-note text as clean rows (and is therefore counted at 0.1 unique)."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "part_of",
+      "via": "report_id",
+      "note": "These two tables are also inside the tabular FAC release."
+    }
+  ],
+  "leads": [],
+  "construction": {
+    "method": "extract",
+    "summary": "Keep the free-text columns of the FAC findings_text and notes_to_sefa tables.",
+    "inputs": [
+      "findings_text.csv",
+      "notes_to_sefa.csv"
+    ],
+    "steps": [
+      "./ofd fetch fac-audit-findings-and-sefa-notes-prose (full run): downloads both CSVs, writes jsonl with report_id, year, reference and text, deletes the CSVs",
+      "join to federal-audit-clearinghouse general.csv on report_id for auditee, auditor and federal award context"
+    ],
+    "tools": [
+      "python3 stdlib csv"
+    ],
+    "compute": "1 GB download, a few CPU-minutes."
+  }
+}

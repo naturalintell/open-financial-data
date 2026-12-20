@@ -1,0 +1,186 @@
+{
+  "id": "china-cninfo-announcements",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "SSE (Shanghai Stock Exchange) disclosure and listed-company data",
+      "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/",
+      "why": "Primary exchange channel; JSON API under query.sse.com.cn needs Referer; overlaps CNINFO."
+    },
+    {
+      "name": "SZSE disclosure",
+      "url": "https://www.szse.cn/disclosure/listed/notice/index.html",
+      "why": "Primary exchange channel for Shenzhen."
+    },
+    {
+      "name": "BSE (Beijing Stock Exchange) announcements",
+      "url": "https://www.bse.cn/disclosure/announcement.html",
+      "why": "Smaller-cap board."
+    },
+    {
+      "name": "China Securities Regulatory Commission (CSRC) administrative penalties",
+      "url": "http://www.csrc.gov.cn/csrc/c101928/zfxxgk_zdgk.shtml",
+      "why": "Enforcement decisions on issuers."
+    },
+    {
+      "name": "AKShare data interface library",
+      "url": "https://github.com/akfamily/akshare",
+      "why": "MIT-licensed wrappers for dozens of Chinese financial endpoints (financial statements, fund data, macro) to seed more sources."
+    },
+    {
+      "name": "China Interbank Bond Market (ChinaBond / CFETS) disclosures",
+      "url": "https://www.chinabond.com.cn/",
+      "why": "Bond issuer disclosures not on CNINFO."
+    },
+    {
+      "name": "National Enterprise Credit Information Publicity System",
+      "url": "https://www.gsxt.gov.cn/",
+      "why": "Official registry; strong anti-bot."
+    }
+  ],
+  "name": "CNINFO (Juchao): China A-share listed-company announcements and reports",
+  "publisher": "Shenzhen Securities Information Co. (CNINFO), CSRC-designated disclosure platform",
+  "jurisdiction": "CN",
+  "homepage": "https://www.cninfo.com.cn/",
+  "description": "The CSRC-designated disclosure site for every company listed in Shanghai, Shenzhen and Beijing: annual, interim and quarterly reports, board and shareholder meeting notices, prospectuses, bond and fund notices, regulatory inquiry letters and replies. About 8 million documents since 2001 (a few earlier), each as a PDF with title, stock code, timestamp and category in a JSON search index. It is the largest open stock-exchange disclosure archive in Chinese.",
+  "data_types": [
+    "announcements",
+    "annual reports",
+    "disclosure text",
+    "regulatory letters",
+    "document index"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "A-share stock code (secCode)",
+    "CNINFO orgId",
+    "announcementId"
+  ],
+  "update_frequency": "continuous (daily)",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; 30 rows per page, deep paging works (page 100+ returned data). Be polite: ~5 requests/s max.",
+    "endpoints": [
+      "POST https://www.cninfo.com.cn/new/hisAnnouncement/query (form: pageNum, pageSize=30, column=szse, tabName=fulltext, seDate=YYYY-MM-DD~YYYY-MM-DD, category, stock, searchkey, isHLtitle=true; Referer header set to the search page)",
+      "https://static.cninfo.com.cn/<adjunctUrl>",
+      "https://www.cninfo.com.cn/new/data/szse_stock.json"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Metadata is easy (keyless JSON POST, per-day windows, ~270k requests, several hours). But the usable text is in ~8M PDFs (~4 TB) on static.cninfo.com.cn that need pdftotext extraction, so the full collection is rated 3, not 2. Referer header sent as the public page does; no UA spoofing."
+  },
+  "license": {
+    "name": "CNINFO terms of use; issuer documents are issuer copyright",
+    "url": "https://www.cninfo.com.cn/new/index",
+    "redistribution": "unknown",
+    "notes": "Public disclosure under CSRC rules and operated by Shenzhen Securities Information (SZSE subsidiary). A site terms/legal page granting or forbidding bulk reuse could not be located in a search (checked 2026-12); not verified. Issuer documents are issuer copyright. Treat as internal research use until the operator confirms; redistribution unknown."
+  },
+  "size": {
+    "records_estimate": 8040000,
+    "bytes_estimate": 4000000000000,
+    "tokens_estimate": 200000000000,
+    "kind": "text",
+    "method": "Per-year totalAnnouncement counts from the live API sum to 8,042,213 announcements (2001-2026; 2002-2026 in two-year blocks re-checked: 8.03M). Mean adjunctSize over 1,800 sampled rows is about 0.5 MB, so about 4 TB of PDF. Audit re-measurement: 36 PDFs drawn at random (3 random days per even year 2004-2026, a random page and row each) run through pdftotext gave a mean of 30.5k characters per document (median far lower: from 0.5k to 227k characters; 20.5 PDF bytes per character); per-year means weighted by the per-year announcement counts give about 211G characters, taken at about 1 token per character = about 200B tokens. The earlier 70B rested on 5 small PDFs of one day. The sample is small and heavy-tailed (low confidence; plausible range 100-300B).",
+    "confidence": "low",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "CrazyEight88/cninfo_announcements",
+      "url": "https://github.com/CrazyEight88/cninfo_announcements",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Same hisAnnouncement endpoint; no licence stated so not copied."
+    },
+    {
+      "name": "2233admin/cninfo-reports-cli",
+      "url": "https://github.com/2233admin/cninfo-reports-cli",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Rust CLI against the same endpoint."
+    },
+    {
+      "name": "QuickStars/Cninfo-announcement-crawler",
+      "url": "https://github.com/QuickStars/Cninfo-announcement-crawler",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Older crawler of the same site."
+    },
+    {
+      "name": "AKShare (stock_zh_a_disclosure_report_cninfo)",
+      "url": "https://github.com/akfamily/akshare",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Wraps the same endpoint with category codes (category_ndbg_szsh = annual report etc.); used to confirm parameter names."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 90,
+    "full_fetch_notes": "Sample mode: N = metadata rows to collect starting from today (30 per request); sample 90 also downloads 5 small PDFs. Per-day windows from 2001-01-01 (the busiest days exceed 4,000 rows = 150 pages). Metadata run is several hours; set CNINFO_DOWNLOAD_DOCS=1 in .env to also pull all PDFs from static.cninfo.com.cn (about 8M files, ~4 TB). Resumable by day file. Category-specific pulls (annual reports only) are possible via category=category_ndbg_szsh etc. column=szse returns Shanghai, Shenzhen and Beijing listings together."
+  },
+  "edges": [
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "A+H dual listing",
+      "note": "A-share issuers with H-share lines disclose in both systems."
+    },
+    {
+      "to": "taiwan-mops",
+      "type": "complements",
+      "via": "",
+      "note": "Greater-China disclosure comparison."
+    },
+    {
+      "to": "sec-foreign-private-issuer-filings",
+      "type": "complements",
+      "via": "company name",
+      "note": "Chinese ADR issuers file 20-F with the SEC."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name / USCC",
+      "note": "Link A-share issuers to LEI."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "stock code (P414)",
+      "note": "Wikidata company items carry SSE/SZSE codes."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Screen issuers and insiders."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "Chinese macro and policy context for disclosed results."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "via": "",
+      "note": "CSRC/exchange inquiry letters are the Chinese analogue of SEC comment letters."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

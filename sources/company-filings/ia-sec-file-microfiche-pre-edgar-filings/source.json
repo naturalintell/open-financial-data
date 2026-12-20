@@ -1,0 +1,208 @@
+{
+  "id": "ia-sec-file-microfiche-pre-edgar-filings",
+  "name": "SEC-File microfiche of pre-EDGAR 10-K, 10-Q and annual report filings, 1974-1997 (Internet Archive OCR, 63,612 fiches)",
+  "vertical": "company-filings",
+  "publisher": "Internet Archive (scans of Q-Data Corporation SEC-File microfiche of filings made with the SEC)",
+  "jurisdiction": "US",
+  "homepage": "https://archive.org/details/securities-exchange-commission",
+  "description": "Each record is one microfiche envelope that reproduces about nine complete SEC filings (mostly Form 10-K and annual reports to shareholders, also 10-Q and 12-K), sold by Q-Data Corporation as SEC-File, with Tesseract OCR text from the Internet Archive. It holds the full prose and financial statements of US public companies filed on paper between 1974 and 1996, the years before EDGAR (1993-96 only phased in), so it extends the EDGAR 10-K history back two decades through the 1970s inflation, the 1980s S&L crisis and the 1987 crash.",
+  "data_types": [
+    "10-K annual reports",
+    "10-Q quarterly reports",
+    "annual reports to shareholders (ARS)",
+    "financial statements",
+    "management discussion and analysis"
+  ],
+  "formats": [
+    "txt (OCR)",
+    "pdf",
+    "hOCR"
+  ],
+  "identifiers": [
+    "archive.org item id (micro_IA<box>_<envelope>)",
+    "company name (index card at the top of each fiche)",
+    "fiscal year end date",
+    "form type",
+    "Q-Data catalog number"
+  ],
+  "update_frequency": "collection still being scanned and OCR'd (about half of the 63,612 envelopes had no OCR text yet when measured)",
+  "coverage": {
+    "start": "1974",
+    "end": "1997"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "none documented; the fetcher uses the shared polite per-host throttle",
+    "endpoints": [
+      "https://archive.org/services/search/v1/scrape?q=collection:securities-exchange-commission&fields=identifier,date,volume,imagecount&count=5000",
+      "https://archive.org/download/<identifier>/<identifier>_djvu.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless scrape API for the listing and a static OCR file per fiche: about 32,000 downloads of 0.55 MB today, up to 63,612 when OCR finishes. The only chore is splitting each fiche into its separate filings (index card with letters A to I, then the filings in order) and tolerating OCR noise, microfiche scan artefacts and skewed tables. Items without imagecount have no _djvu.txt yet (HTTP 404): re-run later."
+  },
+  "license": {
+    "name": "Not stated by the Internet Archive; the underlying filings are public SEC records, the fiche compilation carries a Q-Data Corporation copyright notice",
+    "url": "https://archive.org/about/terms.php",
+    "redistribution": "unknown",
+    "notes": "Each fiche says 'SEC-File is published by Q-Data Corporation ... Duplication of this microfiche in its entirety is prohibited.' The filings themselves are public documents filed with a US federal agency, but the compilation notice and the Internet Archive terms should be reviewed by counsel before any redistribution of the OCR text. Training use of the content is the same legal question as for EDGAR filings."
+  },
+  "size": {
+    "records_estimate": 32052,
+    "bytes_estimate": 16100000000,
+    "tokens_estimate": 4830000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "sec-10k-annual-reports",
+      "edgar-corpus-hf",
+      "hf-pleias-sec-10k"
+    ],
+    "method": "Real count: the scrape API lists 63,612 envelopes, of which 32,052 carry imagecount (OCR finished, sum 8,171,505 images; items without imagecount returned HTTP 404 for _djvu.txt in 30 of 30 probes). Measured mean: HEAD Content-Length of _djvu.txt for 30 random OCR-complete items = 549 KB (range 14 KB to 1.04 MB), 1,975 bytes of text per image on average (n=30), so 8.17M images x 1,975 B = 16.1 GB; cross-check 32,052 x 549 KB = 17.6 GB. ./ofd test on 9 fiches measured 3.34 bytes per token (noisy OCR with numbers): 16.1 GB / 3.34 = 4.83B tokens. Prose character share 82 percent and numeric-line share 6 percent in the sample, so kind text. unique_fraction: by item year among OCR-complete envelopes, 72 percent are 1974-1992 (not on EDGAR), 20 percent 1993-1996 (EDGAR phase-in, taken as 40 percent unique), 7 percent 1997 (EDGAR complete, 0 unique): 0.72 + 0.20 x 0.4 = 0.80, rounded down to 0.75 for undated items. If the remaining 31,562 envelopes are OCR'd the total roughly doubles.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "internetarchive Python library / ia CLI",
+      "url": "https://github.com/jjjake/internetarchive",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Not copied (AGPL); the fetcher calls the documented scrape and download endpoints directly."
+    },
+    {
+      "name": "Internet Archive scrape API",
+      "url": "https://archive.org/developers/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Cursor paging and count parameter; the same cache-key quirk (count) is handled as in the sibling IA fetchers."
+    },
+    {
+      "name": "EDGAR-CORPUS (Loukas et al. 2021, EDGAR 10-K split by item, 1993-2020)",
+      "url": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+      "license": "Apache-2.0 (dataset card)",
+      "used": "consulted",
+      "notes": "Shows the item-level splitting of 10-K text (Item 1, 1A, 7 ...) that can be applied to the OCR'd fiche filings; the dataset starts in 1993 so this source extends the same task back to 1974."
+    },
+    {
+      "name": "tesseract-ocr/tesseract",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "The OCR engine the Internet Archive ran on these fiches (tesseract 5.3.0 in item metadata)."
+    },
+    {
+      "name": "allenai/olmocr",
+      "url": "https://github.com/allenai/olmocr",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Optional layout-aware re-OCR for the worst fiches."
+    }
+  ],
+  "prior_art_searched": "GitHub, Hugging Face (PleIAs/SEC, EDGAR-CORPUS), archive.org collection page and developer docs; no public scraper of this collection or released text corpus of the SEC-File fiches was found.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit=N lists the first scrape page (about 5,000 fiches, boxes 1 to 7) and downloads N spread evenly over it (about 30 s for 10, 7 MB). The full run lists 13 scrape pages and downloads every OCR text (resumable; HTTP 404 means OCR not finished yet and the fiche is skipped, re-run later to pick up the rest). Budget about 17 GB and 4 to 9 hours for the 32,000 fiches that have text today."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "company name / fiscal year",
+      "note": "EDGAR starts 1993 and was phased in to 1996; these fiches hold the paper-era filings before and during the phase-in."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "via": "company name / fiscal year",
+      "note": "Same form family for the years EDGAR does not cover (1974-1992)."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "via": "company name / fiscal year",
+      "note": "Item-split 10-K corpus starting 1993; this adds the earlier two decades."
+    },
+    {
+      "to": "hf-pleias-sec-10k",
+      "type": "complements",
+      "via": "company name / fiscal year",
+      "note": "Full-text 10-K corpus from 1993; this extends it back to 1974."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Company names on the fiche index cards can be matched to current CIKs and tickers by name for surviving issuers."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Bank holding company 10-Ks of the 1980s S&L and bank failures."
+    },
+    {
+      "to": "archive-org-financial-manuals",
+      "type": "complements",
+      "via": "company name",
+      "note": "Moody's and Poor's manuals cover pre-1930; the fiches cover companies of the 1974-1997 period."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "via": "company name / fiscal year",
+      "note": "EDGAR full-text search starts 2001; the fiches add pre-EDGAR text."
+    },
+    {
+      "to": "jst-macrohistory-database",
+      "type": "reports_on",
+      "via": "year",
+      "note": "Corporate disclosure during the 1970s inflation, 1980s banking crisis and 1987 crash."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other IA microfiche collections of corporate and regulatory filings",
+      "url": "https://archive.org/details/microfiche",
+      "why": "1.2M microfiche items; the SEC-File set is one sub-collection. Look for other filing sets (proxy statements, S-1, 8-K) and the US GPO microfiche (collection us-gpo)."
+    },
+    {
+      "name": "Q-Data SEC-File remaining 31,562 envelopes",
+      "url": "https://archive.org/details/securities-exchange-commission",
+      "why": "Still waiting for OCR; re-list quarterly, the text total should about double."
+    },
+    {
+      "name": "SEC Historical Society digital archive",
+      "url": "https://www.sechistorical.org/",
+      "why": "Scanned SEC history documents, speeches and oral histories (not yet checked for bulk access)."
+    }
+  ],
+  "construction": {
+    "method": "ocr",
+    "summary": "Microfiche frames of paper SEC filings, scanned and OCR'd by the Internet Archive, are downloaded as one OCR text file per fiche and split into individual filings.",
+    "inputs": [
+      "scrape API listing of the 63,612 micro_IA items",
+      "one <identifier>_djvu.txt per fiche (Tesseract output shipped with the scan)"
+    ],
+    "steps": [
+      "./ofd fetch ia-sec-file-microfiche-pre-edgar-filings (full run) writes index.jsonl and text/<id>.txt",
+      "split each file on the index card: the first lines list the nine filings as '<letter> COMPANY NAME FORM PERIOD-END', and each filing starts at the next 'SECURITIES AND EXCHANGE COMMISSION / WASHINGTON, D.C. 20549' cover page",
+      "drop the Q-Data copyright header, 'BEST COPY AVAILABLE' and page-number lines; keep company and period from the index card as metadata",
+      "optional quality pass: re-OCR the item PDF (https://archive.org/download/<id>/<id>.pdf) with tesseract 5 or olmocr for fiches whose text is mostly garbage (flag by share of dictionary words below 0.6)"
+    ],
+    "tools": [
+      "Internet Archive Tesseract OCR (already applied)",
+      "tesseract 5 (Apache-2.0) for optional re-OCR",
+      "olmocr (Apache-2.0) for optional layout-aware re-OCR"
+    ],
+    "compute": "download only: about 32,000 requests and 17 GB (4 to 9 hours at one request per second); splitting is a CPU-minutes job; optional re-OCR of the whole set would be about 8M pages (hundreds of GPU-hours)."
+  }
+}

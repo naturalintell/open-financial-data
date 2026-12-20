@@ -1,0 +1,148 @@
+{
+  "id": "irs-pension-funding-segment-rates",
+  "name": "IRS pension plan funding segment rates (IRC 430(h)) current and historical tables",
+  "vertical": "pensions",
+  "publisher": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/retirement-plans/pension-plan-funding-segment-rates",
+  "description": "The three 24-month average segment interest rates (and 25-year averages, corridor limits and applicable percentages) that every US single-employer defined-benefit plan actuary must use to discount future benefits for minimum funding, by plan-year month, under both the post-ARP/IIJA and the pre-ARP rules, with historical tables back to 2009. These rates drive reported pension liabilities, contribution requirements and the funded status in Form 5500 Schedule SB and PBGC filings.",
+  "data_types": [
+    "interest rates",
+    "tables",
+    "regulatory parameters"
+  ],
+  "formats": [
+    "html",
+    "json"
+  ],
+  "identifiers": [
+    "plan year",
+    "applicable month",
+    "segment (1st, 2nd, 3rd)"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; two requests",
+    "endpoints": [
+      "https://www.irs.gov/retirement-plans/pension-plan-funding-segment-rates",
+      "https://www.irs.gov/retirement-plans/historical-funding-segment-rate-tables"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two static HTML pages with plain tables; the fetcher parses every table into JSON lines."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+    "redistribution": "yes",
+    "notes": "Federal agency publication."
+  },
+  "size": {
+    "records_estimate": 29,
+    "bytes_estimate": 380000,
+    "tokens_estimate": 35000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Re-check: ran the full fetch (2 requests): 29 tables parsed, tables.jsonl 52.7 kB = ~22k tokens by tokens.estimate_text, plus ~11k tokens of visible page text on the current-rates page = ~33k, rounded to 35k. Replaces the earlier 60k estimate.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub (irs segment rates scraper, pension discount rate), IRS site, Treasury HQM yield curve pages; no maintained scraper. The underlying Treasury high quality market (HQM) corporate bond yield curve data was not found at a stable URL (lead).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of parsed tables written (sample 20); both pages are always downloaded. Full run (verified): 29 tables, 2 requests, under a second, 53 kB parsed. Monthly refresh by re-running."
+  },
+  "edges": [
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "governs",
+      "via": "Schedule SB funding target, segment rates",
+      "note": "The segment rates are the discount rates used in the Schedule SB actuarial valuation reported by single-employer DB plans."
+    },
+    {
+      "to": "pbgc-data",
+      "type": "governs",
+      "via": "premium funding target, segment rates",
+      "note": "PBGC variable-rate premiums use the same segment rates; also drives plan terminations and insolvencies."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "derived_from",
+      "via": "Treasury high quality corporate bond yield curve (24-month averages)",
+      "note": "Segment rates are averages of corporate bond yields tied to the Treasury yield environment."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "26 CFR 1.430(h)(2)-1",
+      "note": "Rates are published under IRC 430(h)(2) and Treasury regulations."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Related IRS notices and regulations on funding and mortality tables.",
+      "via": "IRC 430(h) notices"
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "note": "IRS notices that announce monthly rates are in the Internal Revenue Bulletin.",
+      "via": "IRS notices publishing monthly rates (Internal Revenue Bulletin)"
+    },
+    {
+      "to": "eiopa-risk-free-rates",
+      "type": "complements",
+      "note": "European analogue: rate curves for discounting pension and insurance liabilities.",
+      "via": "discount curve for pension liabilities (EU Solvency II/IORP)"
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "note": "UK analogue: gilt curves drive PPF 7800 liabilities.",
+      "via": "discount curve for pension liabilities (UK)"
+    },
+    {
+      "to": "pbgc-actuarial-projections-reports",
+      "type": "complements",
+      "via": "discount rates for valuing liabilities",
+      "note": "PBGC reports value liabilities with comparable interest-rate assumptions."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "complements",
+      "via": "plan year, EIN + plan number",
+      "note": "Schedule SB discloses the segment rates a plan used."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury Corporate Bond Yield Curve (HQM) monthly spot-rate files",
+      "url": "https://home.treasury.gov/data/treasury-coupon-issues-and-corporate-bond-yield-curves",
+      "why": "The underlying curve; location not stable in quick tests."
+    },
+    {
+      "name": "IRS applicable mortality tables for pension funding (Notices)",
+      "url": "https://www.irs.gov/retirement-plans/mortality-tables-for-determining-present-value-under-417e3",
+      "why": "Annual mortality tables used with the segment rates."
+    },
+    {
+      "name": "IRS Form 5500 corner and EFAST resources",
+      "url": "https://www.irs.gov/retirement-plans/form-5500-corner",
+      "why": "Form 5500-EZ and Schedule SB instructions."
+    }
+  ]
+}

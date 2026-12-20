@@ -1,0 +1,132 @@
+{
+  "id": "boe-statistical-interactive-database",
+  "name": "Bank of England Statistical Interactive Database (IADB): interest rates, exchange rates, money and credit, bank statistics",
+  "vertical": "central-banks",
+  "publisher": "Bank of England",
+  "jurisdiction": "GB",
+  "homepage": "https://www.bankofengland.co.uk/boeapps/database/",
+  "description": "The Bank of England Statistical Interactive Database (IADB): tens of thousands of series on Bank Rate, SONIA and market rates, sterling exchange rates, gilt yields, effective interest rates on mortgages and deposits, monetary and credit aggregates, bank and building society balance sheets and international reserves. It is the UK counterpart of FRED for money, credit and rates.",
+  "data_types": [
+    "interest rates",
+    "exchange rates",
+    "money and credit",
+    "banking statistics"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "series code (e.g. IUDBEDR)",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1694 (some series)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Unknown.",
+    "endpoints": [
+      "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom={d}&Dateto={d}&SeriesCodes={code}&CSVF=TN&UsingCodes=Y",
+      "https://www.bankofengland.co.uk/boeapps/database/Categories.asp"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The CSV endpoint works with a plain User-Agent, but robots.txt explicitly Disallows /boeapps/database/_iadb-FromShowColumns.asp, /boeapps/iadb and ShowChart.asp for all crawlers, so scripted use is prohibited. Series codes also need discovery through the HTML category pages."
+  },
+  "license": {
+    "name": "Bank of England Database terms (reproduction under OGL)",
+    "url": "https://www.bankofengland.co.uk/legal",
+    "redistribution": "conditional",
+    "notes": "The BoE Legal page says reproduction of data in the Database is subject to the Open Government Licence (attribution; SONIA has a prescribed statement). Technical access is nonetheless disallowed by robots.txt, which a later check confirmed (/boeapps/database/_iadb-FromShowColumns.asp and /boeapps/iadb)."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 600000000,
+    "tokens_estimate": 200000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "boe-gilt-yield-curves",
+      "dbnomics"
+    ],
+    "method": "Not measured because of robots.txt. Assumed order of magnitude: about 30,000 series with a mean of a couple of thousand observations at roughly 3 tokens each; heavily overlapping with data republished on DBnomics and BoE yield-curve files.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Use the interactive database in a browser (https://www.bankofengland.co.uk/boeapps/database/) and its Download CSV or Excel buttons for chosen series.",
+      "2. For bulk use, take the statistical releases that the Bank publishes as files under https://www.bankofengland.co.uk/statistics (Bankstats, Effective interest rates, Money and credit, Capital issuance), whose pages and files are not covered by the IADB disallow.",
+      "3. Alternatively consume the Bank series republished on DBnomics (id: dbnomics) which is keyless."
+    ],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub/PyPI BoE IADB clients; all call the CSV endpoint that robots.txt disallows, so none are used.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched.",
+    "declared": "blocked",
+    "blocked_reason": "bankofengland.co.uk/robots.txt Disallows the IADB CSV endpoints; use the published statistical release files or DBnomics instead."
+  },
+  "edges": [
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "note": "Gilt yield curves published separately by the Bank.",
+      "via": "gilt yields"
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "Rate decisions are the first observations of IUDBEDR.",
+      "via": "Bank Rate"
+    },
+    {
+      "to": "boe-publications-corpus",
+      "type": "complements",
+      "note": "Text outputs of the same institution."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "ONS macro series alongside BoE monetary data.",
+      "via": "money and credit"
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "note": "DBnomics republishes some BoE series keylessly.",
+      "via": "series republished"
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "US counterpart for rates, FX and credit."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "ECB counterpart."
+    },
+    {
+      "to": "uk-pra-publications",
+      "type": "complements",
+      "note": "Aggregates derived from PRA regulatory returns are published as Bankstats.",
+      "via": "regulatory returns"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bank of England Bankstats and Effective Interest Rates release files",
+      "url": "https://www.bankofengland.co.uk/statistics",
+      "why": "xlsx/csv releases of the same series that can be fetched directly if robots allows (check per file)."
+    }
+  ]
+}

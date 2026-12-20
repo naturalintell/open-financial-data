@@ -1,0 +1,158 @@
+{
+  "id": "us-bls-release-calendar",
+  "name": "BLS release schedule: exact release dates and times for CPI, employment situation, JOLTS, PPI and other news releases",
+  "vertical": "macro",
+  "publisher": "U.S. Bureau of Labor Statistics",
+  "jurisdiction": "US",
+  "homepage": "https://www.bls.gov/schedule/news_release/",
+  "description": "The BLS schedule of principal economic indicators and news releases (Employment Situation, CPI, PPI, JOLTS, Employment Cost Index, productivity, import prices, real earnings), per year, with release date, 08:30 ET time and the reference month. These are the highest-impact scheduled macro events for rates and equities; their exact dates are the event anchors for any macro event study.",
+  "data_types": [
+    "release calendar",
+    "event timestamps"
+  ],
+  "formats": [
+    "html",
+    "ics"
+  ],
+  "identifiers": [
+    "release name",
+    "release date",
+    "reference period"
+  ],
+  "update_frequency": "annual schedule",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "Internet Archive public endpoints; the harness throttles per host. bls.gov is not contacted (403 Akamai).",
+    "endpoints": [
+      "https://archive.org/wayback/available?url=www.bls.gov/schedule/{YYYY}/home.htm&timestamp={YYYY}1231",
+      "https://web.archive.org/web/{timestamp}id_/https://www.bls.gov/schedule/{YYYY}/home.htm",
+      "https://web.archive.org/web/{timestamp}id_/https://www.bls.gov/schedule/news_release/bls.ics"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless via the Internet Archive (availability API plus raw id_ snapshots); about 40 requests, slow but simple. Direct bls.gov access is blocked by Akamai (403) and is not attempted. Snapshot freshness depends on Archive crawl dates, and years before 2008 are not in the same layout or not archived."
+  },
+  "license": {
+    "name": "U.S. government work, public domain",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "redistribution": "yes",
+    "notes": "BLS content is public domain (US government work). Snapshots are fetched from the Internet Archive, not bls.gov."
+  },
+  "size": {
+    "records_estimate": 3000,
+    "bytes_estimate": 2500000,
+    "tokens_estimate": 150000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: the current ICS feed has 313 events (about 160 per year, about 40 tokens each) and each year page is about 95 KB of HTML (mostly navigation boilerplate; the release table is about 150 rows at about 50 tokens). About 19 years (2008 onward) x 160 rows x 50 tokens = about 150k tokens of usable schedule content.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FRED API releases/dates",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/releases_dates.html",
+      "license": "FRED terms",
+      "used": "consulted",
+      "notes": "Keyed route to historical BLS and BEA release dates; catalogued as fred-release-calendar."
+    },
+    {
+      "name": "Internet Archive Wayback availability API",
+      "url": "https://archive.org/help/wayback_api.php",
+      "license": "Archive terms of use; snapshots of public-domain BLS pages",
+      "used": "yes",
+      "notes": "Used as the keyless route to bls.gov schedule pages that return 403 directly."
+    }
+  ],
+  "prior_art_searched": "bls.gov schedule pages (403), FRED API docs.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts years (newest first); the ICS feed is always fetched. Full run: ICS plus schedule/<YYYY>/home.htm and news_release/<YYYY>_sched.htm for 2008 to next year, each resolved through the Wayback availability API (about 40 pages, a few minutes; Wayback is slow, roughly 10 to 20 s per page; resumable, existing files skipped). bls.gov itself returns 403 to scripted clients and is never contacted; snapshots are the Internet Archive's public copies. Older snapshots predate later revisions, so use the snapshot nearest the end of each year as the final schedule. Output is raw HTML/ICS."
+  },
+  "edges": [
+    {
+      "to": "bls-timeseries",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "Release dates of each BLS data set."
+    },
+    {
+      "to": "alfred",
+      "type": "reports_on",
+      "via": "vintage date",
+      "note": "The first-release vintage date equals the scheduled release date."
+    },
+    {
+      "to": "fred-release-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "FRED's keyed copy of the same schedule, including BLS."
+    },
+    {
+      "to": "bea-release-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "Companion statistical-agency calendar."
+    },
+    {
+      "to": "census-economic-indicators-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "Companion statistical-agency calendar."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "influences",
+      "via": "release timestamp",
+      "note": "CPI, payrolls and unemployment markets close and resolve at BLS release times."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "influences",
+      "via": "release timestamp",
+      "note": "Yield response to the 08:30 release."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "influences",
+      "via": "release timestamp",
+      "note": "VIX response around CPI and jobs releases."
+    },
+    {
+      "to": "atlanta-fed-market-probability-tracker",
+      "type": "influences",
+      "via": "release timestamp",
+      "note": "Market reaction to CPI/jobs."
+    },
+    {
+      "to": "fed-board-press-releases",
+      "type": "complements",
+      "via": "date",
+      "note": "Scheduled event anchors."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BLS Public Data API v2 release metadata",
+      "url": "https://www.bls.gov/developers/",
+      "why": "Series, not schedule; but latest-release dates appear in series catalog."
+    },
+    {
+      "name": "Wayback Machine snapshots of bls.gov/schedule",
+      "url": "https://web.archive.org/web/2020*/https://www.bls.gov/schedule/news_release/",
+      "why": "Historical schedules without hitting bls.gov."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "datagov-catalog-finance",
+  "name": "Data.gov catalogue: finance, budget, tax and banking datasets (US federal, state, city)",
+  "vertical": "public-finance",
+  "publisher": "GSA / Data.gov",
+  "jurisdiction": "US",
+  "homepage": "https://catalog.data.gov/",
+  "description": "One record per Data.gov catalogue entry (DCAT metadata; ~527k US federal, state, county and city datasets) matching one of 35 finance terms: title, description, publisher, keywords, themes, licence and download links. A discovery layer over everything US agencies publish, including the finance datasets other sources do not yet cover.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Data.gov identifier / slug",
+    "DCAT identifier",
+    "publisher",
+    "landing page URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host; per_page up to 1000",
+    "endpoints": [
+      "https://catalog.data.gov/search?q=<term>&per_page=1000&after=<cursor>",
+      "https://catalog.data.gov/openapi.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless cursor-paged JSON API (the legacy CKAN endpoint at /api/3/action is gone; the new API is documented in openapi.json)."
+  },
+  "license": {
+    "name": "US Government work for federal entries; state and local entries carry their own licence",
+    "url": "https://www.data.gov/privacy-policy/",
+    "redistribution": "conditional",
+    "notes": "Metadata of federal datasets is public domain; non-federal harvested entries follow their publishers."
+  },
+  "size": {
+    "records_estimate": 24070,
+    "bytes_estimate": 65401676,
+    "tokens_estimate": 19067544,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "socrata-discovery-finance-datasets",
+      "arcgis-hub-finance-datasets"
+    ],
+    "method": "Measured by running the full fetch once: the cursor paging ends well below the 20,000-hit cap, 24,070 unique datasets over 35 terms, 65,401,676 bytes of JSONL in 29 s; tokens = bytes / 3.43 bytes per token from ./ofd test. The earlier 120k-dataset assumption was 5x too high. unique_fraction 0.7: about 19 percent of records point to Socrata portals (landing page /d/xxxx-xxxx) and 2 percent to ArcGIS Hub, which are catalogued as their own sources; the rest are federal and other harvests. Relevance check on the full run: about 27 percent of titles contain a finance keyword; the rest are keyword noise, kept because the crawl cannot tell them apart.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Data.gov catalog API OpenAPI spec",
+      "url": "https://catalog.data.gov/openapi.json",
+      "license": "public",
+      "used": "yes",
+      "notes": "Documents /search (q, per_page up to 1000, after cursor) used directly."
+    },
+    {
+      "name": "GSA/data.gov (catalog.data.gov source)",
+      "url": "https://github.com/GSA/data.gov",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Confirms the new catalog stack and harvest model (federal DCAT data.json plus Socrata/ArcGIS harvests)."
+    }
+  ],
+  "prior_art_searched": "GitHub GSA/data.gov and the catalog's openapi.json; the older api.gsa.gov v3 CKAN proxy now needs a key so was not used.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: cursor paging (after=) of 1,000 rows per request for each of 35 terms, de-duplicated by identifier. Measured: about 30 s, ~65 MB of JSONL, 24,070 datasets. Relevance is loose: 'bank' returns sea-floor banks, 'credit' and 'budget' return satellite and instrument data; filter on theme, publisher and keyword when selecting finance files."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "reports_on",
+      "via": "dataset identifier",
+      "note": "Catalogues federal spending datasets."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "reports_on",
+      "via": "dataset identifier",
+      "note": "Treasury datasets are catalogue entries."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "reports_on",
+      "via": "dataset identifier",
+      "note": "Census finance releases."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "reports_on",
+      "via": "dataset identifier",
+      "note": "FDIC datasets."
+    },
+    {
+      "to": "socrata-discovery-finance-datasets",
+      "type": "derived_from",
+      "via": "Socrata dataset id (4x4)",
+      "note": "Data.gov harvests Socrata portals."
+    },
+    {
+      "to": "arcgis-hub-finance-datasets",
+      "type": "derived_from",
+      "via": "ArcGIS item id",
+      "note": "Data.gov harvests ArcGIS Hub sites."
+    },
+    {
+      "to": "data-europa-eu-catalogue-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "European equivalent."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Data.gov harvest source list (federal data.json endpoints)",
+      "url": "https://catalog.data.gov/harvest",
+      "why": "Each agency's data.json is the primary source for these records; a later pass could crawl them directly."
+    },
+    {
+      "name": "Kaggle Datasets (finance tag)",
+      "url": "https://www.kaggle.com/datasets?tags=13304-finance",
+      "why": "Largest third-party finance dataset collection; API needs a key."
+    }
+  ]
+}

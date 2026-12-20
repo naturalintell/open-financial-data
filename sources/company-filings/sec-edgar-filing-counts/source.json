@@ -1,0 +1,110 @@
+{
+  "id": "sec-edgar-filing-counts",
+  "name": "SEC DERA EDGAR filing counts by form type",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission (DERA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/dera/data/dera_edgarfilingcounts",
+  "description": "One CSV of counts of public EDGAR filings per year and form type, 1993 to present, refreshed each quarter. It is the ground truth for sizing and for planning crawls of every form family in the directory.",
+  "data_types": [
+    "reference",
+    "statistics"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "form type"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1993",
+    "end": "2026 Q3"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/number-edgar-filings-form-type/filings_type_year_{mmyy}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 190 KB file; fetcher discovers the newest file name from the data-library page."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 11800,
+    "bytes_estimate": 190000,
+    "tokens_estimate": 70000,
+    "kind": "tabular",
+    "method": "Measured from the published file (187.9 KB, 11,803 rows, total 18.8 million filings) via a manual fetch; /2.9 bytes per token.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-edgar-filing-counts. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 1,
+    "sample_limit_meaning": "Not used: the file is fetched whole; sample value 1.",
+    "full_fetch_notes": "Single file, trivial. The fetcher reads the DERA page for the newest filings_type_year_MMYY.csv (currently 0926) and falls back to guessed quarter-end names. Re-run quarterly. Totals used to size the form-family sources: 10-K family 354k filings, 10-Q 881k, 8-K 2.12M, 6-K/20-F/40-F 608k, proxies 444k, UPLOAD+CORRESP 420k, Form 4 4.67M. These totals come from the file as first read; recompute them from the CSV."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "note": "Counts the filings in the archive."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on"
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on"
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "reports_on"
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "reports_on",
+      "note": "Form D counts by year."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Division of Corporation Finance statistics",
+      "url": "https://www.sec.gov/divisions/corpfin/cfannualreports.shtml",
+      "why": "Staff review statistics and annual reports."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

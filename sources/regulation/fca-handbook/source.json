@@ -1,0 +1,172 @@
+{
+  "id": "fca-handbook",
+  "name": "FCA Handbook (UK Financial Conduct Authority rulebook) via the Handbook API",
+  "vertical": "regulation",
+  "publisher": "UK Financial Conduct Authority",
+  "jurisdiction": "GB",
+  "homepage": "https://handbook.fca.org.uk/handbook-api",
+  "description": "The FCA's complete rulebook for conduct and prudential regulation of UK financial firms: Principles (PRIN), Senior Management (SYSC), Conduct of Business (COBS), Market Conduct (MAR), Client Assets (CASS), Decision Procedure and Penalties (DEPP), Enforcement (ENF), the Glossary and over 90 more sourcebooks. One record is a rule, guidance or evidential provision with its status and handbook-notice history. Public sitemap lists 34,247 Handbook pages.",
+  "data_types": [
+    "regulatory rulebook",
+    "guidance",
+    "glossary"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Handbook reference (COBS 4.2.1R)",
+    "Module code",
+    "Handbook Notice number",
+    "FS Register firm reference number (in guidance)"
+  ],
+  "update_frequency": "monthly (at least 10 Handbook Notices a year)",
+  "coverage": {
+    "start": "current Handbook only (the API serves the latest version)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Not published; terms require securing the API token. The website does not allow direct API queries, so use scripts or Postman/RapidAPI.",
+    "endpoints": [
+      "https://api.handbook.fca.org.uk/openapi.json (needs token)",
+      "https://www.handbook.fca.org.uk/assets/sitemapfile/sitemap.xml (public)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free account and token needed (human step); the website itself is an Angular SPA and its terms forbid crawling it, so the API is the only route. Endpoint list visible only with the token; parameterised walk still to be written; rate limits unpublished. Level 3 on the assumption the token is obtained."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (via FCA Handbook Terms & Conditions)",
+    "url": "https://handbook.fca.org.uk/footer-widget/terms-and-conditions",
+    "redistribution": "conditional",
+    "notes": "Read live (clause 25): information on the Site or API may be used under OGL v3.0; acknowledge the source (c FCA, clause 26). But access is by API token only; clause 35.3 forbids scrapers or crawlers on the website other than through the API, clause 13 lets the FCA revoke access and require deletion of API Data, clause 18 reserves ownership of the API Data, and the Handbook text is in places adapted from EUR-Lex (CC BY 4.0) and ESMA. Treat redistribution as conditional on those terms."
+  },
+  "size": {
+    "records_estimate": 7000,
+    "bytes_estimate": 80000000,
+    "tokens_estimate": 15000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "A later check read the saved sitemap: 34,248 <loc> entries but only 17,060 unique pages (17,204 are #paragraph fragments), of which about 10,000 are PDF/guideline files under api-handbook.fca.org.uk/files/ (third-party EU Level 3 documents the API may not serve) and about 7,000 are Handbook module/chapter/section pages. Assumed about 2,200 tokens of text per page: 7,000 x 2,200 = about 15M. The earlier 34,247 pages x 1.7 KB = 60M counted anchors as pages. Not measurable without a token.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://handbook.fca.org.uk/handbook-api in a browser and read the Terms & Conditions (they apply to the token).",
+      "Click Sign in, then create a free account on handbook.fca.org.uk with your own email address and verify it (the site mails a confirmation link).",
+      "Sign in and open the Handbook API page again; generate or copy your API token. It is shown only to you; do not share it.",
+      "In the repo root create the file .env if it does not exist (it is git-ignored) and add the line: FCA_HANDBOOK_API_TOKEN=paste-your-token-here",
+      "Run: ./ofd test fca-handbook. It saves openapi.json plus the parameter-free endpoints under .samples/fca-handbook/.",
+      "Open .samples/fca-handbook/openapi.json, check the auth scheme (the fetcher sends 'Authorization: Bearer <token>'; edit _headers() if the spec says otherwise) and the list of module/chapter/section paths, then ask for the full-walk code to be added."
+    ],
+    "env": [
+      "FCA_HANDBOOK_API_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FCA Handbook API launch announcement",
+      "url": "https://www.fca.org.uk/news/blogs/making-compliance-simpler-opening-fca-handbook-new-api",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Says the API is free for registered users and serves the latest Handbook only."
+    },
+    {
+      "name": "FCA Handbook sitemap (public)",
+      "url": "https://www.handbook.fca.org.uk/assets/sitemapfile/sitemap.xml",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Complete list of Handbook page URLs, used to size the corpus and cross-check API coverage."
+    },
+    {
+      "name": "GitHub search: fca-handbook",
+      "url": "https://github.com/search?q=fca-handbook&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Only RAG demos (MIT) over downloaded Handbook text; no maintained API client."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'fca-handbook' (2026-12): only small RAG demos built on the PDFs, none that fetch the API; FCA FAQ and API portal pages; api.handbook.fca.org.uk/openapi.json returns 403 without a token.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "NOT a complete full-run implementation and UNTESTED LIVE (no token, and none may be created here). It saves openapi.json and every parameter-free GET endpoint. The parameterised endpoints (module, chapter, section) cannot be coded until openapi.json is readable, so after the token is set the first job is to read .samples/fca-handbook/openapi.json and add the walk in fetch(). The earlier version also downloaded the public sitemap; that was removed because the Terms (35.3) forbid crawling the website outside the API. The API serves the current Handbook only (no history, per the FCA FAQ) and is rate-limited per user and path, limits unpublished. Expect about 7,000 section/chapter pages."
+  },
+  "edges": [
+    {
+      "to": "uk-legislation",
+      "type": "implements",
+      "note": "FCA rules are made under the Financial Services and Markets Act 2000 and its statutory instruments.",
+      "via": "enabling Act"
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "implements",
+      "note": "Prudential sourcebooks (MIFIDPRU, IFPRU) apply Basel standards."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "note": "COBS, MAR and others implement MiFID II, MAR and UK-retained EU regulations.",
+      "via": "CELEX"
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "US analogue: SEC rules and comment process."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "US self-regulatory conduct rules equivalent to COBS."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Regulated firms can be matched via company number in the FS Register.",
+      "via": "company number"
+    },
+    {
+      "to": "uk-frc-library",
+      "type": "complements",
+      "note": "Listing rules and the UK Corporate Governance Code work together."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCA Financial Services Register",
+      "url": "https://register.fca.org.uk/s/",
+      "why": "Authorised firms, individuals and permissions; has an open API (registration needed)."
+    },
+    {
+      "name": "FCA consultation papers and policy statements",
+      "url": "https://www.fca.org.uk/publications/consultation-papers",
+      "why": "CPs and PSs as PDF/HTML: the UK's rulemaking record, with feedback to responses."
+    },
+    {
+      "name": "FCA Handbook Notices",
+      "url": "https://www.fca.org.uk/publication/handbook",
+      "why": "Each monthly notice lists the Handbook changes made."
+    },
+    {
+      "name": "FCA enforcement final notices",
+      "url": "https://www.fca.org.uk/news/news-stories?n_type=final-notice",
+      "why": "Enforcement decisions with fines (PDF/HTML); join to firms by FRN."
+    },
+    {
+      "name": "PRA Rulebook and policy statements",
+      "url": "https://www.prarulebook.co.uk/",
+      "why": "Prudential Regulation Authority equivalent of the Handbook, server-rendered HTML."
+    },
+    {
+      "name": "FCA data and statistics (complaints, financial promotions)",
+      "url": "https://www.fca.org.uk/data",
+      "why": "Open datasets on complaints and firm data."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "clinicaltrials-gov",
+  "name": "ClinicalTrials.gov registry (API v2)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. National Library of Medicine",
+  "jurisdiction": "Global",
+  "homepage": "https://clinicaltrials.gov/data-api/api",
+  "description": "One record per registered clinical study (about 616,000): sponsor and collaborators, conditions, interventions, design, eligibility text, enrolment, status and dates, locations, and posted results. For finance it is the pipeline disclosure for biotech and pharma: trial phases and read-out timing explain much of the value of small-cap drug developers, and sponsors link to public companies and venture-backed startups.",
+  "data_types": [
+    "trial registrations",
+    "structured",
+    "free text (protocols, outcomes)"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "NCT ID",
+    "sponsor name",
+    "org study ID",
+    "MeSH terms",
+    "intervention names",
+    "facility/location",
+    "secondary IDs (EudraCT, ISRCTN)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "About 50 requests per minute per IP documented; helper throttles to 5 req/s, lower the page rate if throttled",
+    "endpoints": [
+      "https://clinicaltrials.gov/api/v2/studies?pageSize=1000&pageToken=",
+      "https://clinicaltrials.gov/api/v2/studies/download?format=json.zip (single bulk zip)",
+      "https://clinicaltrials.gov/api/v2/stats/size"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 1,000 studies per page, about 620 pages for everything; or one bulk zip. Documented limit of about 50 requests/minute is generous at this page size."
+  },
+  "license": {
+    "name": "US Government work, with submitter-owned text",
+    "url": "https://clinicaltrials.gov/about-site/terms-conditions",
+    "redistribution": "yes",
+    "notes": "NLM states the data may be used freely; some submitted text may carry the submitter's own rights, see the terms page."
+  },
+  "size": {
+    "records_estimate": 615845,
+    "bytes_estimate": 10677000000,
+    "tokens_estimate": 2780000000,
+    "kind": "mixed",
+    "method": "API /stats/size reports totalStudies 615,845 and averageSizeBytes 17,337 = 10.68 GB of JSON; 3.84 bytes/token measured by ./ofd test on a 50-study sample (18 KB/study there, consistent with the API average).",
+    "confidence": "high",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ClinicalTrials.gov API v2 documentation and bulk download",
+      "url": "https://clinicaltrials.gov/data-api/about-api",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "pageSize/pageToken pagination and /stats/size confirmed live."
+    },
+    {
+      "name": "AACT database (CTTI)",
+      "url": "https://aact.ctti-clinicaltrials.org/",
+      "license": "public (no restrictions stated by CTTI)",
+      "used": "consulted",
+      "notes": "Postgres snapshot of the same registry requiring a free account; not needed because the API is keyless."
+    }
+  ],
+  "prior_art_searched": "clinicaltrials.gov data API docs, AACT, GitHub search for ClinicalTrials.gov scrapers.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "No limit: about 616 page requests of 1,000 studies (about 11 GB JSON); resumable with the stored nextPageToken. Alternative single download: /api/v2/studies/download?format=json.zip."
+  },
+  "edges": [
+    {
+      "to": "nih-reporter",
+      "type": "joins_on",
+      "via": "NCT id",
+      "note": "NIH clinical studies table links projects to trials."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "sponsor name",
+      "note": "Public sponsors announce trial results in 8-Ks."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "sponsor name",
+      "note": "Pipeline tables in biotech 10-Ks describe these trials."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "sponsor / company name",
+      "note": "Small biotechs funded by SBIR run registered trials."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "sponsor / issuer name",
+      "note": "Private biotech financing rounds."
+    },
+    {
+      "to": "federal-register",
+      "type": "influences",
+      "note": "FDA and HHS rules (FDAAA 801 and the Final Rule) mandate registration and results reporting."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "complements",
+      "via": "intervention / sponsor",
+      "note": "Drug patents and trials for the same compounds."
+    },
+    {
+      "to": "openfda-drug-bulk",
+      "type": "complements",
+      "via": "drug name / NDA number",
+      "note": "Trials behind approved products and labels."
+    },
+    {
+      "to": "fda-orange-book",
+      "type": "complements",
+      "via": "drug name / applicant",
+      "note": "Trial sponsors and the approved products they lead to."
+    }
+  ],
+  "leads": [
+    {
+      "name": "WHO International Clinical Trials Registry Platform (ICTRP)",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform",
+      "why": "Global aggregation of 17 national trial registries, covers non-US trials."
+    },
+    {
+      "name": "EU Clinical Trials Register (EudraCT) and CTIS",
+      "url": "https://www.clinicaltrialsregister.eu/",
+      "why": "EU trial registrations with sponsor and results data."
+    },
+    {
+      "name": "FDA Drugs@FDA and Purple Book data files",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files",
+      "why": "Approvals and sponsors that complete the trial-to-market path."
+    },
+    {
+      "name": "FDA Orange Book patent and exclusivity data",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "why": "Links drug approvals to patent numbers and exclusivity expiry, key for pharma valuation."
+    },
+    {
+      "name": "AACT (Aggregate Analysis of ClinicalTrials.gov) Postgres dump",
+      "url": "https://aact.ctti-clinicaltrials.org/downloads",
+      "why": "Normalised relational form of the same data."
+    }
+  ]
+}

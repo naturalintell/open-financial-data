@@ -1,0 +1,168 @@
+{
+  "id": "brazil-ibge-pnadc-microdata",
+  "name": "IBGE PNAD Contínua quarterly microdata (Brazil household labour survey)",
+  "vertical": "households-labor",
+  "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+  "jurisdiction": "BR",
+  "homepage": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html",
+  "description": "Person-level microdata from Brazil's continuous household sample survey (about 211,000 households per quarter): employment status, formal/informal work, hours, earnings from every source, social benefits, education, household composition and geography, with design weights. One row is a person in a quarter. It is the primary source for Brazilian labour-market slack, wages and household income, and for informality that official payroll data miss.",
+  "data_types": [
+    "household microdata",
+    "labour force",
+    "income",
+    "informality"
+  ],
+  "formats": [
+    "zip (fixed-width txt)",
+    "xls",
+    "pdf"
+  ],
+  "identifiers": [
+    "UPA (primary sampling unit)",
+    "V1008 household number",
+    "V2003 person order",
+    "UF state code",
+    "Capital/RM codes",
+    "CNAE-Domiciliar industry",
+    "COD occupation"
+  ],
+  "update_frequency": "quarterly (about 7 weeks after quarter end)",
+  "coverage": {
+    "start": "2012 Q1",
+    "end": "2026 Q3"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; public FTP over HTTPS",
+    "endpoints": [
+      "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/{year}/PNADC_{QQ}{year}.zip",
+      "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/Documentacao/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "59 static zips (12.1 GB), no key, directory listing parseable. Files are fixed width without a header; the Dicionario_e_input zip (SAS/Stata/R scripts) is needed to decode them, and file names carry a revision date that changes when IBGE republishes."
+  },
+  "license": {
+    "name": "IBGE open data (Brazil federal open-data policy, Decreto 8.777/2016); no explicit licence text confirmed",
+    "url": "https://www.ibge.gov.br/en/access-to-information/institutional/documents/national-infrastructure-of-open-data-inda.html",
+    "redistribution": "conditional",
+    "notes": "A later check could not confirm the earlier 'CC BY 4.0' claim: ibge.gov.br policy pages return 403 to scripted clients and searches found no licence statement. Public-use microdata are published openly without registration; reuse must not attempt re-identification. Cite IBGE as source. Confirm terms in a browser before redistributing."
+  },
+  "size": {
+    "records_estimate": 27000000.0,
+    "bytes_estimate": 112000000000.0,
+    "tokens_estimate": 42000000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: 59 quarterly zips = 12.08 GB. Zip member read live: newest quarter 1.856 GB from 240 MB, first quarter 1.973 GB from 217 MB (7.7-9.1x), so about 1.9 GB x 59 = 112 GB of fixed-width text. ./ofd test measured 2.66 bytes per token on 3,000 lines of the 2026 Q3 file, giving 42 B tokens. Rows are heavily space/zero padded so the true information content is lower; the survey also re-interviews households for five quarters, so quarters overlap partly.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Gabriel-Assuncao/PNADcIBGE",
+      "url": "https://github.com/Gabriel-Assuncao/PNADcIBGE",
+      "license": "see repo (CRAN package)",
+      "used": "consulted",
+      "notes": "R package that downloads and labels PNADC microdata from the same FTP paths; confirms the layout and the dictionary files."
+    },
+    {
+      "name": "datazoompuc/datazoom.social",
+      "url": "https://github.com/datazoompuc/datazoom.social",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "R package for downloading IBGE household surveys with panel identification."
+    },
+    {
+      "name": "IBGE FTP and PNADC documentation (official)",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/Documentacao/",
+      "license": "IBGE open data",
+      "used": "yes",
+      "notes": "Paths and the input-layout scripts."
+    }
+  ],
+  "prior_art_searched": "GitHub (PNADcIBGE, PNADC microdados); IBGE FTP.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = lines of the newest quarterly .txt (read via Range inside the remote zip) plus the dictionary zip. Full run: all 59 quarterly zips (12 GB), all files in Documentacao/ (found by listing); resumable. If IBGE republishes a quarter under a new dated file name both versions may appear in the listing: keep the newest."
+  },
+  "edges": [
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "ISO country BR",
+      "note": "ILO labour indicators for Brazil are harmonised from PNAD."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "state (UF)",
+      "note": "Household credit exposure vs household income and employment."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "state/municipality code",
+      "note": "Social transfers (Bolsa Familia) and wages."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO country BR",
+      "note": "Brazil labour indicators."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO country BR",
+      "note": "Macro unemployment series."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "labour force concepts",
+      "note": "US monthly labour force survey for cross-country comparison."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "ISO country BR",
+      "note": "Income inequality in Brazil."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IBGE PNAD Contínua annual supplements (income from all sources, education, ICT)",
+      "url": "https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Anual/Microdados/",
+      "why": "Annual visit files with full income and supplement modules."
+    },
+    {
+      "name": "IBGE POF Pesquisa de Orcamentos Familiares (household budget survey)",
+      "url": "https://ftp.ibge.gov.br/Orcamentos_Familiares/",
+      "why": "Brazil's expenditure survey, equivalent of the CE survey."
+    },
+    {
+      "name": "Brazil Ministry of Labour CAGED and RAIS microdata",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho",
+      "why": "Administrative formal-employment records with employer id (CNPJ); FTP access."
+    },
+    {
+      "name": "IBGE Censo Demografico microdata",
+      "url": "https://ftp.ibge.gov.br/Censos/",
+      "why": "Complete-count and sample census data."
+    },
+    {
+      "name": "IBGE CEMPRE central business register aggregates",
+      "url": "https://ftp.ibge.gov.br/Cadastro_Central_de_Empresas/",
+      "why": "Firm counts, employment and wages by municipality and CNAE."
+    }
+  ]
+}

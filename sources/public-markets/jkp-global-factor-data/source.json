@@ -1,0 +1,147 @@
+{
+  "id": "jkp-global-factor-data",
+  "name": "JKP Global Factor Data (Jensen, Kelly, Pedersen): 153 characteristic factors across 93 countries",
+  "vertical": "public-markets",
+  "publisher": "Jensen, Kelly and Pedersen (jkpfactors.com)",
+  "jurisdiction": "Global",
+  "homepage": "https://jkpfactors.com/data",
+  "description": "Daily and monthly long-short portfolio returns for 153 stock characteristics (value, momentum, quality, investment, low risk and others) in about 93 countries, with the number of stocks per leg, in capped value-weighted, value-weighted and equal-weighted form. It is the open, replicable global counterpart to Compustat/CRSP-based factor libraries and is the cleanest free source for international anomaly research.",
+  "data_types": [
+    "factor returns",
+    "long-short portfolios",
+    "anomaly characteristics"
+  ],
+  "formats": [
+    "CSV (zipped)",
+    "Parquet",
+    "JSON"
+  ],
+  "identifiers": [
+    "country (ISO3)",
+    "factor name",
+    "date"
+  ],
+  "update_frequency": "annual (a release each year, plus corrections)",
+  "coverage": {
+    "start": "1926",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are served from S3/CDN. Helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://data.jkpfactors.com/public/availability.json",
+      "https://data.jkpfactors.com/public/[{region}]_[{theme}]_[{monthly|daily}]_[{vw_cap|vw|ew}].zip",
+      "https://data.jkpfactors.com/public/other/{nyse_cutoffs,return_cutoffs,return_cutoffs_daily}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zip files at predictable URLs listed in a JSON manifest. The only cost is size: the six all_countries zips are about 2.8 GB zipped (HEAD: 45 MB x3 monthly, 879, 874, 873 MB daily), 11.8 GB as CSV."
+  },
+  "license": {
+    "name": "CC BY-NC 4.0 (data); MIT (analysis code)",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "redistribution": "conditional",
+    "notes": "Stated on jkpfactors.com/data: data licensed CC BY-NC 4.0 (attribution, non-commercial); code is MIT. Cite Jensen, Kelly and Pedersen (2023), Journal of Finance. Non-commercial use only."
+  },
+  "size": {
+    "records_estimate": 215000000,
+    "bytes_estimate": 11800000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Read the zip central directories over HTTP Range for all six files: monthly vw_cap 191.5 MB, vw 180.5 MB, ew 180.8 MB; daily vw_cap 3,897 MB, vw 3,669 MB, ew 3,676 MB = 11.79 GB of CSV (2.76 GB zipped). At the measured 2.35 bytes per token = 5.0B raw tokens, discounted to 0.6 (3.0B) because the three weightings re-use the same stock universe, n_stocks and dates and differ only in weights; per-country, region and theme files are subsets of all_countries and are not fetched.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bkelly-lab/jkp-data (official code)",
+      "url": "https://github.com/bkelly-lab/jkp-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Code to rebuild the factors from WRDS; the public downloadable files are used here instead."
+    },
+    {
+      "name": "jkpfactors.com website file manifest",
+      "url": "https://data.jkpfactors.com/public/availability.json",
+      "license": "CC BY-NC 4.0",
+      "used": "yes",
+      "notes": "URL pattern read from the page's JavaScript and verified with HEAD and Range requests."
+    }
+  ],
+  "prior_art_searched": "jkpfactors.com download page source, GitHub bkelly-lab/jkp-data.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = megabytes of the all_countries monthly vw_cap CSV read over a Range request. Full run downloads six all_countries zips (2.76 GB zipped, 11.8 GB CSV; the three daily zips are about 875 MB each), resumable by skipping existing files. Per-country, per-region and per-theme files, size-specific US files, portfolio files (public/portfolios/) and industry files (public/industry/) are also on the manifest and can be added from availability.json."
+  },
+  "edges": [
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "via": "factor returns",
+      "note": "Global counterpart of the Fama-French factors."
+    },
+    {
+      "to": "open-source-asset-pricing",
+      "type": "complements",
+      "via": "anomaly signals",
+      "note": "Overlapping characteristic universe built by a different team."
+    },
+    {
+      "to": "aqr-data-library",
+      "type": "complements",
+      "via": "factor returns",
+      "note": "AQR QMJ, BAB and momentum factors against JKP's replications."
+    },
+    {
+      "to": "global-q-factors",
+      "type": "complements",
+      "via": "factor returns",
+      "note": "q-factor model returns for the US."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "complements",
+      "via": "accounting items (book equity, earnings) behind the characteristics; no shared key",
+      "note": "Accounting characteristics behind the factors come from company filings."
+    },
+    {
+      "to": "ssrn",
+      "type": "reports_on",
+      "via": "paper title",
+      "note": "Jensen, Kelly and Pedersen (2023) \"Is There a Replication Crisis in Finance?\" documents the factors."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date, country",
+      "note": "Macro series to condition the factor returns on."
+    }
+  ],
+  "leads": [
+    {
+      "name": "JKP portfolios and industry files (public/portfolios, public/industry)",
+      "url": "https://data.jkpfactors.com/public/availability.json",
+      "why": "Characteristic-sorted portfolio returns by country; larger than the factor files."
+    },
+    {
+      "name": "JKP Compustat/CRSP-free stock-level characteristics (WRDS only)",
+      "url": "https://jkpfactors.com/jkp-wrds-guide",
+      "why": "Stock-level data requires WRDS access, so it stays out."
+    },
+    {
+      "name": "Welch-Goyal equity premium predictors",
+      "url": "https://sites.google.com/view/agoyal145",
+      "why": "Macro return predictors for the same asset-pricing literature."
+    }
+  ]
+}

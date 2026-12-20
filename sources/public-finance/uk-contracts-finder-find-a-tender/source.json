@@ -1,0 +1,162 @@
+{
+  "id": "uk-contracts-finder-find-a-tender",
+  "name": "UK Contracts Finder and Find a Tender (OCDS release packages)",
+  "vertical": "public-finance",
+  "publisher": "UK Cabinet Office (Crown Commercial Service)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.find-tender.service.gov.uk/",
+  "description": "Every UK public procurement notice as OCDS JSON: Contracts Finder (central-government and below-threshold tenders, awards and contracts from 2015) and Find a Tender Service (above-threshold notices since the UK left the EU, January 2021, under the Procurement Act 2023 regime from 2025). Each release has buyer, supplier names and company numbers, values, CPV codes, procedure, dates and free-text descriptions, so UK public spending can be joined to Companies House.",
+  "data_types": [
+    "procurement notices",
+    "contract awards",
+    "structured",
+    "free text"
+  ],
+  "formats": [
+    "json (OCDS)"
+  ],
+  "identifiers": [
+    "OCID",
+    "Companies House number",
+    "CPV code",
+    "Notice identifier",
+    "Buyer ID",
+    "Supplier ID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015 (Contracts Finder); 2021 (Find a Tender)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless. Contracts Finder asks for 'reasonable' use and throttles heavy clients; Find a Tender allows about 5 requests per second but responds slowly (several seconds per 100-release page).",
+    "endpoints": [
+      "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?publishedFrom=&publishedTo=&limit=100",
+      "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom=&updatedTo=&limit=100"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless cursor-paginated APIs, windowed by day. Full history is about 4,000 daily windows and some 12,000 page calls, each taking seconds on Find a Tender; Contracts Finder rejects same-day from/to windows (use [day, day+1))."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "Attribution to the Cabinet Office. Notices include named buyer contacts."
+  },
+  "size": {
+    "records_estimate": 1200000,
+    "bytes_estimate": 9800000000,
+    "tokens_estimate": 2900000000,
+    "kind": "mixed",
+    "method": "Counted releases on sample days: Contracts Finder 101 (2015), 269 (2019), 351 (2023), 152 (2026) per day at about 6.1 KB each; Find a Tender 161 (2022) and 506 (2026) per day at about 11 KB each. About 260 publishing days a year: Contracts Finder 2015-2026 about 715k releases x 6.1 KB = 4.4 GB; Find a Tender 2021-2026 about 490k x 11 KB = 5.4 GB. Total 9.8 GB / 3.42 bytes per token measured by ./ofd test on 200 releases. Rough extrapolation from point samples, so low confidence.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "open-contracting-data-registry"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Contracts Finder OCDS API documentation (official)",
+      "url": "https://www.contractsfinder.service.gov.uk/apidocumentation/home",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Search endpoint and cursor links."
+    },
+    {
+      "name": "Find a Tender OCDS API documentation (official)",
+      "url": "https://www.find-tender.service.gov.uk/apidocumentation",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "ocdsReleasePackages endpoint."
+    },
+    {
+      "name": "open-contracting/kingfisher-collect (UK spiders)",
+      "url": "https://github.com/open-contracting/kingfisher-collect",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "United_Kingdom_Contracts_Finder and United_Kingdom_FTS spiders for the same endpoints."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit counts releases per service (30 each; the newest day with data). Full run walks every day from 2015-01-01 (Contracts Finder) and 2021-01-01 (Find a Tender) to today, one JSONL file per day per service, resumable by skipping existing files. Find a Tender is slow: expect many hours; run the two services in parallel processes if needed. Contracts Finder history before 2015 is thin."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "Companies House company number",
+      "note": "Supplier and buyer identifiers in awards."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Who controls the winning suppliers."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "supersedes",
+      "note": "UK left TED for Find a Tender at the end of 2020."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "note": "OCP also publishes UK OpenTender data."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "note": "Public Contracts Regulations 2015 and the Procurement Act 2023 mandate these notices."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "note": "Financial-sector procurement by public bodies."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "Public sector finance statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK Government spending over GBP 25,000 (departmental transparency CSVs)",
+      "url": "https://www.gov.uk/government/collections/spending-over-25000",
+      "why": "Monthly payments by every central government department, CSV on data.gov.uk."
+    },
+    {
+      "name": "UK Government Major Projects Authority / NISTA data",
+      "url": "https://www.gov.uk/government/collections/major-projects-data",
+      "why": "Cost and delivery confidence of the largest projects."
+    },
+    {
+      "name": "Public Contracts Scotland and Sell2Wales",
+      "url": "https://www.publiccontractsscotland.gov.uk/",
+      "why": "Devolved procurement portals with OCDS exports."
+    },
+    {
+      "name": "UK Local authority revenue outturn (MHCLG)",
+      "url": "https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing",
+      "why": "Local government finance returns."
+    },
+    {
+      "name": "UK Treasury OSCAR / PESA datasets",
+      "url": "https://www.gov.uk/government/statistics/public-expenditure-statistical-analyses-2024",
+      "why": "Public expenditure statistical analyses by function."
+    }
+  ]
+}

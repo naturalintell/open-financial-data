@@ -1,0 +1,176 @@
+{
+  "id": "de-bundestag-lobbyregister",
+  "name": "German Bundestag Lobbyregister (every registered lobbyist, with spending, funders, staff and regulatory projects)",
+  "vertical": "politics-influence",
+  "publisher": "Deutscher Bundestag (Lobbyregister fuer die Interessenvertretung gegenueber dem Deutschen Bundestag und der Bundesregierung)",
+  "jurisdiction": "DE",
+  "homepage": "https://www.lobbyregister.bundestag.de/",
+  "description": "One JSON entry per registered lobbyist or lobbying organisation (about 7,000): legal form, legal representatives, named lobbyists and entrusted persons, former government functions, fiscal-year lobbying spend and headcount in bands, donors and membership fees, main funding sources, memberships, statements and contracts, and the regulatory projects (bills, ordinances) each one lobbies on, with printed-matter numbers. The German counterpart of the US LDA register and the most detailed national register in Europe, linking lobbyists (including banks, insurers, asset managers and their associations) to named laws.",
+  "data_types": [
+    "lobbying register",
+    "people and organisations",
+    "spending bands",
+    "regulatory projects"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Lobbyregister number (R000000)",
+    "regulatory project number (RV0000000)",
+    "Bundestag printed-matter (Drucksache) numbers",
+    "register entry id"
+  ],
+  "update_frequency": "continuous (the download is regenerated whenever entries change)",
+  "coverage": {
+    "start": "2022-01-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; a single request returns the whole register (~500 MB with details). A separate REST API (api.lobbyregister.bundestag.de) needs an API key; this fetcher does not use it.",
+    "endpoints": [
+      "https://www.lobbyregister.bundestag.de/sucheDetailJson?sort=REGISTRATION_DESC (all entries with full details, ~500 MB)",
+      "https://www.lobbyregister.bundestag.de/sucheJson?sort=REGISTRATION_DESC (summary only, ~18 MB)",
+      "https://www.lobbyregister.bundestag.de/json-schemas/current/Lobbyregistersuche-Registereintrag-Details-schema.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless HTTP GET returns the whole register. The only cost is the 500 MB size, which is why the sample reads a byte-range cut of the detail document and splits it into complete entries."
+  },
+  "license": {
+    "name": "Bundestag Lobbyregister open-data download (no explicit licence text found)",
+    "url": "https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716",
+    "redistribution": "unknown",
+    "notes": "Section 4(2) LobbyRG requires the register contents to be machine readable and the Bundestag offers the JSON download for that purpose, but the page states no reuse licence. Entries include names of natural persons acting as lobbyists; treat as public-register data and check the Bundestag's terms before redistributing."
+  },
+  "size": {
+    "records_estimate": 7057,
+    "bytes_estimate": 501926780,
+    "tokens_estimate": 120000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the sucheDetailJson response is 501,926,780 bytes for 7,057 entries (resultCount in the summary file); measured 4.17 bytes/token on the first 40 entries (the newest, so smaller than average) => ~120M tokens. Per-entry size varies a lot (a one-person entry is ~10 KB, large associations hold hundreds of KB), so the real figure could sit 20-30 percent either way.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bundesAPI/bundestag-lobbyregister-api",
+      "url": "https://github.com/bundesAPI/bundestag-lobbyregister-api",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Community OpenAPI description of the register API (needs the API key the Bundestag publishes); this fetcher uses the keyless JSON download instead."
+    },
+    {
+      "name": "openstate/lobbyregister",
+      "url": "https://github.com/openstate/lobbyregister",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Open State Foundation tooling around the register."
+    },
+    {
+      "name": "Bundestag JSON schemas and Swagger docs",
+      "url": "https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716",
+      "license": "official documentation",
+      "used": "yes",
+      "notes": "Endpoint names (sucheJson, sucheDetailJson) and entry schema come from the official open-data page."
+    }
+  ],
+  "prior_art_searched": "Bundestag open-data page, GitHub search (lobbyregister), bundesAPI organisation",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit counts register entries. Sample range-reads about limit x 90 kB of the detail JSON and splits complete entries into entries.jsonl. Full run downloads the ~500 MB JSON in one resumable request, then streams it into entries.jsonl (about 7,000 lines). Re-run on a schedule: the file changes daily, and registerEntryVersions lists the history of each entry."
+  },
+  "edges": [
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "lobbyist / client name",
+      "note": "US counterpart: LD-1/LD-2 filings with issue areas and spend"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "Many entries are also in the EU Transparency Register; compare declared spend"
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "French AGORA register of interest representatives"
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "complements",
+      "via": "organisation name"
+    },
+    {
+      "to": "ireland-lobbying-register",
+      "type": "complements",
+      "via": "organisation name"
+    },
+    {
+      "to": "de-abgeordnetenwatch-api",
+      "type": "complements",
+      "via": "MdB name / organisation name",
+      "note": "Lobbyists meet and fund the politicians whose side jobs and votes abgeordnetenwatch records"
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "influences",
+      "via": "regulatory project title / Drucksache number",
+      "note": "Each entry lists the draft laws and ordinances it lobbies on; the enacted text is in Gesetze im Internet"
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "joins_on",
+      "via": "organisation name / commercial register number",
+      "note": "Legal-form and registered-office fields link a lobbyist company to its Handelsregister entry"
+    },
+    {
+      "to": "germany-offeneregister",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Open snapshot of German company officers, usable to match legal representatives"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "person / organisation name",
+      "note": "PEP and sanctions screening of named lobbyists and entrusted persons"
+    },
+    {
+      "to": "de-bundestag-open-data-plenary-drucksachen",
+      "type": "influences",
+      "via": "MdB name / Drucksache number / regulatory project",
+      "note": "Lobbying contacts and regulatory projects target Bundestag papers and members"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bundestag Lobbyregister REST API v2 (pointInTime parameter, last 18 months of history)",
+      "url": "https://api.lobbyregister.bundestag.de/rest/v2/swagger-ui/",
+      "why": "Gives point-in-time versions of each entry; needs the key the Bundestag publishes on its open-data page (not used here)."
+    },
+    {
+      "name": "Bundestag DIP: Drucksachen and Plenarprotokolle",
+      "url": "https://dip.bundestag.de/",
+      "why": "The printed-matter numbers in regulatory projects link to the bills themselves; API needs a key."
+    },
+    {
+      "name": "Bundestag Abgeordnete: Nebeneinkuenfte (side income) pages",
+      "url": "https://www.bundestag.de/abgeordnete",
+      "why": "Official source of the side-income bands that abgeordnetenwatch republishes."
+    }
+  ]
+}

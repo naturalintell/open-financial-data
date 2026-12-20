@@ -1,0 +1,164 @@
+{
+  "id": "moex-iss-market-history",
+  "name": "Moscow Exchange ISS daily trading history (shares, bonds, indices, FX swaps and spot, futures; 1997-present)",
+  "vertical": "public-markets",
+  "publisher": "Moscow Exchange (MOEX)",
+  "jurisdiction": "RU",
+  "homepage": "https://www.moex.com/a2920",
+  "description": "MOEX's Informational and Statistical Server (ISS) is a keyless web API that serves the exchange's daily trading history per security since 1997: open, high, low, close, volume, value, number of trades and waited-average price for shares, bonds (with yields and durations), indices, currency market instruments and FORTS futures and options. It is the only exchange-published historical price API found that needs no registration.",
+  "data_types": [
+    "daily prices",
+    "bond yields",
+    "index levels",
+    "FX market data",
+    "futures",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "MOEX SECID (ticker)",
+    "ISIN (in bond rows)",
+    "board id (TQBR, TQCB, RFUD)",
+    "trade date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1997-03",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Not published; the server is slow from outside Russia (about 2-5 s per call) and pages at 100 rows. Served over plain http (https presents a certificate chain that standard trust stores reject)",
+    "endpoints": [
+      "http://iss.moex.com/iss/history/engines/{engine}/markets/{market}/securities.json?date=YYYY-MM-DD&start=N",
+      "http://iss.moex.com/iss/history/engines/{engine}/markets/{market}/dates.json",
+      "http://iss.moex.com/iss/engines/{engine}/markets/{market}/securities/{SECID}/candles.json?from=&till=&interval=1",
+      "http://iss.moex.com/iss/securities/{SECID}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No key and a clean documented API, but the full run is about 7,000 trading days x 5 markets x up to 25 pages = several hundred thousand slow calls, and https fails certificate validation so the plain-http endpoint is used."
+  },
+  "license": {
+    "name": "MOEX website agreement and market data policy (archive data for individual use)",
+    "url": "https://www.moex.com/en/datapolicy/",
+    "redistribution": "no",
+    "notes": "MOEX provides delayed (15 minute) and historical data free through ISS, but its website agreement bars users from distributing market data or derived data to third parties or making it publicly available, and an older tariff document states archive data is for individual use. Redistribution needs the Exchange's written approval."
+  },
+  "size": {
+    "records_estimate": 10000000,
+    "bytes_estimate": 2600000000,
+    "tokens_estimate": 1100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED from measured rows. On 2024-01-09 the ISS cursor totals were shares 249 on TQBR (529 across all boards), bonds 2,495, indices 453, currency 684 and futures 530 rows; measured JSON sizes per row in the sample were bonds 322 B, shares 162 B, indices 273 B, currency 67 B, futures 132 B, giving about 1.1 MB per trading day in 2024. Earlier years have far fewer instruments (shares 168 rows in 2000, 173 in 2005): assumed 1.1 MB x 1,250 days (2022-2026) + 0.4 MB x 2,500 days (2010-2021) + 0.05 MB x 3,300 days (1997-2009) = 2.6 GB. Harness measured 2.39 bytes per token: 2.6e9 / 2.39 = 1.1e9 tokens.",
+    "confidence": "low",
+    "notes": "Earlier-year row counts were not measured because calls were too slow to sample every era. Intraday candles (1-minute from about 2011) and the live trades endpoint are not counted."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Moscow Exchange ISS programming interface docs",
+      "url": "https://www.moex.com/a2920",
+      "license": "n/a (official documentation)",
+      "used": "yes",
+      "notes": "Documented history, dates and paging cursor semantics; confirmed live."
+    },
+    {
+      "name": "WLM1ke/apimoex",
+      "url": "https://github.com/WLM1ke/apimoex",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community Python client for ISS; confirmed endpoint shapes and history paging."
+    },
+    {
+      "name": "finmap-org/data-russia",
+      "url": "https://github.com/finmap-org/data-russia",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Mirror of MOEX data in a GitHub repo; not needed."
+    }
+  ],
+  "prior_art_searched": "GitHub (apimoex), MOEX docs",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of 100-row pages per market fetched for the fixed trading day 2024-01-09 (5 markets), plus the engines and markets reference lists; a 2-page sample takes about 70 seconds because each call takes several seconds. Full run walks every weekday from each market's first date (dates.json) to today and downloads all pages (resumable: existing day files skipped). Holidays return no rows."
+  },
+  "edges": [
+    {
+      "to": "ofac-recent-actions",
+      "type": "complements",
+      "via": "issuer name, designation date",
+      "note": "Sanctions designations and licences against price and liquidity of Russian issuers and the ruble."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "complements",
+      "via": "ADR/GDR ticker",
+      "note": "Russian companies with depositary receipts."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "reports_on",
+      "via": "issuer name, date",
+      "note": "Sanctions designations against price and liquidity of the named issuers."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "index, date",
+      "note": "Alternative daily index history."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "via": "date",
+      "note": "Oil and gas prices that drive the Russian market."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "currency, date",
+      "note": "Effective exchange rate and debt securities statistics for Russia."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "date, country RU",
+      "note": "IMF macro and balance-of-payments series for Russia."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "ADR/GDR issuer name",
+      "note": "Russian issuers with US-listed depositary receipts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MOEX ISS candles (1-minute history)",
+      "url": "https://www.moex.com/a2920",
+      "why": "Intraday candle history per security, keyless but per-security paging."
+    },
+    {
+      "name": "MOEX corporate action and bond reference (ISS securities, coupons, amortizations)",
+      "url": "http://iss.moex.com/iss/securities/",
+      "why": "Bond coupon schedules and issuer reference data."
+    },
+    {
+      "name": "Bank of Russia statistics and key rate",
+      "url": "https://www.cbr.ru/eng/statistics/",
+      "why": "Macro and monetary series beside the exchange history."
+    }
+  ]
+}

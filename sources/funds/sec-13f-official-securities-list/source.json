@@ -1,0 +1,160 @@
+{
+  "id": "sec-13f-official-securities-list",
+  "name": "SEC Official List of Section 13(f) Securities (quarterly)",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/official-list-section-13f-securities",
+  "description": "The SEC's quarterly list of every security eligible to be reported on Form 13F (CUSIP, issuer name, class title, status), published as TXT and PDF. It defines which positions institutional managers must report, so it is the denominator and security master for the 13F Data Sets and the CUSIP-to-issuer bridge for institutional ownership analysis.",
+  "data_types": [
+    "reference",
+    "security_master"
+  ],
+  "formats": [
+    "txt",
+    "pdf"
+  ],
+  "identifiers": [
+    "CUSIP",
+    "issuer name"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/investment/13flist{YYYY}q{Q}.txt (links read from the page; some are irregular, e.g. 13flist2026q2-txt.txt)",
+      "https://www.sec.gov/files/investment/13flist{YYYY}q{Q}.pdf",
+      "https://www.sec.gov/divisions/investment/13f/13flist{YYYY}q{Q}.pdf (1996 onward, PDF only)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One static file per quarter, but SEC requires a contact email in the User-Agent (OFD_CONTACT). Link names are irregular (e.g. 13flist2026q2-txt.txt) and older quarters are PDF only under /divisions/, so the fetcher reads the links from the page instead of guessing names. PDFs need a third-party parser. Page and link names verified on the live page (via a separate reader)."
+  },
+  "license": {
+    "name": "US federal government work (SEC website policy)",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "The page has no explicit licence; it says the list is made available for use in preparing Form 13F reports. SEC website content is generally US government work and public domain, fair-access limit of 10 requests per second applies."
+  },
+  "size": {
+    "records_estimate": 2000000,
+    "bytes_estimate": 90000000,
+    "tokens_estimate": 28000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "sec-13f-data-sets"
+    ],
+    "method": "ASSUMED, not measured: about 25k eligible securities per quarter at ~60 bytes per line = ~1.5 MB TXT, times ~60 quarters with TXT, divided by ~3.2 bytes/token. Consecutive quarters repeat >85% of entries and the 13F Data Sets carry CUSIP and issuer name for every reported holding, hence unique_fraction 0.15.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com, replacing the address with one SEC can reach you at. Nothing else is needed: no key, no account.",
+      "Run ./ofd test sec-13f-official-securities-list. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair-access policy requires.",
+      "Expect status 'passed' with 3 files in .samples/sec-13f-official-securities-list/. The fetcher reads the file links from the SEC page, so if it reports no links found, open the page URL in a browser and check the layout."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC official list page",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/official-list-section-13f-securities",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names taken from the page."
+    },
+    {
+      "name": "13f list parsers on GitHub",
+      "url": "https://github.com/search?q=13flist+cusip&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Fixed-width TXT parsing examples."
+    }
+  ],
+  "prior_art_searched": "SEC page; GitHub search for 13flist parsers.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of newest files (TXT files first, then PDFs). Full run downloads every TXT and PDF link on the page (about 120 files, resumable). TXT is fixed-width; PDF text extraction needs a third-party parser, so PDFs are saved raw."
+  },
+  "edges": [
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Eligible-security master vs reported holdings."
+    },
+    {
+      "to": "sec-13d-13g",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Beneficial ownership filings on the same securities."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Map CUSIP to FIGI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "issuer name to CIK",
+      "note": "Issuer identity."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Fund holdings of listed securities."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN derived from CUSIP",
+      "note": "Issuer LEI."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "Exchange Act section 13(f)",
+      "note": "The list is the SEC staff list required under Section 13(f) of the Exchange Act (15 U.S.C. 78m(f)) and Rule 13f-1."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "17 CFR 240.13f-1",
+      "note": "Rule 13f-1 defines the 13(f) securities the list enumerates."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "complements",
+      "via": "issuer name -> CIK",
+      "note": "Resolve listed issuers to EDGAR entities by name (CUSIP is not in submissions)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form 13F notice and combination reports",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets",
+      "why": "Lists of managers whose holdings are reported by others."
+    },
+    {
+      "name": "SEC 13F FOIA confidential treatment",
+      "url": "https://www.sec.gov/foia",
+      "why": "Positions withheld from the public data."
+    }
+  ]
+}

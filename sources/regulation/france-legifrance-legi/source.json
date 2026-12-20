@@ -1,0 +1,196 @@
+{
+  "id": "france-legifrance-legi",
+  "name": "LEGI: French consolidated legislation and codes (DILA / Legifrance open data, XML)",
+  "vertical": "regulation",
+  "publisher": "DILA (Direction de l'information legale et administrative), Legifrance",
+  "jurisdiction": "FR",
+  "homepage": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/",
+  "description": "The full Legifrance consolidated-law database as XML: every article (LEGIARTI), section (LEGISCTA) and text (LEGITEXT) of the French codes, laws, ordinances, decrees and orders, with each historic version, its validity dates and its state (in force, repealed, modified). It includes the Code monetaire et financier, Code de commerce, Code des assurances and Code de la consommation, and is the French counterpart to the US Code plus eCFR.",
+  "data_types": [
+    "legal text",
+    "consolidated codes",
+    "version history",
+    "legal cross-references"
+  ],
+  "formats": [
+    "xml",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "LEGIARTI / LEGISCTA / LEGITEXT id",
+    "JORFTEXT id (Journal officiel)",
+    "NOR number",
+    "ELI"
+  ],
+  "update_frequency": "daily increments; full archive refreshed about monthly",
+  "coverage": {
+    "start": "1789 (historic versions; most content from 1990s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published. One large static file plus daily increments.",
+    "endpoints": [
+      "https://echanges.dila.gouv.fr/OPENDATA/LEGI/",
+      "https://echanges.dila.gouv.fr/OPENDATA/LEGI/Freemium_legi_global_{stamp}.tar.gz",
+      "https://echanges.dila.gouv.fr/OPENDATA/LEGI/LEGI_{stamp}.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One 1.2 GB tar.gz at a stable URL plus daily increments, no key, no rate limit. But the tar holds about a million small XML files and versions must be reconciled by applying the increments in date order (legi.py does this), so the full collection needs disk and processing care."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Free reuse with attribution of the source and date of last update. DILA's Freemium offer is the free full-database distribution; check the presentation PDF in the same directory for the current conditions."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 11000000000,
+    "tokens_estimate": 210000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Archive Freemium_legi_global (1.2 GB) expands about 9.3x to roughly 11 GB of XML in about a million members; tag-stripped text is 43 percent of the XML bytes (300-file sample) = 4.7 GB at about 3.4 bytes per token = about 1.4B tokens of whole-corpus text (this was already a stripped figure). The collection is all consolidated French law (codes, laws, decrees, orders) including historic versions, so tokens_estimate is the financial share (monetary and financial code, tax code, commercial code, insurance, customs, consumer credit): 0.15 is a proxy taken from the shares measured on other statute books in this audit (Japan 14%, US Code 20%, CFR 22%, UK about 15%), not measured on this corpus, giving about 210M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Legifrance open data presentation (DILA)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/LEGI/DILA_LEGI_Presentation_20170824.pdf",
+      "license": "Licence Ouverte",
+      "used": "consulted",
+      "notes": "Describes the tar layout and XML structure."
+    },
+    {
+      "name": "Legilibre / legi.py (Changaco)",
+      "url": "https://github.com/Legilibre/legi.py",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Maintained Python tool that downloads the Freemium archive plus increments and loads them into SQLite; the logic for applying increments follows it."
+    }
+  ],
+  "prior_art_searched": "GitHub (Legilibre/legi.py), echanges.dila.gouv.fr LEGI directory and its presentation PDF, data.gouv.fr. SocialGouv/legi-data was listed earlier but its URL no longer resolves, so it was removed.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "Full mode downloads the 1.2 GB Freemium archive and all later daily increments, resumable through .part files; it does not extract. After download run tar xzf, then apply the increments in date order (legi.py does this and builds a queryable SQLite). Archive roughly 11 GB unpacked with about a million files.",
+    "sample_limit_meaning": "limit = number of XML members to extract from the first 1.5 MB range of the archive (300 is a good sample).",
+    "sample_limit_notes": "Sample reads the first 1.5 MB of the archive by Range request, which is the repealed-texts section; the full run downloads the whole archive."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive / regulation citations in article text",
+      "note": "French codes transpose EU directives such as MiFID II, Solvency II and CRD."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "via": "LEGIARTI article ids cited in decisions",
+      "note": "Court decisions cite the code articles held here."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "governs",
+      "via": "Code de commerce articles",
+      "note": "The Code de commerce mandates the commercial announcements published in BODACC."
+    },
+    {
+      "to": "france-balo",
+      "type": "governs",
+      "via": "Code monetaire et financier",
+      "note": "Issuer legal notices follow rules in the CMF."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "governs",
+      "via": "Code monetaire et financier / AMF General Regulation",
+      "note": "The CMF mandates regulated information of listed issuers."
+    },
+    {
+      "to": "france-assemblee-nationale-open-data",
+      "type": "influences",
+      "via": "bill number -> law (NOR / JORFTEXT)",
+      "note": "Bills and amendments become the laws consolidated here."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "governs",
+      "via": "Loi Sapin II articles",
+      "note": "The lobbyist register is mandated by statute held here."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "subject / EU origin",
+      "note": "UK consolidated law for comparison."
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "complements",
+      "via": "subject / EU origin",
+      "note": "German federal law for comparison."
+    },
+    {
+      "to": "spain-boe-legislation",
+      "type": "complements",
+      "via": "subject / EU origin",
+      "note": "Spanish consolidated law."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "governs",
+      "via": "Code de commerce",
+      "note": "Company register obligations."
+    },
+    {
+      "to": "canada-a2aj-legislation",
+      "type": "complements",
+      "via": "subject",
+      "note": "Bilingual national law corpus for comparison."
+    },
+    {
+      "to": "australia-federal-register-of-legislation",
+      "type": "complements",
+      "via": "subject",
+      "note": "Consolidated national law corpus for comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "JORF (Journal officiel) open data dump",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/JORF/",
+      "why": "Original publication of every French law, decree and order since 1990; the unconsolidated counterpart of LEGI."
+    },
+    {
+      "name": "KALI collective agreements",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/KALI/",
+      "why": "Collective agreements (banking, insurance, finance branch conventions) in the same XML format."
+    },
+    {
+      "name": "CNIL and CONSTIT decisions",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/",
+      "why": "Constitutional Council and CNIL texts in the same DILA series."
+    },
+    {
+      "name": "ACPR and AMF doctrine",
+      "url": "https://acpr.banque-france.fr/fr/doctrine",
+      "why": "French prudential and market regulator guidance, positions and recommendations."
+    },
+    {
+      "name": "Legilibre pre-built LEGI SQLite",
+      "url": "https://github.com/Legilibre/legi.py",
+      "why": "Ready index of the archive for fast lookup by article."
+    }
+  ]
+}

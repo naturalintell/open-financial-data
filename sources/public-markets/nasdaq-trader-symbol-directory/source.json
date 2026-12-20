@@ -1,0 +1,192 @@
+{
+  "id": "nasdaq-trader-symbol-directory",
+  "name": "Nasdaq Trader Symbol Directory, Options Roots, Halts and Reg SHO Threshold Lists",
+  "vertical": "public-markets",
+  "publisher": "Nasdaq (Nasdaq Trader)",
+  "jurisdiction": "US",
+  "homepage": "https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs",
+  "description": "Reference files listing every Nasdaq-listed and other-exchange-listed US security (symbol, name, market tier, ETF flag, test-issue flag, financial status), every listed options root, a live trading-halts feed, and daily Regulation SHO threshold securities lists. They are the free master list used to clean tickers and to map symbols to listing venues.",
+  "data_types": [
+    "security master",
+    "listings",
+    "trading halts",
+    "threshold securities"
+  ],
+  "formats": [
+    "pipe-delimited text",
+    "rss/xml"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "CQS symbol",
+    "ACT symbol",
+    "options root"
+  ],
+  "update_frequency": "daily (symbol files refreshed several times a day); threshold lists daily",
+  "coverage": {
+    "start": "2009-03 (threshold lists); snapshots are current-state only",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No documented limit; static files. Directory files are snapshots, so the collection run must archive each day itself.",
+    "endpoints": [
+      "https://www.nasdaqtrader.com/dynamic/symdir/{nasdaqlisted|otherlisted|nasdaqtraded|bondslist|options}.txt",
+      "https://www.nasdaqtrader.com/dynamic/symdir/regsho/nasdaqth{YYYYMMDD}.txt",
+      "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain static files, no key. Only the threshold lists have history (about 4,400 small files); the others are overwritten daily."
+  },
+  "license": {
+    "name": "Nasdaq copyright statement (one personal, non-commercial copy; other use needs written consent)",
+    "url": "https://www.nasdaqtrader.com/Trader.aspx?id=CopyDisclaimMain",
+    "redistribution": "no",
+    "notes": "Nasdaq's Copyright & Disclaimer says site content may not be copied, stored, distributed or otherwise used without prior written consent except one unaltered copy for personal non-commercial use, and that Nasdaq stock symbols are proprietary. The files are openly downloadable and no automated-access ban was found, but there is no open licence: ask Nasdaq before redistributing or training commercially."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 107000000,
+    "tokens_estimate": 40000000,
+    "kind": "tabular",
+    "method": "One snapshot: 2.0 MB of directory files plus the 92 MB options.txt (Content-Length) plus 0.16 MB halts; about 4,400 threshold lists x about 3 KB = 13 MB. Total about 107 MB / 2.68 bytes per token measured by ./ofd test on the sample = about 40M tokens. Daily re-snapshots would add the same again each day but are not unique content.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Nasdaq Trader symbol directory definitions (official)",
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs",
+      "license": "Nasdaq terms",
+      "used": "yes",
+      "notes": "File names and column definitions."
+    },
+    {
+      "name": "Nasdaq Trader Reg SHO threshold page (official)",
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=RegSHOThreshold",
+      "license": "Nasdaq terms",
+      "used": "yes",
+      "notes": "Daily file pattern regsho/nasdaqth{YYYYMMDD}.txt, confirmed back to 2009."
+    },
+    {
+      "name": "GitHub: rreichel3/US-Stock-Symbols",
+      "url": "https://github.com/rreichel3/US-Stock-Symbols",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Daily-archived ticker lists derived from these files; shows the community pattern of snapshotting them."
+    }
+  ],
+  "prior_art_searched": "Nasdaq Trader docs, GitHub search for nasdaqlisted.txt consumers, PyPI for symbol list packages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts Reg SHO threshold lists (newest first); small snapshots are always fetched and options.txt is cut at 1 MB in sample mode. Full run downloads the 92 MB options.txt once and about 4,400 tiny threshold files. Re-run daily to build history of the snapshot files. NYSE, Cboe and other exchanges' threshold lists are published on their own sites."
+  },
+  "edges": [
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Names and ETF flags for the daily short volume symbols."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol master for short interest."
+    },
+    {
+      "to": "sec-fails-to-deliver",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Threshold securities are those with persistent fails to deliver."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Map listed symbols to FIGIs."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Issuer linkage via SEC company_tickers."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Rule 203(c)(6) of Regulation SHO defines threshold securities. (edge direction: this dataset records activity regulated by the rule)"
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "via": "options root",
+      "note": "Cboe options and index data for the same roots."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "note": "Futures and options market data from another venue family"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Audit: shares an identifier with sec-company-tickers."
+    },
+    {
+      "to": "sec-13f-official-securities-list",
+      "type": "joins_on",
+      "via": "CUSIP and symbol",
+      "note": "Audit: shares an identifier with sec-13f-official-securities-list."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "symbol",
+      "note": "Audit: same subject from another angle or jurisdiction as nyse-trading-halts-history."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYSE Reg SHO threshold securities list",
+      "url": "https://www.nyse.com/regulation/threshold-securities",
+      "why": "NYSE and NYSE American threshold lists; the NYSE API returned an empty body from this IP, so a browser-like flow may be needed."
+    },
+    {
+      "name": "Nasdaq Trader trade halts history",
+      "url": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHaltHistory",
+      "why": "Historical halts and resumptions through an ASP form; needs POST emulation."
+    },
+    {
+      "name": "Nasdaq Trader monthly market summary and issue volume",
+      "url": "https://www.nasdaqtrader.com/Trader.aspx?id=MonthlyMarketSummary",
+      "why": "Monthly volume statistics per issue."
+    },
+    {
+      "name": "NYSE listed company directory",
+      "url": "https://www.nyse.com/listings_directory/stock",
+      "why": "Official NYSE list with listing dates."
+    },
+    {
+      "name": "SEC company_tickers.json",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "why": "Ticker to CIK map; belongs to the SEC EDGAR slice."
+    },
+    {
+      "name": "Nasdaq Trader short interest and other data products",
+      "url": "https://www.nasdaqtrader.com/Trader.aspx?id=DPUSdata",
+      "why": "Index of Nasdaq data products and ITCH specification documents."
+    }
+  ]
+}

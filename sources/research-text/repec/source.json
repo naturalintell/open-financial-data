@@ -1,0 +1,189 @@
+{
+  "name": "RePEc (Research Papers in Economics): working papers, articles and books metadata",
+  "publisher": "RePEc volunteers (hosted by Federal Reserve Bank of St. Louis, IDEAS)",
+  "jurisdiction": "Global",
+  "homepage": "https://repec.org/",
+  "description": "The decentralised bibliography of economics: ~2,400 publisher archives (central banks, universities, IMF, World Bank, NBER, BIS, ECB, journals) publish ReDIF records with title, authors, abstract, JEL codes, keywords, DOI, handle and a file URL that points to the open full text where one exists. About 5M items; the standard open index of working-paper series in economics and finance.",
+  "data_types": [
+    "working papers",
+    "journal articles",
+    "abstracts",
+    "metadata"
+  ],
+  "formats": [
+    "redif",
+    "rdf"
+  ],
+  "identifiers": [
+    "RePEc handle",
+    "DOI",
+    "JEL code",
+    "ISSN",
+    "RePEc Short-ID (authors)"
+  ],
+  "update_frequency": "continuous (mirror updated daily)",
+  "coverage": {
+    "start": "1990s (some series earlier)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "rsync daemon, no key. RePEc asks users not to scrape ideas.repec.org and to use rsync or the ReDIF mirror instead.",
+    "endpoints": [
+      "rsync://rsync.repec.org/RePEc-ReDIF/",
+      "rsync://rsync.repec.org/RePEc-AMF/",
+      "rsync://rsync.repec.org/CitEc-AMF/",
+      "rsync://rsync.repec.org/RePEc-OAI-DC/",
+      "https://ideas.repec.org/getdata.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One rsync command mirrors everything; the fetcher shells out to the system rsync with an include filter for *.rdf and *.redif. Nothing to parse for the raw mirror. The fetcher needs `rsync` on PATH (macOS and Linux have it)."
+  },
+  "license": {
+    "name": "Non-commercial use with attribution (RePEc terms); metadata supplied by publishers",
+    "url": "https://ideas.repec.org/getdata.html",
+    "redistribution": "conditional",
+    "notes": "RePEc states that commercial use of the data needs prior permission (repec@repec.org) and that substantial data contribution is expected in return. Redistribution only non-commercially with attribution to RePEc and the archives. Review before any commercial corpus release."
+  },
+  "size": {
+    "records_estimate": 4500000,
+    "bytes_estimate": 3500000000,
+    "tokens_estimate": 300000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "method": "RePEc lists ~4.5M items (2023, publisher figure; not re-verified). Whole-tree rsync dry run fails on macOS openrsync (pathname too long), so size is sampled: 40 random archives of 2,477 (rsync -n --stats, *.rdf/*.redif filter) averaged 1.10 MB (median 0.26 MB, max 18.5 MB, heavy-tailed) = 2.7 GB; 3.5 GB used to allow for the heavy tail. Audit: the ReDIF files are bibliographic records (handles, authors, URLs, JEL, keywords), so only Title and Abstract fields are prose: in the 15.5 MB ./ofd test sample (bis, ecb, boe: 1,977 records) Title+Abstract are 43% of bytes; many other archives have no abstracts, so 35% is used: 3.5 GB x 0.35 / 4.16 bytes per token = 0.30B tokens (earlier 0.85B counted the whole file). Range 0.2-0.5B.",
+    "confidence": "low"
+  },
+  "prior_art": [
+    {
+      "name": "RePEc rsync service (official)",
+      "url": "https://rsync.repec.org/",
+      "license": "RePEc terms",
+      "used": "yes",
+      "notes": "The documented bulk route; fetcher uses the RePEc-ReDIF module with a *.rdf/*.redif include filter exactly as RePEc and users such as C. Krafft do."
+    },
+    {
+      "name": "RePEc: getting the metadata (official guide)",
+      "url": "https://ideas.repec.org/getdata.html",
+      "license": "RePEc terms",
+      "used": "consulted",
+      "notes": "Lists ReDIF, AMF, OAI-PMH and rsync routes and the API; explicitly discourages scraping."
+    },
+    {
+      "name": "ReDIF-Perl and remi (RePEc)",
+      "url": "https://ideas.repec.org/getdata.html",
+      "license": "GPL (per RePEc docs)",
+      "used": "no",
+      "notes": "Perl tools to mirror all publisher archives and parse ReDIF; not copied (GPL, Perl)."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of archives from [bis, ecb, boe, imf, wbk, nbr] mirrored (sample 3 -> bis, ecb, boe = 15.7 MB, 5,211 files, ~10 s). Full run is a single rsync of rsync://rsync.repec.org/RePEc-ReDIF/ with the include filter; resumable by rsync. Needs rsync on PATH. Stdlib has no rsync, so the fetcher shells out; macOS openrsync 2.6.9 compatible."
+  },
+  "edges": [
+    {
+      "to": "nber-working-papers",
+      "type": "joins_on",
+      "via": "RePEc handle RePEc:nbr:nberwo",
+      "note": "NBER working papers are a RePEc series."
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "part_of",
+      "via": "RePEc handle RePEc:imf",
+      "note": "IMF series are archive 'imf' inside RePEc."
+    },
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "joins_on",
+      "via": "RePEc handle RePEc:wbk / DOI",
+      "note": "World Bank policy research papers are in RePEc."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Same papers with citations and topics."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Journal articles carry DOIs."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "BIS working papers and quarterly review are RePEc series next to BIS statistics."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Federal Reserve Bank of St. Louis hosts RePEc and FRED; RePEc also links data series to papers."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "note": "Central-bank research papers in RePEc analyse the monetary policy recorded in FOMC documents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CitEc citation data (rsync CitEc-AMF)",
+      "url": "https://citec.repec.org/",
+      "why": "Citation links among RePEc items, same rsync service."
+    },
+    {
+      "name": "RePEc Author Service (RePEc:per)",
+      "url": "https://authors.repec.org/",
+      "why": "Authors and affiliations with RePEc Short-IDs (e-mails withheld)."
+    },
+    {
+      "name": "IDEAS rankings and statistics",
+      "url": "https://ideas.repec.org/top/",
+      "why": "Rankings of economists, institutions and papers, public HTML."
+    },
+    {
+      "name": "Federal Reserve Board FEDS working papers and FEDS Notes",
+      "url": "https://www.federalreserve.gov/econres/feds/index.htm",
+      "why": "Full-text PDFs and notes from the Fed Board; also in RePEc as metadata."
+    },
+    {
+      "name": "ECB working paper series",
+      "url": "https://www.ecb.europa.eu/pub/research/working-papers/html/index.en.html",
+      "why": "Full text PDFs of ECB research; RePEc holds metadata only."
+    },
+    {
+      "name": "BIS working papers and quarterly review",
+      "url": "https://www.bis.org/publ/index.htm",
+      "why": "Full text of BIS research, central-banking slice may also build it."
+    },
+    {
+      "name": "Bank of England Staff Working Papers",
+      "url": "https://www.bankofengland.co.uk/working-paper",
+      "why": "Full text PDFs, RePEc metadata exists."
+    },
+    {
+      "name": "OECD Economics Department Working Papers",
+      "url": "https://www.oecd.org/en/publications/serials/oecd-economics-department-working-papers_18151973.html",
+      "why": "Full text of OECD working papers."
+    },
+    {
+      "name": "CEPR discussion papers",
+      "url": "https://cepr.org/publications/discussion-papers",
+      "why": "Large economics series; mixed open/paywalled PDFs."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "repec",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

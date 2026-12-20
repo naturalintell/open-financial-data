@@ -1,0 +1,141 @@
+{
+  "id": "sec-edgar-full-text-search",
+  "name": "EDGAR full-text search (2001-present)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "The search index behind SEC's EDGAR full-text search: a JSON API that returns, for any phrase and date window, the matching filing documents with CIK, entity names, form, filing date, period, SIC, state and accession. Because it indexes every document in every filing since 2001, it is the way to find and enumerate filings by phrase (going concern, restatement, cyber incident) before fetching them.",
+  "data_types": [
+    "filings",
+    "search-index",
+    "metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SIC",
+    "file number"
+  ],
+  "update_frequency": "daily (about 1 day lag)",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://efts.sec.gov/LATEST/search-index?q={query}&dateRange=custom&startdt={yyyy-mm-dd}&enddt={yyyy-mm-dd}&forms={form}&from={offset}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but undocumented JSON; at most 10,000 hits per query and 100 per page, so the full run partitions by day and form; subject to the 10 req/s fair-access limit. Rated 2 on request volume only if the empty-query enumeration works; otherwise the full run needs per-form partitioning."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 40000000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "method": "PRELIMINARY: metadata only (hit text is not returned; documents are counted under the filing sources), so unique_fraction is 0.1. About 40M indexed documents x about 250 bytes per jsonl hit = about 10 GB; /3.4 bytes per token. Not measured on a sample.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "sec-edgar-company-submissions"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-edgar-full-text-search. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Includes an efts search wrapper; confirms parameters."
+    },
+    {
+      "name": "sec-api.io Full-Text Search API",
+      "url": "https://sec-api.io/docs/full-text-search-api",
+      "license": "commercial service",
+      "used": "no",
+      "notes": "Paid reseller of the same index; SEC's own endpoint is free."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 100,
+    "sample_limit_meaning": "N = hits retained for the phrase \"going concern\" in 10-K filings over the last 30 days; sample value 100.",
+    "full_fetch_notes": "Full run enumerates one jsonl per weekday since 2001-01-01 (about 6,900 days); days above the 10k cap leave an .overflow.txt marker and need form-level partitioning. Throttle to a few requests per second; SEC may block heavy use of efts. UNVERIFIED before first run: that an empty q returns every document (if not, try q=* or partition by form with the forms parameter) and that the response carries aggregations.form_filter, which the full run uses to split days that hit the 10,000-hit cap. The endpoint is undocumented and may change."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "A search layer over the archive."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "note": "Locate 10-Ks by phrase."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "note": "Searches comment letters too (UPLOAD/CORRESP are indexed)."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "note": "Find filings that mention enforcement matters."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements"
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "Compare legal-proceeding language with dockets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDGAR search UI documentation",
+      "url": "https://www.sec.gov/edgar/search/efts-faq.html",
+      "why": "Operator syntax and the FAQ on coverage."
+    },
+    {
+      "name": "sec-api.io query API (paid)",
+      "url": "https://sec-api.io/docs/query-api",
+      "why": "Commercial JSON filing search; not usable under this directory's open-source rule."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ecb-yield-curves",
+  "vertical": "fixed-income",
+  "name": "ECB Euro Area Yield Curves and Securities Issues Statistics",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/YC",
+  "description": "Two ECB Data Portal dataflows fetched in full through the keyless SDMX REST API: YC, the daily euro-area government bond yield curves (AAA and all-issuer, spot, forward and par, 3 months to 30 years, plus Svensson/Nelson-Siegel parameters) from September 2004, and SEC, securities issues statistics (issues, redemptions, outstanding amounts of debt securities by issuer sector, maturity, currency, country) 1990-2022. The benchmark euro risk-free curve and a view of euro bond issuance.",
+  "data_types": [
+    "time series",
+    "yield curve",
+    "debt securities",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ECB series key",
+    "ISO country code",
+    "currency",
+    "date"
+  ],
+  "update_frequency": "daily (YC); monthly (SEC, frozen after 2022)",
+  "coverage": {
+    "start": "1990 (SEC); 2004-09-06 (YC)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; large responses (27 MB per month of YC) so use month chunks",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/YC?startPeriod=YYYY-MM-DD&endPeriod=YYYY-MM-DD&format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/SEC?startPeriod=YYYY-MM&endPeriod=YYYY-MM&format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX CSV; about 270 month files for YC and 33 year files for SEC."
+  },
+  "license": {
+    "name": "ECB data reuse policy",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "ECB disclaimer page: free use if the ECB is cited as source, information is reproduced accurately, and modifications are stated; products that are sold must tell buyers the data are free on the ECB site. Commercial use is not prohibited."
+  },
+  "size": {
+    "records_estimate": 21000000,
+    "bytes_estimate": 10500000000,
+    "tokens_estimate": 3270000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "Measured: YC months 27.0-28.7 MB of CSV (2012, 2020, 2025) x 268 months (Sep 2004 to Dec 2026) = 7.2 GB; SEC years 55 MB (1995), 88 MB (2000), 94 MB (2010), 157 MB (2015, 2020) x 33 years = about 3.3 GB; total 10.5 GB at 3.21 bytes/token from ./ofd test = 3.3B tokens. Every row repeats long TITLE/TITLE_COMPL text, so the bytes are inflated versus information. unique_fraction 0.4 because the ecb-data-portal source (macro-global) may fetch the same dataflows.",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "sdmx1 (khaeru/sdmx)",
+      "url": "https://github.com/khaeru/sdmx/",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "SDMX client with an ECB source definition; confirms endpoint base data-api.ecb.europa.eu/service."
+    },
+    {
+      "name": "ECB Data Portal API docs",
+      "url": "https://data.ecb.europa.eu/help/api/data",
+      "license": "ECB terms",
+      "used": "yes",
+      "notes": "Official REST syntax with startPeriod/endPeriod and format=csvdata used directly."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N takes the N newest chunks, alternating YC months and SEC years, each cut at 2 MB. Full run: 268 YC month chunks (7 GB) and 33 SEC year chunks (3.3 GB), one file each, resumable, 10+ GB. SEC has no observations after 2022 so empty chunks are skipped. Other ECB flows (e.g. CSEC, SHSS holdings, IVF funds, BSI) can be added by listing them in the fetcher."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "note": "Two dataflows of the ECB Data Portal."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "US counterpart."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "UK counterpart."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "German Bund Svensson curve against the euro AAA curve."
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "via": "tenor",
+      "note": "JGB counterpart."
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "influences",
+      "note": "ECB policy communication moves the curve."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "via": "ISIN",
+      "note": "Instrument reference data for euro bonds."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "Legal acts behind ECB bond purchase programmes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB CSPP/PSPP/PEPP securities holdings and purchases",
+      "url": "https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html",
+      "why": "Weekly security-level APP holdings and monthly purchase tables."
+    },
+    {
+      "name": "ECB Securities Holdings Statistics (SHSS)",
+      "url": "https://data.ecb.europa.eu/data/datasets/SHSS",
+      "why": "Euro-area holdings of securities by sector; large SDMX flow."
+    },
+    {
+      "name": "ECB Euro Short-Term Rate (EST) and money market statistics",
+      "url": "https://data.ecb.europa.eu/data/datasets/EST",
+      "why": "Overnight rate and MMSR transaction aggregates."
+    },
+    {
+      "name": "ECB Centralised Securities Database statistics (CSEC)",
+      "url": "https://data.ecb.europa.eu/data/datasets/CSEC",
+      "why": "Successor to the frozen SEC flow."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

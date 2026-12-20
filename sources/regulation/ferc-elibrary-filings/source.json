@@ -1,0 +1,166 @@
+{
+  "id": "ferc-elibrary-filings",
+  "name": "FERC eLibrary: index of every docketed filing and issuance (metadata)",
+  "vertical": "regulation",
+  "publisher": "US Federal Energy Regulatory Commission",
+  "jurisdiction": "US",
+  "homepage": "https://elibrary.ferc.gov/eLibrary/search",
+  "description": "The index behind FERC's eLibrary: about 4.8 million documents filed or issued since 1980, each with accession number, description, category (Submittal / Issuance), document class and type (rate filing, order, Form 1, tariff, interconnection), dates, docket numbers, authors and affiliations and the list of attached files. Utility rate cases, pipeline tariffs, merger approvals and market-manipulation dockets live here, so it is the spine for the regulated-utility side of finance. This source holds the metadata index; the documents themselves are PDFs that this fetcher does not download.",
+  "data_types": [
+    "regulatory filings index",
+    "docket metadata",
+    "legal text (descriptions)"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "accession number (YYYYMMDD-nnnn)",
+    "docket number (ER, RM, EL, RP, CP...)",
+    "document id and file id",
+    "author affiliation (company name)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1980 (sparse before 1982)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key and no documented limit; undocumented endpoint. Large date windows can return Cloudflare 520, so the fetcher goes one day at a time.",
+    "endpoints": [
+      "POST https://elibrary.ferc.gov/eLibraryWebAPI/api/Search/AdvancedSearch"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Undocumented JSON endpoint reverse-engineered from the web app (dateType must be filed_date, libraries must be listed, otherwise HTTP 200 with zero hits). About 15,000 day requests. Document download (/api/File/DownloadP8File) is POST-only and its body format was not confirmed, so file content is out of scope here and may need a headless browser; the index alone is easy."
+  },
+  "license": {
+    "name": "US Government work (public domain); filings may contain privileged or CEII material marked as such",
+    "url": "https://www.ferc.gov/ferc-online/elibrary",
+    "redistribution": "yes",
+    "notes": "Public filings of a US agency. Critical energy infrastructure information is not exposed through the public index."
+  },
+  "size": {
+    "records_estimate": 4750000,
+    "bytes_estimate": 7200000000,
+    "tokens_estimate": 310000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counted totalHits per filed_date year for 1975-2026: 3,958,567 in the 44 years that answered; eight years returned HTTP 520 and were assumed about 100k each, giving about 4.75M hits (the eight-year gap is an assumption). The fetcher saves the search index only, one JSON object per filing. The earlier 2.2B counted the JSON wrapper (field names, GUIDs, file ids, scores, 462 tokens per hit). The usable content of a hit is the description, category, document type, affiliation and docket numbers: 66 tokens per hit measured on the 1,816 sampled hits (2026 only). 4.75M x 66 = about 310M tokens. The filing documents themselves are not fetched (the download endpoint is POST-only), so this is index text, not filing text. FERC economic regulation counts in full.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "pipeworx-io/mcp-ferc-elibrary",
+      "url": "https://github.com/pipeworx-io/mcp-ferc-elibrary",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Confirmed the AdvancedSearch endpoint and snake_case dateType; no download endpoint documented."
+    },
+    {
+      "name": "4very/ferc-elibrary-api (TypeScript wrapper of the same API)",
+      "url": "https://github.com/4very/ferc-elibrary-api",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Other wrappers of the same API."
+    }
+  ],
+  "prior_art_searched": "GitHub (ferc elibrary scrapers), PyPI, FERC developer pages (none exist: FERC publishes no eLibrary API documentation).",
+  "fetch": {
+    "sample_limit": 1500,
+    "full_fetch_notes": "limit counts hits (a day can overshoot it); newest days first. Full run walks every day back to 1980-01-01 (about 17,000 requests plus paging at 1,000 hits per page) and writes one JSONL per day, resumable. Days that error with 520 should be retried with a smaller per-page size; weekends are included in full mode because filings are accepted any day."
+  },
+  "edges": [
+    {
+      "to": "ferc-enforcement-actions",
+      "type": "complements",
+      "note": "Enforcement orders and settlements are docketed (IN, EL, PA dockets) in the eLibrary.",
+      "via": "docket number"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "joins_on",
+      "note": "Wholesale power sellers filing EQRs also file tariffs and rate cases here.",
+      "via": "company name"
+    },
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "note": "Form 1, 2 and 6 filers appear as authors of the filings.",
+      "via": "respondent / company name"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "note": "EIA utility surveys versus FERC-regulated utilities.",
+      "via": "utility name"
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "reports_on",
+      "note": "RTO market rules and tariff changes are filed at FERC."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "FERC rules and notices are published in the Register under the same docket numbers.",
+      "via": "docket number"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "note": "Rulemaking dockets (RM) overlap with public comments.",
+      "via": "docket number"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "note": "Utility holding companies file at both agencies.",
+      "via": "company name"
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "reports_on",
+      "note": "Court of appeals review of FERC orders.",
+      "via": "docket number"
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Federal energy programmes."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "FERC regulations are in Title 18 CFR.",
+      "via": "18 CFR"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FERC eLibrary document files (PDF, Word, Excel) by file id",
+      "url": "https://elibrary.ferc.gov/eLibrary/search",
+      "why": "The actual filing text; needs the File download API (POST) or a headless browser. Multi-terabyte."
+    },
+    {
+      "name": "State public utility commission dockets (CPUC, NY DPS, TX PUC, FL PSC, PA PUC)",
+      "url": "https://apps.cpuc.ca.gov/apex/f?p=401:1",
+      "why": "Retail rate cases are state-level finance (return on equity, rate base); each commission has its own docket system, mostly JS-rendered."
+    },
+    {
+      "name": "FERC orders and issuances RSS feeds and Major Orders",
+      "url": "https://www.ferc.gov/news-events/news/rss",
+      "why": "Smaller high-value subset of issuances."
+    }
+  ]
+}

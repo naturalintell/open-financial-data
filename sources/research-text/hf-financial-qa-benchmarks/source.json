@@ -1,0 +1,159 @@
+{
+  "id": "hf-financial-qa-benchmarks",
+  "name": "Financial QA and reasoning benchmarks: FinanceBench, FinQA, TAT-QA, ConvFinQA (Hugging Face)",
+  "vertical": "research-text",
+  "publisher": "AdaptLLM; ChanceFocus; PatronusAI (Hugging Face)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/PatronusAI/financebench",
+  "description": "Question-answer benchmarks that pair questions with real filing or report context: PatronusAI FinanceBench (150 questions on 10-K/10-Q/8-K/earnings documents), ChanceFocus FLARE FinQA (8.3k) and TAT-QA (1.7k) in prompt form, and AdaptLLM finance-tasks (ConvFinQA, FiQA SA, FPB, headline, NER; 23k). These are the standard evaluation targets for financial LLMs, and a good probe of whether a new corpus covers what the benchmarks test.",
+  "data_types": [
+    "text",
+    "qa"
+  ],
+  "formats": [
+    "parquet",
+    "jsonl"
+  ],
+  "identifiers": [
+    "company name, fiscal year (in text)"
+  ],
+  "update_frequency": "static (no scheduled updates)",
+  "coverage": {
+    "start": "2021",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hub and datasets-server are keyless; datasets-server returns HTTP 429 if hit hard, so the fetcher spaces requests (about 5 per second maximum).",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/{repo}",
+      "https://datasets-server.huggingface.co/size?dataset={repo}",
+      "https://datasets-server.huggingface.co/rows?dataset={repo}&config={config}&split={split}&offset=0&length=100",
+      "https://huggingface.co/datasets/{repo}/resolve/main/{path}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Parquet and JSON direct from the Hub, no key; 4 repos."
+  },
+  "license": {
+    "name": "Mixed: FinanceBench CC BY-NC 4.0; FLARE and AdaptLLM have no licence tag",
+    "url": "https://huggingface.co/datasets/PatronusAI/financebench",
+    "redistribution": "conditional",
+    "notes": "FinanceBench is CC BY-NC 4.0 (Hub tag). FinQA, ConvFinQA and TAT-QA code repos are MIT; the TAT-QA data is CC BY 4.0 per its README; the ChanceFocus FLARE and AdaptLLM repos carry no licence tag, and the contexts are excerpts of company reports."
+  },
+  "size": {
+    "records_estimate": 33439,
+    "bytes_estimate": 67300000,
+    "tokens_estimate": 19283667,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "hf-fingpt-instruction-datasets"
+    ],
+    "method": "datasets-server /size summed over 4 repos: 33,439 rows, 67.3 MB in memory. 67.3 MB / 3.49 bytes per token (./ofd test, 80 rows) = 19.3M tokens. unique_fraction 0.3: contexts are excerpts of public company reports and earnings releases, and the FinGPT sets repeat ConvFinQA/FiQA.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server API (official)",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "/size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample."
+    },
+    {
+      "name": "huggingface_hub / datasets Python libraries",
+      "url": "https://github.com/huggingface/huggingface_hub",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "hf_hub_download and load_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly."
+    }
+  ],
+  "prior_art_searched": "Hugging Face docs, huggingface_hub and datasets libraries; no finance-specific scraper is needed because each dataset is a plain Hub repo.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every data file of the 4 repos (about 50 MB: AdaptLLM finance-tasks has 5 JSON files, mostly Headline 22 MB; FLARE FinQA 16 MB parquet; FinanceBench 1 MB jsonl). AdaptLLM/finance-tasks has several configs (ConvFinQA, FiQA_SA, FPB, Headline, NER), each read separately."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "company, fiscal year",
+      "note": "FinanceBench questions cite real 10-K, 10-Q, 8-K and earnings documents."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "company, fiscal year",
+      "note": "Most FinanceBench evidence pages are from 10-Ks."
+    },
+    {
+      "to": "hf-fingpt-instruction-datasets",
+      "type": "complements",
+      "note": "FinGPT re-formats ConvFinQA and FiQA."
+    },
+    {
+      "to": "hf-sujet-finance-instruct-177k",
+      "type": "part_of",
+      "note": "Sujet includes AdaptLLM finance-tasks."
+    },
+    {
+      "to": "hf-finance-alpaca",
+      "type": "complements",
+      "note": "FiQA-derived QA."
+    },
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "reports_on",
+      "note": "Listed in the Hub catalogue."
+    },
+    {
+      "to": "sec-10q-quarterly-reports",
+      "type": "reports_on",
+      "via": "company, period",
+      "note": "FinanceBench questions cite 10-Q pages."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company, date",
+      "note": "FinanceBench questions cite 8-K pages and earnings releases."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "note": "Earnings-call text, the other context type behind FinanceBench and TAT-QA."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FinQA original (czyssrs)",
+      "url": "https://github.com/czyssrs/FinQA",
+      "why": "Source data: 8,281 QA pairs over S&P 500 earnings reports, MIT."
+    },
+    {
+      "name": "TAT-QA original",
+      "url": "https://github.com/NExTplusplus/TAT-QA",
+      "why": "16k hybrid tabular and text questions over financial reports."
+    },
+    {
+      "name": "ConvFinQA original",
+      "url": "https://github.com/czyssrs/ConvFinQA",
+      "why": "Conversational numerical reasoning over the FinQA reports."
+    },
+    {
+      "name": "SEC-QA",
+      "url": "https://arxiv.org/abs/2406.14394",
+      "why": "Systematic evaluation corpus for financial QA over SEC filings (paper)."
+    }
+  ]
+}

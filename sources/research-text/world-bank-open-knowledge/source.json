@@ -1,0 +1,167 @@
+{
+  "name": "World Bank Open Knowledge Repository (OKR): reports, working papers, flagship publications",
+  "publisher": "The World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://openknowledge.worldbank.org/",
+  "description": "The World Bank's open-access repository on DSpace 7: about 42,000 publications (Policy Research Working Papers, World Development Reports, Global Economic Prospects, Commodity Markets Outlook, country economic memoranda, books) with full Dublin Core metadata, abstracts and the PDF of each. A primary source on development finance, sovereign debt, commodities, banking and poverty with country, topic and JEL tagging.",
+  "data_types": [
+    "reports",
+    "working papers",
+    "abstracts",
+    "metadata",
+    "full text"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "Handle (10986/...)",
+    "DOI (10.1596/...)",
+    "World Bank document id",
+    "country",
+    "ISBN/ISSN",
+    "JEL code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1940s (most 1990s-)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; DSpace REST. Search size above 100 with embeds times out; fetcher uses size=100 without embeds, then one bundles call per item.",
+    "endpoints": [
+      "https://openknowledge.worldbank.org/server/api/discover/search/objects?size=100&page={n}&dsoType=ITEM",
+      "https://openknowledge.worldbank.org/server/api/core/items/{uuid}/bundles?embed=bitstreams",
+      "https://openknowledge.worldbank.org/server/api/core/bitstreams/{uuid}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless DSpace 7 REST, but the full collection is about 420 search pages, then 42k bundle calls and 42k+ PDF downloads (about 84k requests, tens of GB) and PDF text extraction downstream: per-entity crawling plus PDF parsing is rubric 3 (re-rated from 2 in the audit). robots.txt only disallows search UI paths, not /server/api."
+  },
+  "license": {
+    "name": "CC BY 3.0 IGO for most items; some CC BY-NC-ND 3.0 IGO or no stated licence (per-item dc.rights)",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "conditional",
+    "notes": "Per-item dc.rights, tallied on 1,200 random items during a later check: 86% CC BY 3.0 IGO, 5% CC BY-NC-ND 3.0 IGO, 8% no dc.rights, a few third-party terms. Attribution required; NC-ND items and unlicensed items must be filtered out before redistribution. Earlier claim of CC BY 4.0 for most items was not borne out."
+  },
+  "size": {
+    "records_estimate": 41984,
+    "bytes_estimate": 105000000000,
+    "tokens_estimate": 1500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "method": "DSpace reports 41,984 items. Metadata JSON measured at 3.29 bytes/token and ~10.7 KB/item (100 items = 1.07 MB) = 0.14B tokens. PDFs: audit re-sample of 14 random items across 1995-2025 (pdftotext) gave 158 KB of text on average (median 106 KB, range 10-549 KB), plus the 2 earlier samples (158 KB, 39 KB); 16-sample mean about 150 KB = 36k tokens at 4.2 bytes/token. Assuming 90% of items have a PDF: 41,984 x 0.9 x 36k = 1.36B; total about 1.5B (earlier 0.98B assumed 20k tokens per item). Heavy-tailed, so confidence stays low. World Bank Documents & Reports (world-bank-wds-documents-fulltext) overlaps this repository heavily.",
+    "confidence": "low"
+  },
+  "prior_art": [
+    {
+      "name": "DSpace 7 REST API (official)",
+      "url": "https://github.com/DSpace/RestContract",
+      "license": "BSD-3-Clause",
+      "used": "yes",
+      "notes": "Endpoint and embed contract used directly (discover/search/objects, core/items/{id}/bundles?embed=bitstreams)."
+    },
+    {
+      "name": "World Bank Documents & Reports API",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "license": "World Bank terms",
+      "used": "consulted",
+      "notes": "Alternative keyless search API on documents.worldbank.org that also exposes text-file URLs; noted as a lead for plain-text versions."
+    },
+    {
+      "name": "OKR OAI-PMH endpoint",
+      "url": "https://openknowledge.worldbank.org/server/oai/request?verb=Identify",
+      "license": "World Bank terms",
+      "used": "consulted",
+      "notes": "Standard OAI route for metadata only; the REST route was chosen because it exposes bitstreams."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = items; PDFs for the first 2 items, each cut at 6 MB in sample mode. Full run: ~420 search pages (items/page-NNNNN.json), one bundles call per item, every ORIGINAL .pdf/.txt bitstream saved under files/<handle>/. Resumable: existing files skipped. PDF text extraction (pdftotext) is a later stage; discover search is sorted by accession date, so new items are appended at the front of the order (re-run with fewer pages to refresh)."
+  },
+  "edges": [
+    {
+      "to": "repec",
+      "type": "joins_on",
+      "via": "Handle / DOI",
+      "note": "World Bank working papers are RePEc series wbk."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "Publications analyse the indicators in WDI."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "reports_on",
+      "note": "Debt reports and Global Economic Prospects discuss the same sovereign debt."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "reports_on",
+      "note": "Commodity Markets Outlook is published here, the Pink Sheet prices are in the commodity source."
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "complements",
+      "note": "Sister institution research on the same economies."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Items with DOIs are works in OpenAlex."
+    },
+    {
+      "to": "un-data",
+      "type": "complements",
+      "note": "Country statistics cited in reports."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "World Bank document id / handle",
+      "note": "The Documents & Reports system holds many of the same World Bank publications."
+    }
+  ],
+  "leads": [
+    {
+      "name": "World Bank Documents & Reports (documents.worldbank.org) plain-text files",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "why": "The search API returns txt URLs, which avoids PDF extraction and covers project documents (appraisal documents, ICRs) that are not in OKR."
+    },
+    {
+      "name": "World Bank Policy Research Working Papers series",
+      "url": "https://www.worldbank.org/en/research/brief/policy-research-working-papers",
+      "why": "Largest finance/development series; included in OKR."
+    },
+    {
+      "name": "World Bank Independent Evaluation Group reports",
+      "url": "https://ieg.worldbankgroup.org/evaluations",
+      "why": "Project and country evaluations; PDF text."
+    },
+    {
+      "name": "World Bank Projects & Operations API",
+      "url": "https://projects.worldbank.org/en/projects-operations/projects-list",
+      "why": "Lending project records and documents (public finance slice)."
+    },
+    {
+      "name": "IFC Disclosure (International Finance Corporation) project documents",
+      "url": "https://disclosures.ifc.org/",
+      "why": "Private-sector investment disclosures."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "world-bank-open-knowledge",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

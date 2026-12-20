@@ -1,0 +1,153 @@
+{
+  "id": "china-nbs-data",
+  "name": "China National Bureau of Statistics: China Statistical Yearbook tables (Excel) and data portal",
+  "vertical": "macro",
+  "publisher": "National Bureau of Statistics of China",
+  "jurisdiction": "CN",
+  "homepage": "https://www.stats.gov.cn/sj/ndsj/",
+  "description": "China Statistical Yearbook tables from the National Bureau of Statistics: national accounts, prices, population, employment, investment, industry, trade, finance and provincial tables, in Chinese and English, as Excel files (about 720-860 tables per edition). One record is one yearbook table. Excel files are published for the 2007-2014 and 2021 editions; the 2015-2020 and 2022-2025 editions publish table images only. The monthly/quarterly data portal data.stats.gov.cn answers HTTP 403 to automated clients and is not fetched.",
+  "data_types": [
+    "annual statistics",
+    "national accounts",
+    "prices",
+    "provincial statistics"
+  ],
+  "formats": [
+    "xls"
+  ],
+  "identifiers": [
+    "NBS yearbook table code",
+    "province code"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2007",
+    "end": "2021 (Excel editions only; images for other years)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "not published; fetcher uses the library per-host throttle",
+    "endpoints": [
+      "https://www.stats.gov.cn/sj/ndsj/",
+      "https://www.stats.gov.cn/sj/ndsj/{year}/left.htm",
+      "https://www.stats.gov.cn/sj/ndsj/{year}/html/{table}.xls"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless static files, but about 14,500 small binary .xls downloads across nine editions, per-edition table names (C01-01, Z0101C, CH0101), GB18030 contents pages, and Excel needs a parser (xlrd) in a later stage. Editions 2015-2020 and 2022-2025 are images only and are not collectable as text without OCR. The faster monthly portal (data.stats.gov.cn easyquery) is blocked by a 403 gateway ACL."
+  },
+  "license": {
+    "name": "NBS website terms (no open licence stated)",
+    "url": "https://www.stats.gov.cn/english/",
+    "redistribution": "unknown",
+    "notes": "Official statistics published for public use; no explicit reuse licence found. Treat redistribution as unknown until the terms are confirmed."
+  },
+  "size": {
+    "records_estimate": 14500,
+    "bytes_estimate": 650000000,
+    "tokens_estimate": 30000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "imf-data",
+      "dbnomics"
+    ],
+    "method": "Probed all editions with the fetcher: 2007-2014 and 2021 publish .xls, with 828, 823, 858, 825, 847, 835, 766, 742 and 716 tables per language = 7,240 tables x 2 languages = 14,480 files. Measured mean .xls size 42 KB (12 sample files) = ~610 MB raw Excel. Cell text is roughly one sixth of an .xls, so ~7 KB of text per table / 2.9 bytes per token (csv figure in tokens.py) = ~2.4k tokens x 14,480 = ~35M, rounded down to 30M because the English files translate the Chinese ones (same numbers). Not measured: no xls parser in the standard library.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "akshare",
+      "url": "https://github.com/akfamily/akshare",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community scraper for the data.stats.gov.cn easyquery portal (blocked when checked); not used."
+    }
+  ],
+  "prior_art_searched": "GitHub (akshare, easyquery), NBS yearbook pages (stats.gov.cn/sj/ndsj).",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = tables per language from the newest edition that has Excel files (2021); the sample takes the first 6 Chinese and 6 English tables. FULL RUN: for each edition 2005-2021 the fetcher reads the Chinese (left.htm) and English (left_.htm) contents frames, probes whether .xls exists, then downloads every table as a raw .xls (resumable by file). About 14,480 files, ~610 MB, ~1.5 hours at the default throttle. Editions 2015-2020 and 2022-2025 are images only and are skipped; editions 2005-2006 have no English contents page. Excel files must be parsed later (xlrd or similar). The data.stats.gov.cn portal (monthly and quarterly series) is blocked by a 403 UrlACL and would need a mainland-reachable network."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "period",
+      "note": "Macro backdrop for A-share issuer announcements."
+    },
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "complements",
+      "via": "period",
+      "note": "Regulation versus macro cycle."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "period",
+      "note": "IMF IFS/WEO China series."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "period",
+      "note": "BIS China credit and property data."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "year",
+      "note": "WDI China indicators."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids / SDMX",
+      "note": "DBnomics mirrors a subset of national series; the national office is the primary source."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD key economic indicators for China."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "period",
+      "note": "PBoC policy rate series versus the real-economy tables."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "complements",
+      "via": "period",
+      "note": "Macro backdrop for Shenzhen-listed issuer announcements."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NBS data portal (easyquery.htm)",
+      "url": "https://data.stats.gov.cn/easyquery.htm",
+      "why": "Monthly, quarterly and provincial series; returns HTTP 403 UrlACL to automated clients from outside mainland networks."
+    },
+    {
+      "name": "NBS English statistical releases",
+      "url": "https://www.stats.gov.cn/english/PressRelease/",
+      "why": "Monthly and quarterly press releases with GDP, CPI, industrial output and retail data as HTML text."
+    },
+    {
+      "name": "PBoC statistics (Chinese central bank)",
+      "url": "http://www.pbc.gov.cn/en/3688247/3688978/index.html",
+      "why": "Money and credit statistics."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "climate-trace",
+  "name": "Climate TRACE facility-level emissions (power, industry, fossil fuels, mining, transport, buildings, waste, F-gases)",
+  "vertical": "esg-climate",
+  "publisher": "Climate TRACE Coalition",
+  "jurisdiction": "Global",
+  "homepage": "https://climatetrace.org/data",
+  "description": "Satellite-and-AI emissions estimates for individual assets worldwide (power plants, steel and cement works, refineries, oil and gas fields, mines, ships and aircraft, buildings, waste sites), monthly from 2021, with per-source ownership tables that give parent entities with LEI and PermID where known. The only global asset-level inventory that can be rolled up to corporate parents for Scope 1.",
+  "data_types": [
+    "emissions estimates",
+    "asset registry",
+    "ownership"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "Climate TRACE source_id",
+    "parent_entity_id",
+    "LEI",
+    "PermID",
+    "ISO3 country",
+    "GEM asset ids (some)"
+  ],
+  "update_frequency": "monthly to quarterly (versioned releases, currently v5.10)",
+  "coverage": {
+    "start": "2015 (annual) / 2021 (monthly)",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; S3-backed static zips.",
+    "endpoints": [
+      "https://downloads.climatetrace.org/latest/sector_packages/co2e_100yr/{sector}.zip",
+      "https://api.climatetrace.org/v6/assets",
+      "https://api.climatetrace.org/v6/definitions/sectors"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eight static zips for this source (3 GB compressed); Range supported. The bucket listing is not usable and gas/sector folder names had to be probed (forestry_and_land_use style underscores)."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://climatetrace.org/terms",
+    "redistribution": "conditional",
+    "notes": "Climate TRACE Terms of Use: emissions data and metadata under CC BY 4.0, commercial use and redistribution allowed with attribution and indication of changes. Some datasets are excluded and keep their own terms (country/source estimates from EDGAR, FAOSTAT, CEDS, European PRTR, US EPA FLIGHT, Israel PRTR); some sector fields may carry third-party restrictions."
+  },
+  "size": {
+    "records_estimate": 55000000,
+    "bytes_estimate": 17115000000,
+    "tokens_estimate": 5724000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Central directories of the co2e_100yr sector zips read by Range: power 0.50, manufacturing 1.41, fossil_fuel_operations 0.39, mineral_extraction 0.09, transportation 4.04, buildings 6.38, waste 4.30, fluorinated_gases 0.001 GB = 17.1 GB uncompressed (3.0 GB zipped). / 2.99 bytes per token measured by ./ofd test on power CSVs. Only the co2e_100yr package is counted; the co2, ch4, n2o, co2e_20yr packages re-cut the same sources. Re-check: sector zip central directories re-read; sizes confirmed.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "liamlaverty/climate-trace-data-downloader",
+      "url": "https://github.com/liamlaverty/climate-trace-data-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the downloads.climatetrace.org country_packages / sector_packages layout (the code predates the co2e_100yr gas sub-folders, which were found by probing)."
+    },
+    {
+      "name": "climatetracecoalition/climate-trace-tools",
+      "url": "https://github.com/climatetracecoalition/climate-trace-tools",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Official coalition repo: common schema and Python client for the Climate TRACE REST API (api.climatetrace.org v6/v7)."
+    },
+    {
+      "name": "tjhunter/climate-trace-handbook (ctrace)",
+      "url": "https://github.com/tjhunter/climate-trace-handbook",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "Unofficial access library; GPL so not copied."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for Climate TRACE downloaders; climatetrace.org data page and API.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = data rows per CSV for the sources, ownership, confidence and country tables of the first sector zip (power), read via Range. Full run downloads 8 zips (3 GB), resumable. Other gas packages (co2, ch4, n2o, co2e_20yr, pm2_5 etc.) and 200 country packages (re-cuts, 404 MB for USA alone) are intentionally not fetched; see leads. Forest/agri sectors are in climate-trace-land-agriculture."
+  },
+  "edges": [
+    {
+      "to": "global-energy-monitor",
+      "type": "joins_on",
+      "note": "Power, steel, cement and mining assets are cross-referenced with GEM trackers (shared owners and asset coordinates).",
+      "via": "owner / asset name"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Parent entities in the ownership tables carry LEIs.",
+      "via": "LEI"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "US facilities appear in both: reported (GHGRP) versus modelled (Climate TRACE).",
+      "via": "facility coordinates / name"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "European installations: verified versus estimated emissions.",
+      "via": "installation name / coordinates"
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "note": "PermID and entity names map to Wikidata companies.",
+      "via": "PermID"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Plant-level US generation against modelled emissions.",
+      "via": "plant id"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Climate TRACE REST API (api.climatetrace.org v6)",
+      "url": "https://api.climatetrace.org/v6/assets",
+      "why": "Asset search with owners and confidence; faster than zips for per-company pulls, some fields licence-restricted."
+    },
+    {
+      "name": "Climate TRACE country packages (all gases)",
+      "url": "https://downloads.climatetrace.org/latest/country_packages/co2e_100yr/USA.zip",
+      "why": "Per-country re-cut (404 MB for the USA); add if per-country partitioning is wanted."
+    },
+    {
+      "name": "Climate TRACE gas packages: co2, ch4, n2o, co2e_20yr, pm2_5, so2, nox",
+      "url": "https://downloads.climatetrace.org/latest/sector_packages/co2/power.zip",
+      "why": "Same sources with separate gas columns; air pollutants are in the v4.7 AirPollutionData zip."
+    },
+    {
+      "name": "Climate TRACE emissions reduction plan (ers) data",
+      "url": "https://downloads.climatetrace.org/latest/ers/climate-trace-reduction-plan-global-cost-net-dr5-p100.zip",
+      "why": "Abatement cost curves."
+    },
+    {
+      "name": "Climate TRACE geometries",
+      "url": "https://downloads.climatetrace.org/latest/reference/geometries.gpkg.zip",
+      "why": "Asset polygons for spatial joins."
+    }
+  ]
+}

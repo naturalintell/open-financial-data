@@ -1,0 +1,236 @@
+{
+  "id": "dbnomics",
+  "name": "DBnomics (open aggregator of ~94 statistical providers; per-provider JSON repositories)",
+  "vertical": "macro",
+  "publisher": "DBnomics (CEPREMAP / Banque de France / Cepii community)",
+  "jurisdiction": "Global",
+  "homepage": "https://db.nomics.world",
+  "description": "DBnomics mirrors time series from about 94 providers (IMF, World Bank, OECD, Eurostat, ECB, BIS, ISTAT, Ireland CSO, National Bank of Belgium, Destatis, CEPII, FAO, ILO, WTO, ...) into one uniform model: provider, dataset, series, with dimensions, labels and observation arrays. The corpus holds 44,638 datasets and 1.54 billion series. One record is one series (code, dimensions, period/value arrays). It is useful as a harmonised cross-provider layer and as the only open mirror for providers that lack bulk downloads.",
+  "data_types": [
+    "time series",
+    "macroeconomic statistics",
+    "aggregated provider mirror"
+  ],
+  "formats": [
+    "json",
+    "jsonl",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "DBnomics provider code",
+    "dataset code",
+    "series code",
+    "provider-native SDMX keys"
+  ],
+  "update_frequency": "daily to weekly per provider (some providers stale: e.g. the IMF CPI mirror was indexed Aug 2025)",
+  "coverage": {
+    "start": "provider dependent",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Public GitLab at git.nomics.world; archive endpoints are generated on demand and can be slow for huge repos. The REST API caps limit at 1000 series per page.",
+    "endpoints": [
+      "https://api.db.nomics.world/v22/providers",
+      "https://api.db.nomics.world/v22/series/{provider}/{dataset}?observations=1&limit=1000&offset=",
+      "https://git.nomics.world/dbnomics-json-data/{provider}-json-data/-/archive/master/{provider}-json-data-master.tar.gz",
+      "https://git.nomics.world/api/v4/groups/dbnomics-json-data/projects"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Every provider is a public git repository (one tar.gz request each) but archives for the large providers (Eurostat 895 M series, CEPII 170 M, ISTAT 139 M) are hundreds of GB generated on the fly by GitLab; realistically they must be git-cloned, retried and monitored. The REST route would need millions of 1 MB calls."
+  },
+  "license": {
+    "name": "Per-provider terms (DBnomics software AGPL-3.0; data under each provider's licence)",
+    "url": "https://db.nomics.world/providers",
+    "redistribution": "conditional",
+    "notes": "DBnomics states each provider's terms_of_use in the provider catalogue (field terms_of_use); most are open or CC BY but not all. Check per provider before redistribution."
+  },
+  "size": {
+    "records_estimate": 1540350560,
+    "bytes_estimate": 1230000000000,
+    "tokens_estimate": 410000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.04,
+    "overlaps_with": [
+      "eurostat",
+      "oecd-data",
+      "imf-data",
+      "ilostat",
+      "ecb-data-portal",
+      "bis-statistics",
+      "world-bank-wdi",
+      "cepii-baci",
+      "statcan-tables",
+      "un-data",
+      "istat-sdmx",
+      "cso-ireland-pxstat",
+      "insee-bdm",
+      "destatis-genesis",
+      "uk-ons"
+    ],
+    "method": "Counted nb_series over all 94 providers via the API: 44,638 datasets, 1,540,350,560 series (Eurostat 895 M, CEPII 170 M, ISTAT 139 M, OECD 122 M, CSO 95 M, NBB 38 M, ILO 29 M). IMF sample archive measured 796-874 bytes per series line (about 19-26 observations). 1.54 B x ~800 B = 1.23 TB JSON, / 3.0 bytes/token = 410 B tokens. Unique fraction: providers that are not catalogued elsewhere (ISTAT, CSO, NBB, Destatis, DGDDI, tail) = about 292 M series = 19%. AUDIT: unique_fraction lowered from 0.19 to 0.04. ISTAT (139 M series) and CSO (95 M series) are catalogued here as istat-sdmx and cso-ireland-pxstat, and INSEE, Destatis and ONS have their own sources, so only about 58 M of the 1,540 M series (NBB, DGDDI and the provider tail) are not held elsewhere. The whole portal is a JSON re-encoding of provider data, so it is a mirror.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DBnomics json-data repositories (official, one per provider)",
+      "url": "https://git.nomics.world/dbnomics-json-data",
+      "license": "per-provider terms",
+      "used": "yes",
+      "notes": "Fetcher downloads these repositories' archives instead of calling the API millions of times."
+    },
+    {
+      "name": "DBnomics source-data repositories (raw provider downloads)",
+      "url": "https://git.nomics.world/dbnomics-source-data",
+      "license": "per-provider terms",
+      "used": "consulted",
+      "notes": "Raw files as downloaded from providers."
+    },
+    {
+      "name": "DBnomics fetchers",
+      "url": "https://git.nomics.world/dbnomics-fetchers",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Provider-specific conversion code; AGPL so not copied."
+    },
+    {
+      "name": "rdbnomics / dbnomics-python-client",
+      "url": "https://db.nomics.world/docs/",
+      "license": "varies",
+      "used": "consulted",
+      "notes": "Official API clients listed in DBnomics docs (R, Python, Stata, Julia); not used."
+    }
+  ],
+  "prior_art_searched": "DBnomics docs and GitLab groups (dbnomics-json-data, dbnomics-source-data, dbnomics-fetchers); GitHub 'dbnomics' repositories",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts providers; each sample archive is cut at 4 MB (truncated tar.gz, readable as far as it goes). Full run: 99 repo archives totalling roughly 1 TB uncompressed; prefer `git clone --depth 1` per repo for the giants (eurostat, cepii, istat, oecd, cso). Resumable per provider."
+  },
+  "edges": [
+    {
+      "to": "imf-data",
+      "type": "derived_from",
+      "note": "IMF provider is a converted mirror.",
+      "via": "series code"
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "derived_from",
+      "note": "WB provider mirrors WDI.",
+      "via": "indicator code"
+    },
+    {
+      "to": "oecd-data",
+      "type": "derived_from",
+      "note": "OECD provider mirrors the SDMX flows.",
+      "via": "series key"
+    },
+    {
+      "to": "eurostat",
+      "type": "derived_from",
+      "note": "Eurostat provider mirrors the dissemination database.",
+      "via": "dataset code"
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "derived_from",
+      "note": "ECB provider mirrors the portal.",
+      "via": "series key"
+    },
+    {
+      "to": "bis-statistics",
+      "type": "derived_from",
+      "note": "BIS provider mirrors the bulk datasets.",
+      "via": "series key"
+    },
+    {
+      "to": "ilostat",
+      "type": "derived_from",
+      "note": "ILO provider mirrors ILOSTAT.",
+      "via": "indicator code"
+    },
+    {
+      "to": "cepii-baci",
+      "type": "derived_from",
+      "note": "CEPII provider mirrors trade datasets.",
+      "via": "HS6, ISO3"
+    },
+    {
+      "to": "uk-ons",
+      "type": "derived_from",
+      "note": "ONS provider mirrors UK statistics.",
+      "via": "dataset id"
+    },
+    {
+      "to": "istat-sdmx",
+      "type": "derived_from",
+      "via": "provider ISTAT",
+      "note": "DBnomics mirrors the provider series as JSON."
+    },
+    {
+      "to": "cso-ireland-pxstat",
+      "type": "derived_from",
+      "via": "provider CSO",
+      "note": "DBnomics mirrors the provider series as JSON."
+    },
+    {
+      "to": "insee-bdm",
+      "type": "derived_from",
+      "via": "provider INSEE",
+      "note": "DBnomics mirrors the provider series as JSON."
+    },
+    {
+      "to": "destatis-genesis",
+      "type": "derived_from",
+      "via": "provider Destatis",
+      "note": "DBnomics mirrors the provider series as JSON."
+    },
+    {
+      "to": "statcan-tables",
+      "type": "derived_from",
+      "via": "provider StatCan",
+      "note": "DBnomics mirrors the provider series as JSON."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Statistics Netherlands (CBS) Open Data",
+      "url": "https://opendata.cbs.nl",
+      "why": "Not among the 94 DBnomics providers; catalogued as statistics-netherlands-cbs."
+    },
+    {
+      "name": "ISTAT SDMX API (Italy)",
+      "url": "https://esploradati.istat.it/SDMXWS/rest",
+      "why": "139 M series in DBnomics; native SDMX API keyless."
+    },
+    {
+      "name": "Central Statistics Office Ireland PxStat API",
+      "url": "https://data.cso.ie",
+      "why": "95 M series; open JSON-stat API."
+    },
+    {
+      "name": "National Bank of Belgium (NBB) statistics",
+      "url": "https://stat.nbb.be",
+      "why": "38 M series incl. Belgian company annual accounts aggregates."
+    },
+    {
+      "name": "Bundesbank time-series database SDMX API",
+      "url": "https://api.statistiken.bundesbank.de/rest/metadata/dataflow/BBK",
+      "why": "Keyless and working (tested: Accept: text/csv); 94 dataflows incl. BBEX3 exchange rates (>600 MB); not built because per-row metadata makes every flow multi-GB."
+    },
+    {
+      "name": "Destatis GENESIS-Online API",
+      "url": "https://www-genesis.destatis.de/genesis/online",
+      "why": "German federal statistics; guest access limited, registration for full API."
+    }
+  ]
+}

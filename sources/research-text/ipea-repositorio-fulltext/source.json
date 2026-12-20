@@ -1,0 +1,192 @@
+{
+  "id": "ipea-repositorio-fulltext",
+  "name": "Ipea (Brazil) institutional repository: full text of 19,500 Portuguese economics and public-policy publications",
+  "vertical": "research-text",
+  "publisher": "Instituto de Pesquisa Economica Aplicada (Ipea), Brazilian federal government",
+  "jurisdiction": "BR",
+  "homepage": "https://repositorio.ipea.gov.br",
+  "description": "One record per publication of Brazil's federal economic research institute: Textos para Discussao, Boletim de Conjuntura, Carta de Conjuntura, Mercado de Trabalho, Planejamento e Politicas Publicas, books, book chapters and reports on macroeconomics, public finance, tax, credit, labour, regional and sectoral economics, 1960s to present. The repository (DSpace 7) serves its own pdftotext output as a TEXT bundle, so the full Portuguese text comes straight from the API.",
+  "data_types": [
+    "research reports",
+    "working papers",
+    "journal articles",
+    "books",
+    "metadata"
+  ],
+  "formats": [
+    "txt",
+    "json"
+  ],
+  "identifiers": [
+    "handle (11058/n)",
+    "series number (TD n)",
+    "ISSN/ISBN"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Same DSpace 7 discover/search/objects route as cepal-repositorio-fulltext; about 6 s per page of 10 items including bundles. Roughly 10% of TEXT files return 401 (restricted) and are skipped.",
+    "endpoints": [
+      "https://repositorio.ipea.gov.br/server/api/discover/search/objects?dsoType=ITEM&size=10&page={n}&sort=dc.date.accessioned,ASC&embed=bundles/bitstreams&embed.size=bundles=8&embed.size=bundles/bitstreams=40",
+      "https://repositorio.ipea.gov.br/server/api/core/bitstreams/{uuid}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless paginated REST API (1,955 pages of 10) plus one GET per TEXT file, about 25,000 requests. No parsing needed. 6% of items with an ORIGINAL pdf have no text layer (flagged no_text_layer in meta.jsonl). Re-check: the 5-of-20 no-text and 7-of-20 restricted rates in the oldest-items sample are higher than the repository-wide rates (9% and about 10% of bytes)."
+  },
+  "license": {
+    "name": "Ipea 'Licenca Comum' (reproduction with citation of the source; commercial reproduction prohibited)",
+    "url": "https://repositorio.ipea.gov.br",
+    "redistribution": "conditional",
+    "notes": "Item-level dc.rights.license (read on sampled items) says the text and data may be reproduced if the source is cited and that reproductions for commercial purposes are prohibited; a minority of items (e.g. co-publications with UNDP/IPC-IG) carry a different rights holder. Non-commercial: a commercial training corpus needs Ipea's authorisation. repositorio.ipea.gov.br/robots.txt only disallows /search, /admin and similar, so the API route is permitted."
+  },
+  "size": {
+    "records_estimate": 19549,
+    "bytes_estimate": 1740000000,
+    "tokens_estimate": 170000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "finepdfs-hf",
+      "fineweb2-multilingual"
+    ],
+    "method": "Count: 19,549 items (API totalElements). Mean TEXT-bundle size 98,869 bytes per item on 300 items from 30 random result pages (median 82 KB, p90 208 KB). Access: 13 of 169 sampled TEXT files (10.5% of bytes) answered 401, so x0.895 gives about 1.74 GB; ./ofd test measured 3.87 bytes per token, about 450M tokens for the repository. Ipea publishes on economics, public policy, labour, social policy, regional planning and agriculture, so tokens_estimate counts the economics and finance share: titles of the sampled items matching economic/fiscal/tax/credit/trade/price/investment/market terms hold 37.6% of sampled text bytes; 0.40 applied, about 180M. unique_fraction 0.7 because ipea.gov.br PDFs are partly in the Common Crawl derived sets. Re-check 2026-12-11: independent 300-item sample gave mean 91 KB of listed TEXT per item (19,549 items), 9% of items with no usable text; x0.895 restricted, 3.87 bytes/token and 0.40 economics share give about 165-175M, so 170M is used.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DSpace 7 REST API contract",
+      "url": "https://wiki.lyrasis.org/display/DSDOC7x/REST+API",
+      "license": "BSD-3-Clause (DSpace)",
+      "used": "yes",
+      "notes": "Same discover/search + embed bundles route as cepal-repositorio-fulltext."
+    },
+    {
+      "name": "LegalPT (Albuquerque et al., 'Juru' Brazilian legal LLM), Hugging Face eduagarcia/LegalPT",
+      "url": "https://huggingface.co/datasets/eduagarcia/LegalPT",
+      "license": "not stated on the dataset card; components carry their own terms",
+      "used": "consulted",
+      "notes": "135 GB Portuguese legal corpus built from public portals (TCU acordaos, STF, ParlamentoPT, Ulysses-Tesemo). Its data section shows the route (official portals, deduplicated); it does not include Ipea publications, so this source adds economics research text."
+    },
+    {
+      "name": "Ulysses-Tesemo (Ulysses Camara project)",
+      "url": "https://github.com/ulysses-camara/ulysses-tesemo",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "96-source Brazilian government and legal text collection; scraper conventions reviewed, nothing reused."
+    }
+  ],
+  "prior_art_searched": "GitHub, Hugging Face and the Ipea open-data page for scripted access to repositorio.ipea.gov.br; Ipea also publishes the Ipeadata statistics API (not text).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts items (first N by accession date). Full run is about 1,955 search pages plus 17,000 text downloads, 1.9 GB; resumable. Restricted bitstreams (401) are skipped."
+  },
+  "edges": [
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "reports_on",
+      "via": "topic (monetary policy)",
+      "note": "Ipea Boletim de Conjuntura and Carta de Conjuntura analyse Copom decisions and inflation."
+    },
+    {
+      "to": "brazil-siconfi-finbra",
+      "type": "reports_on",
+      "via": "entity (ente), year",
+      "note": "Ipea public-finance studies analyse municipal and state accounts."
+    },
+    {
+      "to": "brazil-tesouro-transparente-public-debt",
+      "type": "reports_on",
+      "via": "topic (public debt)",
+      "note": "Fiscal and debt research reports."
+    },
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "reports_on",
+      "via": "survey (PNAD)",
+      "note": "Mercado de Trabalho bulletins and working papers use PNAD data."
+    },
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "topic (public spending)",
+      "note": "Audit rulings next to economic evaluation of the same programmes."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "reports_on",
+      "via": "programme",
+      "note": "Evaluations of federal spending and transfer programmes."
+    },
+    {
+      "to": "cepal-repositorio-fulltext",
+      "type": "complements",
+      "via": "country/topic",
+      "note": "Regional (Latin American) economic analysis alongside Brazilian federal analysis."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "country (BR)",
+      "note": "World Bank country documents on Brazil."
+    },
+    {
+      "to": "idb-publications-repository",
+      "type": "complements",
+      "via": "country (BR), topic",
+      "note": "Development-bank studies of the Brazilian economy."
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "complements",
+      "via": "country (BR), topic",
+      "note": "Working-paper analysis of the same macro and fiscal subjects."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ENAP repository (repositorio.enap.gov.br)",
+      "url": "https://repositorio.enap.gov.br",
+      "why": "Same DSpace 7 API with TEXT bundles, 8,088 items on Brazilian public administration, budgeting and auditing; finance share unmeasured."
+    },
+    {
+      "name": "Ipeadata API",
+      "url": "http://www.ipeadata.gov.br/api/",
+      "why": "Brazilian macro and regional time series published by the same institute."
+    },
+    {
+      "name": "FGV Biblioteca Digital",
+      "url": "https://bibliotecadigital.fgv.br",
+      "why": "Economics and business theses and working papers in Portuguese; DSpace but the REST route did not answer."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "DSpace TEXT-bundle bitstreams (the repository's own pdftotext output) are downloaded and joined with item metadata.",
+    "inputs": [
+      "discover/search/objects pages with embedded bundles",
+      "TEXT bitstream .txt files"
+    ],
+    "steps": [
+      "./ofd fetch ipea-repositorio-fulltext (full run, resumable via meta.jsonl)",
+      "skip items flagged no_text_layer (6%) or run OCR on their ORIGINAL pdf (same recipe as cepal-repositorio-scanned-ocr)",
+      "optionally filter by dc.type (Working paper, Report, Book) or keywords for the economics share"
+    ],
+    "tools": [
+      "python3 stdlib"
+    ],
+    "compute": "about 25,000 HTTP requests, roughly 3 hours at the polite throttle; no parsing."
+  }
+}

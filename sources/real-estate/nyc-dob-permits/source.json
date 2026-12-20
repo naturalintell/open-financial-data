@@ -1,0 +1,164 @@
+{
+  "id": "nyc-dob-permits",
+  "name": "NYC Department of Buildings job filings, permits and certificates of occupancy",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Buildings via NYC Open Data",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=DOB",
+  "description": "Construction activity in New York City: every job application filing (legacy BIS and DOB NOW), issued permits, approved permits and certificates of occupancy, with BBL/BIN, work type, estimated cost, owner and applicant business names and dates. Several million rows that show where building and renovation capital is deployed.",
+  "data_types": [
+    "permits",
+    "construction activity",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BBL",
+    "BIN",
+    "job number",
+    "permit number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; optional SOCRATA_APP_TOKEN",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/ic3t-wcy2.json",
+      "https://data.cityofnewyork.us/resource/ipu4-2q9a.json",
+      "https://data.cityofnewyork.us/resource/w9ak-ipjd.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata API, ~8.2 M rows across five datasets (~165 requests). Resumable."
+  },
+  "license": {
+    "name": "NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)",
+    "url": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/",
+    "redistribution": "yes",
+    "notes": "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data'; the portal terms disclaim all warranties and bind the user to NYC.gov terms. Contains names of owners and licensed applicants; public record."
+  },
+  "size": {
+    "records_estimate": 8233442,
+    "bytes_estimate": 13767580617,
+    "tokens_estimate": 4619993495,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "census-building-permits"
+    ],
+    "method": "Row counts from Socrata column metadata (3.09 M, 3.99 M, 0.99 M, 73 k, 85 k); bytes per row from 200-row samples (1,862, 1,301, 2,683, 1,362, 689 B) = 13.8 GB, / 2.98 bytes per token measured. 0.7 since legacy and DOB NOW filings overlap partly with each other.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "nycdb",
+      "url": "https://github.com/nycdb/nycdb",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Loads DOB jobs and permits; confirmed dataset ids; no code copied."
+    },
+    {
+      "name": "NYC Open Data SODA API",
+      "url": "https://dev.socrata.com/foundry/data.cityofnewyork.us/ic3t-wcy2",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "Paging pattern."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run ~8.2 M rows, ~14 GB JSONL, offset paging $order=:id (largest table 3.99M rows: the last pages take ~25 s each, still within the timeout; resumable)."
+  },
+  "edges": [
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Property transfers on lots with work filed."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed value on the same lots."
+    },
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Lot attributes."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "influences",
+      "note": "NYC permits issued here are reported into Census BPS place and county figures."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Public construction projects."
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "Construction site safety enforcement."
+    },
+    {
+      "to": "nyc-dob-violations-complaints",
+      "type": "joins_on",
+      "via": "BBL / BIN",
+      "note": "Violations and complaints for the same buildings."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "joins_on",
+      "via": "BBL / BIN",
+      "note": "Housing maintenance for the same buildings."
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "complements",
+      "via": null,
+      "note": "Other large US city permit datasets."
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Tax exemptions such as 421-a and J-51 follow permitted construction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC DOB Violations / ECB violations",
+      "url": "https://data.cityofnewyork.us/browse?q=DOB%20violations",
+      "why": "Building code violations and penalties by BBL."
+    },
+    {
+      "name": "NYC DOB complaints received",
+      "url": "https://data.cityofnewyork.us/browse?q=DOB%20complaints",
+      "why": "Complaint text by BBL."
+    },
+    {
+      "name": "Socrata open building permit datasets in other cities (Chicago, LA, SF, Seattle)",
+      "url": "https://data.cityofchicago.org/",
+      "why": "Same pattern; many cities publish permits on Socrata."
+    }
+  ]
+}

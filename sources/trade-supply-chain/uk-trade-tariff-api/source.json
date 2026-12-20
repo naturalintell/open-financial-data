@@ -1,0 +1,170 @@
+{
+  "id": "uk-trade-tariff-api",
+  "name": "UK Global Tariff: GOV.UK Online Trade Tariff API",
+  "vertical": "trade-supply-chain",
+  "publisher": "HM Revenue and Customs / Department for Business and Trade",
+  "jurisdiction": "GB",
+  "homepage": "https://www.trade-tariff.service.gov.uk/",
+  "description": "The UK's legal tariff as official bulk CSV tables (DBT Data API): the commodity code tree (21 sections, 98 chapters, about 26,000 nodes of which 16,800 are declarable) with, for each declarable code, every import measure: third-country and preferential duty rates by origin country, quotas, anti-dumping and countervailing duties, VAT and excise, import controls and licences, with footnotes and the legal acts that created them. It is the structured counterpart of the HTS for the UK and shows how post-Brexit and trade-remedy measures change landed cost.",
+  "data_types": [
+    "tariff schedule",
+    "trade remedies",
+    "classification tables",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "commodity code (10 digit)",
+    "HS6",
+    "geographical area (country) code",
+    "measure type id",
+    "legal act id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1972",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for the DBT Data API; plain HTTPS CSV downloads (largest table 363 MB). The live JSON API (www.trade-tariff.service.gov.uk/api/v2) is rate limited and moving to API keys, and is no longer used.",
+    "endpoints": [
+      "https://data.api.trade.gov.uk/v1/datasets/uk-tariff-2021-01-01/versions?format=json",
+      "https://data.api.trade.gov.uk/v1/datasets/uk-tariff-2021-01-01/versions/{version}/tables/{table}/data?format=csv",
+      "https://data.api.trade.gov.uk/v1/datasets/uk-tariff-2021-01-01/versions/latest/metadata?format=csvw"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Official keyless bulk CSV tables from the Department for Business and Trade Data API, about 35 content tables and 435 MB for the latest version. Audit: the fetcher previously walked the live JSON API (about 16,900 requests, rated 3); switched to the bulk route and re-rated."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3 requires attribution; service terms ask automated clients to be reasonable and to register a key for heavy use."
+  },
+  "size": {
+    "records_estimate": 16802,
+    "bytes_estimate": 434600000,
+    "tokens_estimate": 180000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit re-derivation. Content-Length of the 35 curated CSV tables of version v4.0.1681 sums to 434.6 MB (measures-on-declarable-commodities 362.9 MB, measures-as-defined 32.5 MB, commodity-descriptions 15.3 MB, rest under 5 MB each); measured bytes per token 2.38 on the measures head, 2.5-3.6 on descriptions, footnotes, regulations; about 363 MB / 2.4 + 72 MB / 2.7 = 180M tokens. Excludes the 2.2 GB of common-* bookkeeping and normalised copies. The earlier 1.4B figure was 16,802 commodities x an assumed 250 KB of JSON (sampled from chapter 01 only; 30 commodities across 12 sections average 297 KB, ~100k tokens), of which roughly a third is repeated geographical-area and measure-type definitions.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "UK Trade Tariff API (official public API, v2 JSON:API)",
+      "url": "https://api.trade-tariff.service.gov.uk/",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "Routes /api/v2/sections, chapters, goods_nomenclatures/section/N, commodities/{code}, headings/{code} verified live. The backend repo trade-tariff-backend is no longer public (404)."
+    },
+    {
+      "name": "uktt (Ruby gem by the Trade Tariff team)",
+      "url": "https://github.com/trade-tariff/uktt",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official client gem for the same API; confirms route shapes. Ruby only."
+    },
+    {
+      "name": "rousseauxy/taric-opendata",
+      "url": "https://github.com/rousseauxy/taric-opendata",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Mirrors the same DBT bulk tables; confirmed the 50-table layout."
+    }
+  ],
+  "prior_art_searched": "trade-tariff GitHub org (only uktt and infrastructure repos public), API docs site, web search for UK Trade Tariff developer portal",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of tables (first N of 35, each cut at 1.5 MB); sample 4 = commodities, commodity-descriptions, measures-on-declarable-commodities, measures-as-defined. Full run downloads the 35 curated CSV tables of the latest version (about 435 MB, minutes), resumable per file. Each version is a full dump with complete validity history; versions change almost daily, so one snapshot is enough. The live JSON API (about 16,900 requests of ~300 KB) is the old route and is not used."
+  },
+  "edges": [
+    {
+      "to": "usitc-hts-schedule",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US tariff counterpart."
+    },
+    {
+      "to": "uk-hmrc-trade-info",
+      "type": "joins_on",
+      "via": "commodity code",
+      "note": "Duty rates for the traded commodities in HMRC's statistics."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "implements",
+      "via": "commodity code / measure",
+      "note": "Measures and legal acts listed in the tariff implement UK trade legislation."
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "CN8",
+      "note": "EU tariff and trade counterpart."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "joins_on",
+      "via": "HS6"
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "part_of",
+      "via": "HS6"
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "via": "UK regulator context",
+      "note": "Same government-data ecosystem; no direct join."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US code schedules."
+    },
+    {
+      "to": "cbp-cross-rulings",
+      "type": "complements",
+      "via": "HS6",
+      "note": "Classification rulings from the US side."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK Trade Remedies Authority case documents",
+      "url": "https://www.trade-remedies.service.gov.uk/public/cases/",
+      "why": "Anti-dumping, countervailing and safeguard investigations with public documents."
+    },
+    {
+      "name": "UK Trade Tariff exchange rates and quota balances (api/v2/quotas, exchange_rates)",
+      "url": "https://www.trade-tariff.service.gov.uk/api/v2/exchange_rates",
+      "why": "Monthly customs exchange rates and quota balances; small time series."
+    },
+    {
+      "name": "EU TARIC database consultation downloads",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp",
+      "why": "EU counterpart with duty measures."
+    },
+    {
+      "name": "HMRC tariff amendment notices and Tariff Notices (gov.uk)",
+      "url": "https://www.gov.uk/government/collections/tariff-notices",
+      "why": "Text notices of tariff changes."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "slovakia-justice-court-decisions",
+  "name": "Slovakia: published court decisions (obcan.justice.sk), commercial, consumer-credit and insurance slice, PDF text",
+  "vertical": "enforcement-legal",
+  "publisher": "Ministerstvo spravodlivosti Slovenskej republiky (Ministry of Justice of the Slovak Republic)",
+  "jurisdiction": "SK",
+  "homepage": "https://obcan.justice.sk/rozhodnutia",
+  "description": "The Slovak judiciary's public register of decisions: 4.73 million decisions of district, regional, city, Supreme, Administrative and Specialised Criminal courts, each with ECLI, court, judge, file number, legal area and cited statutes (Slov-Lex links) plus a text PDF. This source collects the commercial-law slice (440k decisions including 94k bankruptcy/konkurz), consumer contracts (507k, mostly consumer-credit and loan claims) and insurance (59k): payment orders, judgments and rulings on loans, bills of exchange, company and bankruptcy disputes.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "ECLI",
+    "file number (spisova znacka)",
+    "court register id (sud_NNN)",
+    "judge id",
+    "Slov-Lex statute URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2012 (dense), earlier sparse",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; fetcher uses the shared 5 requests per second throttle. Page size up to 1000 list rows works.",
+    "endpoints": [
+      "https://obcan.justice.sk/pilot/api/ress-isu-service/v1/rozhodnutie?size=1000&page=0&vydaniaOd=YYYY-MM-DD&vydaniaDo=YYYY-MM-DD&oblastPravnejUpravyFacetFilter=Obchodné právo",
+      "https://obcan.justice.sk/pilot/api/ress-isu-service/v1/rozhodnutie/{guid}",
+      "https://obcan.justice.sk/content/public/item/{content-uuid}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless JSON API with clean pagination, but one PDF request per decision: about 1.0M PDFs for the financial slice (about 2.5 days at 5 requests per second), 4.7M for everything, plus PDF-to-text conversion (pdftotext works; the PDFs are text, not scans)."
+  },
+  "license": {
+    "name": "Not stated on the portal",
+    "url": "https://obcan.justice.sk/",
+    "redistribution": "unknown",
+    "notes": "Public register published by the Ministry of Justice; decisions are anonymised by the courts. No licence or reuse terms were found on the portal, so redistribution is unknown; confirm with the Ministry before republishing a full copy."
+  },
+  "size": {
+    "records_estimate": 1006083,
+    "bytes_estimate": 16400000000,
+    "tokens_estimate": 4800000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API facet counts (2026-12-12): Obchodne pravo 439,773 + podoblast Spotrebitelske zmluvy 506,840 + Poistenie 59,470 = 1,006,083 (checked disjoint; konkurz 94,259 is inside Obchodne pravo). pdftotext of 64 random PDFs (40 commercial across 2013/2017/2020/2023/2025, 24 consumer across 2014/2019/2024; none empty) averaged 15.0k bytes (commercial, payment orders 2.8k, judgments 18.6k) and 17.5k bytes (consumer); insurance assumed 16k: 16.4 GB of text. At 3.4 bytes per token (Slovak with diacritics, assumed) = 4.8B tokens. Whole register 4.73M decisions, about 14B tokens by the same mean, not counted (family, criminal, civil procedure). AUDIT: facet counts rechecked live (4,734,733 total; 439,773; 506,840; 59,470; 94,259). Most consumer-contract decisions are short payment orders, so the 15-17 KB mean rests on a 64-PDF sample (low confidence). Difficulty 3, so it does not enter the headline. Many decisions concern anonymised private-debtor insolvencies.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Slovak Ministry of Justice open API (OpenAPI at /pilot/api/ress-isu-service/v3/api-docs)",
+      "url": "https://obcan.justice.sk/pilot/api/ress-isu-service/v3/api-docs",
+      "license": "unspecified",
+      "used": "yes",
+      "notes": "Parameters vydaniaOd/Do, facet filters, page, size; PDF URL taken from the content uuid."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for obcan.justice.sk scrapers; used the official OpenAPI description. Hugging Face has smaller Slovak court sets (not checked for overlap).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts PDFs (newest month of the first facet). Full run walks every month from 2005 for each of four facet slices, caches list pages under lists/, downloads PDFs to pdf/ (named by content uuid), resumable. Set ALL_AREAS=True in fetch.py for the whole register. Convert with pdftotext in the parsing stage."
+  },
+  "edges": [
+    {
+      "to": "slovakia-registeruz",
+      "type": "reports_on",
+      "via": "company name / ICO",
+      "note": "Commercial and bankruptcy decisions concern companies whose accounts are in the register of financial statements."
+    },
+    {
+      "to": "slovakia-rpvs-open-data",
+      "type": "complements",
+      "via": "entity name / ICO",
+      "note": "Public-sector partners register."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "ECLI",
+      "note": "European court decisions share the ECLI identifier."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "ECLI / cited EU law",
+      "note": "Slovak decisions cite EU directives on consumer credit and insolvency."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "influences",
+      "via": "ECLI",
+      "note": "Consumer-contract rulings of the CJEU govern Slovak consumer-loan decisions."
+    },
+    {
+      "to": "swiss-entscheidsuche-court-decisions",
+      "type": "complements",
+      "via": "ECLI",
+      "note": "National court decision corpora."
+    },
+    {
+      "to": "slovakia-registeruz-annual-reports",
+      "type": "joins_on",
+      "via": "company ICO / name",
+      "note": "Commercial and bankruptcy decisions concern companies whose annual reports are catalogued."
+    },
+    {
+      "to": "poland-saos-court-judgments",
+      "type": "complements",
+      "via": "court decisions",
+      "note": "Commercial and consumer-credit decisions in neighbouring jurisdictions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Slov-Lex legislation",
+      "url": "https://www.slov-lex.sk/",
+      "why": "Statutes cited in every decision (odkazovanePredpisy)."
+    },
+    {
+      "name": "Obchodny vestnik (Commercial Bulletin)",
+      "url": "https://www.ru.justice.sk/ru-verejnost-web/",
+      "why": "Bankruptcy and company notices tied to the court decisions."
+    },
+    {
+      "name": "Slovak Constitutional Court decisions",
+      "url": "https://www.ustavnysud.sk/",
+      "why": "Apex court (not in the general register)."
+    }
+  ]
+}

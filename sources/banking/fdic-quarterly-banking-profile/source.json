@@ -1,0 +1,157 @@
+{
+  "id": "fdic-quarterly-banking-profile",
+  "name": "FDIC Quarterly Banking Profile (industry results, community bank section, problem bank list counts)",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://www.fdic.gov/quarterly-banking-profile",
+  "description": "The FDIC's quarterly narrative and tables on the condition of all FDIC-insured institutions: net income, net interest margin, loan growth and credit quality, deposit insurance fund balance, problem-bank counts, failures and a Community Bank Performance section, published since 1984 as PDF, press release and Excel tables. The narrative to read alongside the numeric BankFind summary and Call Report data.",
+  "data_types": [
+    "quarterly industry report",
+    "tables",
+    "narrative text"
+  ],
+  "formats": [
+    "pdf",
+    "xlsx",
+    "html"
+  ],
+  "identifiers": [
+    "Quarter",
+    "FDIC CERT (problem institutions are unnamed)"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1984",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "fdic.gov answers 403 to scripted clients, so files are read from the Internet Archive (web.archive.org), which answers in roughly 5-40 s per file through the repo helper and sometimes replays a capture as a redirect loop (the fetcher then tries the URL's other captures). No key; be gentle with archive.org.",
+    "endpoints": [
+      "https://www.fdic.gov/analysis/quarterly-banking-profile",
+      "https://www.fdic.gov/analysis/quarterly-banking-profile/qbp/<yyyy><mar|jun|sep|dec>/qbp.pdf",
+      "https://www.fdic.gov/analysis/quarterly-banking-profile/statistics-at-a-glance/<yyyy><mon>/<file>",
+      "https://web.archive.org/cdx/search/cdx?url=fdic.gov/analysis/quarterly-banking-profile/qbp/*&output=json&collapse=urlkey&filter=statuscode:200",
+      "https://web.archive.org/web/<timestamp>id_/<fdic.gov url>"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "fdic.gov returns HTTP 403 to every scripted request, so the whole collection goes through Internet Archive captures: two CDX listings then about 850 files (344 PDFs, 478 Excel workbooks, 25 index pages) one request each at 5-40 s, i.e. several hours, resumable. The archive is incomplete (newest QBP editions after early 2024 are not captured) and some captures replay as redirect loops (handled by falling back to other captures; leftovers are listed in manifest.jsonl). Wayback also mishandles Range requests, so no partial downloads. The numeric history is also in api.fdic.gov (see fdic-bankfind-summary)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC publications are federal government works (public domain); the 403 is a technical bot block, not a licence restriction. The FDIC website-policies page itself also returns 403 to scripts, so the URL could not be re-read later."
+  },
+  "size": {
+    "records_estimate": 847,
+    "bytes_estimate": 250000000,
+    "tokens_estimate": 6500000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "fdic-bankfind-summary",
+      "fdic-bankfind-financials"
+    ],
+    "method": "CDX listing of unique 200 captures under qbp/ and statistics-at-a-glance/: 344 PDFs (210 MB), 478 Excel workbooks (33 MB), 25 html pages. Sample: a 2.4 MB 2002 quarterly report PDF gave 107,719 characters by pdftotext (about 26k tokens); about 170 full reports (qbp.pdf plus 2001-and-earlier archive PDFs) x about 20k = 3.4M, 170 section/summary PDFs x about 3k = 0.5M, 149 one-page summaries x 1.5k = 0.2M. Workbooks: one sample measured 31k tokens and a chart workbook under 200, so assume about 5k mean x 478 = 2.4M. Total about 6.5M. The tables repeat Call Report aggregates held in fdic-bankfind-summary/financials, so unique_fraction 0.5. Archive stops in 2024, so recent editions are not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "fdic-risk-management-manual (this repo)",
+      "url": "https://www.fdic.gov/risk-management-manual-examination-policies",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Same Wayback id_ capture approach and gzip / truncated-PDF handling."
+    },
+    {
+      "name": "Wayback CDX Server API",
+      "url": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "license": "Apache-2.0 (documentation)",
+      "used": "yes",
+      "notes": "CDX listing with collapse=urlkey and statuscode filter."
+    }
+  ],
+  "prior_art_searched": "GitHub for QBP downloaders: none found; fdic.gov blocks scripted clients (403), so the fetcher reads Internet Archive captures.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of files, spread evenly over the whole listing (all years, PDFs and workbooks). Full run: two CDX queries then every archived QBP and Statistics at a Glance PDF, Excel workbook and index page (about 850 files, 250 MB), plain GETs of Internet Archive captures (web.archive.org .../<ts>id_/<url>), resumable per file; expect several hours. Failures are logged in manifest.jsonl. cdx.json holds the listing. The Graph Book (about 1,000 pages) and FDIC Quarterly journal PDFs under the same folder are not fetched."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-summary",
+      "type": "derived_from",
+      "via": "quarter, Call Report aggregates",
+      "note": "QBP tables are produced from the same Call Report aggregates (the API holds annual history)."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "derived_from",
+      "via": "Call Report variables",
+      "note": "Industry totals from institution-level financials."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "failure counts and costs",
+      "note": "Each profile reports failures and the Deposit Insurance Fund."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "derived_from",
+      "via": "quarter",
+      "note": "Source reports."
+    },
+    {
+      "to": "fed-financial-stability-and-supervision-reports",
+      "type": "complements",
+      "via": "banking-system condition",
+      "note": "Fed assessment of the same system."
+    },
+    {
+      "to": "occ-risk-perspective-and-derivatives-reports",
+      "type": "complements",
+      "via": "banking-system risk",
+      "note": "OCC risk assessment."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "commercial banking sector",
+      "note": "Flow-of-funds banking sector totals."
+    },
+    {
+      "to": "fdic-financial-institution-letters",
+      "type": "complements",
+      "via": "assessments and Call Report topics",
+      "note": "FILs announce QBP-related deposit insurance assessments."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDIC Quarterly Banking Profile Graph Book",
+      "url": "https://web.archive.org/web/2024/https://www.fdic.gov/analysis/quarterly-banking-profile/graph-book/",
+      "why": "About 1,000 archived HTML pages and 160 PDFs of charts under the same folder; not fetched here."
+    },
+    {
+      "name": "FDIC Quarterly (journal) PDFs",
+      "url": "https://web.archive.org/web/2024/https://www.fdic.gov/analysis/quarterly-banking-profile/fdic-quarterly/",
+      "why": "About 160 archived research articles and issues."
+    },
+    {
+      "name": "FDIC Statistics at a Glance",
+      "url": "https://www.fdic.gov/analysis/bank-data-statistics",
+      "why": "Industry summary tables; the archived copies are included in this fetcher."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "sec-edgar-reporting-taxonomies",
+  "name": "SEC EDGAR reporting taxonomies (dei, ecd, cyd, ffd, spac, fund taxonomies and country/currency/exchange/NAICS/SIC lists)",
+  "vertical": "company-filings",
+  "publisher": "U.S. Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/standard-taxonomies",
+  "description": "The SEC's own XBRL taxonomies on xbrl.sec.gov: dei (cover-page tags every filing carries, including auditor name, auditor firm ID and location since 2021), ecd (pay versus performance), cyd (cybersecurity incident and governance disclosure), ffd (filing-fee exhibits), spac, fund risk/return and N-CEN style taxonomies, and the reference lists of countries, currencies, exchanges, NAICS, SIC and state codes. 95 schema files, 19 MB, with labels and definitions embedded.",
+  "data_types": [
+    "XBRL taxonomy",
+    "concept definitions",
+    "code lists (country, currency, exchange, SIC, NAICS)",
+    "rule-mandated disclosure tags"
+  ],
+  "formats": [
+    "xsd",
+    "xml"
+  ],
+  "identifiers": [
+    "XBRL concept name (dei:*, ecd:*, cyd:*)",
+    "SIC code",
+    "NAICS code",
+    "ISO country and currency codes"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2009",
+    "end": "2027"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://xbrl.sec.gov/{name}/{year}/{name}-{year}.xsd"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain static files, but sec.gov hosts refuse clients without a contact email in the User-Agent (OFD_CONTACT). URL patterns were verified with HEAD requests, 95 of 17 names x 19 years exist."
+  },
+  "license": {
+    "name": "US Government work (17 U.S.C. 105), public domain",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "Schema headers state the files were created by SEC staff and are not subject to copyright. Embedded third-party standards (XBRL DTR types) are referenced, not included."
+  },
+  "size": {
+    "records_estimate": 60000,
+    "bytes_estimate": 18946795,
+    "tokens_estimate": 2000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD content-length summed for the 95 schema files that exist = 18,946,795 bytes; 3.4 bytes/token (xml) = 5.6M raw tokens; year-to-year repetition about 65% (code lists change little), so 2.0M unique tokens counted. Not measured on a sample.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-edgar-reporting-taxonomies. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC standard taxonomies page",
+      "url": "https://www.sec.gov/data-research/standard-taxonomies",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Lists the taxonomy families and years."
+    },
+    {
+      "name": "Arelle",
+      "url": "https://github.com/Arelle/Arelle",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Loads SEC taxonomies."
+    }
+  ],
+  "prior_art_searched": "GitHub and sec.gov taxonomy pages; URL pattern xbrl.sec.gov/<name>/<year>/<name>-<year>.xsd confirmed by HEAD requests.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = schema files. Full run tries 17 names x 19 years and keeps those that exist (95 files, 19 MB, seconds). Add new names (e.g. a future ESG or climate taxonomy) to NAMES. Presentation/definition linkbases of the dei set are embedded in the schema."
+  },
+  "edges": [
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "governs",
+      "via": "dei / ecd / cyd concept names",
+      "note": "Facts under the dei namespace (EntityRegistrantName, AuditorName) appear in companyfacts and frames."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "governs",
+      "via": "tag / version",
+      "note": "dei tags and their versions are the cover-page rows of the num/sub tables."
+    },
+    {
+      "to": "fasb-us-gaap-taxonomy",
+      "type": "complements",
+      "via": "namespace",
+      "note": "dei and srt sit beside us-gaap in every filing's schema imports."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "complements",
+      "via": "dei:AuditorName / AuditorFirmId",
+      "note": "The dei cover tags carry the PCAOB firm ID of the auditor since FY2021."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "governs",
+      "via": "ecd concept names",
+      "note": "Pay-versus-performance and insider trading policy data in proxy statements use the ecd taxonomy."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "governs",
+      "via": "cyd concept names",
+      "note": "Item 1C cybersecurity disclosures in 10-Ks are tagged with cyd."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "governs",
+      "via": "ffd concept names",
+      "note": "Filing fee exhibits to registration statements use ffd."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "complements",
+      "via": "SIC / exchange codes",
+      "note": "Code lists behind the SIC and exchange fields."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC EDGAR Filer Manual and XBRL guide",
+      "url": "https://www.sec.gov/edgar/filer-information/current-edgar-technical-specifications",
+      "why": "Rules for tagging that these taxonomies serve."
+    },
+    {
+      "name": "XBRL US Data Quality Committee guidance",
+      "url": "https://xbrl.us/data-quality/",
+      "why": "Tagging quality rules over the SEC corpus."
+    }
+  ]
+}

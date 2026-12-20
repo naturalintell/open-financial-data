@@ -1,0 +1,179 @@
+{
+  "id": "nrsro-rating-histories",
+  "vertical": "fixed-income",
+  "name": "NRSRO Credit Rating Histories (SEC Rule 17g-7(b) XBRL files)",
+  "publisher": "Nationally Recognized Statistical Rating Organizations (JCR, Demotech fetched; S&P, Moody's, Fitch, KBRA, Morningstar DBRS, A.M. Best, Egan-Jones, HR Ratings blocked or gated)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/structured-data/rating-history-files-publication-guide",
+  "description": "Rule 17g-7(b) forces every NRSRO to publish, monthly and in XBRL (ROCR taxonomy), the full action history of every credit rating it issues (rating, date, outlook, obligor or instrument, with CUSIP, ISIN or LEI-style identifiers) with a 12 or 24 month delay. This source fetches the agencies that serve the files over plain HTTP (JCR 2,122 instances, Demotech 636). The biggest raters (S&P, Moody's, Fitch, KBRA, Morningstar DBRS) host the files behind JavaScript, agreement or bot walls, so the largest part of this corpus still needs a browser-driven collector.",
+  "data_types": [
+    "credit ratings history",
+    "XBRL",
+    "structured"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "CUSIP",
+    "ISIN",
+    "LEI",
+    "CIK (SEC registrant)",
+    "NRSRO obligor id",
+    "SEC ratings category"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2012-06 (obligor and issuer histories since the rule's lookback)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "One zip per agency per month",
+    "endpoints": [
+      "https://www.jcr.co.jp/en/service/company/regu/nrsro/ (links the current zip)",
+      "https://www.demotech.com/17g-7.php (returns the zip directly)",
+      "https://17g7-xbrl.egan-jones.com/download-xbrl (302 to the current zip, about 13 MB)",
+      "https://www.spglobal.com/ratings/en/regulatory/ratings-history (403 to non-browser clients)",
+      "https://ratings.moodys.com/sec-17g-7 (JS app)",
+      "https://www.fitchratings.com/regulatory (JS, links via Rating History Disclosure page)",
+      "https://www.kbra.com/regulatory/disclosures/form-nrsro (links /documents/report/2390 and 2392, return HTML to non-browser clients)"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "Three agencies (JCR, Demotech, Egan-Jones) are keyless one-request zips, but the five agencies that carry nearly all rating volume (S&P, Moody's, Fitch, KBRA, Morningstar DBRS) need a headless browser, an agreement click or get HTTP 403; the SEC page listing all NRSRO links also needs the SEC contact User-Agent. Rated for the full collection, not the sample."
+  },
+  "license": {
+    "name": "Public disclosure under SEC Rule 17g-7(b); each agency's website terms apply",
+    "url": "https://www.sec.gov/files/rules/final/2014/34-72936.pdf",
+    "redistribution": "unknown",
+    "notes": "Disclosure is mandated by SEC Rule 17g-7(b); no agency states a licence on the download pages checked (Egan-Jones page has no terms), so redistribution is unknown. Verify each agency terms before republishing."
+  },
+  "size": {
+    "records_estimate": 14100,
+    "bytes_estimate": 309700000,
+    "tokens_estimate": 14000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "method": "AUDIT re-derivation. Previous figure (113M) counted whole XBRL instance bytes, which are mostly namespace, context and tag wrappers. Measured on 60 random instances each from the Egan-Jones and JCR zips: element text values are 15.7 percent and 12.6 percent of instance bytes, and the values are codes, dates, identifiers and issuer names. Total bytes: JCR 50.76 MB (2,122 instances), Demotech 4.11 MB (636), Egan-Jones 254.8 MB (11,329) = 309.7 MB; about 14 percent is content = about 43 MB at roughly 3.2 characters per token = about 14M tokens. kind changed from text to tabular (rows of codes and dates). S&P, Moody's, Fitch, KBRA, Morningstar DBRS and A.M. Best are not included and are likely much larger. Earlier note: Egan-Jones keyless download at 17g7-xbrl.egan-jones.com works.",
+    "confidence": "medium",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "govwiki/rating_history",
+      "url": "https://github.com/govwiki/rating_history",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "2017-era Selenium scraper for the 17g-7 files of Moody's, S&P, Fitch, KBRA, DBRS, Morningstar, Egan-Jones, HR, A.M. Best, JCR; the URLs and click-through flows it encodes are stale but show where each agency hides the file. Not adapted because it relies on Selenium and obsolete pages."
+    },
+    {
+      "name": "SEC Rating History Files Publication Guide",
+      "url": "https://www.sec.gov/data-research/structured-data/rating-history-files-publication-guide",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Defines instance and zip layout; used to confirm the parsed archives."
+    },
+    {
+      "name": "Municipal Rating Explorer (muni-rating-explorer.onrender.com)",
+      "url": "https://muni-rating-explorer.onrender.com/",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Shows that Fitch, KBRA, Moody's and S&P 17g-7 files were successfully collected for municipal issuers."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "The fetcher saves the current month's zip for JCR, Demotech and Egan-Jones (about 18 MB in total) as <AGENCY>_<file>.zip; rerun monthly to collect later snapshots (each snapshot repeats and extends the history, so only the newest per agency is needed). To complete this source a browser-driven collector is needed for S&P (spglobal.com/ratings/en/regulatory/ratings-history, HTTP 403 even with an honest User-Agent), Moody's (ratings.moodys.com/sec-17g-7, JavaScript app), Fitch (fitchratings.com/regulatory, JS), KBRA (kbra.com/regulatory/disclosures/form-nrsro, documents return HTML), Morningstar DBRS and A.M. Best."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Rated registrants and Form NRSRO annual certifications."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "reports_on",
+      "via": "CIK / ABS issuer",
+      "note": "Ratings on securitised tranches."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "reports_on",
+      "via": "CUSIP",
+      "note": "Municipal ratings are also posted to EMMA."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Trading versus rating actions."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Rated obligors carry LEIs."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ISIN",
+      "note": "Map rated instruments to FIGIs."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "note": "SEC staff reviews of rating agency practice."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "17 CFR 240.17g-7(b) requires these rating-history files.",
+      "via": null
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form NRSRO annual certifications and Exhibits",
+      "url": "https://www.sec.gov/divisions/marketreg/ratingagency.shtml",
+      "why": "Annual NRSRO registrations, methodologies and statistics on EDGAR."
+    },
+    {
+      "name": "SEC Staff Annual Report on NRSROs",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/nrsro-reports",
+      "why": "Annual text on rating agency examinations."
+    },
+    {
+      "name": "Rule 17g-7(a) ABS rating disclosures (Form ABS-15G and rating agency forms)",
+      "url": "https://www.sec.gov/divisions/marketreg/17g-7.htm",
+      "why": "Preliminary ratings and representations for each ABS deal."
+    },
+    {
+      "name": "Morningstar DBRS 17g-7 download",
+      "url": "https://dbrs.morningstar.com/about/regulatory",
+      "why": "Behind login and agreement."
+    },
+    {
+      "name": "Egan-Jones 17g-7 XBRL",
+      "url": "https://www.egan-jones.com/regulatory/sec-rule-17g-7/",
+      "why": "Returns 403 to non-browser clients; likely large (thousands of issuers)."
+    },
+    {
+      "name": "Public rating histories on rating agency press releases",
+      "url": "https://www.fitchratings.com/research",
+      "why": "Press release text: separate corpus."
+    }
+  ]
+}

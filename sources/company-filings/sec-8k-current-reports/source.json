@@ -1,0 +1,156 @@
+{
+  "id": "sec-8k-current-reports",
+  "name": "SEC 8-K current reports with exhibits",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "Every Form 8-K and amendment: earnings releases (EX-99), material agreements, executive changes, M&A, bankruptcy, cyber incidents. A near real-time event stream of US public companies, with press-release text.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "txt",
+    "sgml",
+    "html"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SIC",
+    "form type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt",
+      "https://www.sec.gov/Archives/edgar/Feed/{yyyy}/QTR{q}/{yyyymmdd}.nc.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "About 2.1M per-filing requests (about 4 days at 6/s); Feed tarballs are the practical route."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 2116000,
+    "bytes_estimate": 170000000000,
+    "tokens_estimate": 17000000000,
+    "kind": "text",
+    "method": "2,116,503 filings in the 8-K family in the SEC count CSV. Assumed mean about 8k tokens (short item text plus EX-99 press releases; some carry full contracts) = about 17B. Complete submission text (main document, exhibits, and for modern filings XBRL and graphics wrappers); estimates count visible document text only. Mean lengths were not measured on a sample; counts come from the SEC filing-count CSV (manual fetch). Per-filing request time = count / 6 per second. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-8k-current-reports. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "datamule-python",
+      "url": "https://github.com/john-friedman/datamule-python",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Bulk EDGAR downloader and SGML parser built on the daily feed; confirms the Feed/ tarball route for whole-archive collection."
+    },
+    {
+      "name": "sec-edgar (secedgar)",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Its daily/quarterly index plus per-filing download approach (form.idx parsing, rate limiting) is what fetch.py reimplements with the shared http helper."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "sample_limit_meaning": "N = filings downloaded from the newest quarter's form.idx (each cut at 400 KB); sample value 20.",
+    "full_fetch_notes": "Two routes. (1) This fetcher: one request per filing from the quarterly form.idx, resumable (existing files skipped), about 4 days at 6 requests/second. (2) Cheaper for whole-archive work: download the daily Feed tarballs via sec-edgar-filings (about 8,000 files) and filter by form type locally. Raw files are complete submission .txt (exhibits, XBRL and uuencoded graphics included), so bytes far exceed the visible-text token estimate. A 403 aborts the run on purpose: it means SEC is throttling this IP; wait and re-run."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "A form-type slice of the archive; fetchable in bulk from the daily Feed tarballs too."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "note": "Find documents by phrase, then fetch them here."
+    },
+    {
+      "to": "sec-edgar-filing-counts",
+      "type": "reports_on",
+      "note": "Counts by year for sizing."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "note": "Results announced in 8-K show up later as XBRL facts."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "note": "8-K events move prices."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": null,
+      "note": "17 CFR 249.308 Form 8-K and Regulation FD."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC cybersecurity incident 8-K Item 1.05 index",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Subset of 8-Ks discoverable via full-text search."
+    },
+    {
+      "name": "Earnings call transcripts (no open bulk source found)",
+      "url": "https://www.sec.gov/search-filings",
+      "why": "Transcripts are mostly commercial; EX-99 press releases are the open substitute."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

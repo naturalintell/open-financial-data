@@ -1,0 +1,148 @@
+{
+  "id": "sec-money-market-fund-information",
+  "name": "SEC Money Market Fund Information (monthly register of N-MFP filers)",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/money-market-fund-information",
+  "description": "Monthly CSV/XML snapshots (January 2013 onward) identifying every money market fund series and class that has filed Form N-MFP: CIK, series id, fund and class names, class ids. It is the identity table for money market fund holdings and yield data.",
+  "data_types": [
+    "register",
+    "entities"
+  ],
+  "formats": [
+    "csv",
+    "xml"
+  ],
+  "identifiers": [
+    "CIK",
+    "series id",
+    "class id"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/investment/data/other/money-market-fund-information/mmf-{YYYY}-{MM}.csv (links read from the page)",
+      "https://www.sec.gov/files/data/other/money-market-fund-information/mmf.csv (Jan 2013)",
+      "https://www.sec.gov/files/node/add/data_distribution/mmf-2020-01.csv (Jan 2020 sits at an odd path)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static monthly CSVs of about 230-310 KB; needs the SEC contact-email User-Agent. Some months sit at irregular paths (Jan 2013 /files/data/.../mmf.csv, Jan 2020 /files/node/add/data_distribution/), so the fetcher reads every link from the page. Page verified live."
+  },
+  "license": {
+    "name": "US federal government work (SEC website policy)",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "Public domain as a US government publication; SEC fair-access limit of 10 requests per second applies."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 45000000,
+    "tokens_estimate": 15000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.05,
+    "overlaps_with": [
+      "sec-nmfp-data-sets",
+      "sec-investment-company-series-class"
+    ],
+    "method": "From the page's file sizes: about 166 monthly CSVs (Jan 2013 to Oct 2026) at 230-310 KB (mean about 270 KB) = about 45 MB; rows assumed about 300 bytes (not measured), 3 bytes/token = about 15M tokens. Consecutive months repeat nearly all rows and the N-MFP data sets contain the same identifiers, so unique_fraction is 0.05.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com, replacing the address with one SEC can reach you at. Nothing else is needed: no key, no account.",
+      "Run ./ofd test sec-money-market-fund-information. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair-access policy requires.",
+      "Expect status 'passed' with 3 files in .samples/sec-money-market-fund-information/. The fetcher reads the file links from the SEC page, so if it reports no links found, open the page URL in a browser and check the layout."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC money market fund information page",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/money-market-fund-information",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "URL pattern and irregularities from the page."
+    }
+  ],
+  "prior_art_searched": "SEC page.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = newest N monthly CSVs. Full run downloads every monthly CSV link on the page (about 166 files, XML twins skipped, resumable). Snapshots repeat most rows month to month."
+  },
+  "edges": [
+    {
+      "to": "sec-nmfp-data-sets",
+      "type": "joins_on",
+      "via": "series id / CIK",
+      "note": "Monthly N-MFP holdings and yields keyed to these series."
+    },
+    {
+      "to": "ofr-us-money-market-fund-data",
+      "type": "joins_on",
+      "via": "fund name / series",
+      "note": "OFR aggregates built from N-MFP."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "series id, class id",
+      "note": "Series and class master."
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Annual N-CEN of the same funds."
+    },
+    {
+      "to": "ecb-investment-fund-statistics",
+      "type": "complements",
+      "via": "fund type",
+      "note": "Euro-area MMF aggregates."
+    },
+    {
+      "to": "fed-h41-weekly-release-archive",
+      "type": "complements",
+      "via": "reverse repo",
+      "note": "MMFs are the main counterparties of the Fed's overnight reverse repo facility."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "fund type MMF",
+      "note": "EU MMF register (MMF Regulation) vs US N-MFP filers."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "money market funds",
+      "note": "Euro money market funds vs US."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Money Market Fund data dictionary",
+      "url": "https://www.sec.gov/files/money_market_fund_data_dictionary.csv",
+      "why": "Field definitions for the monthly files."
+    }
+  ]
+}

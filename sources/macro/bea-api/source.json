@@ -1,0 +1,167 @@
+{
+  "id": "bea-api",
+  "name": "BEA Data API (NIPA, Regional, GDP by Industry, Input-Output, Fixed Assets, International)",
+  "vertical": "macro",
+  "publisher": "US Bureau of Economic Analysis",
+  "jurisdiction": "US",
+  "homepage": "https://apps.bea.gov/API/signup/",
+  "description": "JSON API over all BEA datasets: NIPA and NIUnderlyingDetail, Regional, GDPbyIndustry and UnderlyingGDPbyIndustry, InputOutput, FixedAssets, ITA (international transactions), IIP (international investment position), IntlServTrade and MNE (multinational enterprises). One record is a table line value for a period and geography. It adds the industry, input-output, capital-stock and international accounts that BEA does not publish as simple bulk files.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "regional accounts",
+    "international accounts"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "BEA TableName / TableID",
+    "SeriesCode",
+    "LineCode",
+    "GeoFips",
+    "NAICS industry code"
+  ],
+  "update_frequency": "monthly to annual by dataset",
+  "coverage": {
+    "start": "1929",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "100 requests/min, 100 MB/min, 30 errors/min",
+    "endpoints": [
+      "https://apps.bea.gov/api/data?method=GETDATASETLIST",
+      "https://apps.bea.gov/api/data?method=GETPARAMETERVALUES",
+      "https://apps.bea.gov/api/data?method=GETDATA"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free instant key; thousands of requests (tables x frequencies x geography) at 100 requests/min."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bea.gov/about/policies-and-information",
+    "redistribution": "yes",
+    "notes": "BEA data are federal government works; the API terms ask for key use and citation."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 5000000000,
+    "tokens_estimate": 1500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "bea-nipa-flat-files",
+      "bea-regional-bulk-downloads",
+      "fred"
+    ],
+    "method": "Assumed, not measured (no key to test): about 5.3M NIPA obs (measured from the flat files) + 14M Regional + roughly 6M in GDPbyIndustry, InputOutput, FixedAssets, ITA, IIP, MNE, at about 200 bytes and 60 tokens per JSON row. unique_fraction 0.15 because NIPA and Regional are already held by the two BEA bulk sources; only the industry, I-O, capital stock and international datasets are new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://apps.bea.gov/API/signup/ and enter your name and email address.",
+      "Click Submit; BEA emails a 36-character UserID key within a minute.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line BEA_API_KEY=<the key>.",
+      "Run ./ofd test bea-api to verify; the fetcher then makes a handful of GetData calls."
+    ],
+    "env": [
+      "BEA_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "beaapi (us-bea)",
+      "url": "https://github.com/us-bea/beaapi",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Official Python client; confirmed method names (GETDATASETLIST, GETPARAMETERVALUES, GETDATA) and parameter names per dataset."
+    },
+    {
+      "name": "bea.R (us-bea)",
+      "url": "https://github.com/us-bea/bea.R",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official R client with the same dataset and parameter model."
+    },
+    {
+      "name": "BEA API user guide",
+      "url": "https://apps.bea.gov/API/docs/index.htm",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Limits and dataset parameter tables."
+    }
+  ],
+  "prior_art_searched": "BEA API docs, GitHub us-bea org, PyPI beaapi, pandas-datareader",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "UNTESTED live: no key available, so the request shapes follow the BEA user guide and beaapi. limit = number of GetData calls. Full run iterates every table x frequency (and Regional x STATE/COUNTY/MSA) at about 85 requests/min: expect several thousand requests and about 8 hours. Skip NIPA, NIUnderlyingDetail-covered and Regional tables if the two bulk BEA sources have already been collected. IIP, ITA, IntlServTrade and MNE need dataset-specific parameters and are not yet in the PLAN; add them in the first real run."
+  },
+  "edges": [
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "SeriesCode",
+      "note": "Same NIPA series in bulk text files."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "complements",
+      "via": "TableName, GeoFips",
+      "note": "Same Regional tables in bulk zips."
+    },
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series",
+      "note": "FRED republishes many BEA series."
+    },
+    {
+      "to": "alfred",
+      "type": "complements",
+      "via": "vintages",
+      "note": "ALFRED stores BEA revision vintages."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "saving, investment, capital",
+      "note": "Z.1 integrates with NIPA and Fixed Assets."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "goods trade",
+      "note": "ITA goods balance is built from Census trade data."
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "via": "IIP",
+      "note": "International investment position uses TIC data."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "input-output",
+      "note": "BEA I-O accounts feed OECD ICIO."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BEA Direct Investment and MNE statistics",
+      "url": "https://www.bea.gov/data/intl-trade-investment/foreign-direct-investment-us",
+      "why": "Company-level aggregates for FDI; links macro to entities."
+    },
+    {
+      "name": "BEA International Data Interactive tables",
+      "url": "https://apps.bea.gov/iTable/?reqid=62&step=1",
+      "why": "Interactive tables with CSV export not in the API."
+    }
+  ]
+}

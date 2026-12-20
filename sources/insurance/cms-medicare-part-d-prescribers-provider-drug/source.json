@@ -1,0 +1,139 @@
+{
+  "id": "cms-medicare-part-d-prescribers-provider-drug",
+  "name": "CMS Medicare Part D Prescribers by Provider and Drug (every prescriber x brand/generic drug, 2013-2024)",
+  "vertical": "insurance",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "jurisdiction": "US",
+  "homepage": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug",
+  "description": "Medicare Part D prescription drug events aggregated per prescriber (NPI) and drug (brand and generic name): claims, 30-day fills, days supply, total drug cost and beneficiaries, with an over-65 split. About 28 million rows in the latest year, and the standard way to measure which drugs each clinician prescribes and what Part D paid for them.",
+  "data_types": [
+    "prescription cost aggregates",
+    "entity identifiers",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "json (API)"
+  ],
+  "identifiers": [
+    "Prescriber NPI",
+    "Brand name",
+    "Generic name",
+    "State FIPS"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2013",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://data.cms.gov/data.json (catalogue with every year's CSV URL)",
+      "https://data.cms.gov/data-api/v1/dataset/{dataset-id}/data?size=5000&offset=0"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Twelve keyless CSVs of 3.4-4.1 GB each, URLs discovered from the CMS catalogue."
+  },
+  "license": {
+    "name": "CMS Open Data (public use files)",
+    "url": "https://data.cms.gov/about/terms",
+    "redistribution": "yes",
+    "notes": "Federal public use file; small cells are suppressed by CMS."
+  },
+  "size": {
+    "records_estimate": 302093914,
+    "bytes_estimate": 43803617662,
+    "tokens_estimate": 13354761482,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD content lengths of 12 yearly CSVs sum to 43,803,617,662 bytes; the 2 MB sample of the 2024 file measured 3.28 bytes/token and 145 bytes/row, so 43.8 GB / 3.28 = 13.4B tokens, about 300M rows (API reports 28.0M rows for 2024 alone).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CMS Data API documentation",
+      "url": "https://data.cms.gov/api-docs",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Catalogue (data.json) and paging confirmed."
+    }
+  ],
+  "prior_art_searched": "CMS developer docs and GitHub; no maintained client needed.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit is MB of the newest year's CSV. Full run is 43.8 GB over 12 files, resumable."
+  },
+  "edges": [
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "Prescriber NPI / brand name",
+      "note": "Industry payments received by the same prescribers."
+    },
+    {
+      "to": "cms-medicare-physician-provider-service",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Part B services by the same clinicians."
+    },
+    {
+      "to": "cms-medicaid-state-drug-utilization",
+      "type": "complements",
+      "via": "Drug name / NDC",
+      "note": "Medicaid counterpart: state-level drug reimbursement."
+    },
+    {
+      "to": "openfda-drug-bulk",
+      "type": "joins_on",
+      "via": "Brand / generic name",
+      "note": "Map drug names to NDC, labelers and approvals."
+    },
+    {
+      "to": "fda-orange-book",
+      "type": "joins_on",
+      "via": "Brand / generic name",
+      "note": "Patent and exclusivity status of drugs that drive Part D spend."
+    },
+    {
+      "to": "cms-marketplace-plan-puf",
+      "type": "complements",
+      "via": "Drug formulary",
+      "note": "Exchange plan formularies versus Part D utilisation."
+    },
+    {
+      "to": "ssa-trustees-reports",
+      "type": "reports_on",
+      "via": "Part D outlays",
+      "note": "Trustees' Part D projections."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Medicare Part D Prescribers by Provider (summary per NPI)",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider",
+      "why": "One row per prescriber per year."
+    },
+    {
+      "name": "Medicare Part D / Part B Spending by Drug",
+      "url": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug",
+      "why": "Annual and quarterly spending per drug, small and easy."
+    },
+    {
+      "name": "Medicare Part D Formulary and Pharmacy Network files",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/",
+      "why": "Plan-level formulary context."
+    }
+  ]
+}

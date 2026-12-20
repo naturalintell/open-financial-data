@@ -1,0 +1,154 @@
+{
+  "id": "dol-ebsa-enforcement",
+  "name": "EBSA Form 5500 filing enforcement cases (OCATS)",
+  "vertical": "pensions",
+  "publisher": "U.S. Department of Labor, Employee Benefits Security Administration",
+  "jurisdiction": "US",
+  "homepage": "https://data.dol.gov/datasets/10361",
+  "description": "One row per closed EBSA enforcement case that ended in a penalty for a late, deficient or missing Form 5500, since 2000: sponsor EIN, plan number, plan year, plan name and administrator, case type, closing reason and date, and penalty range. Small but it links regulatory enforcement to individual plans through EIN and PN.",
+  "data_types": [
+    "enforcement",
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "EIN",
+    "plan number (PN)",
+    "plan year"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Per-key limits on the DOL Open Data Portal (not published precisely)",
+    "endpoints": [
+      "https://api.dol.gov/v4/get/EBSA/ocats/json",
+      "https://api.dol.gov/v4/get/EBSA/ocats/json/metadata"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free API key from DOL's data portal registration; then a single paged GET. Written against the documented API but not run live because no key is set."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usa.gov/government-copyright",
+    "redistribution": "yes",
+    "notes": "Federal data; catalog entry cites usa.gov/government-copyright."
+  },
+  "size": {
+    "records_estimate": 7500,
+    "bytes_estimate": 2800000,
+    "tokens_estimate": 1100000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Public mirrors report 6,774 rows through 2020 (ICPSR/IRW copies: 1 MB CSV, 2.8 MB XML); with growth to 2026 estimate 7,500 rows x about 370 bytes of JSON per row = 2.8 MB, at 2.5 bytes/token. Not measured by ./ofd test (no key).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://dataportal.dol.gov/registration and create a free Open Data Portal account (name and email entered by you).",
+      "Confirm the email, sign in, open 'My Account' (or 'API Keys') and generate an API key.",
+      "Add the line DOL_API_KEY=<your key> to the repo's .env file.",
+      "Verify with: ./ofd test dol-ebsa-enforcement --limit 20"
+    ],
+    "env": [
+      "DOL_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "irworkshop/accountability_datacleaning ebsa_enforce",
+      "url": "https://github.com/irworkshop/accountability_datacleaning/tree/master/national/ebsa_enforce",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents the 6,774-row 2000-2020 table and fields; confirms the schema."
+    },
+    {
+      "name": "DOL Open Data Portal API docs",
+      "url": "https://dataportal.dol.gov/",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Endpoint /v4/get/EBSA/ocats/json with X-API-KEY, limit and offset params."
+    },
+    {
+      "name": "ICPSR/DataLumos copy 100438",
+      "url": "https://www.datalumos.org/datalumos/project/100438/version/V2/view",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Archive snapshot (to 2016) usable without a key, as fallback."
+    }
+  ],
+  "prior_art_searched": "data.dol.gov, catalog.data.gov, GitHub, DataLumos.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = rows. Full run is 2 requests. Written against the documented API and untested without DOL_API_KEY; first check the response envelope key ('data') on a live call. Keyless fallback: the 2000-2016 snapshot at DataLumos project 100438."
+  },
+  "edges": [
+    {
+      "to": "dol-form-5500",
+      "type": "joins_on",
+      "via": "EIN + plan number",
+      "note": "Penalised plans are the delinquent filers of Form 5500."
+    },
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "joins_on",
+      "via": "EIN + plan number",
+      "note": "Schedules of the filings in question."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "ERISA section 502(c)(2) authorises the penalties. (ERISA/statute or directive that mandates this reporting)"
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "29 CFR 2560.502c-2 and the Delinquent Filer Voluntary Compliance program."
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "Other DOL enforcement datasets on the same API."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Sponsor identifiers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOL Open Data Portal: other EBSA datasets",
+      "url": "https://data.dol.gov/",
+      "why": "Catalogue of all DOL datasets on the same API and key (WHD, OSHA, OFCCP, ETA); EBSA benefit, Form M-1 and Form 5500 filing status data."
+    },
+    {
+      "name": "EBSA monetary results and enforcement fact sheets",
+      "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/fact-sheets",
+      "why": "Annual recoveries and investigations counts."
+    },
+    {
+      "name": "Form M-1 MEWA filings",
+      "url": "https://www.dol.gov/agencies/ebsa/employers-and-advisers/plan-administration-and-compliance/reporting-and-filing/form-m1",
+      "why": "Multiple employer welfare arrangement registrations and enforcement."
+    },
+    {
+      "name": "DOL Federal court litigation EBSA (enforcedata.dol.gov)",
+      "url": "https://enforcedata.dol.gov/",
+      "why": "Case listings across DOL agencies."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "fred",
+  "name": "FRED: Federal Reserve Economic Data (series metadata and observations)",
+  "vertical": "macro",
+  "publisher": "Federal Reserve Bank of St. Louis",
+  "jurisdiction": "Global",
+  "homepage": "https://fred.stlouisfed.org/",
+  "description": "About 840,000 US and international economic time series from about 120 sources (BLS, BEA, Census, Fed Board, Treasury, OECD, IMF, ICE, S&P Case-Shiller and more), organised in a category tree with release, source, tag and units metadata and free-text series notes. One record is a series (with title, units, frequency, seasonal adjustment and notes) and its dated observations. It is the central join hub for US and global macro data and the series id is the key other datasets cite.",
+  "data_types": [
+    "time series",
+    "series metadata",
+    "descriptive notes"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FRED series id (e.g. UNRATE, GDPC1)",
+    "release id",
+    "source id",
+    "category id",
+    "tag"
+  ],
+  "update_frequency": "daily (as sources release)",
+  "coverage": {
+    "start": "1776",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "120 requests/minute per key",
+    "endpoints": [
+      "https://api.stlouisfed.org/fred/category/children",
+      "https://api.stlouisfed.org/fred/category/series",
+      "https://api.stlouisfed.org/fred/series/observations",
+      "https://api.stlouisfed.org/fred/releases",
+      "https://api.stlouisfed.org/fred/sources",
+      "https://api.stlouisfed.org/fred/tags"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free key, simple paging, but about 840,000 series need at least one request each at 120 requests/minute: roughly 115 hours for all observations (metadata alone is about 850 calls). The fred.stlouisfed.org web host is also not reachable from some networks; only api.stlouisfed.org was reachable when this source was built. Re-check: raised to 3 because the full collection needs one API call per series (about 840,000 series, over 100 hours at the 120 requests/minute cap)."
+  },
+  "license": {
+    "name": "FRED API Terms of Use (free, attribution; third-party series carry their own copyright)",
+    "url": "https://fred.stlouisfed.org/docs/api/terms_of_use.html",
+    "redistribution": "conditional",
+    "notes": "A later check read the API terms: no explicit grant to cache or redistribute data and no bulk limit beyond 'unreasonable bandwidth'. Series owned by third parties (marked 'Copyright' in the series notes) need the owner's permission beyond personal use. Required notice: 'This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.' Redistribution of the whole corpus is therefore conditional, not cleared."
+  },
+  "size": {
+    "records_estimate": 205000000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 2000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "fed-data-download-program",
+      "bea-nipa-flat-files",
+      "bls-timeseries",
+      "fed-z1-financial-accounts",
+      "census-economic-indicators"
+    ],
+    "method": "Assumed, not measured (no API key to sample): about 840,000 series (figure on fred.stlouisfed.org) x an assumed mean of 250 observations (many annual and monthly regional series, few daily ones) = about 205M observations, stored compactly as [date, value] at about 10 tokens each = 2.0B tokens, plus about 120M tokens of series titles and notes. Real totals can differ by a factor of 2.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://fredaccount.stlouisfed.org/apikeys and sign in, or create a free FRED account (name, email, password; confirm the email).",
+      "Click 'Request API Key', enter a short description of the use (for example 'open financial data research') and accept the terms; the 32-character key appears immediately.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line FRED_API_KEY=<your key>.",
+      "Run ./ofd test fred (and ./ofd test alfred). The key is sent only to api.stlouisfed.org as a query parameter."
+    ],
+    "env": [
+      "FRED_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "fredapi (mortada)",
+      "url": "https://github.com/mortada/fredapi",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Confirmed endpoint names and parameters (series/observations, category/series, release/series, realtime_start/end for vintages)."
+    },
+    {
+      "name": "pandas-datareader FredReader",
+      "url": "https://github.com/pydata/pandas-datareader",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Alternative reader; uses the keyless fredgraph.csv endpoint, which was unreachable when checked."
+    },
+    {
+      "name": "FRED API v1 documentation",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/",
+      "license": "site terms",
+      "used": "yes",
+      "notes": "Official endpoint reference and rate limit."
+    },
+    {
+      "name": "fred.stlouisfed.org/graph/fredgraph.csv?id=",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "license": "site terms",
+      "used": "consulted",
+      "notes": "Keyless per-series CSV; could not be tested because fred.stlouisfed.org timed out from the build machine. Useful fallback for known series ids."
+    }
+  ],
+  "prior_art_searched": "FRED API docs, GitHub (fredapi, pandas-datareader, fredr), PyPI",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Not live-tested: the API needs a key that only a person can request; logic verified against a mocked API. limit = number of series, found by breadth-first walk of the category tree, popularity first. Full run: about 5,000 categories, about 850 category/series pages, then one observations call per series (a few need more than 100,000 rows paging): about 115 hours at 100 requests/minute; resumable per series. Run in the background in shards by category if time-boxed. Re-check: fred.stlouisfed.org web pages and fredgraph.csv hang for non-browser clients when checked, so only the keyed API route is usable."
+  },
+  "edges": [
+    {
+      "to": "alfred",
+      "type": "complements",
+      "via": "series id",
+      "note": "ALFRED holds every earlier vintage of each FRED series."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "series",
+      "note": "FRED republishes NIPA series."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "series",
+      "note": "FRED republishes BLS employment and CPI series under its own ids."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "H.15, H.8, G.19 series",
+      "note": "Fed Board series are mirrored on FRED."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "Z.1 mnemonics",
+      "note": "Z.1 series appear on FRED."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "via": "series",
+      "note": "Census indicators on FRED."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "country series",
+      "note": "FRED carries international series from World Bank, OECD and IMF."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "policy rate series",
+      "note": "Fed funds target and effective rate series on FRED react to FOMC decisions."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "macro context",
+      "note": "Company fundamentals alongside macro series."
+    },
+    {
+      "to": "fred-release-calendar",
+      "type": "complements",
+      "via": "release id",
+      "note": "Release dates for the series."
+    },
+    {
+      "to": "us-regional-fed-indicator-files",
+      "type": "complements",
+      "via": "series",
+      "note": "Regional Fed indicators partly carried on FRED."
+    },
+    {
+      "to": "bea-api",
+      "type": "joins_on",
+      "via": "series id",
+      "note": "BEA series carried on FRED."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "series",
+      "note": "Real-time vintages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FRED release calendar and release notes (fred/releases, fred/release/dates)",
+      "url": "https://fred.stlouisfed.org/releases",
+      "why": "Links series to the statistical release that publishes them; useful for event studies."
+    },
+    {
+      "name": "FRED-MD and FRED-QD (McCracken), monthly and quarterly macro panels",
+      "url": "https://www.stlouisfed.org/research/economists/mccracken/fred-databases",
+      "why": "Curated 120 to 250 series panels used in nearly all macro-forecasting papers; the file host was unreachable when checked."
+    },
+    {
+      "name": "FRED tags, sources and series relationships (fred/tags, fred/sources)",
+      "url": "https://fred.stlouisfed.org/tags/series",
+      "why": "Graph metadata that links series across publishers."
+    },
+    {
+      "name": "GeoFRED and FRED maps (fred/geofred)",
+      "url": "https://fred.stlouisfed.org/docs/api/geofred/",
+      "why": "Regional series with shape files and FIPS."
+    },
+    {
+      "name": "FRASER (St. Louis Fed digital archive)",
+      "url": "https://fraser.stlouisfed.org/",
+      "why": "Historical economic documents; belongs with the central-banks sources."
+    },
+    {
+      "name": "St. Louis Fed On the Economy blog and Economic Synopses",
+      "url": "https://www.stlouisfed.org/on-the-economy",
+      "why": "Text commentary."
+    }
+  ]
+}

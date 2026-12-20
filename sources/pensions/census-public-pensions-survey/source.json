@@ -1,0 +1,151 @@
+{
+  "id": "census-public-pensions-survey",
+  "name": "Census Bureau Annual Survey of Public Pensions (unit-level files and tables)",
+  "vertical": "pensions",
+  "publisher": "U.S. Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/aspp.html",
+  "description": "One row per (state or local defined-benefit pension system, financial item) per survey year, 1993 to 2025: cash and investment holdings by asset type, receipts (member and employer contributions, earnings), benefit payments, and actuarial liabilities for roughly 6,000 state and local government pension systems. It is the official census of public-sector retirement finances and the source for the Federal Reserve Z.1 state and local pension lines.",
+  "data_types": [
+    "financial statements",
+    "holdings",
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "txt",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "PID6 (Census government unit id)",
+    "state",
+    "unit name",
+    "Census item code (RJ01...)"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1993",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/aspp/datasets/{year}/aspp-historical-datasets/",
+      "https://www2.census.gov/programs-surveys/aspp/tables/{year}/",
+      "https://api.census.gov/data/timeseries/govspension"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open Apache directory listings with plain files; 429 files. Older years are fixed-width txt that need the matching file layout PDFs (in technical-documentation/)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau data are US federal government works."
+  },
+  "size": {
+    "records_estimate": 4000000,
+    "bytes_estimate": 230000000,
+    "tokens_estimate": 76000000,
+    "kind": "tabular",
+    "method": "Walked the three directory trees (429 files). Text data: txt 162.5 MB + csv 44.2 MB + dsv 106.7 MB, where the dsv/csv variants of 2022-2025 duplicate each other and the newest year is mirrored twice, so about 230 MB is unique; divided by 2.95 bytes/token measured by ./ofd test on the 2025 unit file. xls/xlsx tables and PDFs are small and excluded.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census API dataset timeseries/govspension",
+      "url": "https://api.census.gov/data/timeseries/govspension",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "State-level aggregates 2012-2025 via the keyed Census API; the unit-level bulk files are richer and need no key."
+    },
+    {
+      "name": "Census ASPP data page",
+      "url": "https://www.census.gov/programs-surveys/aspp/data/datasets.html",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Directory layout of www2.census.gov/programs-surveys/aspp is walked directly."
+    }
+  ],
+  "prior_art_searched": "Census developer docs, GitHub (aspp, 'Annual Survey of Public Pensions'), data.gov.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of files from the newest year of the datasets/ tree. Full run walks datasets/, tables/ and technical-documentation/ listings and saves every txt/csv/dsv/xls/xlsx/pdf/zip: about 430 files, roughly 500 MB total including PDFs and duplicates. Resumable."
+  },
+  "edges": [
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "plan name / state",
+      "note": "PPD validates its national totals against the Census survey."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "part_of",
+      "via": "PID6",
+      "note": "Same Census Government unit identifiers as the Annual Survey of State and Local Government Finances."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "influences",
+      "note": "Z.1 state and local government retirement fund lines are built from this survey."
+    },
+    {
+      "to": "calpers-investment-reports",
+      "type": "complements",
+      "via": "system name",
+      "note": "CalPERS as one reporting unit."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "complements",
+      "note": "Private-sector counterpart universe."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "state",
+      "note": "Municipal bond credit and pension burden."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "note": "State and local government employment and compensation."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state",
+      "note": "Local fiscal capacity context (minor)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Quarterly Survey of Public Pensions (QSPP)",
+      "url": "https://api.census.gov/data/timeseries/eits/qpr",
+      "why": "Quarterly holdings and receipts of the 100 largest systems; keyed API."
+    },
+    {
+      "name": "Census Annual Survey of Public Pensions state tables API",
+      "url": "https://api.census.gov/data/timeseries/govspension",
+      "why": "State aggregates 2012-2025 (needs a free Census API key)."
+    },
+    {
+      "name": "Census file layouts and code lists for ASPP",
+      "url": "https://www2.census.gov/programs-surveys/aspp/technical-documentation/",
+      "why": "Needed to decode the fixed-width years."
+    }
+  ]
+}

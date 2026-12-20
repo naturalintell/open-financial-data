@@ -1,0 +1,156 @@
+{
+  "id": "census-qspp-govspension-api",
+  "name": "Census Bureau Quarterly Survey of Public Pensions (QSPP) tables, plus govspension and qpr APIs",
+  "vertical": "pensions",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/aspp.html",
+  "description": "Quarterly Survey of Public Pensions: cash and security holdings, receipts (contributions, earnings) and payments of the 100 largest state and local government defined-benefit pension systems, as one xlsx workbook per quarter from 2016 Q4 to 2026 Q2 (each shows the latest eight quarters). Optionally, with a free Census API key, also the govspension (annual state and US aggregates, 2012 onward) and eits/qpr API time series. Gives the quarterly pension-fund asset-allocation signal that the annual survey lacks.",
+  "data_types": [
+    "statistics",
+    "time series",
+    "investment holdings",
+    "cash flows"
+  ],
+  "formats": [
+    "xlsx",
+    "json"
+  ],
+  "identifiers": [
+    "FIPS state code",
+    "GEO_ID",
+    "survey year",
+    "quarter",
+    "AGG_DESC code"
+  ],
+  "update_frequency": "annual (govspension) and quarterly (qpr)",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for www2.census.gov. The Census API itself now requires a key (keyless calls redirect to missing_key.html).",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/qspp/tables/time-series/current-release/",
+      "https://www2.census.gov/programs-surveys/qspp/technical-documentation/",
+      "https://api.census.gov/data/timeseries/govspension?get=NAME,GEO_ID,AGG_DESC,GOVTYPE,YEAR,AMOUNT&for=state:*&time={YYYY}&key=KEY (optional)",
+      "https://api.census.gov/data/timeseries/eits/qpr?get=data_type_code,time_slot_id,seasonally_adj,category_code,cell_value,error_data&time={YYYY}&key=KEY (optional)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Re-check: the QSPP workbooks are an open directory listing of about 61 small xlsx files, no key. The API route needs a free key but is optional and mostly duplicates census-public-pensions-survey (govspension) and the workbooks (qpr)."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census API terms of service",
+    "url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "redistribution": "yes",
+    "notes": "Federal data (17 U.S.C. 105). If the API is used, the Census API terms require displaying the Census Bureau disclaimer."
+  },
+  "size": {
+    "records_estimate": 61,
+    "bytes_estimate": 900000,
+    "tokens_estimate": 100000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "census-public-pensions-survey"
+    ],
+    "method": "Re-check: directory listing shows 61 xlsx (about 12-40 kB each, ~0.9 MB total). A sample workbook holds about 4.2k characters of cell text (268 values, 41 strings), roughly 1.5k tokens, so 61 files = ~0.1M tokens (cell-text estimate; ./ofd test cannot measure xlsx). Each workbook repeats the previous seven quarters, so unique_fraction is 0.5. The API series (govspension, qpr) are not counted: govspension is derived from the annual survey already in census-public-pensions-survey and qpr duplicates the workbooks. The earlier 4M-token estimate was unmeasured and has been withdrawn.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [
+      "CENSUS_API_KEY"
+    ],
+    "steps": [
+      "Optional, only for the API series (govspension, eits/qpr); the QSPP workbooks need nothing.",
+      "Open https://api.census.gov/data/key_signup.html and submit an organization name and email; the key is emailed immediately.",
+      "Click the activation link in the email.",
+      "Add the line CENSUS_API_KEY=<your key> to the .env file in the open-financial-data root.",
+      "Verify: ./ofd test census-qspp-govspension-api --limit 2 ; the notes should say API files were written (api_govspension_*.json, api_qpr_*.json). The API branch has not been run against live data."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Census QSPP data tables",
+      "url": "https://www.census.gov/programs-surveys/qspp/data/tables.html",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Points to the www2.census.gov directory used by the fetcher."
+    },
+    {
+      "name": "Census Data API documentation: govspension",
+      "url": "https://api.census.gov/data/timeseries/govspension.html",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Variables and example call for the optional keyed branch."
+    }
+  ],
+  "prior_art_searched": "Census developer docs and GitHub (census qspp, govspension api); no pension-specific scraper. The unkeyed catalog variables.json and examples.json confirmed parameter names.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of QSPP workbooks, newest first (and years per API when CENSUS_API_KEY is set). Full run: about 61 xlsx, under 1 MB, seconds. If a key is set it also pulls govspension 2012..now (us and state) and qpr 1996..now, about 60 requests; that branch is untested."
+  },
+  "edges": [
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "via": "state FIPS, public pension system",
+      "note": "Annual survey of the same systems; QSPP is the quarterly view of the largest 100."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "state, fiscal year, plan",
+      "note": "Plan-level actuarial data versus Census state-level holdings."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "part_of",
+      "via": "state FIPS",
+      "note": "Part of the Census Bureau government finance programme."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "quarter, state and local government retirement funds",
+      "note": "Z.1 table L.120 holdings of state and local pension funds are benchmarked to the Census quarterly survey."
+    },
+    {
+      "to": "nyc-comptroller-pension-holdings",
+      "type": "complements",
+      "note": "NYC systems are among the 100 largest in qpr.",
+      "via": "NYC retirement systems (QSPP covers the largest systems)"
+    },
+    {
+      "to": "calpers-investment-reports",
+      "type": "complements",
+      "note": "CalPERS and CalSTRS dominate the qpr holdings totals.",
+      "via": "CalPERS (a QSPP system), asset allocation by quarter"
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "via": "FIPS",
+      "note": "State code lookup."
+    },
+    {
+      "to": "ca-sco-pension-liabilities",
+      "type": "complements",
+      "via": "California public retirement systems",
+      "note": "State Controller system-level data vs Census quarterly aggregates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Annual Survey of Public Pensions bulk historical files before 2012",
+      "url": "https://www.census.gov/programs-surveys/aspp/data/datasets.html",
+      "why": "Older-year tables and survey instruments."
+    }
+  ]
+}

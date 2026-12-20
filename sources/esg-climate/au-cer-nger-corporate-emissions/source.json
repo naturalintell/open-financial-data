@@ -1,0 +1,144 @@
+{
+  "id": "au-cer-nger-corporate-emissions",
+  "name": "Australia NGER corporate emissions and energy data (Clean Energy Regulator)",
+  "vertical": "esg-climate",
+  "publisher": "Clean Energy Regulator (Australian Government)",
+  "jurisdiction": "AU",
+  "homepage": "https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers",
+  "description": "Scope 1 and scope 2 emissions and net energy use by controlling corporation (with ABN/ACN), market-based scope 2 totals, reporting transfer certificate holders, and designated electricity generation facilities with emissions and generation, for every reporting year since 2012-13. Small but high-value: corporate-level emissions of about 68 percent of Australia's economy, keyed to Australian company numbers.",
+  "data_types": [
+    "corporate emissions",
+    "energy use",
+    "facility emissions and generation"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "ABN / ACN",
+    "controlling corporation name",
+    "facility name",
+    "ANZSIC"
+  ],
+  "update_frequency": "annual (published end of February; republished on revision)",
+  "coverage": {
+    "start": "2012-13",
+    "end": "2024-25"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "cer.gov.au returns HTTP 429 to bursts; the fetcher waits 1.5 s between requests.",
+    "endpoints": [
+      "https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers/corporate-emissions-and-energy-data-{yyyy-yy}",
+      "https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers/electricity-sector-emissions-and-generation-data-{yyyy-yy}",
+      "https://cer.gov.au/document/{slug}[-0]"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Parse two HTML pages per year for /document/ links (CSV twin = slug-0); needs slow, polite requests because of 429s. CER's new Data Services API is beta and was not usable."
+  },
+  "license": {
+    "name": "CC BY 4.0 (CER website content, unless marked otherwise)",
+    "url": "https://cer.gov.au/about-us/our-policies/copyright",
+    "redistribution": "conditional",
+    "notes": "CER's copyright page states most website content is CC BY 4.0 (Commonwealth Coat of Arms, logos and third-party content excluded); attribute the Clean Energy Regulator. Older NGER datasets mirrored on data.gov.au are listed as CC BY 3.0 AU. Data is provided as is and may be republished with corrections."
+  },
+  "size": {
+    "records_estimate": 9000,
+    "bytes_estimate": 1600000,
+    "tokens_estimate": 550000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full fetch during cataloguing: 13 reporting years, 3.3 MB on disk of which about half is CSV (1.6 MB); / 2.9 bytes per token measured by ./ofd test. Row count is about 700 per year.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "charlescoverdale/cer (R package)",
+      "url": "https://github.com/charlescoverdale/cer",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "R client that scrapes the same CER landing pages; documents that URLs are overwritten in place and schemas drift between years."
+    },
+    {
+      "name": "CER Data Services (beta, official)",
+      "url": "https://cer.gov.au/online-systems",
+      "license": "see site",
+      "used": "no",
+      "notes": "CSV/Parquet/API platform still in beta at the time of cataloguing; revisit."
+    }
+  ],
+  "prior_art_searched": "Web and GitHub search for NGER downloaders; CER data pages.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = newest N reporting years (2 pages + 8 files each, 1.5 s apart). Full run: 13 years, about 150 requests, 3 minutes. Column layouts change between years (heterogeneous headers); older years may have fewer tables."
+  },
+  "edges": [
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "joins_on",
+      "note": "Identifying details column holds ABN/ACN.",
+      "via": "ABN"
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "note": "Controlling corporations are ASIC-registered companies.",
+      "via": "ACN"
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "reports_on",
+      "note": "ASX-listed controlling corporations disclose emissions in annual reports and sustainability reports.",
+      "via": "company name"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "EU cap-and-trade counterpart."
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "US facility emissions reporting counterpart."
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Modelled estimates for Australian power, mining and industry assets.",
+      "via": "facility"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Safeguard Mechanism facility data (CER)",
+      "url": "https://cer.gov.au/markets/reports-and-data/safeguard-data",
+      "why": "Baselines and covered emissions for Australia's largest industrial facilities."
+    },
+    {
+      "name": "Australian Carbon Credit Unit (ACCU) project and issuance registers",
+      "url": "https://cer.gov.au/markets/reports-and-data/accu-project-and-contracts-data",
+      "why": "Offset projects, issuances and contracts by proponent."
+    },
+    {
+      "name": "Large-scale Renewable Energy Target data",
+      "url": "https://cer.gov.au/markets/reports-and-data/large-scale-renewable-energy-data",
+      "why": "Power station accreditation and certificate creation."
+    },
+    {
+      "name": "Australian Energy Regulator wholesale market data",
+      "url": "https://www.aer.gov.au/wholesale-markets/data",
+      "why": "Generator and market data; links to power facilities."
+    }
+  ]
+}

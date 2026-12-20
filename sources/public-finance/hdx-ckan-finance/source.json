@@ -1,0 +1,133 @@
+{
+  "id": "hdx-ckan-finance",
+  "name": "Humanitarian Data Exchange (HDX) catalogue: finance, aid funding, prices and economy datasets",
+  "vertical": "public-finance",
+  "publisher": "UN OCHA Centre for Humanitarian Data",
+  "jurisdiction": "Global",
+  "homepage": "https://data.humdata.org/",
+  "description": "One record per dataset in HDX (CKAN, ~27.7k datasets) matching a finance term: humanitarian funding flows (FTS), World Bank and IMF extracts, food and commodity prices, remittances, bank and microfinance data for crisis countries. Gives the access path to country-level economic and aid-finance files that the big macro portals omit.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CKAN dataset id",
+    "organisation",
+    "ISO3 country tag",
+    "HXL hashtags in resources"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host",
+    "endpoints": [
+      "https://data.humdata.org/api/3/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API."
+  },
+  "license": {
+    "name": "Per-dataset licences (CC BY, CC BY-IGO, ODbL and others)",
+    "url": "https://data.humdata.org/faqs/terms",
+    "redistribution": "conditional",
+    "notes": "license_id per dataset; terms of service at the URL above."
+  },
+  "size": {
+    "records_estimate": 13203,
+    "bytes_estimate": 36546751,
+    "tokens_estimate": 11420859,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch once: 13,203 unique datasets from the 30 terms, 36,546,751 bytes of JSONL in 307 s; tokens = bytes / 3.2 bytes per token from ./ofd test. Marked marginal: a random sample of 12 records was almost all humanitarian boundaries, hazard events and displacement data matched by incidental words ('bank' matches West Bank, 'securities' matches food security), not financial content.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ckanapi (PyPI)",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CKAN client; confirmed package_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency."
+    },
+    {
+      "name": "hdx-python-api",
+      "url": "https://github.com/OCHA-DAP/hdx-python-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official HDX Python library; confirmed it wraps the same CKAN package_search endpoint."
+    }
+  ],
+  "prior_art_searched": "GitHub for HDX clients and the HDX developer docs (HDX is CKAN with extra fields).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: for each of 30 terms pages 500 rows at a time up to the CKAN 10,000-row window, de-duplicates by dataset id. Measured: about 5 min, ~37 MB of JSONL, 13,203 datasets. Most hits are humanitarian data that merely contains a finance word; keep matched_term and organisation to filter (for example World Bank, IMF, FTS funding datasets)."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "HDX hosts country extracts of WDI."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "HDX hosts IMF extracts."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "Debt extracts for crisis countries."
+    },
+    {
+      "to": "un-data",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "Other UN statistical series."
+    },
+    {
+      "to": "data-europa-eu-catalogue-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "Another multi-publisher catalogue."
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "complements",
+      "via": "indicator id",
+      "note": "HDX hosts World Bank indicator extracts that the Indicators API catalogue describes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HDX Humanitarian API (HAPI) food price and funding endpoints",
+      "url": "https://hapi.humdata.org/docs",
+      "why": "Harmonised API over HDX economic series; needs an app identifier, so not built."
+    },
+    {
+      "name": "OCHA Financial Tracking Service (FTS) public API",
+      "url": "https://api.hpc.tools/docs/v1/",
+      "why": "Keyless API for humanitarian funding flows (donor, recipient, amount, year); HDX lists 240 of its requirement and funding extracts. A dedicated finance source would be better than the HDX catalogue."
+    }
+  ]
+}

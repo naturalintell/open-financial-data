@@ -1,0 +1,182 @@
+{
+  "id": "entsoe-transparency",
+  "name": "ENTSO-E Transparency Platform (European electricity load, generation, prices, flows)",
+  "vertical": "derivatives-commodities",
+  "publisher": "ENTSO-E (European Network of Transmission System Operators for Electricity)",
+  "jurisdiction": "EU",
+  "homepage": "https://transparency.entsoe.eu/",
+  "description": "The EU-mandated (Regulation 543/2013) transparency platform for electricity: actual and forecast load, generation by production type and unit, day-ahead prices, cross-border physical flows and scheduled exchanges, capacities and congestion, balancing, outages, for every bidding zone from 2015. Primary open data for European power markets, with prices that link to gas and carbon.",
+  "data_types": [
+    "power prices",
+    "load",
+    "generation",
+    "cross-border flows",
+    "time series"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "EIC area code",
+    "bidding zone",
+    "production type (PSR type)",
+    "EIC resource object code"
+  ],
+  "update_frequency": "hourly to daily",
+  "coverage": {
+    "start": "2015-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "400 requests per minute per token",
+    "endpoints": [
+      "https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain={EIC}&out_Domain={EIC}&periodStart=&periodEnd=&securityToken=",
+      "https://transparency.entsoe.eu/content/static_content/Static%20content/web%20api/Guide.html"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free token needed (registration plus an email to ENTSO-E support to enable API access). Once the token exists the XML API is straightforward but needs EIC code lists and window slicing."
+  },
+  "license": {
+    "name": "ENTSO-E Transparency Platform terms (free reuse with attribution)",
+    "url": "https://www.entsoe.eu/data/transparency-platform/",
+    "redistribution": "conditional",
+    "notes": "Data is public under EU law; ENTSO-E's terms allow reuse with attribution (ENTSO-E Transparency Platform as source)."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 5400000000,
+    "tokens_estimate": 1500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later rewrite; the earlier 110B figure (0.4 TB) was off by about 100x. Not measured (key needed), so derived from the fetcher's own scope: 16 zones x 12 years (2015-2026) = 192 zone-years. Per zone-year: day-ahead prices 8.8k points, actual load 8.8k-35k points, actual generation per production type about 8 types x 8.8k-35k points (the bulk), wind/solar forecast 3 series x 8.8k points, so roughly 0.3M points per zone-year at an average of 90 bytes per XML Point = about 28 MB, giving 192 x 28 MB = 5.4 GB and about 60M points. Divided by 3.6 bytes/token = 1.5B tokens. Order-of-magnitude only (plausible range 0.5B to 3B): 15-minute resolution from 2025, zone choice and XML overhead move it; replace after the first keyed run.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Open https://transparency.entsoe.eu/ and click Login > Register; create a free account with your own email and confirm it.",
+      "2. Email transparency@entsoe.eu from that address with subject 'Restful API access' and your registered email in the body; support enables API access, usually within a few days.",
+      "3. Sign in, open My Account Settings, and under Web API Security Token click Generate a new token; copy it.",
+      "4. In the repo root add the line ENTSOE_API_KEY=<token> to the .env file.",
+      "5. Verify with: ./ofd test entsoe-transparency --limit 1 (expect status passed with XML files in .samples/entsoe-transparency)."
+    ],
+    "env": [
+      "ENTSOE_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "entsoe-py",
+      "url": "https://github.com/EnergieID/entsoe-py",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Python client; document/process type codes and EIC area codes adapted for the fetcher (code written fresh, stdlib only). Not live-tested: the API needs a token that only a person can request."
+    },
+    {
+      "name": "ENTSO-E Transparency RESTful API guide",
+      "url": "https://documenter.getpostman.com/view/7009892/2s93JtP3F6",
+      "license": "ENTSO-E",
+      "used": "yes",
+      "notes": "Request parameter reference."
+    },
+    {
+      "name": "ENTSO-E SFTP / bulk file service",
+      "url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188",
+      "license": "ENTSO-E terms",
+      "used": "consulted",
+      "notes": "Bulk CSV via SFTP for registered users; alternative to the API for the full archive."
+    }
+  ],
+  "prior_art_searched": "GitHub (entsoe-py, entsoe-api-client), PyPI, ENTSO-E support articles.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit=N means the N most recent days for each of 4 datasets and 16 zones (64 requests at N=1). Full run: one request per month per dataset per zone since 2015-01 (about 9,000 requests (4 datasets x 16 zones x about 140 months)), resumable. Not live-tested because ENTSOE_API_KEY needs a human registration; the request shapes follow entsoe-py and the API guide. Missing windows (HTTP 400/404) are skipped. Extending to more zones, cross-border flows (A11) and balancing datasets is straightforward."
+  },
+  "edges": [
+    {
+      "to": "entsog-transparency",
+      "type": "complements",
+      "note": "European gas flows that set power prices."
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "via": "bidding zone GB / interconnectors",
+      "note": "GB market data."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "Regulation (EU) 543/2013",
+      "note": "EU law mandating electricity transparency (eur-lex governs the dataset)."
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "US ISO prices."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "ECB macro series that move with energy prices."
+    },
+    {
+      "to": "energy-charts-api",
+      "type": "complements",
+      "via": "bidding zone",
+      "note": "Re-publication of ENTSO-E data with derived series."
+    },
+    {
+      "to": "open-power-system-data",
+      "type": "complements",
+      "via": "bidding zone",
+      "note": "Cleaned time series built on ENTSO-E data."
+    },
+    {
+      "to": "gie-agsi-alsi",
+      "type": "complements",
+      "via": "country",
+      "note": "Gas storage context for power prices."
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "via": "country / installation",
+      "note": "Carbon allowance registry behind power-price carbon cost."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EEX Transparency Platform and EEX market data",
+      "url": "https://www.eex-transparency.com/",
+      "why": "German/European generation and market data; futures settlement prices (public) for power, gas, emissions."
+    },
+    {
+      "name": "Nord Pool and EPEX SPOT market data",
+      "url": "https://www.nordpoolgroup.com/en/Market-data1/",
+      "why": "Day-ahead and intraday auction results; limited free access."
+    },
+    {
+      "name": "ENTSO-E SFTP bulk archive (zendesk)",
+      "url": "https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188",
+      "why": "Full CSV archive, needs the same registration."
+    },
+    {
+      "name": "EU ETS EUA price data (ICE Endex, EEX)",
+      "url": "https://www.eex.com/en/market-data/environmental-markets",
+      "why": "Carbon allowance prices linking power and gas."
+    },
+    {
+      "name": "Open Power System Data",
+      "url": "https://open-power-system-data.org/",
+      "why": "Cleaned European time series packages (CC BY 4.0) derived from ENTSO-E; overlap, useful as a cross-check."
+    }
+  ]
+}

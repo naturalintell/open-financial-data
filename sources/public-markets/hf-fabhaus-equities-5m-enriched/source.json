@@ -1,0 +1,177 @@
+{
+  "id": "hf-fabhaus-equities-5m-enriched",
+  "name": "Equities 5-minute bars with indicators, macro and SEC fundamentals (fabhaus, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "fabhaus (Hugging Face user)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/fabhaus/equities_5m_stockprices",
+  "description": "About 278.7 million 5-minute OHLCV bars for roughly 13,300 US-listed tickers from January 2024 to March 2026, each row flattened together with technical indicators, as-of macro series (CPI, unemployment, 3-month and 10-year Treasury yields), SEC companyfacts fundamentals and a home-made intrinsic-value estimate. Intraday bars at this breadth are rare in open data, but most bytes per row are repeated joined columns.",
+  "data_types": [
+    "intraday bars",
+    "technical indicators",
+    "fundamentals",
+    "macro",
+    "structured"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "timestamp (UTC)",
+    "SEC CIK (via companyfacts join)"
+  ],
+  "update_frequency": "irregular (monthly shards, last shard 2026-03)",
+  "coverage": {
+    "start": "2024-01",
+    "end": "2026-03"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub CDN; no key for public datasets",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/fabhaus/equities_5m_stockprices/tree/main",
+      "https://huggingface.co/datasets/fabhaus/equities_5m_stockprices/resolve/main/{YYYY-MM}.jsonl"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "27 plain JSONL files over HTTPS, no key. Each is 7-23 GB, so the full run is bandwidth-bound (about 478 GB)."
+  },
+  "license": {
+    "name": "Hugging Face card: license other (upstream terms apply)",
+    "url": "https://huggingface.co/datasets/fabhaus/equities_5m_stockprices",
+    "redistribution": "unknown",
+    "notes": "The card says the data is derived from third-party sources (BLS, U.S. Treasury, SEC EDGAR) whose terms apply, and that the bars come from an unnamed historical-bars API ('various sources'). The right to redistribute the price bars is not established: treat as unknown."
+  },
+  "size": {
+    "records_estimate": 278700000,
+    "bytes_estimate": 478000000000,
+    "tokens_estimate": 175000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.03,
+    "overlaps_with": [
+      "sec-xbrl-company-facts",
+      "treasury-yield-curves",
+      "bls-timeseries",
+      "hf-cryptospartan-stocks-bars-1m",
+      "hf-mito0o852-ohlcv-1m"
+    ],
+    "method": "Summed the 27 shard sizes from the Hub tree API: 478 GB of JSONL, about 1.7 KB per row for 278.7 million rows. Harness measured 2.73 bytes per token on a 3 MB head sample: 4.78e11 / 2.73 = 1.75e11 tokens. Unique fraction: the bar itself (symbol, time, OHLCV, about 70 bytes of 1,700) is the only new information, about 4 percent of bytes; the cf_ columns repeat SEC companyfacts values, macro_ columns repeat BLS and Treasury series on every row, and ti_ and cv_ columns are computed from them, so 0.03 is used.",
+    "confidence": "medium",
+    "notes": "Headline-safe because of the low unique_fraction. If only the bars were extracted they would be about 10 GB (about 4e9 tokens)."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "huggingface_hub / datasets library",
+      "url": "https://huggingface.co/docs/huggingface_hub",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official client; the fetcher uses the same keyless tree and resolve endpoints directly."
+    },
+    {
+      "name": "fabhaus/equities_5m_options (companion dataset)",
+      "url": "https://huggingface.co/datasets/fabhaus/equities_5m_options",
+      "license": "other",
+      "used": "no",
+      "notes": "Options companion; listed as a lead."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for intraday US equity bars (ohlcv, 5m, minute)",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of 1.5 MB chunks read from the head of the oldest shard (2024-01.jsonl), cut at a line boundary so the sample is valid JSONL. Full run downloads all 27 monthly JSONL shards (478 GB), resumable by skipping existing files; for corpus use extract only symbol, datetime and OHLCV and take macro and fundamentals from their primary sources."
+  },
+  "edges": [
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "derived_from",
+      "via": "CIK, fiscal period end",
+      "note": "The cf_ columns are TTM values computed from SEC companyfacts."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "derived_from",
+      "via": "date",
+      "note": "3-month and 10-year Treasury yields joined as-of on every row."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "derived_from",
+      "via": "series id CUUR0000SA0 and unemployment series, date",
+      "note": "CPI-U and unemployment joined as-of."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker, CIK",
+      "note": "The universe is the SEC ticker file; this gives the ticker to CIK map."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Daily short-sale volume against intraday price action."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "ticker/CIK, filing date",
+      "note": "Intraday price reaction around 8-K and 10-K filing times."
+    },
+    {
+      "to": "hf-defeatbeta-yahoo-finance-data",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Daily bars and statements for the same universe."
+    },
+    {
+      "to": "hf-fabhaus-equities-5m-options",
+      "type": "complements",
+      "via": "underlying ticker, timestamp",
+      "note": "Same uploader and layout; options bars on the same underlyings."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Exchange and ETF flags for the tickers in the bars."
+    },
+    {
+      "to": "hf-cryptospartan-stocks-bars-1m",
+      "type": "complements",
+      "via": "ticker, timestamp",
+      "note": "Other US equity intraday bar sets; the raw bars largely duplicate each other."
+    },
+    {
+      "to": "hf-mito0o852-ohlcv-1m",
+      "type": "complements",
+      "via": "ticker, timestamp",
+      "note": "Other US equity intraday bar sets; the raw bars largely duplicate each other."
+    }
+  ],
+  "leads": [
+    {
+      "name": "fabhaus/equities_5m_options",
+      "url": "https://huggingface.co/datasets/fabhaus/equities_5m_options",
+      "why": "Companion equity-options 5-minute dataset with the same enrichment."
+    },
+    {
+      "name": "paperswithbacktest/Cryptocurrencies-1Min-Price",
+      "url": "https://huggingface.co/datasets/paperswithbacktest/Cryptocurrencies-1Min-Price",
+      "why": "Gated (manual approval) 1-minute crypto bars, licence other."
+    },
+    {
+      "name": "CryptoSpartan/stocks_bars_1m",
+      "url": "https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m",
+      "why": "MIT-labelled 1-minute US stock bars (100M-1B rows); provenance of the bars not checked."
+    }
+  ]
+}

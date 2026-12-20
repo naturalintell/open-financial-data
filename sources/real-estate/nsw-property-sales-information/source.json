@@ -1,0 +1,134 @@
+{
+  "id": "nsw-property-sales-information",
+  "name": "NSW Valuer General Property Sales Information (weekly and yearly bulk sales files)",
+  "vertical": "real-estate",
+  "publisher": "NSW Valuer General / NSW Land and Property Information",
+  "jurisdiction": "AU",
+  "homepage": "https://valuation.property.nsw.gov.au/embed/propertySalesInformation",
+  "description": "Every registered property sale in New South Wales since 1990 as yearly zips (recent years: 52 weekly zips inside) of semicolon-delimited .DAT records: property identifier, address, area, zoning, contract and settlement dates, purchase price and nature of property. It is the Australian counterpart to the UK Price Paid and French DVF files.",
+  "data_types": [
+    "property sales transactions",
+    "tabular"
+  ],
+  "formats": [
+    "zip of .DAT (semicolon-delimited)"
+  ],
+  "identifiers": [
+    "Property ID",
+    "Lot/Section/Plan",
+    "Address",
+    "Zoning",
+    "LGA"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "The publisher hosts sit behind a Cloudflare managed challenge (HTTP 403 to scripts), so the files are read from the Internet Archive Wayback Machine captures of the same URLs. web.archive.org is polite-rate-limited; the helper throttles and retries.",
+    "endpoints": [
+      "https://web.archive.org/cdx/search/cdx?url=valuergeneral.nsw.gov.au/__psi/yearly/*&output=json&fl=timestamp,original,length&filter=statuscode:200",
+      "https://web.archive.org/web/{timestamp}id_/https://www.valuergeneral.nsw.gov.au/__psi/yearly/{YYYY}.zip",
+      "https://www.valuergeneral.nsw.gov.au/__psi/yearly/{YYYY}.zip (origin, Cloudflare-blocked)",
+      "https://www.valuergeneral.nsw.gov.au/__psi/weekly/{YYYYMMDD}.zip (origin, Cloudflare-blocked)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "The origin refuses scripts (Cloudflare managed challenge), but the Wayback Machine holds a capture of every yearly zip 1990-2025, so 36 keyless downloads (about 380 MB) collect the full history. Not level 2 because the files are third-party archive captures of varying dates (current-year data lags the origin), the older years use a different layout (one ARCHIVE_SALES_YYYY.DAT per zip) from the weekly-zip layout of recent years, and the semicolon-delimited .DAT records (B sale, C legal description, D area/zoning) need a custom parser."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (Australian licence text shipped inside every zip as creative_commons.txt; no NonCommercial clause)",
+    "url": "https://www.valuergeneral.nsw.gov.au/copyright",
+    "redistribution": "conditional",
+    "notes": "Read from creative_commons.txt inside the downloaded zips: an Australian-law (ACT) Creative Commons Attribution licence with attribution and notice requirements and no NonCommercial or ShareAlike term. The version number is not stated in the file. The copyright page itself is behind the Cloudflare challenge and could not be read."
+  },
+  "size": {
+    "records_estimate": 6300000,
+    "bytes_estimate": 1700000000,
+    "tokens_estimate": 740000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "confidence": "medium",
+    "method": "Wayback CDX lists 36 yearly zips (1990-2025) totalling 379 MB. Measured by unzipping: 2023 zip 11.5 MB -> 53.5 MB of .DAT, 184k B (sale) records; 2025 zip 15.4 MB -> 69.3 MB, 238k sales; 1995 zip 4.7 MB -> 20.5 MB, 159k sales. Uncompressed/zip ratio about 4.4, so 379 MB x 4.4 = about 1.7 GB and about 36 x 175k = 6.3M sales. ./ofd test cannot measure a zip, so bytes per token (2.3) was measured with tokens.estimate_text on the first weekly .DAT of the 2025 and 2023 zips: 1.7 GB / 2.3 = 740M tokens."
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Wayback Machine CDX server API",
+      "url": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "Used to list the captures of the yearly zips and download the raw \"id_\" capture."
+    }
+  ],
+  "prior_art_searched": "GitHub (valuergeneral.nsw.gov.au psi) found no maintained scraper; data.nsw.gov.au CKAN has no PSI bulk dataset; the Wayback Machine route was found by testing the origin URLs there.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of newest yearly zips (one is about 15 MB). Full run is 36 yearly zips, about 380 MB, resumable (finished files skipped), via the Wayback Machine because the origin is blocked. Recent years are a zip of 52 weekly zips, each holding per-LGA *_SALES_DATA_NNME_DDMMYYYY.DAT files plus creative_commons.txt; the 1990s-2000s zips hold one ARCHIVE_SALES_YYYY.DAT. Each capture is the state of the origin file on its capture date, so re-run later to refresh the current year, or fetch the weekly zips by hand from the origin in a browser."
+  },
+  "edges": [
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "via": "Sale price / date / address",
+      "note": "UK equivalent: every registered sale."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "via": "Sale price / date / address",
+      "note": "French equivalent."
+    },
+    {
+      "to": "ireland-ppr",
+      "type": "complements",
+      "via": "Sale price / date / address",
+      "note": "Irish equivalent."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "Company names",
+      "note": "Corporate buyers and sellers appear in the sales file by name."
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "complements",
+      "via": "Residential price index",
+      "note": "Index-level context for NSW sales."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "complements",
+      "via": "Deed records",
+      "note": "US city-scale deed records with parties and amounts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NSW Valuer General land values (bulk valuation files)",
+      "url": "https://valuation.property.nsw.gov.au/embed/landValueInformation",
+      "why": "Annual land valuations by property; also behind the same challenge."
+    },
+    {
+      "name": "Victoria Land Use Victoria property sales statistics and Valuer-General data",
+      "url": "https://www.land.vic.gov.au/valuations/resources-and-reports/property-sales-statistics",
+      "why": "Victorian median prices and sale lists; check for bulk files."
+    },
+    {
+      "name": "Queensland Globe / Titles Queensland sales",
+      "url": "https://www.qld.gov.au/housing/buying-owning-home/property-sales-information",
+      "why": "Queensland property sale data."
+    }
+  ]
+}

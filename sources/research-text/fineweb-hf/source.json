@@ -1,0 +1,140 @@
+{
+  "id": "fineweb-hf",
+  "name": "FineWeb (HF): cleaned English Common Crawl text, finance share",
+  "vertical": "research-text",
+  "publisher": "Hugging Face (HuggingFaceFW)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+  "description": "18.5 trillion tokens of English web text from 96 Common Crawl snapshots (2013-2026), extracted with trafilatura, quality-filtered and MinHash-deduplicated per snapshot, published as Parquet with URL, date, language score and token count. The finance-relevant share (market commentary, broker and bank pages, news, personal-finance sites) is a few percent and is cut by domain or keyword; it is the easiest keyless way to hold open-web financial text.",
+  "data_types": [
+    "web page text"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl id",
+    "WARC record id"
+  ],
+  "update_frequency": "irregular (new snapshots added occasionally)",
+  "coverage": {
+    "start": "2013",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless Hugging Face downloads; datasets-server rows API is limited (HTTP 429 after bursts), parquet shards via /resolve/ are fine.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb/tree/main/data/{config}",
+      "https://huggingface.co/datasets/HuggingFaceFW/fineweb/resolve/main/data/{config}/{shard}.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=HuggingFaceFW/fineweb&config={config}&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open keyless parquet, but the full collection is tens of TB (needs pyarrow to read, and a finance filter pass while streaming): Open parquet shards, no key; about 100 TB-class transfer for everything (118 TB of storage) but the finance cut can be done per shard while streaming."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "redistribution": "conditional",
+    "notes": "Attribution required; HF removed some domains after a takedown notice. Underlying pages remain copyrighted by their owners."
+  },
+  "size": {
+    "records_estimate": 150000000,
+    "bytes_estimate": 1900000000000,
+    "tokens_estimate": 462000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "dolma3-pool-cc-finance-business",
+      "common-crawl-main-wet"
+    ],
+    "method": "Finance share only: 18.5T tokens (dataset card) x 2.5% = 4.6e11. Measured on 1,200 documents sampled at random offsets of config CC-MAIN-2024-10 (275.9M rows): 16 documents (1.3%) holding 3.3% of words passed the finance classifier (at least 2 strong terms, at least 12 finance terms per 1,000 words); 2.5% used to allow for classifier false positives and a thin hit count (16 documents, about +/-25%). bytes_per_token 3.89 measured by ./ofd test. Unique fraction 0.1 because it is a cleaned, deduplicated subset of text also reachable in raw form through common-crawl-main-wet. Reconciliation: the Dolma 3 pool finance_and_business folders (dolma3-pool-cc-finance-business) hold the same English Common Crawl pages deduplicated across all 104 dumps, while FineWeb deduplicates only within each dump, so Dolma 3 carries the count and this source counts zero.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "HuggingFace datatrove / FineWeb recipe",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline that produced the dataset; the processing code is not needed to download it."
+    },
+    {
+      "name": "huggingface_hub / datasets-server REST API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Rows and size endpoints used for the sample; tree API for shard listing."
+    }
+  ],
+  "prior_art_searched": "HuggingFace dataset card, GitHub huggingface/datatrove, dataset-viewer docs.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows in total, 100 per request at spread-out offsets of three snapshot configs. Full run downloads every parquet shard of the configs in CONFIGS (default three; extend to all 96 snapshots, about 50-60 TB of parquet) and needs pyarrow to read them. Apply the finance filter (domain list from common-crawl-finance-domain-index plus keyword density) while streaming rather than storing everything."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "via": "URL, crawl id",
+      "note": "FineWeb is built from the same crawls after extraction, filtering and dedup."
+    },
+    {
+      "to": "fineweb2-multilingual",
+      "type": "complements",
+      "note": "Non-English counterpart from the same pipeline."
+    },
+    {
+      "to": "finepdfs-hf",
+      "type": "complements",
+      "note": "PDF text from the same crawls, which WET omits."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "News-only crawl, not included in FineWeb."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "note": "Filings text versus open-web commentary."
+    },
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "complements",
+      "note": "Labelled finance NLP sets for evaluating a classifier over this text."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FineWeb-Edu",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu",
+      "why": "Educational-quality subset (1.3T tokens); includes personal-finance and economics explainers."
+    },
+    {
+      "name": "C4 (allenai/c4)",
+      "url": "https://huggingface.co/datasets/allenai/c4",
+      "why": "ODC-By older CC filter, 156B tokens; overlaps FineWeb."
+    },
+    {
+      "name": "Zyda-2",
+      "url": "https://huggingface.co/datasets/Zyphra/Zyda-2",
+      "why": "Permissive 5T-token mix with FineWeb-Edu and DCLM; derived."
+    },
+    {
+      "name": "DCLM-baseline",
+      "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+      "why": "3.8T-token CC-derived set filtered by a fastText quality model."
+    }
+  ]
+}

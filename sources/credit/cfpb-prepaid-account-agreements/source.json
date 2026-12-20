@@ -1,0 +1,160 @@
+{
+  "id": "cfpb-prepaid-account-agreements",
+  "name": "CFPB Prepaid Product Agreements Database (issuer-submitted prepaid account agreements and fee disclosures)",
+  "vertical": "credit",
+  "publisher": "Consumer Financial Protection Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.consumerfinance.gov/data-research/prepaid-accounts/",
+  "description": "All prepaid account agreements, short-form and long-form fee disclosures that issuers must submit under the CFPB Prepaid Rule (Regulation E/Z 2019): about 4,200 products (general purpose reloadable, payroll, government benefit, student, tax refund, travel, digital wallet) from banks such as Pathward, U.S. Bank, Bank of America and Metropolitan Commercial Bank, with program managers (Netspend, Green Dot, Money Network). PDFs sit in an ISSUER/PRODUCT/effective-date folder tree, with a metadata CSV (issuer, product, status, program manager). It is the contract and fee-schedule text behind prepaid and campus/payroll cards, including overdraft, arbitration and dormancy terms.",
+  "data_types": [
+    "contracts",
+    "fee schedules",
+    "documents"
+  ],
+  "formats": [
+    "pdf",
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "issuer name",
+    "product name / product_id",
+    "agreement_id",
+    "program manager"
+  ],
+  "update_frequency": "nightly",
+  "coverage": {
+    "start": "2018 (agreement dates; database from 2019)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. Akamai edge intermittently answers 403 to scripted clients and 403 always on the metadata CSVs; bulk.zip supports HTTP Range.",
+    "endpoints": [
+      "https://files.consumerfinance.gov/a/assets/prepaid-agreements/bulk.zip",
+      "https://files.consumerfinance.gov/a/assets/prepaid-agreements/prepaid_metadata_all_agreements.csv",
+      "https://www.consumerfinance.gov/data-research/prepaid-accounts/download-agreements/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Full collection is one 6.1 GB zip (20,030 files, about 12,200 unique by CRC) at a stable URL, no key, but the edge (Akamai) intermittently answers 403/416 to scripted clients, bulk.zip is regenerated nightly, both metadata CSVs answer 403 Access Denied to the project's honest User-Agent, and every PDF needs text extraction. Needs about 12 GB of disk (zip plus unpacked). www.consumerfinance.gov pages are also blocked for scripts."
+  },
+  "license": {
+    "name": "US federal agency publication; underlying agreements are issuer documents",
+    "url": "https://www.consumerfinance.gov/about-us/privacy/website-privacy-policy/",
+    "redistribution": "unknown",
+    "notes": "Public regulatory submissions published by a US federal agency with no stated restriction (the CFPB website and DataLumos pages could not be opened from a script, 403, so the terms were not read). Copyright in the agreement text rests with the issuers, so redistribution is unconfirmed."
+  },
+  "size": {
+    "records_estimate": 20030,
+    "bytes_estimate": 6114869709,
+    "tokens_estimate": 50000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Read the zip central directory of bulk.zip live by HTTP Range (6,114,869,709 bytes, 20,030 files, 2,152 issuer/product folders, 111 issuers; 12,167 files unique by CRC and size, 4.0 GB). pdftotext on 30 randomly chosen unique PDFs gave mean 34.8K characters of text each (12.6 percent of PDF bytes; many are near-identical issuer templates of about 45K characters). 12,167 x 34.8K = 424M characters / 4 = about 106M tokens after exact-duplicate removal; halved to 50M as an assumed allowance for near-duplicate template versions that CRC cannot detect. Sample noise is about 20 percent; PDF text not harness-measured.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DataLumos copy of the Prepaid Product Agreements Database (ICPSR project 235681)",
+      "url": "https://www.datalumos.org/datalumos/project/235681/version/V1/view",
+      "license": "see record",
+      "used": "consulted",
+      "notes": "Archive of bulk.zip (1.7 GB) and metadata CSV from July 2025; needs a login to download."
+    },
+    {
+      "name": "CFPB download page",
+      "url": "https://www.consumerfinance.gov/data-research/prepaid-accounts/download-agreements/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Documents the zip, CSV and field definitions; fetcher reads the zip by Range."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and DataLumos for prepaid agreement scrapers; none. Reused the Range-read approach of sibling source cfpb-credit-card-agreements.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "Sample: limit x 0.4 MB of the head of bulk.zip is read by Range and every complete PDF inside is unpacked (limit=8 gives 3.2 MB and about 10 PDFs; all from the first issuer, so it is not representative). Full: download bulk.zip (6.1 GB on 11 Dec 2026, resumable via .part) and unzip to out_dir/pdf (about another 6 GB); retry if the edge returns 403/416. Skip duplicate files by CRC (the zip central directory lists them; about 40 percent of files are exact repeats). The metadata CSVs (prepaid_metadata_all_agreements.csv, most_recent) return 403 Access Denied to scripted clients, so issuer/product/effective date come from the folder names ISSUER/PRODUCT/YYYYMMDD(n)/file."
+  },
+  "edges": [
+    {
+      "to": "cfpb-credit-card-agreements",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Credit card agreement archive; same CFPB agreement-posting regime, different product."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "reports_on",
+      "via": "company / issuer name, product 'Prepaid card'",
+      "note": "Complaints about prepaid products map to the issuer and program manager named here."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "via": "issuer or program manager name",
+      "note": "Actions such as against prepaid card providers (fees, access to funds)."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "12 CFR 1005.18-1005.19 (Regulation E prepaid accounts, agreement submission)",
+      "note": "The Prepaid Rule requires issuers to submit these agreements."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "issuer bank name (FDIC CERT via name match)",
+      "note": "Issuing banks are FDIC-insured institutions."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "issuer name (RSSD via name match)",
+      "note": "Link issuer banks to the Fed's institution register."
+    },
+    {
+      "to": "finra-arbitration-awards-online",
+      "type": "influences",
+      "via": "arbitration clause text",
+      "note": "Mandatory arbitration terms in agreements channel disputes to arbitration."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "via": "program manager / parent company name (Green Dot, Global Payments, PayPal)",
+      "note": "Public program managers file 10-Ks describing prepaid economics."
+    },
+    {
+      "to": "fed-reg-ii-debit-interchange",
+      "type": "complements",
+      "via": "issuer bank name",
+      "note": "Reg II issuer data covers debit and prepaid interchange for the same issuing banks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFPB college credit card agreements and campus banking (student account) agreements",
+      "url": "https://www.consumerfinance.gov/credit-cards/college-credit-card/",
+      "why": "Annual college card agreement report and third-party campus banking contracts; www.consumerfinance.gov is bot-blocked, files may sit under files.consumerfinance.gov."
+    },
+    {
+      "name": "CFPB prepaid agreements searchable database detail pages",
+      "url": "https://www.consumerfinance.gov/data-research/prepaid-accounts/search-agreements/",
+      "why": "Per-product pages with all historical agreement versions (4,178 products)."
+    },
+    {
+      "name": "Federal Reserve debit card interchange and prepaid issuers (Reg II)",
+      "url": "https://www.federalreserve.gov/paymentsystems/regii-data-collections.htm",
+      "why": "Issuer-level debit and prepaid transaction and interchange data."
+    }
+  ]
+}

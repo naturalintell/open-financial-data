@@ -1,0 +1,139 @@
+{
+  "id": "census-cps-supplements",
+  "name": "Census CPS monthly supplements public-use microdata (Unbanked/Underbanked, Displaced Workers, Job Tenure, Computer Use and others)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau with the Bureau of Labor Statistics and sponsoring agencies (FDIC, BLS, others)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt.html",
+  "description": "Public-use files of the Current Population Survey supplements: each is a full month of CPS respondents with the labour-force variables plus supplement questions, such as the FDIC Unbanked and Underbanked Households supplement (bank account use, alternative financial services), Displaced Workers, Job Tenure and Occupational Mobility, Computer and Internet Use, Food Security, Voting and Registration, Volunteering. One row is a person. The unbanked supplement is directly financial; the others give worker-flow context.",
+  "data_types": [
+    "bank account ownership",
+    "alternative financial services use",
+    "displaced workers",
+    "job tenure",
+    "food security",
+    "internet use"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "household id (HRHHID)",
+    "state FIPS (GESTFIPS)",
+    "person line number",
+    "month-year"
+  ],
+  "update_frequency": "monthly supplements, mostly annual to biennial",
+  "coverage": {
+    "start": "2013",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/cps/datasets/{year}/supp/{mon}{yy}pub.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 108 pub zips of 5-40 MB each, no key. Replicate-weight files (*rep) are skipped. Newer zips unpack to fixed-width .dat, older ones to csv, so parsing needs the per-supplement data dictionary (later stage)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 6000000,
+    "bytes_estimate": 21000000000,
+    "tokens_estimate": 7300000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "census-cps-basic-monthly"
+    ],
+    "method": "Directory listings of cps/datasets/{2013..2026}/supp: 108 *pub.zip files total 1.46 GB compressed. The 55 months that also publish a .csv unzip at 14.5x (9.88 GB csv vs 0.68 GB zips), so about 21 GB unzipped for all 108 (some zips hold fixed-width .dat, same size class). ./ofd test measured 2.90 bytes/token on 2,000 rows of jan26pub.dat, so 21 GB / 2.9 = 7.3 B tokens. unique_fraction 0.2: every pub file repeats the basic monthly CPS variables (census-cps-basic-monthly) for the same respondents and most supplement columns are -1 not-in-universe flags; only the supplement answers are new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census CPS supplement data page (official)",
+      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names from the www2 listing."
+    },
+    {
+      "name": "FDIC National Survey of Unbanked and Underbanked Households",
+      "url": "https://www.fdic.gov/national-survey-unbanked-and-underbanked-households",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Report site is bot-blocked; the microdata are these CPS files."
+    }
+  ],
+  "prior_art_searched": "Census CPS pages and FDIC survey page. The supplement pub zips are the official microdata.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = rows of the newest pub file (a fixed-width .dat for recent months, csv for older), read by Range from its remote zip. Full run: every *pub.zip under cps/datasets/{2013..current}/supp (108 zips, 1.46 GB compressed, about 21 GB unzipped), resumable; rep files are not fetched. Zips hold .csv or fixed-width .dat depending on month; layouts are in the supp directory data dictionaries."
+  },
+  "edges": [
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "derived_from",
+      "via": "household id, month",
+      "note": "Each supplement file is the basic monthly CPS plus extra questions."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Bank branch availability versus household unbanked rates."
+    },
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "state, income",
+      "note": "Bank account use and alternative financial services measured in SHED."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "state",
+      "note": "Consumer financial complaints against the unbanked population."
+    },
+    {
+      "to": "census-cps-asec",
+      "type": "complements",
+      "via": "household id, state",
+      "note": "Annual income supplement."
+    },
+    {
+      "to": "census-lehd-j2j",
+      "type": "complements",
+      "via": "displaced workers",
+      "note": "Worker displacement versus job-to-job flows."
+    },
+    {
+      "to": "census-household-pulse-survey",
+      "type": "complements",
+      "via": "state",
+      "note": "Other household survey of financial stress and food security."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDIC unbanked/underbanked survey reports",
+      "url": "https://www.fdic.gov/national-survey-unbanked-and-underbanked-households",
+      "why": "Report text and tables (bot-blocked from scripts)."
+    }
+  ]
+}

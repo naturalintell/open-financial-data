@@ -1,0 +1,144 @@
+{
+  "id": "zillow-research-data",
+  "name": "Zillow Research Data (ZHVI, ZORI, inventory, sales, market heat)",
+  "vertical": "real-estate",
+  "publisher": "Zillow Group",
+  "jurisdiction": "US",
+  "homepage": "https://www.zillow.com/research/data/",
+  "description": "Zillow's public monthly and weekly housing time series: Zillow Home Value Index by tier, bedroom count and property type, Zillow Observed Rent Index, forecasts, for-sale inventory, new listings, sales counts, median sale and list prices, price cuts, days to pending, market temperature and affordability. Geographies run from metro to state, county, city, ZIP and neighborhood. One row is one region with one column per period.",
+  "data_types": [
+    "price index",
+    "rent index",
+    "listings statistics",
+    "time series"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Zillow RegionID",
+    "FIPS (StateCodeFIPS, MunicipalCodeFIPS)",
+    "CBSA (Metro)",
+    "ZIP5",
+    "state abbreviation"
+  ],
+  "update_frequency": "monthly (around the 16th); some series weekly",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttled to one request per 0.2 s",
+    "endpoints": [
+      "https://files.zillowstatic.com/research/public_csvs/{metric}/{Geo}_{metric}_{variant}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSVs on a CDN, no auth. The research page itself is behind a bot challenge, so the file list is generated from the known metric x geography grid and probed (123 of 168 candidates exist). Paths change occasionally; the fetcher skips 404s."
+  },
+  "license": {
+    "name": "Zillow Research data: free for public use with attribution to Zillow (no explicit licence text on the current page)",
+    "url": "https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/",
+    "redistribution": "conditional",
+    "notes": "Zillow Group's public-data page says the data is free for public use by consumers, media, analysts, academics and policymakers consistent with its Terms of Use, and that clear attribution to Zillow is required. The current zillow.com/research/data page (bot-blocked for automated clients) lists no explicit terms; an older version also said non-commercial. Zillow's general Terms of Use (https://www.zillow.com/corporate/terms-of-use/) prohibit scraping the site and require 'Data Provided by Zillow Group' citation for aggregate data. Treat commercial redistribution as needing Zillow Research's confirmation."
+  },
+  "size": {
+    "records_estimate": 3400000,
+    "bytes_estimate": 2443000000,
+    "tokens_estimate": 1030000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Summed Content-Length of the 123 existing files (2.44 GB, mostly ZIP, city, neighborhood ZHVI files) / 2.37 bytes per token measured by ./ofd test on a 6-file sample. Tier and bedroom variants are separate series so mostly unique; 0.85 allows for repeated region metadata columns.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Zillow Research data page (official)",
+      "url": "https://www.zillow.com/research/data/",
+      "license": "Zillow terms",
+      "used": "consulted",
+      "notes": "Defines the metric/geography grid; page is behind a bot challenge so URLs are generated."
+    },
+    {
+      "name": "misikoff/zillow (Hugging Face mirror)",
+      "url": "https://huggingface.co/datasets/misikoff/zillow",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "A community mirror of these CSVs; confirms file naming. Not used."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of existing files (metro files first), capped at 1 MB each. Full run: 123 files, 2.4 GB, about 10 minutes at throttle. Files are wide (one column per month)."
+  },
+  "edges": [
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "note": "Official repeat-sales index vs Zillow's AVM-based index."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "note": "Competing listing-derived housing statistics."
+    },
+    {
+      "to": "realtor-com-research-data",
+      "type": "complements",
+      "note": "Listing inventory metrics from another portal."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "joins_on",
+      "via": "FIPS / CBSA",
+      "note": "Supply side to Zillow's price series at county/metro level."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Zillow ZHVI/ZORI are also mirrored in FRED."
+    },
+    {
+      "to": "freddie-mac-pmms",
+      "type": "complements",
+      "note": "Mortgage rates (PMMS) drive affordability and market-temperature series."
+    },
+    {
+      "to": "inside-airbnb",
+      "type": "complements",
+      "via": "city / metro",
+      "note": "Short-term rental listings against home and rent values."
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "complements",
+      "via": "city",
+      "note": "Permits against Zillow supply and value series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Zillow ZTRAX transaction and assessment dataset",
+      "url": "https://www.zillow.com/research/ztrax/",
+      "why": "Property-level assessor and transaction records (data-use agreement required; closed to new applicants)."
+    },
+    {
+      "name": "Zillow Economic Research blog",
+      "url": "https://www.zillow.com/research/",
+      "why": "Prose commentary on housing markets, text for the corpus."
+    }
+  ]
+}

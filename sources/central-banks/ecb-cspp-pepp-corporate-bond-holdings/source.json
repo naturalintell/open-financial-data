@@ -1,0 +1,152 @@
+{
+  "id": "ecb-cspp-pepp-corporate-bond-holdings",
+  "name": "ECB Eurosystem CSPP/PEPP corporate bond holdings (ISIN level) and APP/PEPP breakdown history",
+  "vertical": "central-banks",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html",
+  "description": "A weekly CSV listing every corporate bond held by the Eurosystem under CSPP and PEPP (national central bank, ISIN, issuer, maturity, coupon), plus monthly history and breakdown files for APP sub-programmes (ABSPP, CBPP3, CSPP, PSPP) and PEPP public-sector holdings. It is the central-bank leg of the holdings chain: a sovereign-style owner whose positions can be joined to issuers by ISIN and LEI.",
+  "data_types": [
+    "holdings",
+    "central bank balance sheet",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "ISIN",
+    "issuer name",
+    "national central bank code"
+  ],
+  "update_frequency": "weekly (holdings), monthly (breakdowns)",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://www.ecb.europa.eu/mopo/pdf/CSPP_PEPP_corporate_bond_holdings_<YYYYMMDD>.csv",
+      "https://www.ecb.europa.eu/mopo/pdf/CSPP_breakdown_history.csv",
+      "https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 15 static files linked from two ECB pages. The holdings CSV file name carries the as-of date and only the latest is linked, so history needs a weekly run."
+  },
+  "license": {
+    "name": "ECB reuse policy (CC BY 4.0 unless stated)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "ECB statistical and publication content may be reused with attribution; check the copyright notice for specific files."
+  },
+  "size": {
+    "records_estimate": 1300,
+    "bytes_estimate": 300000,
+    "tokens_estimate": 110000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "./ofd test of the holdings CSV (1,261 rows, 69 KB) and four breakdown files gives 138 KB; the full set of about 15 files is estimated at 300 KB divided by about 2.9 bytes/token. ONE weekly snapshot.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal / SDMX for APP holdings aggregates",
+      "url": "https://data.ecb.europa.eu/",
+      "license": "ECB",
+      "used": "consulted",
+      "notes": "Aggregates are in SDMX; the ISIN-level CSV exists only as the linked file."
+    },
+    {
+      "name": "GitHub search CSPP_PEPP_corporate_bond_holdings",
+      "url": "https://github.com/search?q=CSPP_PEPP_corporate_bond_holdings&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "A few notebooks download the same weekly file."
+    }
+  ],
+  "prior_art_searched": "ECB site, ECB data portal, GitHub code search.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of breakdown/history files after the dated holdings CSV. Full run is about 15 files, 300 KB. Run weekly, keep dated files."
+  },
+  "edges": [
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Map each held bond to its issuer LEI."
+    },
+    {
+      "to": "esma-registers",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "FIRDS instrument reference data for each bond."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN to FIGI."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "ISIN / maturity",
+      "note": "Yield curves and issuance statistics for the same bond universe."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "reports_on",
+      "via": "programme",
+      "note": "Decisions that launched and sized CSPP and PEPP."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "programme",
+      "note": "Fed SOMA holdings: the US counterpart."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer LEI",
+      "note": "Issuer reference data."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "issuer LEI",
+      "note": "Issuer annual reports for held corporates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bank of England corporate bond purchase scheme holdings",
+      "url": "https://www.bankofengland.co.uk/markets/corporate-bond-purchase-scheme",
+      "why": "UK central-bank corporate bond holdings list by ISIN."
+    },
+    {
+      "name": "Bank of Japan ETF and J-REIT holdings",
+      "url": "https://www.boj.or.jp/en/mopo/measures/mkt_ope/index.htm",
+      "why": "BoJ publishes ETF holdings; counterpart to the Eurosystem files."
+    },
+    {
+      "name": "ECB SEC statistics (securities holdings statistics by sector)",
+      "url": "https://data.ecb.europa.eu/data/datasets/SHSS",
+      "why": "Holdings of securities by investor sector and issuer."
+    }
+  ]
+}

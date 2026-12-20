@@ -1,0 +1,157 @@
+{
+  "id": "iex-hist-pcap-archive",
+  "name": "IEX HIST historical TOPS and DEEP pcap archive",
+  "vertical": "public-markets",
+  "publisher": "IEX Group (IEX Exchange)",
+  "jurisdiction": "US",
+  "homepage": "https://iextrading.com/trading/market-data/",
+  "description": "IEX's HIST service holds daily pcap captures of its TOPS (top-of-book quotes and trades) and DEEP (price-level depth) market-data feeds since 2016, the only US stock exchange feed once published as free downloads. The HIST page now states that historical pcap data is not available for direct download, and the old public hist API returns 403.",
+  "data_types": [
+    "tick trades",
+    "quotes",
+    "order book depth",
+    "binary packet capture"
+  ],
+  "formats": [
+    "pcap.gz"
+  ],
+  "identifiers": [
+    "US ticker symbol",
+    "IEX-TP message sequence",
+    "timestamp (ns)"
+  ],
+  "update_frequency": "daily (when available)",
+  "coverage": {
+    "start": "2016-12",
+    "end": "unavailable"
+  },
+  "access": {
+    "method": "request",
+    "auth": "registration",
+    "rate_limit": "n/a",
+    "endpoints": [
+      "https://iextrading.com/trading/market-data/#hist-download"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "No public download path: the HIST page says to contact market operations, and the legacy JSON index is forbidden."
+  },
+  "license": {
+    "name": "IEX market data terms (HIST agreements on the Market Data page)",
+    "url": "https://iextrading.com/trading/market-data/",
+    "redistribution": "unknown",
+    "notes": "The page lists a Terms of Use and Agreements tab for HIST. They were not readable without the site's scripts; treat redistribution as unknown."
+  },
+  "size": {
+    "records_estimate": 0,
+    "bytes_estimate": 3500000000000,
+    "tokens_estimate": 1400000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "nasdaq-itch-historical"
+    ],
+    "method": "ASSUMED. No file listing is reachable. A community parser README (danieljsalas17/IEX_hist_parser) states HIST files are around 500 MB compressed and 1.5 GB uncompressed per day; taking about 2,300 trading days (2016-12 to 2026) = 3.5 TB of pcap; parsed to CSV the payload is of similar size, at about 2.5 bytes per token = 1.4e12 tokens. Uncertain by 3x; available days unknown. Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "low",
+    "notes": "Excluded from the headline by difficulty 5. Half the activity duplicates trades also reported on Nasdaq and the consolidated tape."
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Open https://iextrading.com/trading/market-data/ and read the HIST Download section and the Terms of Use and Agreements tabs.",
+      "2. Contact IEX Market Operations through the contact link on that page, say you want research access to historical TOPS and DEEP pcap files, and ask whether the HIST archive can be shared and on what terms.",
+      "3. If access is granted, record the download location and any credentials in .env (variable names to be agreed) and write a fetcher against the location IEX gives you.",
+      "4. Parse with a community parser such as rob-blackbourn/iex_parser or timpalpant/go-iex pcap2json."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "rob-blackbourn/iex_parser",
+      "url": "https://github.com/rob-blackbourn/iex_parser",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Python parser for DEEP and TOPS pcap files."
+    },
+    {
+      "name": "timpalpant/go-iex",
+      "url": "https://github.com/timpalpant/go-iex",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Go library with a pcap2json converter for TOPS and DEEP."
+    },
+    {
+      "name": "danieljsalas17/IEX_hist_parser",
+      "url": "https://github.com/danieljsalas17/IEX_hist_parser",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Source of the per-day size figures (about 500 MB compressed, 1.5 GB raw)."
+    }
+  ],
+  "prior_art_searched": "IEX market-data page, GitHub for IEX HIST downloaders",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher. Files are named YYYYMMDD_IEXTP1_{TOPS1.6|DEEP1.0}.pcap.gz.",
+    "declared": "blocked",
+    "blocked_reason": "The IEX HIST page states that historical PCAP data is not currently available for direct download and asks readers to contact IEX Market Operations; the former public JSON index at /api/1.0/hist now returns 403. A human could ask IEX Market Operations (contact route on the HIST page) for access, or buy consolidated tick data elsewhere."
+  },
+  "edges": [
+    {
+      "to": "nasdaq-itch-historical",
+      "type": "complements",
+      "via": "ticker, timestamp",
+      "note": "Another US exchange full-depth feed; together they cover the lit market."
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "SEC's MIDAS aggregates venue-level metrics that these feeds underlie."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "via": "ticker, week",
+      "note": "Off-exchange volume against lit-venue activity."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "ticker, timestamp",
+      "note": "Halt and resume events visible in the feed."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Maps symbols to CIK."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Exchange and ETF flags for IEX symbols."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Consolidated short volume against IEX-only tape."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "via": "date",
+      "note": "Index and volatility context for the same days."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IEX Exchange regulatory and market statistics",
+      "url": "https://iextrading.com/trading/market-data/",
+      "why": "Latest market stats pages carry aggregate volume and market-share series that may be scraped."
+    }
+  ]
+}

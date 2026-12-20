@@ -1,0 +1,166 @@
+{
+  "id": "finefineweb-news",
+  "name": "FineFineWeb news domain: news-site pages, finance share (FineWeb relabelled, Hugging Face)",
+  "vertical": "research-text",
+  "publisher": "Multimodal Art Projection (M-A-P) community, built on HuggingFaceFW/fineweb",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/m-a-p/FineFineWeb/tree/main/news",
+  "description": "About 565 million English news-style web pages from Common Crawl 2013-2024 assigned to the 'news' domain of FineWeb (breaking news, local and national papers, magazines, business and market reporting). One record is one page with URL, crawl dump and text. Only a minority is business and markets, but the shards are shuffled and plain JSONL, so the finance share can be cut with a keyword pass and the pages joined to the URLs of other news sources.",
+  "data_types": [
+    "news articles",
+    "plain text"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "URL",
+    "Common Crawl dump id",
+    "WARC file path"
+  ],
+  "update_frequency": "static (one release, 2025)",
+  "coverage": {
+    "start": "2013",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless Hugging Face resolve URLs; plain GET, supports HTTP Range; harness throttle 0.2 s per request.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/m-a-p/FineFineWeb/tree/main/news?limit=1000",
+      "https://huggingface.co/datasets/m-a-p/FineFineWeb/resolve/main/news/news_{000000..005817}.jsonl"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "5,818 uncompressed JSONL shards of about 325 MB, 1.88 TB in all, keyless plain downloads; the volume is the cost, not the access."
+  },
+  "license": {
+    "name": "Apache-2.0 (labels and compilation); ODC-By 1.0 (FineWeb); page text remains the publishers' copyright",
+    "url": "https://huggingface.co/datasets/m-a-p/FineFineWeb",
+    "redistribution": "conditional",
+    "notes": "Open to download and train on. The web pages themselves are third-party copyright scraped from Common Crawl, so redistribution of the text is not cleared; attribution and Common Crawl terms of use apply."
+  },
+  "size": {
+    "records_estimate": 565256899,
+    "bytes_estimate": 1610000000000,
+    "tokens_estimate": 23000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.05,
+    "overlaps_with": [
+      "common-crawl-news",
+      "fineweb-hf",
+      "finefineweb-finance",
+      "finefineweb-economics",
+      "allenai-c4-realnewslike",
+      "statmt-news-crawl",
+      "allenai-c4-en-finance",
+      "dolma3-pool-cc-finance-business"
+    ],
+    "method": "Count: tree API lists 5,818 JSONL shards = 1,882.7 GB; the dataset card states 352.18B tokens and 565,256,899 documents for the news domain. Measured on 4,572 documents from the first 2.5 MB of six shards spread over the listing: text is 85.5% of each JSON line (1.61 TB of text), 4.3 bytes per token = 3.75e11 tokens, consistent with the card's 3.52e11 (the card figure is used). Finance share: the keyword-density classifier (at least 2 narrow finance terms and 12 broad terms per 1,000 words) passes 9.3% of documents and the stricter version (at least 5 narrow and 25 per 1,000) 3.9%; taken as 6.5% of 3.52e11 = 2.3e10 tokens. Unique 0.4: these are news-site pages of the same Common Crawl, so CC-NEWS (counted at 1.0), fineweb-hf, the finance and economics domains and C4 realnewslike overlap them. Re-check: the FineFineWeb card says every domain is a classifier recall over FineWeb, so these pages are inside fineweb-hf (whose finance share, 4.6e11, already holds them and is counted at 0.1) and documents can sit in several FineFineWeb domains; unique_fraction cut from the original to 0.05 (same level as fineweb-hf, lower for the domains that overlap finance) to stop the three domains adding ~1e11 tokens on top of fineweb-hf.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "m-a-p/FineFineWeb dataset card and construction workflow",
+      "url": "https://huggingface.co/datasets/m-a-p/FineFineWeb",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Describes the FastText plus BERT domain-recall pipeline (labels from GPT-4 and Qwen2-72B); the shards are plain JSONL so the fetcher downloads them directly."
+    },
+    {
+      "name": "HuggingFaceFW/fineweb (source corpus)",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "license": "ODC-By 1.0",
+      "used": "consulted",
+      "notes": "FineFineWeb is a domain relabelling of FineWeb; same documents, same Common Crawl provenance."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and tree API, other domain-labelled FineWeb subsets, GitHub m-a-p.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of shards (first 1.5 MB of each, evenly spaced; shards are shuffled across dumps). Full run: 5,818 shards, 1.88 TB uncompressed, resumable. Keep only documents that pass a finance keyword filter downstream (about 6.5% of documents) and drop URLs already taken from finefineweb-finance and finefineweb-economics."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "URL",
+      "note": "The same sites reached through the CC-NEWS feed; deduplicate by URL."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "derived_from",
+      "via": "URL",
+      "note": "A domain relabelling of FineWeb."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "via": "URL",
+      "note": "Underlying Common Crawl main crawls."
+    },
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Sibling domain; business-news pages can carry both labels."
+    },
+    {
+      "to": "finefineweb-economics",
+      "type": "complements",
+      "via": "URL",
+      "note": "Sibling domain."
+    },
+    {
+      "to": "allenai-c4-realnewslike",
+      "type": "complements",
+      "via": "URL",
+      "note": "A 2019 news-domain slice of the same crawl family."
+    },
+    {
+      "to": "statmt-news-crawl",
+      "type": "complements",
+      "via": "article URL",
+      "note": "Another monolingual news text set with overlapping sites."
+    },
+    {
+      "to": "gdelt-doc-api-finance-news",
+      "type": "complements",
+      "via": "article URL",
+      "note": "GDELT article lists give the finance-themed URLs to pick out of these shards."
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "via": "URL",
+      "note": "same CC finance topic classified by a different pipeline (WebOrganizer)"
+    },
+    {
+      "to": "allenai-c4-en-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "C4 en is one of the dumps FineWeb also draws on"
+    },
+    {
+      "to": "redpajama-v2-cc-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "alternative filtered Common Crawl finance slice"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FineFineWeb journalism_and_media_communication domain",
+      "url": "https://huggingface.co/datasets/m-a-p/FineFineWeb/tree/main/journalism_and_media_communication",
+      "why": "463B tokens in 7,014 shards; keyword pass on 4,883 sampled documents flagged 4.8% loose / 1.9% strict, so about 1.6e10 finance tokens, more blog and commentary than news."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "irs-internal-revenue-manual",
+  "name": "IRS Internal Revenue Manual (IRM): the IRS's operating procedures and audit, collection and exam rules",
+  "vertical": "regulation",
+  "publisher": "US Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/irm",
+  "description": "The Internal Revenue Manual is the IRS's official handbook of how it administers the tax code: examination, collection, appeals, criminal investigation, exempt organisations, large business and international, tax return processing and penalties. One record is an IRM section page (such as 4.10.7 Examination of Returns) carrying the procedures, with the statutes, regulations and rulings it relies on cited inline. It shows how tax law is applied in practice, which determines audit risk and enforcement behaviour.",
+  "data_types": [
+    "tax administration guidance",
+    "procedures",
+    "legal text"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "IRM section number (e.g. 4.10.7)",
+    "IRC section citations",
+    "Treas. Reg. citations",
+    "IRM transmittal/effective dates"
+  ],
+  "update_frequency": "continuous (sections revised several times a year, with effective dates)",
+  "coverage": {
+    "start": "current text (revision dates per section; earlier versions are not online)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No documented limit. Shared helper throttles to 5 req/s. www.irs.gov is behind Akamai and returns 403 for some paths (e.g. /downloads/irs-pdf), the IRM and sitemap are open.",
+    "endpoints": [
+      "https://www.irs.gov/sitemap.xml?page={1..12}",
+      "https://www.irs.gov/irm/part{N}/irm_{NN}-{NNN}-{NNN}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain server-rendered HTML pages listed in the Drupal sitemap. About 1,771 requests of 260 kB each; no authentication."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "redistribution": "yes",
+    "notes": "IRS publications are works of the US government (17 USC 105). The irs.gov site-terms URL cited earlier now returns 404, hence the statute link."
+  },
+  "size": {
+    "records_estimate": 1771,
+    "bytes_estimate": 461000000,
+    "tokens_estimate": 45000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "1,771 IRM section pages in the IRS sitemap (counted, matches the 60 links on the Part 21 index). 25 random pages: mean 260 kB main HTML and 31.6k visible-text tokens (estimate_text), giving 55.9M; discounted to 45M for the repeated section table of contents on each page. Visible text only; raw HTML is about 8x larger. A later check re-measured with 100 further random pages (same code path): mean 295 kB main HTML and 31.3k estimate_text tokens per page (sd 57k, heavy tail), so 1,771 x 31k = 55M before the repeated-table-of-contents discount; pooled with the first 25-page samples the estimate stays near 45-50M. Per-page spread is large, hence medium confidence.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub (repo search for internal revenue manual scrapers returned nothing); IRS developer pages list no IRM bulk file; IRS publishes the IRM only as HTML and per-part PDFs at irs.gov/pub/irs-irm.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts IRM section pages in URL order. Full run: 12 sitemap pages (about 24 MB) then 1,771 page requests, about 460 MB of HTML main content, around 15 minutes; resumable. Pages are saved as irm/<irm_NN-NNN-NNN>.html with the source URL in a leading comment. Sections with an r suffix are the 'revised' URLs. Drupal pages also embed navigation; main only is saved. Per-part PDFs at https://www.irs.gov/pub/irs-irm/ are an alternative."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "IRC section citations (26 USC)",
+      "note": "IRM sections instruct IRS staff how to apply Title 26."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "Treas. Reg. citations (26 CFR)",
+      "note": "Procedures cite and apply the Treasury regulations."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "via": "revenue rulings / PLR citations",
+      "note": "IRM cites rulings and procedures; those are in the weekly Internal Revenue Bulletins."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "governs",
+      "via": "form numbers",
+      "note": "IRM parts 3 (processing) and 4 (examination) define how each filed form is handled."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "governs",
+      "via": "return types and examination classes",
+      "note": "IRM sets exam and processing rules that produce SOI data and the IRS Data Book enforcement stats."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "governs",
+      "via": "IRM Part 7 (exempt organisations)",
+      "note": "Exempt-organisation determination and exam procedures govern the filings."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "governs",
+      "via": "EIN / exempt status codes",
+      "note": "IRM Part 7 defines status, subsection and foundation codes."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "via": "IRC section, penalty provisions",
+      "note": "Courts review the positions the IRM instructs staff to take."
+    },
+    {
+      "to": "uk-hmrc-internal-manuals",
+      "type": "complements",
+      "via": "topic",
+      "note": "Comparable UK administrative manual."
+    },
+    {
+      "to": "tigta-audit-reports-and-investigations",
+      "type": "complements",
+      "via": "IRM section cited in audit findings",
+      "note": "TIGTA audits test whether IRS follows the IRM."
+    },
+    {
+      "to": "irs-taxpayer-advocate-reports",
+      "type": "complements",
+      "via": "IRM section citations",
+      "note": "The National Taxpayer Advocate criticises and recommends changes to IRM procedures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRM PDFs by part (irs.gov/pub/irs-irm)",
+      "url": "https://www.irs.gov/pub/irs-irm/",
+      "why": "Alternative bulk form, preserves tables and exhibits."
+    },
+    {
+      "name": "IRS Interim Guidance Memoranda (IGMs) and Servicewide Policy Notices",
+      "url": "https://www.irs.gov/irm/part1/irm_01-001-001",
+      "why": "Guidance between IRM revisions (issued as PDFs on irs.gov/downloads/irs-irm)."
+    },
+    {
+      "name": "IRS Large Business and International (LB&I) Directives and Practice Units",
+      "url": "https://www.irs.gov/businesses/corporations/lbi-international-practice-units",
+      "why": "Audit technique for international, transfer pricing and corporate issues, the best public view of how big-company audits run."
+    },
+    {
+      "name": "IRS Audit Techniques Guides (ATGs)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/audit-techniques-guides-atgs",
+      "why": "Industry-by-industry audit guides."
+    }
+  ]
+}

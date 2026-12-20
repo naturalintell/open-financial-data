@@ -1,0 +1,192 @@
+{
+  "id": "cbp-cross-rulings",
+  "name": "CBP CROSS: US Customs binding rulings online search",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Customs and Border Protection (Office of Trade)",
+  "jurisdiction": "US",
+  "homepage": "https://rulings.cbp.gov/",
+  "description": "Full text of about 220,000 US customs rulings (New York and Headquarters rulings, 1989 onward): tariff classification, country of origin, valuation and drawback decisions for named products, each citing the HTS heading and the legal reasoning. It is the richest public prose that explains how real goods are classified and which duties they attract, but the site now gates its search and bulk-download APIs behind reCAPTCHA.",
+  "data_types": [
+    "legal rulings",
+    "regulatory text"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "ruling number (NY Nxxxxxx, HQ Hxxxxxx)",
+    "HTS number",
+    "ruling date",
+    "19 CFR / USMCA references"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Angular app calling /api/search, /api/bulkDownload and /api/stat/recentRulings with a reCAPTCHA token header (X-ReCAPTCHA-Token); direct API calls return HTTP 403",
+    "endpoints": [
+      "https://rulings.cbp.gov/api/search",
+      "https://rulings.cbp.gov/api/bulkDownload",
+      "https://rulings.cbp.gov/ruling/{rulingNumber}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The search and bulk download APIs require a reCAPTCHA token generated in the browser; solving or bypassing CAPTCHAs is not permitted. Re-checked later: GET /api/search and /api/stat/recentRulings both return HTTP 403 without a browser-issued token; there is no keyless bulk file."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cbp.gov/site-policy-notices",
+    "redistribution": "yes",
+    "notes": "Federal government rulings are public records."
+  },
+  "size": {
+    "records_estimate": 220000,
+    "bytes_estimate": 1100000000,
+    "tokens_estimate": 400000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (no access). Assumption: ~220,000 rulings x ~1,200 words (~1,800 tokens) each = ~400M tokens, ~5 KB of text per ruling; the search page reports the live total.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "A person opens https://rulings.cbp.gov/ in a normal browser and passes the reCAPTCHA check that the site applies to searches.",
+      "Use the site's own 'Bulk download' control on a search result (it returns rulings.zip) per year or per HTS chapter; save the zips under data/cbp-cross-rulings/.",
+      "Alternatively request the ruling dataset from CBP's Rulings and Regulations Branch or via a FOIA request at https://www.cbp.gov/site-policy-notices/foia.",
+      "For automated ingestion, check whether CBP has published the HTS rulings on data.gov or Federal Register notices (CBP publishes weekly Customs Bulletin PDFs at https://www.cbp.gov/trade/rulings/bulletin-decisions, which are fetchable)."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CBP CROSS site (Angular app, main.js endpoints)",
+      "url": "https://rulings.cbp.gov/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Endpoints /api/search, /api/bulkDownload, /api/stat/recentRulings, /api/export-csv identified from the public front-end bundle; all send an X-ReCAPTCHA-Token header."
+    },
+    {
+      "name": "Customs Bulletin and Decisions (cbp.gov)",
+      "url": "https://www.cbp.gov/trade/rulings/bulletin-decisions",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Weekly bulletin PDFs reproduce selected rulings without a CAPTCHA; see leads."
+    },
+    {
+      "name": "Hugging Face / GitHub CROSS ruling scrapes",
+      "url": "https://github.com/search?q=rulings.cbp.gov+scraper&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Older scrapers of the pre-reCAPTCHA site; not reliable against the current API."
+    }
+  ],
+  "prior_art_searched": "GitHub search for rulings.cbp.gov scrapers, CBP front-end bundle inspected for API routes, Hugging Face dataset search",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "No fetcher. After a human downloads rulings.zip files, ingest the pdf/doc files with a document parser. Customs Bulletin PDFs (cbp.gov/trade/rulings/bulletin-decisions) can be scraped without a CAPTCHA as a partial source.",
+    "declared": "blocked",
+    "blocked_reason": "CBP's rulings search and bulk-download APIs require a reCAPTCHA token produced in a browser (HTTP 403 without it). Automated collection would mean bypassing a CAPTCHA, which is not allowed. A person can run searches and use the site's bulk zip download, or file a FOIA request; the weekly Customs Bulletin PDFs are an open partial substitute."
+  },
+  "edges": [
+    {
+      "to": "usitc-hts-schedule",
+      "type": "reports_on",
+      "via": "HTS number",
+      "note": "Each ruling classifies a product under an HTS line."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "influences",
+      "via": "HTS10",
+      "note": "Classification rulings determine which tariff line trade is recorded under."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "19 CFR",
+      "note": "Rulings apply Title 19 CFR customs regulations."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "19 USC 1500, 1624",
+      "note": "Statutory basis of classification and ruling procedures."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "proposed and final interpretive rulings",
+      "note": "Headquarters rulings proposing to modify earlier rulings are noticed in the Customs Bulletin and Federal Register."
+    },
+    {
+      "to": "uk-trade-tariff-api",
+      "type": "complements",
+      "via": "HS6",
+      "note": "UK classification counterpart."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "Court of International Trade cases",
+      "note": "CIT decisions review CBP rulings."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "HTS",
+      "note": "Classification context."
+    },
+    {
+      "to": "us-cit-slip-opinions",
+      "type": "complements",
+      "via": "HTS classification",
+      "note": "CIT reviews classification rulings issued by CBP."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CBP Customs Bulletin and Decisions weekly PDFs",
+      "url": "https://www.cbp.gov/trade/rulings/bulletin-decisions",
+      "why": "Open PDFs of selected rulings and court decisions, fetchable without a CAPTCHA."
+    },
+    {
+      "name": "US Court of International Trade opinions",
+      "url": "https://www.cit.uscourts.gov/slip-opinions",
+      "why": "Tariff, antidumping and classification case law; text PDFs, also on CourtListener."
+    },
+    {
+      "name": "WCO Harmonized System classification decisions and Compendium of opinions",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-classification-decisions.aspx",
+      "why": "International classification decisions; partly paywalled."
+    },
+    {
+      "name": "EU Binding Tariff Information (EBTI) database",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp",
+      "why": "EU classification rulings with product descriptions, ~100k records; web form, no bulk API."
+    },
+    {
+      "name": "Canada CBSA advance rulings and D-memoranda",
+      "url": "https://www.cbsa-asfc.gc.ca/publications/dm-md/menu-eng.html",
+      "why": "Canadian customs rulings and memoranda text."
+    },
+    {
+      "name": "Commerce ITA AD/CVD ACCESS and Federal Register trade remedy notices",
+      "url": "https://access.trade.gov/",
+      "why": "Antidumping and countervailing duty case documents; free registration."
+    },
+    {
+      "name": "CBP Customs Bulletin and Decisions (weekly PDFs)",
+      "url": "https://www.cbp.gov/trade/rulings/bulletin-decisions",
+      "why": "Page returned HTTP 200 to a plain client at re-check time; selected rulings in PDF without a CAPTCHA, worth a dedicated source."
+    }
+  ]
+}

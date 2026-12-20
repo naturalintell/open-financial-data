@@ -1,0 +1,183 @@
+{
+  "id": "google-patents-public-data",
+  "name": "Google Patents Public Data (BigQuery): worldwide patent publications with US full text",
+  "vertical": "venture-innovation",
+  "publisher": "Google Patents / IFI CLAIMS",
+  "jurisdiction": "Global",
+  "homepage": "https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data",
+  "description": "BigQuery dataset patents-public-data.patents.publications: ~170M patent publications from ~17 offices (US, EP, WO, JP, KR, CN and others) with bibliographic data, CPC, citations, harmonised assignees and English titles and abstracts; claims and descriptions for US documents. Gives one query-able route to non-US patent text without fetching each office.",
+  "data_types": [
+    "patent bibliographic",
+    "patent abstracts",
+    "claims",
+    "descriptions",
+    "citations"
+  ],
+  "formats": [
+    "bigquery table",
+    "json"
+  ],
+  "identifiers": [
+    "publication_number",
+    "application_number",
+    "family_id",
+    "CPC",
+    "assignee_harmonized",
+    "inventor"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1790",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "BigQuery quotas; 1 TB/month query free tier on a Google Cloud project; storage of exports is billed.",
+    "endpoints": [
+      "https://bigquery.googleapis.com/bigquery/v2/projects/{project}/queries",
+      "patents-public-data.patents.publications"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Requires your own Google Cloud project and OAuth token; description columns are large, so export to GCS then download."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Google compilation); source data from patent offices, mostly public domain",
+    "url": "https://support.google.com/faqs/answer/7049585",
+    "redistribution": "conditional",
+    "notes": "Google states CC BY 4.0 for the dataset; terms of the Cloud Marketplace listing apply. Not verified word-for-word because the listing page needs a Google login."
+  },
+  "size": {
+    "records_estimate": 170000000,
+    "bytes_estimate": 600000000000,
+    "tokens_estimate": 120000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.17,
+    "overlaps_with": [
+      "uspto-patent-grants-fulltext",
+      "uspto-patent-applications-fulltext",
+      "patentsview",
+      "harvard-hupd-patent-applications",
+      "allenai-us-patents",
+      "epo-publication-server",
+      "epo-open-patent-services",
+      "cipo-canada-patents",
+      "lens-org-patents-scholarly"
+    ],
+    "method": "Assumed (not measured: BigQuery needs an account): ~11 M US documents with full text x ~9 k tokens = 100 B, plus ~150 M non-US records x ~130 tokens of title and abstract = 20 B. US text duplicates the USPTO bulk sources, so only the non-US ~17% counts as unique. Audit 2026-12: Audit: unique fraction 0.17 kept (only the non-US title and abstract text counts, and none of it counts toward the headline while this is difficulty 3); the same bibliographic text also sits in epo-open-patent-services and lens-org-patents-scholarly, which are set low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "GCP_PROJECT",
+      "GCP_ACCESS_TOKEN"
+    ],
+    "steps": [
+      "Open https://console.cloud.google.com and create or choose a project you own (free tier is enough for samples; no card is needed for BigQuery sandbox).",
+      "Enable the BigQuery API for that project.",
+      "Install the gcloud CLI and run: gcloud auth login",
+      "Run: gcloud auth print-access-token and put the result in .env as GCP_ACCESS_TOKEN=<token> (valid one hour).",
+      "Add GCP_PROJECT=<project id> to .env.",
+      "Verify: ./ofd fetch google-patents-public-data --limit 5"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "google/patents-public-data",
+      "url": "https://github.com/google/patents-public-data",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Example queries and notebooks for the dataset."
+    },
+    {
+      "name": "BigQuery REST jobs.query",
+      "url": "https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Used for the sample query."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit meaning: patents; 5 = US grants of 2023 (same SELECT as the full run, LIMIT 5). Full run: one US-grant query per year 1976-present (full text, large) and one non-US query per year (title and abstract), every result page saved as <tag>-pNNNN.json via jobs.query + getQueryResults pageToken, finished queries marked .done so reruns skip them; set OFD_GPAT_US_ONLY=1 to skip non-US. Rows keep BigQuery's REST shape ({f:[{v}]}) with the schema in page 0. A one-hour access token expires mid-run (HTTP 401): refresh GCP_ACCESS_TOKEN and rerun. For ~170 M rows `bq extract` to a GCS bucket is cheaper than REST paging. Not live-tested (needs a Google Cloud project); the REST shapes follow the documented jobs.query / getQueryResults calls."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "derived_from",
+      "via": "publication_number",
+      "note": "US full text originates in the USPTO bulk files."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Disambiguated inventors and assignees for the US part."
+    },
+    {
+      "to": "epo-publication-server",
+      "type": "complements",
+      "via": "EP publication number",
+      "note": "EPO XML versus Google's harmonised copy."
+    },
+    {
+      "to": "epo-open-patent-services",
+      "type": "complements",
+      "via": "DOCDB number",
+      "note": "Legal status and family data."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "complements",
+      "via": "application number",
+      "note": "US applications."
+    },
+    {
+      "to": "lens-org-patents-scholarly",
+      "type": "complements",
+      "via": "publication number",
+      "note": "Competing patent aggregator."
+    },
+    {
+      "to": "openalex",
+      "type": "complements",
+      "via": "non-patent citations",
+      "note": "Patent citations to scholarly works."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "influences",
+      "via": "grant statement",
+      "note": "Government interest statements link patents to federal awards."
+    },
+    {
+      "to": "allenai-us-patents",
+      "type": "complements",
+      "via": "publication number",
+      "note": "Ai2 cleaned US patent text overlaps the US full text here."
+    },
+    {
+      "to": "cipo-canada-patents",
+      "type": "complements",
+      "via": "publication number",
+      "note": "Canadian patents also covered (bibliographic) by this table."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IFI CLAIMS Patent Services",
+      "url": "https://www.ificlaims.com",
+      "why": "Commercial source behind the Google data"
+    },
+    {
+      "name": "EPO DOCDB bulk (PATSTAT)",
+      "url": "https://www.epo.org/en/searching-for-patents/business/patstat",
+      "why": "Paid structured worldwide data"
+    }
+  ]
+}

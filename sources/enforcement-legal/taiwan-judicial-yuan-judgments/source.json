@@ -1,0 +1,150 @@
+{
+  "id": "taiwan-judicial-yuan-judgments",
+  "name": "Taiwan Judicial Yuan judgments open data (all court levels, 1996-present; member API and archive files)",
+  "vertical": "enforcement-legal",
+  "publisher": "Judicial Yuan, Republic of China (Taiwan)",
+  "jurisdiction": "TW",
+  "homepage": "https://opendata.judicial.gov.tw/",
+  "description": "Full-text Taiwanese court judgments (civil, criminal, administrative, constitutional) in traditional Chinese, published by the Judicial Yuan as open data under the Government Open Data Licence. Financial and commercial disputes (bank loans, credit cards, insurance, securities, bills, company and tax cases, financial crime) form an identifiable share by case type and title. A large Taiwan-local LLM corpus card (lianghsun/tw-processed-judgments-14B, gated) reports about 23M filtered judgments and 14B tokens from this source, which shows the scale.",
+  "data_types": [
+    "text",
+    "court decisions"
+  ],
+  "formats": [
+    "json (API)",
+    "rar/json archive files"
+  ],
+  "identifiers": [
+    "JID (judgment id)",
+    "case year/type/number",
+    "court code"
+  ],
+  "update_frequency": "daily (7-day change list); archive files by month",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "API answers only in a nightly window (about 00:00-06:00 Taiwan time); token valid 6 hours; JList returns only the last 7 days of changes.",
+    "endpoints": [
+      "POST https://data.judicial.gov.tw/jdg/api/Auth",
+      "POST https://data.judicial.gov.tw/jdg/api/JList",
+      "POST https://data.judicial.gov.tw/jdg/api/JDoc"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "Account needed (human step), API open only 00:00-06:00 Taiwan time, data.judicial.gov.tw refused a non-Taiwan test network with HTTP 403, one POST per judgment, and JList exposes only one day (7 days back) per call, so there is no keyless route to the back-catalogue: the monthly archive files are reported as suspended and the cleaned Hugging Face mirror is gated with manual approval. Rated for the full collection."
+  },
+  "license": {
+    "name": "Taiwan Government Open Data License v1.0",
+    "url": "https://data.gov.tw/license",
+    "redistribution": "conditional",
+    "notes": "Judicial Yuan open data is under the Government Open Data License (attribution), but the platform's own usage rules apply: judgments contain party names, can be withdrawn, and withdrawn ones must be deleted from any copy. Not verified against the live terms page (host unreachable when checked)."
+  },
+  "size": {
+    "records_estimate": 23000000,
+    "bytes_estimate": 40000000000,
+    "tokens_estimate": 1000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured. Whole corpus: the cleaned mirror card for lianghsun/tw-processed-judgments-14B states about 23M judgments, about 40 GB and 14B tokens for 1996-present. Financial share assumed about 7% (banking, credit card, insurance, securities, bills, company and tax cases by case type), so about 1.0B tokens. Both the share and the card's counts are unverified. Re-check: the API only yields a day's worth at a time going forward, so the obtainable volume without the gated mirror is the daily flow, not 23M judgments. Many Taiwan judgments are criminal, traffic or family cases; the 7% financial share is a guess.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "JUDICIAL_USER",
+      "JUDICIAL_PASSWORD"
+    ],
+    "steps": [
+      "Open https://opendata.judicial.gov.tw/ (司法院資料開放平臺) and register a member account (會員註冊) with your own details; confirm the email. The site may only load from a Taiwan IP.",
+      "Log in once and read and accept the 司法院開放資料使用規範 (usage rules) shown for the 裁判書 API. This is a human step.",
+      "In the repo root .env add the two lines JUDICIAL_USER=<account> and JUDICIAL_PASSWORD=<password>.",
+      "Run ./ofd test taiwan-judicial-yuan-judgments --limit 3 between 00:00 and 06:00 Taiwan time (UTC 16:00-22:00), the only hours the API answers. Success writes .samples/taiwan-judicial-yuan-judgments/jlist.json and jdoc/*.json.",
+      "Schedule the same run nightly to accumulate: each JList call returns only the judgments changed 7 days earlier. Judgments the API reports as withdrawn are deleted by the fetcher, as the spec requires. For history before registration use the gated Hugging Face mirror lianghsun/tw-processed-judgments-14B (request access by hand)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "lianghsun/tw-processed-judgments-14B (Hugging Face)",
+      "url": "https://huggingface.co/datasets/lianghsun/tw-processed-judgments-14B",
+      "license": "apache-2.0 (gated, manual approval)",
+      "used": "consulted",
+      "notes": "Cleaned mirror of the same judgments; gated, so not a keyless route."
+    },
+    {
+      "name": "Judicial Yuan API specification",
+      "url": "https://opendata.judicial.gov.tw/",
+      "license": "Government Open Data License v1.0",
+      "used": "yes",
+      "notes": "Auth, JList, JDoc flow implemented in fetch.py."
+    },
+    {
+      "name": "GOV-TW/Judicial-OD",
+      "url": "https://github.com/GOV-TW/Judicial-OD",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Describes the API, the 7-day JList window and the suspended monthly archives (2018 notes)."
+    }
+  ],
+  "prior_art_searched": "Judicial Yuan open data platform, data.gov.tw, Hugging Face search for Taiwan judgments (lianghsun, FetchieAI/MinHeng_judgment).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Sample mode: limit = judgments fetched from the newest day of the JList response (sample 3). Each JList call returns one day (7 days back); run nightly to accumulate, there is no way through the API to pull history. Response fields (Token, date/list, JFULLX) follow the published spec of 114.08.22; the first version of this fetcher used wrong field names and was fixed in a later check, but it could still not be run live (no account, host 403 outside Taiwan), so check on first run."
+  },
+  "edges": [
+    {
+      "to": "taiwan-moj-laws-regulations",
+      "type": "complements",
+      "via": "statutes cited in judgments",
+      "note": "Statutes applied in the judgments."
+    },
+    {
+      "to": "taiwan-mops",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Listed-company disputes and securities cases."
+    },
+    {
+      "to": "cn-caipan-judgments-archive",
+      "type": "complements",
+      "via": "Chinese-language court judgments",
+      "note": "Mainland counterpart."
+    },
+    {
+      "to": "china-lawrefbook-laws",
+      "type": "complements",
+      "via": "Chinese legal text",
+      "note": "Mainland statutes."
+    },
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "court decisions",
+      "note": "Comparable national bulk case law."
+    },
+    {
+      "to": "twse-daily-quotes",
+      "type": "reports_on",
+      "via": "listed-company name",
+      "note": "Securities and shareholder disputes involving TWSE-listed issuers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "lianghsun/tw-processed-judgments-14B",
+      "url": "https://huggingface.co/datasets/lianghsun/tw-processed-judgments-14B",
+      "why": "Gated cleaned mirror, 14B tokens; request access for the back-catalogue."
+    },
+    {
+      "name": "Taiwan FSC (Financial Supervisory Commission) penalties and rulings",
+      "url": "https://www.fsc.gov.tw/",
+      "why": "Chinese-language regulator decisions, small but core."
+    }
+  ]
+}

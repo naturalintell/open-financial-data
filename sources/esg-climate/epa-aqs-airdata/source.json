@@ -1,0 +1,173 @@
+{
+  "id": "epa-aqs-airdata",
+  "name": "EPA AQS AirData: US air quality monitors, annual and daily pollutant summaries and AQI (1980-present)",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency (Air Quality System)",
+  "jurisdiction": "US",
+  "homepage": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+  "description": "Pre-generated files from EPA's Air Quality System: every regulatory air monitor and site (location, county, CBSA, agency), annual concentration statistics by monitor, and daily summaries of the criteria pollutants (PM2.5, ozone, SO2, NO2, CO, PM10) with the Air Quality Index by county and metro area. It is the physical-environment layer for pollution exposure around listed companies' plants, insurance and real-estate risk, and health-related ESG analysis.",
+  "data_types": [
+    "air quality monitoring",
+    "pollutant concentrations",
+    "air quality index"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "state code + county code + site number",
+    "parameter code",
+    "AQS monitor ID",
+    "CBSA code",
+    "FIPS",
+    "latitude/longitude"
+  ],
+  "update_frequency": "twice yearly for the full data; current-year files updated more often",
+  "coverage": {
+    "start": "1980",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated, but the server is slow (about 65 KB/s measured); download sequentially.",
+    "endpoints": [
+      "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_{year}.zip",
+      "https://aqs.epa.gov/aqsweb/airdata/daily_{param}_{year}.zip",
+      "https://aqs.epa.gov/aqsweb/airdata/daily_aqi_by_county_{year}.zip",
+      "https://aqs.epa.gov/aqsweb/airdata/aqs_sites.zip",
+      "https://aqs.epa.gov/aqsweb/airdata/aqs_monitors.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static zips with predictable names, about 550 files and 1.1 GB compressed; the server is slow, so the full run takes hours, and hourly files (not included) are another order of magnitude larger."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+    "redistribution": "yes",
+    "notes": "EPA publishes AQS data without restriction. No separate licence page: the data are US federal government works served by EPA (the generic EPA web-policies page no longer resolves)."
+  },
+  "size": {
+    "records_estimate": 150000000,
+    "bytes_estimate": 6700000000,
+    "tokens_estimate": 2400000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD requests on all 554 existing files (46 years x 12 file types + 2 reference tables) sum to 1,119 MB compressed. Assumed 6x text compression = about 6.7 GB CSV; / 2.67 bytes per token measured by ./ofd test on sample rows = 2.4B tokens. The 6x ratio is assumed, not measured, because the server was too slow to read remote zip directories. Marked marginal: county/monitor pollutant concentrations are environmental telemetry with no company or security identifier (only geography joins), not financial content.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA AirData download page",
+      "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming scheme and the file-type list."
+    },
+    {
+      "name": "EPA AQS Data Mart API",
+      "url": "https://aqs.epa.gov/aqsweb/documents/data_api.html",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs an emailed key; the bulk files hold the same summaries."
+    }
+  ],
+  "prior_art_searched": "EPA AirData and AQS API documentation, GitHub search for AirData downloaders.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = CSV rows read out of each of three zips (sites, 2023 annual monitor summary, 2023 daily PM2.5); the sample takes minutes because the server is slow. Full run saves every zip for 1980-present; combinations that do not exist are skipped. Hourly files (hourly_<param>_<year>.zip, 70+ MB each) and the remaining parameters (lead, speciation, meteorology, toxics) are leads."
+  },
+  "edges": [
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "Monitor readings near facilities with air-permit violations and enforcement cases.",
+      "via": "state / county FIPS, FRS ID proximity"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "Monitors and facilities share county FIPS and coordinates for spatial joins.",
+      "via": "state + county FIPS, latitude/longitude"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Facility emissions against ambient concentrations in the same county.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "TRI air releases and ambient air quality by county.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "epa-campd-power-plant-emissions",
+      "type": "complements",
+      "note": "Power plant SO2 and NOx emissions drive ambient SO2, ozone and PM2.5.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "note": "County codes in AirData follow FIPS.",
+      "via": "state + county FIPS"
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "joins_on",
+      "note": "County and CBSA centroids for distance joins.",
+      "via": "FIPS, CBSA"
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "note": "Wildfire smoke and weather events alongside PM2.5 spikes.",
+      "via": "county, date"
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "note": "Hazard risk layer next to air pollution exposure.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Climate TRACE estimates SO2, NOx, PM2.5 for assets that AQS monitors observe locally.",
+      "via": "country, sector"
+    }
+  ],
+  "leads": [
+    {
+      "name": "AQS hourly data files (hourly_<param>_<year>.zip)",
+      "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html#Raw",
+      "why": "Hourly concentrations per monitor; 70+ MB per pollutant-year, tens of GB overall."
+    },
+    {
+      "name": "EPA AirNow reporting-area AQI archive",
+      "url": "https://www.epa.gov/outdoor-air-quality-data",
+      "why": "Hourly AirNow observations including near-real-time and fire sensor data."
+    },
+    {
+      "name": "EPA National Emissions Inventory (NEI)",
+      "url": "https://www.epa.gov/air-emissions-inventories/national-emissions-inventory-nei",
+      "why": "Facility and county emissions of criteria pollutants and HAPs, triennial."
+    },
+    {
+      "name": "EPA SEMS / Superfund site data",
+      "url": "https://www.epa.gov/superfund/search-superfund-sites-where-you-live",
+      "why": "Contaminated site liabilities for corporate parents."
+    }
+  ]
+}

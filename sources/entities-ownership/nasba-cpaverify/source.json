@@ -1,0 +1,120 @@
+{
+  "id": "nasba-cpaverify",
+  "name": "NASBA CPAverify (national CPA licence verification across state boards of accountancy)",
+  "vertical": "entities-ownership",
+  "publisher": "National Association of State Boards of Accountancy (NASBA)",
+  "jurisdiction": "US",
+  "homepage": "https://cpaverify.org/",
+  "description": "NASBA's national lookup of CPA licences, status and disciplinary actions from the state boards of accountancy that participate. It is the one place to check a CPA across states, covering the auditors, tax advisers and CFOs behind financial statements.",
+  "data_types": [
+    "professional licences",
+    "disciplinary history",
+    "people"
+  ],
+  "formats": [
+    "html (lookup application)"
+  ],
+  "identifiers": [
+    "person name",
+    "state licence number",
+    "licence status"
+  ],
+  "update_frequency": "as participating boards report",
+  "coverage": {
+    "start": "unknown",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not documented.",
+    "endpoints": [
+      "https://cpaverify.org/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "A scripted GET of the home page returned HTTP 403 (bot protection) when tested, and the service is a per-person lookup with no bulk file or API."
+  },
+  "license": {
+    "name": "NASBA CPAverify terms (page not retrievable by script)",
+    "url": "https://cpaverify.org/",
+    "redistribution": "unknown",
+    "notes": "Could not read the terms; assume no bulk reuse."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 400000000,
+    "tokens_estimate": 120000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "wa-cpa-licensees"
+    ],
+    "method": "ASSUMED, not measured: roughly 700,000 CPA records x ~600 B / ~3.3 bytes per token = ~120M tokens; half of the content would also be held in state-board open data such as wa-cpa-licensees. Blocked, not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Review the CPAverify terms of use in a normal browser at https://cpaverify.org/.",
+      "Ask NASBA (contact page) whether a data licence exists for bulk access.",
+      "Meanwhile collect state boards' open data: search each state's Socrata portal for 'CPA' or 'accountancy'."
+    ],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "NASBA site (403 to scripts), GitHub; no feed found",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "State by state open-data portals (Socrata) cover part of the same ground. Ask NASBA about a licence for the CPAverify data.",
+    "declared": "blocked",
+    "blocked_reason": "cpaverify.org redirects to ald.nasba.org/search/cpa, which returns HTTP 403 to scripted clients (re-verified later), and there is no bulk file or API; automated collection would bypass an access control. Open state registers are the compliant alternative: wa-cpa-licensees (built), and Colorado DORA's Socrata licence table (data.colorado.gov/resource/7s5z-vewr, public domain, 39,656 CPA and 4,894 ACC rows)."
+  },
+  "edges": [
+    {
+      "to": "wa-cpa-licensees",
+      "type": "complements",
+      "via": "licence number / name",
+      "note": "Washington state subset published as open data"
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "joins_on",
+      "via": "audit partner name",
+      "note": "Engagement partners on Form AP are CPAs"
+    },
+    {
+      "to": "pcaob-enforcement-orders",
+      "type": "reports_on",
+      "via": "CPA name",
+      "note": "PCAOB sanctions of individual CPAs"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "CPA name",
+      "note": "SEC accounting enforcement against CPAs"
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "register of auditors",
+      "note": "Australian register of registered company auditors"
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "complements",
+      "via": "licensee / firm name",
+      "note": "State registers hold open slices of licensee data"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Colorado DORA professional and occupational licences (CPA rows)",
+      "url": "https://data.colorado.gov/resource/7s5z-vewr.json?licensetype=CPA",
+      "why": "Keyless Socrata table (PUBLIC_DOMAIN licence flag) with about 39,656 CPA licences; fetch with $where=licensetype='CPA'. Could be built as its own source."
+    }
+  ]
+}

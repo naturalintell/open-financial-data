@@ -1,0 +1,144 @@
+{
+  "id": "ofr-short-term-funding-monitor",
+  "vertical": "fixed-income",
+  "name": "OFR Short-term Funding Monitor and Hedge Fund Monitor",
+  "publisher": "Office of Financial Research, US Treasury",
+  "jurisdiction": "US",
+  "homepage": "https://www.financialresearch.gov/short-term-funding-monitor/",
+  "description": "Daily to quarterly time series on money markets and short-term funding from the OFR: repo volumes and rates by tri-party, DVP and GCF segment, money market fund holdings and yields, Treasury market yields, New York Fed reference rates and primary dealer data, plus the Hedge Fund Monitor (Form PF aggregates, Treasury futures positions, sponsored repo, SCOOS dealer survey). Nine bulk datasets, 939 series, one request each.",
+  "data_types": [
+    "time series",
+    "money markets",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "OFR mnemonic",
+    "date"
+  ],
+  "update_frequency": "daily to quarterly",
+  "coverage": {
+    "start": "2000s (varies)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; server returns gzip regardless of Accept-Encoding",
+    "endpoints": [
+      "https://data.financialresearch.gov/v1/series/dataset?dataset={nypd|mmf|repo|fnyr|tyld}",
+      "https://data.financialresearch.gov/hf/v1/series/dataset?dataset={fpf|tff|ficc|scoos}",
+      "https://data.financialresearch.gov/v1/metadata/mnemonics?dataset=repo",
+      "https://data.financialresearch.gov/v1/series/full?mnemonic="
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless; nine dataset downloads cover everything."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.financialresearch.gov/legal-notices/",
+    "redistribution": "yes",
+    "notes": "OFR Legal Notices: no copyright may be claimed for works created by federal employees; OFR asks that you credit it. Third-party copyrighted material linked from the site needs the owner permission."
+  },
+  "size": {
+    "records_estimate": 939,
+    "bytes_estimate": 22314324,
+    "tokens_estimate": 8700000,
+    "kind": "tabular",
+    "method": "Full run measured directly: nine datasets = 22.3 MB of JSON holding 939 series; ./ofd test measured 2.56 bytes/token on it. unique_fraction lowered to 0.5: the four Hedge Fund Monitor datasets (fpf, tff, ficc, scoos) duplicate the separately catalogued ofr-hedge-fund-monitor.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "nyfed-markets-data",
+      "sec-nmfp-data-sets",
+      "sec-private-fund-statistics",
+      "ofr-hedge-fund-monitor"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OFR API documentation",
+      "url": "https://data.financialresearch.gov/v1/docs",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Official docs for series/dataset and metadata endpoints."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for OFR API clients; only thin wrappers around the documented REST endpoints.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes the first N of nine datasets (repo, tyld, fnyr, mmf, nypd, fpf, tff, ficc, scoos); the full run is nine requests plus nine metadata calls and 22 MB. The server gzips responses without Accept-Encoding, which the fetcher handles."
+  },
+  "edges": [
+    {
+      "to": "nyfed-markets-data",
+      "type": "derived_from",
+      "note": "NYPD/FNYR datasets are repackaged NY Fed series."
+    },
+    {
+      "to": "sec-nmfp-data-sets",
+      "type": "derived_from",
+      "via": "fund series",
+      "note": "MMF dataset aggregates Form N-MFP."
+    },
+    {
+      "to": "sec-private-fund-statistics",
+      "type": "derived_from",
+      "note": "Hedge Fund Monitor FPF dataset aggregates Form PF."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "note": "Adviser-level data behind hedge fund aggregates."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "TYLD dataset mirrors Treasury yields."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series",
+      "note": "Many OFR series also appear in FRED."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "note": "Treasury market activity."
+    },
+    {
+      "to": "ofr-hedge-fund-monitor",
+      "type": "part_of",
+      "note": "The fpf/tff/ficc/scoos datasets fetched here are the Hedge Fund Monitor."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OFR Financial Stress Index",
+      "url": "https://www.financialresearch.gov/financial-stress-index/",
+      "why": "Daily FSI composite and 33 inputs; CSV."
+    },
+    {
+      "name": "OFR Financial System Vulnerabilities Monitor",
+      "url": "https://www.financialresearch.gov/financial-vulnerabilities/",
+      "why": "Indicator series."
+    },
+    {
+      "name": "OFR US Money Market Fund Monitor",
+      "url": "https://www.financialresearch.gov/money-market-funds/",
+      "why": "Same data as the mmf dataset with N-MFP detail."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

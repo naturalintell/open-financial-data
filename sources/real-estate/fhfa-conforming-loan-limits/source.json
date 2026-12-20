@@ -1,0 +1,138 @@
+{
+  "id": "fhfa-conforming-loan-limits",
+  "name": "FHFA conforming loan limits by county (annual, 2009 to present)",
+  "vertical": "real-estate",
+  "publisher": "Federal Housing Finance Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.fhfa.gov/data/conforming-loan-limit",
+  "description": "The maximum conforming loan limit for one- to four-unit homes in every US county (about 3,230 rows per year), set each year by FHFA under HERA and used by Fannie Mae, Freddie Mac and FHA to define which mortgages the GSEs may buy. One row is a county in a limit year. High-cost area limits shift which loans are jumbo, so the series shapes mortgage spreads and origination mix.",
+  "data_types": [
+    "loan limits",
+    "reference table"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "CBSA number"
+  ],
+  "update_frequency": "annual (November)",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.fhfa.gov/data/conforming-loan-limit",
+      "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist<YEAR>_hera-based_final_flat.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One small flat file per year, linked on a single page; older years are workbooks only."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fhfa.gov/about/fhfa-policies",
+    "redistribution": "yes",
+    "notes": "FHFA publishes the limits as official public data. FHFA publishes no separate data licence; the site policies page lists Terms of Use. Federal government work, no copyright asserted on the figures."
+  },
+  "size": {
+    "records_estimate": 61000,
+    "bytes_estimate": 5304800,
+    "tokens_estimate": 2156422,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "One 2026 or 2027 CSV is 279 KB for about 3,230 counties; roughly 19 yearly files (2009 to 2027) x 279 KB; divided by 2.46 bytes per token from ./ofd test. Older files are xlsx and compress differently, so the figure is approximate.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FHFA conforming loan limit page",
+      "url": "https://www.fhfa.gov/data/conforming-loan-limit",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official flat files; the fetcher scrapes the page for year links."
+    }
+  ],
+  "prior_art_searched": "GitHub, FHFA site",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of newest year files (max 2). Full run downloads every linked year (about 19 files, ~5 MB). Pre-2022 years are xlsx or xls only; parse later."
+  },
+  "edges": [
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "county FIPS / CBSA",
+      "note": "The HPI drives the annual limit adjustment (limits change with the FHFA expanded-data HPI)."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "influences",
+      "via": "county FIPS",
+      "note": "Limits define which loans the GSEs may acquire; PUDB lists what they bought."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "influences",
+      "via": "county FIPS / loan size",
+      "note": "Conforming limit is the size cut-off for acquired loans."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "influences",
+      "via": "county FIPS / loan size",
+      "note": "Conforming limit is the size cut-off for acquired loans."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Loan amounts vs the county limit identify jumbo and conforming loans."
+    },
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "FHA limits are set as a percentage of the same conforming limit."
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "County names and centroids for the limit table."
+    },
+    {
+      "to": "fhfa-mirs-interest-rate-survey",
+      "type": "complements",
+      "via": "FIPS county",
+      "note": "Loan sizes against survey mortgage rates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FHFA Duty to Serve and Housing Goals data",
+      "url": "https://www.fhfa.gov/data/housing-goals",
+      "why": "Affordable housing goal performance by GSE and census tract."
+    },
+    {
+      "name": "HUD FHA loan limits (FHA mortgage limits by county)",
+      "url": "https://entp.hud.gov/idapp/html/hicostlook.cfm",
+      "why": "FHA-specific county limits tied to the conforming limit."
+    }
+  ]
+}

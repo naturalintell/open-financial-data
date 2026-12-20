@@ -1,0 +1,165 @@
+{
+  "id": "uk-psc-register",
+  "name": "UK People with Significant Control (PSC) snapshot",
+  "vertical": "entities-ownership",
+  "publisher": "Companies House (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://download.companieshouse.gov.uk/en_pscdata.html",
+  "description": "Full daily snapshot of the UK public beneficial-ownership register: for each company, every person or entity with significant control (individuals, corporate and legal-person PSCs, \"no PSC\" statements), their natures of control (share and voting bands, board appointment rights), notification and cessation dates, and for individuals name, birth month/year, nationality and service address. About 15 million statements; the largest openly licensed beneficial-ownership register in the world.",
+  "data_types": [
+    "beneficial ownership",
+    "control statements"
+  ],
+  "formats": [
+    "jsonl",
+    "zip"
+  ],
+  "identifiers": [
+    "company number",
+    "PSC id",
+    "corporate PSC registration number",
+    "natures of control"
+  ],
+  "update_frequency": "daily snapshot",
+  "coverage": {
+    "start": "2016-04-06",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; static zips (be reasonable: it is a 2.7 GB file or 33 parts of about 85 MB).",
+    "endpoints": [
+      "https://download.companieshouse.gov.uk/en_pscdata.html",
+      "https://download.companieshouse.gov.uk/persons-with-significant-control-snapshot-{yyyy-mm-dd}.zip",
+      "https://download.companieshouse.gov.uk/psc-snapshot-{yyyy-mm-dd}_{n}of{m}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zip files linked from one page; no key. Parts allow resumable download."
+  },
+  "license": {
+    "name": "No explicit licence stated (Companies House public register data; free, unsupported snapshot)",
+    "url": "https://www.data.gov.uk/dataset/people-with-significant-control-psc",
+    "redistribution": "unknown",
+    "notes": "The earlier claim of OGL v3 could not be verified: data.gov.uk lists licence as TBD, a Companies House disclosure-log entry says its free data products are not offered under OGL, and Open Ownership describes the register as licensed by statute. Companies House imposes no stated reuse rules on register information, but individuals' names, birth month/year and addresses are personal data under UK GDPR. Confirm in writing before redistributing."
+  },
+  "size": {
+    "records_estimate": 15800000,
+    "bytes_estimate": 15390488935,
+    "tokens_estimate": 4340000000,
+    "kind": "tabular",
+    "method": "Zip directories of all 33 parts read in full: 15,390,488,935 bytes uncompressed (parts 1-24 about 480 MB, parts 25-31 grow to 400-556 MB, part 32 is 173 MB and part 33 is 85 MB; the earlier estimate assumed 32 equal parts). Bytes per token 3.02 measured on 1,500-3,000 lines from each of parts 1, 9, 16/17, 25 and 2.8-2.9 on parts 32-33 (not just part 1), so about 5.1B raw tokens. About 15% is subtracted for the per-record etag hash and links wrapper, which carry no content, giving about 4.34B. Records about 15.8M (about 1 KB per line in parts 1-31, about 345 bytes per line in parts 32-33). Kind set to tabular: each line is a structured record (names, addresses, dates, control-band codes), not prose.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Companies House PSC data product (official)",
+      "url": "https://download.companieshouse.gov.uk/en_pscdata.html",
+      "license": "none stated (see licence note)",
+      "used": "yes",
+      "notes": "Official snapshot page; fetcher parses the listed part names."
+    },
+    {
+      "name": "Companies House PSC streaming API (official)",
+      "url": "https://developer-specs.company-information.service.gov.uk/streaming-api/reference",
+      "license": "none stated (see licence note)",
+      "used": "consulted",
+      "notes": "Needs a free API key; use to keep the snapshot current."
+    },
+    {
+      "name": "openownership/bods-uk-psc-pipeline",
+      "url": "https://github.com/openownership/bods-uk-psc-pipeline",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Converts PSC to BODS; output is the uk_version_0_4 dataset (see open-ownership-register)."
+    }
+  ],
+  "prior_art_searched": "Companies House download page and developer docs; GitHub search for PSC converters (openownership/bods-uk-psc-pipeline).",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = JSON lines read from part 1 through HTTP Range. Full run downloads 33 part zips (about 2.7 GB compressed, 15.5 GB unzipped); resumable per part. Take one snapshot a quarter for history; the snapshot has no deleted-record history."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Company register basic data."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Accounts of the controlled company."
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "complements",
+      "via": "company number",
+      "note": "Streaming API keeps the snapshot fresh."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "company number",
+      "note": "Open Ownership converts this register to BODS."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company number (RA000585)",
+      "note": "LEI records for UK companies carry the Companies House number."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "complements",
+      "via": "entity/officer name",
+      "note": "Offshore structures of PSC corporate controllers."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name",
+      "note": "Screening PSCs against sanctions lists."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Companies Act 2006 Part 21A and the PSC Regulations 2016 mandate the register."
+    },
+    {
+      "to": "uk-hmlr-ccod-ocod-title-ownership",
+      "type": "complements",
+      "via": "company number",
+      "note": "Corporate owners of UK property in the title data carry the Companies House number; PSC shows who controls them."
+    },
+    {
+      "to": "gleif-level2-relationships",
+      "type": "complements",
+      "via": "LEI / company number",
+      "note": "Accounting-consolidation parent links versus beneficial-ownership control."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK Overseas Entities Register (beneficial owners of overseas entities owning UK land)",
+      "url": "https://www.gov.uk/guidance/register-of-overseas-entities",
+      "why": "Companies House register of beneficial owners behind overseas companies that own UK property; downloadable via the API."
+    },
+    {
+      "name": "Companies House PSC streaming API",
+      "url": "https://developer-specs.company-information.service.gov.uk/streaming-api/reference/persons-with-significant-control",
+      "why": "Real-time events; needs a free key."
+    }
+  ]
+}

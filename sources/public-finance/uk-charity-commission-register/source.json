@@ -1,0 +1,147 @@
+{
+  "id": "uk-charity-commission-register",
+  "name": "Charity Commission for England and Wales: register of charities and annual returns (public extract)",
+  "vertical": "public-finance",
+  "publisher": "Charity Commission for England and Wales",
+  "jurisdiction": "GB",
+  "homepage": "https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download",
+  "description": "Weekly public extract of the register of about 170,000 registered and removed charities: register entries, per-year annual returns (Part A: financial period, employees, salary bands; Part B: income and expenditure by category, assets, liabilities), trustees, areas of operation, classifications, governing documents, policies, other names and event history. It is the recipient-side register for UK grant data (360Giving) and a very large source of charity finance.",
+  "data_types": [
+    "charity register",
+    "nonprofit annual returns",
+    "financial statements (summary)",
+    "trustees"
+  ],
+  "formats": [
+    "txt (tab-delimited)",
+    "zip"
+  ],
+  "identifiers": [
+    "registered charity number",
+    "organisation number",
+    "company number (linked)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1960",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; Azure blob files. The download page is readable with an honest User-Agent (HTTP 200 checked) and lists the blob URLs, which the fetcher reads each run.",
+    "endpoints": [
+      "https://ccewuksprdoneregsadata1.blob.core.windows.net/data/txt/publicextract.<table>.zip (a data/json/ twin exists with the same tables)",
+      "https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "13 keyless zips, 186 MB compressed in total (tab-delimited TXT edition, 1.30 GB uncompressed). The fetcher reads the blob links from the download page and falls back to the known names."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "The register site states 'All content is available under the Open Government Licence v3.0, except where otherwise stated' (checked on the download page, 2026-12). Contains trustee names and charity contact details."
+  },
+  "size": {
+    "records_estimate": 8500000,
+    "bytes_estimate": 1301721074,
+    "tokens_estimate": 424000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The TXT edition is used because it carries the same rows as the JSON in 30% of the bytes (the JSON, 4.26 GB, repeats every key and null; using it would have inflated tokens 3x). Uncompressed member sizes read from the 13 TXT zip central directories sum to 1,301,721,074 bytes (annual_return_history 232 MB, parta 174 MB, governing_document 177 MB, charity 162 MB, classification 144 MB ...); 3.07 bytes per token measured by ./ofd test on 6.3 MB across six tables = 424M tokens. Row count extrapolated from rows per MB in the six sampled tables (6.1M) plus a rough 2.4M for the other seven.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Charity Commission register extract page (official)",
+      "url": "https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Blob URL pattern read from the page."
+    },
+    {
+      "name": "Charity Commission register download page: field descriptions and data dictionary links",
+      "url": "https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Field definitions."
+    },
+    {
+      "name": "drkane/charity-lookups",
+      "url": "https://github.com/drkane/charity-lookups",
+      "license": "ODbL-1.0",
+      "used": "consulted",
+      "notes": "Notes and lookups for UK charity data; the former drkane/charity-commission-extract repo no longer exists (404)."
+    }
+  ],
+  "prior_art_searched": "GitHub (charity commission extract), the Commission's site.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of tables (financial return Part B first), first 1 MB of each TXT member read via Range and cut at a CRLF row boundary. Full run downloads all 13 TXT zips (186 MB), skipping existing ones. Weekly refresh replaces the files. Tab-delimited, CRLF row ends, long text fields may contain bare newlines."
+  },
+  "edges": [
+    {
+      "to": "360giving-grants-uk",
+      "type": "joins_on",
+      "via": "registered charity number",
+      "note": "360Giving grant records carry the recipient charity number."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Charitable companies are registered at Companies House."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "complements",
+      "via": "company number",
+      "note": "Full accounts for charitable companies."
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "via": "supplier name / charity number",
+      "note": "Charities that win public contracts."
+    },
+    {
+      "to": "acnc-charity-register",
+      "type": "complements",
+      "via": "concept",
+      "note": "Australian equivalent."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "complements",
+      "via": "concept",
+      "note": "US equivalent annual returns."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OSCR Scottish Charity Register",
+      "url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-register-download/",
+      "why": "Scottish register; the URL in the earlier lead returned 404, find the current download page."
+    },
+    {
+      "name": "Charity Commission published accounts PDFs",
+      "url": "https://register-of-charities.charitycommission.gov.uk/charity-search",
+      "why": "Per-charity accounts and trustee reports; per-entity crawl."
+    },
+    {
+      "name": "Charity Commission Northern Ireland register",
+      "url": "https://www.charitycommissionni.org.uk/charity-search/",
+      "why": "NI register open data."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "turkey-kap-disclosures",
+  "name": "Turkey KAP (Public Disclosure Platform): issuer disclosures, financial statements and notifications",
+  "vertical": "company-filings",
+  "publisher": "Merkezi Kayit Kurulusu (MKK) for Borsa Istanbul issuers",
+  "jurisdiction": "TR",
+  "homepage": "https://www.kap.org.tr/en/",
+  "description": "KAP is the official platform where every Borsa Istanbul issuer, fund, intermediary and bank discloses material events (ozel durum aciklamalari), financial statements with XBRL, general-assembly notices, insider transactions, ownership changes and sustainability reports, in Turkish with partial English. The Turkish counterpart of SEC EDGAR 8-K and 10-K streams.",
+  "data_types": [
+    "issuer disclosures",
+    "financial statements",
+    "material events"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "xbrl"
+  ],
+  "identifiers": [
+    "KAP member oid",
+    "BIST ticker",
+    "disclosure index",
+    "MKK/ISIN"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; the fetcher keeps the shared 0.2 s per-host throttle (about 5 pages a second)",
+    "endpoints": [
+      "https://www.kap.org.tr/en/Bildirim/{index}  (server-rendered disclosure page; index sequential, about 84,000 to about 1.72M)",
+      "https://www.kap.org.tr/en/bist-sirketler  (company list)",
+      "https://www.kap.org.tr/tr/api/disclosure/list/main (POST, internal, rejects the bodies tried; not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "No API, but each disclosure has a keyless server-rendered page /en/Bildirim/<index>. The crawl is very large: about 1.65 million pages of 100-260 KB each (about 240 GB of HTML, about 40 GB gzip) at 5 pages a second is roughly 4 days, and KAP's tolerance for it is unknown. The terms of use could not be retrieved (robots.txt returns a 500 error page, no terms page found), so check them or ask MKK for a licence first. Attachments (PDF/Excel) are separate downloads, not fetched."
+  },
+  "license": {
+    "name": "KAP / MKK terms (not retrievable)",
+    "url": "https://www.kap.org.tr/en/",
+    "redistribution": "unknown",
+    "notes": "Disclosures are public by Turkish capital-markets law but MKK operates the platform; robots.txt answers a 500 error page and no terms page could be found (guessed paths return 404). Treat redistribution as unconfirmed."
+  },
+  "size": {
+    "records_estimate": 1650000,
+    "bytes_estimate": 4200000000,
+    "tokens_estimate": 1150000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Probed ids: 404 below about 84,000 and at 4 of 60 random ids in 1-1.72M, newest live id between 1.70M and 1.75M, so about 1.65M live pages. 56 random pages: HTML 146 KB mean, visible disclosure text after the site chrome 2,418 characters mean (median 2,496; bilingual Turkish/English XBRL labels included) = about 4.0 GB of text; at about 3.3 characters per token (Turkish with English duplicates) about 1.2B tokens; 1.15B used. Attachments (PDF, Excel) excluded. Raw HTML would be about 240 GB, about 40 GB gzip. Earlier draft assumed 3B tokens from 4 KB per page without measuring.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "kap-scraper / pykap community projects",
+      "url": "https://github.com/search?q=kap.org.tr",
+      "license": "various",
+      "used": "no",
+      "notes": "Hobby scrapers that call the internal POST API; they break on site changes and were not verified. The per-disclosure page route used here is independent of them."
+    }
+  ],
+  "prior_art_searched": "GitHub search for kap.org.tr, KAP site.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit=N takes N consecutive disclosures from index 1,500,000. Full run walks every 1,000-id shard from 84,000 up to the end of the id space, storing the raw page HTML gzip-compressed in shard_<n>.jsonl.gz (about 40 GB), resumable per shard; 1.65M requests at 0.2 s throttle is about 4 days single-threaded. Parse text and XBRL tables in the corpus stage. Check KAP's terms or ask MKK before running it in full."
+  },
+  "edges": [
+    {
+      "to": "turkey-tcmb-evds",
+      "type": "complements",
+      "via": "date, currency, rates",
+      "note": "Macro and rate series behind issuers' finance-cost disclosures."
+    },
+    {
+      "to": "turkey-tcmb-exchange-rates",
+      "type": "complements",
+      "via": "date, currency",
+      "note": "Lira rate bulletins against FX-loss disclosures."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "issuer disclosure",
+      "note": "US counterpart disclosure archive."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "issuer disclosure",
+      "note": "Emerging-market peer disclosure stream."
+    },
+    {
+      "to": "canada-sedar-plus",
+      "type": "complements",
+      "via": "issuer disclosure",
+      "note": "Canadian counterpart."
+    },
+    {
+      "to": "israel-isa-magna",
+      "type": "complements",
+      "via": "issuer disclosure",
+      "note": "Israeli peer: securities-regulator and exchange issuer reports."
+    },
+    {
+      "to": "south-africa-jse-sens",
+      "type": "complements",
+      "via": "issuer disclosure",
+      "note": "South African peer: JSE SENS announcements."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Borsa Istanbul market data and daily bulletins",
+      "url": "https://www.borsaistanbul.com/en/data/data/equity-market-data",
+      "why": "Prices and volumes for Turkish equities; mostly paid."
+    },
+    {
+      "name": "CMB (SPK) bulletins and enforcement decisions",
+      "url": "https://www.spk.gov.tr/en",
+      "why": "Capital Markets Board weekly bulletins incl. penalties; PDF."
+    },
+    {
+      "name": "MKK public data (mkk.com.tr)",
+      "url": "https://www.mkk.com.tr/en",
+      "why": "Central depository statistics on ownership and investors."
+    }
+  ]
+}

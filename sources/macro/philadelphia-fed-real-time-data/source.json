@@ -1,0 +1,182 @@
+{
+  "id": "philadelphia-fed-real-time-data",
+  "name": "Philadelphia Fed Real-Time Data Research (RTDSM, Survey of Professional Forecasters, Livingston Survey, ADS)",
+  "vertical": "macro",
+  "publisher": "Federal Reserve Bank of Philadelphia",
+  "jurisdiction": "US",
+  "homepage": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research",
+  "description": "Vintage-by-vintage snapshots of US macro series (Real-Time Data Set for Macroeconomists, about 60 workbooks back to 1965), the Survey of Professional Forecasters since 1968 (mean, median, dispersion, individual forecasts and quarterly survey PDFs), the Livingston Survey since 1946, the Aruoba-Diebold-Scotti business conditions index with all daily vintages, GDPplus and ATSIX vintages. One record is a variable, vintage date and observation date value, or a forecaster's projection. It is the standard source for what forecasters and statisticians believed at each date.",
+  "data_types": [
+    "time series",
+    "vintages",
+    "survey forecasts",
+    "documents"
+  ],
+  "formats": [
+    "xlsx",
+    "xls",
+    "pdf",
+    "txt",
+    "zip"
+  ],
+  "identifiers": [
+    "RTDSM variable name (e.g. ROUTPUT)",
+    "SPF forecaster ID",
+    "vintage date",
+    "survey quarter"
+  ],
+  "update_frequency": "quarterly (SPF, RTDSM); ADS daily",
+  "coverage": {
+    "start": "1946",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/",
+      "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/{var}MvQd.xlsx",
+      "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/historical-data/meanLevel.xlsx",
+      "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/ads/ADS_All_Vintages-zip.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static xlsx and PDF files, but link discovery means scraping several pages, and missing files return HTTP 200 with HTML, so each probe checks the content type. The ADS all-vintages workbook is 172 MB."
+  },
+  "license": {
+    "name": "Federal Reserve Bank of Philadelphia Online Terms of Use",
+    "url": "https://www.philadelphiafed.org/about-us/privacy-notice",
+    "redistribution": "conditional",
+    "notes": "Terms state website content 'may be used for informational, educational, and research purposes only' and that some content may be copyrighted, with permission needed from the owner. No attribution-only grant; commercial redistribution is not clearly permitted. Treat as research-use only until cleared with the Bank. The previous licence URL returned 404."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 2500000000,
+    "tokens_estimate": 250000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "alfred"
+    ],
+    "method": "Assumed from measured parts. RTDSM: routputMvQd.xlsx holds 235,200 numeric cells (sheet XML 9.8 MB); about 31 quarterly and 29 monthly workbooks at 235k to 500k cells x about 6 tokens = about 80M tokens. ADS_All_Vintages is one 207 MB xlsx (172 MB compressed, read from the zip directory), taken as about 25M cells x 6 = 150M tokens, vintages being highly repetitive. SPF/Livingston workbooks and about 146 SPF PDFs (about 100 KB each, 8k tokens) add about 15M. xlsx cells are not measurable by ./ofd test. Re-check: probing finds 298 files (120 RTDSM workbooks 46 MB, 146 SPF PDFs, 172 MB ADS zip, SPFmicrodata 25 MB), about 349 MB total; measured about 0.3 numeric cells per compressed byte on sampled RTDSM workbooks, giving about 14M cells (about 85M tokens) for RTDSM; ADS is an assumption.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Philadelphia Fed data file pages",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research",
+      "license": "site terms",
+      "used": "yes",
+      "notes": "The pages link every workbook; fetcher scrapes the hrefs and probes the RTDSM name pattern."
+    },
+    {
+      "name": "ALFRED (St. Louis Fed)",
+      "url": "https://alfred.stlouisfed.org/",
+      "license": "public data",
+      "used": "consulted",
+      "notes": "Alternative vintage store through the FRED API, see alfred."
+    },
+    {
+      "name": "GitHub: spf-data / real-time-data scrapers",
+      "url": "https://github.com/search?q=philadelphiafed+survey+of+professional+forecasters&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Several small loaders for the xlsx files exist (parsing, not discovery); none maintained as a fetcher."
+    }
+  ],
+  "prior_art_searched": "Philadelphia Fed pages, GitHub code search for SPF and RTDSM loaders, PyPI",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = number of files (page-linked first, probed RTDSM and SPF PDF names after). Sample mode skips files over 20 MB. Full run: about 300 files (298 found on a later check), about 350 MB (172 MB of it the ADS workbook), several hundred small probe requests for RTDSM and SPF names (0.2 s apart). Output is xlsx/pdf; parsing xlsx needs a later stage (zip + XML, no pip needed)."
+  },
+  "edges": [
+    {
+      "to": "alfred",
+      "type": "complements",
+      "via": "data vintages",
+      "note": "ALFRED stores vintages for FRED series; RTDSM is the curated academic version."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series names",
+      "note": "RTDSM variables correspond to FRED series (GDP, PCE, CPI, employment)."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "GDP, PCE",
+      "note": "Real-time sets store historical NIPA vintages that BEA flat files overwrite."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "via": "economic projections",
+      "note": "Compare SPF forecasts with CBO economic projections."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "forecast inputs",
+      "note": "SPF and Livingston expectations feed Fed policy discussion; FOMC SEP is the official counterpart."
+    },
+    {
+      "to": "nyfed-survey-of-consumer-expectations",
+      "type": "complements",
+      "via": "expectations",
+      "note": "Household vs professional expectations."
+    },
+    {
+      "to": "umich-surveys-of-consumers",
+      "type": "complements",
+      "via": "inflation expectations",
+      "note": "Household expectations series."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "interest rates",
+      "note": "SPF T-bill and bond forecasts vs H.15 actuals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Philadelphia Fed Business Outlook Survey, Nonmanufacturing survey and regional surveys",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey",
+      "why": "Monthly regional diffusion indexes with historical files."
+    },
+    {
+      "name": "Philadelphia Fed Livingston Survey data (full xlsx)",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/livingston-survey",
+      "why": "Longest running US forecast survey; data workbooks may need page-specific links."
+    },
+    {
+      "name": "SPF individual forecaster microdata (SPFmicrodata.xlsx)",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/individual-forecasts",
+      "why": "Individual projections by forecaster ID; over the sample size cap."
+    },
+    {
+      "name": "Atlanta Fed GDPNow and Wage Growth Tracker",
+      "url": "https://www.atlantafed.org/cqer/research/gdpnow",
+      "why": "Nowcast history files."
+    },
+    {
+      "name": "Richmond, Kansas City, Dallas and NY Fed regional business surveys",
+      "url": "https://www.richmondfed.org/research/data_analysis/surveys",
+      "why": "Monthly regional survey series with historical downloads."
+    },
+    {
+      "name": "Chicago Fed National Activity Index and Midwest Economy Index",
+      "url": "https://www.chicagofed.org/research/data/cfnai/current-data",
+      "why": "Composite activity indexes."
+    }
+  ]
+}

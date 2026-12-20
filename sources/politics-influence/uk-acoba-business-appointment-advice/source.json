@@ -1,0 +1,151 @@
+{
+  "id": "uk-acoba-business-appointment-advice",
+  "name": "UK ACOBA advice on former ministers' and senior officials' business appointments (revolving door)",
+  "vertical": "politics-influence",
+  "publisher": "Advisory Committee on Business Appointments (via GOV.UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/organisations/advisory-committee-on-business-appointments",
+  "description": "About 710 GOV.UK pages recording ACOBA's advice when former ministers, civil servants and special advisers take jobs outside government: the person, the role they left, the new employer (banks, asset managers, consultancies, lobbying firms), the conditions imposed (lobbying bans, no use of privileged information) and links to the advice letters. The UK's public record of the move from regulating to being employed by finance.",
+  "data_types": [
+    "revolving-door advice",
+    "people",
+    "employers"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "GOV.UK base path",
+    "GOV.UK content id",
+    "person and employer names"
+  ],
+  "update_frequency": "as advice is published (weekly)",
+  "coverage": {
+    "start": "2012",
+    "end": "2025-10 (ACOBA closed; the committee's closure notice is on the site)"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK APIs are open; the helper's default throttling is enough.",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?filter_organisations=advisory-committee-on-business-appointments&count=100&start=N",
+      "https://www.gov.uk/api/content/{base_path}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless listing API plus one content request per page (about 720 requests); advice letters themselves are PDFs linked from the pages and are not downloaded."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "GOV.UK content is published under the OGL with attribution."
+  },
+  "size": {
+    "records_estimate": 713,
+    "bytes_estimate": 6000000,
+    "tokens_estimate": 1700000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The search API reports total=713 for the organisation; a 25-page sample averages 8.4 kB of JSON per page (body HTML ~3.9 kB) => ~6 MB; measured 3.53 bytes/token => ~1.7M tokens. PDF advice letters are not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "robmckinnon/acoba",
+      "url": "https://github.com/robmckinnon/acoba",
+      "license": "not stated",
+      "used": "no",
+      "notes": "2010 scraper of the old ACOBA site; obsolete."
+    },
+    {
+      "name": "GOV.UK Search API and Content API docs",
+      "url": "https://docs.publishing.service.gov.uk/repos/rummager/using-the-search-api.html",
+      "license": "OGL",
+      "used": "yes",
+      "notes": "Filtering by organisation and the content API path scheme."
+    }
+  ],
+  "prior_art_searched": "GOV.UK API docs, GitHub (ACOBA)",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit = newest pages with full bodies. Full run lists all 713 results (8 requests of 100) then fetches each content record; resumable by link. Organisation and index pages without a content record are skipped on 404."
+  },
+  "edges": [
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "complements",
+      "via": "person name",
+      "note": "Ministers' declared interests before and after office"
+    },
+    {
+      "to": "uk-electoral-commission-donations",
+      "type": "complements",
+      "via": "person / employer name",
+      "note": "Employers who also donate to parties"
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "joins_on",
+      "via": "employer name -> company number / officer name",
+      "note": "Former officials appearing as company officers"
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "via": "employer name",
+      "note": "Which new employers are FCA-regulated firms"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "person name",
+      "note": "PEP status of ministers and senior officials"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "minister name",
+      "note": "What the minister said and legislated before leaving"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "person name",
+      "note": "US revolving-door counterpart (lobbyists who were officials)"
+    },
+    {
+      "to": "opensecrets-bulk-data",
+      "type": "complements",
+      "via": "person name / employer",
+      "note": "US revolving-door counterpart"
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK Register of Consultant Lobbyists (ORCL)",
+      "url": "https://registrarofconsultantlobbyists.org.uk/",
+      "why": "Quarterly returns of consultant lobbyists and their clients; web search only."
+    },
+    {
+      "name": "UK ministerial gifts, hospitality, travel and meetings transparency releases",
+      "url": "https://www.gov.uk/government/collections/ministers-transparency-publications",
+      "why": "Quarterly CSVs naming who ministers met; join to firms and lobbyists."
+    },
+    {
+      "name": "UK Insolvency Service disqualified directors and director disqualification orders",
+      "url": "https://www.gov.uk/government/collections/insolvency-service-disqualification-orders",
+      "why": "People barred from being company directors; bulk via Companies House API (key needed)."
+    }
+  ]
+}

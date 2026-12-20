@@ -1,0 +1,174 @@
+{
+  "id": "insee-bdm",
+  "name": "INSEE BDM: Banque de Donnees Macroeconomiques (SDMX)",
+  "vertical": "macro",
+  "publisher": "Institut national de la statistique et des etudes economiques (INSEE)",
+  "jurisdiction": "FR",
+  "homepage": "https://www.insee.fr/en/statistiques/series",
+  "description": "About 187,000 French macro time series in 244 dataflows: consumer and producer prices, national accounts by sector, unemployment, business climate, industrial production, construction, trade, wages, balance of payments. One record is a dated observation of a series identified by an IDBANK.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "labour"
+  ],
+  "formats": [
+    "sdmx-xml"
+  ],
+  "identifiers": [
+    "IDBANK",
+    "INSEE series key",
+    "NAF/NACE",
+    "department code"
+  ],
+  "update_frequency": "continuous (monthly/quarterly releases)",
+  "coverage": {
+    "start": "1949",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "about 30 requests per minute per IP (documented); responses cut at a size threshold with HTTP 413",
+    "endpoints": [
+      "https://bdm.insee.fr/series/sdmx/dataflow",
+      "https://bdm.insee.fr/series/sdmx/data/{flow}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX; big flows return 413 with a list of sub-queries which the fetcher follows, giving thousands of requests."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+    "url": "https://www.insee.fr/en/information/2409130",
+    "redistribution": "yes",
+    "notes": "Open Licence 2.0 (Etalab) by default for insee.fr public information; the BNSP digital library has separate terms."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 946372239,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "dbnomics",
+      "eurostat"
+    ],
+    "method": "Dataflow catalogue annotations total 187,177 distinct series (SERIES_BDM superset, skipped; flows overlap a little between CNA 2010/2014). Assumed ~150 observations x ~105 bytes of SDMX-XML per series = ~3 GB; 3.17 bytes/token from ./ofd test sample.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "pynsee",
+      "url": "https://github.com/InseeFrLab/pynsee",
+      "license": "MIT",
+      "used": "no",
+      "notes": "GPL, so not adapted; confirms the BDM SDMX endpoints."
+    },
+    {
+      "name": "INSEE BDM SDMX docs",
+      "url": "https://www.insee.fr/en/information/2868055",
+      "license": "Etalab 2.0",
+      "used": "yes",
+      "notes": "Query syntax."
+    }
+  ],
+  "prior_art_searched": "GitHub (pynsee, insee bdm), INSEE API pages.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of dataflows (default 6), priority list first, last 2 observations per series. FULL RUN: One request per dataflow; when HTTP 413 appears the response lists narrower queries (e.g. /data/IPC-2015/A..SO...) which the fetcher recurses into. About 3 GB of XML. SERIES_BDM (all series) is deliberately skipped as a superset."
+  },
+  "edges": [
+    {
+      "to": "france-insee-sirene",
+      "type": "complements",
+      "via": "NAF industry code",
+      "note": "Business register vs sector aggregates."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "complements",
+      "via": "NAF industry code",
+      "note": "Company accounts vs sector aggregates."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Harmonised French series."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "period",
+      "note": "Euro-area aggregates including France."
+    },
+    {
+      "to": "banque-de-france-webstat",
+      "type": "complements",
+      "via": "period",
+      "note": "Central bank monetary and credit series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids / SDMX",
+      "note": "DBnomics mirrors a subset of national series; the national office is the primary source."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "istat-sdmx",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "ine-spain-tempus",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "destatis-genesis",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "bundesbank-time-series",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    }
+  ],
+  "leads": [
+    {
+      "name": "INSEE Melodi / BDM local data",
+      "url": "https://www.insee.fr/en/information/7655475",
+      "why": "Local-level datasets via the new Melodi API."
+    },
+    {
+      "name": "INSEE downloadable files (fichier detail)",
+      "url": "https://www.insee.fr/en/statistiques",
+      "why": "Bulk census and survey files."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "uspto-patent-litigation-docket",
+  "name": "USPTO Patent Litigation Docket Reports Data (PTLITIG)",
+  "vertical": "venture-innovation",
+  "publisher": "US Patent and Trademark Office, Office of the Chief Economist",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/ptlitig",
+  "description": "Research dataset of patent infringement cases filed in US district courts 1963-2016 (about 74,000 cases): court, filing date, parties (plaintiff and defendant names) and patents asserted. It connects patent assertion entities and operating companies to the patents they litigate and thereby to defendant firms' risk disclosures and stock reactions.",
+  "data_types": [
+    "litigation cases",
+    "parties",
+    "asserted patents"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "case number",
+    "court",
+    "plaintiff / defendant name",
+    "US patent number"
+  ],
+  "update_frequency": "irregular",
+  "coverage": {
+    "start": "1963",
+    "end": "2016"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "ODP bulk API with X-API-KEY; keys require a USPTO.gov account verified via ID.me.",
+    "endpoints": [
+      "https://api.uspto.gov/api/v1/datasets/products/PTLITIG",
+      "https://data.uspto.gov/bulkdata/datasets/ptlitig"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Needs an ID.me verified USPTO.gov API key. Small static research release."
+  },
+  "license": {
+    "name": "Creative Commons public domain mark (USPTO bulk data)",
+    "url": "https://data.uspto.gov/bulkdata/datasets",
+    "redistribution": "yes",
+    "notes": "USPTO bulk data are US Government works; the data.gov catalogue entry lists a public domain mark."
+  },
+  "size": {
+    "records_estimate": 74000,
+    "bytes_estimate": 60000000,
+    "tokens_estimate": 20000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "courtlistener"
+    ],
+    "method": "Not measured (no key). The USPTO release describes about 74k cases; assume cases, parties and patents tables of ~60 MB at 3 bytes/token = 20M tokens. Docket facts also exist in CourtListener/RECAP, so 0.5 counted unique.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://data.uspto.gov and choose Sign in, then create a USPTO.gov account at https://account.uspto.gov if you do not have one (email activation code valid 48 hours, and mandatory multi-factor authentication such as Okta Verify).",
+      "In the USPTO.gov account settings open the Open Data Portal section and fill the four required profile fields (Job Title, Organization Name, Organization Type, Intended Use). API keys of accounts missing them were deactivated on 2026-10-08.",
+      "Create or reuse an ID.me account and verify your identity there (government-issued ID; people outside the US verify on a video call), then in the USPTO.gov dashboard choose Verify USPTO account with ID.me. This is a one-time link.",
+      "Open https://data.uspto.gov/apikey (Manage API Key), click the button to request API key access, and copy the key. If it shows Activate API Key, click that.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line USPTO_API_KEY=<your key>.",
+      "Run ./ofd test <this source id>. The key is sent only to api.uspto.gov in the X-API-KEY header. Keys expire if unused for a year."
+    ],
+    "env": [
+      "USPTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Marco, Tesfayesus, Toole: Patent Litigation Data from US District Court Electronic Records (1963-2015)",
+      "url": "https://www.uspto.gov/ip-policy/economic-research/research-datasets/patent-litigation-docket-reports-data",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Paper and documentation of the dataset."
+    }
+  ],
+  "prior_art_searched": "USPTO economic research datasets page, GitHub.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "Untested: no API key. Downloads every file of the product."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "case number / court",
+      "note": "Dockets and opinions for the same cases."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "docket number",
+      "note": "FJC civil cases include patent suits."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Claims of the asserted patents."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Assignees of asserted patents."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "US patent number / party name",
+      "note": "Transfers to assertion entities."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "defendant / plaintiff name",
+      "note": "Legal-proceedings disclosures by the named firms."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PTAB trial and appeal decisions",
+      "url": "https://developer.uspto.gov/ptab-web/",
+      "why": "IPR challenges to asserted patents."
+    },
+    {
+      "name": "USPTO research page with direct per-table links (cases, names, patents, attorneys, documents, pacer_cases; csv and dta, releases 2015, 2016, 2020)",
+      "url": "https://www.uspto.gov/ip-policy/economic-research/research-datasets/patent-litigation-docket-reports-data",
+      "why": "Lists data.uspto.gov/ui/datasets/products/files/PTLITIG/<year>/<table>.csv.zip links. Tested without a key: they return the portal HTML shell and api.uspto.gov answers 401, so a key is still needed. The 2020 release is newer than the 1963-2016 coverage stated here."
+    }
+  ]
+}

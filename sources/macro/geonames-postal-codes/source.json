@@ -1,0 +1,161 @@
+{
+  "id": "geonames-postal-codes",
+  "name": "GeoNames postal code database (about 120 countries, with lat/lng and admin codes)",
+  "vertical": "macro",
+  "publisher": "GeoNames",
+  "jurisdiction": "Global",
+  "homepage": "https://www.geonames.org/postal-codes/",
+  "description": "Tab-delimited list of postal codes for about 120 countries giving place name, up to three levels of administrative names and codes (for GB the ONS/GSS code of the local authority, for the US the state and county FIPS), latitude and longitude and a positional accuracy flag. It is the cheapest worldwide postcode-to-place lookup, used to attach coordinates and administrative areas to addresses in registries, filings and loan data.",
+  "data_types": [
+    "postal code gazetteer",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "zip of tab-delimited txt"
+  ],
+  "identifiers": [
+    "postal code",
+    "ISO country code",
+    "admin1/admin2/admin3 code (FIPS, ONS GSS, NUTS-like)",
+    "latitude/longitude"
+  ],
+  "update_frequency": "weekly to monthly",
+  "coverage": {
+    "start": "present snapshot",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files, one download is enough",
+    "endpoints": [
+      "https://download.geonames.org/export/zip/allCountries.zip",
+      "https://download.geonames.org/export/zip/GB_full.csv.zip",
+      "https://download.geonames.org/export/zip/CA_full.csv.zip",
+      "https://download.geonames.org/export/zip/NL_full.csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four static zips, 45 MB compressed, 411 MB unzipped."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "conditional",
+    "notes": "Attribution required (link to geonames.org). The GB file contains Royal Mail data with its own copyright notice ('as is', Royal Mail copyright and database right) so GB_full redistribution should be checked before republishing."
+  },
+  "size": {
+    "records_estimate": 4800000,
+    "bytes_estimate": 410963094,
+    "tokens_estimate": 120500000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.55,
+    "overlaps_with": [
+      "uk-ons-postcode-directory"
+    ],
+    "method": "Member sizes read from the zip central directories by Range request: allCountries 144,440,066 + GB_full 177,717,412 + CA_full 51,618,937 + NL_full 37,186,680 = 410,963,094 bytes, divided by 3.41 bytes/token measured by ./ofd test. allCountries already contains truncated GB, CA and NL codes, so the full files supersede part of it; unique_fraction 0.9 allows for GB postcodes also being in the ONS directory. Re-check: unique_fraction 0.55 (was 0.9): GB_full (177.7 MB of 411 MB) restates the UK postcodes that uk-ons-postcode-directory holds in full with the same coordinates, and the GB rows of allCountries repeat their outward parts.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GeoNames postal code readme",
+      "url": "https://download.geonames.org/export/zip/readme.txt",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Field layout and country caveats."
+    },
+    {
+      "name": "pgeocode (PyPI)",
+      "url": "https://github.com/symerio/pgeocode",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Downloads the same per-country GeoNames zips; confirmed URL pattern."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "No limit: downloads four zips (45 MB) and unzips them; resumable. Also available per country (<ISO>.zip). The main GeoNames gazetteer (download.geonames.org/export/dump/allCountries.zip, 423 MB) is a separate lead."
+  },
+  "edges": [
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "complements",
+      "via": "UK postcode / ONS GSS code",
+      "note": "GB_full carries the local authority GSS code; ONSPD adds LSOA, ward, constituency, region and NUTS."
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "ZIP / ZCTA5",
+      "note": "US ZIP centroids; Census ZCTAs approximate ZIP areas."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Registered office postcode of every UK company to coordinates and local authority."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Property sale postcode to coordinates."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "postal code + country",
+      "note": "LEI headquarter and legal addresses carry postal codes."
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "complements",
+      "via": "postal code to NUTS",
+      "note": "Country postal codes to NUTS regions with the TERCET correspondence tables."
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "USPS ZIP to tract, county and CBSA crosswalk."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "joins_on",
+      "via": "ZIP code",
+      "note": "IRS ZIP statistics to coordinates and county."
+    },
+    {
+      "to": "geonames-gazetteer",
+      "type": "complements",
+      "via": "country / admin code / latitude-longitude",
+      "note": "Same publisher: place names; this source: postal codes"
+    }
+  ],
+  "leads": [
+    {
+      "name": "GeoNames main gazetteer (allCountries.zip, 13M features)",
+      "url": "https://download.geonames.org/export/dump/",
+      "why": "Place names, admin hierarchy, populations and alternate names worldwide; 423 MB zip."
+    },
+    {
+      "name": "Royal Mail PAF",
+      "url": "https://www.poweredbypaf.com/",
+      "why": "Authoritative UK address file; paid licence."
+    },
+    {
+      "name": "OpenAddresses",
+      "url": "https://openaddresses.io/",
+      "why": "Open address points worldwide."
+    }
+  ]
+}

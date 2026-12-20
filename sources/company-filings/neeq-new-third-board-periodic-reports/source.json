@@ -1,0 +1,144 @@
+{
+  "id": "neeq-new-third-board-periodic-reports",
+  "name": "NEEQ (New Third Board) periodic reports: annual, half-year and quarterly reports of every quoted company, 2013-present (Chinese PDF)",
+  "vertical": "company-filings",
+  "publisher": "National Equities Exchange and Quotations Co. (NEEQ, 全国中小企业股份转让系统)",
+  "jurisdiction": "CN",
+  "homepage": "https://www.neeq.com.cn/disclosure/announcement.html",
+  "description": "The disclosure site of the New Third Board, China's over-the-counter market for small and medium companies (about 10,000 quoted companies at the 2018 peak). It holds each company's annual report, annual report summary, half-year and quarterly reports as PDF with a JSON index. Not on CNINFO, so not in china-cninfo-announcements; the whole board is absent from the directory otherwise.",
+  "data_types": [
+    "annual reports",
+    "half-year reports",
+    "quarterly reports",
+    "document index"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "NEEQ company code (companyCd, 6 digits)",
+    "disclosureCode"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented. Index returns a fixed 20 rows per page; the fetcher uses the shared per-host throttle (about 1 request a second). Static PDFs need a Referer from www.neeq.com.cn.",
+    "endpoints": [
+      "POST https://www.neeq.com.cn/disclosureInfoController/infoResult.do (page, isNewThree=1, startTime, endTime, disclosureType=1, keyword, sortfield=xxfcbj, sorttype=desc)",
+      "GET https://www.neeq.com.cn/disclosure/YYYY/YYYY-MM-DD/<id>.pdf (Referer required)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index is a keyless JSON form post, but the full set is 263,589 periodic-report PDFs (about 1.5 MB each, roughly 400 GB), about 13,200 index pages at 20 rows, windows must be single days (longer windows are silently truncated), PDFs need a Referer and the WAF rejects the stock python-urllib User-Agent. Text then needs pdftotext. A crawl of a few hundred thousand files, not millions; rated 3, so it does not count toward the easy headline."
+  },
+  "license": {
+    "name": "NEEQ website terms (not stated for reuse)",
+    "url": "https://www.neeq.com.cn/",
+    "redistribution": "unknown",
+    "notes": "Public statutory disclosures; no robots.txt (the path returns 403) and no API terms found. Keep to the throttled rate and do not bypass the Referer rule beyond sending the site's own page as Referer."
+  },
+  "size": {
+    "records_estimate": 263589,
+    "bytes_estimate": 11300000000,
+    "tokens_estimate": 7500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: month-by-month totalElements for disclosureType=1 (定期报告) from 2013-01 to 2025-12 = 263,589 documents (2015 8.8k, 2016 23.6k, 2017 34.7k, 2018 34.2k, 2019 29.0k, 2020 27.2k, 2021 23.4k, 2022 22.5k, 2023 20.5k, 2024 18.2k, 2025 17.7k). Mean measured with pdftotext on 24 PDFs drawn at random from 14 filing days 2015-2025 (annual reports 63k-104k characters, summaries 3k-9k, half-year 49k-71k): 43k characters per document, so 11.3B characters. Tokens at 1.4 characters per token = about 8B; stated 7.5B because 2024 spot checks of larger issuers ran 160k-320k characters while sampled mean documents were shorter, and a quarter of the documents are short summaries. Scanned PDFs yield almost nothing (one half-year report returned 6 characters), not separately measured. Ad hoc notices (disclosureType=0, about 2M more, 1-4k characters each) are not counted. Re-check: month totals re-queried live (2017 = 34,733, 2024 = 18,226, matching) and summed days equal the month total with no weekend filings; the title mix of 2016, 2019 and 2023 (keyword queries) is about 39% full annual reports, 30% annual-report summaries and 31% half-year reports; 30 PDFs drawn from 10 filing days 2014-2025 gave full annual reports 68k-165k characters, summaries 2k-8k, half-year 37k-92k, so the weighted mean is about 55k characters per document and 15B characters in all, of which about a quarter is flattened financial tables; 7.5B tokens stays as a rounded figure (15B x 0.75 prose / 1.4). Summaries repeat part of the full report. Not counted toward the headline (difficulty 3).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SenticNet/neeq-annual-reports",
+      "url": "https://github.com/SenticNet/neeq-annual-reports",
+      "license": "none stated in the repository",
+      "used": "consulted",
+      "notes": "Research dataset of NEEQ annual reports (repo exists, no licence file); size not checked, not adapted."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for NEEQ announcement scrapers; probed the live disclosureInfoController endpoint.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "Sample: one busy filing day (2024-04-25), first index page, first N PDFs. Full run walks every weekday from 2013-01-01, pages the index until lastPage, writes index/<day>.jsonl and downloads each PDF into pdf/<year>/<day>/ (resumable). Expect about 13,200 index requests and 264k PDF downloads, roughly 400 GB; at the shared 1 request a second throttle that is several days, so run it in parallel only if the site tolerates it. Change DISCLOSURE_TYPE to 0 to collect ad hoc notices (2M+ small PDFs)."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "company code",
+      "note": "CNINFO covers Shanghai, Shenzhen and Beijing boards; the New Third Board is only here."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "complements",
+      "via": "company code",
+      "note": "Exchange announcement archive for the listed boards."
+    },
+    {
+      "to": "hf-mnbvc-china-annual-reports",
+      "type": "complements",
+      "via": "company code",
+      "note": "Pre-extracted annual report text for listed A-share companies."
+    },
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "governs",
+      "via": "disclosure rules",
+      "note": "CSRC and NEEQ rules set the periodic-report content."
+    },
+    {
+      "to": "hf-duxiaoman-fincorpus",
+      "type": "complements",
+      "via": "announcement text",
+      "note": "Chinese financial pre-training text."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "periodic report forms",
+      "note": "US analogue (10-K, 10-Q)."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "issuer periodic reports",
+      "note": "Hong Kong exchange filings for small and mid-size issuers."
+    },
+    {
+      "to": "china-lawrefbook-laws",
+      "type": "governs",
+      "via": "Securities Law, Company Law",
+      "note": "Statutes behind the periodic-report disclosure duty."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NEEQ ad hoc notices (disclosureType=0)",
+      "url": "https://www.neeq.com.cn/disclosure/announcement.html",
+      "why": "About 2M short announcements 2013-2025 (board resolutions, meeting notices); same index, tiny documents."
+    },
+    {
+      "name": "NEEQ listing, financing and restructuring documents (公开转让说明书, 定向发行)",
+      "url": "https://www.neeq.com.cn/disclosure/",
+      "why": "Prospectus-like documents with business descriptions; other disclosureType values on the same index."
+    },
+    {
+      "name": "Beijing Stock Exchange announcements",
+      "url": "https://www.bse.cn/disclosure/announcement.html",
+      "why": "Successor board of the NEEQ selected layer; in CNINFO."
+    }
+  ]
+}

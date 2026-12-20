@@ -1,0 +1,164 @@
+{
+  "id": "europarl-plenary-speeches",
+  "name": "European Parliament plenary debate speeches (verbatim, English, Open Data API)",
+  "vertical": "politics-influence",
+  "publisher": "European Parliament",
+  "jurisdiction": "EU",
+  "homepage": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+  "description": "Every speech given in European Parliament plenary debates since mid-2021, as a record with the sitting date, agenda item, speaker (person id that joins to the MEP records) and the speech text in XML, delivered in English. About 1,800 speeches in a typical sitting month. It carries what politicians actually said during debates on MiFID, CRR, MiCA, banking union, sanctions and the budget, tied by agenda item to the legislative procedure.",
+  "data_types": [
+    "parliamentary debates",
+    "speeches",
+    "verbatim reports"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "EP person id",
+    "verbatim report id (CRE-term-date-item)",
+    "agenda item id",
+    "procedure reference",
+    "sitting date"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2021-07",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key, no documented quota; the API throttles heavy parallelism. A month of about 1,800 speeches takes ~20 requests and ~2 minutes.",
+    "endpoints": [
+      "https://data.europarl.europa.eu/api/v2/speeches?sitting-date=YYYY-MM-DD&sitting-date-end=YYYY-MM-DD&language=en&include-output=xml_fragment&format=application/ld%2Bjson&limit=100&offset={n}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official API. Dates must be passed as sitting-date/sitting-date-end (other spellings are ignored silently); deep offsets are limited so the fetcher uses monthly windows. HTTP 204 = no data. The europarl.europa.eu/doceo verbatim-report pages return 403 to scripts and are not used."
+  },
+  "license": {
+    "name": "European Parliament legal notice (CC BY 4.0 for Open Data Portal datasets)",
+    "url": "https://www.europarl.europa.eu/legal-notice/en/",
+    "redistribution": "yes",
+    "notes": "Open Data Portal content is reusable with attribution under CC BY 4.0; check the portal's terms. Speeches are translated into English by the Parliament's services."
+  },
+  "size": {
+    "records_estimate": 85000,
+    "bytes_estimate": 357000000,
+    "tokens_estimate": 2100000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "March 2023 held 1,835 speeches; sitting months run about 9 a year over mid-2021 to end 2026 = about 85,000 speeches (assumed). A later check measured the 150-speech sample: English XML text averaged 4.2 KB per speech and visible text after stripping tags averaged 970 characters, so the whole is 85,000 x 970 chars / 4.0 = about 21M tokens of speech text. The plenary covers every policy area, so only the finance share counts: the sample (Nov 2026, grouped by agenda item) has no item above 10 finance-lexicon hits per 1000 words (highest 7.8 for Commission Work Programme, 6.2) and finance items are typically 5-15% of plenary time; 10% taken -> 2.1M tokens. One month only, so low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "European Parliament Open Data Portal API (official)",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "OpenAPI spec read directly (speeches endpoint, include-output=xml_fragment)."
+    },
+    {
+      "name": "EuroParlTextAnalysis / Europarl corpus (Koehn)",
+      "url": "https://www.statmt.org/europarl/",
+      "license": "free for research",
+      "used": "no",
+      "notes": "Static parallel corpus 1996-2011; this source is the current API."
+    }
+  ],
+  "prior_art_searched": "GitHub 'europarl open data api speeches', statmt Europarl corpus, EP developer corner.",
+  "fetch": {
+    "sample_limit": 150,
+    "full_fetch_notes": "limit = speeches from the newest month with data. Full run loops months from now back to mid-2021, ~20 requests per month; resumable per monthly file (the current month is refetched). Each line keeps only the English label and English XML text, dropping the 23 other translations (which the API returns when no language filter is given and would multiply size by 24). Join speaker_person to eu-parliament-open-data-meps; join agenda_item to plenary agenda and procedures."
+  },
+  "edges": [
+    {
+      "to": "eu-parliament-open-data-meps",
+      "type": "joins_on",
+      "via": "EP person id",
+      "note": "Speaker person ids are the MEP identifiers."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "reports_on",
+      "via": "agenda item / procedure reference in item label",
+      "note": "Debates are plenary events of legislative procedures."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "complements",
+      "via": "sitting date / agenda item",
+      "note": "Speeches precede the roll-call votes and adopted texts."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "influences",
+      "via": "MEP person id (meetings with lobbyists)",
+      "note": "Lobbying shapes positions voiced in plenary."
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "CELEX number",
+      "note": "Debated acts end up in EUR-Lex."
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Central bank speeches vs. parliamentary speeches on the same policy."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "UK Hansard debates."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "US Congressional Record debates."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "reports_on",
+      "via": "procedure reference (YYYY/NNNN(COD)) in agenda item label",
+      "note": "Plenary debates on Commission proposals."
+    },
+    {
+      "to": "de-bundestag-open-data-plenary-drucksachen",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "National parliament debates and documents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "European Parliament committee hearings and ECON monetary dialogue transcripts",
+      "url": "https://www.europarl.europa.eu/committees/en/econ/home/highlights",
+      "why": "Hearings with ECB president, ESMA/EBA chairs: financial regulation oversight."
+    },
+    {
+      "name": "EP plenary verbatim reports CRE 1996-2021 (doceo XML)",
+      "url": "https://www.europarl.europa.eu/doceo/document/CRE-9-2022-04-07_EN.xml",
+      "why": "Older debates; blocked to scripts (403), needs agreement with the Parliament or the bulk data portal."
+    },
+    {
+      "name": "MEP meetings with interest representatives",
+      "url": "https://www.europarl.europa.eu/meps/en/home",
+      "why": "Lobbying meetings declared per MEP, joinable to the Transparency Register."
+    }
+  ]
+}

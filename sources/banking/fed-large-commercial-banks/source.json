@@ -1,0 +1,133 @@
+{
+  "id": "fed-large-commercial-banks",
+  "name": "Federal Reserve Large Commercial Banks release: US commercial banks ranked by consolidated assets (quarterly, 2001-present)",
+  "vertical": "banking",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/releases/lbr/",
+  "description": "Quarterly fixed-width ranking of US domestically chartered commercial banks (all banks since the threshold was dropped; those above $300 million before): bank name and parent holding company, national rank, Bank ID (RSSD), headquarters, charter type, consolidated and domestic assets, share of industry assets, domestic and foreign branch counts and IBF status. Gives the size-ranked bank-to-holding-company map at each quarter-end, with the RSSD key for every bank.",
+  "data_types": [
+    "ranking table",
+    "institution register",
+    "structure"
+  ],
+  "formats": [
+    "txt"
+  ],
+  "identifiers": [
+    "RSSD ID (Bank ID)",
+    "Holding company name",
+    "Charter type"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; about 100 small text files.",
+    "endpoints": [
+      "https://www.federalreserve.gov/releases/lbr/releaseDates.json",
+      "https://www.federalreserve.gov/releases/lbr/<YYYYMMDD>/lrg_bnk_lst.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Release folders are listed in a JSON file; each has one text table. A few listed dates (for example 20260331) have no published folder and return 404; the fetcher skips them. Table rows wrap onto a second line for the holding-company name, so parsing needs a small state machine."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are US government works."
+  },
+  "size": {
+    "records_estimate": 250000,
+    "bytes_estimate": 35000000,
+    "tokens_estimate": 3300000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "ffiec-call-reports",
+      "fdic-bankfind-financials"
+    ],
+    "method": "102 release dates; HEAD content-length over every lrg_bnk_lst.txt sums to 36.0 MB (a few 404 pages included, so about 35 MB). ./ofd test measured 10.59 bytes/token (whitespace-padded fixed width), so 35 MB / 10.59 = 3.3M tokens. The asset and branch figures are derived from Call Reports already catalogued, so unique_fraction 0.5 (the bank-to-holding-company mapping and ranks are the unique part).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub for scrapers of the Fed large commercial banks release: only occasional one-off notebooks; releaseDates.json plus predictable file names make a collector trivial.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = newest N releases. Full run: 1 JSON + about 100 text files, 35 MB, under a minute."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID (Bank ID) = FED_RSSD",
+      "note": "FDIC register carries the Fed RSSD of each bank."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "derived_from",
+      "via": "RSSD ID, consolidated assets",
+      "note": "Assets and branch counts come from Call Reports."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "joins_on",
+      "via": "holding company RSSD / name",
+      "note": "Parent holding companies named in the table file FR Y-9C."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "NIC structure data is keyed on the same ID."
+    },
+    {
+      "to": "chicago-fed-commercial-bank-data-1976-2021",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Historical bank-level Call Report data to 1976."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Mergers explain rank changes between releases."
+    },
+    {
+      "to": "fed-orders-bank-applications",
+      "type": "complements",
+      "via": "bank / holding company name",
+      "note": "Applications by ranked banks."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "holding company",
+      "note": "Largest ranked holding companies are the stress-test participants."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed Large Commercial Banks release notes and methodology",
+      "url": "https://www.federalreserve.gov/releases/lbr/current/default.htm",
+      "why": "Notes on the 2013-era change of threshold and charter categories."
+    },
+    {
+      "name": "FFIEC NIC Data Download (institution attributes)",
+      "url": "https://www.ffiec.gov/npw/FinancialReport/DataDownload",
+      "why": "Full structure data; returns 403 to automated clients."
+    }
+  ]
+}

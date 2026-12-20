@@ -1,0 +1,189 @@
+{
+  "id": "okx-public-historical-data",
+  "name": "OKX historical market data (tick-by-tick trades, 1-minute candles, funding rates, order books)",
+  "vertical": "crypto",
+  "publisher": "OKX",
+  "jurisdiction": "Global",
+  "homepage": "https://www.okx.com/en-us/historical-data",
+  "description": "OKX's official historical-data download service: one zip per day of every trade on every spot, swap, futures and options instrument (trade id, side, price, size, millisecond timestamp), plus one-minute candlesticks, perpetual funding rates and per-instrument 400-level or 5000-level order-book snapshots. A top-three crypto venue's complete executed-trade tape, discoverable through a keyless documented REST endpoint.",
+  "data_types": [
+    "tick trades",
+    "1-minute candlesticks",
+    "funding rates",
+    "order book snapshots",
+    "derivatives",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "OKX instrument id (e.g. BTC-USDT, BTC-USDT-SWAP)",
+    "trade id",
+    "timestamp (ms)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2021-09 (trades, funding rates); 2020-06 (candles)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Discovery endpoint documented at 5 requests per 2 seconds per IP; window limited to 10 days per request; file downloads are static CDN GETs",
+    "endpoints": [
+      "https://www.okx.com/api/v5/public/market-data-history?module={1|2|3|4|5|11}&instType={SPOT|SWAP|FUTURES|OPTION}&instIdList|instFamilyList={id|ANY}&dateAggrType=daily&begin={ms}&end={ms}",
+      "https://static.okx.com/cdn/okex/traderecords/trades/daily/{YYYYMMDD}/{allspot|allswap|allfutures|alloption}-trades-{YYYY-MM-DD}.zip",
+      "https://static.okx.com/cdn/okex/traderecords/{candlesticks|fundingrate}/daily/..."
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key; official discovery endpoint returns direct zip links. Needs a rate-limited loop of 8-day windows (about 270 windows per module and instrument type) and about 20,000 file downloads for the ANY (all-instrument) daily files; order books are per instrument and much larger."
+  },
+  "license": {
+    "name": "No data licence stated; OKX Terms of Service apply",
+    "url": "https://www.okx.com/en-us/historical-data",
+    "redistribution": "unknown",
+    "notes": "The historical-data page offers the files for download but carries no licence or redistribution terms; OKX terms of service apply. Treat redistribution as unknown and confirm with OKX before publishing derived datasets."
+  },
+  "size": {
+    "records_estimate": 30000000000,
+    "bytes_estimate": 4800000000000,
+    "tokens_estimate": 1900000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Discovery endpoint totalSizeMB for the first 8 days of March in 2022-2026 (modules 1 and 2, all four instrument types): trades 920, 971, 4,573, 4,316 and about 3,200 MB per week for 2022-2026, about 750 GB zipped in total; candles about 190 MB per week, about 60 GB zipped since 2020-06. Measured zip-to-CSV expansion 5.9x (BTC-USDT trades) and 6.7x (all-spot candles), so about 4.8 TB of CSV. Harness measured 2.49 bytes per token on the trade sample: 4.8e12 / 2.49 = 1.9e12. Order books (modules 4 and 5, about 4.6-7.5 GB zipped per instrument-week for BTC-USDT) are excluded from the estimate.",
+    "confidence": "low",
+    "notes": "Extrapolated from one sample week per year. Candle files contain many zero-volume padding rows for illiquid pairs; trades dominate the token count."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": [
+      "OKX_ORDERBOOK_FAMILIES (optional, comma list of instrument families for module 4 order books)"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OKX API v5 docs: Get historical market data",
+      "url": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+      "license": "n/a (official documentation)",
+      "used": "yes",
+      "notes": "Endpoint, module codes, ANY wildcard and the 10-day window limit come from the official docs and were confirmed live."
+    },
+    {
+      "name": "crypto-crawler/historical-data-downloader",
+      "url": "https://github.com/crypto-crawler/historical-data-downloader",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Community downloader that builds static.okx.com/cdn/okex/traderecords URLs; confirmed the CDN path layout."
+    },
+    {
+      "name": "okx-dump (PyPI)",
+      "url": "https://pypi.org/project/okx-dump/",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Downloads OKX trades to Parquet; last release old; not needed."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and OKX docs-v5 for historical market data downloaders",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = N days (max 8) starting 2024-01-01: BTC-USDT spot trades zips, one all-spot candlesticks zip and all-swap funding-rate zips, plus the first 1.5 MB of the huge allspot-trades zip read with HTTP Range. Full run iterates 8-day windows from 2020-06-01 for modules 1, 2, 3 over SPOT/SWAP/FUTURES/OPTION with the ANY wildcard (about 750 GB of trades alone), resumable by skipping existing files. Order-book modules are opt-in through OKX_ORDERBOOK_FAMILIES. Trade files exist only from about 2021-09 (earlier windows return no links); candles from 2020-06."
+  },
+  "edges": [
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "via": "symbol (BTCUSDT vs BTC-USDT), timestamp",
+      "note": "Largest competing venue tape; compare prices and volumes across venues."
+    },
+    {
+      "to": "bybit-public-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Competing derivatives venue tape."
+    },
+    {
+      "to": "bitmex-public-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Original perpetual-swap venue tape."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "reports_on",
+      "via": "coin id / symbol",
+      "note": "OKX exchange listings, trust score and asset metadata for the traded instruments."
+    },
+    {
+      "to": "coinmetrics-community-data",
+      "type": "complements",
+      "via": "asset ticker, date",
+      "note": "On-chain network metrics next to OKX prices and volumes."
+    },
+    {
+      "to": "ethereum-blockchain",
+      "type": "complements",
+      "via": "asset, timestamp",
+      "note": "On-chain flows to exchange wallets beside executed trades."
+    },
+    {
+      "to": "defillama-api",
+      "type": "complements",
+      "via": "asset, date",
+      "note": "CEX reserves and DeFi TVL against derivatives funding and volume."
+    },
+    {
+      "to": "esma-mica-register",
+      "type": "complements",
+      "via": "entity name",
+      "note": "MiCA authorisation status of the venues and CASPs behind the data."
+    },
+    {
+      "to": "gate-public-historical-data",
+      "type": "complements",
+      "via": "pair symbol, timestamp",
+      "note": "Another large Asian-time-zone venue tape with the same trade, candle and funding fields."
+    },
+    {
+      "to": "tardis-dev-free-first-day-datasets",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Tardis also records OKX feeds, including depth, but its licence blocks corpus use; OKX's own files are the open route."
+    },
+    {
+      "to": "coinbase-exchange-public-trades-api",
+      "type": "complements",
+      "via": "asset pair, timestamp",
+      "note": "US-regulated venue tape for the same BTC, ETH and SOL pairs."
+    },
+    {
+      "to": "kraken-public-trades-api",
+      "type": "complements",
+      "via": "asset pair, timestamp",
+      "note": "Kraken tape for the same pairs; compare cross-venue prices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OKX Proof of Reserves",
+      "url": "https://www.okx.com/proof-of-reserves",
+      "why": "Periodic reserve attestations, a balance-sheet complement to the trade tape."
+    },
+    {
+      "name": "OKX public REST: open interest, long/short ratio, taker volume",
+      "url": "https://www.okx.com/docs-v5/en/#trading-statistics",
+      "why": "Keyless derivatives sentiment series with short history, not in the zip archive."
+    },
+    {
+      "name": "OKX order book archives (modules 4 and 5)",
+      "url": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+      "why": "400-level and 5000-level books per instrument; multi-GB per instrument-week; add per instrument as needed."
+    }
+  ]
+}

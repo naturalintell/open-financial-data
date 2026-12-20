@@ -1,0 +1,185 @@
+{
+  "id": "fomc-documents",
+  "name": "FOMC Statements, Minutes, Transcripts and Historical Materials",
+  "vertical": "central-banks",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+  "description": "Every public Federal Open Market Committee document: post-meeting statements, minutes, press-conference transcripts, Summary of Economic Projections, plus the historical record back to 1936 (verbatim transcripts, Bluebooks, Greenbooks/Tealbooks, memoranda of discussion, agendas, Beige Books, conference calls). Roughly 5,700 PDFs and 125 HTML pages that document US monetary policy decisions and the staff forecasts behind them.",
+  "data_types": [
+    "policy statements",
+    "minutes",
+    "transcripts",
+    "staff forecasts",
+    "pdf documents"
+  ],
+  "formats": [
+    "pdf",
+    "html",
+    "zip"
+  ],
+  "identifiers": [
+    "meeting date (YYYYMMDD)",
+    "document type"
+  ],
+  "update_frequency": "per FOMC meeting (8 per year); historical releases with a 5-year lag",
+  "coverage": {
+    "start": "1936",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to one request per 0.2 s per host",
+    "endpoints": [
+      "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "https://www.federalreserve.gov/monetarypolicy/fomchistorical<YYYY>.htm",
+      "https://www.federalreserve.gov/monetarypolicy/files/<document>.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static HTML index pages with predictable document links, no key. About 5,700 PDF downloads (6.5 GB), so many requests, but no anti-bot and simple parsing. PDF text extraction is a later stage."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board content is generally public domain; the Board asks for source attribution. Third-party material cited inside staff documents is excluded."
+  },
+  "size": {
+    "records_estimate": 6100,
+    "bytes_estimate": 6700000000,
+    "tokens_estimate": 89000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.98,
+    "overlaps_with": [
+      "fed-beige-book"
+    ],
+    "method": "Re-indexed all 86 index pages: 6,136 linked documents (PDF kinds: 841 other historical, 614 greenbook, 612 agenda, 577 record of policy actions, 444 greenbook supplement, 424 bluebook, 389 meeting material, 375 transcripts, 283 memoranda of discussion, 188 Beige Book, 170 tealbook, 153 minutes, 143 redbook, 130 projections, 112 conference calls; plus ~490 HTM). The old estimate applied one mean (8,400 tokens) to every PDF. Audit measured 69 PDFs with pdftotext stratified by kind (transcripts mean 54k words, tealbooks 29k, greenbooks 22k, minutes 15k, bluebooks 6.7k, ROPA 1.6k, agendas 0.2k...). Kind-weighted total 62.5M words (excluding Beige Book) + 1M words HTM extras + 188 Beige Book PDFs x 13.2k words (2.5M) = 66M words x 1.35 = 89M tokens. Staff documents (greenbook, bluebook, tealbook) carry tables: about 65% of their words are alphabetic, so the corpus is still mostly prose. 87 Beige Book PDFs dated 1996-2020 are also in fed-beige-book (about 1.6M tokens), which keeps 1.0; unique_fraction 0.98.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ScrapeFOMC",
+      "url": "https://github.com/marcburri/ScrapeFOMC",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Selenium scraper of FOMC calendar and historical pages; confirmed page structure. Fetcher rewritten with plain HTTP because the pages are static."
+    },
+    {
+      "name": "FedTools (PyPI)",
+      "url": "https://github.com/David-Woroniuk/FedTools",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Library returning FOMC statements and minutes as DataFrames; narrower than the archive."
+    },
+    {
+      "name": "vtasca/fed-statement-scraping",
+      "url": "https://github.com/vtasca/fed-statement-scraping",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Statement and minutes scraper."
+    }
+  ],
+  "prior_art_searched": "Web search for FOMC scrapers on GitHub/PyPI/Hugging Face; federalreserve.gov feeds and historical pages.",
+  "fetch": {
+    "sample_limit": 14,
+    "full_fetch_notes": "limit = number of documents (newest first). Full run: about 5,800 downloads totalling 6.5 GB; allow several hours at the polite rate; resumable because existing files are skipped. manifest.jsonl lists url, kind and period for each file. PDFs need a later text-extraction pass."
+  },
+  "edges": [
+    {
+      "to": "fed-beige-book",
+      "type": "complements",
+      "via": "meeting date",
+      "note": "Beige Book is published two weeks before each FOMC meeting."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "note": "FRASER holds the same Fed records and older Federal Reserve archives."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "note": "Officials explain FOMC decisions in speeches."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "meeting date",
+      "note": "Greenbook forecasts are digitised in the Philadelphia Fed real-time dataset."
+    },
+    {
+      "to": "fred",
+      "type": "reports_on",
+      "via": "series id (DFF, FEDFUNDS)",
+      "note": "Policy rate decisions recorded in statements."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "influences",
+      "note": "FOMC decisions move the Treasury curve."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "influences",
+      "note": "Open market operations implement FOMC directives."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Fed rule notices and policy statements are published in the Federal Register."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "reports_on",
+      "note": "Policy-rate observations."
+    },
+    {
+      "to": "fed-board-press-releases",
+      "type": "complements",
+      "via": "meeting date",
+      "note": "FOMC statements are also issued as Board press releases."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "via": "date",
+      "note": "Chair speeches and testimony explain the decisions recorded here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Federal Reserve Board press releases (monetary policy, orders)",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+      "why": "All Board press releases including discount-rate and regulatory actions; JSON index available."
+    },
+    {
+      "name": "FOMC Summary of Economic Projections data (dot plot tables)",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "why": "Structured SEP numbers embedded in projection PDFs/HTML."
+    },
+    {
+      "name": "Federal Reserve H.4.1 weekly balance sheet",
+      "url": "https://www.federalreserve.gov/releases/h41/",
+      "why": "Weekly Fed balance sheet; also via fed-data-download-program."
+    },
+    {
+      "name": "Federal Reserve Monetary Policy Reports (Humphrey-Hawkins)",
+      "url": "https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm",
+      "why": "Semiannual policy report to Congress, long-form text."
+    },
+    {
+      "name": "Federal Reserve Board annual reports",
+      "url": "https://www.federalreserve.gov/publications/annual-report.htm",
+      "why": "Annual reports since 1914 (also on FRASER)."
+    }
+  ]
+}

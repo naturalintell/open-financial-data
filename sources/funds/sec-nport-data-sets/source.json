@@ -1,0 +1,174 @@
+{
+  "id": "sec-nport-data-sets",
+  "name": "SEC Form N-PORT Data Sets",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+  "description": "Structured extracts of Form N-PORT monthly portfolio reports that registered funds make public each quarter: every holding of every mutual fund, ETF and closed-end fund (issuer, CUSIP/ISIN, balance, value, asset and issuer type, country, maturity, coupon, fair-value level, derivatives and securities lending), plus fund-level assets, liabilities, returns and flows. 2019 Q4 onward; the richest open fund-holdings dataset in the world.",
+  "data_types": [
+    "fund holdings",
+    "fund returns and flows",
+    "derivatives",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID (S000...)",
+    "CUSIP",
+    "ISIN",
+    "LEI",
+    "accession number"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2019-10",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/form-n-port-data-sets/{yyyy}q{q}_nport.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 28 quarterly zips of 230-690 MB each (11 GB). Large downloads but no pagination or keys; only a contact email is needed."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 330000000,
+    "bytes_estimate": 67200000000,
+    "tokens_estimate": 22400000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes read from the SEC download page: 11200 MB compressed in total. Quarterly zips run 229-691 MB (page-reported); ~28 quarters at an assumed average of 400 MB. Assumed 6x expansion (large sparse tables, unmeasured).  Divided by 3.0 bytes/token (assumed typical TSV; not measured on a sample). The page lists 28 files totalling 11,382 MB. AUDIT 2026-12-11: unique_fraction 1.0 -> 0.1: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-nport-data-sets. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    },
+    {
+      "name": "sec-nport (PyPI)",
+      "url": "https://pypi.org/project/sec-nport",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Per-filing N-PORT downloader; not needed because bulk quarterly files exist."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every zip listed on the SEC data set page (about 11.2 GB compressed) and keeps them zipped; resumable. In sample mode the newest zip is read through HTTP Range requests. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK",
+      "note": "Annual census report on the same funds."
+    },
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "joins_on",
+      "via": "series ID / class ID",
+      "note": "Fees and risk text for the same series."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "series ID",
+      "note": "Series and class master with tickers."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "note": "Fund holdings vs adviser holdings."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "Parsed N-PORT-P filings."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "joins_on",
+      "via": "series ID",
+      "note": "How the same funds voted."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ISIN"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Issuer and fund LEIs."
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "complements",
+      "note": "Brazil's equivalent holdings dataset."
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "note": "Foreign holdings of US securities vs fund holdings."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Reporting form and filing rules sit in 17 CFR (Parts 249, 274)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC N-PORT-P and NPORT-EX filings on EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Raw XML (and last-month quarter NPORT-EX), including filings before the public-release window."
+    },
+    {
+      "name": "SEC Form N-PORT readme",
+      "url": "https://www.sec.gov/files/nport_readme.pdf",
+      "why": "Table and field definitions."
+    },
+    {
+      "name": "SEC Form NPORT-P structured XML schema",
+      "url": "https://www.sec.gov/info/edgar/specifications/form-n-port-xml-tech-specs",
+      "why": "Source for later parsing."
+    }
+  ]
+}

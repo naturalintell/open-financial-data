@@ -1,0 +1,248 @@
+{
+  "id": "crawl-dotgov-local-government-websites",
+  "name": "Websites of US cities, counties, states and special districts (.gov), read from Common Crawl",
+  "vertical": "public-finance",
+  "publisher": "Constructed from CISA dotgov-data (host list, CC0) and Common Crawl (pages)",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/cisagov/dotgov-data",
+  "description": "Budgets, annual comprehensive financial reports (ACFR), audited statements, investment and debt policies, tax and fee schedules and council packets published as HTML and PDF by US state, county, city, tribal and special-district governments. The crawl list is the CISA registry of every .gov domain (14,201 non-federal domains after excluding courts, police, schools, health and similar bodies); text is read from Common Crawl by byte range.",
+  "data_types": [
+    "local government web pages",
+    "budgets",
+    "ACFR and audit PDFs",
+    "council documents"
+  ],
+  "formats": [
+    "JSON lines (CDX rows)",
+    "WARC records",
+    "text"
+  ],
+  "identifiers": [
+    "registrable domain",
+    "organisation name",
+    "state",
+    "URL"
+  ],
+  "update_frequency": "Common Crawl: a new crawl about every 4-5 weeks; host list: as its registry",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub raw file (no limit that matters); data.commoncrawl.org answers 503 SlowDown when asked too fast: single thread and back off.",
+    "endpoints": [
+      "https://raw.githubusercontent.com/cisagov/dotgov-data/main/current-full.csv",
+      "https://data.commoncrawl.org/cc-index/collections/{crawl}/indexes/cluster.idx",
+      "https://data.commoncrawl.org/cc-index/collections/{crawl}/indexes/cdx-{NNNNN}.gz",
+      "https://data.commoncrawl.org/{warc_filename} (Range)",
+      "s3://commoncrawl/cc-index/table/cc-main/warc/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Inputs are keyless and static, but the full collection is about 5.8 million page records by byte range, mostly PDFs by token weight, and about half of the .gov domains have no capture in any of six sampled crawls (small governments, CCBot excluded or never reached). The registry CSV has a security-contact email column that fetch.py discards."
+  },
+  "license": {
+    "name": "Mixed: registry list public; page text is each publisher's copyright",
+    "url": "https://commoncrawl.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Common Crawl terms of use apply to the archive; pages and PDFs remain the copyright of their publishers (fair use / text and data mining exceptions differ by jurisdiction). Training use is common practice but redistribution of raw text is not cleared. robots.txt exclusions are already reflected in what CCBot captured."
+  },
+  "size": {
+    "records_estimate": 5800000,
+    "bytes_estimate": 40000000000,
+    "tokens_estimate": 2070000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.06,
+    "overlaps_with": [
+      "archive-org-government-acfr-and-audited-reports",
+      "common-crawl-main-wet",
+      "dolma35-olmo-crawled-finance-business",
+      "finepdfs-hf",
+      "kl3m-dotgov-federal-websites"
+    ],
+    "method": "Real count: 15,850 non-federal domains in dotgov current-full.csv (9,784 city, 3,063 county, 1,499 state or territory, 1,178 special district, 297 tribal, 29 interstate). Measured on 30 random city/county/state/district domains x 6 crawls 2017-2026: mean 182 unique URLs per domain over the 6 crawls (cap 2,000), but only 15 of 30 domains had any capture, 5.6% PDFs. All-crawl union taken as 2x the 6-crawl union (assumption) = 364 URLs per domain = 5.8M URLs. Text measured on 108 HTML and 6 PDF records at 9 domains: 425 tokens per HTML page (29% empty), 8,376 tokens per PDF (6 PDFs, one cut at Common Crawl's 1 MiB limit), 50% kept after removing host-repeated lines (small, template-heavy sites) = 3.9B body tokens. Finance share: 15% of HTML tokens and 80% of PDF tokens sit in pages with at least 8 finance terms per 1,000 words (budgets, ACFRs) = 2.3B, almost all from PDFs on a 6-PDF sample. OVERLAP: the strict rule that sizes common-crawl-main-wet passes 5% of HTML tokens and 80% of PDF tokens, so about 94% of the 2.3B is PDF text that finepdfs-hf holds when the file passed its filters, and the HTML finance pages are in common-crawl-main-wet; archive-org-government-acfr-and-audited-reports is a separate OCR collection of older ACFRs. Re-check: about 1,650 of the 15,850 domains (courts, police, schools, health bodies and similar, mostly small sites) are now excluded for privacy and relevance; scaled by 0.9: 2.07B. Counted: 2.07B x 0.06 = 0.12B. Not counted toward the headline anyway at difficulty 3. Very low confidence: 6 PDFs.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cdx_toolkit (Common Crawl and Wayback CDX client)",
+      "url": "https://github.com/cocrawler/cdx_toolkit",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Index lookup and WARC range-read pattern; fetch.py reimplements it over the static cluster.idx so it does not load the shared index server (which refused connections after a burst of requests while measuring)."
+    },
+    {
+      "name": "commoncrawl/cc-index-table (columnar URL index, schema and SQL examples)",
+      "url": "https://github.com/commoncrawl/cc-index-table",
+      "license": "Apache-2.0 (per repository)",
+      "used": "yes",
+      "notes": "The full-build join (host list x url_host_registered_domain, fetch_status=200) is the documented Athena/DuckDB pattern; not run because the repo forbids new dependencies."
+    },
+    {
+      "name": "commoncrawl/cc-pyspark",
+      "url": "https://github.com/commoncrawl/cc-pyspark",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reference jobs for filtering by domain and reading WARC records at scale."
+    },
+    {
+      "name": "warcio",
+      "url": "https://github.com/webrecorder/warcio",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Record parsing semantics; fetch.py parses the one-record gzip member by hand to stay stdlib-only."
+    },
+    {
+      "name": "HuggingFace datatrove (FineWeb and FinePDFs pipelines)",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Text extraction, PDF handling and dedup stages for the production run; FinePDFs is the closest comparable PDF corpus (see overlap)."
+    },
+    {
+      "name": "BeanCounter (Wang and Levy, NeurIPS 2024 datasets track): 159B tokens of business text from EDGAR",
+      "url": "https://arxiv.org/abs/2409.17827",
+      "license": "paper; dataset on Hugging Face (see card)",
+      "used": "consulted",
+      "notes": "Reports that under 0.1% of its text appears in Common Crawl derived sets, evidence that firm-published text built from registries differs from generic web crawls."
+    },
+    {
+      "name": "FinTral (Bhatia et al. 2024): pretraining data includes the top 5,000 company websites",
+      "url": "https://arxiv.org/abs/2402.10986",
+      "license": "paper",
+      "used": "consulted",
+      "notes": "Precedent for company-website text in finance LLM pretraining; selection method not documented there."
+    },
+    {
+      "name": "Kinne and Axenbeck, Web mining of firm websites (ZEW DP 18-033) and the ARGUS crawler",
+      "url": "https://ftp.zew.de/pub/zew-docs/dp/dp18033.pdf",
+      "license": "paper; crawler licence not verified",
+      "used": "consulted",
+      "notes": "Builds a firm-website corpus from a business register's URL field and crawls it, the same registry-to-crawl-list construction done here through an open archive instead of live crawling."
+    }
+  ],
+  "prior_art_searched": "GitHub (commoncrawl org, cocrawler, huggingface/datatrove), arXiv (BeanCounter, FinTral, FinBERT2), ZEW discussion papers on firm-website mining, Hugging Face (FinePDFs, FineWeb dataset cards), Common Crawl documentation of the columnar and static indexes.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "Sample: limit = number of registry domains looked up (max 12), spread evenly through the sorted host list, in crawl CC-MAIN-2026-43; up to 3 HTML pages and 1 PDF per domain become text. Full run: 14,201 domains x newest OFD_CRAWLS crawls (default 4), resumable per (crawl, domain). Prioritise PDF URLs whose path contains budget, acfr, cafr, audit, annual, financial, bond, investment. Federal domains are excluded here because kl3m-dotgov-federal-websites covers them. Note: fetch.py's full mode (limit=None) reads at most 200 HTML and 50 PDF records per host and crawl from the newest OFD_CRAWLS crawls (default 4), skipping URLs already read in a newer crawl; the token estimate assumes the complete columnar-index build in construction.steps (every URL, capped at 2,000 per domain, all crawls), which has not been run. A fetch.py-only run reaches a subset of the estimate. Privacy: build_hosts drops about 1,650 domains whose organisation or domain name marks courts, judicial offices, sheriffs, police, prosecutors, jails, corrections, probation, coroners, child and family services, 911 and emergency services, schools and health bodies (case and personal records about private individuals are not corpus material). Council packets and tax-roll or delinquency lists on remaining domains may still name individuals: drop URLs with delinquen, foreclos, evict, arrest, inmate, roster in the path before use."
+  },
+  "edges": [
+    {
+      "to": "kl3m-dotgov-federal-websites",
+      "type": "complements",
+      "via": "registrable domain (.gov)",
+      "note": "federal agency half of the .gov registry; this source is the state, local and tribal half"
+    },
+    {
+      "to": "archive-org-government-acfr-and-audited-reports",
+      "type": "complements",
+      "via": "state / government name",
+      "note": "OCR of older ACFRs; this source holds the born-digital ones on current .gov sites"
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "issuer name, state",
+      "note": "official statements and continuing disclosures sit on EMMA; budgets and ACFRs that back them sit on the issuer's own site"
+    },
+    {
+      "to": "california-sco-by-the-numbers",
+      "type": "complements",
+      "via": "government name, state",
+      "note": "the numeric local-government finance tables; this source is the narrative documents of the same governments"
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "part_of",
+      "via": "Common Crawl URL",
+      "note": "HTML pages are the same captures WET extracts"
+    },
+    {
+      "to": "finepdfs-hf",
+      "type": "complements",
+      "via": "URL",
+      "note": "ACFR and budget PDFs on these sites are already in FinePDFs when they passed its filters"
+    },
+    {
+      "to": "wayback-cdx-investor-relations",
+      "type": "complements",
+      "via": "domain",
+      "note": "Wayback as fallback archive for governments absent from Common Crawl"
+    },
+    {
+      "to": "legistar-municipal-legislation",
+      "type": "complements",
+      "via": "government name, state",
+      "note": "council agenda packets and budget documents: Legistar is the structured source, this is the web copy"
+    },
+    {
+      "to": "us-open-checkbooks-socrata",
+      "type": "complements",
+      "via": "government name, state",
+      "note": "transaction-level spending next to the budget documents local governments publish"
+    },
+    {
+      "to": "gasb-pronouncements",
+      "type": "complements",
+      "via": "ACFR format",
+      "note": "GASB standards define the ACFR content that local governments publish as PDFs"
+    },
+    {
+      "to": "common-crawl-finance-hosts-index-warc",
+      "type": "complements",
+      "via": "registrable domain",
+      "note": "same Common Crawl range-read route"
+    }
+  ],
+  "leads": [
+    {
+      "name": "US Census Bureau Census of Governments government units list (website column)",
+      "url": "https://www.census.gov/data/datasets/2022/econ/gus/public-use-files.html",
+      "why": "Lists about 90k local governments including school districts and special districts without a .gov domain; join to the dotgov list for extra hosts"
+    },
+    {
+      "name": "State comptroller and auditor ACFR repositories",
+      "url": "https://www.gfoa.org/",
+      "why": "GFOA Certificate of Achievement programme publishes ACFR lists with links (check terms)"
+    },
+    {
+      "name": "Wayback CDX for .gov hosts missing from Common Crawl",
+      "url": "http://web.archive.org/cdx/search/cdx",
+      "why": "Half of the sampled .gov domains have no Common Crawl capture"
+    }
+  ],
+  "construction": {
+    "method": "crawl",
+    "summary": "A registry's website field becomes a host list; the host list is joined with the Common Crawl URL index; the matching WARC records are read by byte range and turned into body text and PDF text, with no request ever sent to the firms' own servers.",
+    "inputs": [
+      "CISA dotgov-data current-full.csv (host list)",
+      "Common Crawl static or columnar index (page pointers)",
+      "Common Crawl WARC files by byte range"
+    ],
+    "steps": [
+      "./ofd fetch crawl-dotgov-local-government-websites (full run) writes hosts.csv: non-federal .gov domains with type, organisation and state (the contact email column of the registry is discarded); organisations matching courts, police, sheriffs, prosecutors, jails, corrections, probation, coroners, child and family services, 911, schools and health are dropped",
+      "Full build, per crawl CC-MAIN-YYYY-WW: DuckDB: INSTALL httpfs; LOAD httpfs; SET s3_region='us-east-1'; COPY (SELECT url, url_host_registered_domain AS d, content_mime_detected, warc_filename, warc_record_offset, warc_record_length FROM read_parquet('s3://commoncrawl/cc-index/table/cc-main/warc/crawl=CC-MAIN-YYYY-WW/subset=warc/*.parquet') WHERE fetch_status=200 AND url_host_registered_domain IN (SELECT domain FROM read_csv_auto('hosts.csv'))) TO 'rows_YYYY-WW.parquet'  (column names per the cc-index-table schema; not run; the tested route is the static cluster.idx lookup in fetch.py)",
+      "Keep status 200 HTML and PDF only (drop robots.txt, images), de-duplicate by normalised URL across crawls keeping the newest, cap at 2,000 URLs per registrable domain",
+      "Read each record: GET https://data.commoncrawl.org/<warc_filename> with Range: bytes=<offset>-<offset+length-1>, gunzip the member, split WARC / HTTP headers / body",
+      "HTML: strip script, style, nav, footer, aside, forms, drop lines under 4 words (html_text() in fetch.py); PDF: pdftotext -enc UTF-8 (common crawl truncates records at 1 MiB, so long reports arrive cut; refetch those few from the origin or take them from FinePDFs)",
+      "Remove lines that repeat on 3+ pages of one host (templates), then MinHash near-duplicates across hosts"
+    ],
+    "tools": [
+      "DuckDB (MIT) or AWS Athena over the Common Crawl columnar index",
+      "curl or boto3 (anonymous s3://commoncrawl) for range reads",
+      "trafilatura (Apache-2.0) or the html_text() in fetch.py for HTML",
+      "poppler pdftotext (GPL, used as an external binary only)",
+      "datatrove MinHash (Apache-2.0) for near-duplicate removal"
+    ],
+    "compute": "About 5.8M range requests plus parsing; PDFs dominate the tokens. Roughly 100 CPU-hours; one AWS day with 64 threads."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "gdelt-doc-api-finance-news",
+  "name": "GDELT DOC 2.0 API: finance-themed news article lists",
+  "vertical": "research-text",
+  "publisher": "The GDELT Project",
+  "jurisdiction": "Global",
+  "homepage": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+  "description": "Article lists (URL, title, source domain, language, source country, seen date, image) returned by the keyless GDELT DOC 2.0 API for GKG finance themes such as ECON_STOCKMARKET, ECON_INTEREST_RATE and ECON_BANKRUPTCY over a rolling 90-day window. One record is one news article that GDELT tagged with the theme, so it is a pointer layer from topic to the actual article text elsewhere (CC-NEWS, publisher sites).",
+  "data_types": [
+    "news article metadata",
+    "theme index"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "article URL",
+    "source domain",
+    "GKG theme"
+  ],
+  "update_frequency": "every 15 minutes",
+  "coverage": {
+    "start": "rolling last 90 days",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "One request every 5 seconds (the API replies with a plain-text rate-limit notice otherwise); max 250 records per request; 90-day window.",
+    "endpoints": [
+      "https://api.gdeltproject.org/api/v2/doc/doc?query=theme:{THEME}&mode=artlist&format=json&maxrecords=250&startdatetime={ts}&enddatetime={ts}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but throttled to 1 request/5 s and capped at 250 articles per query and 90 days of history, so coverage needs many window slices; the 15 themes x 90 days run is 1,350 requests (about 2.5 hours)."
+  },
+  "license": {
+    "name": "GDELT open data: free to use and redistribute with citation",
+    "url": "https://www.gdeltproject.org/about.html#termsofuse",
+    "redistribution": "conditional",
+    "notes": "Metadata only. Citation of GDELT is required; the linked articles are third-party copyright."
+  },
+  "size": {
+    "records_estimate": 337500,
+    "bytes_estimate": 160000000,
+    "tokens_estimate": 20000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "gdelt"
+    ],
+    "method": "15 themes x 90 days x up to 250 records per day-window = 337,500 records x about 475 bytes per record (20-record sample = 9.5 KB) = 1.6e8 bytes / about 8 bytes per token for URL-heavy JSON (assumed) = 2e7 tokens. Unique 0.2: the same articles are catalogued by theme in the GKG files of the gdelt source.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "GDELT DOC 2.0 API documentation",
+      "url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+      "license": "open",
+      "used": "yes",
+      "notes": "Parameter names (query, mode, format, maxrecords, startdatetime) and theme filter syntax."
+    },
+    {
+      "name": "gdeltdoc (alex9smith/gdelt-doc-api)",
+      "url": "https://github.com/alex9smith/gdelt-doc-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the same API."
+    }
+  ],
+  "prior_art_searched": "GitHub (gdelt-doc-api, gdeltPyR), GDELT blog.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = records for one request on ECON_STOCKMARKET (retry up to 5 times on the rate-limit notice). Full run slices 90 days x 15 themes at 6 s per request and writes one jsonl per theme-day, resumable. Use the GKG bulk files in the gdelt source for anything older than 90 days."
+  },
+  "edges": [
+    {
+      "to": "gdelt",
+      "type": "derived_from",
+      "via": "GKG themes, article URL",
+      "note": "DOC API is a search layer over the GKG."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "joins_on",
+      "via": "article URL",
+      "note": "Fetch the article body from CC-NEWS by URL."
+    },
+    {
+      "to": "gdelt-web-ngrams",
+      "type": "complements",
+      "note": "Same project, word-count layer."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date",
+      "note": "Macro series to compare with theme volume."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Coverage spikes around meetings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GDELT TV 2.0 API (clip snippets of CNBC, Bloomberg, Fox Business)",
+      "url": "https://blog.gdeltproject.org/gdelt-2-0-television-api-debuts/",
+      "why": "Caption snippets and airtime timelines by station; keyless but 5 s throttled; requires a station in the query."
+    },
+    {
+      "name": "GDELT Global Frontpage Graph",
+      "url": "http://data.gdeltproject.org/gdeltv3/gfg/alpha/lastupdate.txt",
+      "why": "Link graph of news-site front pages every 15 min."
+    },
+    {
+      "name": "GDELT GKG on BigQuery",
+      "url": "https://console.cloud.google.com/bigquery?p=gdelt-bq",
+      "why": "Full history SQL access; needs a Google Cloud account ."
+    }
+  ]
+}

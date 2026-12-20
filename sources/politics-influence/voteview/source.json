@@ -1,0 +1,145 @@
+{
+  "id": "voteview",
+  "name": "Voteview roll-call votes, members and DW-NOMINATE ideology scores",
+  "vertical": "politics-influence",
+  "publisher": "UCLA Department of Political Science (Lewis, Poole, Rosenthal et al.)",
+  "jurisdiction": "US",
+  "homepage": "https://voteview.com/data",
+  "description": "Every roll-call vote in the US House and Senate since 1789 (rollcall metadata, bill number, question and description), every member's vote on every roll call, and the DW-NOMINATE and Nokken-Poole ideology scores per member and Congress. It measures how legislators positioned on financial regulation, bailouts and budgets, and is the standard dataset in political economy.",
+  "data_types": [
+    "roll-call votes",
+    "member votes",
+    "ideology scores",
+    "parties"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "icpsr",
+    "bioguide_id",
+    "congress+chamber+rollnumber",
+    "bill_number"
+  ],
+  "update_frequency": "daily to weekly",
+  "coverage": {
+    "start": "1789",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated.",
+    "endpoints": [
+      "https://voteview.com/static/data/out/{members|rollcalls|votes|parties}/HSall_{...}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four static CSVs; the votes file is 700 MB."
+  },
+  "license": {
+    "name": "Free for research use; cite the authors",
+    "url": "https://voteview.com/about",
+    "redistribution": "conditional",
+    "notes": "No formal licence on the download page; the site asks for citation. Treat redistribution as conditional on attribution."
+  },
+  "size": {
+    "records_estimate": 26000000,
+    "bytes_estimate": 738000000,
+    "tokens_estimate": 276000000,
+    "kind": "tabular",
+    "method": "Content-Length of the four files: votes 702.5 MB, rollcalls 29.8 MB, members 6.2 MB, parties 0.06 MB = 738 MB; / 2.67 bytes per token measured by ./ofd test on 1.5 MB prefixes. Votes rows about 28 bytes each = ~25M rows.",
+    "confidence": "high",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "voteview/Rvoteview",
+      "url": "https://github.com/voteview/Rvoteview",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "R client for the same API; the bulk CSVs are simpler."
+    },
+    {
+      "name": "r-congress/voteviewr",
+      "url": "https://github.com/r-congress/voteviewr",
+      "license": "other",
+      "used": "consulted",
+      "notes": "R import helper for the download files."
+    }
+  ],
+  "prior_art_searched": "GitHub (voteview), Voteview data page.",
+  "fetch": {
+    "sample_limit": 1500,
+    "full_fetch_notes": "limit = KiB read from the start of each file via Range. Full run downloads the four files (resumable .part)."
+  },
+  "edges": [
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Members carry bioguide and icpsr ids.",
+      "via": "bioguide/icpsr"
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "note": "Roll calls record votes on bills (bill_number).",
+      "via": "bill number + congress"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Votes versus donors."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Lobbying on bills versus how members voted."
+    },
+    {
+      "to": "congressional-record",
+      "type": "reports_on",
+      "note": "Floor debates preceding each recorded vote.",
+      "via": "date, chamber"
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Ideology and vote outcomes versus macro series such as deficits and rates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Congress.gov / govinfo roll call vote XML (House Clerk and Senate LIS)",
+      "url": "https://clerk.house.gov/Votes",
+      "why": "Official vote XML including vote descriptions."
+    },
+    {
+      "name": "Voteview state legislatures (Shor-McCarty ideology)",
+      "url": "https://americanlegislatures.com/",
+      "why": "State legislator ideology scores."
+    },
+    {
+      "name": "ParlGov",
+      "url": "https://www.parlgov.org/",
+      "why": "Parties, elections and cabinets for democracies."
+    },
+    {
+      "name": "ParlVote / UK Division data",
+      "url": "https://commonsvotes.digiminster.com/",
+      "why": "UK Commons divisions API."
+    },
+    {
+      "name": "Comparative Legislators Database",
+      "url": "https://github.com/saschagobel/legislatoR",
+      "why": "Legislator data for 15 parliaments."
+    }
+  ]
+}

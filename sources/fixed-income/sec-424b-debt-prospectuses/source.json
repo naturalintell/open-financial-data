@@ -1,0 +1,169 @@
+{
+  "id": "sec-424b-debt-prospectuses",
+  "vertical": "fixed-income",
+  "name": "SEC EDGAR Prospectus Supplements and Pricing Supplements (424B1-8, FWP)",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/Archives/edgar/daily-index/",
+  "description": "Final prospectuses and pricing supplements filed under Rule 424(b) and free writing prospectuses: the contractual terms of nearly every registered US bond, structured note (tens of thousands a year from JPMorgan, Goldman, Morgan Stanley, Citi, BofA, Barclays, HSBC), MTN takedown, agency, ABS and MBS deal. Long legal prose and term sheets that exist nowhere else in structured form.",
+  "data_types": [
+    "prospectus text",
+    "pricing supplements",
+    "documents (html/txt)"
+  ],
+  "formats": [
+    "txt",
+    "html"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number",
+    "CUSIP (in text)",
+    "SIC code",
+    "form type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2001 (daily index; EDGAR from 1993)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/{yyyy}/QTR{q}/form.{yyyymmdd}.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt",
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Open EDGAR files, but over a million filings, one request each at 10 requests/second (about 35 hours), HTML/SGML parsing needed, and equity and debt offerings are mixed in the same forms so they must be filtered later."
+  },
+  "license": {
+    "name": "SEC public filings (EDGAR)",
+    "url": "https://www.sec.gov/privacy.htm#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public records; issuer-authored text may carry the issuer's copyright, though the SEC places no restriction on reuse."
+  },
+  "size": {
+    "records_estimate": 1100000,
+    "bytes_estimate": 130000000000,
+    "tokens_estimate": 15000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Not measured on a sample. Assumption from public EDGAR knowledge: 2001-2026 average per year roughly 25,000 424B2, 8,000 424B3, 5,000 424B5, 1,500 424B4 and 15,000 FWP filings, at about 15k, 15k, 30k, 60k and 8k tokens each = about 15B tokens over 1.1M filings. The same files are inside sec-edgar-filings (full archive), hence unique_fraction 0.3. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-424b-debt-prospectuses --limit 5. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Open .samples/sec-424b-debt-prospectuses/ and check the .txt files hold prospectus text (SGML header then <DOCUMENT> blocks), then update size.method here with measured bytes per filing."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC EDGAR full-index and daily-index documentation",
+      "url": "https://www.sec.gov/os/accessing-edgar-data",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Index file layout and fair access rules."
+    },
+    {
+      "name": "sec-edgar-downloader (PyPI)",
+      "url": "https://github.com/jadchaar/sec-edgar-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads filings per ticker/form via the same EDGAR archive paths; confirms the full-submission .txt URL pattern."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Parser/client for EDGAR; index and form types."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit=N downloads the N newest matching filings found through daily form indexes; the full run walks every business day back to 2001 and downloads each 424B/FWP full-submission .txt (can be tens of KB to tens of MB each; about 1.1M filings, 100+ GB). Resumable by file and by cached daily index. Fixed-width regex for the index lines was written from SEC docs."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "Subset of the full EDGAR archive by form type."
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "via": "CUSIP / issuer CIK",
+      "note": "Ratings on the securities these documents issue."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Collateral data behind securitised offerings."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "note": "Search layer over the same documents (2001-)."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Secondary trading of the issued bonds."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "17 CFR 230.424 and 230.433 define these filings."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "Securities Act registration reform comment letters."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form 10-D (ABS distribution reports)",
+      "url": "https://www.sec.gov/divisions/corpfin/guidance/regabfaq.htm",
+      "why": "Monthly servicer reports for each ABS trust: huge volume of text and tables."
+    },
+    {
+      "name": "SEC Form 8-K exhibits with indentures",
+      "url": "https://www.sec.gov/search-filings",
+      "why": "Indentures and supplemental indentures (EX-4) hold covenants; need full-text search by exhibit."
+    },
+    {
+      "name": "SEC Form 424B2 structured note analytics (public datasets on Hugging Face)",
+      "url": "https://huggingface.co/datasets",
+      "why": "Check for a ready-made 424B2 extraction before collecting."
+    },
+    {
+      "name": "Form S-3 / F-3 shelf registrations for debt",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Shelf programmes and automatic shelf registrations (WKSI)."
+    },
+    {
+      "name": "SEC Rule 15c2-12 continuing disclosure releases",
+      "url": "https://www.sec.gov/rules/final/2018/34-83885.pdf",
+      "why": "Municipal disclosure rules text."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "statcan-pension-statistics",
+  "name": "Statistics Canada pension plan and pension fund tables",
+  "vertical": "pensions",
+  "publisher": "Statistics Canada",
+  "jurisdiction": "CA",
+  "homepage": "https://www150.statcan.gc.ca/n1/en/type/data?text=pension",
+  "description": "52 full-table CSVs on Canadian pensions: registered pension plans (members and assets by size, sector, industry, funding instrument, contribution rates), quarterly trusteed pension fund assets by asset class and foreign/domestic split, revenues and expenditures, Canada and Quebec Pension Plan balance sheets and finance statistics, and government pension plan accounts. It is the official statistical picture of Canadian pension assets outside the large plans' own reports.",
+  "data_types": [
+    "statistics",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "StatCan product id (PID)",
+    "vector id",
+    "DGUID",
+    "coordinate"
+  ],
+  "update_frequency": "quarterly / annual",
+  "coverage": {
+    "start": "1960",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; StatCan WDS asks for reasonable use",
+    "endpoints": [
+      "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite",
+      "https://www150.statcan.gc.ca/n1/tbl/csv/{productId}-eng.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless catalogue call plus one zip per table; 52 tables, 8.7 MB zipped. A few archived tables have no CSV zip and are skipped."
+  },
+  "license": {
+    "name": "Statistics Canada Open Licence",
+    "url": "https://www.statcan.gc.ca/en/reference/licence",
+    "redistribution": "yes",
+    "notes": "Open licence permits copying, modification and commercial use with attribution."
+  },
+  "size": {
+    "records_estimate": 1800000,
+    "bytes_estimate": 155500000,
+    "tokens_estimate": 58700000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "statcan-tables"
+    ],
+    "method": "Catalogue lists 52 tables with 'pension' in the title; reading each zip's central directory gives 155.5 MB of uncompressed CSV in total; divided by 2.65 bytes/token measured with tokens.estimate_text on the 11100084 CSV (./ofd test reports a misleading 3.55 because it also measured catalogue.json). Rows assume about 85 B/row. AUDIT: these 52 tables are among the ~8,300 full-table zips downloaded by statcan-tables (which already lists this source in overlaps_with), so unique_fraction set to 0 (was 1.0; 58.7M tokens held by statcan-tables).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Statistics Canada Web Data Service (WDS) user guide",
+      "url": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+      "license": "Open Government Licence - Canada",
+      "used": "yes",
+      "notes": "getAllCubesListLite for discovery and the documented full-table CSV download path."
+    },
+    {
+      "name": "stats_can (PyPI)",
+      "url": "https://github.com/ianepreston/stats_can",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "Community client for the same WDS; GPL so not copied; the endpoints are documented by StatCan."
+    }
+  ],
+  "prior_art_searched": "StatCan WDS docs, PyPI stats_can, GitHub.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of tables (newest first). Full run: 52 zips, 8.7 MB. The keyword filter is 'pension' in the English title; broaden it (e.g. 'retirement', 'superannuation', 'RRSP') for related tables."
+  },
+  "edges": [
+    {
+      "to": "oecd-pension-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "OECD harmonised pension fund totals include Canada."
+    },
+    {
+      "to": "canada-sedar-plus",
+      "type": "complements",
+      "note": "Canadian pension plans' investee issuers file on SEDAR+."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "US analogue of pension fund asset tables."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "joins_on",
+      "via": "country",
+      "note": "Macro denominators."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "Institutional investor holdings."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "note": "US public-pension analogue (state and local systems)."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF government finance statistics for CPP/QPP."
+    },
+    {
+      "to": "statcan-tables",
+      "type": "part_of",
+      "via": "table id",
+      "note": "The 52 pension tables are a subset of the 8,300 full-table downloads in statcan-tables."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CPP Investments annual reports and holdings",
+      "url": "https://www.cppinvestments.com/",
+      "why": "Largest Canadian pension investor; annual report PDFs and portfolio disclosures."
+    },
+    {
+      "name": "OSFI pension plan statistics",
+      "url": "https://www.osfi-bsif.gc.ca/en/data-forms/reports-statistics",
+      "why": "Federally regulated pension plan data."
+    },
+    {
+      "name": "Ontario Teachers and CDPQ annual reports",
+      "url": "https://www.otpp.com/en-ca/about-us/our-results/",
+      "why": "Large Canadian plan disclosures including private holdings."
+    },
+    {
+      "name": "Quebec Pension Plan (Retraite Quebec) actuarial reports",
+      "url": "https://www.retraitequebec.gouv.qc.ca/",
+      "why": "Actuarial valuations text."
+    }
+  ]
+}

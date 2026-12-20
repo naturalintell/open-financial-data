@@ -1,0 +1,173 @@
+{
+  "id": "brazil-comexstat",
+  "name": "Brazil Comex Stat: foreign trade microdata by NCM, country, state and port (MDIC)",
+  "vertical": "trade-supply-chain",
+  "publisher": "Ministry of Development, Industry, Trade and Services (MDIC), Secretariat of Foreign Trade (Secex)",
+  "jurisdiction": "BR",
+  "homepage": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta",
+  "description": "Brazil's complete customs trade records as yearly csv files: every month, 8-digit NCM product, partner country, exporting or importing state, transport mode (via) and customs unit (URF) with FOB value, net weight, statistical quantity, plus freight and insurance on imports, from 1997. A second set gives HS4 trade by municipality. Brazil is a top agricultural, mining and oil exporter, so these flows are a direct input to commodity and emerging-market analysis.",
+  "data_types": [
+    "trade flows",
+    "time series",
+    "classification tables"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "NCM (Mercosur CN, 8 digit)",
+    "HS6 (CO_SH6)",
+    "country code (CO_PAIS)",
+    "state UF",
+    "municipality IBGE code",
+    "customs unit URF"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; plain HTTPS files of 0.1-0.4 GB",
+    "endpoints": [
+      "https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/ncm/EXP_{year}.csv",
+      "https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/ncm/IMP_{year}.csv",
+      "https://balanca.mdic.gov.br/balanca/bd/comexstat-bd/mun/EXP_{year}_MUN.csv",
+      "https://balanca.mdic.gov.br/balanca/bd/tabelas/NCM.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open per-year csv files over HTTPS, no key. Text is Latin-1 encoded with semicolons. The old host balanca.economia.gov.br has a broken certificate chain; the new host balanca.mdic.gov.br is fine."
+  },
+  "license": {
+    "name": "Creative Commons Attribution-NoDerivatives 3.0 (gov.br MDIC site-wide notice)",
+    "url": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta",
+    "redistribution": "conditional",
+    "notes": "The MDIC Comex Stat page footer states all site content is under CC BY-ND 3.0 (attribution, no derivatives). Verbatim redistribution with attribution is allowed; adapted or modified datasets are not covered. No dataset-specific licence is stated, so confirm with MDIC before publishing derived tables."
+  },
+  "size": {
+    "records_estimate": 145000000,
+    "bytes_estimate": 8860000000,
+    "tokens_estimate": 4240000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "un-comtrade"
+    ],
+    "method": "Content-Length of all 120 yearly files 1997-2026: NCM files 5.63 GB, municipality files 2.92 GB = 8.56 GB; 2.09 bytes/token measured on 400 rows (about 71 bytes per NCM row, so ~80M NCM rows and ~58M municipality rows). Brazil's own declarations also feed Comtrade, hence 15% overlap. A later check added the NBM 1989-1996 files (about 0.3 GB, ~7M rows).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Comex Stat open data page (official)",
+      "url": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta",
+      "license": "open data",
+      "used": "yes",
+      "notes": "File names and code tables."
+    },
+    {
+      "name": "comexstat / pycomex / ComexStat R package",
+      "url": "https://github.com/search?q=comexstat+balanca.mdic.gov.br&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community wrappers over the same csv files; not needed."
+    },
+    {
+      "name": "Base dos Dados (basedosdados.org) br_me_comex_stat",
+      "url": "https://basedosdados.org/dataset/br-me-comex-stat",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Cleaned BigQuery mirror of the same data."
+    }
+  ],
+  "prior_art_searched": "MDIC base-de-dados-bruta page, GitHub code search for balanca.mdic.gov.br, Base dos Dados catalogue",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows of the newest yearly EXP and IMP NCM files (partial download cut at a line). Code tables always fetched whole (~14 MB). Full run: 120 yearly files, 8.6 GB, resumable. Files are semicolon-separated Latin-1 with quoted fields. Also fetches the pre-NCM NBM-nomenclature files 1989-1996 (16 files, ~0.3 GB, added during a later check)."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "Brazil's declarations in the UN database."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "HS6, country"
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "sector",
+      "note": "Listed Brazilian exporters (Vale, Petrobras, JBS) and their disclosures."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "via": "commodity exposure",
+      "note": "Brazilian equities and futures that react to export volumes."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "Brazil",
+      "note": "Same government-data ecosystem."
+    },
+    {
+      "to": "usda-fas-psd",
+      "type": "complements",
+      "via": "soy, corn, sugar, coffee",
+      "note": "Agricultural supply and demand balances for Brazilian crops."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS6"
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "month, USD/BRL",
+      "note": "Exchange-rate and macro series from Banco Central do Brasil."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "complements",
+      "via": "exporter state",
+      "note": "Firm registry (comex data itself carries no CNPJ)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Brazil Comex Stat API (api-comexstat.mdic.gov.br)",
+      "url": "https://api-comexstat.mdic.gov.br/docs",
+      "why": "Query API for aggregates; responds 401 anonymously."
+    },
+    {
+      "name": "Brazil Receita Federal customs tariff (TEC) and Siscomex rulings",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior",
+      "why": "Brazilian tariff schedule and classification rulings text (Portuguese)."
+    },
+    {
+      "name": "Argentina INDEC, Chile Servicio Nacional de Aduanas, Colombia DIAN trade microdata",
+      "url": "https://www.aduana.cl/aduana/site/edic/base/port/estadisticas.html",
+      "why": "Other Latin American customs statistics in open files."
+    },
+    {
+      "name": "Base dos Dados BigQuery mirror of Comex Stat",
+      "url": "https://basedosdados.org/dataset/br-me-comex-stat",
+      "why": "Clean parquet-style version with metadata."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "uk-fca-net-short-positions",
+  "name": "FCA UK short selling register: aggregate net short positions, named position holders (2012-present) and Reportable Shares List",
+  "vertical": "public-markets",
+  "publisher": "Financial Conduct Authority (FCA)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions",
+  "description": "The FCA's public register of net short positions of 0.2% or more in UK-admitted shares: current and closed aggregate positions per issuer by ISIN, the Reportable Shares List, and a workbook of about 108,000 historic disclosures that names each position holder (hedge funds and asset managers) with issuer, ISIN, position size and date. It is the main open record of who is short which UK stock, and joins issuers to ISIN and holders to fund and adviser registers.",
+  "data_types": [
+    "net short positions",
+    "position holders",
+    "reportable shares"
+  ],
+  "formats": [
+    "CSV",
+    "XLSX"
+  ],
+  "identifiers": [
+    "ISIN",
+    "issuer name",
+    "position holder name"
+  ],
+  "update_frequency": "each working day from 12:00 UK time",
+  "coverage": {
+    "start": "2012-11",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; four static files.",
+    "endpoints": [
+      "https://www.fca.org.uk/publication/documents/aggregated-current-net-short-positions.csv",
+      "https://www.fca.org.uk/publication/documents/aggregated-historic-net-short-positions.csv",
+      "https://www.fca.org.uk/publication/documents/uk-reportable-shares-list.csv",
+      "https://www.fca.org.uk/publication/data/short-positions-daily-update.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four static files, no key. The xlsx needs a spreadsheet parser at the parsing stage; it is one sheet of 108,850 rows (columns: position holder, issuer, ISIN, net short %, date) titled 'Historic Disclosures 10.07.2026', i.e. a frozen archive of the pre-July-2026 regime despite the 'daily-update' filename. The FCA index page now also links aggregated-net-short-positions.xlsx and uk-reportable-shares-list.xlsx, which repeat the CSV content."
+  },
+  "license": {
+    "name": "FCA website terms (all rights reserved; Open Government Licence only where expressly stated)",
+    "url": "https://www.fca.org.uk/legal",
+    "redistribution": "no",
+    "notes": "FCA terms (https://www.fca.org.uk/legal, section 3 Copyright notice): the FCA owns the material, downloads are for personal use or use within an individual firm, and copies must not be distributed or circulated to third parties. The Open Government Licence replaces those conditions only for datasets in the site's Data section where it is expressly stated, which the short selling register page is not. Internal use is allowed; redistribution is not. The old URL /terms-and-conditions returns 404."
+  },
+  "size": {
+    "records_estimate": 124000,
+    "bytes_estimate": 8500000,
+    "tokens_estimate": 3200000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Downloaded all files: CSVs total 894 KB (14,770 rows; 2.68 bytes per token measured by the harness); the xlsx sheet has 108,850 rows x 5 columns and is estimated at 70 bytes per row as CSV = 7.6 MB. Total about 8.5 MB / 2.68 = 3.2M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FCA short selling pages (official)",
+      "url": "https://www.fca.org.uk/markets/short-selling",
+      "license": "FCA terms",
+      "used": "yes",
+      "notes": "File URLs read from the page and verified."
+    },
+    {
+      "name": "GitHub search: fca short positions scrapers",
+      "url": "https://github.com/search?q=aggregated-net-short-positions.csv&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Hobby trackers that poll the same CSV; no maintained library."
+    }
+  ],
+  "prior_art_searched": "FCA site; GitHub code search for the CSV file name.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit is ignored (all four files, 4 MB, are always fetched). All four files are overwritten each day by the FCA, so a repeated collection should keep dated copies; delete the local files to refresh."
+  },
+  "edges": [
+    {
+      "to": "asic-short-position-reports",
+      "type": "complements",
+      "via": "ISIN / ticker, date",
+      "note": "Australian aggregate short positions; same disclosure idea under a different regime."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "issuer",
+      "note": "US outstanding short interest versus UK regulatory net short positions."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ESMA instrument reference data keyed on ISIN for the shares on the register."
+    },
+    {
+      "to": "fca-enforcement-notices",
+      "type": "complements",
+      "via": "position holder name (fuzzy)",
+      "note": "Short-selling and market abuse enforcement against named firms."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "position holder name (fuzzy) to 13F filer",
+      "note": "Holders appearing here also file 13F long positions in the US."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN -> LEI",
+      "note": "Maps each shorted UK issuer ISIN to its LEI."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN -> FIGI",
+      "note": "Maps ISINs to FIGI and tickers."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "via": "Short Selling Regulations 2025",
+      "note": "The statutory instrument behind the regime; the register changed on 13 July 2026."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "issuer, date",
+      "note": "US short sale volume counterpart."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "Audit: same subject from another angle or jurisdiction as fca-financial-services-register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCA Financial Services Register",
+      "url": "https://register.fca.org.uk/",
+      "why": "Entity register for the position holders; API needs a key."
+    },
+    {
+      "name": "CNMV (Spain) net short positions",
+      "url": "https://www.cnmv.es/portal/Consultas/EE/PosicionesCortas",
+      "why": "Spanish regulator's register, HTML table; not probed for bulk download."
+    },
+    {
+      "name": "AMF (France), BaFin (Germany), Consob (Italy), AFM (Netherlands) net short registers",
+      "url": "https://www.esma.europa.eu/",
+      "why": "EU national short-position registers under Regulation 236/2012; each a separate publisher."
+    }
+  ]
+}

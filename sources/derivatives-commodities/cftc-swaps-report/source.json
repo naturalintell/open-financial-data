@@ -1,0 +1,157 @@
+{
+  "id": "cftc-swaps-report",
+  "name": "CFTC Weekly Swaps Report",
+  "vertical": "derivatives-commodities",
+  "publisher": "U.S. Commodity Futures Trading Commission (Office of the Chief Economist)",
+  "jurisdiction": "US",
+  "homepage": "https://www.cftc.gov/MarketReports/SwapsReports/index.htm",
+  "description": "Weekly workbook summarising the US swaps market from swap data repository (SDR) records: notional outstanding, gross notional and transaction counts and dollar volume by asset class (interest rate, credit, FX), product, tenor, currency, cleared versus uncleared and venue type (SEF versus off-facility). Each edition is one xlsx with about 25 sheets; the archive holds every edition since the 2012 proposed version.",
+  "data_types": [
+    "market statistics",
+    "time series",
+    "swaps"
+  ],
+  "formats": [
+    "xlsx"
+  ],
+  "identifiers": [
+    "asset class",
+    "product",
+    "currency",
+    "tenor"
+  ],
+  "update_frequency": "weekly (Wednesday)",
+  "coverage": {
+    "start": "2012-11",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to 5 requests/s per host",
+    "endpoints": [
+      "https://www.cftc.gov/MarketReports/SwapsReports/Archive/index.htm (link index)",
+      "https://www.cftc.gov/sites/default/files/{YYYY-MM}/CFTC_Swaps_Report_{MM}_{DD}_{YYYY}.xlsx",
+      "https://www.cftc.gov/idc/groups/public/@swapsreport/documents/file/cftc_swaps_report_{MM}_{DD}_{YYYY}.xlsx (older editions)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One archive page lists about 725 static xlsx files; no key or limits. File URL layout changed several times so links are scraped, not generated. Workbooks need a spreadsheet reader to parse."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cftc.gov/webpolicy/index.htm",
+    "redistribution": "yes",
+    "notes": "CFTC publications are US federal government works."
+  },
+  "size": {
+    "records_estimate": 725,
+    "bytes_estimate": 58000000,
+    "tokens_estimate": 5000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Archive page links 725 unique workbooks; the sample workbooks are about 80 KB zipped each (58 MB total) and hold about 2,100 numeric cells plus 213 label strings, about 6,800 tokens of cell text per workbook by tokens.estimate_text; 725 x 6,800 = 4.9M tokens (older editions have fewer sheets, so this is an upper-middle figure).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CFTC Swaps Report Data Dictionary and Explanatory Notes",
+      "url": "https://www.cftc.gov/MarketReports/SwapsReports/DataDictionary/index.htm",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official field definitions for the workbooks."
+    }
+  ],
+  "prior_art_searched": "GitHub search for 'CFTC swaps report' scrapers and PyPI; none maintained for the weekly workbooks (cot_reports covers only Commitments of Traders). Wrote own link-scraper over the Archive page.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N means N newest workbooks. Full run: 725 files, about 58 MB, a few minutes; resumable. A few archive links are dead (404) and are skipped. Parsing needs an xlsx reader (openpyxl) in a later stage; sheet layout shifted in Oct 2015, Oct 2018 and Dec 2022 (methodology changes)."
+  },
+  "edges": [
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "derived_from",
+      "note": "Report is computed from SDR (DTCC, ICE, CME) swap records; the dissemination feed carries the trade-level records."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "Futures positioning from the same regulator; swaps report covers the OTC side."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "asset class",
+      "note": "BIS semiannual OTC derivatives statistics give the global notional outstanding against which the US weekly numbers can be compared."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "17 CFR Parts 43, 45",
+      "note": "Real-time reporting and SDR recordkeeping rules that generate the underlying data."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Same regulator; swap reporting failures are a frequent enforcement subject."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "note": "Interest rate swap volumes alongside funding and repo market data."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "note": "EU analogue: MiFID II transparency data for OTC derivatives."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "derived_from",
+      "via": "swap data repositories",
+      "note": "The weekly report aggregates the public swap data repositories including CME."
+    },
+    {
+      "to": "bis-otc-derivatives-statistics",
+      "type": "complements",
+      "via": "risk category",
+      "note": "US swap volumes next to global OTC survey totals."
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "influences",
+      "via": "17 CFR Part 43 / 45",
+      "note": "Relief letters change what swap data is reported."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFTC Swaps Report Notional Outstanding tables (HTML)",
+      "url": "https://www.cftc.gov/MarketReports/SwapsReports/NotionalOutstanding/index.htm",
+      "why": "HTML renderings of the latest week by asset class (L1/L2 pages) that can be scraped as text when xlsx parsing is unavailable."
+    },
+    {
+      "name": "BIS OTC derivatives statistics",
+      "url": "https://data.bis.org/topics/OTC_DER",
+      "why": "Global notional outstanding and gross market value, semiannual; international benchmark for US swaps data."
+    },
+    {
+      "name": "ESMA EMIR data and transparency statistics",
+      "url": "https://www.esma.europa.eu/data-reporting",
+      "why": "EU derivatives trade repository aggregate statistics (EMIR), analogue of the CFTC swaps report."
+    },
+    {
+      "name": "ISDA SwapsInfo",
+      "url": "https://www.swapsinfo.org/",
+      "why": "Aggregated SDR-based swap volume and trade-count tables built from the same public dissemination data; terms need review before bulk use."
+    }
+  ]
+}

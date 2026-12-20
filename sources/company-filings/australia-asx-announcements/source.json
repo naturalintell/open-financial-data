@@ -1,0 +1,176 @@
+{
+  "id": "australia-asx-announcements",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "ASX Delisted/historical company list",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/historical-announcements",
+      "why": "Codes of delisted entities for the full historic crawl."
+    },
+    {
+      "name": "ASX 4C / Appendix 5B quarterly cash flow reports",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements",
+      "why": "Structured small-cap cash burn data inside announcements."
+    },
+    {
+      "name": "ASIC takeover panel and enforcement releases",
+      "url": "https://asic.gov.au/about-asic/news-centre/",
+      "why": "Enforcement against listed companies."
+    },
+    {
+      "name": "ASX short sales and daily price data",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/historical-prices",
+      "why": "Market reaction to announcements; ASIC publishes daily short positions."
+    },
+    {
+      "name": "ASIC short position reports",
+      "url": "https://asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/",
+      "why": "Daily aggregated short positions (CSV) by ASX code."
+    },
+    {
+      "name": "Australian Business Register ABN Lookup bulk extract",
+      "url": "https://data.gov.au/data/dataset/abn-bulk-extract",
+      "why": "ABN to entity name mapping for all businesses; public bulk XML on data.gov.au."
+    },
+    {
+      "name": "NZX announcements",
+      "url": "https://www.nzx.com/announcements",
+      "why": "New Zealand continuous disclosure."
+    }
+  ],
+  "name": "ASX company announcements (market announcements platform)",
+  "publisher": "ASX Limited",
+  "jurisdiction": "AU",
+  "homepage": "https://www.asx.com.au/markets/trade-our-cash-market/announcements",
+  "description": "Every continuous-disclosure announcement lodged by ASX-listed companies: price-sensitive releases, quarterly activities and cashflow reports (Appendix 4C/5B), results, director interest notices (3X/3Y/3Z), substantial holder notices, capital raisings, meeting results and annual reports, as PDFs with headline, timestamp and price-sensitivity flag. The index goes back to 1998 by ticker and year.",
+  "data_types": [
+    "announcements",
+    "annual reports",
+    "insider/director interests",
+    "disclosure text",
+    "document index"
+  ],
+  "formats": [
+    "html",
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "ASX code",
+    "ASX idsId",
+    "documentKey"
+  ],
+  "update_frequency": "continuous (daily)",
+  "coverage": {
+    "start": "1998",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to ~5 req/s.",
+    "endpoints": [
+      "https://www.asx.com.au/asx/v2/statistics/announcements.do?by=asxCode&asxCode=CODE&timeframe=Y&year=YYYY",
+      "https://asx.api.markitdigital.com/asx-research/1.0/companies/{code}/announcements",
+      "https://asx.api.markitdigital.com/asx-research/1.0/markets/announcements",
+      "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/{documentKey}",
+      "https://www.asx.com.au/asx/research/ASXListedCompanies.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically moderate (keyless per-ticker-per-year HTML index, ~64k requests; PDFs only for the latest 5 per ticker via the CDN API, older PDFs need the click-through that the fetcher deliberately skips). Rated 5 because ASX terms require express written authority for commercial use. The per-ticker-per-year index is plain HTML and keyless (~45k requests for all codes and years), and the latest announcements are downloadable as PDFs through a JSON/CDN API. But historic PDFs sit behind displayAnnouncement.do, which requires accepting ASX's terms of use on a click-through page; the fetcher does not do that. Only currently listed codes are enumerable (delisted ones need another code source)."
+  },
+  "license": {
+    "name": "ASX Limited website terms of use / market announcements terms",
+    "url": "https://www.asx.com.au/legals/terms-of-use.html",
+    "redistribution": "no",
+    "notes": "Verified: the ASX announcement display page states announcements are free for private and personal investment use only and that use in connection with any trade or business, or other commercial use, needs the express written authority of ASX. A corpus build is likely commercial, so obtain ASX authority (or its data licence) first. The fetcher uses only unauthenticated endpoints and does not click through the terms page."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 200000000000,
+    "tokens_estimate": 4000000000,
+    "kind": "text",
+    "method": "First 8 listed codes averaged 62 announcements each in 2026 (496 rows measured). ~2,200 listed codes x ~40 per year x ~8 years average listed life + delisted issuers ~ 1.0M announcements. Index 'size' field averages ~200 KB per PDF => ~200 GB; pdftotext on sampled PDFs of this kind gives ~50 PDF bytes per text token (HKEX/CNINFO samples 35-64), so ~4B tokens. Note the fetcher can only collect the index plus ~5 latest PDFs per ticker, so most of the 4B tokens need ASX authority.",
+    "confidence": "low",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "chrisbrowne92/asx_announcements",
+      "url": "https://github.com/chrisbrowne92/asx_announcements",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Daily scrape of announcements; confirms the page-based approach."
+    },
+    {
+      "name": "maruthachalams/ASX_Announcement_Python_BS4",
+      "url": "https://github.com/maruthachalams/ASX_Announcement_Python_BS4",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "BeautifulSoup scraper of the same by-code listing."
+    },
+    {
+      "name": "desiguel/asx-announce-analysis",
+      "url": "https://github.com/desiguel/asx-announce-analysis",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Research use of announcements."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "Sample mode: N = number of tickers (alphabetical from ASXListedCompanies.csv), current year only; sample 8 yields ~500 rows and 3 PDFs. ~2,200 tickers x 29 years = ~64k requests (about 4 hours at 5 req/s), resumable per ticker-year file; PDFs for the latest 5 announcements per ticker via the CDN. Historic PDF download needs ASX's click-through acceptance (human) or an ASX data licence. Delisted codes are not in the CSV: seed them from the index of older years or from the leads."
+  },
+  "edges": [
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "company name / ACN",
+      "note": "ASIC company register to ASX issuer."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "",
+      "note": "Dual-listed (e.g. BHP, Rio) file 20-F/6-K with SEC."
+    },
+    {
+      "to": "australia-austender",
+      "type": "complements",
+      "via": "company name / ABN",
+      "note": "Federal contract awards to listed contractors."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Screen issuers and directors."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name / LEI",
+      "note": "Map issuers to LEI."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "",
+      "note": "Regional continuous-disclosure feeds."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "ASX code (P414)",
+      "note": "Wikidata company items carry ASX tickers."
+    }
+  ],
+  "prior_art_searched": "GitHub (asx announcements scraper), ASX developer pages"
+}

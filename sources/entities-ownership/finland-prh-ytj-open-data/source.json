@@ -1,0 +1,125 @@
+{
+  "id": "finland-prh-ytj-open-data",
+  "name": "Finland PRH Business Information System (YTJ) open API",
+  "vertical": "entities-ownership",
+  "publisher": "Finnish Patent and Registration Office (PRH)",
+  "jurisdiction": "FI",
+  "homepage": "https://avoindata.prh.fi/en",
+  "description": "Every Finnish company and organisation (about 595,000 records): business ID, names and name history, auxiliary names, legal form, main line of business (TOL), addresses, website, registered entries, status and EU ID. The entity spine for Finnish listed companies and their subsidiaries.",
+  "data_types": [
+    "entity register"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Business ID",
+    "EUID",
+    "TOL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1978",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No numeric limit published; helper throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://avoindata.prh.fi/opendata-ytj-api/v3/companies"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API, 100 per page; full crawl pages the whole unfiltered listing (8,319 requests, stable business-ID order)."
+  },
+  "license": {
+    "name": "PRH open data (reported as CC BY 4.0)",
+    "url": "https://prh.fi/en/companiesandorganisations/tietopalvelut/prhopendata.html",
+    "redistribution": "conditional",
+    "notes": "PRH page says the data are free of charge; CC BY 4.0 attribution is the commonly stated licence but was not visible in the fetched static pages. Email addresses and phone numbers are not included."
+  },
+  "size": {
+    "records_estimate": 831840,
+    "bytes_estimate": 2374000000,
+    "tokens_estimate": 654000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API totalResults for the unfiltered listing is 831,840 companies (including ceased ones; the earlier 595,468 was the OY-form subset). Mean 2,854 bytes/company from 7 pages spread across the listing; 3.63 bytes/token measured by ./ofd test -> 2.37 GB, ~654M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PRH open data API docs",
+      "url": "https://avoindata.prh.fi/en/info/swagger-ui",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Endpoint and date filters."
+    },
+    {
+      "name": "ivuorinen/business-data-fetcher",
+      "url": "https://packagist.org/packages/ivuorinen/business-data-fetcher",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "PHP client with bulk download of all companies."
+    }
+  ],
+  "prior_art_searched": "Web search for PRH/YTJ clients; official swagger is authoritative. PRH also publishes bulk JSON on its open data page (not verified).",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = first companies of the unfiltered listing. Full run pages all 8,319 pages in 50-page chunk files (resumable). Date-window filters were rejected because ~27,000 companies have no registration date. PRH also offers a compressed bulk file of valid companies."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "Business ID",
+      "note": "Finnish LEI records carry the business ID as registration number."
+    },
+    {
+      "to": "gleif-oc-lei-mapping",
+      "type": "joins_on",
+      "via": "Business ID (fi/<id>)",
+      "note": "OpenCorporates IDs."
+    },
+    {
+      "to": "norway-brreg",
+      "type": "complements",
+      "via": "organisation number",
+      "note": "Nordic register counterpart."
+    },
+    {
+      "to": "denmark-cvr-open-data",
+      "type": "complements",
+      "via": "registry id",
+      "note": "Nordic register counterpart."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "Business ID",
+      "note": "Finnish tenderers."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "fi/<id>",
+      "note": "Aggregated database."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Finnish XBRL/annual accounts via PRH",
+      "url": "https://www.prh.fi/en/kaupparekisteri/tilinpaatokset.html",
+      "why": "Financial statements for Finnish companies."
+    }
+  ]
+}

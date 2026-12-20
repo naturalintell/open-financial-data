@@ -1,0 +1,161 @@
+{
+  "id": "fac-single-audit-report-pdfs",
+  "name": "Federal Audit Clearinghouse single audit report PDFs (audited financial statements of US governments, universities and nonprofits)",
+  "vertical": "public-finance",
+  "publisher": "GSA Federal Audit Clearinghouse (FAC), for the Office of Management and Budget",
+  "jurisdiction": "US",
+  "homepage": "https://app.fac.gov/dissemination/search/",
+  "description": "The PDF of every single audit filed with the FAC since 2016: the independent auditor's opinion, the audited financial statements and notes of a US state, county, city, school district, tribe, university, hospital or nonprofit that spends at least $750,000 in federal awards (about 1,000,000 dollars from 2025), the schedule of federal awards, the internal-control and compliance reports, the findings and the auditee's corrective action plan. It is the largest open body of audited public-sector and nonprofit financial statements, and the narrative that the FAC's CSV tables only index.",
+  "data_types": [
+    "audited financial statements",
+    "auditor opinions",
+    "internal control and compliance reports",
+    "audit findings",
+    "notes to financial statements"
+  ],
+  "formats": [
+    "pdf"
+  ],
+  "identifiers": [
+    "FAC report_id",
+    "auditee UEI",
+    "auditee EIN",
+    "audit year",
+    "federal agency (ALN)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No published limit for the report PDF route. Each PDF needs one request (a 302 to a 30-second signed S3 link). The helper throttle gives about 2 s per PDF in testing.",
+    "endpoints": [
+      "https://app.fac.gov/dissemination/public-data/gsa/full/general.csv (report_id list)",
+      "https://app.fac.gov/dissemination/report/pdf/{report_id}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and a flat id list, but about 420,000 separate PDF requests, each a redirect to a short-lived signed link, about 2 s each in testing (about 10 days single-threaded, about 800 GB), and PDF text extraction is needed. Rated 3 for the number of requests; it would be 2 if the collection run can run parallel downloads without being throttled, which was not tested at scale."
+  },
+  "license": {
+    "name": "US government data (public information on FAC; auditee-authored statements)",
+    "url": "https://www.fac.gov/",
+    "redistribution": "conditional",
+    "notes": "FAC data is public by law (31 USC 7502) and dissemination is open; the PDFs are prepared by private audit firms for the auditee, so confirm reuse terms for commercial redistribution. Auditee contact PII appears in the CSV tables, not needed here."
+  },
+  "size": {
+    "records_estimate": 420000,
+    "bytes_estimate": 840000000000,
+    "tokens_estimate": 12000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "federal-audit-clearinghouse",
+      "fac-audit-findings-and-sefa-notes-prose"
+    ],
+    "method": "Report count: general.csv is 273,277,891 bytes (Content-Range) and four 300 KB ranges from 2018, 2020, 2022 and 2024 held 450 to 474 rows each, about 650 bytes per row, so about 420,000 reports. Mean text: pdftotext on 28 PDFs drawn at random from those ranges plus the ./ofd test sample (2016 to 2024, 10 to 313 pages) gave a mean of about 119k characters (range 15k to 317k, none empty). At 3.5 characters per token (number-dense statements) that is about 34k tokens per report; with a 0.9 haircut for scanned PDFs that yield no text (none seen in 28) the total is 420,000 x 29k, about 12B. Prose check: on 4 PDFs 10 to 23 percent of words were numbers, so the content is mostly prose and notes. unique_fraction 0.9: the notes to the schedule of expenditures and the finding texts are also in the FAC CSV tables (about 0.1B tokens).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GSA-TTS/FAC",
+      "url": "https://github.com/GSA-TTS/FAC",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "The FAC application source; documents the report PDF route and the public-data download links."
+    },
+    {
+      "name": "federal-audit-clearinghouse (this directory)",
+      "url": "https://www.fac.gov/data/download/",
+      "license": "US government",
+      "used": "yes",
+      "notes": "The CSV bulk tables from this source supply the report_id list."
+    }
+  ],
+  "prior_art_searched": "GitHub and fac.gov docs; the FAC repository documents the public-data CSVs but no bulk PDF archive exists, so the per-report PDF route is the only one.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of PDFs, spread across 4 ranges of general.csv so the sample spans 2016-2024. Full run downloads general.csv (273 MB) once, then about 420,000 PDFs into pdf/<year>/<report_id>.pdf, skipping existing files; resumable. 404 means a withdrawn report and is skipped. Run it with several workers if the FAC tolerates it. PDFs need pdftotext; scans would need OCR. The 1998-2015 Census-era filings have no PDF route on app.fac.gov (see leads)."
+  },
+  "edges": [
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "part_of",
+      "via": "report_id",
+      "note": "The PDFs behind every row of the FAC general table; its CSV findings_text and notes_to_sefa tables repeat a small part."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "auditee EIN",
+      "note": "Nonprofit auditees file a Form 990 with the same EIN: statements here, return there."
+    },
+    {
+      "to": "usaspending",
+      "type": "reports_on",
+      "via": "UEI, assistance listing number",
+      "note": "Audited expenditure of federal awards that USAspending records as obligated."
+    },
+    {
+      "to": "sam-gov-assistance-listings",
+      "type": "reports_on",
+      "via": "assistance listing number (ALN/CFDA)",
+      "note": "Programs audited in the schedule of expenditures of federal awards."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "government name, FIPS",
+      "note": "Survey totals beside the audited statements of the same governments."
+    },
+    {
+      "to": "gasb-pronouncements",
+      "type": "governs",
+      "note": "GASB standards govern the government financial statements in these reports."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Municipal issuers' continuing-disclosure audited statements overlap the same governments."
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "note": "GAO reports on single audit quality and federal grant oversight."
+    },
+    {
+      "to": "fac-audit-findings-and-sefa-notes-prose",
+      "type": "complements",
+      "via": "report_id",
+      "note": "Findings text and SEFA notes are extracted from these same reports; that source carries unique_fraction 0.1."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FAC historic Census-era single audits 1998-2015 (PDF images at facdissem.census.gov)",
+      "url": "https://www.fac.gov/data/download/historic/",
+      "why": "Another 18 years of filings; the CSVs are in the existing source but PDF access was not confirmed to work."
+    },
+    {
+      "name": "FAC API (api.fac.gov)",
+      "url": "https://www.fac.gov/api/",
+      "why": "OData tables with a free api.data.gov key; same data as the CSV bulk files."
+    },
+    {
+      "name": "Tribal and school district audits on state auditor sites",
+      "url": "https://www.fac.gov/",
+      "why": "Some states publish the same audits separately."
+    }
+  ]
+}

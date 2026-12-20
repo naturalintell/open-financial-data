@@ -1,0 +1,133 @@
+{
+  "id": "eba-transparency-exercise",
+  "name": "EBA EU-wide Transparency Exercise",
+  "vertical": "banking",
+  "publisher": "European Banking Authority",
+  "jurisdiction": "EU",
+  "homepage": "https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise",
+  "description": "Annual bank-by-bank disclosure of about 120 large EU/EEA banks: capital and leverage (tr_oth), credit-risk exposures by country, portfolio and NACE sector (tr_cre), market risk (tr_mrk) and sovereign exposures (tr_sov), in long-format CSV keyed by LEI, from 2013 to 2025. Standardised cross-country bank data of this depth is rare, and the file is a primary resource for EU banking-system research.",
+  "data_types": [
+    "bank disclosures",
+    "exposures",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "LEI",
+    "NSA (country)",
+    "NACE",
+    "item codes (EBA templates)"
+  ],
+  "update_frequency": "annual (December)",
+  "coverage": {
+    "start": "2013",
+    "end": "2025"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No published limit; the host rejects the stock python-urllib User-Agent.",
+    "endpoints": [
+      "https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise (and per-year pages)",
+      "https://www.eba.europa.eu/assets/TE2025/Full_database/<id>/tr_*.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Year pages hold direct CSV links, but each year uses a different URL layout (hand-listed in the fetcher) and the host returns 403 to the stock python-urllib User-Agent; the project's honest User-Agent is accepted. The 2024 page links only Power BI tools, so its CSV URLs (TE2024/Full_database/256109/) are listed in the fetcher; the 2025 page also carries an unrelated Risk Assessment Questionnaire annex xlsx that is downloaded too."
+  },
+  "license": {
+    "name": "EBA legal notice (reuse with acknowledgement of source)",
+    "url": "https://www.eba.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "Reproduction is authorised provided the source is acknowledged; read the legal notice for exceptions."
+  },
+  "size": {
+    "records_estimate": 24400000,
+    "bytes_estimate": 2277000000,
+    "tokens_estimate": 869000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD sizes of every CSV on the year pages sum to 2.04 GB (tr_cre 40-140 MB, tr_sov 4-118 MB per year), plus the 2024 CSVs found by URL pattern (119.0 + 95.7 + 18.0 + 4.2 MB = 237 MB, HEAD-checked) = 2.28 GB, divided by 2.62 bytes/token from ./ofd test on three 2 MB samples. Row count is approximate (~90 B/row).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub (EBA transparency exercise download) and the EBA site; no maintained scraper found, the year pages link plain CSVs.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = CSV files (sample files cut at 2 MB with Range). Full run saves every CSV and XLSX on 12 year pages plus the 2024 files (~2.3 GB), resumable."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Bank legal-entity identity and parents."
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "complements",
+      "via": "LEI/country",
+      "note": "Euro-area supervisory view of the same banks."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "country"
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "note": "US counterpart."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Banks' own ESEF annual reports."
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "implements",
+      "note": "Pillar 3 / CRR disclosure rules behind the exercise."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "note": "Implements the CRR Article 433 disclosure rules and the EBA mandate (Regulation 575/2013).",
+      "via": null
+    }
+  ],
+  "leads": [
+    {
+      "name": "EBA EU-wide stress test results",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-stress-testing",
+      "why": "Bank-level stress test data (2016, 2018, 2021, 2023, 2025); same site, similar CSV/Excel layout."
+    },
+    {
+      "name": "EBA Pillar 3 data hub",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "why": "Machine-readable Pillar 3 disclosures of EU institutions."
+    },
+    {
+      "name": "EBA Risk Dashboard and Risk Assessment Questionnaire annexes",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/risk-dashboard",
+      "why": "Quarterly EU banking risk indicators."
+    },
+    {
+      "name": "Basel Committee consolidated Pillar 3 / BCBS data",
+      "url": "https://www.bis.org/bcbs/publ/d600.htm",
+      "why": "Global Pillar 3 disclosure standards and Basel III monitoring data."
+    }
+  ]
+}

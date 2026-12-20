@@ -1,0 +1,144 @@
+{
+  "id": "financial-news-multisource-hf",
+  "name": "Financial News Multi-Source (HF): 57M news rows from 24 datasets",
+  "vertical": "research-text",
+  "publisher": "Brianferrell787 (Hugging Face), compiling 24 public datasets",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/Brianferrell787/financial-news-multisource",
+  "description": "57.1 million news and headline rows from 1990 to 2025, normalised into one Parquet schema from 24 public sets: FNSPID, Bloomberg/Reuters, NYT headlines and articles, All the News 2, Benzinga, Yahoo Finance, CNBC, front-page crawls, financial subreddits, Wikinews. One row is an article or headline with date, text, source subset and optional tickers.",
+  "data_types": [
+    "financial news",
+    "headlines",
+    "reddit finance posts"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "ticker (some subsets)",
+    "date",
+    "URL"
+  ],
+  "update_frequency": "irregular",
+  "coverage": {
+    "start": "1990",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "registration",
+    "rate_limit": "Gated dataset (auto-approval): requires a free Hugging Face account that accepts the access terms and a read token.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/Brianferrell787/financial-news-multisource",
+      "https://huggingface.co/datasets/Brianferrell787/financial-news-multisource/resolve/main/data/{subset}/{file}.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Needs an HF account and token (registration), then plain downloads of 157 parquet files (21.4 GB). Gate is auto-approved."
+  },
+  "license": {
+    "name": "Hugging Face 'other': non-commercial research and education only, no redistribution of article text, takedown on request; each of the 24 source sets keeps its own terms",
+    "url": "https://huggingface.co/datasets/Brianferrell787/financial-news-multisource",
+    "redistribution": "no",
+    "notes": "The dataset card (readable at resolve/main/README.md) makes you tick: non-commercial research/education use, 'I will not redistribute article text', cite the corpus and sources. Original content remains the publishers'; includes CC BY-NC FNSPID and scraped publisher text. Only the Wikinews subset is openly licensed."
+  },
+  "size": {
+    "records_estimate": 57100000,
+    "bytes_estimate": 53500000000,
+    "tokens_estimate": 13000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.45,
+    "overlaps_with": [
+      "fnspid-financial-news",
+      "wikinews-dumps",
+      "reddit-finance-arctic-shift"
+    ],
+    "method": "157 parquet files = 21.41 GB (blobs listing). Parquet-to-text expansion assumed 2.5x (not measured: gated, sample could not be read) = 53 GB / 4.1 bytes per token assumed = 1.3e10 tokens. Unique 0.45 because fnspid_news is 11.1 of 21.4 GB (52%) and other subsets re-host wikinews, reddit and NYT sets that are catalogued separately.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "HF_TOKEN"
+    ],
+    "steps": [
+      "Create or sign in to a free account at https://huggingface.co/join (a person must do this; it cannot be automated).",
+      "Open https://huggingface.co/datasets/Brianferrell787/financial-news-multisource and click 'Agree & Request Access'; fill in name/email, intended use, and tick the three boxes (non-commercial research use, no redistribution of article text, cite sources). Approval is automatic.",
+      "Go to https://huggingface.co/settings/tokens, create a token of type Read and copy it.",
+      "In the repo root create or edit the git-ignored file .env and add the line HF_TOKEN=hf_your_token_here.",
+      "Run ./ofd test financial-news-multisource-hf --limit 2 to verify (downloads the first 8 MB of 2 parquet shards)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "HF datasets / huggingface_hub",
+      "url": "https://huggingface.co/docs/huggingface_hub",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Tree API with blobs=true and resolve URLs with Bearer token."
+    },
+    {
+      "name": "Source datasets named on the card (FNSPID, All the News 2.0, Benzinga, NYT)",
+      "url": "https://huggingface.co/datasets/Brianferrell787/financial-news-multisource",
+      "license": "per source",
+      "used": "consulted",
+      "notes": "Underlying sets; FNSPID is catalogued as fnspid-financial-news."
+    }
+  ],
+  "prior_art_searched": "HuggingFace API listing (readable without login), dataset card (gated).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "Cannot be exercised without an HF token. limit = number of parquet shards (first 8 MB each, enough to prove access). Full run downloads 157 files (21.4 GB); read with pyarrow and drop the fnspid_news subset if fnspid-financial-news is already held."
+  },
+  "edges": [
+    {
+      "to": "fnspid-financial-news",
+      "type": "derived_from",
+      "note": "Contains FNSPID as the fnspid_news subset (52% of bytes)."
+    },
+    {
+      "to": "wikinews-dumps",
+      "type": "derived_from",
+      "note": "Includes a wikinews_articles subset."
+    },
+    {
+      "to": "reddit-finance-arctic-shift",
+      "type": "complements",
+      "note": "Includes a reddit_finance_sp500 subset."
+    },
+    {
+      "to": "nyt-archive-api",
+      "type": "complements",
+      "note": "NYT headlines and articles subsets overlap NYT archive metadata."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "joins_on",
+      "via": "ticker, date"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker"
+    }
+  ],
+  "leads": [
+    {
+      "name": "All the News 2.0 (components.one)",
+      "url": "https://components.one/datasets/all-the-news-2-news-articles-dataset",
+      "why": "2.7M articles 2016-2020 from 27 publishers; CC BY-NC."
+    },
+    {
+      "name": "Bloomberg/Reuters financial news (Philippe Remy, Ding et al.)",
+      "url": "https://github.com/philipperemy/financial-news-dataset",
+      "why": "Scraper/dataset of 2006-2013 headlines; legality uncertain."
+    },
+    {
+      "name": "danidanou/Reuters_Financial_News and Bloomberg_Financial_News (HF)",
+      "url": "https://huggingface.co/datasets/danidanou/Reuters_Financial_News",
+      "why": "Apache-2.0 label on re-hosted publisher text; provenance doubtful."
+    }
+  ]
+}

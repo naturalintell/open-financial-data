@@ -1,0 +1,159 @@
+{
+  "id": "poland-saos-court-judgments",
+  "name": "Poland SAOS: full-text judgments of common courts, Supreme Court, Constitutional Tribunal and KIO (547,000)",
+  "vertical": "enforcement-legal",
+  "publisher": "System Analizy Orzeczen Sadowych (SAOS), ICM University of Warsaw with the Ministry of Justice",
+  "jurisdiction": "PL",
+  "homepage": "https://www.saos.org.pl/",
+  "description": "SAOS republishes Polish judgments with a documented open REST dump API: 546,559 judgments (476,807 common-court, 38,081 Supreme Court, 9,503 Constitutional Tribunal, 22,168 National Appeal Chamber decisions on public procurement), each with judges, division, keywords, cited statutes (Dz.U. references), referenced case numbers and the full text as HTML. Commercial (gospodarczy) and civil divisions carry bank-loan, bill-of-exchange, company, bankruptcy, insurance and tax disputes.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "case number (sygnatura)",
+    "SAOS judgment id",
+    "court id",
+    "division id",
+    "Dz.U. journal reference"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990s (dense from 2000)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; requests of 100 judgments take 5-25 seconds. www.saos.org.pl serves a dead IPv6 address and rejects the stock python-urllib User-Agent (HTTP 406), so the fetcher forces IPv4; the project's honest User-Agent is accepted.",
+    "endpoints": [
+      "https://www.saos.org.pl/api/dump/judgments?pageSize=100&pageNumber={n}",
+      "https://www.saos.org.pl/api/dump/commonCourts?pageSize=100&pageNumber={n}",
+      "https://www.saos.org.pl/api/search/judgments?pageSize=10&pageNumber=0 (totalResults)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Documented keyless dump API with plain pagination: about 5,500 pages of 100 judgments, 17 GB of JSON in all (a few hours to a day at one request in flight). Slow server and the IPv4/User-Agent quirks noted under rate_limit."
+  },
+  "license": {
+    "name": "Public domain judgments (Polish Copyright Act art. 4); SAOS service data open",
+    "url": "https://www.saos.org.pl/help/index.php/dokumentacja-api/api-pobierania-danych",
+    "redistribution": "conditional",
+    "notes": "No explicit reuse licence was found on the SAOS documentation pages. Judgment texts are excluded from copyright by Polish law (Copyright Act art. 4); SAOS metadata and enrichment have no stated licence, so confirm before republishing a copy. Texts are anonymised by the courts."
+  },
+  "size": {
+    "records_estimate": 546559,
+    "bytes_estimate": 13700000000,
+    "tokens_estimate": 1200000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "search API totalResults = 546,559 judgments (2026-12-12). 2,999 judgments from random pages of the dump (30 pages x 100, plus a 26-page earlier draw), HTML stripped: mean 25.1 KB per judgment (civil 27.9 KB, criminal 25.7 KB, commercial 24.0 KB, labour 23.3 KB, Supreme Court 12.5 KB) = 13.7 GB, about 3.9B tokens at 3.5 bytes per token (Polish, assumed). Financial share by keyword screen (bank, loan, credit, bankruptcy, restructuring, tax, VAT, insurer, bill of exchange, leasing, securities, shares, company-form terms; at least 4 hits): commercial division 63%, civil 51%, criminal 20%, labour 13%, Supreme Court 15%, KIO 28%; weighted 35.5%, discounted to 30% because the screen is generous: 3.9B x 0.30 = 1.2B. AUDIT: totalResults 546,559 confirmed live. The 40-judgment sample is mostly Constitutional Tribunal rulings (the dump starts with them), mean 26.6k characters after stripping HTML, consistent with the 25.1 KB mean. Financial share 30% is a generous keyword estimate (low confidence).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SAOS API documentation (official)",
+      "url": "https://www.saos.org.pl/help/index.php/dokumentacja-api",
+      "license": "open",
+      "used": "yes",
+      "notes": "Dump API paging (pageSize min 10, max 100) and field list."
+    },
+    {
+      "name": "JuDDGES/pl-court-raw and pl-nsa (Hugging Face)",
+      "url": "https://huggingface.co/datasets/JuDDGES/pl-court-raw",
+      "license": "CC-BY-4.0",
+      "used": "consulted",
+      "notes": "Re-publications of common-court and administrative-court judgments from other official portals."
+    }
+  ],
+  "prior_art_searched": "GitHub (saos api clients), Hugging Face (JuDDGES, overthelex), SAOS docs.",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit counts judgments (pageSize = limit, minimum 10). Full run saves one JSON file per 100 judgments under judgments/pageNNNNN.json plus commonCourts.json (court and division reference list), resumable by page. Division type names (gospodarczy, cywilny, ...) come from commonCourts.json."
+  },
+  "edges": [
+    {
+      "to": "poland-sejm-eli-legal-acts",
+      "type": "reports_on",
+      "via": "Dz.U. journal reference (referencedRegulations)",
+      "note": "Every judgment lists the statutes applied."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "joins_on",
+      "via": "company name / KRS number in party text",
+      "note": "Commercial and bankruptcy parties are KRS entities."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "National case-law corpora."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "cited EU law",
+      "note": "Polish decisions cite EU directives on consumer credit and VAT."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "influences",
+      "via": "cited CJEU judgments",
+      "note": "CJEU rulings on VAT and Swiss-franc loans shape Polish decisions."
+    },
+    {
+      "to": "nbp-poland-api",
+      "type": "complements",
+      "via": "currency / interest benchmarks",
+      "note": "Swiss-franc mortgage and interest disputes."
+    },
+    {
+      "to": "poland-nsa-administrative-court-judgments-hf",
+      "type": "complements",
+      "via": "Dz.U. legal bases",
+      "note": "Common-court and Supreme Court judgments versus administrative-court tax and customs judgments."
+    },
+    {
+      "to": "poland-gpw-espi-ebi-reports",
+      "type": "reports_on",
+      "via": "issuer name",
+      "note": "Company disputes of listed issuers versus their ESPI/EBI current reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "JuDDGES/pl-nsa: Supreme Administrative Court and WSA judgments (1.9M)",
+      "url": "https://huggingface.co/datasets/JuDDGES/pl-nsa",
+      "why": "Administrative courts, with a large tax docket; see the poland-nsa source."
+    },
+    {
+      "name": "orzeczenia.nsa.gov.pl (CBOSA)",
+      "url": "https://orzeczenia.nsa.gov.pl/",
+      "why": "Official source of administrative court judgments (tax and customs)."
+    },
+    {
+      "name": "orzeczenia.ms.gov.pl",
+      "url": "https://orzeczenia.ms.gov.pl/",
+      "why": "Ministry of Justice portal of common-court judgments (about 440k)."
+    },
+    {
+      "name": "Poland KIO (National Appeal Chamber) rulings",
+      "url": "https://www.uzp.gov.pl/",
+      "why": "Public procurement appeals, partly inside SAOS."
+    }
+  ]
+}

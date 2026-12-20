@@ -1,0 +1,138 @@
+{
+  "id": "uk-lords-votes",
+  "name": "UK House of Lords divisions with every peer's recorded vote (Lords Votes API)",
+  "vertical": "politics-influence",
+  "publisher": "UK Parliament (House of Lords)",
+  "jurisdiction": "GB",
+  "homepage": "https://lordsvotes-api.parliament.uk/index.html",
+  "description": "One record is a Lords division with the full lists of Content and Not Content peers, tellers, whipping flag, government win and counts. 3,320 divisions since 1999. The Lords amends and delays Finance, banking and regulation bills, so these votes show where financial legislation was changed in the revising chamber.",
+  "data_types": [
+    "roll-call votes",
+    "member voting records"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "divisionId",
+    "member id (Parliament Members API)",
+    "bill / motion title"
+  ],
+  "update_frequency": "after each division",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; helper throttles per host.",
+    "endpoints": [
+      "https://lordsvotes-api.parliament.uk/data/Divisions/search?take=100&skip=0",
+      "https://lordsvotes-api.parliament.uk/data/Divisions/{divisionId}",
+      "https://lordsvotes-api.parliament.uk/data/Divisions/searchTotalResults"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API; about 34 search pages plus 3,320 detail calls (the search rows do not carry member lists)."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution required; includes Crown and Parliament copyright material."
+  },
+  "size": {
+    "records_estimate": 3320,
+    "bytes_estimate": 193000000,
+    "tokens_estimate": 54000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "searchTotalResults gives 3,320 divisions. Sample of the 8 newest: 58 KB per division, 3.58 bytes per token (./ofd test), so 3,320 x 58 KB = 193 MB, 54M tokens. Older divisions have fewer sitting peers so this is an upper estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Lords Votes API (official swagger)",
+      "url": "https://lordsvotes-api.parliament.uk/swagger/v1/swagger.json",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "take/skip paging parameters verified live (the Commons API uses queryParameters.* names instead)."
+    }
+  ],
+  "prior_art_searched": "developer.parliament.uk, GitHub for Lords votes scrapers (mySociety only, AGPL).",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = newest N divisions with detail. Full run about 3,350 requests, resumable by skipping existing <divisionId>.json."
+  },
+  "edges": [
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "note": "Commons and Lords stages of the same bills.",
+      "via": "bill title / date"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Lords debate text for each division.",
+      "via": "division date"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "influences",
+      "note": "Lords amendments change the Act text.",
+      "via": "bill -> Act"
+    },
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "joins_on",
+      "note": "Peers' declared interests against how they voted.",
+      "via": "peer / member id"
+    },
+    {
+      "to": "uk-parliament-committee-evidence",
+      "type": "complements",
+      "note": "Lords committees' evidence for the same policy areas."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "influences",
+      "note": "Lords divisions on financial-services secondary legislation and amendments to finance bills.",
+      "via": "statutory instrument title -> FCA rule basis"
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "complements",
+      "via": "member id, bill title",
+      "note": "Lords written questions and statements by the same peers."
+    },
+    {
+      "to": "uk-hm-treasury-publications",
+      "type": "complements",
+      "via": "bill title",
+      "note": "Treasury policy papers and consultations behind the finance bills voted on in the Lords."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party",
+      "note": "Party family context for peers' parties."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Lords Register of Interests",
+      "url": "https://members.parliament.uk/members/lords/interests/register-of-lords-interests",
+      "why": "Lords interests are not in the Commons Interests API; published as documents."
+    }
+  ]
+}

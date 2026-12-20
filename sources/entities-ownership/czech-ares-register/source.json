@@ -1,0 +1,139 @@
+{
+  "id": "czech-ares-register",
+  "name": "Czech ARES: Administrative Register of Economic Entities",
+  "vertical": "entities-ownership",
+  "publisher": "Czech Ministry of Finance",
+  "jurisdiction": "CZ",
+  "homepage": "https://ares.gov.cz/",
+  "description": "ARES aggregates the Czech business register, trade licence register, tax (VAT) register, statistical register (RES) and others into one record per ICO (company number): names, legal form, seat, NACE activities, VAT number and which source registers hold the entity. About 2.9 million subjects including sole traders; the key to Czech procurement, subsidy and court data.",
+  "data_types": [
+    "entity register"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ICO",
+    "DIC",
+    "NACE"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No numeric limit published; the helper throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/vyhledat (POST)",
+      "https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/{ico}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless JSON API, but there is no bulk file and search is capped at 1,000 results, so the full crawl sweeps ICO space in batches of 100 (about 91,000 requests). Check only 5 rps politeness; about 91,000 POSTs, many hours."
+  },
+  "license": {
+    "name": "Czech open data (ARES terms)",
+    "url": "https://ares.gov.cz/stranky/podminky-uziti",
+    "redistribution": "conditional",
+    "notes": "Terms page is a JS app and could not be read automatically; treat as conditional (attribution) until checked."
+  },
+  "size": {
+    "records_estimate": 2070000,
+    "bytes_estimate": 7640000000,
+    "tokens_estimate": 1970000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "czech-obchodni-rejstrik-open-data"
+    ],
+    "method": "Stratified random probe: 4,560 hits from 4,000 random mod-11-valid ICOs across 20 of the 100 1M-blocks gave 22.8% density of the 9.09M valid candidates (~2.07M entities; blocks 20-25M, 80M+ are empty) and 3,689 bytes/entity; 3.87 bytes/token measured by ./ofd test -> ~7.6 GB, ~1.97B tokens. Audit: a random probe of 1,774 ARES hits (5,000 random mod-11-valid ICOs) found 33% flagged active in the commercial register (VR), whose name, seat and legal-form data duplicate czech-obchodni-rejstrik-open-data; the other 67% (trade licence, VAT, statistical register, sole traders) are not in it, so unique_fraction 0.7 (was 0.8). The justice register is the more primary source and keeps its figure (company-filings vertical, not edited here).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ARES REST API Swagger",
+      "url": "https://ares.gov.cz/swagger-ui/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "vyhledat endpoint with ico list filter."
+    },
+    {
+      "name": "illagrenan/ares_util",
+      "url": "https://github.com/illagrenan/ares_util",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for single ICO lookups; not used."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI search for ARES clients; they only do single lookups, so the batch ICO sweep is original.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = entities found sweeping ICOs upward from 00000001. Full run: 100 blocks of 1M ICO numbers, only mod-11-valid candidates, 100 per POST; about 91,000 requests, many hours; resumable per block file."
+  },
+  "edges": [
+    {
+      "to": "czech-obchodni-rejstrik-open-data",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Full commercial register entries (owners, board) for the same entities."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Czech buyers and suppliers in TED notices carry ICO."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ICO via RA000163 / registeredAs",
+      "note": "Czech LEI records cite ICO as registration number."
+    },
+    {
+      "to": "gleif-oc-lei-mapping",
+      "type": "joins_on",
+      "via": "ICO (cz/<ico>)",
+      "note": "OpenCorporates IDs for Czech companies."
+    },
+    {
+      "to": "slovakia-registeruz",
+      "type": "complements",
+      "via": "ICO",
+      "note": "Neighbouring Slovak register with the same ICO scheme."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "cz/<ico>",
+      "note": "Aggregated company database."
+    },
+    {
+      "to": "slovakia-rpvs-open-data",
+      "type": "complements",
+      "via": "ICO",
+      "note": "Slovak counterpart register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Czech Justice Ministry dataor.justice.cz",
+      "url": "https://dataor.justice.cz/",
+      "why": "Business register full XML/CSV: owners, board, capital; already catalogued as czech-obchodni-rejstrik-open-data."
+    },
+    {
+      "name": "Czech insolvency register (ISIR) open data",
+      "url": "https://isir.justice.cz/",
+      "why": "Bankruptcy proceedings by ICO."
+    }
+  ]
+}

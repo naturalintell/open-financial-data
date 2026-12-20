@@ -1,0 +1,159 @@
+{
+  "id": "federal-audit-clearinghouse",
+  "name": "Federal Audit Clearinghouse (single audit reports and findings)",
+  "vertical": "public-finance",
+  "publisher": "US General Services Administration (FAC); historic data from the Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.fac.gov/data/",
+  "description": "Every Single Audit (Uniform Guidance) submitted by US states, local governments, universities and nonprofits that spend at least $750k (now $1M) in federal awards: auditee and auditor, opinion types, going-concern and material-weakness flags, each federal program audited (Assistance Listing number, amount expended, cluster), pass-through entities, and the text of audit findings and corrective action plans. It is the main public record of how federal grant money is accounted for downstream.",
+  "data_types": [
+    "audit reports",
+    "grants expenditure",
+    "findings text",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Report ID",
+    "Auditee UEI",
+    "Auditee EIN",
+    "Assistance Listing (CFDA) number",
+    "Federal award ID",
+    "Auditor EIN"
+  ],
+  "update_frequency": "daily (full CSVs regenerated daily)",
+  "coverage": {
+    "start": "1998",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key for the CSV downloads; the REST API (api.fac.gov) needs a free api.data.gov key and is not used.",
+    "endpoints": [
+      "https://app.fac.gov/dissemination/public-data/gsa/full/{table}.csv",
+      "https://app.fac.gov/dissemination/public-data/census/csv/census-{yyyy}.zip",
+      "https://www.fac.gov/data/download/current/",
+      "https://www.fac.gov/data/download/historic/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 28 keyless files (10 current CSVs, 18 yearly historic zips). Current files are 302-redirected to short-lived presigned S3 URLs, which urllib follows. Total about 4.2 GB as served."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fac.gov/data/",
+    "redistribution": "yes",
+    "notes": "fac.gov/data states the FAC data is free to use and in the public domain (a later check verified). The general table includes named contact persons, emails and phone numbers of auditees and auditors."
+  },
+  "size": {
+    "records_estimate": 12000000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 2400000000,
+    "kind": "tabular",
+    "method": "Content-Length of the 10 current CSVs sums to 3.36 GB (federal_awards 1.34 GB, notes_to_sefa 0.74 GB, passthrough 0.56 GB, general 0.27 GB, findings_text 0.26 GB, rest small); the 18 yearly historic zips sum to about 0.43 GB compressed, about 2.6 GB unzipped at a conservative 6x. Total about 6 GB / 2.5 bytes per token measured by ./ofd test on 4 MB of CSV across four tables.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FAC bulk downloads and data dictionary (official)",
+      "url": "https://www.fac.gov/data/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Download links parsed from the official pages."
+    },
+    {
+      "name": "GSA-TTS/FAC (source of the new FAC)",
+      "url": "https://github.com/GSA-TTS/FAC",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Schema and API (PostgREST) definitions."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts current-table CSVs, first 1 MB of each (4 is a good sample). Full run downloads the 10 current CSVs (3.4 GB) and the yearly historic zips 1998-2015 (0.4 GB compressed); the aggregate census-1998-2015.zip is skipped as a duplicate. Re-run daily to refresh the current tables, which are rewritten whole."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "Assistance Listing number / UEI",
+      "note": "Federal awards that the audits cover."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Nonprofit auditees also file Form 990."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Exempt-organisation registry."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "government name / FIPS",
+      "note": "Audited governments' own finance statistics."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "complements",
+      "note": "Auditor-side registry for public-company audits; FAC covers government-funded entities."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "joins_on",
+      "via": "UEI",
+      "note": "Auditee UEI is the SAM.gov registration id."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "OMB Uniform Guidance (2 CFR 200 Subpart F) mandates single audits; rule text lives in the Federal Register / eCFR."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FAC REST API (api.fac.gov)",
+      "url": "https://www.fac.gov/api/",
+      "why": "Row-level queries over the same tables; needs a free api.data.gov key."
+    },
+    {
+      "name": "FAC audit report PDFs",
+      "url": "https://app.fac.gov/dissemination/search/",
+      "why": "The actual auditors' report PDFs (large, per-report download links in general table)."
+    },
+    {
+      "name": "Federal Audit Clearinghouse Census-era data (data.gov archive)",
+      "url": "https://catalog.data.gov/dataset/federal-audit-clearinghouse",
+      "why": "Mirror of pre-2016 FAC data with dictionary."
+    },
+    {
+      "name": "OMB Compliance Supplement",
+      "url": "https://www.whitehouse.gov/omb/information-for-agencies/circulars/",
+      "why": "Annual audit guidance text for programs, supporting the findings text."
+    },
+    {
+      "name": "Oversight.gov (inspector general reports)",
+      "url": "https://www.oversight.gov/",
+      "why": "IG audit reports across federal agencies, text and metadata; JSON API."
+    }
+  ]
+}

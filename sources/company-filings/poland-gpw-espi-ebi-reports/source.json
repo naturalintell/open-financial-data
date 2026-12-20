@@ -1,0 +1,151 @@
+{
+  "id": "poland-gpw-espi-ebi-reports",
+  "name": "Warsaw Stock Exchange (GPW) ESPI and EBI issuer reports, 2004 to date",
+  "vertical": "company-filings",
+  "publisher": "Giełda Papierów Wartościowych w Warszawie S.A. (GPW)",
+  "jurisdiction": "PL",
+  "homepage": "https://www.gpw.pl/komunikaty",
+  "description": "Current and periodic reports that issuers on the Warsaw Main Market (ESPI, regulated information) and NewConnect (EBI) publish through GPW: dividends, resolutions of general meetings, major contracts, ratings, insider transactions, share-register changes, financial results and periodic report notices. One record is one report page with title, issuer, ISIN, legal basis, body text and the signatories; the English summary is included when filed. Polish language.",
+  "data_types": [
+    "regulated information",
+    "issuer current reports",
+    "periodic report notices",
+    "report metadata"
+  ],
+  "formats": [
+    "html",
+    "jsonl (extracted text)"
+  ],
+  "identifiers": [
+    "ISIN",
+    "issuer name",
+    "GPW report id (geru_id)",
+    "report number"
+  ],
+  "update_frequency": "continuous (about 25,000 reports a year)",
+  "coverage": {
+    "start": "2004-10",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None published; the site sits behind an F5 web application firewall that rejects direct attachment requests (HTTP 200 with a 'Request Rejected' page), so keep the request rate low.",
+    "endpoints": [
+      "https://www.gpw.pl/komunikat?geru_id={n}",
+      "https://www.gpw.pl/komunikaty"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Report pages are plain server-rendered HTML with a sequential integer id (1 to about 502,500), no key. But the full collection is about 502,000 single-page requests of 100 KB each (about 50 GB of HTML to get about 0.4B tokens of text), the host answers in about 1-2 s, and its WAF already blocks the attachment URLs (annual-report PDFs), so a sustained crawl may be throttled; rated 3, would be 2 if a full run proves smooth."
+  },
+  "license": {
+    "name": "GPW website terms; reports are public regulated information of the issuers",
+    "url": "https://www.gpw.pl/",
+    "redistribution": "unknown",
+    "notes": "No machine-readable licence; robots.txt allows the report pages (only one NewConnect path is disallowed). Terms of use not reviewed in detail: check before redistributing."
+  },
+  "size": {
+    "records_estimate": 502000,
+    "bytes_estimate": 2000000000,
+    "tokens_estimate": 440000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count: id range 1 (2004-10-06) to 502,460 (2026-12-12) read from the pages and the /komunikaty list; 3 of 89 sampled ids returned an empty report body (2005 ids), so about 500k records. Mean: 89 random ids across the range (2004-2026) parsed with the fetcher's extractor (div.report-data text only, menus and footers excluded): mean 3,274 characters, median 2,782, = 877 tokens by the repo estimator (Polish; includes the repeated form headings). 502k x 877 = 0.44B tokens; text bytes about 2 GB (HTML pages are about 100 KB each, so 50 GB transferred). Attachments (annual reports) are excluded: 31% of reports link one, but the WAF rejects the download.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GPW ESPI/EBI report pages",
+      "url": "https://www.gpw.pl/komunikaty",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "No public scraper found; the geru_id URL scheme and the report-data element were read from the live pages."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for gpw.pl ESPI scrapers (several stock-price scrapers, none for the report archive), the GPW site for an API or bulk export (none; GPW sells data via GPW Data).",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit = number of newest report ids. Full run walks ids 1..newest (resumable via state.json, appends to reports.jsonl), about 502k requests: at 5 requests per second about 28 hours of requests, in practice longer because pages take 1-2 s; run several workers over id ranges only if the host tolerates it. Attachment URLs are returned as 'Request Rejected' by the WAF and are not fetched. Empty bodies (early ids) are skipped."
+  },
+  "edges": [
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "ISIN / LEI",
+      "note": "Annual reports of the same Polish listed issuers."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "The ISIN in each report title maps to the issuer LEI."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "complements",
+      "via": "issuer name / KRS",
+      "note": "Court register entry of the same issuers."
+    },
+    {
+      "to": "nasdaq-nordic-company-announcements",
+      "type": "complements",
+      "via": "report type",
+      "note": "Nordic counterpart of a national regulated-information feed."
+    },
+    {
+      "to": "norway-oslo-newsweb",
+      "type": "complements",
+      "via": "report type",
+      "note": "Norwegian counterpart."
+    },
+    {
+      "to": "turkey-kap-disclosures",
+      "type": "complements",
+      "via": "report type",
+      "note": "Turkish counterpart."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "ISIN / ticker",
+      "note": "Price reaction to each announcement."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Market Abuse Regulation (EU) 596/2014 and the Transparency Directive require these disclosures."
+    },
+    {
+      "to": "poland-sejm-eli-legal-acts",
+      "type": "complements",
+      "via": "legal basis",
+      "note": "Reports cite the Polish acts (ustawa o ofercie, ustawa o obrocie) that mandate them."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GPW annual-report attachments (PDF) behind the WAF",
+      "url": "https://www.gpw.pl/komunikaty",
+      "why": "31% of reports link an attachment, mostly periodic reports; needs permission from GPW or a data licence (GPW Data)."
+    },
+    {
+      "name": "KNF prospectus and issuer notifications",
+      "url": "https://www.knf.gov.pl/",
+      "why": "Polish supervisor publications; prospectuses are in the ESMA register."
+    },
+    {
+      "name": "Poland RDF (e-sprawozdania) financial statements repository",
+      "url": "https://rdf-przegladarka.ms.gov.pl/",
+      "why": "Statements of every KRS company; Incapsula bot protection blocks automated access, so not buildable."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "hkex-news",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Contact: info@hkex.com.hk (HKEX) for written permission to collect HKEXnews disclosures, or buy a licensed feed from HKEX; alternative: issuers' own investor-relations pages and the SFC/CSRC cross-listing filings."
+    ]
+  },
+  "leads": [
+    {
+      "name": "HKEX List of Securities (ListOfSecurities.xlsx)",
+      "url": "https://www.hkex.com.hk/Services/Trading/Securities/Securities-Lists/Securities-Lists",
+      "why": "Stock code to ISIN, board lot, listing date."
+    },
+    {
+      "name": "HKEX Disclosure of Interests (DI) search",
+      "url": "https://di.hkex.com.hk/",
+      "why": "Substantial shareholder and director shareholding notices; a major ownership dataset; JS/session based."
+    },
+    {
+      "name": "SFC Register of licensed persons and enforcement news",
+      "url": "https://www.sfc.hk/en/Regulatory-functions/Enforcement/Enforcement-news",
+      "why": "Enforcement counterpart for the same issuers."
+    },
+    {
+      "name": "HKEX Daily Quotations and statistics",
+      "url": "https://www.hkex.com.hk/Market-Data",
+      "why": "Market data reacting to announcements."
+    },
+    {
+      "name": "Companies Registry (HK) e-Search",
+      "url": "https://www.cr.gov.hk/",
+      "why": "Registry of private and public companies; paywalled per search."
+    }
+  ],
+  "name": "HKEXnews: issuer announcements and filings (Main Board and GEM)",
+  "publisher": "Hong Kong Exchanges and Clearing Limited (HKEX)",
+  "jurisdiction": "HK",
+  "homepage": "https://www.hkexnews.hk/",
+  "description": "Every announcement, circular, annual and interim report, prospectus, listing document, proxy form and monthly return published by issuers on the Hong Kong exchanges since April 1999. One metadata record per document (stock code, headline category, title, timestamp, file link, size) plus the PDF/HTM document itself, in English and Chinese. This is the primary disclosure channel for HK-listed and most large China H-share and red-chip issuers.",
+  "data_types": [
+    "announcements",
+    "annual reports",
+    "circulars",
+    "prospectuses",
+    "disclosure text",
+    "document index"
+  ],
+  "formats": [
+    "json",
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "HKEX stock code",
+    "HKEX news id",
+    "ISIN (via securities list)"
+  ],
+  "update_frequency": "continuous (daily)",
+  "coverage": {
+    "start": "1999-04",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; keep to ~1 request per 0.2 s. Server returns at most 3000 rows per query, so iterate per day.",
+    "endpoints": [
+      "https://www1.hkexnews.hk/search/titleSearchServlet.do?fromDate=YYYYMMDD&toDate=YYYYMMDD&rowRange=N&market=SEHK&stockId=-1&category=0&documentType=-1&t1code=-2&t2Gcode=-2&t2code=-2&searchType=0&lang=EN",
+      "https://www1.hkexnews.hk/listedco/listconews/sehk/YYYY/MMDD/<id>.pdf",
+      "https://www1.hkexnews.hk/ncms/json/eds/lcisehk1relsdc_1.json"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Blocked by the publisher's terms, not by technical effort. HKEX Terms of Use s.5 prohibit programmatic or scripted access, bots and scrapers, and text or data mining or web scraping of the website for any purpose including AI training."
+  },
+  "license": {
+    "name": "HKEX Terms of Use (copyright HKEX / issuers; automated access and TDM/AI use prohibited without written consent)",
+    "url": "https://www.hkex.com.hk/Global/Exchange/Terms-of-Use",
+    "redistribution": "no",
+    "notes": "Terms of Use s.5 (checked 2026-12): prohibits programmatic, scripted or mechanical access, robots/bots/spiders/scrapers, and text or data mining or web scraping of the website for any purpose including AI training. Written permission can be requested from info@hkex.com.hk. Do not run the full crawl or redistribute without it; the sample fetcher is for verification only."
+  },
+  "size": {
+    "records_estimate": 2000000,
+    "bytes_estimate": 290000000000,
+    "tokens_estimate": 5800000000,
+    "kind": "text",
+    "method": "March-of-each-year recordCnt probes (2000: 1,340 ... 2026: 21,817 per month) scaled by ~0.7 for non-peak months give ~2.0M documents since 1999. FILE_INFO sizes of three ten-day windows average ~190 KB with ~80% PDFs, so ~1.7M text documents x 170 KB = ~290 GB. pdftotext on 2 sampled HKEX PDFs gave 64 PDF bytes per text token (text at 4.2 bytes/token), well above the 14 in tokens.py because announcements are short and PDF overhead dominates; 290 GB / 50 = ~5.8B tokens. Metadata rows alone add ~0.6B tokens (not counted). Token figure is low confidence: the 64 PDF bytes/token ratio came from only 2 sampled PDFs.",
+    "confidence": "low",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "simonplmak-cloud/hkex-filing-scraper",
+      "url": "https://github.com/simonplmak-cloud/hkex-filing-scraper",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Documents the titleSearchServlet.do JSON endpoint and its parameters; this fetcher re-implements the day-window loop with the shared http helper."
+    },
+    {
+      "name": "mikeyee Selenium gist (2019)",
+      "url": "https://gist.github.com/mikeyee/a6588d0209076c33bf699c62006a192a",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Obsolete browser-driven approach."
+    }
+  ],
+  "fetch": {
+    "full_fetch_notes": "No fetcher kept (audit): the publisher's terms forbid automated collection. info@hkex.com.hk (HKEX) for written permission to collect HKEXnews disclosures, or buy a licensed feed from HKEX; alternative: issuers' own investor-relations pages and the SFC/CSRC cross-listing filings.",
+    "declared": "blocked",
+    "blocked_reason": "HKEX Terms of Use s.5 prohibit programmatic or scripted access, bots and scrapers, and text or data mining or web scraping of the website for any purpose including AI training. Human route: info@hkex.com.hk (HKEX) for written permission to collect HKEXnews disclosures, or buy a licensed feed from HKEX; alternative: issuers' own investor-relations pages and the SFC/CSRC cross-listing filings."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "stock name / dual listing",
+      "note": "A+H share companies disclose in both systems."
+    },
+    {
+      "to": "taiwan-mops",
+      "type": "complements",
+      "via": "",
+      "note": "Greater-China issuer disclosure from Taiwan."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "company name",
+      "note": "Dual-listed or ADR issuers file the same events with the SEC."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name / LEI",
+      "note": "Map HK issuers to LEI."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "HKEX stock code (P414/P249)",
+      "note": "Wikidata carries HKEX tickers."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "",
+      "note": "Comparable annual-report corpus for EU issuers."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Price reaction to announcements."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Screen issuers and directors named in documents."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

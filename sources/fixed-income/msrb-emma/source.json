@@ -1,0 +1,172 @@
+{
+  "id": "msrb-emma",
+  "vertical": "fixed-income",
+  "name": "MSRB EMMA Municipal Disclosures and Trade Data",
+  "publisher": "Municipal Securities Rulemaking Board",
+  "jurisdiction": "US",
+  "homepage": "https://emma.msrb.org/",
+  "description": "The official repository of US municipal securities: official statements and preliminary official statements for roughly 1 million CUSIP-level offerings, continuing disclosure filings (annual financials, event notices), trade prices and yields from the real-time reporting system (RTRS), ratings, and primary-market data. Muni bonds are a roughly $4 trillion market, and EMMA is the only complete public source for issuer financial statements and trades.",
+  "data_types": [
+    "official statements",
+    "continuing disclosures",
+    "trade data",
+    "documents (PDF)"
+  ],
+  "formats": [
+    "pdf",
+    "html",
+    "csv (subscription)"
+  ],
+  "identifiers": [
+    "CUSIP-9",
+    "CUSIP-6 (issuer)",
+    "EMMA submission id",
+    "state"
+  ],
+  "update_frequency": "real-time",
+  "coverage": {
+    "start": "1990s (EMMA 2009; RTRS 2005)",
+    "end": "present"
+  },
+  "access": {
+    "method": "request",
+    "auth": "paid",
+    "rate_limit": "Website terms ban crawling; subscription feeds are licensed",
+    "endpoints": [
+      "https://emma.msrb.org/",
+      "https://www.msrb.org/Market-Data-and-Research/Data-Subscription-Services-and-Products"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "EMMA's Terms of Use (updated 2 Jan 2026) forbid scraping, systematic download, building databases for third parties and OCR; the front end returns HTTP 403 to non-browser clients behind a CUSIP disclaimer. Bulk access is a paid MSRB subscription."
+  },
+  "license": {
+    "name": "MSRB EMMA terms of use / subscription agreement",
+    "url": "https://emma.msrb.org/AboutEmma/UserAgreement",
+    "redistribution": "no",
+    "notes": "Individual viewing is free; automated collection and redistribution need a signed subscription agreement and fees (real-time trades from $11,000/yr, comprehensive T+1 files $5,500/yr; check the current price list). Academic access is a reduced-fee Academic Historical Transaction Data Product Agreement or WRDS, not free; the earlier \"free for academic researchers\" claim was not supported."
+  },
+  "size": {
+    "records_estimate": 40000000,
+    "bytes_estimate": 1500000000000,
+    "tokens_estimate": 60000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "method": "NOT measured (blocked). Assumption only: about 500,000 official statements x about 40,000 tokens each (about 80 pages) = 20B, plus about 2M continuing disclosure documents (annual reports, audited financials) x about 20,000 tokens = 40B; trade records ~1M/day are a separate tabular set. Treat as an order-of-magnitude guess; excluded from easy-source totals (difficulty 5).",
+    "confidence": "low",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "blaylock-emma-mcp (ark9164-create)",
+      "url": "https://github.com/ark9164-create/blaylock-emma-mcp",
+      "license": "unspecified",
+      "used": "no",
+      "notes": "Playwright-driven MCP for EMMA; works around the disclaimer in a headless browser, which the EMMA terms forbid."
+    },
+    {
+      "name": "harshkava/MSRB_TRADE_DATA",
+      "url": "https://github.com/harshkava/MSRB_TRADE_DATA",
+      "license": "unspecified",
+      "used": "no",
+      "notes": "Selenium scrape of the trade search window; same terms problem."
+    },
+    {
+      "name": "shaneshifflett/emmascraper.py",
+      "url": "https://gist.github.com/shaneshifflett/4549111",
+      "license": "unspecified",
+      "used": "no",
+      "notes": "2013 ASP.NET-era scraper; obsolete and against current terms."
+    }
+  ],
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "This source cannot be collected by script: EMMA's terms forbid it.",
+      "Academic route: request the MSRB academic historical data products (reduced fee, not free) via https://www.msrb.org/Market-Data-and-Research/Data-Subscription-Services-and-Products (a human step, needs a university affiliation).",
+      "Commercial route: open the MSRB Subscription Service portal linked from the same page, choose the Transaction, Primary Market and/or Continuing Disclosure service, sign and upload the Subscription Agreement, pay the fee listed in the price list.",
+      "After MSRB issues Gateway credentials, retrieve files with the scriptable interface described in the RTRS and EMMA subscriber specifications, then write a fetch.py for it."
+    ]
+  },
+  "fetch": {
+    "declared": "blocked",
+    "blocked_reason": "MSRB EMMA Terms of Use prohibit data mining, crawling, scraping and systematic download of the website; non-browser clients get HTTP 403. A human can instead (a) apply for the reduced-fee MSRB academic historical data products or use WRDS, (b) buy the MSRB Transaction, Primary Market and Continuing Disclosure subscription services (price list at msrb.org, agreement signed through the MSRB Subscription Service portal), or (c) ask MSRB External Relations (MSRBSupport@msrb.org) for written permission.",
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher. After licensing, files are retrieved through the MSRB Gateway scriptable file interface (T-files T1-/T5-/T20-ddmmyyyy.TXT) with credentials issued by MSRB."
+  },
+  "edges": [
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Ratings on the same municipal CUSIPs."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "note": "Corporate and agency counterpart to MSRB RTRS."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "issuer / FIPS",
+      "note": "Issuer finances behind the bonds."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "SEC oversight of municipal securities; Rule 15c2-12 requires continuing disclosure."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Single audits of state and local governments that borrow."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "Dealer conduct rules alongside MSRB rules."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "note": "Comments on MSRB rule proposals filed with the SEC."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MSRB Data Sets for Academics",
+      "url": "https://www.msrb.org/Market-Data-and-Research/Data-Subscription-Services-and-Products",
+      "why": "Free trade data for academic researchers; request by form, human step."
+    },
+    {
+      "name": "MSRB rule book and notices (G-, A-, D-series rules)",
+      "url": "https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules",
+      "why": "Plain HTML/PDF rules, regulation corpus; fetchable."
+    },
+    {
+      "name": "California Debt and Investment Advisory Commission (CDIAC) debt issuance data",
+      "url": "https://www.treasurer.ca.gov/cdiac/debtpubs/",
+      "why": "California local debt issuance reports; open data downloads."
+    },
+    {
+      "name": "Texas Bond Review Board Local Bond Debt data",
+      "url": "https://www.brb.texas.gov/",
+      "why": "Texas local government issuance database."
+    },
+    {
+      "name": "IRS Form 8038 tax-exempt bond data (SOI)",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-tax-exempt-bonds",
+      "why": "Tax-exempt bond issue statistics."
+    },
+    {
+      "name": "SEC municipal securities enforcement and rulemaking",
+      "url": "https://www.sec.gov/municipal-securities",
+      "why": "Orders and rule texts."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "brazil-receita-cnpj-open-data",
+  "name": "Brazil Receita Federal CNPJ open data (companies, establishments, partners, Simples)",
+  "vertical": "entities-ownership",
+  "publisher": "Receita Federal do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj",
+  "description": "Monthly snapshot of every Brazilian legal entity: Empresas (name, legal nature, capital, size), Estabelecimentos (about 60 million establishments with address, CNAE, status, dates), Socios (partners and administrators with entry date, qualification and masked CPF) and Simples/MEI status. The largest open ownership-and-entity register available; links to CVM filings and procurement through the CNPJ.",
+  "data_types": [
+    "entity register",
+    "beneficial ownership"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ",
+    "CNAE",
+    "CPF (masked)"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No limit documented; use one connection.",
+    "endpoints": [
+      "https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9",
+      "https://arquivos.receitafederal.gov.br/public.php/webdav/<YYYY-MM>/<file>.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Nextcloud public share read over WebDAV; about 8 GB of zips per month, no parsing problems but Latin-1, ';' separated, no header."
+  },
+  "license": {
+    "name": "Brazilian open data (Receita Federal), licence not stated",
+    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj",
+    "redistribution": "conditional",
+    "notes": "No dataset-specific licence was found on the Receita page (the site footer is CC BY-ND 3.0 for site content). Published under the Brazilian open data policy; personal data (partner names, masked CPF) falls under LGPD, so handle accordingly."
+  },
+  "size": {
+    "records_estimate": 180000000,
+    "bytes_estimate": 28400000000,
+    "tokens_estimate": 12200000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "PROPFIND listing of 2026-11 gives 7.87 GB of zips; measured inflation ratios on 5 MB prefixes (Socios 4.27, Empresas 3.64, Estabelecimentos 3.18, Simples 9.5) give about 28.4 GB; 2.33 bytes/token measured on Socios sample.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "rictom/cnpj-sqlite",
+      "url": "https://github.com/rictom/cnpj-sqlite",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "File layout and column names."
+    },
+    {
+      "name": "RFBpy",
+      "url": "https://pypi.org/project/rfbpy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloader/loader."
+    },
+    {
+      "name": "OpenCNPJ downloader",
+      "url": "https://github.com/hitmasu/opencnpj",
+      "license": "unknown",
+      "used": "yes",
+      "notes": "Docs mention the WebDAV route over the Nextcloud share, which this fetcher uses."
+    }
+  ],
+  "prior_art_searched": "GitHub search: several loaders exist but target the old dadosabertos.rfb.gov.br URL; WebDAV route confirmed live.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = Socios rows read from the first bytes of Socios0.zip (Range + zlib). Full run downloads every zip of the newest month (about 8 GB), resumable per file. The share token in the code is the public link id, not a credential. Keep one snapshot per quarter if history is wanted."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "CVM filings are keyed by CNPJ."
+    },
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Fund CNPJs."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Federal contracts and payments by supplier CNPJ."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name/CNPJ",
+      "note": "Sanctioned Brazilian entities."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "LEI registration numbers in Brazil."
+    },
+    {
+      "to": "gleif-oc-lei-mapping",
+      "type": "joins_on",
+      "via": "CNPJ (br/<cnpj>)",
+      "note": "OpenCorporates IDs."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "via": "issuer CNPJ",
+      "note": "Listed issuers' entity records."
+    },
+    {
+      "to": "brazil-tse-campaign-finance",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Corporate donors."
+    },
+    {
+      "to": "brazil-cvm-asset-manager-registry",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "CVM-registered administrators and managers."
+    },
+    {
+      "to": "brazil-bcb-ifdata",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Financial institutions are Receita entities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Brazil CNPJ dados abertos by BrasilAPI / minha-receita",
+      "url": "https://github.com/cuducos/minha-receita",
+      "why": "Derived API on the same data."
+    },
+    {
+      "name": "Brazilian CEIS/CNEP sanctions lists",
+      "url": "https://portaldatransparencia.gov.br/sancoes",
+      "why": "Debarred companies by CNPJ."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ibge-sidra",
+  "name": "IBGE SIDRA: Brazil's national statistics database",
+  "vertical": "macro",
+  "publisher": "Instituto Brasileiro de Geografia e Estatistica (IBGE)",
+  "jurisdiction": "BR",
+  "homepage": "https://sidra.ibge.gov.br/",
+  "description": "About 9,400 tables from 70 IBGE surveys: IPCA/INPC inflation, quarterly national accounts, monthly industry, retail and services surveys, labour force (PNAD Continua), household budgets, census, agriculture, business demography. One record is a value for a territorial unit, variable, classification category and period.",
+  "data_types": [
+    "time series",
+    "statistical tables",
+    "national accounts",
+    "prices",
+    "labour",
+    "census"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "SIDRA table id",
+    "CNAE",
+    "IBGE municipality code",
+    "state/region code"
+  ],
+  "update_frequency": "monthly to annual per table",
+  "coverage": {
+    "start": "1930s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "no published limit; 100,000 values per request",
+    "endpoints": [
+      "https://servicodados.ibge.gov.br/api/v3/agregados",
+      "https://apisidra.ibge.gov.br/values/t/{table}/n1/all/v/all/p/all"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless API but 9,400 tables each split into several 100,000-value requests; thousands to tens of thousands of requests."
+  },
+  "license": {
+    "name": "IBGE free use with attribution",
+    "url": "https://www.ibge.gov.br/en/institutional/terms-of-use.html",
+    "redistribution": "conditional",
+    "notes": "Free use citing IBGE as source; no formal open licence named."
+  },
+  "size": {
+    "records_estimate": 35141122,
+    "bytes_estimate": 8818872107,
+    "tokens_estimate": 2664311814,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Catalogue lists 9,391 tables; 20 random tables fetched in full at national/regional/state level averaged 0.94 MB CSV (3,743 values); 3.31 bytes/token from the ./ofd test sample. Heavy-tailed, so low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "sidrapy",
+      "url": "https://github.com/AlanTaranti/sidrapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python SIDRA client."
+    },
+    {
+      "name": "IBGE SIDRA API",
+      "url": "https://apisidra.ibge.gov.br/",
+      "license": "IBGE terms",
+      "used": "yes",
+      "notes": "Official URL pattern; the host answers 403 to curl with a generic UA but works through the repo http helper."
+    }
+  ],
+  "prior_art_searched": "GitHub (sidrapy, ibge), IBGE developer docs.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of tables (default 8), priority list first (IPCA, INPC, GDP, unemployment, industry), latest 12 periods. FULL RUN: Per table: metadata, periods list, then values at the coarsest territorial level (N1, else N2, else N3) for all periods and all categories of every classification; split by period when the API reports more than 100,000 values. Tables available only at municipal level are skipped and listed in data/_failed.txt. Expect ~9 GB of CSV and tens of thousands of requests."
+  },
+  "edges": [
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "derived_from",
+      "via": "PNADC survey",
+      "note": "SIDRA unemployment tables aggregate the PNAD Continua microdata."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "period, IPCA",
+      "note": "SGS re-hosts IPCA, GDP and activity indices."
+    },
+    {
+      "to": "brazil-ibge-pof",
+      "type": "derived_from",
+      "via": "POF survey",
+      "note": "Household budget survey tables."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "period",
+      "note": "Trade and industry production."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "CNAE industry",
+      "note": "Sector backdrop for listed issuers."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids / SDMX",
+      "note": "DBnomics mirrors a subset of national series; the national office is the primary source."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "inegi-bie-indicators",
+      "type": "complements",
+      "via": "period",
+      "note": "Latin American national statistics office (Mexico)"
+    }
+  ],
+  "leads": [
+    {
+      "name": "IBGE SIDRA bulk downloads / FTP",
+      "url": "https://ftp.ibge.gov.br/",
+      "why": "Microdata and bulk files beyond the SIDRA API."
+    },
+    {
+      "name": "IBGE CNAE and CONCLA classifications",
+      "url": "https://concla.ibge.gov.br/",
+      "why": "Industry codes for joining company data."
+    }
+  ]
+}

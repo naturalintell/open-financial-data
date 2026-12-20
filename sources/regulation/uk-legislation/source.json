@@ -1,0 +1,220 @@
+{
+  "id": "uk-legislation",
+  "name": "legislation.gov.uk: UK Acts, statutory instruments and retained EU law (CLML XML)",
+  "vertical": "regulation",
+  "publisher": "The National Archives (UK Government) / Office of the Queen's Printer for Scotland / Welsh Government / NI",
+  "jurisdiction": "GB",
+  "homepage": "https://www.legislation.gov.uk/developer",
+  "description": "The UK's official legislation database: Acts of Parliament and the Scottish, Welsh and Northern Irish legislatures, statutory instruments, and retained EU regulations, directives and decisions, as structured CLML XML with cross-references and amendment annotations. One record is an item (for example the Financial Services and Markets Act 2000 or an FCA/PRA-enabling SI). It is the primary legal source for UK financial regulation, much of which is delegated to SIs and then to the FCA Handbook.",
+  "data_types": [
+    "legislation",
+    "legal text",
+    "amendments",
+    "cross-references"
+  ],
+  "formats": [
+    "xml",
+    "atom",
+    "csv"
+  ],
+  "identifiers": [
+    "Legislation URI (type/year/number)",
+    "ISBN",
+    "Citation (e.g. 2000 c. 8)",
+    "Enabling power (parent Act)",
+    "EU document number (for retained EU law)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1267 (Statutes of the Realm); UK SIs from 1948",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Documented fair-use guidance at legislation.gov.uk/developer: keep to a low request rate (the site asks for at most a few thousand requests per five minutes).",
+    "endpoints": [
+      "https://www.legislation.gov.uk/{type}/data.feed?page={n}",
+      "https://www.legislation.gov.uk/{type}/{year}/data.csv",
+      "https://www.legislation.gov.uk/{type}/{year}/{number}/data.xml",
+      "https://www.legislation.gov.uk/{type}/{year}/{number}/data.akn"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and clean, but there is no bulk archive: the full collection is about 353,000 data.xml requests plus about 18,000 feed pages, 20+ hours at a polite rate. Re-rated from 2 to 3 in audit (hundreds of thousands of requests)."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "legislation.gov.uk publishes under the Open Government Licence v3.0 (Crown copyright, attribution required; third-party maps and images excluded). Developer terms at https://www.legislation.gov.uk/developer ask for fair-use request rates."
+  },
+  "size": {
+    "records_estimate": 353000,
+    "bytes_estimate": 9100000000,
+    "tokens_estimate": 135000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "eur-lex"
+    ],
+    "method": "Whole corpus: about 353,000 items and about 9.1 GB of CLML XML (earlier re-check counts). CLML is very tag-heavy: tag-stripped text of 30-40 random items per type measured 16.7 (ukpga), 14.6 (uksi) and 12.0 (ssi) raw bytes per token, so about 14 and about 650M tokens of whole-corpus text (the earlier 2.87B used 3.17 bytes per token of raw XML). This is all UK and retained-EU law, so tokens_estimate is the financial share, by title keywords (finance, tax, bank, insolvency, company, pension, insurance, credit, securities, consumer, competition) on the random samples: 35% of ukpga tokens, 13% of uksi, 3% of ssi, about 12% of the retained-EU types, giving about 1.9 GB of finance XML = about 135M tokens. Keyword matching on titles is crude and item sizes are heavy-tailed (a 40-item uksi sample averaged 142 KB against 27 KB in the earlier 240-item sample), so low confidence. About a quarter of the financial bytes are retained EU instruments copied from eur-lex, so unique_fraction 0.75.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "legislation.gov.uk developer API (official)",
+      "url": "https://www.legislation.gov.uk/developer",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Atom feed paging and data.xml URL scheme from the official documentation."
+    },
+    {
+      "name": "The National Archives developer pages (CLML schema)",
+      "url": "https://www.legislation.gov.uk/developer/formats/clml",
+      "license": "OGL v3.0",
+      "used": "consulted",
+      "notes": "Official CLML schema documentation used for field names; no community client needed."
+    },
+    {
+      "name": "Hugging Face datasets search: legislation.gov.uk",
+      "url": "https://huggingface.co/datasets?search=legislation.gov.uk",
+      "license": "OGL v3.0 (derived)",
+      "used": "no",
+      "notes": "Community dumps exist but are snapshots of unknown date; the API is authoritative."
+    },
+    {
+      "name": "legislation/data-documentation",
+      "url": "https://github.com/legislation/data-documentation",
+      "license": "not asserted (NOASSERTION on GitHub)",
+      "used": "consulted",
+      "notes": "The National Archives' own documentation of the data model and public APIs."
+    },
+    {
+      "name": "legislation/data-documentation",
+      "url": "https://github.com/legislation/data-documentation",
+      "license": "not asserted (NOASSERTION on GitHub)",
+      "used": "consulted",
+      "notes": "The National Archives' own documentation of the data model and public APIs."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'legislation.gov.uk' (2026-12) and the National Archives developer pages. Official API is complete; community dumps are snapshots. All six live-checked types (uksi, ssi, eur, eudn, nisr, ukla) return CLML from data.xml with the same code path.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts items, newest ukpga first (8 items = 5.8 MB). Full run walks every type's feed to its empty last page (about 18,000 pages of 20) then GETs data.xml for each item, about 353,000 requests; at one request per 0.2 s that is 20+ hours, so run per type in parallel hosts is not possible, run it overnight. Existing files are skipped on resume. data.xml returns the latest revised text; point-in-time versions are at /{type}/{year}/{number}/{yyyy-mm-dd}/data.xml and the enacted original at /enacted/data.xml (not fetched)."
+  },
+  "edges": [
+    {
+      "to": "fca-handbook",
+      "type": "governs",
+      "note": "The Financial Services and Markets Act 2000 and its SIs empower FCA and PRA rule-making.",
+      "via": "enabling Act"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "Retained EU law here is the UK copy of EU regulations still in force after Brexit.",
+      "via": "CELEX / EU document number"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "governs",
+      "note": "The Companies Act 2006 and its SIs define what Companies House registers and requires.",
+      "via": "Companies Act"
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "governs",
+      "note": "Accounts filing duties come from the Companies Act and SIs."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "governs",
+      "note": "The PSC register exists under Part 21A of the Companies Act 2006."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "note": "US federal statutes: the US counterpart."
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "BoE statutory framework comes from the Bank of England Act 1998."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "governs",
+      "note": "Land registration statutes and SIs define the register behind price paid data."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "governs",
+      "note": "UK sanctions regulations are statutory instruments (uksi) under the Sanctions and Anti-Money Laundering Act 2018.",
+      "via": "SI number"
+    },
+    {
+      "to": "uk-parliament-bills-api",
+      "type": "derived_from",
+      "note": "Acts are enacted bills.",
+      "via": "Act title / bill number"
+    },
+    {
+      "to": "uk-hmrc-internal-manuals",
+      "type": "governs",
+      "note": "Tax statutes are the basis of the HMRC manuals.",
+      "via": "statute citation"
+    },
+    {
+      "to": "uk-cma-cases",
+      "type": "governs",
+      "note": "Enterprise Act and competition statutes underpin CMA cases.",
+      "via": "statute citation"
+    },
+    {
+      "to": "uk-takeover-panel",
+      "type": "governs",
+      "note": "The Companies Act 2006 Part 28 gives the Takeover Code statutory force.",
+      "via": "statute citation"
+    }
+  ],
+  "leads": [
+    {
+      "name": "legislation.gov.uk point-in-time versions and enacted originals",
+      "url": "https://www.legislation.gov.uk/developer/uris",
+      "why": "Every dated version of an item; the time series needed to study how rules changed."
+    },
+    {
+      "name": "UK Parliament bills and Hansard API",
+      "url": "https://developer.parliament.uk/",
+      "why": "Bills in progress, amendments, divisions, written answers; the UK equivalent of congress-gov-bills."
+    },
+    {
+      "name": "Hansard (historic)",
+      "url": "https://api.parliament.uk/historic-hansard/index.html",
+      "why": "Debates since 1803 as open data; legislative intent text."
+    },
+    {
+      "name": "UK Parliament committee evidence (Treasury Committee)",
+      "url": "https://committees.parliament.uk/committee/158/treasury-committee/",
+      "why": "Oral and written evidence from banks and regulators."
+    },
+    {
+      "name": "The London Gazette",
+      "url": "https://www.thegazette.co.uk/data",
+      "why": "Official public record incl. insolvency, company and corporate notices (open API under OGL)."
+    },
+    {
+      "name": "PRA Rulebook",
+      "url": "https://www.prarulebook.co.uk/",
+      "why": "Prudential Regulation Authority rules; scrapeable HTML, the prudential complement to the FCA Handbook."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "fed-crisis-facility-transactions",
+  "name": "Federal Reserve crisis facility transaction data (Dodd-Frank s.1103 release: TAF, PDCF, TSLF, AMLF, CPFF, TALF, swap lines, Maiden Lane, AIG, discount window)",
+  "vertical": "central-banks",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/newsevents/reform-transaction-data.htm",
+  "description": "Transaction-level records of every Federal Reserve emergency lending and asset-purchase facility used in the 2007-2010 financial crisis, released under Dodd-Frank section 1103: each loan, borrower name, amount, collateral, rate and maturity for TAF, PDCF, TSLF, AMLF, CPFF, TALF, central bank swap lines, MBS purchases, Maiden Lane vehicles, AIG facilities, plus quarterly discount-window loan data. It shows which banks and dealers borrowed how much and when, and is the primary record of the crisis lender-of-last-resort response.",
+  "data_types": [
+    "loan-level transactions",
+    "borrower names",
+    "facility balances"
+  ],
+  "formats": [
+    "csv",
+    "xls"
+  ],
+  "identifiers": [
+    "borrower name",
+    "CUSIP (collateral)",
+    "borrower city/state",
+    "facility name"
+  ],
+  "update_frequency": "static (historical release; discount window series ended 2012)",
+  "coverage": {
+    "start": "2007-08",
+    "end": "2012"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented; fetcher uses default per-host throttle",
+    "endpoints": [
+      "https://www.federalreserve.gov/newsevents/reform_<programme>.htm",
+      "https://www.federalreserve.gov/newsevents/files/<name>.csv",
+      "https://www.federalreserve.gov/regreform/discount-window.htm"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSV and XLS files linked from programme pages; no auth. Wide CSVs have two header rows."
+  },
+  "license": {
+    "name": "US federal government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publication; see site disclaimer."
+  },
+  "size": {
+    "records_estimate": 60000,
+    "bytes_estimate": 4034864,
+    "tokens_estimate": 2500000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed Content-Length of the 36 CSV files linked from the programme pages (4.03 MB); test.json measured 1.6 bytes per token on wide CSVs, so about 2.5M tokens. Discount-window XLS quarterlies (about 10 files, binary) not included in the estimate.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve Board transaction data page",
+      "url": "https://www.federalreserve.gov/newsevents/reform-transaction-data.htm",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File URLs scraped from the programme pages."
+    },
+    {
+      "name": "GitHub search: fed section 1103 data",
+      "url": "https://github.com/search?q=federalreserve.gov+newsevents+files+talf.csv&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Only ad hoc analysis notebooks found, no maintained scraper."
+    }
+  ],
+  "prior_art_searched": "GitHub code search for talf.csv/pdcf.csv, Fed Board page, PyPI.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N downloads the first N data CSV files (each capped at 2 MB). Full run downloads all 36 CSVs (about 4 MB) plus discount-window quarterly XLS files; takes under a minute. Definitions files hold column descriptions."
+  },
+  "edges": [
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "via": "date",
+      "note": "FOMC minutes and statements narrate the facility launches whose loans are recorded here."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Borrowers overlap with failed or assisted institutions of 2008-2010."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "joins_on",
+      "via": "institution name / city / state",
+      "note": "Match borrowers to holding-company balance sheets."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "facility, date",
+      "note": "NY Fed SOMA, repo and primary dealer data run the same operations; PDCF borrowers are primary dealers."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "date",
+      "note": "H.4.1 weekly balance sheet aggregates these facilities."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "bank name",
+      "note": "Post-crisis stress tests followed the emergency support."
+    },
+    {
+      "to": "tarp-transaction-reports",
+      "type": "complements",
+      "via": "institution name",
+      "note": "TARP capital injections and Fed liquidity to the same firms."
+    },
+    {
+      "to": "fcic-final-report",
+      "type": "reports_on",
+      "via": "facility / firm",
+      "note": "FCIC report analyses use of these facilities."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "via": "date",
+      "note": "FRASER holds Fed annual reports and Board releases describing the programmes."
+    },
+    {
+      "to": "nyfed-crisis-programs-archive",
+      "type": "complements",
+      "via": "programme, date",
+      "note": "NY Fed operations, pricing and Maiden Lane statements for the same facilities."
+    },
+    {
+      "to": "fed-pandemic-facilities-documents",
+      "type": "complements",
+      "via": "facility",
+      "note": "Same facility names (PDCF, CPFF, TALF) revived in 2020; the second crisis."
+    },
+    {
+      "to": "fed-h41-weekly-release-archive",
+      "type": "complements",
+      "via": "date, facility",
+      "note": "Weekly H.4.1 balance sheet shows aggregate facility assets."
+    },
+    {
+      "to": "lehman-examiner-report",
+      "type": "complements",
+      "via": "Lehman / PDCF, TSLF",
+      "note": "Examiner narrative of Lehman use of PDCF and TSLF."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NY Fed programs archive (Maiden Lane, TALF, CPFF, PDCF holdings and auction results)",
+      "url": "https://www.newyorkfed.org/markets/programs-archive",
+      "why": "Auction results and holdings detail by programme."
+    },
+    {
+      "name": "GAO audit of Fed emergency assistance (GAO-11-696)",
+      "url": "https://www.gao.gov/products/gao-11-696",
+      "why": "Audit with borrower-level findings."
+    }
+  ]
+}

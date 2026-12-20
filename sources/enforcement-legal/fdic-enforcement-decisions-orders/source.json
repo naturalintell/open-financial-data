@@ -1,0 +1,132 @@
+{
+  "id": "fdic-enforcement-decisions-orders",
+  "name": "FDIC enforcement decisions and orders (EDOS)",
+  "vertical": "enforcement-legal",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://orders.fdic.gov/s/searchform",
+  "description": "The FDIC's searchable database of enforcement decisions and orders since 1989: cease-and-desist orders, civil money penalties, removal and prohibition orders and terminations against state nonmember banks and individuals, with the order PDFs. The state nonmember bank counterpart of the Fed and OCC action lists.",
+  "data_types": [
+    "enforcement orders",
+    "civil money penalties"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "bank name / FDIC certificate",
+    "order number (FDIC-yy-nnn)",
+    "individual name"
+  ],
+  "update_frequency": "monthly (last Friday)",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "n/a",
+    "endpoints": [
+      "https://orders.fdic.gov/s/searchform",
+      "https://www.fdic.gov/resources/enforcement/enforcement-actions/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Salesforce Experience Cloud guest app: unauthenticated Aura calls are refused (\"Guest user access is not allowed\", checked 2026-12) and www.fdic.gov returns 403 to scripted clients. Only a human using the browser UI can export."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies/",
+    "redistribution": "yes",
+    "notes": "US federal agency work."
+  },
+  "size": {
+    "records_estimate": 15000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 30000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED, not measured: ~15,000 orders since 1989 (the Fed lists ~2,900 for a similar span; FDIC supervises far more banks) x ~2k tokens. Fields the Download All export carries are documented on the ED&O help page; counts still unmeasured.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. In a normal browser open https://orders.fdic.gov/s/searchform (the \"ED&O Search Form\").",
+      "2. Leave every field empty and click \"Download All\" (the help page https://orders.fdic.gov/s/help says this downloads the complete listing of all ED&O records as an Excel file: bank, cert, category, action type, issued date, docket number, title, respondent, CMP, restitution).",
+      "3. Save the .xlsx under data/fdic-enforcement-decisions-orders/ . Order PDFs are linked from each Docket Number and need separate download; monthly new orders are listed at https://orders.fdic.gov/s/press-release-orders ."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FDIC BankFind API docs",
+      "url": "https://api.fdic.gov/banks/docs/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Covers institutions, failures, financials; no enforcement endpoint."
+    }
+  ],
+  "prior_art_searched": "api.fdic.gov docs, orders.fdic.gov robots (Salesforce default), fdic.gov (403).",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not automatable with the shared HTTP helper.",
+    "declared": "blocked",
+    "blocked_reason": "orders.fdic.gov serves results only through a JavaScript Salesforce community whose Aura endpoint rejects unauthenticated clients (\"Guest user access is not allowed\"); no bulk file or API exists (BankFind has no enforcement endpoint) and www.fdic.gov returns 403 to scripted clients. A human can use the page's own \"Download All\" button."
+  },
+  "edges": [
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "bank name",
+      "note": "Fed state member bank orders."
+    },
+    {
+      "to": "occ-enforcement-actions",
+      "type": "complements",
+      "via": "bank name",
+      "note": "OCC national bank orders."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "FDIC certificate",
+      "note": "Orders often precede failures."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC certificate / bank name",
+      "note": "Institution reference data."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "reports_on",
+      "via": "FDIC certificate",
+      "note": "Financial condition behind orders."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "bank name (RSSD)",
+      "note": "Holding company links."
+    },
+    {
+      "to": "ny-dfs-enforcement-actions",
+      "type": "complements",
+      "via": "bank name",
+      "note": "State-chartered banks face both."
+    },
+    {
+      "to": "fdic-oig-reports",
+      "type": "complements",
+      "via": "bank name / FDIC certificate"
+    }
+  ],
+  "leads": []
+}

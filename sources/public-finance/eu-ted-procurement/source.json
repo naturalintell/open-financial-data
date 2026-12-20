@@ -1,0 +1,171 @@
+{
+  "id": "eu-ted-procurement",
+  "name": "Tenders Electronic Daily (TED) daily notice packages",
+  "vertical": "public-finance",
+  "publisher": "Publications Office of the European Union",
+  "jurisdiction": "EU",
+  "homepage": "https://ted.europa.eu/en/simap/xml-bulk-download",
+  "description": "Every public procurement notice published in the Official Journal supplement by EU institutions and the 27 member states plus EEA countries: contract notices, award notices with winner and value, modifications, prior information notices, concessions and design contests, as TED-XML (to 2023) and eForms UBL XML (since 2023). About 7 million notices since 2010, covering roughly EUR 2 trillion a year of public spending and naming the buyers and winning suppliers.",
+  "data_types": [
+    "procurement notices",
+    "contract awards",
+    "structured",
+    "free text"
+  ],
+  "formats": [
+    "xml",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "TED publication number",
+    "notice UUID",
+    "CPV code",
+    "NUTS region",
+    "Organisation national id / VAT",
+    "Buyer and winner names"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2011 (daily packages); 2010 in the search API",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Search API is throttled per IP; packages are static downloads. Be polite (fetcher spaces requests).",
+    "endpoints": [
+      "https://ted.europa.eu/packages/daily/{yyyy}{nnnnn}",
+      "https://api.ted.europa.eu/v3/notices/search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless daily tar.gz packages, 7-30 MB each, about 250 per year from 2011 (about 3,900 files, roughly 37 GB compressed). No parsing needed to collect; the multi-schema XML (TED 2.0, R2.0.8/R2.0.9, eForms) matters only at the later parse stage."
+  },
+  "license": {
+    "name": "EU Commission reuse policy (Decision 2011/833/EU): free reuse, commercial or not, with source acknowledgement; TED editorial pages CC BY 4.0, system metadata CC0",
+    "url": "https://ted.europa.eu/en/legal-notice",
+    "redistribution": "conditional",
+    "notes": "TED legal notice: notices in the OJ Supplement fall under the Commission reuse policy (not literally CC BY 4.0) and can be freely reused for commercial or non-commercial purposes; acknowledge the source. Notices name contact persons of buyers (personal data); third-party rights excluded."
+  },
+  "size": {
+    "records_estimate": 7150000,
+    "bytes_estimate": 290000000000,
+    "tokens_estimate": 58400000000,
+    "kind": "mixed",
+    "method": "Search API totalNoticeCount for publication-date>=2010 is 7,148,394 notices. Package gz sizes by HEAD of 4 issues per year 2011-2025: about 7.5 MB (2011-2022) and 16 MB (2023+) x about 250 issues/yr = about 37 GB gz. A later check downloaded one package each from 2014, 2019, 2022 and 2024 and measured XML expansion 5.8-7.6x for 2014-2022 and 8.9x for 2024, so about 22.5 GB x 6.5 + 15.6 GB x 8.9 = about 290 GB of XML (the first-pass 10x applied to the newest package overstated this). Divided by 4.97 bytes/token measured by ./ofd test on 60 newest-schema notices (older TED-XML may tokenize differently).",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "TED Developer Docs and bulk packages (official)",
+      "url": "https://docs.ted.europa.eu/api/latest/index.html",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Package URL pattern and search API; the fetcher uses the daily packages."
+    },
+    {
+      "name": "OP-TED/ted-open-data",
+      "url": "https://github.com/OP-TED/ted-open-data",
+      "license": "EUPL-1.2",
+      "used": "consulted",
+      "notes": "EU's TED RDF/knowledge-graph project (mapping of notices to ePO); not copied."
+    },
+    {
+      "name": "digiwhist/opentender-data (DIGIWHIST / Opentender.eu)",
+      "url": "https://github.com/digiwhist",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Cleaned multi-country tender database built partly from TED; useful for parser design."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts daily packages (1 is a good sample: 18 MB, 3,700 notices). Full run walks years 2026 down to 2011, binary-searches each year's last issue number, then downloads every package (about 3,900 files, 37 GB compressed, about 290 GB of XML inside); resumable by skipping existing files. Issue numbers that return 404 are skipped. Parsing the tar is a later stage."
+  },
+  "edges": [
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "note": "UK procurement notices; UK was on TED until 2021."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "note": "OCDS mappings of European tenders including TED."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "US federal procurement counterpart."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "organisation id / LEI",
+      "note": "eForms notices carry organisation identifiers that resolve to LEIs."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Winning suppliers resolved to company registers."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "Directives 2014/24/EU, 2014/25/EU and 2009/81/EC mandate these notices (law-to-data direction cannot be expressed from this source, so complements)."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Lobbying around EU procurement rules."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "Listed contractors' annual reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TED CSV notice and award exports (data.europa.eu)",
+      "url": "https://data.europa.eu/data/datasets/ted-csv",
+      "why": "Pre-flattened CSVs of notices and awards, easier than XML."
+    },
+    {
+      "name": "Tenders Electronic Daily search API v3",
+      "url": "https://ted.europa.eu/api/documentation/index.html",
+      "why": "Keyless JSON search over 7M notices, field-level queries, expert query language."
+    },
+    {
+      "name": "Opentender.eu",
+      "url": "https://opentender.eu/",
+      "why": "Cleaned EU tender data with integrity indicators."
+    },
+    {
+      "name": "Tenders Electronic Daily RDF dumps (TED Open Data)",
+      "url": "https://data.ted.europa.eu/",
+      "why": "Procurement knowledge graph in RDF, SPARQL endpoint."
+    },
+    {
+      "name": "EU Funding and Tenders portal (grants and calls)",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home",
+      "why": "EU grants/tender calls and awards data."
+    },
+    {
+      "name": "Financial Transparency System (EU budget beneficiaries)",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/",
+      "why": "Who receives EU budget funds; downloadable XLS by year."
+    }
+  ]
+}

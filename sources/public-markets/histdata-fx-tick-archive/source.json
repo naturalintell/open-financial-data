@@ -1,0 +1,131 @@
+{
+  "id": "histdata-fx-tick-archive",
+  "name": "HistData.com free forex historical data (tick quotes and 1-minute bars, 2000-present)",
+  "vertical": "public-markets",
+  "publisher": "HistData.com",
+  "jurisdiction": "Global",
+  "homepage": "https://www.histdata.com/download-free-forex-data/",
+  "description": "HistData.com offers free downloads of FX and some index and commodity data as month-by-month zips: tick bid/ask quotes (from about 2010 for the majors), 1-minute bar quotes and trade bars for around 60 symbol pairs, in ASCII, MetaTrader, NinjaTrader and Excel layouts. Each file is fetched through a page form with a per-page token, and bulk access and automatic updates are sold separately.",
+  "data_types": [
+    "FX tick quotes",
+    "1-minute bars",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "currency pair (EURUSD)",
+    "timestamp (EST, no DST)"
+  ],
+  "update_frequency": "monthly (last update 2026-11-16 per the site)",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not published",
+    "endpoints": [
+      "https://www.histdata.com/download-free-forex-data/?/ascii/tick-data-quotes/{pair}/{YYYY}/{M}",
+      "https://www.histdata.com/get.php (POST with per-page token)"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Free access is a manual, browser-form flow with a token embedded in each page; automated bulk access is the paid FTP/Google Drive product."
+  },
+  "license": {
+    "name": "No licence published (terms page returns 404)",
+    "url": "https://www.histdata.com/download-free-forex-data/",
+    "redistribution": "unknown",
+    "notes": "The site's terms-and-conditions URL returns 'Page not found'; the cookie and privacy pages are the only legal text. Free downloads are offered for individual use; the site sells FTP/SFTP and automatic-update subscriptions for bulk access (about 7 USD a month for updates), which implies that scripted bulk collection of the free pages is not intended."
+  },
+  "size": {
+    "records_estimate": 0,
+    "bytes_estimate": 1000000000000,
+    "tokens_estimate": 380000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "dukascopy-tick-data",
+      "hf-expected-value-dukascopy-ticks"
+    ],
+    "method": "ASSUMED, not measured (no file listing without the manual form flow). About 50 pairs with tick data x about 190 months x about 25 MB zipped per pair-month x 4x expansion = 1 TB of CSV; at about 2.6 bytes per token = 3.8e11. FX tick quotes from different brokers largely duplicate each other, hence unique_fraction 0.3 against the Dukascopy node. Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "low",
+    "notes": "Excluded from the headline by difficulty 5."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "philipperemy/FX-1-Minute-Data",
+      "url": "https://github.com/philipperemy/FX-1-Minute-Data",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Community script that automates the HistData form flow; not adapted because the site meters bulk access through paid FTP."
+    }
+  ],
+  "prior_art_searched": "GitHub search for HistData downloaders; HistData site pages",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher. File pages follow /download-free-forex-data/?/{format}/{timeframe}/{pair}/{year}/{month}; the form posts tk, date, datemonth, platform, timeframe and fxpair to /get.php.",
+    "declared": "blocked",
+    "blocked_reason": "Free downloads are served only through a token-bearing browser form per pair and month, and the site sells FTP and automatic-update subscriptions for bulk access; scripting the free form to collect everything would sidestep that product, and no licence text exists (the terms URL 404s). Human route: download individual months in a browser for personal research, or buy the FTP/SFTP access the site offers."
+  },
+  "edges": [
+    {
+      "to": "dukascopy-tick-data",
+      "type": "complements",
+      "via": "currency pair, timestamp",
+      "note": "Another FX tick archive from a different broker feed."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "currency pair, date",
+      "note": "ECB reference rates versus market quotes."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "currency, date",
+      "note": "BIS triennial and effective exchange rate statistics."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "currency pair, date",
+      "note": "H.10 exchange rates against intraday quotes."
+    },
+    {
+      "to": "hf-expected-value-dukascopy-ticks",
+      "type": "complements",
+      "via": "currency pair, timestamp",
+      "note": "Dukascopy-sourced Parquet ticks for 9 pairs; overlaps with HistData quotes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TrueFX historical tick data (Integral)",
+      "url": "https://www.truefx.com/truefx-historical-downloads/",
+      "why": "Free monthly FX tick files for about 15 majors, requires free registration (needs_setup candidate)."
+    },
+    {
+      "name": "expected-value/dukascopy-ticks on Hugging Face",
+      "url": "https://huggingface.co/datasets/expected-value/dukascopy-ticks",
+      "why": "MIT-labelled Parquet mirror of Dukascopy ticks for 9 pairs (21 GB); underlying Dukascopy terms bar redistribution."
+    },
+    {
+      "name": "qleap/fx_majors_tick_ohlcv",
+      "url": "https://huggingface.co/datasets/qleap/fx_majors_tick_ohlcv",
+      "why": "MIT-labelled OHLCV aggregated from the Dukascopy mirror."
+    }
+  ]
+}

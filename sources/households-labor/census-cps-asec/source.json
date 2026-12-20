@@ -1,0 +1,145 @@
+{
+  "id": "census-cps-asec",
+  "name": "Census CPS ASEC (March supplement) public-use microdata",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau with the Bureau of Labor Statistics",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html",
+  "description": "The Annual Social and Economic Supplement to the Current Population Survey: about 75,000 households and 180,000 persons per year with money income by source (wages, interest, dividends, rent, pensions, transfers), poverty status, taxes and credits, noncash benefits, health insurance, work experience and migration. One row is a person (pppub), family (ffpub) or household (hhpub). It is the official source for US income, poverty and inequality statistics.",
+  "data_types": [
+    "household income by source",
+    "poverty",
+    "taxes and credits",
+    "benefit receipt",
+    "health insurance coverage",
+    "work experience"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "household id (H_IDNUM)",
+    "state FIPS (GESTFIPS)",
+    "person line number",
+    "year"
+  ],
+  "update_frequency": "annual (September)",
+  "coverage": {
+    "start": "2019 (csv zips; older years are fixed-width dat.gz)",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/cps/datasets/{year}/march/asecpub{yy}csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 140 MB csv zip per year, no key, plain csv. Older years only have fixed-width .dat.gz with SAS layouts (not covered by this fetcher)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 2720000000,
+    "tokens_estimate": 1350000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "census-cps-basic-monthly"
+    ],
+    "method": "open_remote_zip member sizes for the 8 csv zips 2019-2026 (hh+ff+pp, repwgt file excluded) sum to 2.72 GB. ./ofd test measured 2.01 bytes/token on 3,000 rows of pppub26 (wide numeric rows), so 2.72 GB / 2.01 = 1.35 B tokens. unique_fraction 0.9: the monthly basic file shares labour variables for the same March respondents. Set to supporting at a later check: survey microdata with wide numeric rows, not transaction or filing content.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census CPS ASEC datasets page (official)",
+      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names from the live listing."
+    },
+    {
+      "name": "ipumsr / IPUMS CPS",
+      "url": "https://cps.ipums.org/cps/",
+      "license": "free registration",
+      "used": "no",
+      "notes": "Harmonised alternative needing an account."
+    }
+  ],
+  "prior_art_searched": "Census CPS pages, GitHub (CPS ASEC loaders). Official csv zips need no wrapper.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of pppub{yy}.csv from the newest year's csv zip, read via HTTP Range (no full download). Full run: all asecpub{yy}csv.zip, about 8 x 140 MB; the zip also carries a 280 MB replicate-weight csv that is only used for variance estimation."
+  },
+  "edges": [
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "household id, state FIPS",
+      "note": "Same survey frame; ASEC adds the annual income and benefits supplement."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state FIPS, PUMA-level concepts",
+      "note": "Alternative large income and poverty microdata."
+    },
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "income, age, household composition",
+      "note": "Income and wealth surveys of the same households population."
+    },
+    {
+      "to": "census-saipe",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "SAIPE gives model-based county and school-district poverty; ASEC is the state-level survey benchmark (SAIPE inputs historically included CPS ASEC)."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "income concepts",
+      "note": "Survey versus tax-record income."
+    },
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "state, income",
+      "note": "Financial wellbeing against measured income."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "state",
+      "note": "Published poverty and median income series."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "income, employment",
+      "note": "Headline labour series that share the CPS frame."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CPS supplements (Displaced Workers, Unbanked/Underbanked, Job Tenure)",
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/2026/supp/",
+      "why": "Other supplement microdata under cps/datasets/{year}/supp."
+    }
+  ]
+}

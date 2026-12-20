@@ -1,0 +1,212 @@
+{
+  "id": "cepal-repositorio-fulltext",
+  "name": "ECLAC (CEPAL) Digital Repository: full text of 66,000 Spanish-language economic and social development documents",
+  "vertical": "research-text",
+  "publisher": "United Nations Economic Commission for Latin America and the Caribbean (ECLAC / CEPAL)",
+  "jurisdiction": "Global",
+  "homepage": "https://repositorio.cepal.org",
+  "description": "One record per document in the CEPAL institutional repository (DSpace 7): flagship surveys (Estudio Economico, Balance Preliminar, Panorama Social), Documentos de Proyectos, Serie Macroeconomia del Desarrollo, Politica Fiscal, Comercio Internacional, Financiamiento para el Desarrollo, session and conference documents, 1948 to present, mostly Spanish. The repository's own pdftotext layer is served as a TEXT bundle, so full text comes straight from the API. The corpus covers macroeconomics, public finance, trade, finance and development policy of Latin America and the Caribbean, a region the English-heavy directory barely covers.",
+  "data_types": [
+    "research reports",
+    "working papers",
+    "institutional documents",
+    "metadata"
+  ],
+  "formats": [
+    "txt",
+    "json"
+  ],
+  "identifiers": [
+    "handle",
+    "UN symbol (LC/...)",
+    "ISSN/ISBN",
+    "series"
+  ],
+  "update_frequency": "continuous (new documents weekly)",
+  "coverage": {
+    "start": "1948",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "robots.txt: Crawl-delay 10; /server/ and query-string URLs disallowed (only /server/api/core/bitstreams/ allowed). No key. The generic DSpace OAI-PMH and core/items endpoints answer 401/403 to scripts, but discover/search/objects with embed=bundles/bitstreams and the bitstream /content links work. The fetcher keeps to the 0.2 s per-host throttle; about 10 items per 4 s request.",
+    "endpoints": [
+      "https://repositorio.cepal.org/server/api/discover/search/objects?dsoType=ITEM&size=10&page={n}&sort=dc.date.accessioned,ASC&embed=bundles/bitstreams&embed.size=bundles=8&embed.size=bundles/bitstreams=40",
+      "https://repositorio.cepal.org/server/api/core/bitstreams/{uuid}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Re-check 2026-12-11: blocked by CEPAL's robots.txt (see fetch.blocked_reason). Technically the DSpace API route works keyless (sample passes), which is how the earlier level 2 came about, but it is a route the publisher forbids to generic crawlers and to AI crawlers by name. Plain keyless REST API with pagination (6,640 pages of 10) plus one GET per TEXT bitstream: about 70,000 requests in total, no parsing needed because the text layer is served ready-made. Sample of 400 random items: 12% of items with an ORIGINAL pdf have no text layer (scans, mostly pre-1990), 24% of records have no file at all (event and entity records)."
+  },
+  "license": {
+    "name": "UN ECLAC repository terms (free use with attribution)",
+    "url": "https://www.cepal.org/en/terms-use",
+    "redistribution": "unknown",
+    "notes": "CEPAL publications may be reproduced with citation of source; some co-publications carry third-party rights. Check terms before redistributing a derived corpus; training use is a downstream decision. The repository's robots.txt additionally disallows AI crawlers (ClaudeBot, anthropic-ai, CCBot, GPTBot...); the cepal.org terms page could not be read (Cloudflare 403 to scripted clients), so the licence name is unverified."
+  },
+  "size": {
+    "records_estimate": 66392,
+    "bytes_estimate": 8900000000,
+    "tokens_estimate": 920000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "finepdfs-hf",
+      "fineweb2-multilingual"
+    ],
+    "method": "Count: 66,392 items (API totalElements). Mean TEXT-bundle size 134,092 bytes per item measured on 400 items from 40 random result pages (median 35 KB, p90 344 KB, max 2.0 MB), so about 8.9 GB of text; ./ofd test measured 3.89 bytes per token on the first 20 items, giving about 2.3B tokens for the whole repository. CEPAL is a development commission, so tokens_estimate counts only the economics, finance, trade, fiscal and business share: items whose cepal.topicEng tags match economic/fiscal/trade/financial/monetary/investment/tax terms hold 42% of the sampled text bytes (no-topic records counted as non-economic), and 0.40 is applied: about 0.92B tokens. unique_fraction 0.6 because cepal.org PDFs are part of the Common Crawl derived sets finepdfs-hf and fineweb2-multilingual; the 12% of items that are scans are not in the count (see cepal-repositorio-scanned-ocr). Re-check 2026-12-11: independent 400-item random sample gave mean 171 KB of text per item (66,392 items), economics-topic share 47% of bytes by a strict tag list, so the 0.92B figure is not inflated; the source is blocked, so none of it counts toward the headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DSpace 7 REST API contract",
+      "url": "https://wiki.lyrasis.org/display/DSDOC7x/REST+API",
+      "license": "BSD-3-Clause (DSpace)",
+      "used": "yes",
+      "notes": "discover/search/objects with embed parameter and bitstream content links; same pattern works on other DSpace 7 repositories."
+    },
+    {
+      "name": "CEPAL OAI-PMH endpoint",
+      "url": "https://repositorio.cepal.org/oai/request",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Returned 403 to a scripted client; the REST discover route works instead."
+    },
+    {
+      "name": "MultiLegalPile / Spanish legal and administrative corpora (Niklaus et al. 2023, ACL)",
+      "url": "https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile",
+      "license": "CC-BY-NC-SA 4.0",
+      "used": "consulted",
+      "notes": "Shows the route of building Spanish/Portuguese official-text corpora from institutional sites; none of its sources is the CEPAL repository."
+    },
+    {
+      "name": "MarIA Spanish web corpus (BSC, Gutierrez-Fandino et al. 2022)",
+      "url": "https://huggingface.co/PlanTL-GOB-ES/roberta-base-bne",
+      "license": "Apache-2.0 (models)",
+      "used": "consulted",
+      "notes": "BNE crawl of .es domains with PDF text; confirms official PDFs are a main Spanish text source but excludes Latin American repositories."
+    }
+  ],
+  "prior_art_searched": "GitHub and Hugging Face for 'cepal repositorio dataset', DSpace 7 REST clients (dspace-python-client), MultiLegalPile and BNE/MarIA data sections.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No active fetcher: the DSpace API route is disallowed by robots.txt. No fetcher is shipped; one would be appropriate only with CEPAL's written permission.",
+    "declared": "blocked",
+    "blocked_reason": "repositorio.cepal.org/robots.txt (live 2026-12-11) disallows every generic crawler from /server/ and from any URL with a query string, allowing only /server/api/core/bitstreams/ (file downloads) and the human pages under /handle/, /items/; it sets Crawl-delay: 10 and disallows ClaudeBot, anthropic-ai, CCBot, GPTBot and other AI crawlers outright. The only working enumeration route, /server/api/discover/search/objects?...embed=bundles/bitstreams, is exactly what robots.txt forbids, and the permitted routes (sitemap_index.xml, /handle/<n>, /home) answer scripted clients with a Cloudflare 403 challenge. An earlier fetcher ignored robots.txt and the 10 s crawl delay, so no fetcher is shipped. What a human could do: ask CEPAL's library (via the contact page of cepal.org) for permission or a bulk export of the repository; with written permission the route could be used (DSpace 7 discover/search with embedded bundles, TEXT bitstreams, about 70,000 requests at the 10 s delay is about 8 days)."
+  },
+  "edges": [
+    {
+      "to": "un-digital-library-official-documents",
+      "type": "part_of",
+      "via": "UN symbol (LC/...)",
+      "note": "CEPAL documents are also catalogued in the UN Digital Library, which is blocked; this repository is the open route to the same regional-commission documents."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "country, topic",
+      "note": "Spanish-language regional economic analysis next to World Bank country documents."
+    },
+    {
+      "to": "imf-elibrary-fulltext-publications",
+      "type": "complements",
+      "via": "country, topic",
+      "note": "Same macroeconomic and fiscal subjects, produced by a UN regional commission."
+    },
+    {
+      "to": "unctad-publications-and-official-documents",
+      "type": "complements",
+      "via": "topic",
+      "note": "Sister UN bodies on trade and development policy."
+    },
+    {
+      "to": "imf-data",
+      "type": "reports_on",
+      "via": "country",
+      "note": "CEPAL's Estudio Economico and Balance Preliminar discuss the macro series published by IMF."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "reports_on",
+      "via": "country, HS product",
+      "note": "Trade analyses in CEPAL documents draw on Comtrade."
+    },
+    {
+      "to": "idb-projects-procurement-and-public-debt",
+      "type": "complements",
+      "via": "country",
+      "note": "Regional development-finance context for IDB projects and LAC public debt."
+    },
+    {
+      "to": "fineweb2-multilingual",
+      "type": "complements",
+      "via": "url",
+      "note": "The same PDFs partly appear in the crawl-derived corpus; this route is official and complete."
+    },
+    {
+      "to": "idb-publications-repository",
+      "type": "complements",
+      "via": "country, topic",
+      "note": "Same DSpace 7 pattern and Latin American development-finance subject matter."
+    },
+    {
+      "to": "ipea-repositorio-fulltext",
+      "type": "complements",
+      "via": "country/topic",
+      "note": "Brazilian federal economic research next to the regional commission's analysis."
+    },
+    {
+      "to": "cepal-repositorio-scanned-ocr",
+      "type": "complements",
+      "via": "handle",
+      "note": "Items with no text layer are listed there."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IDB Publications repository (publications.iadb.org)",
+      "url": "https://publications.iadb.org",
+      "why": "DSpace 7 with the same TEXT bundle pattern, Spanish and English development-finance reports, but fronted by a Cloudflare challenge that blocks scripted clients."
+    },
+    {
+      "name": "CAF Scioteca (scioteca.caf.com)",
+      "url": "https://scioteca.caf.com",
+      "why": "Development bank of Latin America DSpace repository; Incapsula blocks scripted access."
+    },
+    {
+      "name": "Banco de la Republica Colombia repository",
+      "url": "https://repositorio.banrep.gov.co",
+      "why": "DSpace 7 central-bank working papers and reports; Radware captcha on API calls."
+    },
+    {
+      "name": "CEPAL CEPALSTAT and Observatory documents",
+      "url": "https://statistics.cepal.org",
+      "why": "Statistics rather than text, but metadata ties to repository items."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "DSpace TEXT-bundle bitstreams (pdftotext layer already stored by the repository) are downloaded and joined with item metadata.",
+    "inputs": [
+      "discover/search/objects pages with embedded bundles",
+      "TEXT bitstream .txt files"
+    ],
+    "steps": [
+      "./ofd fetch cepal-repositorio-fulltext (full run, resumable via meta.jsonl)",
+      "drop text files with fewer than 500 bytes (scans); items flagged no_text_layer go to cepal-repositorio-scanned-ocr",
+      "filter to economic topics via meta.jsonl topics if only the finance share is wanted"
+    ],
+    "tools": [
+      "python3 stdlib"
+    ],
+    "compute": "about 70,000 HTTP requests, roughly 6 hours at the polite throttle; no parsing."
+  }
+}

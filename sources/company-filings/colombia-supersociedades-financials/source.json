@@ -1,0 +1,162 @@
+{
+  "id": "colombia-supersociedades-financials",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "Superintendencia Financiera de Colombia: issuers and financial entities data",
+      "url": "https://www.superfinanciera.gov.co/",
+      "why": "Securities register (RNVE) and supervised-entity financials."
+    },
+    {
+      "name": "Colombia Supersociedades '1000 empresas' ranking",
+      "url": "https://www.datos.gov.co/browse?q=supersociedades",
+      "why": "Largest companies ranking data."
+    },
+    {
+      "name": "Chile CMF financial statements (XBRL)",
+      "url": "https://www.cmfchile.cl/institucional/estadisticas/",
+      "why": "Chile issuer statements in downloadable files."
+    },
+    {
+      "name": "Mexico BMV/CNBV issuer filings",
+      "url": "https://www.bmv.com.mx/",
+      "why": "Mexican issuer disclosure; need to test scrapability."
+    },
+    {
+      "name": "Peru SMV open data",
+      "url": "https://www.smv.gob.pe/",
+      "why": "Peru issuer filings."
+    },
+    {
+      "name": "Argentina CNV open data (Autopista de Informacion Financiera)",
+      "url": "https://www.cnv.gov.ar/sitioweb/",
+      "why": "Issuer filings."
+    },
+    {
+      "name": "Datos abiertos Colombia Superfinanciera series",
+      "url": "https://www.datos.gov.co/browse?q=superfinanciera",
+      "why": "Bank statistics, exchange rate."
+    }
+  ],
+  "name": "Colombia Superintendencia de Sociedades: NIIF (IFRS) financial statements, concept-level",
+  "publisher": "Superintendencia de Sociedades (Supersociedades), Colombia, via datos.gov.co",
+  "jurisdiction": "CO",
+  "homepage": "https://www.datos.gov.co/browse?q=Estados%20Financieros%20NIIF&Autor=Superintendencia%20de%20Sociedades",
+  "description": "Machine-readable XBRL financial statements filed under Colombian IFRS (NIIF) by companies supervised by Supersociedades (thousands of private and public firms): cover sheet, statement of financial position, comprehensive income, other comprehensive income and cash flows. One row is one reported concept for one company, period and filing, keyed by NIT, so whole balance sheets of Latin American private companies can be rebuilt.",
+  "data_types": [
+    "financial statements",
+    "XBRL facts",
+    "entity filings",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "NIT (tax id)",
+    "filing number (numero_radicado)",
+    "instance code",
+    "taxonomy id"
+  ],
+  "update_frequency": "annual (filing season) with periodic refresh",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA API: anonymous use is throttled by IP (an app token raises limits); 50,000 rows per request.",
+    "endpoints": [
+      "https://www.datos.gov.co/resource/6hqw-m3dm.csv",
+      "https://www.datos.gov.co/resource/pfdp-zks5.csv",
+      "https://www.datos.gov.co/resource/prwj-nzxa.csv",
+      "https://www.datos.gov.co/resource/y3gh-x5g7.csv",
+      "https://www.datos.gov.co/resource/ctcp-462n.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata API with simple $limit/$offset paging; about 920 requests of 50,000 rows for the full 45.6M rows. Anonymous IP throttling is possible at volume (a free Socrata app token, not required, helps)."
+  },
+  "license": {
+    "name": "Creative Commons Attribution Share-Alike 4.0 (CC BY-SA 4.0)",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+    "redistribution": "conditional",
+    "notes": "Dataset metadata (licenseId CC_40_BY_SA) requires attribution to Supersociedades and share-alike for derivatives."
+  },
+  "size": {
+    "records_estimate": 45590000,
+    "bytes_estimate": 10600000000,
+    "tokens_estimate": 3460000000,
+    "kind": "tabular",
+    "method": "SODA count(*) per dataset on 2026-12-11: 9,622,096 + 19,638,408 + 8,091,357 + 1,878,008 + 6,360,333 = 45,590,202 rows. ./ofd test on 10,000 sample rows gave 232 bytes per CSV row and 3.06 bytes/token => 10.6 GB and ~3.5B tokens.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "Socrata terms",
+      "used": "yes",
+      "notes": "Official paging parameters ($limit, $offset, $order)."
+    },
+    {
+      "name": "sodapy (xmunoz/sodapy)",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python Socrata client; unnecessary for plain paging."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "Sample mode: N = rows per dataset (sample 2000 -> 5 requests, 10,000 rows). ~920 CSV requests of 50,000 rows ordered by :id, saved as chunk files and skipped if present. Data are refreshed in place; for incremental updates re-run into a new directory. Companion datasets on datos.gov.co: Superfinanciera supervised entities, solidarity-economy statements (tic6-rbue), 'Estados Financieros USPEC' (xshb-7655)."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "NIT",
+      "note": "LEI records of Colombian entities carry NIT as registration id."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "NIT",
+      "note": "Registry mirror."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "",
+      "note": "Latin American issuer financials, public companies only in Brazil."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "XBRL concepts",
+      "note": "Same concept-per-row structure as US XBRL facts."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "Colombia macro context."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "",
+      "note": "IFRS-based filing systems in other regions."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

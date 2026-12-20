@@ -1,0 +1,165 @@
+{
+  "id": "sec-fund-shareholder-reports-ncsr",
+  "name": "SEC Fund Shareholder Reports (Forms N-CSR and N-CSRS)",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Certified annual (N-CSR) and semi-annual (N-CSRS) shareholder reports of registered management investment companies: manager letters and market commentary, performance discussion, schedules of investments, financial statements, notes, auditor reports and CEO/CFO certifications. Long narrative plus statement text covering the whole US mutual fund and closed-end fund industry, 2003 to now.",
+  "data_types": [
+    "annual reports",
+    "semi-annual reports",
+    "fund commentary",
+    "financial statements",
+    "text"
+  ],
+  "formats": [
+    "txt (complete submission text: HTML/XML/PDF documents inside)",
+    "tsv index"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID",
+    "class ID",
+    "accession number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2003",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Per-filing crawl of about 159,000 submissions; large multi-fund filings; HTML/text parsing required. Since 2024 the SEC's tailored shareholder reports (N-CSR XBRL) add structured data."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 158868,
+    "bytes_estimate": 320000000000,
+    "tokens_estimate": 9500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Filing counts measured from SEC's filings_type_year CSV (re-check): N-CSR 80,283 + N-CSRS 73,301 + N-CSR/A 4,026 + N-CSRS/A 1,258 = 158,868. Tokens assumed ~60,000 visible-text tokens per submission (schedules and statements dominate; a family-wide report is far larger than a small trust's), ~9.5B; raw ~2 MB per submission. Tokens per filing not measured. sec-edgar-filings discounts these forms, so this source keeps unique_fraction 1.0. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-fund-shareholder-reports-ncsr. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "secedgar",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Bulk and per-filing EDGAR downloader that works from the quarterly full-index files, same approach as the EDGAR-index fetchers here."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://pypi.org/project/sec-edgar-downloader/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-company filing downloader; confirmed the Archives/edgar/data/<CIK>/<accession>.txt pattern."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, SEC developer docs (EDGAR full-index)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Full run reads ~95 quarterly indexes and downloads ~159,000 submissions (hundreds of GB raw), resumable per file. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "reports_on",
+      "note": "Schedules of investments in the report mirror N-PORT positions."
+    },
+    {
+      "to": "sec-fund-prospectuses-485",
+      "type": "complements"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of"
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "CIK / series ID"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "CIK / series ID"
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "joins_on",
+      "via": "auditor",
+      "note": "Audit reports in the filings."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "note": "Corporate analogue of annual reports."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Rule 30e-1 and Form N-CSR requirements."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tailored shareholder reports (N-CSR with XBRL) from 2024",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "New structured performance and cost tables for each fund share class."
+    },
+    {
+      "name": "Form N-CSR certifications and Form N-30B-2",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Older quarterly reports to shareholders (pre-2003)."
+    },
+    {
+      "name": "Form N-2 closed-end fund reports and 40-17G fidelity bonds",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Closed-end funds and fidelity bond filings."
+    }
+  ]
+}

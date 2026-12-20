@@ -1,0 +1,161 @@
+{
+  "id": "brazil-cvm-open-data",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "CVM investment funds (FI) daily and monthly reports",
+      "url": "https://dados.cvm.gov.br/dados/FI/",
+      "why": "Daily NAV and portfolio composition of every Brazilian fund; huge and keyless; belongs with the funds sources."
+    },
+    {
+      "name": "CVM FII / FIDC / FIAGRO monthly reports",
+      "url": "https://dados.cvm.gov.br/dados/FII/",
+      "why": "Real-estate and receivables funds with loan-level data."
+    },
+    {
+      "name": "CVM sanctioning processes",
+      "url": "https://dados.cvm.gov.br/dados/PROCESSO/",
+      "why": "Enforcement cases against issuers and individuals."
+    },
+    {
+      "name": "CVM public offerings (OFERTA)",
+      "url": "https://dados.cvm.gov.br/dados/OFERTA/",
+      "why": "Equity and debt issuance records."
+    },
+    {
+      "name": "B3 listed companies and corporate actions",
+      "url": "https://sistemaswebb3-listados.b3.com.br/",
+      "why": "Exchange-side reference data and ticker mapping."
+    },
+    {
+      "name": "CVM RAD document download service",
+      "url": "https://www.rad.cvm.gov.br/ENET/",
+      "why": "The actual PDF/XBRL documents linked from IPE; the text corpus behind the index."
+    }
+  ],
+  "name": "Brazil CVM Dados Abertos: listed-company filings (DFP, ITR, FRE, FCA, IPE, VLMO, CGVN)",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/",
+  "description": "Yearly CSV bundles of everything Brazilian listed companies file with CVM: annual (DFP) and quarterly (ITR) financial statements by account line, the Formulario de Referencia (FRE, a long disclosure form covering risks, governance, pay, shareholders), registration forms (FCA), the IPE index of material facts, notices and meeting minutes with links to the documents, insider trading (VLMO) and governance code reports. One open, keyless host, no registration.",
+  "data_types": [
+    "financial statements",
+    "disclosure text",
+    "entity master",
+    "insider trading",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ",
+    "CVM code (Codigo_CVM)",
+    "ISIN (in register)",
+    "ticker"
+  ],
+  "update_frequency": "daily (DFP/ITR/FRE/IPE refreshed as filings arrive)",
+  "coverage": {
+    "start": "2003",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files served from a plain nginx index",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/{DFP,ITR,FRE,FCA,IPE,VLMO,CGVN}/DADOS/<family>_cia_aberta_<YYYY>.zip",
+      "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open nginx directory of zips; about 130 files, 830 MB zipped in total. Linked PDFs/documents (IPE Link_Download, rad.cvm.gov.br) are a separate, harder crawl and are not counted."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) / CVM open data policy",
+    "url": "https://dados.cvm.gov.br/",
+    "redistribution": "conditional",
+    "notes": "CVM publishes under its open-data policy (ODbL cited on the dataset pages: attribution and share-alike). Verify on the individual dataset page before redistributing derived databases."
+  },
+  "size": {
+    "records_estimate": 150000000,
+    "bytes_estimate": 17440000000,
+    "tokens_estimate": 5130000000,
+    "kind": "mixed",
+    "method": "Summed uncompressed member sizes read from the zip central directories of all 115 yearly zips (DFP 4.06 GB, ITR 11.7 GB, FRE 1.06 GB, IPE 0.30 GB, CGVN 0.16 GB, VLMO 0.10 GB, FCA 0.03 GB = 17.4 GB) divided by 3.4 bytes/token measured by ./ofd test on the sample. Excludes linked PDFs. Record count is a rough guess from ~115 bytes per statement row. Some repetition exists inside the yearly files (prior-period comparative columns, restated versions) but it is not another catalogued source, so unique_fraction stays 1.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "CVM official dados abertos portal",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "The directory layout and zip names are the official bulk interface; fetcher just lists each DADOS/ index and downloads."
+    },
+    {
+      "name": "GabrielFrat/CVM-Dados-Abertos",
+      "url": "https://github.com/GabrielFrat/CVM-Dados-Abertos",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Documentation notes only; not needed."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "Sample mode: N = lines kept per CSV member; sample 200 reads the newest zip of each of 7 families via HTTP Range (about 7 s). Full run downloads every yearly zip for 7 families (about 830 MB, ~130 files) plus cad_cia_aberta.csv; resumable (existing files skipped). CSVs are ISO-8859-1, semicolon separated. The current-year DFP zip is small until annual filings arrive in spring."
+  },
+  "edges": [
+    {
+      "to": "sec-foreign-private-issuer-filings",
+      "type": "complements",
+      "via": "ISIN / issuer",
+      "note": "Brazilian ADR issuers file 20-F/6-K with the SEC; CVM holds the home-country filings."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "CNPJ -> LEI",
+      "note": "LEI records for Brazilian entities carry the CNPJ registration id."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Federal spending recipients and sanctioned firms keyed by CNPJ."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Company registry mirror."
+    },
+    {
+      "to": "brazil-tesouro-direto",
+      "type": "complements",
+      "via": "",
+      "note": "Brazilian sovereign debt context for corporate issuers."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "",
+      "note": "Brazil central bank series (rates, FX) that drive reported financials."
+    },
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Periodic reports and public-offering registrations of the same CVM."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

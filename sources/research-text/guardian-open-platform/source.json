@@ -1,0 +1,145 @@
+{
+  "id": "guardian-open-platform",
+  "name": "The Guardian Open Platform content API (full text, 1999-present)",
+  "vertical": "research-text",
+  "publisher": "Guardian News & Media",
+  "jurisdiction": "GB",
+  "homepage": "https://open-platform.theguardian.com/",
+  "description": "Content API returning every Guardian and Observer article since 1999 with headline, standfirst, byline, section, tags and, with the developer key, the full body text. One record is one article; the business, money and economics sections hold two decades of UK and global financial reporting and commentary.",
+  "data_types": [
+    "news articles",
+    "commentary"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "article id",
+    "section",
+    "tags",
+    "web publication date"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "paid",
+    "rate_limit": "Developer key: 1 call per second and 500 calls per day (terms clause 4(b) and the key page); the earlier 12/s and 5,000/day figures are for older keys. Commercial keys are negotiated.",
+    "endpoints": [
+      "https://content.guardianapis.com/search?api-key={key}&section=business&show-fields=headline,trailText,bodyText,byline,wordcount&page-size=200&from-date=&to-date="
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Terms prohibit ML/AI training, text and data mining and scraping and require deletion within 24 h; only a negotiated commercial licence allows corpus use. The fetcher (kept for use under such a licence) works against the documented API."
+  },
+  "license": {
+    "name": "Guardian Open Platform Terms (Developer key: no ML/AI, no TDM, no scraping, delete within 24 h); content (c) Guardian News & Media",
+    "url": "https://www.theguardian.com/open-platform/terms-and-conditions",
+    "redistribution": "no",
+    "notes": "Clause 6(g) reserves all text-and-data-mining and AI rights; clause 5 requires re-requesting or deleting content every 24 hours. Commercial or rights-managed access is by arrangement (licensing@theguardian.com). Not redistributable."
+  },
+  "size": {
+    "records_estimate": 250000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 300000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "NOT MEASURED (key needed; the shared 'test' key is rejected). Finance share only: sections business and money hold about 250k items (docstring estimate) x about 800 words (about 1,100 tokens) = 2.8e8. Technology, environment, politics and global-development sections are fetched by the fetcher but not counted as finance. Blocked by terms, so excluded from the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "GUARDIAN_API_KEY"
+    ],
+    "steps": [
+      "This route is blocked for corpus use: read https://www.theguardian.com/open-platform/terms-and-conditions clause 6(g) (no ML/AI, no text and data mining).",
+      "Email licensing@theguardian.com (or use 'Request commercial key' at https://open-platform.theguardian.com/access/) asking for a commercial or rights-managed Content API key that permits AI training and corpus building.",
+      "After a written licence arrives, add GUARDIAN_API_KEY=your-key to the git-ignored .env in the repo root and remove fetch.declared from this source.json.",
+      "Run ./ofd test guardian-open-platform --limit 5 to verify (one page of business articles for January 2020); respect the licence's call quota."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Guardian Open Platform documentation",
+      "url": "https://open-platform.theguardian.com/documentation/",
+      "license": "terms apply",
+      "used": "yes",
+      "notes": "Endpoint, show-fields and paging parameters."
+    },
+    {
+      "name": "guardian/guardian-content-api (client libraries)",
+      "url": "https://github.com/guardian/content-api-scala-client",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official Scala client; REST calls are simple enough to use directly."
+    }
+  ],
+  "prior_art_searched": "Guardian developer docs, GitHub guardian org and community Python clients.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Blocked by terms; no fetcher is shipped (an API client would be appropriate once a commercial/rights-managed key permitting AI use is held). Needs GUARDIAN_API_KEY. limit = items on one page (max 50) of business for Jan 2020. Full run loops 6 sections x month windows from 1999 at 200 items per page; the Developer quota is 500 calls/day, so add a 1 s sleep and resume on re-run.",
+    "declared": "blocked",
+    "blocked_reason": "The Guardian Open Platform terms (https://www.theguardian.com/open-platform/terms-and-conditions, clause 6(g)) forbid using the Content API or its content for machine learning or AI purposes (including training), for text and data mining or aggregation, and for any bot, crawler or scraper; clause 5 also requires deleting all content within 24 hours. The free Developer key is limited to 1 call/s and 500 calls/day, and the Guardian's key page says AI training, text and data mining need a separate commercial key. A human could request a commercial or rights-managed key from licensing@theguardian.com; until then no corpus use is permitted."
+  },
+  "edges": [
+    {
+      "to": "fed-board-press-releases",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Press coverage of Fed decisions."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "article URL",
+      "note": "Guardian articles are indexed in GDELT."
+    },
+    {
+      "to": "nyt-archive-api",
+      "type": "complements",
+      "note": "US counterpart."
+    },
+    {
+      "to": "uk-ons",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "Coverage of UK statistics releases."
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Coverage of MPC decisions."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "URL",
+      "note": "Same articles also appear in CC-NEWS."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Guardian archive via Wayback or Common Crawl",
+      "url": "https://commoncrawl.org/",
+      "why": "Keyless but without the clean text fields."
+    },
+    {
+      "name": "BBC News/World Service open feeds",
+      "url": "https://www.bbc.co.uk/news/10628494",
+      "why": "RSS only; terms limit reuse (blocked for bulk)."
+    },
+    {
+      "name": "NewsAPI.org / GNews / Mediastack",
+      "url": "https://newsapi.org/",
+      "why": "Aggregator APIs with free tiers that forbid storage and redistribution."
+    }
+  ]
+}

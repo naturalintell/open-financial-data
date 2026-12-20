@@ -1,0 +1,142 @@
+{
+  "id": "nyc-dof-exemptions-tax-liens-housing-production",
+  "name": "NYC property tax exemptions, tax lien sale lists and affordable housing production",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Finance and HPD",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=property%20exemption",
+  "description": "Three NYC property-level tables: Department of Finance property exemption detail (every tax exemption code, such as 421-a, J-51, STAR and charitable exemptions, with exempt value per tax lot and year), the Department of Finance tax lien sale lists (lots put into the annual lien sale with notice cycle, tax class and building class), and HPD's affordable housing production by building (project, unit counts by income band, financing programme). One row is a lot-year exemption, a lot on a lien-sale list, or a building in a housing project. It shows tax expenditures, tax distress and subsidised supply by tax lot.",
+  "data_types": [
+    "tax exemptions",
+    "tax lien sales",
+    "affordable housing production"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BBL (boro, block, lot)",
+    "BIN",
+    "HPD project id",
+    "exemption code"
+  ],
+  "update_frequency": "daily to annual",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles by IP without an app token; optional SOCRATA_APP_TOKEN raises it.",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/muvi-b6kx.json",
+      "https://data.cityofnewyork.us/resource/9rz4-mjek.json",
+      "https://data.cityofnewyork.us/resource/hg8x-zxpr.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging, about 3.85 M rows in 3 datasets (roughly 80 requests)."
+  },
+  "license": {
+    "name": "NYC Open Data terms of use",
+    "url": "https://opendata.cityofnewyork.us/overview/#termsofuse",
+    "redistribution": "yes",
+    "notes": "Free public use, no registration. Lien lists are lots, not people."
+  },
+  "size": {
+    "records_estimate": 3847953,
+    "bytes_estimate": 5386209244,
+    "tokens_estimate": 1876727959,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts via $select=count(*): exemptions 3,574,260; tax lien lists 264,142; housing production 9,551. Bytes per row measured on 200-row samples (1,482 / 306 / 872 B), divided by 2.87 bytes per token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NYC Open Data Socrata API",
+      "url": "https://dev.socrata.com/foundry/data.cityofnewyork.us/muvi-b6kx",
+      "license": "terms of use",
+      "used": "yes",
+      "notes": "Official endpoints."
+    },
+    {
+      "name": "NYC Department of Finance property lien sales page",
+      "url": "https://www.nyc.gov/site/finance/property/property-lien-sales.page",
+      "license": "terms of use",
+      "used": "consulted",
+      "notes": "Field definitions for exemption codes."
+    }
+  ],
+  "prior_art_searched": "GitHub, Socrata docs, NYC DOF",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run ~3.85 M rows (~5.4 GB JSONL), resumable by page file. Offset paging on the 3.6 M-row exemption table is slow; if it times out, switch to keyset paging on parid as nyc-dof-property-assessment does."
+  },
+  "edges": [
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed values and sales that the exemptions reduce."
+    },
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Lot use and building class for each exemption."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Deeds and mortgages on lots that appear in lien sales."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "joins_on",
+      "via": "BBL / BIN",
+      "note": "Housing-code violations in projects and lien-sale lots."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "complements",
+      "via": "BBL / BIN",
+      "note": "Permits for new construction that receive 421-a style exemptions."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FIPS / address",
+      "note": "Federal subsidy data for the same affordable housing stock."
+    },
+    {
+      "to": "ny-local-assessment-rolls",
+      "type": "complements",
+      "via": "SBL / BBL",
+      "note": "State roll exemption fields for NYC and other localities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC Department of Finance property valuation and assessment (tax class 1-4 final rolls, archive)",
+      "url": "https://data.cityofnewyork.us/browse?q=DOF%20assessment%20roll",
+      "why": "Historic rolls complementing the current assessment file."
+    },
+    {
+      "name": "NYC Housing New York units by building and by project",
+      "url": "https://data.cityofnewyork.us/Housing-Development/Affordable-Housing-Production-by-Project/hq68-rnsi",
+      "why": "Project-level view of the same production data."
+    }
+  ]
+}

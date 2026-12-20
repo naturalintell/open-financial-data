@@ -1,0 +1,194 @@
+{
+  "id": "sec-8k-item-events",
+  "name": "SEC 8-K event index: acceptance timestamps and item codes for every Form 8-K (earnings, M&A, executive changes, cyber incidents)",
+  "vertical": "company-filings",
+  "publisher": "U.S. Securities and Exchange Commission (derived from EDGAR submissions)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+  "description": "One row per Form 8-K (and 8-K/A, 8-K12B) with CIK, company name, tickers, accession number, filing date, acceptance datetime to the second, report date, item codes and primary document. Item 2.02 rows are the earnings-release dates of every issuer, with no vendor needed; 1.01, 1.03, 1.05, 2.01, 5.02, 8.01 mark agreements, bankruptcies, cyber incidents, acquisitions, management changes. It is the event clock that links a disclosure to the price, halt, short-volume and options reaction.",
+  "data_types": [
+    "event index",
+    "earnings dates",
+    "8-K items",
+    "filing timestamps"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "CIK",
+    "ticker",
+    "accession number",
+    "8-K item code"
+  ],
+  "update_frequency": "daily (re-extract from the nightly submissions.zip)",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second and a User-Agent with a contact email. The zip is read by Range requests.",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+      "https://data.sec.gov/submissions/CIK{cik10}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Single bulk zip read by Range requests (about 1.4 GB), nothing per-filing. Needs a contact email in OFD_CONTACT."
+  },
+  "license": {
+    "name": "U.S. government work, public domain (SEC.gov website policy)",
+    "url": "https://www.sec.gov/privacy#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR data is public; fair-access limits apply."
+  },
+  "size": {
+    "records_estimate": 2100000,
+    "bytes_estimate": 520000000,
+    "tokens_estimate": 153000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "sec-edgar-company-submissions",
+      "sec-8k-current-reports"
+    ],
+    "method": "2.1M 8-K-family filings (from the SEC filing-count CSV used by sec-8k-current-reports); about 250 bytes per JSON line (cik, name, tickers, accession, 3 dates, form, items, document) = about 520 MB; /3.4 bytes per token (JSON default in tokens.py). Not measured on a sample. This is a projection of fields already in sec-edgar-company-submissions, hence low unique fraction.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-8k-item-events --limit 50. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Open .samples/sec-8k-item-events/events-00000.jsonl and confirm rows with form 8-K, an accepted timestamp and an items field such as 2.02,9.01."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC EDGAR submissions API documentation",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Field names (acceptanceDateTime, items) and the bulk zip."
+    },
+    {
+      "name": "sec-edgar-company-submissions (this directory)",
+      "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Same zip; this source is the 8-K projection."
+    },
+    {
+      "name": "sec-api.io / EDGAR 8-K item parsers",
+      "url": "https://github.com/search?q=edgar+8-K+items+acceptanceDateTime",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community parsers confirm the items field semantics."
+    }
+  ],
+  "prior_art_searched": "SEC developer docs, GitHub (edgar 8-K items extraction).",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit counts zip members (filer files) read in sorted order via open_remote_zip. Full run scans about 900k members (2000 per output shard, resumable) and takes roughly 2 to 4 hours at the fair-access limit because every member is a separate ranged read; downloading the zip once (1.4 GB) and reading it locally is faster. Double-check the member naming (CIK##########.json and -submissions-NNN.json) on first run."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "derived_from",
+      "via": "CIK + accession number",
+      "note": "Projection of the 8-K rows (form, acceptanceDateTime, items)."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "accession number",
+      "note": "The filings whose text is in the 8-K corpus; join for press-release text."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "accession number",
+      "note": "Filing index and documents."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK / ticker",
+      "note": "Ticker to CIK."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "influences",
+      "via": "ticker + timestamp",
+      "note": "8-K release is a typical trigger of news-pending halts."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "influences",
+      "via": "ticker + date",
+      "note": "Short volume reaction to the event date."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "via": "ticker + date",
+      "note": "Price and volume reaction to the 8-K acceptance time."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "joins_on",
+      "via": "CIK + fiscal period",
+      "note": "Earnings-release date versus the quarter's XBRL facts and their filed date."
+    },
+    {
+      "to": "nasdaq-earnings-dividend-split-calendars",
+      "type": "complements",
+      "via": "ticker + date",
+      "note": "Closed vendor calendar that this source reproduces from open filings."
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "CIK + date",
+      "note": "Form 4 trading around the event date."
+    },
+    {
+      "to": "sec-8k-nonreliance-and-auditor-change-index",
+      "type": "complements",
+      "via": "accession number",
+      "note": "Items 4.01/4.02 subset."
+    },
+    {
+      "to": "sec-8k-item-507-vote-results",
+      "type": "complements",
+      "via": "accession number",
+      "note": "Item 5.07 subset."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "ticker + date",
+      "note": "Item 2.02 earnings releases align with call dates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC EX-99.1 press release exhibits",
+      "url": "https://www.sec.gov/Archives/edgar/data/",
+      "why": "Earnings release text with the reported EPS next to each 2.02 row."
+    },
+    {
+      "name": "SEC 8-K Item 5.07 vote results",
+      "url": "https://www.sec.gov/search-filings",
+      "why": "Shareholder vote outcomes as events."
+    }
+  ]
+}

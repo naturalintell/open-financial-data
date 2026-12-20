@@ -1,0 +1,180 @@
+{
+  "id": "census-tiger-line-shapefiles",
+  "name": "Census TIGER/Line boundary shapefiles (state, county, tract, block group, ZCTA, CBSA, CD, place, school and legislative districts)",
+  "vertical": "macro",
+  "publisher": "US Census Bureau (Geography Division)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+  "description": "The authoritative polygon boundaries of every US statistical and administrative geography, published each year as zipped shapefiles with a GEOID, name, land and water area and internal point per feature: states, counties, census tracts and block groups, ZCTAs, urban areas, CBSAs, CSAs and metro divisions, congressional districts, places, county subdivisions, school districts and state legislative districts. Boundaries are what let point data (branches, facilities, borrowers) be assigned to tract, county, metro and district keys; the attribute tables are the text content.",
+  "data_types": [
+    "boundary polygons",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "zip (shapefile: shp, dbf, shx, prj)",
+    "csv (attribute tables, written by the fetcher)"
+  ],
+  "identifiers": [
+    "GEOID (state, county, tract, block group, ZCTA, place, CBSA, district)",
+    "STATEFP/COUNTYFP/TRACTCE",
+    "MTFCC",
+    "ANSI NS code"
+  ],
+  "update_frequency": "annual (boundaries as of January 1)",
+  "coverage": {
+    "start": "2007",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://www2.census.gov/geo/tiger/TIGER<year>/<LAYER>/tl_<year>_<fips|us>_<layer>.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zips; the 17 boundary layers of one vintage are 2.76 GB across about 560 zips. Polygon geometry is binary and needs GIS tooling; the fetcher also extracts each dbf attribute table to csv."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Federal work."
+  },
+  "size": {
+    "records_estimate": 455000,
+    "bytes_estimate": 2764000000,
+    "tokens_estimate": 30000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "census-gazetteer-files"
+    ],
+    "method": "Latest vintage (TIGER2026) zip sizes summed over the 17 layers from directory listings = 2.76 GB, but geometry is binary and contributes no text tokens. Text content is the dbf attribute tables: about 455,000 features (tract 85k, block group 240k, ZCTA 34k, place 32k, county subdivision 36k, other layers 28k) x about 170 bytes of csv = 77 MB, at 2.59 bytes/token measured by ./ofd test = about 30M tokens. unique_fraction 0.5: GEOIDs, names, areas and internal points repeat the Gazetteer files.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census TIGER/Line technical documentation",
+      "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/tiger-geo-line.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Layer and attribute definitions."
+    },
+    {
+      "name": "pygris / tigris (R)",
+      "url": "https://github.com/walkerke/pygris",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed the TIGERyyyy/<LAYER> file naming; the fetcher uses plain downloads and a stdlib dbf reader."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "No limit: auto-detects the newest TIGER vintage, downloads all zips for 17 layers (about 2.76 GB, 560 files) and writes each attribute table as csv beside the zip; resumable. Older vintages (2007 onward) need a loop over TIGER<year> for boundary history; ADDRFEAT, EDGES, FACES, ROADS (hundreds of GB) are not included."
+  },
+  "edges": [
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Gazetteer gives centroids and areas for the same features; TIGER gives the polygons."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Relationship files tabulate overlaps between these boundaries."
+    },
+    {
+      "to": "census-relationship-files-legislative",
+      "type": "complements",
+      "via": "congressional/state legislative district GEOID",
+      "note": "District polygons for the district relationship tables."
+    },
+    {
+      "to": "census-geocoder-api",
+      "type": "complements",
+      "via": "TIGER line id / GEOID",
+      "note": "The geocoder returns the geographies defined by these boundaries."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "point in polygon -> tract/county/CBSA",
+      "note": "Branch coordinates assigned to tract, county and metro polygons."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract GEOID",
+      "note": "Tract boundaries for mapping HMDA lending."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "joins_on",
+      "via": "census tract / county GEOID",
+      "note": "Risk index tract boundaries."
+    },
+    {
+      "to": "epa-echo",
+      "type": "joins_on",
+      "via": "point in polygon -> tract",
+      "note": "Facility coordinates to tracts."
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "CBSA code",
+      "note": "CBSA polygons for each delineation."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Code lists for the features."
+    },
+    {
+      "to": "census-population-estimates",
+      "type": "complements",
+      "via": "county / place / CBSA GEOID"
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP / tract"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Cartographic Boundary Files (generalised, 1:500k to 1:20m)",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+      "why": "Smaller, shoreline-clipped boundaries suited to maps (shp, kml, gdb)."
+    },
+    {
+      "name": "Census TIGER/Line geodatabases and TIGERweb REST services",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb",
+      "why": "Same boundaries as ArcGIS REST feature queries, including historical vintages (e.g. Census2010)."
+    },
+    {
+      "name": "Natural Earth / GADM / geoBoundaries",
+      "url": "https://www.geoboundaries.org/",
+      "why": "Non-US administrative boundaries (geoBoundaries is CC BY 4.0, API based)."
+    },
+    {
+      "name": "ONS Open Geography boundaries (LSOA, MSOA, LAD)",
+      "url": "https://geoportal.statistics.gov.uk/",
+      "why": "UK equivalents as ArcGIS feature services."
+    }
+  ]
+}

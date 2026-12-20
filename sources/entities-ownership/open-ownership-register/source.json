@@ -1,0 +1,177 @@
+{
+  "id": "open-ownership-register",
+  "name": "Open Ownership BODS beneficial-ownership datasets (GLEIF and UK PSC)",
+  "vertical": "entities-ownership",
+  "publisher": "Open Ownership",
+  "jurisdiction": "Global",
+  "homepage": "https://bods-data.openownership.org/",
+  "description": "Beneficial ownership data from official registers converted to the Beneficial Ownership Data Standard (BODS 0.4): entity, person and ownership-or-control relationship statements with interests, share bands, dates and source provenance. Currently the GLEIF Level 1+2 ownership graph (15.7 GB JSONL) and the UK PSC register (46 GB JSONL), one common schema so they can be joined and compared; more national registers are added over time.",
+  "data_types": [
+    "beneficial ownership",
+    "corporate ownership",
+    "entity reference"
+  ],
+  "formats": [
+    "jsonl",
+    "csv",
+    "parquet",
+    "sqlite"
+  ],
+  "identifiers": [
+    "BODS statementId / recordId",
+    "LEI",
+    "UK company number",
+    "declarationSubject"
+  ],
+  "update_frequency": "periodic (GLEIF and UK pipelines re-run roughly monthly to quarterly)",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on public S3 (the register.openownership.org website is behind a Cloudflare challenge, so do not use it).",
+    "endpoints": [
+      "https://bods-data.openownership.org/",
+      "https://oo-bodsdata.s3.amazonaws.com/data/{dataset}/json.zip",
+      "https://oo-bodsdata.s3.amazonaws.com/data/{dataset}/parquet.zip",
+      "https://oo-bodsdata.s3.amazonaws.com/data/{dataset}/csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static S3 zips linked from one index page; Range requests work. Large (62 GB unzipped), but trivial to fetch."
+  },
+  "license": {
+    "name": "CC0 1.0 (as labelled on the BODS conversions); GLEIF source CC0, UK PSC source licence unresolved",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "conditional",
+    "notes": "Each statement carries publicationDetails.license = CC0. The UK data contains personal data of individuals (names, birth month/year, service addresses); apply data-protection care. Open Ownership labels the conversions CC0, but the underlying UK PSC data has no explicit licence (see uk-psc-register), so treat the UK part as unresolved."
+  },
+  "size": {
+    "records_estimate": 38000000,
+    "bytes_estimate": 61900948391,
+    "tokens_estimate": 19588907718,
+    "kind": "tabular",
+    "method": "json.zip members read from the zip directories: gleif_version_0_4 15,744,629,292 + uk_version_0_4 46,156,319,099 bytes = 61.9 GB; 3.16 bytes/token measured by ./ofd test on 6,000 statements; record count = bytes / 1.6 KB per statement. WARNING: this is a re-encoding of uk-psc-register and the GLEIF files already counted elsewhere, so its tokens overlap those sources; deduplicate when summing the unique corpus. Audit: unique_fraction set to 0 (was 0.05); the records are the PSC register and GLEIF Level 1+2 re-encoded as BODS JSON, so every fact is already held in uk-psc-register, gleif-lei and gleif-level2-relationships and the schema wrapper is not content. Kind set to tabular (structured statements, not prose; was text).",
+    "confidence": "medium",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "uk-psc-register",
+      "gleif-lei",
+      "gleif-level2-relationships"
+    ],
+    "corpus_value": "supporting"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Open Ownership BODS data site (official)",
+      "url": "https://bods-data.openownership.org/",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Index page and S3 layout used directly."
+    },
+    {
+      "name": "openownership/bods-gleif-pipeline",
+      "url": "https://github.com/openownership/bods-gleif-pipeline",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Produces the gleif dataset."
+    },
+    {
+      "name": "openownership/bods-uk-psc-pipeline",
+      "url": "https://github.com/openownership/bods-uk-psc-pipeline",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Produces the uk dataset."
+    },
+    {
+      "name": "openownership/data-standard",
+      "url": "https://github.com/openownership/data-standard",
+      "license": "CC-BY-4.0",
+      "used": "consulted",
+      "notes": "BODS schema."
+    }
+  ],
+  "prior_art_searched": "Open Ownership GitHub org and bods-data site.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = statements per dataset, streamed with Range from json.zip (a JSON-lines file despite the .json name). Full run = 4.4 GB of zips and 62 GB unzipped; prefer parquet.zip (3.7 GB UK) if a columnar parser is available later. register.openownership.org (the website and its /download page) sits behind a Cloudflare challenge: not used."
+  },
+  "edges": [
+    {
+      "to": "uk-psc-register",
+      "type": "derived_from",
+      "via": "company number",
+      "note": "uk_version_0_4 is the PSC snapshot converted to BODS."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "derived_from",
+      "via": "LEI",
+      "note": "gleif_version_0_4 converts LEI Level 1 and 2."
+    },
+    {
+      "to": "gleif-level2-relationships",
+      "type": "derived_from",
+      "via": "LEI",
+      "note": "Relationship statements come from Level 2 records."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Entity statements carry GB-COH identifiers."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Leaked offshore structures versus registered ownership."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "LEI / company number",
+      "note": "Sanctions screening of owners."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Separate EU disclosure regime for lobbyists, not owners."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Open Ownership Register (register.openownership.org)",
+      "url": "https://register.openownership.org/",
+      "why": "Includes Denmark, Slovakia, Ukraine, Armenia and other national BO registers; Cloudflare-protected, so the site download is a human step. Ask Open Ownership for a data dump or use the national registers directly."
+    },
+    {
+      "name": "Slovakia Register of Public Sector Partners (RPVS) OData",
+      "url": "https://rpvs.gov.sk/opendatav2",
+      "why": "Beneficial owners of firms contracting with the Slovak state; open OData API."
+    },
+    {
+      "name": "Denmark CVR beneficial ownership (Erhvervsstyrelsen)",
+      "url": "https://datacvr.virk.dk/",
+      "why": "Danish ownership data; the open BO data is delivered via the CVR system (registration needed)."
+    },
+    {
+      "name": "Ukraine Unified State Register open data (data.gov.ua)",
+      "url": "https://data.gov.ua/dataset/1c7f3815-3259-45e0-bdf1-64dca07ddc10",
+      "why": "Full legal-entity register incl. ultimate beneficiaries as a bulk XML/CSV."
+    },
+    {
+      "name": "BODS data explorer / BigQuery bodsdata project",
+      "url": "https://console.cloud.google.com/bigquery?project=bodsdata",
+      "why": "Same data queryable in BigQuery."
+    }
+  ]
+}

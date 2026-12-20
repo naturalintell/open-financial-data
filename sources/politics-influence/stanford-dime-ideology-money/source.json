@@ -1,0 +1,175 @@
+{
+  "id": "stanford-dime-ideology-money",
+  "name": "Stanford DIME: Database on Ideology, Money in Politics and Elections",
+  "vertical": "politics-influence",
+  "publisher": "Stanford University Libraries (Adam Bonica)",
+  "jurisdiction": "US",
+  "homepage": "https://data.stanford.edu/dime",
+  "description": "Adam Bonica's DIME database: more than 850 million itemized campaign contributions to federal, state and local candidates and committees from 1979 to 2024, with cleaned donor names, addresses, occupations and employers, recipient records, and CFscore ideology estimates for candidates and donors. Unlike the FEC files it covers state-level giving and links donors, employers and recipients across cycles with stable ids (bonica.cid, bonica.rid), so it connects corporate and finance-industry money to the state legislators and members of Congress who write financial law.",
+  "data_types": [
+    "campaign contributions",
+    "recipients",
+    "donor and candidate ideology scores",
+    "state-level campaign finance"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "bonica.cid (contributor)",
+    "bonica.rid (recipient)",
+    "FEC committee/candidate ids (efec.comid.orig)",
+    "transaction.id",
+    "contributor employer / occupation",
+    "election cycle"
+  ],
+  "update_frequency": "irregular releases (v4.0 covers through 2024)",
+  "coverage": {
+    "start": "1979",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Files are public Dropbox links; heavy transfers may hit Dropbox bandwidth limits (HTTP 429). Links carry rlkey tokens that change per release, so they are read from the DIME page at run time.",
+    "endpoints": [
+      "https://data.stanford.edu/dime",
+      "contribDB_{cycle}.csv.gz",
+      "dime_recipients_1979_2024.csv.gz",
+      "dime_contributors_1979_2024.csv.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Plain gz CSV downloads with no key, but ~84 GB compressed from Dropbox shared links (bandwidth throttling and 429s likely, links change per release), so a multi-day resumable transfer plus ~400 GB of decompressed CSV to store; rated 3 for the full collection."
+  },
+  "license": {
+    "name": "Free for research use with citation (Stanford Libraries Social Science Data Collection)",
+    "url": "https://data.stanford.edu/dime",
+    "redistribution": "conditional",
+    "notes": "Public version excludes records from the CRP/NIMSP database (academic-use-only on request). The page asks for citation of Bonica (2024). No formal open licence; treat redistribution as conditional. No explicit licence text was found on the page; only the abstract and Stanford terms of use were visible. Donor rows contain names, addresses and employers from public filings."
+  },
+  "size": {
+    "records_estimate": 850000000,
+    "bytes_estimate": 400000000000,
+    "tokens_estimate": 150000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "fec-bulk-data"
+    ],
+    "method": "Per-cycle contribDB gz files via Content-Range sum to ~80.6 GB (1980-2024) + contributors 3.0 GB + recipients 30 MB. 1 MiB-class samples decompress 4.3x (1980 contributions) to 5.8x (recipients), taken as ~5x -> ~400 GB CSV; 2.6 bytes per token measured by ./ofd test -> ~150B tokens. Roughly half the rows are federal contributions already catalogued from the FEC; DIME's own value is state and local giving and cleaned ids, hence unique_fraction 0.5.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DIME data page",
+      "url": "https://data.stanford.edu/dime",
+      "license": "research use with citation",
+      "used": "yes",
+      "notes": "Download links scraped from this page."
+    }
+  ],
+  "prior_art_searched": "data.stanford.edu/dime page and codebook; no maintained downloader found",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = MiB of compressed bytes read (Range) from the recipients file and contribDB_1980, then gunzipped. Full run downloads ~84 GB of gz (resumable .part). President/governor/judicial regroupings, the sparse matrix rdata and the 130 GB SQLite are deliberately skipped as duplicates."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "derived_from",
+      "via": "efec.comid.orig / efec.transaction.id.orig (FEC ids)",
+      "note": "Federal rows are cleaned FEC data plus state and local data."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "recipient FEC candidate id / name -> bioguide id",
+      "note": "Link CFscores to members of Congress."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "via": "dwnom1 / dwdime columns; member names",
+      "note": "DIME ideology versus DW-NOMINATE."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "contributor employer / lobbying client names",
+      "note": "Corporate and lobbyist giving versus lobbying filings (LD-203 contributions)."
+    },
+    {
+      "to": "openstates-bulk-session-csv",
+      "type": "complements",
+      "via": "state legislator name + state",
+      "note": "State-level money versus state bills and votes."
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "complements",
+      "via": "names",
+      "note": "NY lobbyists' giving."
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "complements",
+      "via": "names",
+      "note": "Texas lobbyists' giving."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "complements",
+      "via": "employer / executive names",
+      "note": "Executives' donations versus companies."
+    },
+    {
+      "to": "ca-cal-access-campaign-finance",
+      "type": "complements",
+      "via": "state contributions (recipient / contributor names)",
+      "note": "DIME includes state-level giving including California."
+    },
+    {
+      "to": "wa-pdc-campaign-contributions",
+      "type": "complements",
+      "via": "state contributions (recipient / contributor names)",
+      "note": "DIME includes state-level giving including Washington."
+    },
+    {
+      "to": "house-clerk-roll-call-votes",
+      "type": "complements",
+      "via": "recipient -> bioguide id",
+      "note": "Money received by members vs how they voted."
+    },
+    {
+      "to": "legislative-effectiveness-scores",
+      "type": "complements",
+      "via": "recipient -> member",
+      "note": "Money vs legislative effectiveness."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DIME+ (Congressional activity)",
+      "url": "https://data.stanford.edu/dime-plus",
+      "why": "Adds bills, sponsorship, votes and Congressional Record speeches to ideology, directly on the influence-to-law chain."
+    },
+    {
+      "name": "Shor-McCarty state legislator ideology",
+      "url": "https://americanlegislatures.com/",
+      "why": "State legislative ideology scores."
+    },
+    {
+      "name": "FollowTheMoney / NIMSP state campaign finance",
+      "url": "https://www.followthemoney.org/",
+      "why": "Original state-level source in DIME, access restricted."
+    }
+  ]
+}

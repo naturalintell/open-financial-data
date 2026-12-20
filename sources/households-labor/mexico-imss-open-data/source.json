@@ -1,0 +1,146 @@
+{
+  "id": "mexico-imss-open-data",
+  "name": "IMSS open data: insured workers and wages (monthly, 1997 to present)",
+  "vertical": "households-labor",
+  "publisher": "Instituto Mexicano del Seguro Social (IMSS)",
+  "jurisdiction": "MX",
+  "homepage": "https://datos.imss.gob.mx/",
+  "description": "Monthly administrative snapshots of workers insured with Mexico's social security institute: counts of jobs, insured workers, permanent and eventual workers, and wage mass, cross-tabulated by state, municipality, economic sector, employer size, sex, age band and salary band. One row is a cell of that cross-tab for one month. It is the formal-employment and wage backbone of the Mexican labour market, used for nowcasting and sector analysis.",
+  "data_types": [
+    "formal employment",
+    "insured workers",
+    "wage mass by sector and region",
+    "employer size distribution"
+  ],
+  "formats": [
+    "csv (pipe-delimited)",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "state code (cve_entidad)",
+    "municipality (cve_municipio)",
+    "economic sector code",
+    "employer size",
+    "month"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1997",
+    "end": "2026-11"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; CKAN API plus static downloads",
+    "endpoints": [
+      "https://datos.imss.gob.mx/api/3/action/package_list",
+      "https://datos.imss.gob.mx/api/3/action/package_show?id=asg-{year}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "CKAN API lists 352 monthly csv files of 0.3-0.4 GB each (100.3 GB total), no key. Rated 3 at a later check because the full collection is 352 large downloads from a slow host; files are pipe-delimited ISO-8859-1. Restricting to recent years (about 23 GB) is practical. Audit 2026-12-11: datos.imss.gob.mx began answering the honest User-Agent with an Incapsula 403 bot-check page (CKAN API and homepage) after the re-check test passed; re-tested twice, still 403. If it persists, declare blocked (difficulty 5); the head-of-file token density (1.93 bytes/token) could not be re-checked on mid-file slices."
+  },
+  "license": {
+    "name": "IMSS open data (Libre Uso MX / 'Otra (Abierta)')",
+    "url": "https://datos.imss.gob.mx/",
+    "redistribution": "yes",
+    "notes": "CKAN lists the licence as 'Otra (Abierta)'; Mexican federal open-data terms (Libre Uso MX) permit reuse with attribution."
+  },
+  "size": {
+    "records_estimate": 1300000000,
+    "bytes_estimate": 100300000000,
+    "tokens_estimate": 52000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "mexico-inegi-enoe-microdata"
+    ],
+    "method": "CKAN package_show over asg-1997..asg-2026: 352 csv resources summing to 100.3 GB. ./ofd test measured 1.93 bytes/token on a 20,000-row head (1.66 MB), so 100.3 GB / 1.93 = 52 B tokens. unique_fraction 0.1 because every month republishes the full cross-tab as a stock snapshot of nearly the same population and most measure columns are zeros; the true information content is a small fraction of the bytes. Low confidence on both the token density and the haircut. The haircut is mostly internal month-to-month redundancy; overlaps_with names the nearest catalogued employment source. A later check re-verified the 352 resources and 100.33 GB from CKAN package_show sizes. Set to supporting: administrative employment cross-tabs, not financial records.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IMSS Portal de Datos Abiertos (official CKAN)",
+      "url": "https://datos.imss.gob.mx/",
+      "license": "open",
+      "used": "yes",
+      "notes": "package_list and package_show give the file URLs."
+    },
+    {
+      "name": "IMSS data dictionary and methodology datasets",
+      "url": "https://datos.imss.gob.mx/dataset/diccionario-de-datos-puestos-de-trabajo-afiliados-y-asegurados-sin-un-empleo-asociado",
+      "license": "open",
+      "used": "yes",
+      "notes": "Fetched into docs/."
+    }
+  ],
+  "prior_art_searched": "IMSS CKAN portal and GitHub (imss asegurados datos abiertos). Official API is enough.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = rows of the newest monthly csv (Range read of the first limit*140 bytes). Full run: the four documentation datasets plus all asg-YYYY csv resources (about 100 GB, resumable). Consider restricting to the last 5 years (about 23 GB) given the redundancy between months."
+  },
+  "edges": [
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "complements",
+      "via": "state code, sector",
+      "note": "Administrative formal employment versus the household labour survey."
+    },
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Mexican employment in the ILO tables."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "sector, geography",
+      "note": "US analogue: administrative employment and wages by industry and county."
+    },
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "complements",
+      "via": "state, sector",
+      "note": "Latin American labour-market counterpart."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Macro context for Mexican labour data."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "country",
+      "note": "Employment indicators."
+    },
+    {
+      "to": "mexico-inegi-enigh",
+      "type": "complements",
+      "via": "state, sector",
+      "note": "Administrative formal wages versus survey household income."
+    }
+  ],
+  "leads": [
+    {
+      "name": "INEGI ENIGH household income and expenditure survey",
+      "url": "https://www.inegi.org.mx/programas/enigh/nc/2022/",
+      "why": "Biennial household spending microdata (csv zip; the direct zip URL needs checking)."
+    },
+    {
+      "name": "IMSS other open datasets (health, day care)",
+      "url": "https://datos.imss.gob.mx/",
+      "why": "Non-labour datasets on the same CKAN."
+    }
+  ]
+}

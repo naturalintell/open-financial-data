@@ -1,0 +1,227 @@
+{
+  "id": "hmda-loan-application-register",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "HMDA Loan/Application Register (2018 onward, national, via Data Browser API)",
+  "publisher": "FFIEC / Consumer Financial Protection Bureau",
+  "homepage": "https://ffiec.cfpb.gov/data-browser/",
+  "description": "One record per mortgage application or origination reported under the Home Mortgage Disclosure Act, with about 99 fields per row: lender LEI, census tract, loan amount, rate and spread, loan costs, DTI, CLTV, credit-score model, AUS, action taken, denial reasons, and applicant race, ethnicity, sex and age. Covers almost every US mortgage lender and is the main public record of who gets mortgage credit, where and on what terms.",
+  "data_types": [
+    "loan-level",
+    "structured",
+    "fair lending"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "LEI",
+    "census tract FIPS",
+    "county FIPS",
+    "MSA/MD (CBSA)",
+    "state"
+  ],
+  "update_frequency": "annual (previous year published around May; a few quarterly files)",
+  "coverage": {
+    "start": "2018",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. Whole-year zips of 0.6-1.5 GB on files.ffiec.cfpb.gov accept the honest User-Agent. The Data Browser API on ffiec.cfpb.gov (view/csv, view/count) answers 403 to unknown User-Agents, so the fetcher does not use it.",
+    "endpoints": [
+      "https://files.ffiec.cfpb.gov/static-data/three-year/{yyyy}/{yyyy}_public_lar_three_year_csv.zip (2018-2022)",
+      "https://files.ffiec.cfpb.gov/static-data/one-year/{yyyy}/{yyyy}_public_lar_one_year_csv.zip (2019-2024)",
+      "https://files.ffiec.cfpb.gov/static-data/snapshot/{yyyy}/{yyyy}_public_lar_csv.zip (2018-2025)",
+      "https://ffiec.cfpb.gov/v2/data-browser-api/view/count?years={yyyy}&states={ST} (counts only; blocks unknown User-Agents)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Official static whole-year zips at stable URLs, no key, honest User-Agent accepted: about 8 LAR zips (7.7 GB compressed). Per year the most final vintage is taken (Three Year, else One Year, else Snapshot). The earlier per-state Data Browser API route needed a stock Python User-Agent to get past Akamai and is no longer used."
+  },
+  "license": {
+    "name": "US Government work (public domain) / public HMDA data",
+    "url": "https://ffiec.cfpb.gov/data-publication/",
+    "redistribution": "yes",
+    "notes": "Public HMDA data published by the FFIEC/CFPB (federal agencies); no licence text or use restriction on the data publication pages. The public file is modified to protect applicant privacy (no loan or applicant ids, ages bucketed, dates removed)."
+  },
+  "size": {
+    "records_estimate": 136590000,
+    "bytes_estimate": 53050000000,
+    "tokens_estimate": 21200000000,
+    "kind": "tabular",
+    "method": "Row counts from the Data Browser count endpoint summed over all 56 jurisdictions (re-checked live): 2018 14.94M, 2019 17.39M, 2020 25.51M, 2021 26.10M, 2022 15.93M, 2023 11.32M, 2024 12.04M, 2025 13.37M = 136.59M rows. Uncompressed LAR CSV sizes read from the central directories of the 2018-2025 zips (via Range) total 53.05 GB (5.86 GB for 2018 to 10.2 GB for 2021). ./ofd test measured 2.62 bytes/token on 2025 rows (2.31 on 2018 rows), about 2.5 blended, so 53.05 GB / 2.5 = 21.2B tokens.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HMDA Data Publication (static national loan-level files)",
+      "url": "https://ffiec.cfpb.gov/data-publication/",
+      "license": "US federal agency publication",
+      "used": "yes",
+      "notes": "File URL patterns for the Three Year, One Year and Snapshot national datasets read from the rendered pages."
+    },
+    {
+      "name": "cfpb/HMDA_Data_Science_Kit",
+      "url": "https://github.com/cfpb/HMDA_Data_Science_Kit",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "CFPB's toolkit for downloading and analysing HMDA data."
+    },
+    {
+      "name": "cfpb/hmda-frontend",
+      "url": "https://github.com/cfpb/hmda-frontend",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Data Browser front end; its API is documented but blocks unknown User-Agents."
+    }
+  ],
+  "prior_art_searched": "GitHub (cfpb org), CFPB HMDA developer pages, data.gov catalogue entry 'HMDA Public Data starting in 2017'.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows read from the newest published year's LAR CSV inside its zip through Range requests. Full run: per year 2018..latest, the LAR, transmittal sheet (institution names, LEI, RSSD) and MSA list zips, about 7.7 GB compressed / 53 GB of CSV; resumable (existing files skipped). Years are skipped until published (the year's Snapshot appears around May-June of the following year). The 2017 file in the same folder is the old format and is covered by hmda-historic-lar-2007-2017."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Every lender is identified by its 20-character LEI."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Via the transmittal sheet (LEI, RSSD, tax id) which maps lenders to RSSD / FDIC cert for banks."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Lender ownership hierarchy via the panel's RSSD."
+    },
+    {
+      "to": "hmda-historic-lar-2007-2017",
+      "type": "supersedes",
+      "note": "2018+ LAR replaced the pre-2018 format after the Dodd-Frank data-point expansion."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "purchaser_type / census tract",
+      "note": "HMDA purchaser_type marks loans sold to Fannie, Freddie or Ginnie; performance of the same vintages is in the GSE files."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "purchaser_type / census tract"
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company (LEI via name)",
+      "note": "Complaints about mortgages against the same lenders."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "census tract / CBSA",
+      "note": "Local house price context for lending patterns."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Demographics of the tracts and counties in HMDA."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "note": "RMBS loans in ABS-EE are the securitised subset of mortgages reported here."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "12 CFR Part 1003",
+      "note": "Regulation C defines every field and reporting threshold."
+    },
+    {
+      "to": "fed-sloos",
+      "type": "complements",
+      "via": "lender / time",
+      "note": "Bank lending standards survey alongside realised mortgage lending."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "census tract, loan amount",
+      "note": "GSE acquisitions are a subset of HMDA lending"
+    },
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "complements",
+      "via": "county, lender",
+      "note": "FHA endorsements also appear in HMDA"
+    },
+    {
+      "to": "ffiec-census-flat-file",
+      "type": "joins_on",
+      "via": "census tract",
+      "note": "Tract income and MFI for HMDA fair-lending analysis"
+    },
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "complements",
+      "via": "census tract, respondent",
+      "note": "CRA small-business and community-development lending alongside mortgage lending"
+    },
+    {
+      "to": "fhfa-nmdb-aggregate-statistics",
+      "type": "complements",
+      "via": "",
+      "note": "Mortgage market aggregates"
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMDA Modified LAR per institution",
+      "url": "https://ffiec.cfpb.gov/data-publication/modified-lar",
+      "why": "Per-lender modified LAR files by year; same rows as the national file but keyed by institution."
+    },
+    {
+      "name": "HMDA reporter panel and transmittal sheet",
+      "url": "https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset",
+      "why": "Panel (LEI, RSSD, agency, respondent name) and transmittal sheets give the lender identity needed for joins."
+    },
+    {
+      "name": "CFPB Small Business Lending Data (Section 1071)",
+      "url": "https://www.consumerfinance.gov/data-research/small-business-lending/",
+      "why": "New loan-level small-business credit application data under the 1071 rule; check release status."
+    },
+    {
+      "name": "CFPB Mortgage Performance Trends",
+      "url": "https://www.consumerfinance.gov/data-research/mortgage-performance-trends/",
+      "why": "Monthly delinquency series from the National Mortgage Database."
+    },
+    {
+      "name": "FHFA National Mortgage Database aggregate statistics",
+      "url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-data",
+      "why": "Tract-level mortgage performance statistics drawn from credit-bureau data."
+    },
+    {
+      "name": "HMDA APOR tables",
+      "url": "https://files.ffiec.cfpb.gov/apor/01_09_2026_APOR_tables.csv",
+      "why": "Average prime offer rates that define rate spread in HMDA."
+    }
+  ]
+}

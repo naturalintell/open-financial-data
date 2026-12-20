@@ -1,0 +1,139 @@
+{
+  "id": "fed-enforcement-actions",
+  "name": "Federal Reserve Board enforcement actions (full table + orders)",
+  "vertical": "enforcement-legal",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/supervisionreg/enforcementactions.htm",
+  "description": "The Board's searchable record of ~2,900 enforcement actions since 1989 against state member banks, bank holding companies, foreign banks and individuals: written agreements, cease-and-desist orders, civil money penalties, prohibitions from banking, with effective and termination dates and a link to the order or press release. Downloadable as a single CSV.",
+  "data_types": [
+    "enforcement actions",
+    "regulatory orders"
+  ],
+  "formats": [
+    "csv",
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "banking organization name and location",
+    "individual name and affiliation",
+    "action type",
+    "press release URL (enforcementYYYYMMDDa)"
+  ],
+  "update_frequency": "monthly-ish (as actions are announced)",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://www.federalreserve.gov/supervisionreg/files/enforcementactions.csv",
+      "https://www.federalreserve.gov/newsevents/pressreleases/enforcement{YYYYMMDD}a.htm",
+      "https://www.federalreserve.gov/supervisionreg/files/{name}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless CSV with all rows plus ~1,960 linked documents on static URLs; 528 rows have no online document (URL = DNE)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "federalreserve.gov/disclaimer.htm: Board content is public domain except where marked (third-party photos or graphics need permission). The Board states the table may not be comprehensive."
+  },
+  "size": {
+    "records_estimate": 2903,
+    "bytes_estimate": 160000000,
+    "tokens_estimate": 2000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "CSV has 2,903 rows (459 KB, ~0.15M tokens at ~3 bytes/token). 1,963 distinct document URLs: ~1,290 press-release HTML pages (each ~3K characters of article text, ~800 tokens; page chrome excluded) and ~650 order PDFs (later count: 1,961 distinct URLs, 648 PDFs) (2 sampled: 444 KB -> 3.9K chars, 836 KB -> 3.1K chars: mostly scans with little text layer) => ~1M + ~0.7M tokens. Order PDFs would add far more if OCRed.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve enforcement actions search (CSV download)",
+      "url": "https://www.federalreserve.gov/supervisionreg/enforcementactions.htm",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official CSV used directly."
+    },
+    {
+      "name": "GitHub search: federal reserve enforcement actions",
+      "url": "https://github.com/search?q=federalreserve+enforcementactions.csv",
+      "license": "varies",
+      "used": "no",
+      "notes": "Nothing needed beyond the CSV."
+    }
+  ],
+  "prior_art_searched": "Federal Reserve site (found CSV in app JS), GitHub search",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts CSV rows from the newest (their distinct documents are downloaded). Full run: CSV + ~1,960 documents; resumable. Order PDFs are often scans, so text extraction will need OCR."
+  },
+  "edges": [
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "banking organization name (RSSD via NIC lookup)",
+      "note": "Actions name BHCs and state member banks that NIC registers by RSSD."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "reports_on",
+      "via": "holding company",
+      "note": "Supervised BHCs file FR Y-9C."
+    },
+    {
+      "to": "occ-enforcement-actions",
+      "type": "complements",
+      "note": "Parallel national-bank regulator orders."
+    },
+    {
+      "to": "fdic-enforcement-decisions-orders",
+      "type": "complements",
+      "note": "Parallel FDIC state nonmember bank orders."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "reports_on",
+      "via": "bank holding company",
+      "note": "Stress-test and capital-plan failures coincide with orders."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "bank",
+      "note": "Actions precede failures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Federal Reserve Board Reserve Bank enforcement actions (per-bank pages)",
+      "url": "https://www.federalreserve.gov/supervisionreg/enforcement-actions-about.htm",
+      "why": "Context on actions and data definitions."
+    },
+    {
+      "name": "Federal Reserve legal developments / enforcement press releases",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+      "why": "Press releases for monthly enforcement batches."
+    },
+    {
+      "name": "Fed Board supervisory letters (SR letters)",
+      "url": "https://www.federalreserve.gov/supervisionreg/srletters/srletters.htm",
+      "why": "Supervisory expectations behind actions."
+    }
+  ]
+}

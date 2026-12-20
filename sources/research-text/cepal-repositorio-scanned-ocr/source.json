@@ -1,0 +1,153 @@
+{
+  "id": "cepal-repositorio-scanned-ocr",
+  "name": "ECLAC (CEPAL) repository scans: OCR of the ~8,700 documents with no text layer (1948-1990s regional economic history)",
+  "vertical": "research-text",
+  "publisher": "United Nations Economic Commission for Latin America and the Caribbean (ECLAC / CEPAL)",
+  "jurisdiction": "Global",
+  "homepage": "https://repositorio.cepal.org",
+  "description": "The CEPAL repository documents whose PDF is an image scan (the repository's own text extraction returned under 500 bytes), mostly 1948-1995 Spanish typescripts: country economic surveys, development plans, trade and fiscal studies, meeting reports. They hold the Latin American economic record before the digital era, and none of it is in the text layer served by cepal-repositorio-fulltext.",
+  "data_types": [
+    "scanned documents",
+    "metadata"
+  ],
+  "formats": [
+    "pdf",
+    "json"
+  ],
+  "identifiers": [
+    "handle",
+    "UN symbol"
+  ],
+  "update_frequency": "static (rarely added)",
+  "coverage": {
+    "start": "1948",
+    "end": "2020"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "robots.txt: Crawl-delay 10; /server/ and query-string URLs disallowed (only /server/api/core/bitstreams/ allowed). No key; same DSpace 7 discover/search route as cepal-repositorio-fulltext, then one PDF GET per scan (mean 12 MB).",
+    "endpoints": [
+      "https://repositorio.cepal.org/server/api/discover/search/objects?dsoType=ITEM&size=10&page={n}&sort=dc.date.issued,ASC&embed=bundles/bitstreams",
+      "https://repositorio.cepal.org/server/api/core/bitstreams/{uuid}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Re-check 2026-12-11: blocked by CEPAL's robots.txt (see fetch.blocked_reason). Technically the DSpace API route works keyless (sample passes), which is how the earlier level 2 came about, but it is a route the publisher forbids to generic crawlers and to AI crawlers by name. Fetching the inputs is plain paginated REST plus PDF downloads, but the whole set is about 100 GB of scans (8,700 items x mean 12.3 MB on 51 sampled scans) and must be paged through all 6,640 result pages to find the scans. The construction step adds OCR with tesseract (CPU-days)."
+  },
+  "license": {
+    "name": "UN ECLAC repository terms (free use with attribution)",
+    "url": "https://repositorio.cepal.org",
+    "redistribution": "unknown",
+    "notes": "Same terms as cepal-repositorio-fulltext; the OCR text is a derivative of CEPAL publications. Check the CEPAL terms page before redistribution. The repository's robots.txt additionally disallows AI crawlers (ClaudeBot, anthropic-ai, CCBot, GPTBot...); the cepal.org terms page could not be read (Cloudflare 403 to scripted clients), so the licence name is unverified."
+  },
+  "size": {
+    "records_estimate": 7400,
+    "bytes_estimate": 1000000000,
+    "tokens_estimate": 65000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "cepal-repositorio-fulltext"
+    ],
+    "method": "Later re-estimate 2026-12-11. Scan share: 51 of 390 items (13.1%) in the original sample and 37 of 400 (9.3%) in an independent sample have an ORIGINAL pdf and TEXT under 500 bytes, pooled 11.1% x 66,392 = about 7,400 items. Pages: mean 57 on the 26 of 51 items with a dc.format.extent. Text per page about 2,000 characters after OCR yield (2,555 measured on text-layer items x 0.8); 7,400 x 57 x 2,000 = 0.84 GB, at 3.89 bytes per token = 217M tokens. Economics share: scanned items skew to demography, social and agricultural documents; only 22% of the independent sample's scans carry an economic/fiscal/trade/finance/monetary tag, so 0.30 is applied (loose count) = about 65M. No OCR was run (tesseract not installed), so this is an estimate, not a measurement; a sample scan (E/CN.12/C.1/2, 1948 typescript) is clean and OCR-able. Blocked source, so counts zero toward the headline in any case.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DSpace 7 REST API contract",
+      "url": "https://wiki.lyrasis.org/display/DSDOC7x/REST+API",
+      "license": "BSD-3-Clause (DSpace)",
+      "used": "yes",
+      "notes": "discover/search/objects with embedded bundles; the TEXT bundle being empty is the scan detector."
+    },
+    {
+      "name": "Tesseract OCR with Spanish model (tesseract-ocr/tessdata_fast spa)",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "The OCR engine named in construction.steps."
+    },
+    {
+      "name": "OCRmyPDF",
+      "url": "https://github.com/ocrmypdf/OCRmyPDF",
+      "license": "MPL-2.0",
+      "used": "consulted",
+      "notes": "Alternative wrapper for batch OCR of PDFs."
+    }
+  ],
+  "prior_art_searched": "CEPAL repository OAI and REST API; no public OCR dump of the scans found.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No active fetcher: the DSpace API route is disallowed by robots.txt. No fetcher is shipped; one would be appropriate only with CEPAL's written permission.",
+    "declared": "blocked",
+    "blocked_reason": "repositorio.cepal.org/robots.txt (live 2026-12-11) disallows every generic crawler from /server/ and from any URL with a query string, allowing only /server/api/core/bitstreams/ (file downloads) and the human pages under /handle/, /items/; it sets Crawl-delay: 10 and disallows ClaudeBot, anthropic-ai, CCBot, GPTBot and other AI crawlers outright. The only working enumeration route, /server/api/discover/search/objects?...embed=bundles/bitstreams, is exactly what robots.txt forbids, and the permitted routes (sitemap_index.xml, /handle/<n>, /home) answer scripted clients with a Cloudflare 403 challenge. An earlier fetcher ignored robots.txt and the 10 s crawl delay, so no fetcher is shipped. What a human could do: ask CEPAL's library (via the contact page of cepal.org) for permission or a bulk export of the repository; with written permission the route could be used (DSpace 7 discover/search with embedded bundles, TEXT bitstreams, about 70,000 requests at the 10 s delay is about 8 days)."
+  },
+  "edges": [
+    {
+      "to": "cepal-repositorio-fulltext",
+      "type": "complements",
+      "via": "handle",
+      "note": "Same repository; this source holds the items that source has no text for."
+    },
+    {
+      "to": "un-digital-library-official-documents",
+      "type": "part_of",
+      "via": "UN symbol",
+      "note": "Regional commission documents also catalogued there (blocked)."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "country, period",
+      "note": "Historical country economic documents."
+    },
+    {
+      "to": "imf-data",
+      "type": "reports_on",
+      "via": "country",
+      "note": "Historical analyses behind long macro series."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "reports_on",
+      "via": "country, product",
+      "note": "Pre-digital trade studies."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CEPAL older documents on archive.org",
+      "url": "https://archive.org/search?query=cepal",
+      "why": "Possible OCR already done by Internet Archive; check before running tesseract."
+    }
+  ],
+  "construction": {
+    "method": "ocr",
+    "summary": "Scanned CEPAL PDFs without a text layer are rasterised and run through Spanish OCR to produce text.",
+    "inputs": [
+      "scanned ORIGINAL PDFs of items with empty TEXT bundle",
+      "meta.jsonl with title, date, topics"
+    ],
+    "steps": [
+      "./ofd fetch cepal-repositorio-scanned-ocr  # downloads pdf/<uuid>_<n>.pdf",
+      "pdftoppm -r 200 -gray pdf/X.pdf /tmp/X   # poppler, GPL: external tool only",
+      "tesseract /tmp/X-001.pgm - -l spa+eng --psm 1 > text/X.txt  # per page, concatenate",
+      "or: ocrmypdf --force-ocr -l spa+eng --sidecar text/X.txt pdf/X.pdf /dev/null",
+      "drop pages with mean word confidence under 60; keep economics topics via meta.jsonl"
+    ],
+    "tools": [
+      "poppler pdftoppm (GPL, external)",
+      "tesseract 5 (Apache-2.0) with spa and eng models",
+      "OCRmyPDF (MPL-2.0)"
+    ],
+    "compute": "about 500,000 pages at roughly 2 s per page per core = about 12 CPU-days."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "bl-heritage-made-digital-newspapers",
+  "name": "British Library Heritage Made Digital newspapers, 14 titles 1801-1871, article-level OCR (Zenodo CSV), financial articles only",
+  "vertical": "research-text",
+  "publisher": "British Library, with Findmypast and the Living with Machines project (Zenodo)",
+  "jurisdiction": "GB",
+  "homepage": "https://zenodo.org/records/15056046",
+  "description": "One record is a newspaper article, advertisement or other item from 14 British local and London newspaper titles of 1801 to 1871, with OCR text, headline, date, title and OCR quality scores. The money market, share prices, bankruptcy lists, commodity markets, railway and bank company meetings and budget reports are the financial content of Victorian Britain that is rarely available as text outside paywalled archives.",
+  "data_types": [
+    "historical newspaper articles",
+    "market reports",
+    "company meeting reports"
+  ],
+  "formats": [
+    "csv (zip)",
+    "txt"
+  ],
+  "identifiers": [
+    "NLP (British Library newspaper title identifier)",
+    "date",
+    "issue and article number"
+  ],
+  "update_frequency": "static (Zenodo version of 2025-03-20)",
+  "coverage": {
+    "start": "1801",
+    "end": "1871"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://zenodo.org/api/records/15056046/files/hmd-csv.zip/content",
+      "https://zenodo.org/api/records/15056046/files/hmd-titles.txt/content",
+      "https://huggingface.co/datasets/biglam/hmd_newspapers (alternative parquet copy of 12 titles to 1896)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 5.98 GB Zenodo zip with a stable URL and Range support. The fetcher streams each CSV member out of the remote zip (about 750 Range requests of 8 MB) and applies the keyword filter itself, so no classifier work is left and the 6 GB file is never stored. CPU about 20 to 30 minutes for 13.9 GB of CSV. OCR quality varies (ocr_quality_mean is in every row)."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Zenodo record); the British Library release is CC0 for the HF copy",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribute the British Library and the Living with Machines project. The 19th-century newspaper text itself is out of copyright."
+  },
+  "size": {
+    "records_estimate": 2901554,
+    "bytes_estimate": 12600000000,
+    "tokens_estimate": 57000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real counts: Zenodo record lists 2,901,554 items and 13,916,697,043 uncompressed CSV bytes in 14 members (zip directory read by Range request); about 12.6 GB of that is the text column (bytes_estimate is the whole text column; only the financial share is counted in tokens). The share is measured with the exact rule now implemented in fetch.py (is_financial: at least 3 hits and at least 0.8 percent of words from 20 money-market terms). Applied to the first 8 MB of text of each of the 14 members (later re-run, 14 of 14 members): byte share 0.1 to 6.6 percent per member, 2.04 percent weighted by member size. Precision of the rule on 20 hand-read kept articles from the ./ofd test sample: about 16 of 20 are money-market, bank return, share, commodity-price or company-meeting columns, the rest are other news that mention money; so 2.04 percent x 0.8 = 1.6 percent of text is financial. 12.6 GB x 0.016 = 205 MB; ./ofd test on the filtered sample measured 3.55 bytes per token: 205 MB / 3.55 = 57M tokens. The 8 MB windows are the earliest years of each title, so the share is uncertain either way. Kept text is 84 percent prose lines (market reports, bank returns, meeting reports), so kind text.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Living-with-machines/alto2txt2csv",
+      "url": "https://github.com/Living-with-machines/alto2txt2csv",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Produced the CSV files; documents the column set."
+    },
+    {
+      "name": "Living-with-machines/alto2txt",
+      "url": "https://github.com/Living-with-machines/alto2txt",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "METS/ALTO to text extraction the British Library used."
+    },
+    {
+      "name": "biglam/hmd_newspapers (Hugging Face)",
+      "url": "https://huggingface.co/datasets/biglam/hmd_newspapers",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Parquet copy: 12 titles, 3,065,408 articles to 1896, 14.3 GB text. Not used because Hugging Face rate-limited anonymous access during testing and the Zenodo zip is readable with the standard library."
+    },
+    {
+      "name": "Living with Machines project (British Library, Alan Turing Institute)",
+      "url": "https://github.com/Living-with-machines/alto2txt2csv/blob/dev/README.md",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "README documents the CSV columns and how the Heritage Made Digital newspapers were converted from METS/ALTO; the project's own papers describe the newspaper digitisation."
+    }
+  ],
+  "prior_art_searched": "Zenodo, Hugging Face, GitHub Living-with-machines organisation, British Library research repository.",
+  "fetch": {
+    "sample_limit": 120,
+    "full_fetch_notes": "limit=N scans the first 4,000 articles of each of six medium-sized CSV members read from the remote zip (about 90 s for 120) and keeps about N financial articles spread over them, written to finance/<NLP>.jsonl. limit=None streams all 14 members, scans about 2.9M articles and writes only the financial ones (expected about 70,000 articles (2.4 percent of articles flagged in the 8 MB windows), 200 to 300 MB); resumable per member (finished finance/<NLP>.jsonl skipped). The 8 GB member 0002194 takes the longest. The same is_financial rule is used in both modes; tune MIN_HITS, MIN_SHARE and TERMS in fetch.py to trade precision for recall."
+  },
+  "edges": [
+    {
+      "to": "trove-newspaper-articles",
+      "type": "complements",
+      "via": "date",
+      "note": "Australian newspaper coverage of the same decades."
+    },
+    {
+      "to": "chronicling-america-ocr",
+      "type": "complements",
+      "via": "date",
+      "note": "US newspaper pages 1800s-1870 for the same financial events."
+    },
+    {
+      "to": "americanstories-hf",
+      "type": "complements",
+      "via": "date",
+      "note": "Article-level US newspaper OCR of the same years."
+    },
+    {
+      "to": "boe-millennium-macro-data",
+      "type": "reports_on",
+      "via": "year",
+      "note": "Contemporary reporting of Bank Rate, consols and the panics of 1825, 1847, 1857 and 1866 that the Millennium data series record."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "date",
+      "note": "Parliamentary budget debates reported in the papers."
+    },
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "date",
+      "note": "US financial newspaper from 1865, overlapping the last years."
+    },
+    {
+      "to": "hf-pd-newspapers-europe-nz",
+      "type": "complements",
+      "via": "date",
+      "note": "Continental and New Zealand public-domain newspaper OCR."
+    },
+    {
+      "to": "internet-archive-sim-finance-periodicals",
+      "type": "complements",
+      "via": "date",
+      "note": "Finance periodicals (Bankers' Magazine and similar) of the same Victorian decades, from microfilm OCR."
+    },
+    {
+      "to": "europeana-newspapers-hf",
+      "type": "complements",
+      "via": "date",
+      "note": "Continental European newspaper OCR of the same period."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Open Newspapers (HMD14) full text and metadata at the British Library repository",
+      "url": "https://bl.iro.bl.uk/entities/product/3f7cee2e-1552-4c50-b406-284eb79922db",
+      "why": "Same 14 titles as METS/ALTO and alto2txt text from the library itself."
+    },
+    {
+      "name": "biglam/hmd_newspapers",
+      "url": "https://huggingface.co/datasets/biglam/hmd_newspapers",
+      "why": "12 titles to 1896, 3.07M articles, Parquet, CC0: later decades (1871-1896) that the Zenodo zip lacks."
+    },
+    {
+      "name": "biglam/blbooks and TheBritishLibrary/blbooks",
+      "url": "https://huggingface.co/datasets/TheBritishLibrary/blbooks",
+      "why": "49,000 British Library digitised books 1510-1899, page-level OCR, CC0; finance share to be measured."
+    },
+    {
+      "name": "Welsh Newspapers Online, National Library of Wales",
+      "url": "https://newspapers.library.wales/",
+      "why": "1804-1919 Welsh newspapers with OCR text; bulk access not checked."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Per-title OCR CSVs from the British Library newspaper digitisation are filtered to the financial articles (money market, bank returns, share and commodity prices, company meetings) by a keyword rule, inside fetch.py.",
+    "inputs": [
+      "hmd-csv.zip (14 CSV files, one row per article)"
+    ],
+    "steps": [
+      "./ofd fetch bl-heritage-made-digital-newspapers (full run) streams hmd-csv.zip member by member and writes finance/<NLP>.jsonl (fields article_headline, item_type, word_count, ocr_quality_mean, date, newspaper_title, location, NLP, text)",
+      "the filter is is_financial() in fetch.py: keep an article with at least 15 words, at least 3 hits and at least 0.8 percent of its words in the 20-term money-market list",
+      "optional later: drop rows with ocr_quality_mean below about 0.7, or train a small classifier on a hand-labelled sample to raise precision above the measured 0.8"
+    ],
+    "tools": [
+      "alto2txt and alto2txt2csv (MIT) produced the CSVs; Python csv module reads them"
+    ],
+    "compute": "download 6 GB through about 750 Range requests, then about 20 to 30 CPU-minutes to scan 13.9 GB of CSV."
+  }
+}

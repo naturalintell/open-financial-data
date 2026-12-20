@@ -1,0 +1,164 @@
+{
+  "id": "istat-sdmx",
+  "name": "ISTAT IstatData (SDMX): Italian national statistics",
+  "vertical": "macro",
+  "publisher": "Istituto nazionale di statistica (ISTAT)",
+  "jurisdiction": "IT",
+  "homepage": "https://esploradati.istat.it/databrowser/",
+  "description": "About 1,120 base dataflows (5,080 including pre-cut views) from ISTAT: national accounts, consumer prices, labour force, industrial production, foreign trade, business confidence, population, agriculture, regional data. One record is a dated observation of a series identified by SDMX dimensions.",
+  "data_types": [
+    "time series",
+    "statistical tables",
+    "national accounts",
+    "prices",
+    "labour"
+  ],
+  "formats": [
+    "sdmx-csv",
+    "sdmx-xml"
+  ],
+  "identifiers": [
+    "ISTAT dataflow id",
+    "ATECO/NACE",
+    "NUTS",
+    "ISTAT municipality code"
+  ],
+  "update_frequency": "continuous per dataflow",
+  "coverage": {
+    "start": "1920s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "about 5 queries per minute (stated by ISTAT; heavier use gets blocked)",
+    "endpoints": [
+      "https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1",
+      "https://esploradati.istat.it/SDMXWS/rest/data/IT1,{flow},1.0/ALL/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless, but the 5 queries per minute limit and slow server-side extraction (about 90 s per request) make the full run very long; data stalls if lastNObservations is used."
+  },
+  "license": {
+    "name": "CC BY 4.0 (some English pages still state CC BY 3.0 IT)",
+    "url": "https://www.istat.it/note-legali/",
+    "redistribution": "conditional",
+    "notes": "Italian legal notes state Creative Commons Attribution 4.0 for published data; reuse including commercial with source citation."
+  },
+  "size": {
+    "records_estimate": 300000000,
+    "bytes_estimate": 5595000000,
+    "tokens_estimate": 1998214285,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "dbnomics",
+      "eurostat"
+    ],
+    "method": "1,119 base dataflows x assumed 5 MB mean CSV (one measured flow was 5.4 MB for only 18 months, but many flows are small annual regional tables); 2.8 bytes/token assumed from similar SDMX-CSV in this repo. Assumed, not measured. Unique fraction 1.0: DBnomics (ISTAT 139M series) is the mirror and was lowered to account for this source.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "istatapi (PyPI)",
+      "url": "https://github.com/Attol8/istatapi",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Confirms endpoint, 5/min limit and dataflow naming."
+    },
+    {
+      "name": "ISTAT SDMX docs",
+      "url": "https://www.istat.it/en/data/web-services/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "REST syntax."
+    }
+  ],
+  "prior_art_searched": "GitHub (istatapi, istat sdmx), ISTAT web services page.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of dataflows (default 1; sample takes 18 months of one flow and the 14 MB dataflow catalogue, about 80 s). FULL RUN: Fetch the 14 MB dataflow catalogue, then each base dataflow (ids without _DF_) as SDMX-CSV; flows that fail are fetched in ten-year windows. Waits 13 s between data calls (ISTAT's ~5 per minute limit). Budget many hours; use a patient run and resume."
+  },
+  "edges": [
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "NACE, NUTS, period",
+      "note": "Harmonised Italian series at Eurostat."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "period",
+      "note": "Euro-area aggregates including Italy."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "period",
+      "note": "Italian credit and property aggregates."
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "via": "SDMX ids",
+      "note": "DBnomics mirrors parts of ISTAT."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "insee-bdm",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "ine-spain-tempus",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "destatis-genesis",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "bundesbank-time-series",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Banca d'Italia Infostat / BDS",
+      "url": "https://infostat.bancaditalia.it/",
+      "why": "Italian banking and central bank statistics."
+    },
+    {
+      "name": "CONSOB open data",
+      "url": "https://www.consob.it/web/consob-and-its-activities/open-data",
+      "why": "Italian securities regulator registers and filings."
+    }
+  ]
+}

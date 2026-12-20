@@ -1,0 +1,162 @@
+{
+  "id": "tigta-audit-reports-and-investigations",
+  "name": "TIGTA: Treasury Inspector General for Tax Administration audit, inspection reports and tax-crime investigation write-ups",
+  "vertical": "enforcement-legal",
+  "publisher": "Treasury Inspector General for Tax Administration (TIGTA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.tigta.gov/reports/list",
+  "description": "The IRS's independent auditor: about 1,180 audit, inspection-and-evaluation, review, semiannual and 'top management challenges' reports (as PDFs) assessing how the IRS administers examination, collection, refunds, the Earned Income Tax Credit, identity theft, modernisation and contracting, with report numbers and dates; plus about 360 investigation write-ups of convictions for tax-refund fraud, IRS impersonation and employee misconduct. It shows where tax administration breaks down and what the IRS fails to collect or detect.",
+  "data_types": [
+    "audit reports",
+    "inspection reports",
+    "investigation summaries"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "TIGTA report number (e.g. 2026-200-060)",
+    "fiscal year",
+    "IRS program",
+    "court district and defendant name (investigations)"
+  ],
+  "update_frequency": "continuous (new reports weekly)",
+  "coverage": {
+    "start": "2000s (report PDFs back to 2013 plus earlier)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No limit stated; robots.txt allows reports and documents. Throttled to 5 req/s.",
+    "endpoints": [
+      "https://www.tigta.gov/sitemap.xml",
+      "https://www.tigta.gov/reports/{type}/{slug}/",
+      "https://www.tigta.gov/sites/default/files/100/{report_number}fr.pdf",
+      "https://www.tigta.gov/articles/investigations/{slug}/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static pages listed in the sitemap; one HTML page and one PDF per report, about 1,630 pages and about 1,200 PDFs (2 GB)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.tigta.gov/important-notices",
+    "redistribution": "yes",
+    "notes": "The TIGTA important-notices page states no copyright may be claimed for work created by Federal employees and that text may be freely copied with credit requested. Investigation write-ups name defendants from public court records."
+  },
+  "size": {
+    "records_estimate": 1530,
+    "bytes_estimate": 2000000000,
+    "tokens_estimate": 13700000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "oversight-gov-ig-reports",
+      "pile-of-law-oig-reports"
+    ],
+    "method": "Sitemap lists 1,631 URLs: 1,186 report pages (each with one PDF) and 356 investigation pages (counted). A later check re-measured 14 random report PDFs with pdftotext: mean 1.7 MB and 46k characters (an earlier 8: 1.9 MB, 53k). 1,186 x 46k = 55M characters / 4.1 chars per token = 13.4M, plus about 0.3M for investigation pages and HTML shells = about 13.7M. TIGTA is the primary source, so it keeps unique_fraction 1.0; the Pile of Law OIG subset and Oversight.gov hold older or aggregated copies of part of these reports and should be discounted there.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Oversight.gov (CIGIE) IG report database",
+      "url": "https://www.oversight.gov/reports",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Aggregates TIGTA reports with recommendation data; has an API in some forms, but TIGTA's own site is simpler and complete."
+    }
+  ],
+  "prior_art_searched": "GitHub (tigta scrapers: none found), Oversight.gov, TIGTA sitemap and robots.txt.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts sitemap pages (reports first, sorted by URL, then articles); PDFs are fetched for report pages. Full run: about 1,530 HTML pages and 1,180 PDFs (about 2.3 GB), about 40 minutes, resumable (existing files skipped). Pages are saved as pages/<type>/<slug>.html, PDFs as pdf/<number>fr.pdf. Text extraction from PDFs is a later stage."
+  },
+  "edges": [
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "reports_on",
+      "via": "IRM section cited in findings",
+      "note": "Audits test whether IRS staff follow IRM procedures."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "reports_on",
+      "via": "tax year, return type",
+      "note": "Reports quantify refunds, identity-theft and EITC improper payments by filing season."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "defendant name, court district",
+      "note": "Investigation write-ups mirror DOJ Tax Division and US Attorney releases of the same convictions."
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "via": "IRS programme",
+      "note": "GAO and TIGTA both audit IRS operations."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "reports_on",
+      "via": "EIN",
+      "note": "Exempt-organisation oversight audits."
+    },
+    {
+      "to": "usaspending",
+      "type": "reports_on",
+      "via": "IRS contracts (procurement audits)",
+      "note": "TIGTA audits of IRS contracting match awards in federal spending data."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "via": "IRC section, penalty provisions",
+      "note": "Administrative failures vs the disputes that reach the Tax Court."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "reports_on",
+      "via": "form numbers (1040, 8862, 1099-K)",
+      "note": "Reports are organised by return type and form."
+    },
+    {
+      "to": "oversight-gov-ig-reports",
+      "type": "part_of",
+      "via": "TIGTA report number",
+      "note": "Oversight.gov aggregates TIGTA reports (the site is blocked to scripts, so TIGTA's own site is the collectable source)."
+    },
+    {
+      "to": "pile-of-law-oig-reports",
+      "type": "part_of",
+      "via": "report text (Treasury OIG family)",
+      "note": "The Pile of Law OIG subset holds a derived older copy of IG report text, probably including TIGTA reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Oversight.gov all IG reports and recommendations (CIGIE)",
+      "url": "https://www.oversight.gov/",
+      "why": "Cross-agency IG corpus; TIGTA open recommendations with dollar amounts."
+    },
+    {
+      "name": "IRS Criminal Investigation annual reports and case lists",
+      "url": "https://www.irs.gov/compliance/criminal-investigation/criminal-investigation-annual-report",
+      "why": "Enforcement statistics and notable cases."
+    },
+    {
+      "name": "DOJ Tax Division press releases and criminal tax manual",
+      "url": "https://www.justice.gov/tax",
+      "why": "Prosecution side of tax enforcement (see doj-press-releases)."
+    }
+  ]
+}

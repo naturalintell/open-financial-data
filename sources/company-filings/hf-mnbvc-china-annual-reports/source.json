@@ -1,0 +1,153 @@
+{
+  "id": "hf-mnbvc-china-annual-reports",
+  "name": "MNBVC co_ann_report: Chinese listed-company annual report full text (Hugging Face, 2014-2021 filings)",
+  "vertical": "company-filings",
+  "publisher": "MNBVC project (liwu/MNBVC on Hugging Face), annual reports of Chinese listed companies",
+  "jurisdiction": "CN",
+  "homepage": "https://huggingface.co/datasets/liwu/MNBVC/tree/main/co_ann_report",
+  "description": "The co_ann_report component of the MNBVC Chinese corpus: about 40,000 annual reports of A-share companies (one text file per company and year, such as 002534_2021.txt, report years 2009 to 2021), already extracted from PDF into paragraphs with paragraph-level duplicate flags and md5. It is a ready-made text route to the annual reports that CNINFO and the exchanges publish only as PDFs.",
+  "data_types": [
+    "annual reports",
+    "extracted PDF text",
+    "paragraph-level dedup flags"
+  ],
+  "formats": [
+    "jsonl.gz"
+  ],
+  "identifiers": [
+    "A-share stock code (in file name)",
+    "fiscal year (in file name)"
+  ],
+  "update_frequency": "static (folder dated 2023-01-25)",
+  "coverage": {
+    "start": "2009",
+    "end": "2021"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for Hugging Face resolve URLs.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/liwu/MNBVC/tree/main/co_ann_report/20230125",
+      "https://huggingface.co/datasets/liwu/MNBVC/resolve/main/co_ann_report/20230125/{0..49}.jsonl.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "49 static gzip JSONL shards of about 137 MB (6.70 GB in all, no key; the folder also lists a .DS_Store the fetcher ignores). Each line is a report whose text field is a JSON string holding a list of paragraph objects."
+  },
+  "license": {
+    "name": "MIT (dataset card)",
+    "url": "https://huggingface.co/datasets/liwu/MNBVC",
+    "redistribution": "conditional",
+    "notes": "Card says MIT for the compilation (the GitHub project is also MIT); the reports are public disclosures by listed companies, the card does not state the source site (CNINFO is the likely origin, not confirmed), and the card's licence cannot grant rights over the underlying filings. Paragraph 0 of every file is an extraction-tool header (including an advertising line), not report text."
+  },
+  "size": {
+    "records_estimate": 40000,
+    "bytes_estimate": 6400000000,
+    "tokens_estimate": 3300000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "china-cninfo-announcements",
+      "china-szse-announcements",
+      "hf-duxiaoman-fincorpus"
+    ],
+    "method": "Real count: 49 shards, 6.705 GB gzip (Hub tree API). Later re-measurement on the first 6 MB of seven shards (0, 8, 16, 24, 32, 40, 48; report years 2009-2021, 29 to 47 reports per 6 MB): 0.94 to 0.98 characters of paragraph text per gzip byte, so 6.7 GB gives 6.4B characters and about 40k reports (130k to 200k characters each). Digits are 21-24% of characters and paragraphs that are mostly digits (flattened financial-statement rows) are 22-27% of characters, so about 75% is prose; 3.8% of characters carry the paragraph duplicate flag. Counted: 6.4B x 0.75 prose x 0.96 not flagged = 4.6B characters / 1.4 characters per token (Chinese with numbers) = 3.3B tokens, replacing the earlier 4.3B that counted the numeric rows. unique_fraction 0.5: hf-duxiaoman-fincorpus (counted in the headline) holds 0.9M listed-company announcements, and a later scan of its first 20 MB found full annual reports in about 2% of documents (66 of 3,095, 2015-2018 era) plus long audit and half-year reports, so a sizeable but unmeasured share of these reports is there too; china-cninfo-announcements and china-szse-announcements hold the PDFs (difficulty 3, not in the headline).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MNBVC (Massive Never-ending BT Vast Chinese corpus)",
+      "url": "https://github.com/esbatmop/MNBVC",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Project that publishes the corpus; nothing to adapt, plain Hub downloads."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (cninfo, annual report, 年报, 公告), web search for Chinese annual-report corpora.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit is megabytes of shard 0: the sample is a truncated gzip, which still streams (zlib.decompressobj(31)). Full run downloads 49 shards, 6.7 GB. Per line: text (a JSON string with a list of {行号, 是否重复, 是否跨文件重复, md5, 内容}) and meta (JSON: 文件名 like 2020/600272_2020.txt, 段落数, 去重段落数, 低质量段落数). Drop paragraphs flagged 是否重复 to deduplicate. The first paragraph of each file is a header from the extraction project, not report text."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "stock code, fiscal year",
+      "note": "Official PDF source of Chinese annual reports (8M documents, difficulty 3); this is a pre-extracted text subset."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "complements",
+      "via": "stock code",
+      "note": "Shenzhen exchange announcements and annual report PDFs."
+    },
+    {
+      "to": "hf-duxiaoman-fincorpus",
+      "type": "complements",
+      "via": "stock code",
+      "note": "Announcement text already on Hugging Face; possible overlap with these annual reports."
+    },
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "governs",
+      "via": "disclosure rules",
+      "note": "CSRC annual-report content and format rules."
+    },
+    {
+      "to": "neeq-new-third-board-periodic-reports",
+      "type": "complements",
+      "via": "stock code",
+      "note": "Annual reports of the New Third Board (small unlisted-board companies), not in MNBVC."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "annual report form",
+      "note": "US 10-K analogue."
+    },
+    {
+      "to": "beancounter-hf",
+      "type": "complements",
+      "via": "annual report text",
+      "note": "Cleaned SEC filing text corpus; same use as pre-training text for annual reports."
+    },
+    {
+      "to": "hf-neigezhu-china-a-share-1min",
+      "type": "joins_on",
+      "via": "stock code",
+      "note": "Intraday prices for the A-share companies whose annual reports are here."
+    },
+    {
+      "to": "china-lawrefbook-laws",
+      "type": "governs",
+      "via": "Securities Law, Company Law",
+      "note": "Statutes behind the annual-report disclosure duty."
+    },
+    {
+      "to": "korea-dart-docs-hf-dartlab",
+      "type": "complements",
+      "via": "annual report text",
+      "note": "Korean periodic-report text, same pre-training use."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MNBVC other components with financial text",
+      "url": "https://huggingface.co/datasets/liwu/MNBVC",
+      "why": "law (194 GB) and news folders may hold regulation and financial news; not measured."
+    },
+    {
+      "name": "Annual report PDFs 2022-present from CNINFO",
+      "url": "https://www.cninfo.com.cn/",
+      "why": "This folder stops around 2021; later years need the CNINFO crawl (china-cninfo-announcements)."
+    }
+  ]
+}

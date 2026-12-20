@@ -1,0 +1,159 @@
+{
+  "id": "bis-debt-securities-statistics",
+  "vertical": "fixed-income",
+  "name": "BIS Debt Securities Statistics (bulk)",
+  "publisher": "Bank for International Settlements",
+  "jurisdiction": "Global",
+  "homepage": "https://data.bis.org/bulkdownload",
+  "description": "BIS statistics on debt securities: issues, redemptions and outstanding amounts of international and domestic debt securities by issuer residence, nationality, sector, market, currency, maturity, rate type and measure (WS_DEBT_SEC2_PUB, quarterly from 1960s), plus the DSS dataset of debt securities by sector from national accounts (WS_NA_SEC_DSS). Global bond-market size and composition by country.",
+  "data_types": [
+    "time series",
+    "debt securities",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "ISO country code (ISSUER_RES)",
+    "BIS sector codes",
+    "currency (ISO 4217)"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; two large zips",
+    "endpoints": [
+      "https://data.bis.org/static/bulk/WS_DEBT_SEC2_PUB_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_NA_SEC_DSS_csv_flat.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless bulk zips (148 MB and 64 MB); the CSV inside is huge (12.7 GB) but plain."
+  },
+  "license": {
+    "name": "BIS terms of permitted use of statistics",
+    "url": "https://data.bis.org/help/legal",
+    "redistribution": "conditional",
+    "notes": "Statistics in the BIS Data Portal are governed by the BIS terms of permitted use (not the general BIS site terms, which allow only non-commercial redistribution of other material): the BIS must be credited as source, no endorsement may be implied, and inclusion in a commercial product must not cause an extra charge to its users. Other uses need written BIS permission."
+  },
+  "size": {
+    "records_estimate": 19700000,
+    "bytes_estimate": 12711948170,
+    "tokens_estimate": 3610000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "method": "Remote zip directories report 9,143,505,458 bytes (DEBT_SEC2_PUB) + 3,568,442,712 bytes (NA_SEC_DSS) uncompressed. ./ofd test measured 3.52 bytes/token and 644 bytes per row on the first 2,000 KB of each: 12.71 GB / 3.52 = 3.61B tokens, about 19.7M rows. The flat CSV repeats long code labels in every row, so tokens are inflated relative to information content.",
+    "confidence": "medium",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "bis-statistics"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "BIS bulk download page",
+      "url": "https://data.bis.org/bulkdownload",
+      "license": "BIS terms",
+      "used": "yes",
+      "notes": "Official bulk zip names."
+    },
+    {
+      "name": "sdmx1 / pysdmx BIS connectors",
+      "url": "https://github.com/khaeru/sdmx/",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Alternative route via SDMX API with filters; bulk zips are simpler for full pulls."
+    },
+    {
+      "name": "bis-med-it/pysdmx",
+      "url": "https://github.com/bis-med-it/pysdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official BIS-maintained SDMX client."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "Sample reads each zip's directory via Range requests and saves the first N KB (N=2000) of the CSV as <flow>.head.csv. Full run downloads both zips (about 212 MB, resumable); extraction (12.7 GB) is left to the processing stage. Other BIS bulk files (WS_CBPOL policy rates, WS_LBS banking, WS_CBS, WS_XRU, WS_CPP property prices, WS_LONG_CPI) can be added the same way."
+  },
+  "edges": [
+    {
+      "to": "bis-statistics",
+      "type": "part_of",
+      "note": "Subset of the full BIS bulk statistics catalogue."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Official external debt versus market issuance."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country",
+      "note": "IMF public debt series."
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "note": "Ratings on the same issuers."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "US federal debt versus BIS US government securities."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "country",
+      "note": "Euro-area yields against euro-area issuance."
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "complements",
+      "note": "Basel rules that treat sovereign bonds."
+    },
+    {
+      "to": "openfigi",
+      "type": "complements",
+      "note": "Security-level identifiers for issues behind aggregates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS Locational and Consolidated Banking Statistics bulk",
+      "url": "https://data.bis.org/static/bulk/WS_LBS_D_PUB_csv_flat.zip",
+      "why": "Cross-border bank claims; belongs with banking slice."
+    },
+    {
+      "name": "BIS central bank policy rates (WS_CBPOL)",
+      "url": "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip",
+      "why": "477 MB CSV of daily policy rates for 40+ central banks."
+    },
+    {
+      "name": "BIS Long series on credit and property prices",
+      "url": "https://data.bis.org/static/bulk/WS_CPP_csv_flat.zip",
+      "why": "Real estate prices; for the real-estate slice."
+    },
+    {
+      "name": "BIS Quarterly Review and Working Papers",
+      "url": "https://www.bis.org/publ/",
+      "why": "Prose research on bond markets."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

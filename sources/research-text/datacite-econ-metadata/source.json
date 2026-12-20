@@ -1,0 +1,169 @@
+{
+  "id": "datacite-econ-metadata",
+  "name": "DataCite DOI metadata for economics and finance records (reports, working papers, theses, datasets)",
+  "vertical": "research-text",
+  "publisher": "DataCite",
+  "jurisdiction": "Global",
+  "homepage": "https://api.datacite.org/",
+  "description": "DOI metadata from DataCite, the registry used by university repositories, Zenodo, Dryad, GESIS, ZBW, TIB and institutional archives, filtered to records whose subjects include economics, finance, banking, monetary policy, markets, trade or inflation: about 545,000 records. One record is one DOI with title, creators, publisher, year, subjects, abstract, licence, resource type, landing URL and related identifiers. It covers grey literature and datasets that Crossref does not hold.",
+  "data_types": [
+    "bibliographic metadata",
+    "abstracts"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "DOI",
+    "ORCID",
+    "ROR",
+    "related identifiers (cites, isVersionOf)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2011",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Public API, no key; shared 0.2 s per-host pace (DataCite documents 3,000 requests per 5 minutes)",
+    "endpoints": [
+      "https://api.datacite.org/dois?query=...&page[size]=100&page[cursor]=1",
+      "https://api.datacite.org/clients",
+      "https://api.datacite.org/dois/{doi}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless REST with cursor pagination; about 5,500 requests for the whole filtered set. The query is a Lucene subject filter, so precision depends on the repositories' subject tagging."
+  },
+  "license": {
+    "name": "CC0 1.0 for DataCite metadata",
+    "url": "https://support.datacite.org/docs/datacite-public-data-file",
+    "redistribution": "yes",
+    "notes": "DataCite states that all metadata in its public data file is freely available under a CC0 waiver (page cited); the linked works carry their own licences (see rightsList)."
+  },
+  "size": {
+    "records_estimate": 545542,
+    "bytes_estimate": 1750000000,
+    "tokens_estimate": 410000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "zenodo-econ-finance-records",
+      "openalex",
+      "econstor-repository",
+      "harvard-dataverse-econ-replication"
+    ],
+    "method": "meta.total for the subject filter is 545,542 (measured). A 300-record sample is 970 KB (3.2 KB per record, 4.27 bytes per token, about 750 tokens), giving about 410M tokens of JSON, but only about 47 percent of the sample bytes are titles and abstracts; the rest is creator, identifier and relation structure, so kind is mixed (not counted in the text headline). A later check found low topical precision: the sample is mostly health economics, library science and GESIS datasets because broad subject words such as inflation and banking also match physics and medicine. About 70 percent of the records overlap Zenodo, OpenAlex, EconStor or Dataverse metadata, hence unique_fraction 0.3.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DataCite REST API documentation",
+      "url": "https://support.datacite.org/docs/api",
+      "license": "open",
+      "used": "yes",
+      "notes": "Cursor paging and query syntax."
+    },
+    {
+      "name": "DataCite Public Data File",
+      "url": "https://support.datacite.org/docs/datacite-public-data-file",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Annual full dump of all 60M+ DOIs; the API filter avoids downloading everything but the dump is the route for a complete harvest."
+    },
+    {
+      "name": "pydatacite / datacite-rest clients",
+      "url": "https://pypi.org/project/datacite/",
+      "license": "BSD",
+      "used": "no",
+      "notes": "Not needed for read-only paging."
+    }
+  ],
+  "prior_art_searched": "DataCite support docs, PyPI, GitHub (datacite organisation)",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = number of records. Full run: about 5,500 cursor requests, 1.75 GB JSON lines, resumable via cursor.txt (next URL is saved after every page). The Lucene query is in QUERY; widen it with more subject terms for a bigger harvest. Precision warning: QUERY matches subject keywords anywhere (for example inflation in cosmology), so filter on subjects and resourceTypeGeneral after harvest."
+  },
+  "edges": [
+    {
+      "to": "zenodo-econ-finance-records",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Zenodo is a DataCite client; its economics records appear in both."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex indexes DataCite DOIs."
+    },
+    {
+      "to": "crossref-works",
+      "type": "complements",
+      "via": "DOI",
+      "note": "DataCite covers DOIs Crossref does not."
+    },
+    {
+      "to": "econstor-repository",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "EconStor registers DOIs through DataCite."
+    },
+    {
+      "to": "harvard-dataverse-econ-replication",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Dataverse deposits have DataCite DOIs."
+    },
+    {
+      "to": "openicpsr-replication",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "openICPSR replication packages are DataCite DOIs."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI",
+      "note": "CORE links repository papers to DOIs."
+    },
+    {
+      "to": "ror-research-organization-registry",
+      "type": "joins_on",
+      "via": "ROR id",
+      "note": "DataCite creators and affiliations carry ROR ids."
+    },
+    {
+      "to": "unpaywall-open-access-locations",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Open-access locations for the same DOIs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DataCite Public Data File (annual dump)",
+      "url": "https://support.datacite.org/docs/datacite-public-data-file",
+      "why": "All DOI metadata in one download, for a complete harvest beyond the subject filter."
+    },
+    {
+      "name": "DataCite Event Data (citations and usage)",
+      "url": "https://support.datacite.org/docs/eventdata-guide",
+      "why": "Links between DOIs, Wikipedia and other sources."
+    },
+    {
+      "name": "DataCite GraphQL API",
+      "url": "https://api.datacite.org/graphql",
+      "why": "Joined view of works, people and organisations."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "uk-hmrc-trade-info",
+  "name": "HMRC UK Trade Info: overseas and regional trade statistics (OData API)",
+  "vertical": "trade-supply-chain",
+  "publisher": "HM Revenue and Customs (HMRC)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.uktradeinfo.com/",
+  "description": "HMRC's open OData API behind uktradeinfo.com: monthly UK imports and exports by 8-digit commodity code, partner country, port and flow (123M rows from 2000), regional trade by UK government region and SITC, and trader-level tables linking about 650,000 named UK importers and exporters (company name, address) to the commodities they trade each month. It is the UK primary source for customs trade, including the post-Brexit split of EU and non-EU flows.",
+  "data_types": [
+    "trade flows",
+    "entity records",
+    "time series",
+    "classification tables"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CN8 commodity code",
+    "HS2/4/6 code",
+    "SITC code",
+    "port code",
+    "trader id (company name and postcode)",
+    "country id"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2000-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Aggressive undocumented rate limit: bursts of requests return 'Your request has been rejected'; keep to about 1 request per second. 30,000 rows per response with @odata.nextLink.",
+    "endpoints": [
+      "https://api.uktradeinfo.com/OTS",
+      "https://api.uktradeinfo.com/RTS",
+      "https://api.uktradeinfo.com/Import",
+      "https://api.uktradeinfo.com/Export",
+      "https://api.uktradeinfo.com/Trader",
+      "https://api.uktradeinfo.com/Commodity",
+      "https://www.uktradeinfo.com/api-documentation"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless OData but ~123M OTS rows at 30k per page and a strict rate limit, plus slow deep $skip; walk month by month. Several hours."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL requires attribution; trader names and addresses are published by HMRC as official statistics but personal data rules apply to any sole-trader entries. The Trader table lists named UK traders with addresses, including sole traders who are private individuals (e.g. personal names): UK GDPR applies to any reuse, filter or drop individual-name rows in the parsing stage."
+  },
+  "size": {
+    "records_estimate": 186000000,
+    "bytes_estimate": 27300000000,
+    "tokens_estimate": 7500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "un-comtrade"
+    ],
+    "method": "$count of each entity set: OTS 122,975,281; Import 38,449,692; Export 19,426,203; RTS 5,410,822; Trader 651,897. Per-row bytes and tokens measured on 300-row samples (OTS 188 B / 51 tok; Import and Export 58 B / 17 tok; RTS 132 B / 38 tok; Trader 203 B / 58 tok) plus 14 MB of reference tables: ~27.3 GB, ~7.5B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HMRC UK Trade Info API documentation (official)",
+      "url": "https://www.uktradeinfo.com/api-documentation",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "Entity sets, $filter on MonthId and OData paging (developer.uktradeinfo.com no longer resolves; docs moved to uktradeinfo.com). Responses page at 30-40k rows via @odata.nextLink."
+    },
+    {
+      "name": "uktrade (R package, pvdmeulen)",
+      "url": "https://github.com/pvdmeulen/uktrade",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "R wrapper that loads OTS/RTS via api.uktradeinfo.com with MonthId and CommodityId filters; confirms the query pattern. Not usable from stdlib Python, logic reimplemented."
+    }
+  ],
+  "prior_art_searched": "uktradeinfo.com API documentation, GitHub search for api.uktradeinfo.com, pvdmeulen/uktrade R package",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows per fact set (OTS, Import and Export for a month ~14 months back; RTS and Trader from the start). Reference tables are always fetched whole (14 MB). Full run walks 322 months x 4 fact sets with ~0.8 s pauses; resumable per month file. Trader is fetched whole. If the server answers 'request has been rejected', wait a minute and rerun."
+  },
+  "edges": [
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "CN8, country",
+      "note": "EU counterpart; UK-EU trade appears in both."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS6, country"
+    },
+    {
+      "to": "uk-trade-tariff-api",
+      "type": "joins_on",
+      "via": "commodity code",
+      "note": "Tariff duties for each CN/commodity code."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company name, postcode",
+      "note": "Trader names and postcodes can be matched to registered companies."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "via": "country",
+      "note": "ONS balance of payments and trade series built on HMRC data."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "commodity code",
+      "note": "UK tariff and trade legislation underpins the commodity classification."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "port",
+      "note": "UK ports' vessel activity versus recorded trade by port."
+    },
+    {
+      "to": "uk-export-finance-publications",
+      "type": "complements",
+      "via": "country",
+      "note": "UK export finance activity by destination."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS6",
+      "note": "First six digits of the CN8 code are the HS code."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMRC UK trade in goods statistics (ONS/HMRC monthly releases, gov.uk)",
+      "url": "https://www.gov.uk/government/collections/uk-overseas-trade-statistics",
+      "why": "Publication text and tables for the same data."
+    },
+    {
+      "name": "HMRC bulk datasets on uktradeinfo (CSV downloads of OTS/ESD)",
+      "url": "https://www.uktradeinfo.com/trade-data/ots-custom-table/",
+      "why": "Alternative bulk route; custom-table downloads."
+    },
+    {
+      "name": "UK Export Finance and DBT trade agreements / Trade Remedies Authority cases",
+      "url": "https://www.trade-remedies.service.gov.uk/public/cases/",
+      "why": "UK anti-dumping and trade remedy case documents."
+    },
+    {
+      "name": "UK Department for Business and Trade export control licensing (SIEL) data",
+      "url": "https://www.gov.uk/government/collections/strategic-export-controls-licensing-data",
+      "why": "Licences by destination and rating; links to sanctions and defence companies."
+    }
+  ]
+}

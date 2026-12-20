@@ -1,0 +1,170 @@
+{
+  "id": "census-building-permits",
+  "name": "Census Building Permits Survey (compiled master data set)",
+  "vertical": "real-estate",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/construction/bps/",
+  "description": "Monthly and year-to-date counts of new privately-owned residential building permits for the nation, states, counties, metros/CBSAs, places and minor civil divisions, split by 1, 2, 3-4 and 5+ unit structures with buildings, housing units and construction valuation. One row is a geography and a period. It is the standard leading indicator of US housing supply and construction.",
+  "data_types": [
+    "permits",
+    "construction statistics",
+    "time series"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "FIPS (state, county, place, MCD)",
+    "CBSA code",
+    "CSA code",
+    "Census place code"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1980",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www2.census.gov/econ/bps/Master%20Data%20Set/",
+      "https://www2.census.gov/econ/bps/County/",
+      "https://www2.census.gov/econ/bps/State/",
+      "https://www2.census.gov/econ/bps/Place/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 654 MB zip with a single CSV, no auth. Per-geography text archives (~2,700 files) hold the same numbers if needed."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "US Census Bureau data is a federal work in the public domain."
+  },
+  "size": {
+    "records_estimate": 16000000,
+    "bytes_estimate": 3575198473,
+    "tokens_estimate": 1550000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "census-economic-indicators"
+    ],
+    "method": "Zip member size from the remote zip directory: 3,575,198,473 bytes uncompressed (654 MB compressed). 224 bytes per row in the 5,000-row sample gives ~16 M rows. Divided by 2.30 bytes per token measured by ./ofd test. 0.85 because monthly and YTD rows and repeated geography names overlap in content with the headline indicators.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census BPS Master Data Set (official)",
+      "url": "https://www2.census.gov/econ/bps/Master%20Data%20Set/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official compiled file; fetcher discovers the current dated zip from the directory listing and samples it via HTTP Range."
+    },
+    {
+      "name": "Census construction data API / FRED permit series",
+      "url": "https://fred.stlouisfed.org/series/PERMIT",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "National series only."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 5000,
+    "full_fetch_notes": "limit = CSV rows read from the remote zip. Full run downloads the zip (654 MB, resumable) and the compiled-data documentation; unzip later. The file name changes monthly (BPS_Compiled_File_YYYYMM.zip), the fetcher picks the newest."
+  },
+  "edges": [
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "FIPS / CBSA",
+      "note": "Housing supply vs home values at county and metro level."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "via": "FIPS / CBSA",
+      "note": "Supply pipeline vs listings and sales."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "FIPS / CBSA",
+      "note": "Permits vs HPI by county and metro."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "part_of",
+      "note": "Permits are a component of Census economic indicators (new residential construction)."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "FRED republishes national and regional permit series (PERMIT, PERMITNSA)."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "note": "Construction employment and building materials prices."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "HUD housing programme and need data for the same geographies."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "via": "FIPS",
+      "note": "County and place FIPS codes used in the permit records."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "derived_from",
+      "via": null,
+      "note": "Local permit offices such as NYC DOB report the permits aggregated here (NYC)."
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "complements",
+      "via": "FIPS place",
+      "note": "Permit-level records from individual cities behind the monthly place counts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census New Residential Construction (starts, completions, sales)",
+      "url": "https://www.census.gov/construction/nrc/index.html",
+      "why": "Monthly national/regional starts, completions and new home sales and prices."
+    },
+    {
+      "name": "Census Housing Vacancies and Homeownership (CPS/HVS)",
+      "url": "https://www.census.gov/housing/hvs/data/index.html",
+      "why": "Quarterly rental vacancy and homeownership rates."
+    },
+    {
+      "name": "Census Value of Construction Put in Place",
+      "url": "https://www.census.gov/construction/c30/c30index.html",
+      "why": "Monthly construction spending by type."
+    },
+    {
+      "name": "Census Manufactured Housing Survey",
+      "url": "https://www.census.gov/programs-surveys/mhs.html",
+      "why": "Manufactured housing shipments and prices."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "bondora-public-loan-data",
+  "name": "Bondora public loan data (European peer-to-peer lending)",
+  "vertical": "credit",
+  "publisher": "Bondora Capital",
+  "jurisdiction": "EU",
+  "homepage": "https://www.bondora.com/en/public-reports",
+  "description": "Bondora, an Estonian peer-to-peer consumer lender active in Estonia, Finland, Spain and Slovakia, publishes its loan book and repayment records on a public-reports page (now under goandgrow.eu): loan-level borrower attributes, ratings, interest, status and payments, as LoanData and RepaymentsData archives. It is the European counterpart of the LendingClub book. Cloudflare returns HTTP 403 to every scripted client (page and file hosts alike), so the files could not be fetched or inspected.",
+  "data_types": [
+    "loan-level credit performance"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "LoanId",
+    "Country",
+    "Rating"
+  ],
+  "update_frequency": "daily or weekly (per publisher)",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Cloudflare challenge on bondora.com",
+    "endpoints": [
+      "https://www.bondora.com/en/public-reports"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Cloudflare blocks scripted clients on the report page and on the file host; a person with a browser can download two zips (the loan book is a few hundred thousand rows). Rated 5 as blocked, though once downloaded it is plain CSV."
+  },
+  "license": {
+    "name": "Unknown (Bondora terms)",
+    "url": "https://www.bondora.com/en/",
+    "redistribution": "unknown",
+    "notes": "Terms not read because the site could not be fetched; check the public-reports page before redistributing."
+  },
+  "size": {
+    "records_estimate": 500000,
+    "bytes_estimate": 300000000,
+    "tokens_estimate": 100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not fetched, so this is an assumption: a loan book of about 0.5M loans (Bondora has originated well over a million loans, the public file is of the order of hundreds of thousands) x about 600 bytes of CSV = 0.3 GB / 3 bytes per token = 100M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. In a normal desktop browser open https://www.bondora.com/en/public-reports (it redirects to https://goandgrow.eu/en/public-reports) and pass the browser check.",
+      "2. Read the page's terms or licence note for the public reports and record it in source.json (licence is currently unknown).",
+      "3. Download 'Loan dataset' (LoanData.zip) and 'Repayments dataset' (RepaymentsData.zip); direct links have been https://files.bondora.com/marketing/media/LoanData.zip and https://files.bondora.com/marketing/media/RepaymentsData.zip.",
+      "4. Unzip both into one folder and note the download date. Do not script past the Cloudflare challenge."
+    ],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "Only the Bondora page itself (403); GitHub not searched.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Blocked. Once a person has downloaded the two zips by hand, a parser only needs to read LoanData.csv and RepaymentsData.csv; no fetcher exists.",
+    "declared": "blocked",
+    "blocked_reason": "Cloudflare 'Attention Required' (HTTP 403) on www.bondora.com, goandgrow.eu/en/public-reports (where bondora.com/en/public-reports now redirects) and the file host files.bondora.com for an honestly identified client, checked 2026-12-12. Redirects seen: bondora.com/marketing/media/LoanData.zip and RepaymentsData.zip -> files.bondora.com/marketing/media/..., also 403. No API key route (the Bondora API needs an account and OAuth) and no keyless mirror with a clear licence was found on Hugging Face or GitHub."
+  },
+  "edges": [
+    {
+      "to": "lendingclub-loan-book-2007-2018",
+      "type": "complements",
+      "via": "peer-to-peer loan book",
+      "note": "US counterpart loan-level P2P dataset."
+    },
+    {
+      "to": "kiva-loan-snapshots",
+      "type": "complements",
+      "via": "crowdfunded loans",
+      "note": "Another crowd-funded loan book."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "euro-area credit standards",
+      "note": "Bank-side credit conditions in the same region."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "country (EE, FI, ES, SK)",
+      "note": "Euro-area household lending rates and volumes in Bondora's four markets."
+    },
+    {
+      "to": "estonia-ariregister-open-data",
+      "type": "complements",
+      "via": "country (Estonia)",
+      "note": "Bondora is an Estonian company; the e-Business Register covers its registered entities, not borrower data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bondora Go & Grow public reports page",
+      "url": "https://goandgrow.eu/en/public-reports",
+      "why": "Where the public loan and repayment files are linked now; needs a human to pass the Cloudflare check."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "miso-market-reports",
+  "name": "MISO public market reports (day-ahead and real-time LMPs, ancillary prices)",
+  "vertical": "derivatives-commodities",
+  "publisher": "Midcontinent Independent System Operator (MISO)",
+  "jurisdiction": "US",
+  "homepage": "https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/",
+  "description": "Daily CSV market reports from the largest US ISO by area (15 states plus Manitoba): day-ahead ex-post and ex-ante locational marginal prices with their congestion and loss components for every pricing node, interface and load zone, real-time final hourly LMPs, and day-ahead ancillary service market clearing prices. One row is one node-and-component with 24 hourly values.",
+  "data_types": [
+    "power prices",
+    "nodal prices",
+    "time series"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "MISO source name",
+    "pricing node type (Interface, Loadzone, Gennode, Hub)",
+    "hour ending"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2023-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to 5 requests/s",
+    "endpoints": [
+      "https://docs.misoenergy.org/marketreports/{YYYYMMDD}_{da_expost_lmp|da_exante_lmp|rt_lmp_final|asm_expost_damcp}.csv",
+      "https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/ (report catalogue)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static daily CSV files with a regular name pattern, no key. Rated 2 because the full run is about 5,800 files (6 GB) and each CSV has a title block above the header row. History in this path starts 2023-01-01."
+  },
+  "license": {
+    "name": "MISO website terms (no explicit open licence)",
+    "url": "https://www.misoenergy.org/legal/terms-of-use/",
+    "redistribution": "unknown",
+    "notes": "Market reports are published openly; the MISO terms of use apply and no open-data licence was found. Review before redistribution."
+  },
+  "size": {
+    "records_estimate": 120000000,
+    "bytes_estimate": 6050000000,
+    "tokens_estimate": 2700000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the four daily reports: 3.9 MB/day in 2023 (1.11+1.11+1.02+0.64) to 4.5 MB/day in 2026 (1.24+1.24+1.31+0.73), averaging 4.2 MB over 1,441 days (2023-01-01 to 2026-12-11) = 6.05 GB; rows about 50 bytes. Divided by 2.22 bytes/token measured by ./ofd test on 8 day files = 2.7B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "gridstatus (MISO module)",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "yes",
+      "notes": "MISO module uses the docs.misoenergy.org/marketreports/{date}_{name}.csv pattern and report names; adapted (written fresh, stdlib only)."
+    },
+    {
+      "name": "MISO Data Exchange API (apim.misoenergy.org)",
+      "url": "https://data-exchange.misoenergy.org/",
+      "license": "MISO terms",
+      "used": "consulted",
+      "notes": "Keyed REST API (subscription key required) for the same data; not used."
+    }
+  ],
+  "prior_art_searched": "GitHub (gridstatus, pyiso, miso scrapers), PyPI, MISO market reports page.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N means the N newest days of each of 4 reports. Full run: about 1,441 days x 4 files (5,800 files, 6 GB), resumable by file existence; stops after 60 consecutive missing days going back (reaches 2023-01-01). Files are CSV with 3-4 title lines above the header."
+  },
+  "edges": [
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "Another US ISO's day-ahead and real-time prices."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "balancing authority MISO",
+      "note": "EIA-930 hourly demand, generation and interchange for the MISO balancing authority."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "via": "point of delivery / balancing authority",
+      "note": "Bilateral power sales delivering into MISO."
+    },
+    {
+      "to": "ferc-forms",
+      "type": "complements",
+      "via": "respondent / planning area",
+      "note": "FERC Form 714 planning-area demand for MISO members."
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "note": "European day-ahead prices and load."
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Another US ISO nodal market."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Another US ISO market."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Neighbouring PJM market."
+    },
+    {
+      "to": "ieso-ontario-market-reports",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Neighbouring Ontario market across the interface."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MISO Data Exchange public API",
+      "url": "https://data-exchange.misoenergy.org/",
+      "why": "Keyed API with real-time 5-minute LMPs, fuel mix, load forecast, cleared offers."
+    },
+    {
+      "name": "MISO other market reports (rt_bc, rt_pbc, mom, fuel mix, ms_vlr, cleared offers, MCP)",
+      "url": "https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/",
+      "why": "Dozens more report names under the same path (binding constraints, resource commitment, capacity auction results)."
+    },
+    {
+      "name": "MISO Planning Resource Auction results",
+      "url": "https://www.misoenergy.org/markets-and-operations/",
+      "why": "Annual capacity prices by zone (pdf/xlsx)."
+    }
+  ]
+}

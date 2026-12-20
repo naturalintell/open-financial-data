@@ -1,0 +1,145 @@
+{
+  "id": "flashbots-mempool-dumpster",
+  "name": "Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)",
+  "vertical": "crypto",
+  "publisher": "Flashbots",
+  "jurisdiction": "Global",
+  "homepage": "https://mempool-dumpster.flashbots.net/",
+  "description": "Daily archive of every unique pending Ethereum mainnet transaction seen by six independent mempool sources since August 2023: sender, recipient, value, gas and fee fields, 4-byte function selector, which sources saw it, and when and whether it was included on-chain. Dedicated to the public domain under CC0. Useful for MEV, front-running and execution-latency research, but most columns are hashes and addresses.",
+  "data_types": [
+    "mempool transactions",
+    "blockchain",
+    "structured"
+  ],
+  "formats": [
+    "csv.zip",
+    "parquet",
+    "txt"
+  ],
+  "identifiers": [
+    "transaction hash",
+    "Ethereum address",
+    "4-byte function selector",
+    "block height"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2023-08",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on Cloudflare R2",
+    "endpoints": [
+      "https://mempool-dumpster.flashbots.net/ethereum/mainnet/{YYYY-MM}/index.html",
+      "https://mempool-dumpster.flashbots.net/ethereum/mainnet/{YYYY-MM}/{YYYY-MM-DD}.csv.zip",
+      "https://mempool-dumpster.flashbots.net/ethereum/mainnet/{YYYY-MM}/{YYYY-MM-DD}.parquet",
+      "https://mempool-dumpster.flashbots.net/ethereum/mainnet/{YYYY-MM}/{YYYY-MM-DD}_summary.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static HTML indexes and direct file URLs; no key. About 1,200 days times three heavy files."
+  },
+  "license": {
+    "name": "CC0 1.0 Universal",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "yes",
+    "notes": "The site states the data is dedicated to the public domain under CC0."
+  },
+  "size": {
+    "records_estimate": 1400000000,
+    "bytes_estimate": 380000000000,
+    "tokens_estimate": 196000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed the file sizes listed on all 41 monthly index pages: 1,217 daily csv.zip files total 128.9 GB; the remote zip central directory of 2024-01-01 shows 358.6 MB raw for a 121.8 MB zip (2.94x), so about 380 GB of CSV. Harness measured 1.94 bytes per token on a 1.5 MB head sample: 3.8e11 / 1.94 = 1.96e11. About 1.1 million unique transactions a day (about 300 bytes a row). The 2.1 TB of parquet files add raw transaction hex and the 55 GB of sourcelog zips repeat first-seen times; both are excluded.",
+    "confidence": "medium",
+    "notes": "Marked marginal: rows are dominated by 66-character hashes and 42-character addresses, which carry little linguistic or financial information per token. Kept in the map for the chain mempool -> blocks -> transactions."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": [
+      "MEMPOOL_PARQUET (optional, 1 to also fetch the 1 GB daily parquet files)"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "flashbots/mempool-dumpster",
+      "url": "https://github.com/flashbots/mempool-dumpster",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The publisher's own collector and file-format documentation; the fetcher only reads the published static files."
+    }
+  ],
+  "prior_art_searched": "GitHub (publisher repo), Flashbots Collective forum",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of daily summary txt files from the first month; the sample also reads the first 1.5 MB of the first day's transactions CSV inside the remote zip via HTTP Range and writes it as .head.csv. Full run: crawl every monthly index, download csv.zip, sourcelog zip and summary txt for each day (about 185 GB zipped); parquet only with MEMPOOL_PARQUET=1 (2.1 TB). Resumable."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "joins_on",
+      "via": "transaction hash, block height, address",
+      "note": "Each mempool row links to the on-chain transaction, block and receipt that included it, giving inclusion delay."
+    },
+    {
+      "to": "defillama-api",
+      "type": "complements",
+      "via": "contract address (to)",
+      "note": "Protocol contracts receiving the transactions; TVL and fee context."
+    },
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "via": "timestamp",
+      "note": "CEX price moves against on-chain order flow (arbitrage, liquidation timing)."
+    },
+    {
+      "to": "ethereum-eips",
+      "type": "complements",
+      "via": "fee fields (EIP-1559, EIP-4844)",
+      "note": "Gas price, tip cap and fee cap columns reflect the fee market defined by EIP-1559 and EIP-4844."
+    },
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "complements",
+      "via": "chain, transaction hash",
+      "note": "Other chains' on-chain data in the same Parquet family."
+    },
+    {
+      "to": "ofac-sanctioned-crypto-addresses",
+      "type": "joins_on",
+      "via": "from / to address",
+      "note": "Flag pending transactions that touch sanctioned addresses."
+    },
+    {
+      "to": "google-bigquery-public-blockchain-datasets",
+      "type": "complements",
+      "via": "transaction hash",
+      "note": "Mempool first-seen times for transactions that BigQuery holds on-chain."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Flashbots MEV-Share and builder block data",
+      "url": "https://docs.flashbots.net/flashbots-data/",
+      "why": "Flashbots publishes block-builder and searcher bundle datasets that explain why mempool transactions were included or not."
+    },
+    {
+      "name": "EigenPhi / libMEV sandwich and arbitrage datasets",
+      "url": "https://libmev.com/",
+      "why": "Labelled MEV extraction events that could be joined to mempool hashes."
+    },
+    {
+      "name": "Dune and Google BigQuery crypto_ethereum public datasets",
+      "url": "https://cloud.google.com/blockchain-analytics/docs/supported-datasets",
+      "why": "Decoded on-chain tables that would give semantics to the 4-byte selectors."
+    }
+  ]
+}

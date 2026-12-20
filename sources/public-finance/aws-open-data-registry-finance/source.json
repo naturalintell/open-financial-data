@@ -1,0 +1,159 @@
+{
+  "id": "aws-open-data-registry-finance",
+  "name": "Registry of Open Data on AWS: catalogue of ~1,500 public datasets (finance, economics, crypto, census, patents)",
+  "vertical": "public-finance",
+  "publisher": "Amazon Web Services (awslabs/open-data-registry)",
+  "jurisdiction": "Global",
+  "homepage": "https://registry.opendata.aws/",
+  "description": "One record per Registry of Open Data on AWS entry (about 1,500 YAML files in awslabs/open-data-registry): name, description, tags, update frequency, managing organisation, S3 ARNs, requester-pays flag and the raw YAML, with a finance_match flag. Only about 14 entries are finance-related (IRS Form 990, AWS Public Blockchain, LEI, Deutsche Boerse Public Dataset, PUDL energy filings, US hiring data); the rest are science and geospatial buckets. It is the map from catalogue sources to the public S3 buckets that hold the files.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "YAML"
+  ],
+  "formats": [
+    "yaml",
+    "json"
+  ],
+  "identifiers": [
+    "registry slug",
+    "S3 ARN / bucket",
+    "AWS region"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "One 2.5 MB tarball download from codeload.github.com; no GitHub API calls (the 60 per hour unauthenticated API limit made the original tree request fail when the IP was shared).",
+    "endpoints": [
+      "https://codeload.github.com/awslabs/open-data-registry/tar.gz/refs/heads/main",
+      "https://registry.opendata.aws/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One GitHub tree request plus ~1,500 small raw file GETs."
+  },
+  "license": {
+    "name": "Registry content is under the repository licence (Apache-2.0); each dataset has its own licence in the YAML",
+    "url": "https://github.com/awslabs/open-data-registry/blob/main/LICENSE",
+    "redistribution": "conditional",
+    "notes": "Dataset licences are free text inside each YAML."
+  },
+  "size": {
+    "records_estimate": 1512,
+    "bytes_estimate": 16298200,
+    "tokens_estimate": 172000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "aws-public-blockchain-multichain",
+      "bitcoin-blockchain",
+      "ethereum-blockchain"
+    ],
+    "method": "Measured by running the full fetch once: 1,512 registry entries, 16,298,200 bytes of JSONL (raw YAML included, ~10 KB per entry) of which only the 14 finance_match entries (676,072 bytes) are finance-related. tokens_estimate counts that finance subset only: 676,072 bytes / 3.92 bytes per token from ./ofd test = ~172k tokens. The other ~4M tokens of registry metadata are science and geospatial buckets and are not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "awslabs/open-data-registry",
+      "url": "https://github.com/awslabs/open-data-registry",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "The registry itself is the data source; the fetcher reads its datasets/*.yaml."
+    }
+  ],
+  "prior_art_searched": "GitHub (the registry repo) and registry.opendata.aws (the ndjson export path guessed from docs returned 404, so the repo tree is used).",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "Run with no limit: downloads the repository tarball (about 2.5 MB) with one request and writes every datasets/*.yaml entry to registry.jsonl (16 MB, a few seconds). In sample mode the same tarball is read and the first N finance-looking entries are written. Filter on finance_match, then list each ARN with anonymous S3 access (aws s3 ls --no-sign-request)."
+  },
+  "edges": [
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "reports_on",
+      "via": "S3 ARN",
+      "note": "Registry entry aws-public-blockchain (the bucket behind this source)."
+    },
+    {
+      "to": "bitcoin-blockchain",
+      "type": "reports_on",
+      "via": "S3 ARN",
+      "note": "Registry entry aws-public-blockchain (the bucket behind this source)."
+    },
+    {
+      "to": "ethereum-blockchain",
+      "type": "reports_on",
+      "via": "S3 ARN",
+      "note": "Registry entry aws-public-blockchain (the bucket behind this source)."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "reports_on",
+      "via": "S3 ARN (pudl.catalyst.coop)",
+      "note": "The Catalyst Cooperative PUDL registry entry (catalyst-cooperative-pudl) hosts the FERC EQR parquet files."
+    },
+    {
+      "to": "datagov-catalog-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "Government catalogue."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "reports_on",
+      "via": "S3 ARN (irs-form-990)",
+      "note": "Registry entries irs990 and 990-spreadsheets list the IRS Form 990 e-file buckets."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "reports_on",
+      "via": "S3 ARN",
+      "note": "Registry entry lei describes the LEI and reference data files."
+    },
+    {
+      "to": "ferc-forms",
+      "type": "reports_on",
+      "via": "S3 ARN (pudl.catalyst.coop)",
+      "note": "PUDL also carries FERC Form 1 and related forms."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "reports_on",
+      "via": "S3 ARN (commoncrawl)",
+      "note": "Registry entry commoncrawl describes the Common Crawl bucket."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Google Cloud BigQuery public datasets (bigquery-public-data)",
+      "url": "https://cloud.google.com/bigquery/public-data",
+      "why": "Hundreds of finance, crypto, census and trade datasets; listing needs a Google Cloud login , so not built."
+    },
+    {
+      "name": "Azure Open Datasets catalogue",
+      "url": "https://azure.microsoft.com/en-us/products/open-datasets/",
+      "why": "Microsoft's registry (economics, holidays, NOAA); catalogue is a web UI with no keyless listing found."
+    },
+    {
+      "name": "Academic Torrents",
+      "url": "https://academictorrents.com/",
+      "why": "Large research datasets; sits behind a Cloudflare redirect for scripted access, so left as a lead."
+    },
+    {
+      "name": "re3data repository registry (economics and finance repositories)",
+      "url": "https://www.re3data.org/api/doc",
+      "why": "Keyless XML API listing research-data repositories; small and useful for finding finance replication archives."
+    }
+  ]
+}

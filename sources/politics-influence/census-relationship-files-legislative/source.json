@@ -1,0 +1,178 @@
+{
+  "id": "census-relationship-files-legislative",
+  "name": "Census 2020 relationship files for congressional and state legislative districts (118th/119th CD, SLDL, SLDU)",
+  "vertical": "politics-influence",
+  "publisher": "US Census Bureau (Geography Division)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html",
+  "description": "Pipe-delimited files that split every 118th and 119th Congress district and every 2022 and 2024 state house and senate district across counties, county subdivisions, places, census tracts, ZCTAs, urban areas, AIANNH areas and school districts, with overlapping land and water area. Includes CD land-area and urban/rural population tables. The district-to-tract and district-to-ZCTA files are the standard way to attach congressional districts to ZIP- and tract-keyed lending, deposit and tax data.",
+  "data_types": [
+    "crosswalk",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "txt (pipe-delimited)",
+    "csv"
+  ],
+  "identifiers": [
+    "congressional district GEOID (state+district, e.g. 0101)",
+    "state legislative district GEOID",
+    "census tract GEOID",
+    "ZCTA5",
+    "county FIPS",
+    "place GEOID"
+  ],
+  "update_frequency": "after each redistricting cycle and new Congress (CD119 published 2024, SLD 2024)",
+  "coverage": {
+    "start": "2022",
+    "end": "2024 district vintage"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/ua/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static text files; about 56 national files, 247 MB in total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Federal work."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 246772384,
+    "tokens_estimate": 96800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed Content-Length of the 56 national files in cd-sld/ and the CD/SLD files in ua/ = 246,772,384 bytes, divided by 2.55 bytes/token measured by ./ofd test.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census 2020 CD/SLD relationship file record layout",
+      "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/2020-CD-SLD-record-layout.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Column definitions."
+    },
+    {
+      "name": "Redistricting Data Hub",
+      "url": "https://redistrictingdatahub.org/",
+      "license": "varied",
+      "used": "no",
+      "notes": "Re-hosts district files, some behind registration."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "No limit: lists the cd-sld and ua directories and downloads all national relationship files plus CD118/CD119 land-area and urban-rural tables; about 247 MB, resumable."
+  },
+  "edges": [
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "congressional district (state + district number)",
+      "note": "Members map to the district GEOIDs here; district to tract/ZCTA links members to lending and deposit geography."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract GEOID",
+      "note": "Tract-to-district crosswalk attributes mortgage lending to each member's district."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "joins_on",
+      "via": "state + district (candidate and contributor ZIP)",
+      "note": "Contributor ZIP to district through the ZCTA-to-CD file."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "tract / ZCTA / county",
+      "note": "Non-legislative relationship files from the same Census program."
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "via": "congressional district",
+      "note": "Roll-call voting by district alongside district economic data."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "via": "state / district",
+      "note": "Lobbying activity targets members whose districts concentrate the affected firms and workers."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "joins_on",
+      "via": "ZIP code / ZCTA5",
+      "note": "IRS ZIP income aggregated to congressional districts."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "tract GEOID",
+      "note": "ACS tract tables rolled up to districts."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "congressional / state legislative district GEOID",
+      "note": "TIGER CD, SLDL, SLDU boundary layers"
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP to congressional district",
+      "note": "USPS-address-weighted ZIP to CD ratios"
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "CD116/CD117/SLDL/SLDU code lists",
+      "note": "District code names and codes"
+    },
+    {
+      "to": "census-geocoder-api",
+      "type": "complements",
+      "via": "address to congressional district",
+      "note": "Geocoder returns the CD and SLD for a point"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census 119th Congress Cartographic Boundary files",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+      "why": "District polygons for mapping lending and tax data."
+    },
+    {
+      "name": "Redistricting Data Hub",
+      "url": "https://redistrictingdatahub.org/",
+      "why": "Historical district shapefiles and precinct-level election results."
+    },
+    {
+      "name": "Census 2010 congressional district relationship files",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2010.html",
+      "why": "Older Congresses (HMDA 2007-2021 lending) need 2010-vintage districts."
+    }
+  ]
+}

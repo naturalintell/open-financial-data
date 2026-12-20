@@ -1,0 +1,171 @@
+{
+  "id": "hud-fha-single-family-portfolio-snapshot",
+  "name": "HUD FHA Single Family Portfolio Snapshot: monthly loan-level endorsements (2010-2026)",
+  "vertical": "credit",
+  "publisher": "US Department of Housing and Urban Development (HUD), Office of Housing",
+  "jurisdiction": "US",
+  "homepage": "https://www.hud.gov/stat/sfh/fha-sf-portfolio-snapshot",
+  "description": "Monthly workbooks of newly endorsed FHA-insured single-family forward mortgages, one row per loan (about 80,000 per month): property state, county, city and ZIP, originating mortgagee name and ID, sponsor lender, down-payment gift source, loan type (fixed/ARM), purchase or refinance, property product type, interest rate, loan amount and endorsement date. It is the only open loan-level record of the FHA book, complementing HMDA, GSE and Ginnie Mae data.",
+  "data_types": [
+    "loan-level originations",
+    "tabular"
+  ],
+  "formats": [
+    "xlsx",
+    "zip (2010-2017)",
+    "pdf (definitions)"
+  ],
+  "identifiers": [
+    "Originating mortgagee number",
+    "Sponsor number",
+    "Gift provider tax ID",
+    "ZIP",
+    "County",
+    "Endorsement year-month"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2010-02",
+    "end": "2026-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://www.hud.gov/stat/sfh/fha-sf-portfolio-snapshot (page of links)",
+      "https://www.hud.gov/sites/default/files/Housing/documents/FHA-SF-Forward-Snapshot-{MON}{YEAR}.xlsx",
+      "https://www.hud.gov/sites/documents/sfsnap{MMYY}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 200 keyless workbook downloads of about 9 MB each, scraped from one link page. The workbooks are Excel with pivot tables (loan rows on the Purchase and Refinance sheets), so processing needs an xlsx reader; the page has been reorganised more than once, which is why the fetcher reads the links instead of guessing paths."
+  },
+  "license": {
+    "name": "US Government work (HUD); no restriction stated on the data page",
+    "url": "https://www.usa.gov/government-works",
+    "redistribution": "yes",
+    "notes": "The earlier URL (a HUD privacy-impact page) returned 404. HUD states no reuse terms on the snapshot page; federal government data are not subject to copyright. Records contain no borrower identifiers."
+  },
+  "size": {
+    "records_estimate": 14000000,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 600000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "hmda-loan-application-register",
+      "hmda-historic-lar-2007-2017"
+    ],
+    "method": "Link page lists about 200 monthly files. The Nov 2025 workbook holds 48,595 purchase rows and 33,124 refinance rows (81.7k loans) with 16 columns of short values, about 110 characters per row; at about 3 bytes/token that is 3M tokens per month. 200 files x ~3M = 0.6B tokens, 14-16M loans. The workbook bytes cannot be measured by ./ofd test, so tokens come from this row arithmetic. Audit: unique_fraction set to 0.5 (was 1.0). Almost every FHA endorsement since 2009 is also a HMDA LAR row (loan amount, purpose, county/tract, lender, and from 2018 rate), so about half of the content is held in the HMDA sources; the HUD file adds the lender and sponsor ids, gift source and product type. Share is an estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub and the HUD data page; the DataLumos archive copy could not be opened (403) and is not listed.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit is the number of newest monthly workbooks. Full run: ~200 files, about 1.8 GB, plus the Data Definitions PDF. Files are kept as downloaded; convert with an xlsx reader (openpyxl) in the processing stage."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "Lender / census tract-county",
+      "note": "HMDA is the application register; FHA loans appear there with loan type FHA."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "joins_on",
+      "via": "Issuer / lender, state, rate",
+      "note": "Most FHA loans are securitised into Ginnie Mae pools."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "State / county",
+      "note": "Conventional conforming counterpart of the FHA book."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "Originating mortgagee name",
+      "note": "Bank originators (name match)."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "State / county / ZIP",
+      "note": "House price context for FHA loan amounts and credit quality."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "part_of",
+      "via": "HUD",
+      "note": "Same publisher; HUD USER/Open Data hub."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "Programme",
+      "note": "Other federal credit-guarantee loan data."
+    },
+    {
+      "to": "hmda-historic-lar-2007-2017",
+      "type": "complements",
+      "via": "County / lender",
+      "note": "HMDA records the same FHA originations, with borrower income and race."
+    },
+    {
+      "to": "ny-sonyma-loans-purchased",
+      "type": "complements",
+      "via": "County / loan type",
+      "note": "State housing finance agency loan tape."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "Loan characteristics",
+      "note": "GSE loan-level performance for comparison."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "Loan characteristics",
+      "note": "GSE loan-level performance for comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HUD FHA Single Family HECM (reverse mortgage) Portfolio Snapshot",
+      "url": "https://www.hud.gov/stat/sfh/hecm-sf-portfolio-snapshot",
+      "why": "Same publisher, reverse mortgage loan-level monthly table."
+    },
+    {
+      "name": "HUD FHA Single Family Neighborhood Watch / SFDW lender-level performance",
+      "url": "https://www.hud.gov/program_offices/housing/sfh/reo/nwatch",
+      "why": "Lender default and claim ratios (needs a login)."
+    },
+    {
+      "name": "HUD FHA multifamily insured mortgage portfolio",
+      "url": "https://www.hud.gov/stat/mf/hud-multifamily-portfolio",
+      "why": "Insured multifamily and healthcare mortgages by project."
+    },
+    {
+      "name": "VA Loan Guaranty housing statistics",
+      "url": "https://www.benefits.va.gov/homeloans/",
+      "why": "VA home loan volumes; only aggregate tables found, no open loan-level file."
+    },
+    {
+      "name": "USDA Rural Development guaranteed and direct loan data",
+      "url": "https://www.rd.usda.gov/about-rd/reports-and-data",
+      "why": "Programme obligation data; loan-level detail is through USAspending."
+    }
+  ]
+}

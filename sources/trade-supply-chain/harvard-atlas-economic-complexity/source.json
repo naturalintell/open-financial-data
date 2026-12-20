@@ -1,0 +1,155 @@
+{
+  "id": "harvard-atlas-economic-complexity",
+  "name": "Harvard Growth Lab Atlas of Economic Complexity: trade and complexity data (Dataverse)",
+  "vertical": "trade-supply-chain",
+  "publisher": "Growth Lab, Harvard Kennedy School (Harvard Dataverse)",
+  "jurisdiction": "Global",
+  "homepage": "https://dataverse.harvard.edu/dataverse/atlas",
+  "description": "Ten CC0 datasets behind atlas.hks.harvard.edu: cleaned bilateral and country-product trade by HS92, HS12, HS22 and SITC (1962 to 2024, 4 and 6 digit), services trade, a trade-as-reported-by-country file, classification and concordance tables across HS vintages and SITC, product space networks, and growth projections with the Economic Complexity Index (ECI), Product Complexity Index and complexity outlook rankings. The trade values come from UN Comtrade after Growth Lab cleaning (which overlaps BACI), while the complexity metrics and rankings are original.",
+  "data_types": [
+    "trade statistics",
+    "derived indicators",
+    "classification concordances"
+  ],
+  "formats": [
+    "csv",
+    "tab"
+  ],
+  "identifiers": [
+    "ISO3 country code",
+    "HS92/HS12/HS22 product code",
+    "SITC code",
+    "Growth Lab country and product ids"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1962",
+    "end": "2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "none documented; Harvard's WAF rejects the stock python-urllib User-Agent",
+    "endpoints": [
+      "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/:latest?persistentId=doi:10.7910/DVN/T4CHWJ",
+      "https://dataverse.harvard.edu/api/access/datafile/<id>"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Dataverse API listing and direct file download. Dataset pages show a guestbook form in the web UI, but the access API served the files without it. Total volume is large (about 55 GB), so a full run needs long-running resumable downloads."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "yes",
+    "notes": "Dataverse records list CC0 1.0 for all ten datasets. Growth Lab asks for citation of the Atlas."
+  },
+  "size": {
+    "records_estimate": 1000000000,
+    "bytes_estimate": 55700000000,
+    "tokens_estimate": 24100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.05,
+    "overlaps_with": [
+      "cepii-baci",
+      "un-comtrade"
+    ],
+    "method": "Dataverse file sizes summed over the ten datasets: HS92 16.6 GB, SITC 8.0 GB, HS12 8.0 GB, HS22 1.9 GB, trade as reported by country 21.3 GB, small tables about 0.1 GB = 55.7 GB. ./ofd test measured 2.31 bytes per token on 2 MB of the HS92 bilateral file. Unique fraction 0.05: the bilateral and as-reported trade values duplicate UN Comtrade and CEPII BACI; only the complexity metrics, projections, product space and concordances are original.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Harvard Dataverse native API",
+      "url": "https://guides.dataverse.org/en/latest/api/native-api.html",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "Dataset version listing and /api/access/datafile download."
+    },
+    {
+      "name": "Atlas of Economic Complexity data downloads page",
+      "url": "https://atlas.hks.harvard.edu/data-downloads",
+      "license": "CC0 data",
+      "used": "consulted",
+      "notes": "Describes the datasets and the Dataverse deposit."
+    }
+  ],
+  "prior_art_searched": "GitHub search for growthlab atlas data and economic complexity loaders (only analyses), Dataverse API guides, Atlas data downloads page.",
+  "fetch": {
+    "sample_limit": 5000,
+    "full_fetch_notes": "limit = N*400 bytes of the largest HS92 file; plus the smallest file of each dataset (capped at 2 MB). Full run fetches all 100+ files (55.7 GB), skipping existing ones, resumable by the .part mechanism. Harvard returns 403 to the stock python-urllib User-Agent; the project's honest User-Agent is accepted."
+  },
+  "edges": [
+    {
+      "to": "cepii-baci",
+      "type": "derived_from",
+      "via": "ISO3 / HS6 / year",
+      "note": "Atlas bilateral HS flows are cleaned Comtrade, overlapping BACI's reconciled flows."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "derived_from",
+      "via": "ISO3 / HS code / year",
+      "note": "Source of the trade values after Growth Lab cleaning."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "complements",
+      "via": "HS code",
+      "note": "Concordances across HS92 to HS22 and SITC complement the UN tables."
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "ISO3 / HS",
+      "note": "WITS tariff data matches product and country keys."
+    },
+    {
+      "to": "penn-world-table",
+      "type": "complements",
+      "via": "ISO3 / year",
+      "note": "Income and productivity data that ECI is regressed against."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 / year",
+      "note": "GDP and growth data for the growth projections."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "country / year",
+      "note": "Services trade comparison."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US 10-digit extensions of the HS6 products."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Atlas of Economic Complexity country profiles and rankings (annual ECI table)",
+      "url": "https://atlas.hks.harvard.edu/rankings",
+      "why": "Published ECI ranking; also in the growth projections dataset."
+    },
+    {
+      "name": "OEC (Observatory of Economic Complexity) API",
+      "url": "https://oec.world/en/resources/api",
+      "why": "Alternative trade cleaning with tariff-free API for limited use."
+    },
+    {
+      "name": "Product Space and Economic Complexity papers (Hidalgo, Hausmann)",
+      "url": "https://growthlab.hks.harvard.edu/",
+      "why": "Research text that documents the metrics."
+    }
+  ]
+}

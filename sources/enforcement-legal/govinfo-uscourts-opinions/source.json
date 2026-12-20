@@ -1,0 +1,180 @@
+{
+  "id": "govinfo-uscourts-opinions",
+  "name": "US federal court opinions on GovInfo (USCOURTS: district, appeals, bankruptcy, Court of Federal Claims)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Government Publishing Office (GovInfo) with the Administrative Office of the US Courts",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/app/collection/uscourts",
+  "description": "Written opinions that federal courts publish under the E-Government Act: district courts, courts of appeals, bankruptcy courts and the Court of Federal Claims. A package is one case; each carries the opinion as PDF plus MODS metadata (court, case number, parties, dates). Bankruptcy and district-court opinions are a direct record of defaults, securities and contract disputes, but most of this text is also in CourtListener, so this source mainly offers an official, citable second source with stable GovInfo ids.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "pdf",
+    "xml"
+  ],
+  "identifiers": [
+    "GovInfo package id (USCOURTS-court-case)",
+    "court code",
+    "case number",
+    "docket number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2004 (a few earlier)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No key. Be gentle: the shared throttle sends about 5 requests per second; GovInfo asks bulk users to stay modest.",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/USCOURTS_sitemap_index.xml",
+      "https://www.govinfo.gov/content/pkg/{package}/pdf/{package}-0.pdf",
+      "https://www.govinfo.gov/metadata/pkg/{package}/mods.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and static, but about 3,700 court-year sitemaps and well over a million packages means 2.5 million-plus requests (PDF + MODS), and the text exists only as PDF so a PDF text extractor is needed. The html/text/xml URL variants return a 200 'page not found' shell, not opinions. The govinfo API (needs a key) would be faster for listing."
+  },
+  "license": {
+    "name": "US Government work (public domain); party names may be sealed or redacted by the court",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "Opinions of US courts are public domain. GovInfo asks for attribution to the source but does not require it."
+  },
+  "size": {
+    "records_estimate": 1280000,
+    "bytes_estimate": 470000000000,
+    "tokens_estimate": 350000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "courtlistener",
+      "courtlistener-recap-archive",
+      "harvard-case-law"
+    ],
+    "method": "AUDIT RE-DERIVATION (financial share only). 3,684 court-year sitemaps; 108 sampled (215 packages, weighted by the sitemap's package count) give ~1.8M packages (earlier 1.28M, +/-40%) and a mean of 14.8K characters in the first PDF (pdftotext; earlier 30 KB assumed), so whole collection ~1.8M x 14.8K / 4.2 = ~6.3B tokens. General federal court opinions, so only the finance share counts: vocabulary density (bankruptcy, securities, tax, bank/loan terms >= 8 per 10k chars, same measure as courtlistener) = 5.6% of characters when weighted by package count (bankruptcy court-years carry few packages). tokens_estimate = 5.6% x 6.3B = ~350M. Most of these opinions are also in CourtListener, so unique_fraction stays low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo sitemaps (official)",
+      "url": "https://www.govinfo.gov/sitemap/USCOURTS_sitemap_index.xml",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Package listing by court and year."
+    },
+    {
+      "name": "GovInfo API (collections/USCOURTS)",
+      "url": "https://api.govinfo.gov/docs/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Needs a free api.data.gov key; the sitemap route avoids it."
+    },
+    {
+      "name": "freelawproject/juriscraper and CourtListener",
+      "url": "https://github.com/freelawproject/juriscraper",
+      "license": "BSD-2-Clause",
+      "used": "consulted",
+      "notes": "CourtListener already ingests these opinions; see the courtlistener node."
+    }
+  ],
+  "prior_art_searched": "GitHub (govinfo scrapers, usgpo/api-docs), GovInfo developer pages, Free Law Project.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts packages (mods.xml + first PDF each, newest court-year sitemaps first). Full run walks all 3,684 sitemaps and downloads every document of every package (-0, -1, ...), resumable by file. Budget about 470 GB and several days at the polite rate; consider CourtListener first for text."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "Same opinions, richer metadata and text in CourtListener; this is the official GPO copy.",
+      "via": "case number"
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "note": "RECAP holds the dockets these opinions come from.",
+      "via": "docket number"
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "note": "Historical case law from before the e-government opinions begin."
+    },
+    {
+      "to": "pacer-bankruptcy-dockets",
+      "type": "reports_on",
+      "note": "Bankruptcy court opinions belong to the bankruptcy cases in PACER dockets.",
+      "via": "case number"
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "joins_on",
+      "note": "Case-level court statistics for the same cases.",
+      "via": "docket number"
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "note": "Tax Court opinions are published separately."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "note": "SEC enforcement suits that reach district-court opinions.",
+      "via": "case caption"
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "note": "DOJ press releases describe prosecutions decided in these courts.",
+      "via": "case caption"
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "note": "Opinions interpret and cite US Code sections.",
+      "via": "statute citation"
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Opinions review agency rules.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "delaware-chancery-opinions",
+      "type": "complements",
+      "via": "case caption",
+      "note": "State corporate-law opinions beside federal court opinions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GovInfo API USCOURTS collection (with PDF-derived text and metadata)",
+      "url": "https://api.govinfo.gov/docs/",
+      "why": "Faster listing with a free key; needs_setup variant if the sitemap route is throttled."
+    },
+    {
+      "name": "Court of Federal Claims opinions (uscfc.uscourts.gov)",
+      "url": "https://www.uscfc.uscourts.gov/opinions-orders",
+      "why": "Government contract and tax refund claims against the US; some opinions are not on GovInfo."
+    },
+    {
+      "name": "US Supreme Court slip opinions",
+      "url": "https://www.supremecourt.gov/opinions/slipopinion/25",
+      "why": "Per-term PDFs, small and high value; overlaps CourtListener."
+    }
+  ]
+}

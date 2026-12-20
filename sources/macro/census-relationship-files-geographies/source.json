@@ -1,0 +1,188 @@
+{
+  "id": "census-relationship-files-geographies",
+  "name": "Census 2020 geographic relationship files (ZCTA, tract, place, CBSA, PUMA, urban area)",
+  "vertical": "macro",
+  "publisher": "US Census Bureau (Geography Division)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html",
+  "description": "Pipe-delimited relationship (crosswalk) files that pair every 2020 census geography with the others it overlaps, with land and water area of each overlap: ZCTA to tract, county, county subdivision, place and block; 2010 to 2020 tract, place and ZCTA; PUMA to ZCTA; CBSA to CBSA vintage. They are the official way to move ZIP-like, tract and metro keyed data (HMDA, CRA, FDIC deposits, IRS ZIP statistics, ACS) onto a common geography.",
+  "data_types": [
+    "crosswalk",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "txt (pipe-delimited)"
+  ],
+  "identifiers": [
+    "ZCTA5 GEOID",
+    "census tract GEOID (11-digit)",
+    "county FIPS",
+    "place GEOID",
+    "PUMA",
+    "CBSA code",
+    "urban area code"
+  ],
+  "update_frequency": "decennial vintages, with occasional refreshes (CBSA files follow ACS vintages)",
+  "coverage": {
+    "start": "2010",
+    "end": "2020 geography (ACS 2023 CBSA vintage)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/place/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cbsa/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/puma520/",
+      "https://www2.census.gov/geo/docs/maps-data/data/rel2020/ua/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain static text files behind Apache directory listings; the full set is about 1.2 GB, 1.06 GB of it the ZCTA-to-block file."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau data products are federal works in the public domain."
+  },
+  "size": {
+    "records_estimate": 22000000,
+    "bytes_estimate": 1197397284,
+    "tokens_estimate": 477000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed Content-Length of the 21 national files in the six directories (1,197,397,284 bytes, 88% of it the ZCTA-to-tabblock file) divided by 2.51 bytes/token measured by ./ofd test on the sample; rows estimated at ~55 bytes each. A later check re-summed the Content-Length of the 21 files on 2026-12-11: 1,197,397,284 bytes.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census relationship file documentation",
+      "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Record layouts confirmed the column set; the files themselves are the bulk source."
+    },
+    {
+      "name": "uscensusbureau/geocorr style crosswalk tools (MCDC Geocorr)",
+      "url": "https://mcdc.missouri.edu/applications/geocorr2022.html",
+      "license": "free to use",
+      "used": "no",
+      "notes": "Population-weighted alternative; catalogued separately as a lead."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "Run with no limit: downloads 21 files, about 1.2 GB; resumable (skips existing). The ZCTA-to-tabblock file (1.06 GB) can be skipped for most joins. Files carry a UTF-8 BOM."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract GEOID / county FIPS",
+      "note": "Maps HMDA tract-keyed applications to ZCTA, place and CBSA."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "joins_on",
+      "via": "ZIP code / ZCTA5",
+      "note": "ZCTA-to-county and ZCTA-to-tract relationships turn IRS ZIP-level income into county or tract geography."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "county FIPS / CBSA",
+      "note": "Branch ZIP and county to tract and metro."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "ZCTA5 / tract GEOID",
+      "note": "Moves ACS ZCTA tables onto tracts and back."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "joins_on",
+      "via": "census tract GEOID",
+      "note": "2010-to-2020 tract relationships align older tract-keyed risk data."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "joins_on",
+      "via": "tract GEOID / CBSA",
+      "note": "Workplace and residence tracts."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "ZIP / tract",
+      "note": "HUD-USPS ZIP crosswalks are the USPS-based alternative to the Census ZCTA relationships."
+    },
+    {
+      "to": "census-relationship-files-legislative",
+      "type": "complements",
+      "via": "tract / ZCTA / county",
+      "note": "Same program, congressional and state legislative district side."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Code lists the relationship files point into."
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Centroids and land area for the same geographies."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "GEOID (tract, ZCTA, place, CBSA, PUMA)",
+      "note": "Boundary geometry for the same units"
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP / ZCTA5 to tract, county, CBSA",
+      "note": "HUD ratios are address-weighted; Census ratios are area-based"
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "CBSA code",
+      "note": "County membership of each CBSA vintage"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census 2020 block assignment files and block-level relationship files",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/block-assignment-files.html",
+      "why": "Block to every other geography, state by state; very large and the finest-grain join key."
+    },
+    {
+      "name": "Census 2010 relationship files (rel/)",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2010.html",
+      "why": "2010-vintage ZCTA/tract/CD relationships needed for pre-2022 HMDA and CRA data."
+    },
+    {
+      "name": "MCDC Geocorr 2022",
+      "url": "https://mcdc.missouri.edu/applications/geocorr2022.html",
+      "why": "Population and housing-weighted crosswalks between almost any pair of US geographies; query-form driven."
+    }
+  ]
+}

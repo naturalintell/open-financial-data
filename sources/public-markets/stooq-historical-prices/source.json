@@ -1,0 +1,139 @@
+{
+  "id": "stooq-historical-prices",
+  "name": "Stooq Historical Price Database (world equities, indices, FX, commodities)",
+  "vertical": "public-markets",
+  "publisher": "Stooq (Poland)",
+  "jurisdiction": "Global",
+  "homepage": "https://stooq.com/db/h/",
+  "description": "Bulk daily, hourly and 5-minute price files for tens of thousands of stocks, ETFs, indices, currencies, bonds and commodities across the US, UK, Germany, Japan, Hong Kong, Poland and more, packaged by market as zip files of per-symbol text files. It is the most popular free source of global end-of-day prices used by pandas-datareader and many research projects.",
+  "data_types": [
+    "end-of-day prices",
+    "intraday prices",
+    "indices",
+    "FX"
+  ],
+  "formats": [
+    "csv/txt in zip"
+  ],
+  "identifiers": [
+    "Stooq symbol (ticker.market)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "varies (US from 1960s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Downloads are served behind a JavaScript proof-of-work browser check on every request (including per-symbol CSV links); the bulk page needs a manual choice of market and frequency.",
+    "endpoints": [
+      "https://stooq.com/db/h/",
+      "https://stooq.com/q/d/l/?s={symbol}&i=d"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Every stooq.com URL tested (bulk page, per-symbol CSV) answers with an HTML page that runs a JavaScript browser-verification challenge. That is bot detection, which this project does not bypass. A human can download the bulk zips from a normal browser."
+  },
+  "license": {
+    "name": "Stooq terms (not stated for bulk data)",
+    "url": "https://stooq.com/",
+    "redistribution": "unknown",
+    "notes": "No licence on the download pages; prices originate from third-party exchanges. Treat as personal-use data of unclear redistribution rights."
+  },
+  "size": {
+    "records_estimate": 200000000,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "b3-cotahist",
+      "nse-india-bhavcopy",
+      "bse-india-bhavcopy",
+      "twse-daily-quotes"
+    ],
+    "method": "ASSUMED, nothing measured (site blocked). Estimate: about 40,000 daily series x about 5,000 rows x 40 bytes = 8 GB / 2.7 bytes per token = 3B tokens for the daily set; intraday sets excluded. unique_fraction 0.3 because Brazil, India and Taiwan overlap catalogued exchange files.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "pandas-datareader stooq reader",
+      "url": "https://github.com/pydata/pandas-datareader/blob/main/pandas_datareader/stooq.py",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Downloads per-symbol CSVs from stooq.com/q/d/l/; now hits the same verification wall."
+    },
+    {
+      "name": "GitHub search: stooq downloaders",
+      "url": "https://github.com/search?q=stooq+d_us_txt&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Scripts for the bulk zips assume the pre-challenge site."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI pandas-datareader; live requests to stooq.com paths.",
+  "fetch": {
+    "declared": "blocked",
+    "blocked_reason": "stooq.com serves a JavaScript proof-of-work browser verification page for all paths (bulk and per-symbol downloads). Automated access would require bypassing bot detection, which is not done. Human route: open https://stooq.com/db/h/ in a normal browser, choose the market and daily/hourly/5-minute data, and download the zip; or use pandas-datareader from a browser-verified session.",
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetch.py. If Stooq publishes an API key or lifts the check, re-test."
+  },
+  "edges": [
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "note": "Prices to recompute factors."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "note": "Brazil daily prices from the exchange itself."
+    },
+    {
+      "to": "nse-india-bhavcopy",
+      "type": "complements",
+      "note": "India daily prices from the exchange."
+    },
+    {
+      "to": "twse-daily-quotes",
+      "type": "complements",
+      "note": "Taiwan daily prices from the exchange."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "US symbols map to Stooq 'ticker.us'."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tiingo / Alpha Vantage / Twelve Data free tiers",
+      "url": "https://www.alphavantage.co/",
+      "why": "Free-key price APIs; needs_setup alternatives for global EOD prices."
+    },
+    {
+      "name": "EODHD / Financial Modeling Prep",
+      "url": "https://financialmodelingprep.com/",
+      "why": "Freemium global fundamentals and prices, API key required."
+    },
+    {
+      "name": "Hugging Face finance price datasets",
+      "url": "https://huggingface.co/datasets?search=stock%20prices",
+      "why": "Mirrors of daily price sets; licences vary and need checking."
+    },
+    {
+      "name": "Yahoo Finance (yfinance)",
+      "url": "https://github.com/ranaroussi/yfinance",
+      "why": "Widely used, but Yahoo terms restrict automated bulk use; deliberately not built."
+    }
+  ]
+}

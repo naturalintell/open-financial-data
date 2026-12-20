@@ -1,0 +1,138 @@
+{
+  "id": "fdic-bankfind-history",
+  "name": "FDIC BankFind: Structure Change History",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "Every recorded structure-change event for FDIC-insured institutions and their branches since 1934: charter conversions, mergers and acquisitions (with acquirer), name changes, relocations, openings, closings and failures, each with effective date, class codes and addresses before and after. It lets analysts reconstruct who bought whom and track an institution through its lifetime.",
+  "data_types": [
+    "event list",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "RSSD ID",
+    "UNINUM",
+    "TRANSNUM (transaction number)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1934",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; 10,000 rows per request; deep offsets (580,000) work.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/history?limit=10000&offset=N&sort_by=TRANSNUM"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 59 requests of 10,000 rows. Sorting is on TRANSNUM (the row ID field cannot be sorted on, and TRANSNUM repeats); a full paging pass was checked and returned 586,184 distinct IDs, but re-run if the index rebuilds mid-run and a count looks short."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work, not subject to copyright in the US."
+  },
+  "size": {
+    "records_estimate": 586184,
+    "bytes_estimate": 1795000000,
+    "tokens_estimate": 625000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API meta.total = 586,184 events x 3,063 bytes per row (30-row sample, 91,891 bytes) = 1.8 GB, divided by 2.87 bytes/token from ./ofd test.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin Python wrapper over the same BankFind Suite endpoints; confirmed endpoint names, filters and paging parameters. Not needed: the API is plain GETs."
+    },
+    {
+      "name": "fdic (PyPI)",
+      "url": "http://github.com/aocks/fdic",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL licence, so not adapted."
+    },
+    {
+      "name": "FDIC BankFind Suite API documentation",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official API; parameters (filters, fields, sort_by, offset, limit<=10000) and the risview_properties.yaml field list come from here."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FDIC BankFind clients; the official API docs at banks.data.fdic.gov/docs.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = rows. Full run writes 12 JSONL files of up to 50,000 rows (resumable by file); about 1.8 GB."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT"
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Failures are history events too."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "NIC transformations table is the Federal Reserve view of the same mergers."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Branch transfers change SOD ownership."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "name/date",
+      "note": "Mergers announced in 8-Ks."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "institution",
+      "note": "Merger approvals and orders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Federal Reserve bank merger orders",
+      "url": "https://www.federalreserve.gov/supervisionreg/legalinterpretations/bhc_orders.htm",
+      "why": "Text of Board orders approving bank mergers."
+    },
+    {
+      "name": "FDIC merger decisions",
+      "url": "https://www.fdic.gov/resources/applications/merger-decisions/",
+      "why": "Bank Merger Act decisions and orders (text)."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "harvard-hupd-patent-applications",
+  "name": "Harvard USPTO Patent Dataset (HUPD)",
+  "vertical": "venture-innovation",
+  "publisher": "Harvard University (Suzgun et al.), hosted on Hugging Face",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/HUPD/hupd",
+  "description": "4.5 million English-language US utility patent applications filed 2004-2018, one cleaned JSON per application with abstract, claims, background, summary and full description text plus CPC/IPC classes, examiner, inventors, filing date and decision (accepted/rejected/pending). It is a ready-to-use text corpus of innovation, a keyless mirror of the USPTO application text with the prosecution outcome attached, useful as the no-key complement to the USPTO bulk products.",
+  "data_types": [
+    "patent full text",
+    "prosecution outcome labels",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "application number",
+    "publication number",
+    "patent number (if granted)",
+    "CPC/IPC/USPC classes",
+    "examiner ID",
+    "inventor names and cities"
+  ],
+  "update_frequency": "static (frozen 2022 release)",
+  "coverage": {
+    "start": "2004",
+    "end": "2018"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; no documented limit for anonymous downloads of public datasets",
+    "endpoints": [
+      "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/{year}.tar.gz",
+      "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz",
+      "https://huggingface.co/api/datasets/HUPD/hupd/tree/main/data"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Fifteen static tar.gz files on a CDN that supports Range requests, no key. Very large (about 62 GB compressed, 340 GB inflated), so the work is disk and bandwidth, not requests. Within each archive one JSON file per application."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 (dataset); underlying patent text is US public record",
+    "url": "https://huggingface.co/datasets/HUPD/hupd",
+    "redistribution": "conditional",
+    "notes": "Share-alike with attribution to the HUPD authors (Suzgun, Melas-Kyriazi, Sarkar, Kominers, Shieber, NeurIPS 2022). The text itself originates from USPTO publications, which carry no copyright restriction."
+  },
+  "size": {
+    "records_estimate": 4500000,
+    "bytes_estimate": 342000000000,
+    "tokens_estimate": 68000000000,
+    "kind": "text",
+    "method": "Hugging Face tree API lists data/2004-2018.tar.gz totalling 61.76 GB compressed; a streamed 8 MB head of the Jan-2016 archive inflated 5.23x and held 546 JSONs averaging 75.9 KB (consistent with 4.5M applications x 76 KB = 342 GB); 4.28 bytes/token measured by ./ofd test on 20 applications (19.6k tokens each). Note: the same applications also appear in uspto-patent-applications-fulltext, so do not add both when computing unique corpus size. Audit 2026-12: Token count re-derived on usable text only: in a 617-application sample of the Jan-2016 archive the background and summary fields are repeated inside full_description (7.5 KB of 74.5 KB per JSON), and bibliographic fields are metadata, so text is about 65 KB per application (abstract, claims, full_description) = 4.5M x 65 KB / 4.3 bytes per token = about 68B (was 80B). Unique fraction raised from 0.1 to 0.3 because allenai-us-patents (7.9M documents against about 8.5M US utility grants 1976-2025) holds almost only grants, so HUPD adds the claims of granted applications (about 11% of the text) and the roughly 35% of applications that never issued (258 of 617 sampled were ACCEPTED, 290 PENDING at the time, 69 REJECTED). Estimated, not counted: 0.35 + 0.65 x 0.11 = 0.42, rounded down to 0.3 for allenai applications and for dedup losses. Do not add this to uspto-patent-applications-fulltext.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "allenai-us-patents",
+      "uspto-patent-applications-fulltext",
+      "uspto-patent-grants-fulltext"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HUPD dataset loader (suzgunmirac/hupd)",
+      "url": "https://github.com/suzgunmirac/hupd",
+      "license": "CC BY-SA 4.0 (dataset), code MIT-style per repo",
+      "used": "yes",
+      "notes": "File layout (one tar.gz per filing year, one JSON per application) taken from their loader script; this fetcher downloads the archives directly rather than via the datasets library."
+    },
+    {
+      "name": "HUPD on Hugging Face",
+      "url": "https://huggingface.co/datasets/HUPD/hupd",
+      "license": "CC BY-SA 4.0",
+      "used": "consulted",
+      "notes": "Dataset card with field descriptions."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and file tree, GitHub suzgunmirac/hupd and forks, patentdataset.org.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "No limit: 15 yearly tar.gz (2004-2018, 62 GB), resumable via http.download. The loader script in the HUPD repo shows how to read the per-application JSON. The all-years.tar is a bundle of the same archives, do not download both."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "derived_from",
+      "via": "application number",
+      "note": "HUPD is a cleaned subset (2004-2018) of the USPTO published application text."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Granted applications carry their patent number."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "patent number / application number",
+      "note": "Disambiguated inventors and assignees for the same patents."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Ownership transfers recorded against these applications."
+    },
+    {
+      "to": "epo-open-patent-services",
+      "type": "complements",
+      "via": "family / publication number",
+      "note": "Foreign family members of the same inventions."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "applicant / inventor name",
+      "note": "Patenting by SBIR-funded firms."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "complements",
+      "note": "Technical prose corpora for language-model training."
+    },
+    {
+      "to": "allenai-us-patents",
+      "type": "complements",
+      "note": "Cleaned grant and application text 1976-2025."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BigPatent (Google, 1.3M US patents with abstracts)",
+      "url": "https://huggingface.co/datasets/NortheasternUniversity/big_patent",
+      "why": "Summarisation corpus from Google Patents Public Data; text overlaps USPTO sources."
+    },
+    {
+      "name": "Google Patents Public Data (BigQuery)",
+      "url": "https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data",
+      "why": "Global patent text and bibliographic data (90M+ publications) with citations and family links; needs a GCP account."
+    },
+    {
+      "name": "The Lens patent and scholarly data",
+      "url": "https://www.lens.org/lens/bulk",
+      "why": "Open global patent dataset with scholarly links; bulk access needs an account and approval."
+    },
+    {
+      "name": "PatentSBERTa / USPTO patent embeddings datasets",
+      "url": "https://huggingface.co/datasets?search=patent",
+      "why": "Several derived patent corpora on Hugging Face that can seed text pre-training sets."
+    },
+    {
+      "name": "Matching Patents to Compustat/SEC firms (Kogan-Papanikolaou-Seru-Stoffman patent values)",
+      "url": "https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data",
+      "why": "Patent-level economic value estimates and CRSP/Compustat matches."
+    },
+    {
+      "name": "DISCERN firm-patent crosswalk (NBER/Duke)",
+      "url": "https://www.nber.org/research/data/discern",
+      "why": "Links patents to public-company subsidiaries; key for patent-to-ticker joins."
+    }
+  ]
+}

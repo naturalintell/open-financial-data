@@ -1,0 +1,189 @@
+{
+  "id": "congress-gov-api",
+  "name": "Congress.gov API v3: bills, actions, cosponsors, committees, committee meetings, hearings",
+  "vertical": "politics-influence",
+  "publisher": "Library of Congress",
+  "jurisdiction": "US",
+  "homepage": "https://api.congress.gov/",
+  "description": "Congress.gov API v3 from the Library of Congress: the structured legislative record for every Congress, including committee meetings with witnesses and documents, hearings, committee reports, CRS bill summaries, enacted laws and the committee tree. It supplies the layers the govinfo BILLSTATUS bulk files lack (committee meetings, hearing jackets, CRS summaries as text) and joins them by bill number, committee system code and bioguide id.",
+  "data_types": [
+    "committee meetings",
+    "hearings",
+    "committee reports",
+    "CRS bill summaries",
+    "public laws",
+    "committees"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "congress + bill type + number",
+    "committee systemCode",
+    "hearing jacketNumber",
+    "committee report number",
+    "bioguide id",
+    "public law number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1973",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "5,000 requests per hour per api.data.gov key (documented); 250 rows per page.",
+    "endpoints": [
+      "https://api.congress.gov/v3/committee-meeting/{congress}",
+      "https://api.congress.gov/v3/hearing/{congress}",
+      "https://api.congress.gov/v3/committee-report/{congress}",
+      "https://api.congress.gov/v3/summaries/{congress}",
+      "https://api.congress.gov/v3/law/{congress}",
+      "https://api.congress.gov/v3/bill/{congress}",
+      "https://api.congress.gov/v3/committee"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free api.data.gov key, simple offset paging, 5,000 requests per hour; list pages only, detail records need one request per item."
+  },
+  "license": {
+    "name": "US Government work / Library of Congress terms",
+    "url": "https://github.com/LibraryOfCongress/api.congress.gov",
+    "redistribution": "yes",
+    "notes": "Public domain US federal government data; the API terms ask for a key and reasonable use."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 450000000,
+    "tokens_estimate": 130000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "congress-gov-bills",
+      "govinfo-billsum-bill-summaries"
+    ],
+    "method": "ASSUMED, not measured (no key available): bill list items ~0.3 KB x ~400k bills (93rd-119th), CRS summaries ~1.5 KB x ~150k, committee meetings, hearings, reports and laws ~100k items x 0.8 KB = ~450 MB of list JSON; assumed 3.5 bytes per token. Bill list entries overlap congress-gov-bills (govinfo BILLSTATUS), summaries/meetings do not. CRS summaries (summaries endpoint) are also held as govinfo-billsum-bill-summaries and bill list entries as congress-gov-bills, so unique_fraction is 0.4; the unique part is committee meetings, hearing jackets, committee reports and laws lists.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://api.congress.gov/sign-up/ and fill the form (name and email) to request a free api.data.gov key; it is emailed within minutes.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line CONGRESS_API_KEY=<your key>.",
+      "Run ./ofd test congress-gov-api to verify; the sample reads a few rows of each endpoint for the 118th Congress."
+    ],
+    "env": [
+      "CONGRESS_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "LibraryOfCongress/api.congress.gov",
+      "url": "https://github.com/LibraryOfCongress/api.congress.gov",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "Official API documentation and examples; endpoint and param names taken from it."
+    },
+    {
+      "name": "unitedstates/congress",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Older scrapers of the same data."
+    }
+  ],
+  "prior_art_searched": "GitHub LibraryOfCongress/api.congress.gov, unitedstates/congress, PyPI congress clients.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = rows per endpoint for the 118th Congress. Full run pages 250 rows over every Congress; hearings and committee meetings only exist from the 115th/117th. Only list pages are saved: a second stage should follow each item's url for details (bill actions, cosponsors, text versions), which is hundreds of thousands of calls at 5,000 per hour. Not live-tested: the API needs a key that only a person can request."
+  },
+  "edges": [
+    {
+      "to": "congress-gov-bills",
+      "type": "complements",
+      "via": "congress + bill type + number",
+      "note": "Same bills; API adds summaries, committee meetings and reports."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "hearing jacketNumber / CHRG package id",
+      "note": "Hearing metadata versus govinfo transcripts."
+    },
+    {
+      "to": "house-docs-committee-repository",
+      "type": "complements",
+      "via": "event date + committee + EventID",
+      "note": "Committee meetings and witness documents."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "bioguide id",
+      "note": "Sponsors and members."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "complements",
+      "via": "public law number",
+      "note": "Laws list versus statute text."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "bill number",
+      "note": "CRS summaries versus CRS reports."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "via": "bill number in LD-2 text",
+      "note": "Lobbying aimed at these bills."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "via": "bill number",
+      "note": "Roll calls on the bills."
+    },
+    {
+      "to": "govinfo-billsum-bill-summaries",
+      "type": "complements",
+      "via": "bill number + congress",
+      "note": "Same CRS summaries via the BILLSUM bulk files."
+    },
+    {
+      "to": "house-clerk-roll-call-votes",
+      "type": "complements",
+      "via": "legis-num",
+      "note": "Roll-call votes on the bills."
+    },
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "via": "report number (e.g. H. Rept. 118-xx)",
+      "note": "Committee report text for the report list here."
+    },
+    {
+      "to": "comparative-agendas-project-us",
+      "type": "complements",
+      "via": "bill_id",
+      "note": "Policy-topic codes for the bills."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Congress.gov bulk BILLSTATUS XML on govinfo",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS",
+      "why": "Keyless full bill status; already catalogued as congress-gov-bills."
+    },
+    {
+      "name": "Congress.gov Congressional Record API",
+      "url": "https://api.congress.gov/v3/congressional-record",
+      "why": "Daily record index."
+    }
+  ]
+}

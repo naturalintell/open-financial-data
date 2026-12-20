@@ -1,0 +1,142 @@
+{
+  "id": "uk-dmo-gilt-market-data",
+  "name": "UK Debt Management Office: gilt prices and yields, auction results, issuance and gilt holdings reports",
+  "vertical": "fixed-income",
+  "publisher": "UK Debt Management Office",
+  "jurisdiction": "GB",
+  "homepage": "https://www.dmo.gov.uk/data/",
+  "description": "The DMO's gilt market data: end-of-day gilt prices and yields, conventional and index-linked gilt details and amounts in issue, auction results and calendar, gilt holdings by investor class, short-selling and Treasury bill data, and the annual debt management report and remit. It is the UK counterpart of TreasuryDirect auctions and the Treasury fiscal data.",
+  "data_types": [
+    "gilt prices",
+    "auction results",
+    "gilts in issue",
+    "debt reports"
+  ],
+  "formats": [
+    "xml",
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "gilt ISIN",
+    "EPIC",
+    "auction date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1998",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Unknown; scripted requests receive a ShieldSquare captcha.",
+    "endpoints": [
+      "https://www.dmo.gov.uk/data/XmlDataReport?reportCode=D1A",
+      "https://www.dmo.gov.uk/data/ExportReport?reportCode=D1A",
+      "https://www.dmo.gov.uk/responsibilities/gilt-market/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Every report URL returns a ShieldSquare (Radware) captcha page to scripted clients; bypass is forbidden. Human browsers can export the reports."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (assumed; DMO copyright page not located)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "The earlier dmo.gov.uk/copyright URL returns 404. DMO data is understood to be OGL with attribution; confirm in a browser."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 70000000,
+    "tokens_estimate": 25000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "boe-gilt-yield-curves"
+    ],
+    "method": "Not measured. Daily price reports for about 70 gilts over 25 years (about 440k rows) plus auction, issuance and holdings tables, at roughly 35 tokens per row; order of magnitude only. Overlaps with BoE yield curves in the yield information.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. In a browser open https://www.dmo.gov.uk/data/ and pick a report (for example D1A gilt prices and yields); use the Export (CSV/XML) button after the captcha.",
+      "2. For automation, email the DMO (contact page on dmo.gov.uk) asking for a data feed or permission to use XmlDataReport from a script.",
+      "3. If permission is given, write fetch.py around XmlDataReport?reportCode=... with the identifier they require and run ./ofd test."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BoE gilt yield curves (this repo)",
+      "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+      "license": "BoE terms",
+      "used": "consulted",
+      "notes": "Gilt yields available unblocked via the Bank."
+    }
+  ],
+  "prior_art_searched": "GitHub (dmo.gov.uk gilt data scrapers); all rely on the XML report endpoint that is now behind a captcha.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched.",
+    "declared": "blocked",
+    "blocked_reason": "dmo.gov.uk answers scripted requests with a 302 to a Radware bot-protection (ShieldSquare) challenge; bypassing bot protection is not allowed. Checked later: XmlDataReport and ExportReport both challenged."
+  },
+  "edges": [
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "note": "Fitted curves from the same gilt prices.",
+      "via": "gilt yields"
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "note": "US Treasury auction counterpart."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "US Treasury debt data counterpart."
+    },
+    {
+      "to": "uk-obr-forecasts-and-databank",
+      "type": "complements",
+      "note": "OBR forecasts drive the gilt remit.",
+      "via": "borrowing forecast"
+    },
+    {
+      "to": "uk-hm-treasury-publications",
+      "type": "complements",
+      "note": "Treasury debt management report and remit.",
+      "via": "debt management policy"
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "ONS debt measures.",
+      "via": "public sector net debt"
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "Asset Purchase Facility gilt holdings.",
+      "via": "QE gilt holdings"
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "note": "Japanese government bond counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GOV.UK debt management publications (DMO documents)",
+      "url": "https://www.gov.uk/government/organisations/uk-debt-management-office",
+      "why": "96 DMO documents in the GOV.UK search API are fetchable."
+    }
+  ]
+}

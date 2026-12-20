@@ -1,0 +1,170 @@
+{
+  "id": "sec-no-action-letters",
+  "name": "SEC staff no-action, interpretive and exemptive letters",
+  "vertical": "regulation",
+  "publisher": "US Securities and Exchange Commission (Divisions of Corporation Finance, Investment Management, Trading and Markets)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters",
+  "description": "The staff's written positions on how securities rules apply to specific facts: no-action letters, interpretive letters, exemptive relief and shareholder-proposal (Rule 14a-8) responses, each with the requester's letter and the staff response. One record is a letter (PDF, HTM or TXT). It is the case law of securities regulation: ESG proposals, crypto, ETF structures, broker-dealer practice.",
+  "data_types": [
+    "regulatory guidance",
+    "no-action letters",
+    "interpretive letters"
+  ],
+  "formats": [
+    "pdf",
+    "html",
+    "txt"
+  ],
+  "identifiers": [
+    "Company name",
+    "Division",
+    "Securities Exchange Act / Securities Act rule cited",
+    "Date",
+    "File number (for 14a-8: company + date)"
+  ],
+  "update_frequency": "continuous (several per week; heavy in Jan-Apr for 14a-8 season)",
+  "coverage": {
+    "start": "1971 (Corporation Finance letters from 1971; IM from 1970s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests per second maximum, User-Agent must declare a contact email.",
+    "endpoints": [
+      "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters",
+      "https://www.sec.gov/investment/investment-management-no-action-letters",
+      "https://www.sec.gov/divisions/corpfin/cf-noaction/14a-8.shtml"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Crawl of several hub and archive pages and tens of thousands of PDF/HTM files; site layout changed in 2024 so old and new URL schemes coexist; PDF text extraction needed. Needs a contact email."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "Staff responses are public domain; the requester's letters are public submissions."
+  },
+  "size": {
+    "records_estimate": 12000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 85000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured live. Letter links were counted on archived copies of the hub pages: Corporation Finance hub 941, Trading and Markets 799, Investment Management 978, 14a-8 2024-25 responses 377 (about 3,000 distinct); the 14a-8 year archive (2007-2021, one page per year, about 400-600 letters each) and the incoming-request hub add several thousand more, so about 12,000 letters. The earlier 40,000 count was an unsupported guess. Mean letter about 100 KB of PDF or 30 KB of HTML text, about 7,000 tokens (14 bytes per token for PDF): 12,000 x 7,000 = about 85M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Pick an email address SEC can reach you at (SEC's fair-access policy requires a contact in the User-Agent). It stays on your machine and is sent only to sec.gov.",
+      "In the repo root create the file .env if it does not exist (it is git-ignored) and add the line: OFD_CONTACT=your-email@example.com",
+      "Run: ./ofd test sec-no-action-letters  (expect status passed in under two minutes; sample is the first 5 letters found).",
+      "Open .samples/sec-no-action-letters/ and confirm the files are real letters (PDF or HTML with 'Division of ... Securities and Exchange Commission' text), not index pages. If none were found, SEC changed the hub pages: tell the maintainer."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC no-action letters index pages",
+      "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Hub URLs taken from the SEC site and Internet Archive copies of its older /divisions/ pages."
+    },
+    {
+      "name": "Pile of Law: SEC no-action letters subset",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "license": "CC-BY-NC-SA 4.0",
+      "used": "no",
+      "notes": "Includes a no-action subset as text; non-commercial licence and not complete."
+    },
+    {
+      "name": "GitHub search: SEC no-action letter scraper",
+      "url": "https://github.com/search?q=sec+no-action+letters+scraper&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Searched GitHub; found small academic scripts for 14a-8 letters only, not maintained."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'sec-no-action' and 'sec no-action letters' (2026-12) returned nothing relevant; Hugging Face pile-of-law subset; Internet Archive copies of the SEC hub pages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Hub URLs and the link patterns against Internet Archive copies: letters are PDF, HTM, and since the 2024 redesign extensionless pages such as /corpfin/...-no-action-061319-13e4 and /divisions/investment/noaction/2019/... The old filter would have missed the extensionless pages and the /files/*no-action*.pdf files and would have matched unrelated site PDFs; it is replaced by is_letter(). Added the Investment Management and 14a-8 incoming-request hubs. Expect about 12,000 files; PDFs saved raw. Resumable."
+  },
+  "edges": [
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "Staff letters interpret rules whose adoption is documented in the comment record."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Letters interpret rules in 17 CFR (for example Rule 14a-8, Reg SHO, Rule 144).",
+      "via": "CFR citation"
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "note": "Letters apply provisions of the Securities Acts.",
+      "via": "US Code citation"
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "governs",
+      "note": "14a-8 no-action letters decide which shareholder proposals appear in proxy statements.",
+      "via": "company / CIK"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "note": "Requesting companies are SEC registrants.",
+      "via": "company name / CIK"
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "FINRA rules and SEC staff relief cover overlapping broker-dealer practice."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "reports_on",
+      "note": "IM letters concern adviser and fund practices registered via ADV and N-forms."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Dear CFO and Dear Chairman letters",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance",
+      "why": "Staff statements to sectors on disclosure expectations."
+    },
+    {
+      "name": "SEC Corporation Finance Disclosure Guidance and CDIs",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance",
+      "why": "Compliance and disclosure interpretations, hundreds of Q&A items."
+    },
+    {
+      "name": "ISS/Glass Lewis 14a-8 proposals database (shareholder resolutions)",
+      "url": "https://www.proxymonitor.org/",
+      "why": "Outcome data on shareholder proposals (commercial; check terms)."
+    },
+    {
+      "name": "CFTC staff letters",
+      "url": "https://www.cftc.gov/LawRegulation/CFTCStaffLetters/index.htm",
+      "why": "CFTC no-action letters, a parallel set for derivatives."
+    },
+    {
+      "name": "FINRA interpretive letters",
+      "url": "https://www.finra.org/rules-guidance/guidance/interpretive-letters",
+      "why": "FINRA staff guidance in the same style."
+    }
+  ]
+}

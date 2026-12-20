@@ -1,0 +1,165 @@
+{
+  "id": "oecd-insurance-statistics",
+  "name": "OECD Insurance Statistics (premiums, claims, expenses, balance sheets, asset allocation by country)",
+  "vertical": "insurance",
+  "publisher": "OECD Directorate for Financial and Enterprise Affairs",
+  "jurisdiction": "Global",
+  "homepage": "https://www.oecd.org/en/topics/sub-issues/insurance-statistics.html",
+  "description": "Annual cross-country insurance sector statistics from national supervisors, via the OECD SDMX API: gross and net premiums, claims, commissions and operating expenses by life and non-life class and by domestic, foreign and branch ownership (DF_UNDERWRITING, about 1.7 million rows for 72 reporting areas, 1983-2025); insurer balance sheets and income statements (DF_BSI); asset allocation (DF_ASSET_ALLOC); business written by class and abroad; number of companies and employees; and indicators such as penetration. It is the only free global comparison of insurance markets and complements the EIOPA and APRA aggregates.",
+  "data_types": [
+    "insurance premiums and claims",
+    "insurer balance sheets",
+    "market statistics"
+  ],
+  "formats": [
+    "csv",
+    "sdmx"
+  ],
+  "identifiers": [
+    "REF_AREA (ISO3 country code)",
+    "OECD measure and class codes",
+    "year"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1983",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "OECD SDMX API: public documented limit of roughly 60 data queries per hour. During testing Cloudflare began returning a 429 'Just a moment' challenge page after about 200 MB of downloads, so the collection run should run one flow at a time and back off.",
+    "endpoints": [
+      "https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_INS@DF_UNDERWRITING,/all?format=csvfile",
+      "https://sdmx.oecd.org/public/rest/dataflow/all"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX REST with documented CSV output, but large queries trigger a Cloudflare challenge/429 after heavy use; seven requests are enough, so it is manageable with patience."
+  },
+  "license": {
+    "name": "OECD Terms and Conditions (open data, attribution)",
+    "url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "redistribution": "conditional",
+    "notes": "OECD data may be reused with attribution as long as the OECD is cited and no endorsement is implied; some third-party data carry additional conditions. Per-dataset terms are in the SDMX metadata."
+  },
+  "size": {
+    "records_estimate": 1691056,
+    "bytes_estimate": 192481043,
+    "tokens_estimate": 50000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "oecd-data"
+    ],
+    "method": "Measured on DF_UNDERWRITING only: one full csvfile download = 192,481,043 B, 1,691,056 rows, of which 808,995 (48%) carry a value. 1.86 bytes per token on a 300 kB slice with ofd.tokens gives 103M raw tokens; only the 48% non-empty rows are counted (about 50M). The other six DSD_INS flows could not be measured because the API started returning a Cloudflare challenge, so they add an unmeasured amount. (re-check) the 8,000-row sample is Italy 2019+: 8,187 of 9,659 underwriting rows and 873 of 1,603 balance-sheet rows carry values. AUDIT: DSD_INS dataflows are among the 1,557 dataflows of oecd-data (OECD SDMX API, all dataflows), whose estimate is a mean over all flows, so they are already inside that count. unique_fraction set to 0; oecd-data keeps the tokens. This source stays as the targeted fetcher for the insurance flows.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sdmx1 (khaeru/sdmx)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with an OECD source; the fetcher calls the REST URL directly with csvfile format."
+    },
+    {
+      "name": "OECD Data Explorer API documentation",
+      "url": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "license": "OECD",
+      "used": "yes",
+      "notes": "Query syntax and the per-hour query limit."
+    }
+  ],
+  "prior_art_searched": "GitHub (OECD SDMX python), OECD API documentation; dataflow list read from https://sdmx.oecd.org/public/rest/dataflow/all.",
+  "fetch": {
+    "sample_limit": 8000,
+    "full_fetch_notes": "limit is rows per flow for the first two flows, taken from the same request filtered to Italy 2019 onwards (the unfiltered file begins with about 200,000 empty observations, so a head-of-file sample would contain no values); a sample of 8000 rows returns the whole Italian slice. Full run requests seven flows (DF_UNDERWRITING is 192 MB). The fetcher sleeps 45 s between flows. Space the requests out: after about 200 MB the API answered with a Cloudflare 429 challenge page for over an hour, which this fetcher does not try to bypass."
+  },
+  "edges": [
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "complements",
+      "via": "country, year, line of business",
+      "note": "Solvency II aggregates for the EEA beside the OECD's global premium and claims tables."
+    },
+    {
+      "to": "au-apra-insurance-statistics",
+      "type": "complements",
+      "via": "country = AUS",
+      "note": "Australian supervisor data that feeds the OECD series."
+    },
+    {
+      "to": "oecd-pension-statistics",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Pension fund and insurer balance sheets from the same Directorate."
+    },
+    {
+      "to": "naic-data",
+      "type": "complements",
+      "via": "country = USA",
+      "note": "US NAIC statistical aggregates reported to the OECD."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Eurostat financial-accounts insurance corporation balance sheets."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "insurers' assets and liabilities",
+      "note": "US insurance sector balance sheet in the Financial Accounts."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "euro-area insurance corporations (ICB dataflow)",
+      "note": "ECB insurance corporation statistics over the same sector."
+    },
+    {
+      "to": "uk-fos-complaints-data",
+      "type": "complements",
+      "via": "UK market",
+      "note": "Complaint outcomes beside UK market size."
+    },
+    {
+      "to": "oecd-data",
+      "type": "part_of",
+      "via": "OECD SDMX dataflow DSD_INS",
+      "note": "The insurance flows are dataflows inside the all-OECD SDMX API; tokens are counted on oecd-data."
+    },
+    {
+      "to": "osfi-open-government-financial-data",
+      "type": "complements",
+      "via": "insurer, line of business",
+      "note": "Canadian federally regulated insurers reported to OSFI; OECD aggregates the same supervisors data by country."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD Global Insurance Market Trends (PDF)",
+      "url": "https://www.oecd.org/en/publications/serials/global-insurance-market-trends_c2eb5b78.html",
+      "why": "Annual narrative report with the data tables."
+    },
+    {
+      "name": "IAIS Global Insurance Market Report (GIMAR)",
+      "url": "https://www.iais.org/activities-topics/financial-stability/global-insurance-market-report-gimar/",
+      "why": "Supervisory view of global insurance sector risks; PDF text."
+    },
+    {
+      "name": "ECB insurance corporations statistics (ICB) via the ECB Data Portal",
+      "url": "https://data.ecb.europa.eu/data/datasets/ICB",
+      "why": "Quarterly euro-area insurer balance sheets (a keyless CSV request was confirmed to work)."
+    }
+  ]
+}

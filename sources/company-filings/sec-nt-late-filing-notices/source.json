@@ -1,0 +1,145 @@
+{
+  "id": "sec-nt-late-filing-notices",
+  "name": "SEC Form NT late-filing notifications (NT 10-K, NT 10-Q, NT 20-F, NT 11-K)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/edgar-form-types",
+  "description": "Notifications of late filing under Exchange Act Rule 12b-25: a company states that it cannot file its annual or quarterly report on time and explains why, often disclosing restatements, auditor problems, going-concern doubts or liquidity trouble before the report itself appears. The narrative reason and expected earnings change make these early distress and accounting-quality signals.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "txt"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Quarterly index lists the filings; each is one small static file. Needs a contact email in the User-Agent. Several hundred thousand small requests for the full set. Audit re-rating from 2: one filing per request, about 330k requests; same as the sibling per-form slices (the Feed tarballs in sec-edgar-filings are the bulk route)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 330000,
+    "bytes_estimate": 2600000000,
+    "tokens_estimate": 620000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Not measured on a sample: assumed about 11,000 NT notices a year over 30 years (about 330,000) x about 8 KB of submission text including SGML header = 2.6 GB, over 4.2 bytes/token for prose. NT 10-K plus NT 10-Q volume (roughly 8,000 to 12,000 a year) is from general knowledge, not measured; sec-edgar-filing-counts would give the real figure. Audit: these filings are inside the whole-archive Feed tarballs counted in sec-edgar-filings (all form types, XML forms included), so unique_fraction is 0 like the other per-form SEC slices.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-nt-late-filing-notices. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-form-25-delistings (this repo)",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Same quarterly form.idx plus complete submission text method; prefix match on 'NT '."
+    }
+  ],
+  "prior_art_searched": "GitHub (edgartools, sec-edgar-downloader support NT form types through the same index).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = filings from the newest quarter, each cut at 400 KB. Full run walks every quarter from 1996 (resumable by file)."
+  },
+  "edges": [
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "influences",
+      "via": "CIK, fiscal period",
+      "note": "An NT 10-K precedes (or replaces) the delayed annual report."
+    },
+    {
+      "to": "sec-10q-quarterly-reports",
+      "type": "influences",
+      "via": "CIK, fiscal period",
+      "note": "An NT 10-Q precedes the delayed quarterly report."
+    },
+    {
+      "to": "sec-8k-nonreliance-and-auditor-change-index",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Late filings often accompany Item 4.02 non-reliance and auditor changes."
+    },
+    {
+      "to": "sec-form-15-deregistrations",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Chronic late filers often deregister."
+    },
+    {
+      "to": "sec-form-25-delistings",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Delisting follows persistent late filing."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "SEC accession number",
+      "note": "Subset of the EDGAR archive."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Staff comment letters on restatements."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Issuer ticker."
+    },
+    {
+      "to": "sec-edgar-filing-counts",
+      "type": "reports_on",
+      "via": "form types NT 10-K, NT 10-Q, NT 20-F",
+      "note": "DERA per-form annual counts give the true filing volume."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Rule 12b-25 and Form 12b-25 instructions",
+      "url": "https://www.sec.gov/files/form12b-25.pdf",
+      "why": "Defines the fields and the 15-day grace period."
+    }
+  ]
+}

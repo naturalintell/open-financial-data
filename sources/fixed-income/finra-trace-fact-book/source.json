@@ -1,0 +1,169 @@
+{
+  "id": "finra-trace-fact-book",
+  "name": "FINRA TRACE Fact Book and Quarterly TRACE Data Tables (corporate, agency, securitized products)",
+  "vertical": "fixed-income",
+  "publisher": "FINRA",
+  "jurisdiction": "US",
+  "homepage": "https://www.finra.org/filing-reporting/trace/trace-fact-book",
+  "description": "FINRA's published statistics from the Trade Reporting and Compliance Engine: the annual TRACE Fact Book (PDF) since 2012 and, for corporate bonds, agency securities and securitized products, annual Issue, Participant and Transaction Information workbooks (counts of bonds and trades, par value traded by size, rating, sector and customer type), FINRA-Bloomberg bond index workbooks, and quarterly summary tables through the current quarter. It is the open, aggregated record of US OTC bond market activity underlying the trade-level TRACE data.",
+  "data_types": [
+    "market statistics",
+    "trading volume tables",
+    "annual report"
+  ],
+  "formats": [
+    "xlsx",
+    "xls",
+    "pdf"
+  ],
+  "identifiers": [
+    "year/quarter",
+    "product sector (corporate, agency, ABS, MBS, CMBS)",
+    "rating category"
+  ],
+  "update_frequency": "quarterly (tables), annual (Fact Book)",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "FINRA answered HTTP 429 to a burst of requests; the shared client throttles, keep it polite",
+    "endpoints": [
+      "https://www.finra.org/filing-reporting/trace/trace-fact-book",
+      "https://www.finra.org/filing-reporting/trace/content-licensing/fact-book-archive",
+      "https://www.finra.org/sites/default/files/{path}.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "FINRA website terms of use (https://www.finra.org/terms-of-use, read 2026-12) prohibit using scraping or harvesting tools (including robots), copying the site in bulk, and building a database of site data, without written permission. The fetcher scraped two index pages and downloaded about 275 files from finra.org, which those terms cover (the files are free to read, but the terms govern automated collection). Blocked on terms, not technique."
+  },
+  "license": {
+    "name": "FINRA website terms of use (free download; TRACE data licensing separate)",
+    "url": "https://www.finra.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Fact Book tables are published free of charge for public use with attribution; transaction-level TRACE data are licensed separately (see finra-trace-aggregates and the paid historic products). AUDIT: the site-wide terms of use also prohibit scraping tools and bulk copying, so automated collection is blocked until FINRA gives written permission."
+  },
+  "size": {
+    "records_estimate": 275,
+    "bytes_estimate": 215000000,
+    "tokens_estimate": 3500000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "finra-trace-aggregates"
+    ],
+    "method": "Later recount of the two index pages: 275 distinct file links (264 xlsx, 11 pdf), not 28 PDFs. Content-Length resolved for 181 of them sums to 143.8 MB, so about 215 MB for all 275 (the rest answered without a length or hit the rate limit). Text content measured by unzipping sample workbooks: roughly 7,000 cell values plus 15 KB of strings per quarterly workbook, about 8k-35k tokens each (quarterly workbooks hold different quarters, they are not cumulative copies: only about 25% of cell values repeat between Q1 and Q3 2026). Estimate 264 workbooks at 12k = 3.2M plus 11 PDFs at 30k = 0.3M: about 3.5M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Read https://www.finra.org/terms-of-use (clause on bulk copying, scraping tools and building databases) and decide whether your use is covered.",
+      "Write to FINRA (via the contact form linked from https://www.finra.org/filing-reporting/trace/data or the TRACE Product Support team) and request written permission to collect the published TRACE files programmatically, naming the files and the purpose.",
+      "Alternatively download the files by hand in a browser one at a time under the personal/professional terms, or use the FINRA Data API after accepting its terms yourself in the developer console (https://developer.finra.org).",
+      "Once written permission is on file, restore a fetcher from git history or write one against the endpoints listed in this source and re-run ./ofd test <id>."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FINRA TRACE Fact Book pages",
+      "url": "https://www.finra.org/filing-reporting/trace/trace-fact-book",
+      "license": "FINRA terms",
+      "used": "yes",
+      "notes": "Official page listing files."
+    },
+    {
+      "name": "FINRA Data API (fixedIncomeMarket)",
+      "url": "https://developer.finra.org/docs",
+      "license": "FINRA terms",
+      "used": "consulted",
+      "notes": "Needs credentials; covered by finra-trace-aggregates."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for TRACE Fact Book scrapers; found only finra-api clients for the Data API.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher: blocked on FINRA website terms; needs written permission from FINRA or manual download.",
+    "declared": "blocked",
+    "blocked_reason": "FINRA website terms of use (https://www.finra.org/terms-of-use, read 2026-12) prohibit using scraping or harvesting tools (including robots), copying the site in bulk, and building a database of site data, without written permission. The fetcher scraped two index pages and downloaded about 275 files from finra.org, which those terms cover (the files are free to read, but the terms govern automated collection). Blocked on terms, not technique."
+  },
+  "edges": [
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "via": "TRACE product sector",
+      "note": "Weekly and monthly aggregates from the Data API versus the published annual and quarterly tables."
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "via": "rating category",
+      "note": "Trading by rating bucket against rating histories."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "governs",
+      "via": "FINRA Rule 6730 trade reporting",
+      "note": "FINRA rules mandate the TRACE reporting that these tables summarise."
+    },
+    {
+      "to": "sec-424b-debt-prospectuses",
+      "type": "reports_on",
+      "via": "corporate bond issue",
+      "note": "Issues counted in TRACE come from registered and 144A offerings."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "via": "security type",
+      "note": "Treasury auction volumes versus secondary trading volume."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "market structure",
+      "note": "Municipal trade reporting counterpart (RTRS)."
+    },
+    {
+      "to": "msrb-rule-book",
+      "type": "complements",
+      "via": "trade reporting rules",
+      "note": "MSRB G-14 versus FINRA 6730."
+    },
+    {
+      "to": "ofr-financial-stress-index",
+      "type": "complements",
+      "via": "date",
+      "note": "Credit and liquidity stress across the same periods."
+    },
+    {
+      "to": "sec-form-10-d-abs-distribution-reports",
+      "type": "complements",
+      "via": "ABS trusts",
+      "note": "Securitised products traded in TRACE report monthly on Form 10-D."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "rating",
+      "note": "Rating histories for bond issuers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINRA-Bloomberg Active US Corporate Bond Indices (historical workbooks)",
+      "url": "https://www.finra.org/filing-reporting/trace/trace-fact-book",
+      "why": "Index levels linked from the Fact Book page; already included as xlsx links."
+    },
+    {
+      "name": "FINRA Bond Facts and Market Data Center (JS pages)",
+      "url": "https://www.finra.org/finra-data/fixed-income",
+      "why": "Interactive bond price tables; JavaScript rendered."
+    }
+  ]
+}

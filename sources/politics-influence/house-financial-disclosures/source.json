@@ -1,0 +1,150 @@
+{
+  "id": "house-financial-disclosures",
+  "name": "US House financial disclosure reports and periodic transaction reports (PTRs)",
+  "vertical": "politics-influence",
+  "publisher": "Clerk of the US House of Representatives",
+  "jurisdiction": "US",
+  "homepage": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+  "description": "Annual financial disclosure statements of House members, candidates and senior staff (assets, income, liabilities, positions, outside income) and the 45-day Periodic Transaction Reports that list individual stock, bond and fund trades under the STOCK Act. Per-year XML/TXT indexes list filer, state/district, filing type, date and document id; the filings are PDFs.",
+  "data_types": [
+    "financial disclosures",
+    "stock trades (PTR)",
+    "filings index",
+    "documents (PDF)"
+  ],
+  "formats": [
+    "xml",
+    "txt",
+    "pdf"
+  ],
+  "identifiers": [
+    "DocID",
+    "filer name",
+    "StateDst",
+    "FilingType"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated.",
+    "endpoints": [
+      "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip",
+      "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}/{DocID}.pdf",
+      "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{DocID}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index zips and PDFs are static URLs, no key (about 42,300 PDFs, roughly 4 GB), but about half the files are image scans (all pre-2013, many later ones) with no text layer, so a usable corpus needs OCR plus PDF table parsing of the trade lines."
+  },
+  "license": {
+    "name": "US federal public record (STOCK Act / Ethics in Government Act use limits)",
+    "url": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+    "redistribution": "conditional",
+    "notes": "5 U.S.C. 13107(c) prohibits using the reports for any commercial purpose (other than news and dissemination), for credit rating, or to solicit money."
+  },
+  "size": {
+    "records_estimate": 42300,
+    "bytes_estimate": 4200000000,
+    "tokens_estimate": 55000000,
+    "kind": "text",
+    "method": "Counted <Member> entries in each yearly index 2008-2026: 42,303 filings, 8,498 PTRs. Measured 28 random PDFs (14 PTR, 14 other) across 2010-2026: mean 99 KB each, so about 4.2 GB total. pdftotext found a text layer in only about half: mean 803 characters per PTR and 5,015 per other report (including scans that yield 1 character), so 8,498 x 803 + 33,805 x 5,015 = about 176M characters / 3.2 bytes per token = about 55M tokens. The earlier 230M figure assumed 2,500 and 6,000 tokens per document, 4x above what was measured. OCR of scans not counted.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "House Clerk financial disclosure downloads (official)",
+      "url": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "license": "US government work",
+      "used": "yes",
+      "notes": "Zip index and PDF URL patterns."
+    },
+    {
+      "name": "LuxAlgo/market-trackers-data",
+      "url": "https://github.com/LuxAlgo/market-trackers-data",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Daily CC0 dumps of parsed congress trades, a check on parsed PTR content."
+    },
+    {
+      "name": "timothycarambat/senate-stock-watcher-data",
+      "url": "https://github.com/timothycarambat/senate-stock-watcher-data",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "Historic House/Senate stock watcher data (last pushed 2021)."
+    }
+  ],
+  "prior_art_searched": "GitHub (house-stock-watcher, senate-stock-watcher, congress trades), House Clerk site.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit = PDFs downloaded (PTRs first) from the current year; the index zip is always fetched. Full run: every year 2008..now, index plus every PDF, resumable. Parse PTRs with pdfplumber-class tools; pre-2013 files are scanned images."
+  },
+  "edges": [
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Filers are members; match on name and state/district.",
+      "via": "name + StateDst"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "note": "Securities in PTRs (tickers, issuers) trace to issuers' SEC filings.",
+      "via": "ticker/issuer"
+    },
+    {
+      "to": "senate-financial-disclosures",
+      "type": "complements",
+      "note": "Senate counterpart of the same STOCK Act regime."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Members' assets versus their donors."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Committee assignments and the hearings on sectors where members hold stock."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "Votes versus trades in affected sectors."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Quiver Quantitative / Capitol Trades (parsed trades)",
+      "url": "https://www.capitoltrades.com/",
+      "why": "Parsed STOCK Act trades, commercial site, terms restrict scraping."
+    },
+    {
+      "name": "Office of Government Ethics executive-branch disclosures (OGE 278/278-T)",
+      "url": "https://extapps2.oge.gov/201/Presiden.nsf",
+      "why": "Executive branch officials' disclosures, presidential appointees."
+    },
+    {
+      "name": "House Clerk lobbying and gift disclosures",
+      "url": "https://clerk.house.gov/Disclosures",
+      "why": "Gifts, travel and employment disclosures."
+    },
+    {
+      "name": "UK Register of Members' Financial Interests (in parlparse regmem)",
+      "url": "https://www.theyworkforyou.com/pwdata/scrapedxml/regmem/",
+      "why": "UK counterpart, covered by uk-parliament-hansard-parlparse."
+    }
+  ]
+}

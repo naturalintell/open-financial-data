@@ -1,0 +1,163 @@
+{
+  "id": "fed-cra-performance-evaluations",
+  "name": "Federal Reserve CRA ratings and performance evaluations (state member banks)",
+  "vertical": "banking",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/apps/CRAPubWeb/CRA/BankRating",
+  "description": "CRA ratings (overall, lending, investment, service, community-development tests, MSA and state sub-ratings) and the examiner-written public performance evaluation PDF for each Federal Reserve supervised state member bank, 1995 to present. The CSV is one row per rating and sub-rating; the PDFs are the long-form narrative.",
+  "data_types": [
+    "examiner report text",
+    "ratings table",
+    "PDF"
+  ],
+  "formats": [
+    "csv",
+    "pdf"
+  ],
+  "identifiers": [
+    "RSSD ID (IDRSSD)",
+    "bank name",
+    "city/state",
+    "MSA/state of assessment area"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher waits 0.25 s between requests",
+    "endpoints": [
+      "POST https://www.federalreserve.gov/apps/CRAPubWeb/CRA/BankRatingResult (SearchClick=T, empty NameID, CRARating=0) then GET /CRA/DownloadCSV with the session cookie",
+      "https://www.federalreserve.gov/apps/CRAPubWeb/CRA/DownloadPDF/<RSSD>_<YYYYMMDD>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "A stateful ASP.NET search: needs a cookie jar and a POST before the CSV works, but no login or key. About 7,700 PDF downloads; a few evaluations return HTTP 500 because no PDF is posted."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publication of public CRA records; US government work."
+  },
+  "size": {
+    "records_estimate": 7600,
+    "bytes_estimate": 9500000000,
+    "tokens_estimate": 128000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "DownloadCSV lists 10,473 rating rows = 7,703 distinct (RSSD, exam date) evaluations 1995-2026; in a 155-PDF sample (up to 5 random per exam year) about 1.3% had no PDF, so about 7,600 PDFs. Audit re-measure with pdftotext, whitespace collapsed, year-stratified: mean about 70 KB of text per PDF (median about 42 KB; a few scanned pre-2003 files yield almost nothing, a few long-form reports reach 800 KB), x 7,600 = 538 MB at 4.2 bytes/token = about 128M tokens. The earlier 47.7 KB mean came from 8 recent files. Mean PDF 1.25 MB on disk, about 9.5 GB.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Jaypatel1511/cra-scraper",
+      "url": "https://github.com/jaypatel1511/cra-scraper",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Targets the FFIEC ratings site; this source uses the Fed's own CRAPubWeb app, found by reading its form and CSV export."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for CRA scrapers; Fed CRAPubWeb app inspected directly",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of PDFs (newest evaluations first); the ratings CSV (about 10 MB) is always saved. Full run: ~7,600 PDFs, ~9.5 GB, resumable. Needs a session cookie: the code uses urllib's CookieJar with the helper's User-Agent."
+  },
+  "edges": [
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "RSSD is the key of every row."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FED_RSSD",
+      "note": "State member banks appear in BankFind with FED_RSSD."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Financial statements for the same banks."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "reports_on",
+      "via": "RSSD / respondent id, MSA",
+      "note": "Evaluations analyse HMDA lending in each MSA assessment area."
+    },
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "complements",
+      "via": "respondent id",
+      "note": "CRA small-business lending disclosure data."
+    },
+    {
+      "to": "fed-orders-bank-applications",
+      "type": "influences",
+      "via": "bank name, RSSD",
+      "note": "CRA records are weighed in the Board's orders on mergers and acquisitions."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "bank name, RSSD",
+      "note": "Enforcement against the same state member banks."
+    },
+    {
+      "to": "occ-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for OCC-supervised banks."
+    },
+    {
+      "to": "fdic-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for FDIC-supervised banks."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "12 CFR part 228",
+      "note": "Regulation BB implements the CRA for state member banks."
+    },
+    {
+      "to": "fed-supervision-manuals",
+      "type": "complements",
+      "via": "CRA examination procedures",
+      "note": "Consumer Compliance Handbook CRA procedures guide these evaluations."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed CRA search by branch location",
+      "url": "https://www.federalreserve.gov/apps/CRAPubWeb/Branch/BankRatingByBranch",
+      "why": "Branch-level rating lookups; could be joined to Summary of Deposits."
+    },
+    {
+      "name": "Fed CRA exam schedules",
+      "url": "https://www.federalreserve.gov/apps/CRAPubWeb/Schedule/DistrictSchedule",
+      "why": "Forward-looking exam calendar per Reserve Bank district."
+    },
+    {
+      "name": "Fed CRA strategic plans and wholesale designations",
+      "url": "https://www.federalreserve.gov/consumerscommunities/cra_strategic.htm",
+      "why": "Strategic plans are an alternative CRA evaluation route with their own documents."
+    }
+  ]
+}

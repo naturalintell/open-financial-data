@@ -1,0 +1,184 @@
+{
+  "id": "sec-10k-annual-reports",
+  "name": "SEC 10-K annual reports (all 10-K family forms)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "Every annual report on Forms 10-K, 10-K405, 10-KSB, 10-KT and their amendments, as complete submission text: business description, risk factors, MD&A, audited statements and notes, with exhibits (EX-13 annual report, material contracts, subsidiaries lists). The richest single prose source on US public companies.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "txt",
+    "sgml",
+    "html"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SIC",
+    "form type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt",
+      "https://www.sec.gov/Archives/edgar/Feed/{yyyy}/QTR{q}/{yyyymmdd}.nc.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "One request per filing from form.idx: about 354k requests at 6/s is about 16 hours; far fewer files if the daily Feed tarballs (see sec-edgar-filings) are used instead, which is the easy route for whole-archive collection."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 354000,
+    "bytes_estimate": 150000000000,
+    "tokens_estimate": 16000000000,
+    "kind": "text",
+    "method": "354,137 filings of 10-K type in the SEC filing-count CSV. Assumed mean usable text about 60k tokens for 230k plain 10-K, 35k for 20k 10-K405, 12k for about 104k amendments/10-KSB variants = about 16B. Raw size assumes about 9 bytes per visible token for HTML plus exhibits and XBRL (about 150 GB). Low confidence: mean length not sampled. Complete submission text (main document, exhibits, and for modern filings XBRL and graphics wrappers); estimates count visible document text only. Mean lengths were not measured on a sample; counts come from the SEC filing-count CSV (manual fetch). Per-filing request time = count / 6 per second. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-10k-annual-reports. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "EDGAR-CRAWLER",
+      "url": "https://github.com/nlpaueb/edgar-crawler",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "Downloads and item-extracts 10-K text. GPL-3.0, so code was not copied; useful as a design reference for 10-K item splitting in the later parsing stage."
+    },
+    {
+      "name": "sec-edgar (secedgar)",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Its daily/quarterly index plus per-filing download approach (form.idx parsing, rate limiting) is what fetch.py reimplements with the shared http helper."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://github.com/jadchaar/sec-edgar-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-company filing downloader; confirms the Archives/edgar/data URL pattern. Per-ticker only, so not used for bulk."
+    },
+    {
+      "name": "EDGAR-CORPUS (HF eloukas/edgar-corpus)",
+      "url": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+      "license": "Apache-2.0 (dataset card)",
+      "used": "consulted",
+      "notes": "Pre-parsed 10-K items 1993-2020 as parquet; a ready shortcut for older 10-Ks, tracked in research-text as edgar-corpus-hf."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "sample_limit_meaning": "N = filings downloaded from the newest quarter's form.idx (each cut at 400 KB); sample value 20.",
+    "full_fetch_notes": "Two routes. (1) This fetcher: one request per filing from the quarterly form.idx, resumable (existing files skipped), about 16 hours at 6 requests/second. (2) Cheaper for whole-archive work: download the daily Feed tarballs via sec-edgar-filings (about 8,000 files) and filter by form type locally. Raw files are complete submission .txt (exhibits, XBRL and uuencoded graphics included), so bytes far exceed the visible-text token estimate. A 403 aborts the run on purpose: it means SEC is throttling this IP; wait and re-run."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "A form-type slice of the archive; fetchable in bulk from the daily Feed tarballs too."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "complements",
+      "note": "Find documents by phrase, then fetch them here."
+    },
+    {
+      "to": "sec-edgar-filing-counts",
+      "type": "reports_on",
+      "note": "Counts by year for sizing."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "note": "Structured facts from the same 10-K filings."
+    },
+    {
+      "to": "sec-financial-statement-and-notes",
+      "type": "complements"
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "note": "Staff review letters question specific 10-Ks."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "complements",
+      "note": "Governance and pay for the same issuers."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": null,
+      "note": "Regulation S-K (17 CFR 229) sets 10-K item requirements."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "note": "Pre-parsed 10-K items 1993-2020."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "complements",
+      "via": "issuer name / CIK",
+      "note": "The 10-K carries the auditor report; Form AP names the engagement partner."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDGAR-CORPUS on Hugging Face",
+      "url": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+      "why": "Annual reports 1993-2020 already split into items; shortcut for older years."
+    },
+    {
+      "name": "SEC Exhibit 21 subsidiary lists",
+      "url": "https://www.sec.gov/Archives/edgar/data/",
+      "why": "Subsidiary tables inside 10-K exhibits; extract to form an ownership graph."
+    },
+    {
+      "name": "Financial Statement Data Sets companion R files (Financial_Report.xlsx)",
+      "url": "https://www.sec.gov/Archives/edgar/data/",
+      "why": "Per-filing rendered statements in each filing folder."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

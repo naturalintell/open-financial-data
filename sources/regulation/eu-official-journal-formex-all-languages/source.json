@@ -1,0 +1,151 @@
+{
+  "id": "eu-official-journal-formex-all-languages",
+  "name": "Official Journal of the EU, L and C series 2004-present: Formex XML of every issue in every language",
+  "vertical": "regulation",
+  "publisher": "Publications Office of the European Union (Cellar, data.europa.eu)",
+  "jurisdiction": "EU",
+  "homepage": "https://data.europa.eu/data/datasets/official-journals-of-the-european-union-2019",
+  "description": "Each issue of the Official Journal (L series legislation, C series information and notices) as a zip of Formex 4 XML, in each of the up to 24 languages. L holds regulations, directives and decisions; C holds Commission notices, state aid and merger notices, interest-rate and euro exchange-rate notices, European Parliament, EESC and Committee of the Regions texts, Court case notices, ECB opinions and calls for proposals. The C series is the text the legislation-only sources lack.",
+  "data_types": [
+    "official journal issues",
+    "legislation",
+    "notices",
+    "state aid and merger notices",
+    "opinions"
+  ],
+  "formats": [
+    "zip (Formex 4 XML)",
+    "SPARQL JSON"
+  ],
+  "identifiers": [
+    "CELEX",
+    "OJ reference"
+  ],
+  "update_frequency": "daily (Tuesday to Saturday)",
+  "coverage": {
+    "start": "2004",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Cellar SPARQL and REST are open; no stated limit, be gentle (the fetcher's per-host throttle applies)",
+    "endpoints": [
+      "https://publications.europa.eu/webapi/rdf/sparql",
+      "http://publications.europa.eu/resource/cellar/{id}.0006.02/zip",
+      "https://data.europa.eu/data/datasets/official-journals-of-the-european-union-{year}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No single bulk file: one SPARQL listing per year and language (about 530), then one zip request per issue and language, about 860 issues per year x 24 languages x 22 years = roughly 400,000 small downloads (4-300 KB each). Open and keyless, but the request count puts it at 3. Restricting to a few languages or to the C series makes it much smaller."
+  },
+  "license": {
+    "name": "CC BY 4.0 (data.europa.eu dataset licence); Commission Decision 2011/833/EU",
+    "url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+    "redistribution": "yes",
+    "notes": "Only the Official Journal in the printed or PDF version is authentic."
+  },
+  "size": {
+    "records_estimate": 500000,
+    "bytes_estimate": 36000000000,
+    "tokens_estimate": 1305000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "eurlex-resources-multilingual",
+      "eur-lex"
+    ],
+    "method": "Real counts: SPARQL listing gives 780-860 issues per year in English (2005 780: 349 L + 431 C; 2010 834; 2015 860: 346 L + 514 C; 2019 859; 2023 660). Mean measured on a sample: 14 random L and 14 random C issues in each of 2005, 2010, 2015, 2019 and 2023, English, tags stripped from the content XML (wrappers and toc excluded): L mean 140-160 KB, C mean 49-155 KB (about 90 KB), so about 93 MB of English text per year and about 2.0 GB for 2004-2025. Language multiplier 18.2 English-equivalents (24 languages = 19.2 by the word and byte counts of eurlex-resources-multilingual, less the late arrival of bg, ro, hr and the sparse Irish) gives 36 GB = 8.7B tokens at 4.2 bytes per token, of which English is about 5% and the rest translation of the same issues. Financial share about 0.40 (agricultural prices, customs and tariffs, state aid, merger and competition notices, interest-rate and exchange-rate notices, regulatory acts on banking and markets versus health, transport, environment, institutional items): tokens_estimate = 8.7B x 0.40 = 3.5B. unique_fraction 0.4: the L series (about 55% of the bytes) is largely in eurlex-resources-multilingual up to 2022 and in eur-lex in English, the C series and 2023 onward are new. Sampling error is large (14 issues per stratum): confidence low. REVISED FINANCIAL SHARE (the audit of eurlex-resources-multilingual measured 14 percent on 130 English acts with a strict heading match; the keyword proxy above is generous): The audit's 14 percent rounded to 0.15 for the L series; C series notices on state aid, mergers and rates similar. Whole-corpus figure 8.7B tokens x 0.15 = 1.30B recorded in tokens_estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.europa.eu: Official Journals of the European Union (one dataset per year)",
+      "url": "https://data.europa.eu/data/datasets/official-journals-of-the-european-union-2019",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Each distribution is a SPARQL query returning the Formex zip URLs per language; the fetcher reuses that query."
+    },
+    {
+      "name": "Cellar REST and SPARQL documentation",
+      "url": "https://op.europa.eu/en/web/cellar/users",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Content negotiation and the cdm ontology."
+    },
+    {
+      "name": "eur-lex-lib (Rust Formex parser)",
+      "url": "https://github.com/fossabot/eur-lex-lib",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Parses Formex 4 into JSON; the zips need a Formex-aware parser."
+    }
+  ],
+  "prior_art_searched": "data.europa.eu catalogue API, EUR-Lex reuse page, GitHub (Formex parsers)",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "Sample: first 12 issues of 2023 in English (600 KB). Full run is about 400,000 requests; start with ENG and the C series, then add languages. Irish (GLE) has only about 120 issues per year, Croatian starts in 2013, Bulgarian and Romanian in 2007. Parse with a Formex reader: content files are *.NNNNNNNN.xml, skip *.doc.xml wrappers and *.toc.xml. The OJ issue id (e.g. JOL_2019_337_R) maps to CELEX for each act."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "part_of",
+      "via": "CELEX",
+      "note": "The L series is the legislative text of eur-lex; the C series is additional."
+    },
+    {
+      "to": "eurlex-resources-multilingual",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Overlaps for L acts to 2022; adds the C series and 2023 onward."
+    },
+    {
+      "to": "ec-competition-cases",
+      "type": "reports_on",
+      "via": "case number",
+      "note": "State aid and merger notices are published in the C series."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "ECB opinions are published in the C series."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "case number",
+      "note": "C series carries notices of new Court cases and judgments."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "note": "The S series (TED) is the procurement supplement to the Official Journal."
+    },
+    {
+      "to": "eurlex-consolidated-legislation-all-languages",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Consolidated versions repeat the text of base acts published in the Official Journal."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EUR-Lex data dump (in-force legal acts, per language)",
+      "url": "https://datadump.publications.europa.eu/",
+      "why": "Bulk per-language download of CELEX sector 3 acts in force; requires an EU Login account."
+    },
+    {
+      "name": "EUR-Lex SOAP web service",
+      "url": "https://eur-lex.europa.eu/content/tools/webservices/DataExtractionUsingWebServices.pdf",
+      "why": "Registered-user search and extraction in XML."
+    }
+  ]
+}

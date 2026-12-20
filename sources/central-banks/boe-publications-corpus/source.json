@@ -1,0 +1,171 @@
+{
+  "id": "boe-publications-corpus",
+  "name": "Bank of England Speeches, Working Papers, Quarterly Bulletin and Financial Stability Reports",
+  "vertical": "central-banks",
+  "publisher": "Bank of England",
+  "jurisdiction": "GB",
+  "homepage": "https://www.bankofengland.co.uk/news/speeches",
+  "description": "About 5,400 Bank of England pages (speeches from 1997, Staff Working Papers from 1992, Quarterly Bulletin articles from 1960, Financial Stability Reports and Papers, Bank Overground notes, explainers and research pages), each with a linked full-text PDF. Covers monetary, financial-stability and prudential policy and UK macro research.",
+  "data_types": [
+    "speeches",
+    "working papers",
+    "journal articles",
+    "financial stability analysis",
+    "pdf documents"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "URL slug",
+    "year",
+    "author name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1960",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles 0.2 s per request; the stock python-urllib User-Agent gets HTTP 403",
+    "endpoints": [
+      "https://www.bankofengland.co.uk/_api/sitemap/getsitemap",
+      "https://www.bankofengland.co.uk/speech/<YYYY>/<slug>",
+      "https://www.bankofengland.co.uk/working-paper/<YYYY>/<slug>",
+      "https://www.bankofengland.co.uk/quarterly-bulletin/<YYYY>/<q>/<slug>",
+      "https://www.bankofengland.co.uk/financial-stability-report/<YYYY>/<slug>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Sitemap lists every page; static HTML plus direct PDF links. About 5,400 pages and 5,000 PDFs (~5 GB); needs the plain User-Agent override."
+  },
+  "license": {
+    "name": "Bank of England website terms (copyright retained by the Bank)",
+    "url": "https://www.bankofengland.co.uk/legal",
+    "redistribution": "no",
+    "notes": "Re-checked legal page: unless stated, copyright in website text and data is owned by the Bank; you may download, display or print for personal or internal non-commercial use. Re-use or redistribution needs the Bank's permission (a request form exists; the Bank typically grants non-commercial re-use). Only the Bank of England Database/statistics are under the Open Government Licence, which does not cover these documents. The old /copyright URL returns 404."
+  },
+  "size": {
+    "records_estimate": 5400,
+    "bytes_estimate": 5500000000,
+    "tokens_estimate": 54000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "bis-central-bank-speeches",
+      "repec"
+    ],
+    "method": "Sitemap counts: 1,559 speeches, 1,220 working papers, 2,014 Quarterly Bulletin pages, 248 papers, 123 research, 95 Bank Overground, 71 explainers, 63 FSR, 52 FSP. Audit sampled 53 pages (1965-2026) and measured the first linked PDF with pdftotext (HTML body where no PDF): speeches 4.9k words (n=12; the old 11.6k was too high, BIS holds 833 BoE speeches averaging 4.8k words), working papers 12.1k (n=7), Quarterly Bulletin articles 6.4k (n=8; each page has its own article PDF, so the old halving was wrong), papers ~7k, FSR ~30k, FSP ~17k, small pages under 1k. Total about 40M words x 1.35 = 54M tokens. About half of the speeches (833 of 1,559, ~5.4M tokens) are also in bis-central-bank-speeches, so unique_fraction 0.90 (working papers are only metadata on RePEc).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bank of England XML sitemap",
+      "url": "https://www.bankofengland.co.uk/_api/sitemap/getsitemap",
+      "license": "Bank of England copyright and terms",
+      "used": "yes",
+      "notes": "Listed in robots.txt; used as the crawl frontier instead of paging the dynamic search lists."
+    },
+    {
+      "name": "BoE Statistical Interactive Database (IADB)",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "license": "Bank of England terms",
+      "used": "no",
+      "notes": "robots.txt disallows /boeapps/iadb, so it is not crawled; only listed as a lead."
+    }
+  ],
+  "prior_art_searched": "BoE robots.txt, sitemap; GitHub search for Bank of England speech and working paper scrapers.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of pages, newest first. Full run: about 5,400 HTML pages and 5,000 PDFs (about 5 GB), several hours; resumable. Quarterly Bulletin pages may link the whole-issue PDF, so deduplicate PDFs by hash later."
+  },
+  "edges": [
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "MPC minutes and reports on the same site."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "via": "speaker, date",
+      "note": "BoE speeches republished by BIS."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "working paper number",
+      "note": "BoE Staff Working Papers are indexed in RePEc."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "note": "PRA/FCA rules discussed in financial stability publications."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "reports_on",
+      "note": "Banking Act and FSMA provisions referenced."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "note": "Bank stress tests and EU comparison."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "note": "Counterpart US communications."
+    },
+    {
+      "to": "uk-pra-publications",
+      "type": "complements",
+      "via": "publisher",
+      "note": "Bank of England prudential publications from the same publisher."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Working papers and bulletins analyse the gilt curve."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "reports_on",
+      "via": "series code",
+      "note": "Bulletin articles describe IADB series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Prudential Regulation Authority publications and Dear CEO letters",
+      "url": "https://www.bankofengland.co.uk/prudential-regulation/publication",
+      "why": "1,031 PRA publications and 183 letters in the same sitemap (regulation vertical)."
+    },
+    {
+      "name": "BoE Weekly Report and Market notices",
+      "url": "https://www.bankofengland.co.uk/weekly-report",
+      "why": "670 weekly reports with balance sheet data in the sitemap."
+    },
+    {
+      "name": "BoE Archive catalogue and museum collections",
+      "url": "https://www.bankofengland.co.uk/archive",
+      "why": "Historical archive catalogue (300 years of central bank records)."
+    },
+    {
+      "name": "BoE News and press releases (2,300 pages)",
+      "url": "https://www.bankofengland.co.uk/news",
+      "why": "Press releases, statements, FPC and MPC news."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "us-cbca-board-decisions",
+  "name": "US Civilian Board of Contract Appeals (CBCA) decisions: Contract Disputes Act, FEMA arbitration, rate, relocation and travel cases",
+  "vertical": "public-finance",
+  "publisher": "US Civilian Board of Contract Appeals",
+  "jurisdiction": "US",
+  "homepage": "https://www.cbca.gov/decisions/",
+  "description": "Decision PDFs of the CBCA, the federal board that hears contractor claims against civilian agencies under the Contract Disputes Act (pricing, cost accounting, termination for convenience, delay and differing-site-condition claims, interest and fee disputes), plus FEMA arbitrations, utility rate cases, crop-insurance and Indian Self-Determination Act cases. Commercial and public-procurement law on money owed between the government and its suppliers; complements GAO bid protests and Court of Federal Claims opinions.",
+  "data_types": [
+    "legal decisions",
+    "procurement disputes"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "CBCA docket number",
+    "judge",
+    "appellant name",
+    "contract number (in text)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2007 (CDA, travel, relocation lists; predecessor boards on a separate page)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None published; one static list page per case family, one PDF per decision. Be polite (about 2 requests per second).",
+    "endpoints": [
+      "https://www.cbca.gov/decisions/{cda-cases|relocation|travel|fema|isda|rate|Debt|fcic}.html",
+      "https://www.cbca.gov/files/decisions/{year}/{judge}_{date}_{docket}__{party}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Eight static list pages carry every PDF link; no JavaScript, no key. About 6,100 PDF downloads in total. In the build environment each Python request was slow (about 20 s, an IPv6 or DNS delay on this host, curl took under 1 s), so the sample test took 3.5 minutes; a normal network should be fast."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cbca.gov/",
+    "redistribution": "yes",
+    "notes": "Decisions of a federal board; parties' names appear in the text. No terms page found forbidding automated access."
+  },
+  "size": {
+    "records_estimate": 6100,
+    "bytes_estimate": 52000000,
+    "tokens_estimate": 8800000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counted unique PDF links on the 8 list pages: CDA 3,513, relocation 1,110, travel 490, FEMA 351, ISDA 477, rate 38, Debt 54, FCIC 56 = 6,089. pdftotext on 32 random PDFs (16 CDA, 4 relocation, 4 travel, 3 FEMA, 3 ISDA, 2 rate; 2007-2026) gave mean text of 10.3 KB CDA (range 0.6 to 49 KB, heavy tailed), 8.1 KB relocation, 4.8 KB travel, 11.6 KB FEMA, 0.65 KB ISDA, 5.2 KB rate. Sum about 52 MB / 4.2 bytes per token = 12.5M tokens for the whole board; tokens_estimate counts only the commercial-dispute lists (CDA, FEMA, rate, Debt, FCIC: about 37 MB = 8.8M tokens); relocation, travel and ISDA personnel and grant cases are excluded as non-financial.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Pile of Law (Henderson et al.)",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "license": "CC BY-NC-SA 4.0",
+      "used": "consulted",
+      "notes": "Covers some federal agency decisions; did not find CBCA decisions listed as a subset."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for cbca scrapers; Hugging Face datasets; the board's own site (no bulk download or API exists).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N downloads the N newest PDFs of the CDA list (the other lists are skipped in sample mode). Full run: 8 list pages then about 6,100 PDFs (about 0.5 GB), resumable by skipping existing files. Text extraction (pdftotext) is a later stage; most PDFs are born-digital since 2007. Predecessor boards (GSBCA etc.) on /decisions/predecessors.html have no PDF links and are not fetched."
+  },
+  "edges": [
+    {
+      "to": "gao-bid-protest-decisions",
+      "type": "complements",
+      "via": "federal contract / solicitation",
+      "note": "Protests go to GAO before award; CBCA hears claims after performance."
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "via": "Contract Disputes Act claims",
+      "note": "CBCA decisions are appealed to the Federal Circuit; Court of Federal Claims hears the parallel contractor route."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "reports_on",
+      "via": "solicitation / contract number",
+      "note": "Disputes arise from contracts first advertised there."
+    },
+    {
+      "to": "usaspending",
+      "type": "reports_on",
+      "via": "contract number (PIID)",
+      "note": "Award obligations for the disputed contracts."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "FAR clauses",
+      "note": "Board decisions interpret FAR rules published there."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "41 U.S.C. 7101-7109",
+      "note": "Contract Disputes Act."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ASBCA (Armed Services Board of Contract Appeals) decisions",
+      "url": "https://www.asbca.mil/Decisions/",
+      "why": "Larger DoD-side counterpart; the site returned an Akamai Access Denied to non-browser clients, so it is a blocked-style lead."
+    },
+    {
+      "name": "Court of Federal Claims opinions",
+      "url": "https://www.uscfc.uscourts.gov/",
+      "why": "Bid protest and contract claims; partly in govinfo-uscourts-opinions."
+    }
+  ]
+}

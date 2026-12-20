@@ -1,0 +1,160 @@
+{
+  "id": "openfda-drug-bulk",
+  "name": "openFDA drug bulk datasets (Drugs@FDA, labels, NDC, recalls, shortages, complete response letters)",
+  "vertical": "venture-innovation",
+  "publisher": "US Food and Drug Administration (openFDA)",
+  "jurisdiction": "US",
+  "homepage": "https://open.fda.gov/data/downloads/",
+  "description": "Daily-refreshed JSON exports: Drugs@FDA applications and submissions (29,500), structured product labels with full prescribing-information text (265,000 labels), the National Drug Code directory (139,000), drug recall enforcement reports (18,000), drug shortages and 467 published FDA complete response letters. It is the regulatory backbone for pharma and biotech: approvals, rejections, labelling changes, recalls and product listings by applicant.",
+  "data_types": [
+    "drug approvals",
+    "drug labels (text)",
+    "NDC product listings",
+    "recall enforcement",
+    "shortages",
+    "FDA decision letters"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "application number (NDA/ANDA/BLA)",
+    "NDC product code",
+    "SPL set ID",
+    "UNII",
+    "RxCUI",
+    "manufacturer name"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1939",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "download.open.fda.gov answers HTTP 429 after a burst of requests (hit during testing); the fetcher uses the shared backoff. API key not needed for bulk.",
+    "endpoints": [
+      "https://api.fda.gov/download.json",
+      "https://download.open.fda.gov/drug/{dataset}/drug-{dataset}-NNNN-of-MMMM.json.zip",
+      "https://download.open.fda.gov/transparency/crl/transparency-crl-0001-of-0001.json.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless zip files listed by one index JSON. Labels are 14 zips of about 130-145 MB; pace requests to avoid 429."
+  },
+  "license": {
+    "name": "CC0 1.0 (openFDA)",
+    "url": "https://open.fda.gov/license/",
+    "redistribution": "yes",
+    "notes": "openFDA data is released CC0. The disclaimer states the data is unvalidated and must not be used for medical decisions."
+  },
+  "size": {
+    "records_estimate": 453000,
+    "bytes_estimate": 9270000000,
+    "tokens_estimate": 1900000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "fda-orange-book"
+    ],
+    "method": "Zip central directories read by Range: label 8,861 MB (14 zips), drugsfda 126 MB, ndc 247 MB, enforcement 29 MB, shortages 3 MB, crl 5 MB = 9.27 GB uncompressed; 4.29 bytes/token measured by ./ofd test on 480 KB heads = 2.16B tokens. Product rows overlap the Orange Book slightly. Audit 2026-12: Audit: 1,133 labels read from three of the 14 label partitions (Range read, about 14 MB each): the _table fields are HTML table markup and 27% of label bytes, so label text is cut by about 13% (1.8B tokens for labels instead of 2.07B, plus about 0.1B for the other five datasets); 9% of long section texts were exact repeats of another label in the sample alone (repackager and generic labels), so unique fraction 0.8 instead of 0.9 (0.15 repackager repeats, 0.05 Orange Book and other overlap). Drug labelling is regulatory prose about medicines, not finance: kept as supporting adjacent-domain text, not measured for a finance share.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "openFDA download page and download.json index",
+      "url": "https://open.fda.gov/data/downloads/",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "The fetcher walks the same index file the page uses."
+    },
+    {
+      "name": "FDA CRL database (transparency)",
+      "url": "https://open.fda.gov/transparency/crl/",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Complete response letters published since 2025."
+    }
+  ],
+  "prior_art_searched": "openFDA docs, GitHub 'openfda' clients (python-openfda).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit N reads the first N*8 KB of the first partition of each of 6 datasets by HTTP Range. Full run downloads 14 label zips (1.9 GB) plus 7 small zips, about 2 GB; resumable per file. Expect HTTP 429 when hammering: the library backs off."
+  },
+  "edges": [
+    {
+      "to": "fda-orange-book",
+      "type": "complements",
+      "via": "application number",
+      "note": "Patent and exclusivity listings for the same NDAs."
+    },
+    {
+      "to": "clinicaltrials-gov",
+      "type": "joins_on",
+      "via": "drug name / sponsor",
+      "note": "Trials behind each approval."
+    },
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "joins_on",
+      "via": "drug name / NDC",
+      "note": "Prescribing volumes of approved drugs."
+    },
+    {
+      "to": "cms-medicaid-state-drug-utilization",
+      "type": "joins_on",
+      "via": "NDC",
+      "note": "Medicaid utilisation by NDC."
+    },
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "manufacturer name / NDC",
+      "note": "Industry payments linked to products."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company / application number",
+      "note": "Approvals, CRLs and recalls are 8-K events for the applicant."
+    },
+    {
+      "to": "openfda-device-bulk",
+      "type": "complements",
+      "via": "manufacturer name",
+      "note": "Companion device datasets."
+    },
+    {
+      "to": "nih-reporter",
+      "type": "complements",
+      "via": "drug / sponsor",
+      "note": "Publicly funded research behind approved drugs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "openFDA drug adverse events (FAERS, 21M reports)",
+      "url": "https://open.fda.gov/apis/drug/event/",
+      "why": "Safety signal data; 1,799 partitions, very large, left out here to keep this source reasonable."
+    },
+    {
+      "name": "FDA advisory committee calendars and briefing documents",
+      "url": "https://www.fda.gov/advisory-committees",
+      "why": "Pre-decision text that moves biotech stocks."
+    },
+    {
+      "name": "FDA Warning Letters",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+      "why": "Enforcement text per company."
+    }
+  ]
+}

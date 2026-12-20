@@ -1,0 +1,160 @@
+{
+  "id": "usda-wasde",
+  "name": "USDA World Agricultural Supply and Demand Estimates (WASDE) reports",
+  "vertical": "derivatives-commodities",
+  "publisher": "USDA Office of the Chief Economist, World Agricultural Outlook Board (via USDA ESMIS)",
+  "jurisdiction": "US",
+  "homepage": "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
+  "description": "The monthly WASDE: USDA's official forecasts of production, trade, use, ending stocks and prices for US and world wheat, rice, corn and other coarse grains, oilseeds, cotton, sugar, meat and dairy, with a narrative highlights section and per-commodity balance sheets. One record is one monthly release (about 640 since September 1973). It is the most market-moving scheduled agricultural report for futures and spot markets.",
+  "data_types": [
+    "forecasts",
+    "reports",
+    "commodity fundamentals"
+  ],
+  "formats": [
+    "txt",
+    "xml",
+    "pdf"
+  ],
+  "identifiers": [
+    "release date",
+    "commodity",
+    "marketing year",
+    "country/region"
+  ],
+  "update_frequency": "monthly (around the 10th-12th, 12:00 ET)",
+  "coverage": {
+    "start": "1973-09",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to 5 requests/s per host",
+    "endpoints": [
+      "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates?date=YYYY-MM (listing, plus the month dropdown)",
+      "https://esmis.nal.usda.gov/sites/default/release-files/{id}/wasde{MM}{YY}.{txt|xml|xls|pdf}",
+      "https://esmis.nal.usda.gov/api (keyed ESMIS API, not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static files linked from a monthly listing page, scraped by month: about 630 listing requests and 640 file downloads, no limits. Rated 2 for the scrape and three formats (txt, xml, scanned PDF); pre-1995 releases are scans needing OCR (parsing, not fetching, difficulty)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usda.gov/about-usda/policies-and-links",
+    "redistribution": "yes",
+    "notes": "USDA publications are US federal government works; citation to USDA and the ESMIS archive requested."
+  },
+  "size": {
+    "records_estimate": 640,
+    "bytes_estimate": 680000000,
+    "tokens_estimate": 57000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "632 listed months, one release each. Per-release edition fetched: about 320 txt files (1995-2011, 2017-2026) of about 130 KB = 42 MB at 4.7 bytes/token = 8.8M tokens; about 60 xml files (2012-2016, no txt exists) of about 2.1 MB = 126 MB at 2.97 bytes/token = 42M; about 250 scanned PDFs (1973-1994) of about 2 MB = 500 MB, assumed 25,000 OCR tokens each = 6M (no measurement possible). Sizes from Content-Length on a spread of 30 releases; bytes/token measured by tokens.estimate_text on sample releases.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "USDA ESMIS (Cornell archive, now NAL)",
+      "url": "https://esmis.nal.usda.gov/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "The listing pages and release-file URL scheme are used directly; the Cornell host usda.library.cornell.edu now redirects here."
+    },
+    {
+      "name": "usda-esmis / esmis-api clients",
+      "url": "https://github.com/search?q=esmis+usda+api&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community clients use the keyed ESMIS API; page scraping chosen to stay keyless."
+    }
+  ],
+  "prior_art_searched": "GitHub (ESMIS, WASDE parsers), PyPI, Cornell USDA ESMIS and NAL ESMIS pages.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N means the N most recent months with a release. Full run: month dropdown gives 632 months (1973-09 to now); each month is one listing request, then one file per release (txt, else xml, else pdf), about 680 MB, resumable. Parse the XML/txt later; pre-1995 PDFs are scans. A few months list two releases (revisions) or tiny stub files (e.g. 2001-09-11, 1995-06-09)."
+  },
+  "edges": [
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "via": "commodity",
+      "note": "NASS production and stocks feed the WASDE balance sheets."
+    },
+    {
+      "to": "usda-fas-psd",
+      "type": "derived_from",
+      "via": "commodity, country, marketing year",
+      "note": "World tables in WASDE come from the FAS Production, Supply and Distribution database."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Positioning around report release dates."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Monthly grain, oilseed and sugar price benchmarks."
+    },
+    {
+      "to": "fao-faostat-bulk",
+      "type": "complements",
+      "note": "FAO global balances and food price data."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Producer and commodity price series."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Ethanol/biofuel and energy demand for corn and soyoil; EIA STEO is the energy analogue."
+    },
+    {
+      "to": "usda-esmis-publications",
+      "type": "complements",
+      "via": "commodity / month",
+      "note": "Other USDA market-moving reports on the same crops."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USDA ESMIS full publication library (Crop Production, Grain Stocks, Cattle on Feed, Hogs and Pigs, Cotton: World Markets and Trade, Oil Crops Outlook, Sugar and Sweeteners)",
+      "url": "https://esmis.nal.usda.gov/publications",
+      "why": "Hundreds of USDA statistical report series on the same site with the same file scheme; the biggest text corpus of US agricultural market reports."
+    },
+    {
+      "name": "USDA FAS Circulars (World Agricultural Production, Grain: World Markets and Trade)",
+      "url": "https://apps.fas.usda.gov/psdonline/circulars/production.pdf",
+      "why": "Monthly PDF circulars with country-level detail."
+    },
+    {
+      "name": "USDA ERS Outlook reports (Feed Outlook, Wheat Outlook, Oil Crops Outlook, Livestock Outlook)",
+      "url": "https://www.ers.usda.gov/publications/",
+      "why": "Monthly narrative analysis around WASDE; PDF and HTML."
+    },
+    {
+      "name": "USDA AMS weekly National Grain Market Review and Market News reports",
+      "url": "https://www.ams.usda.gov/market-news",
+      "why": "Daily/weekly cash-price text reports; Market News API."
+    },
+    {
+      "name": "IGC Grain Market Report",
+      "url": "https://www.igc.int/en/markets/marketinfo-gmr.aspx",
+      "why": "International Grains Council monthly report; free summaries, full report paid."
+    }
+  ]
+}

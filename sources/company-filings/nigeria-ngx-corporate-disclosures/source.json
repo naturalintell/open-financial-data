@@ -1,0 +1,155 @@
+{
+  "id": "nigeria-ngx-corporate-disclosures",
+  "name": "Nigerian Exchange (NGX) corporate disclosures: financial statements, results and issuer notices (doclib.ngxgroup.com)",
+  "vertical": "company-filings",
+  "publisher": "Nigerian Exchange Limited (NGX)",
+  "jurisdiction": "NG",
+  "homepage": "https://doclib.ngxgroup.com/issuers/corporate-disclosures",
+  "description": "About 30,000 PDFs published by the Nigerian Exchange on its document library: quarterly and annual financial statements of listed issuers, earnings forecasts, directors' dealings notifications, board-meeting and dividend notices, corporate-action circulars and regulatory announcements, 2014 to present. The library is a SharePoint site whose list REST API answers anonymously, so every file path and size can be enumerated without scraping HTML.",
+  "data_types": [
+    "issuer filings",
+    "financial statements",
+    "corporate announcements"
+  ],
+  "formats": [
+    "pdf",
+    "json"
+  ],
+  "identifiers": [
+    "ISIN (NG...)",
+    "ticker symbol",
+    "company name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; robots.txt does not exist (404). Terms prohibit automated collection without written consent.",
+    "endpoints": [
+      "https://doclib.ngxgroup.com/_api/web/lists/getbytitle('Financial_NewsDocs')/items?$select=Id,FileRef,Created,File/Length&$expand=File (Accept: application/json;odata=verbose)",
+      "https://doclib.ngxgroup.com{FileRef} (the PDF)",
+      "https://doclib.ngxgroup.com/_api/web/lists/getbytitle('XFinancial_News')/items (metadata: CompanyName, CompanySymbol, InternationSecIN, Type_of_Submission)"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically easy (anonymous SharePoint REST lists all 30,273 items; plain PDF GETs; about 30 GB; pdftotext needed, about a quarter are scans), but the site terms prohibit systematic automated collection without written consent, so collection is blocked until NGX agrees."
+  },
+  "license": {
+    "name": "NGX Group website terms and conditions (all rights reserved; no reuse licence)",
+    "url": "https://ngxgroup.com/terms-and-conditions/",
+    "redistribution": "no",
+    "notes": "Terms forbid copying, reproducing, redistributing or aggregating website content, and systematic or automated collection including scraping, without prior written consent of NGX Group. Issuer disclosures are public, but NGX's own terms apply to the library."
+  },
+  "size": {
+    "records_estimate": 30273,
+    "bytes_estimate": 30498781961,
+    "tokens_estimate": 280000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: 30,273 items, 30.5 GB from the list API (all but 2 are PDF). Mean extracted text measured with pdftotext on a random sample of 48 PDFs across 2014-2026: 44,800 chars per PDF (median 1,660; heavy tail from full annual reports; 11 of 48 yielded no text, scans, already included in the mean; standard error about 33%). 30,273 x 44.8k = 1.36 G chars / 4.0 chars per token = 339M; recorded 280M to stay inside the error band. Re-check: item count 30,273 re-verified live. Blocked by terms, so excluded from the headline regardless of size.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "1. Write to NGX Group (contact details on https://ngxgroup.com/contact-us/) asking for written consent or a data licence for bulk collection of the doclib.ngxgroup.com document library (list Financial_NewsDocs).",
+      "2. Once consent is on file, set fetch.declared to remove the blocked flag and run: ./ofd test nigeria-ngx-corporate-disclosures"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SharePoint REST API (Microsoft)",
+      "url": "https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "List items endpoint is open anonymously on this site; found by probing /_api/web/lists."
+    }
+  ],
+  "prior_art_searched": "Web search for NGX bulk or API access (none official); GitHub scrapers for doclib.ngxgroup.com not found; discovered the anonymous SharePoint REST endpoint directly.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of newest PDFs under 3 MB; 5 is enough. Full run enumerates items in pages of 5000 and downloads 30 GB of PDFs (resume by existing file name). Convert with pdftotext; run OCR separately if wanted. Also save XFinancial_News (28k metadata rows with ISIN and company) for joining; the fetcher only saves items.jsonl. XIssuerDocumentList (72k items, zipped single PDFs, numbered to the same filing ids) appears to carry the same filings and was not counted separately.",
+    "declared": "blocked",
+    "blocked_reason": "The NGX website terms and conditions (https://ngxgroup.com/terms-and-conditions/) state: 'You shall not conduct any systematic or automated data collection activities (including scraping, data mining, data extraction and data harvesting) on or in relation to the Website without NGX Group's/its Affiliates' express written consent', and forbid copying or redistributing content without prior written consent. The anonymous SharePoint list API on doclib.ngxgroup.com works technically and fetch.py is tested, but a bulk run would breach those terms. A human can ask NGX Group in writing for consent or a data licence."
+  },
+  "edges": [
+    {
+      "to": "turkey-kap-disclosures",
+      "type": "complements",
+      "via": "exchange disclosures",
+      "note": "Same kind of exchange disclosure archive in another market."
+    },
+    {
+      "to": "brazil-cvm-ipe-documents",
+      "type": "complements",
+      "via": "exchange disclosures",
+      "note": "Emerging-market issuer disclosure documents."
+    },
+    {
+      "to": "south-africa-jse-sens",
+      "type": "complements",
+      "via": "exchange disclosures",
+      "note": "African exchange announcements; the JSE source is blocked, this one is open."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "issuer filings",
+      "note": "US equivalent of issuer filings."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN (XFinancial_News InternationSecIN)",
+      "note": "Maps NGX issuer ISINs to LEIs."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN (XFinancial_News InternationSecIN)",
+      "note": "ISIN to FIGI instrument identifiers."
+    },
+    {
+      "to": "israel-isa-magna",
+      "type": "complements",
+      "via": "exchange issuer reports",
+      "note": "Exchange disclosure archive in another market."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer name (no shared key; match via ISIN mapping)",
+      "note": "Entity reference for issuers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NGX XIssuerDocumentList (72k zipped issuer submissions)",
+      "url": "https://doclib.ngxgroup.com/_api/web/lists/getbytitle('XIssuerDocumentList')/items",
+      "why": "Likely the same filings as Financial_NewsDocs; verify overlap before counting."
+    },
+    {
+      "name": "NGX EfilingDocuments",
+      "url": "https://doclib.ngxgroup.com/_api/web/lists/getbytitle('EfilingDocuments')/items",
+      "why": "7,270 e-filing PDFs by submission type."
+    },
+    {
+      "name": "NGX NSE_Management_Speaches / NSE-Presentation / Reports lists",
+      "url": "https://doclib.ngxgroup.com/_api/web/lists",
+      "why": "Speeches, investor presentations and reports; small."
+    },
+    {
+      "name": "SEC Nigeria",
+      "url": "https://sec.gov.ng",
+      "why": "Regulator circulars, rules and sanctions."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "indeed-hiring-lab-job-postings",
+  "name": "Indeed Hiring Lab job postings and posted wage trackers",
+  "vertical": "households-labor",
+  "publisher": "Indeed Hiring Lab",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/hiring-lab/job_postings_tracker",
+  "description": "Daily index (Feb 1 2020 = 100) of job postings on Indeed for the US, Canada, UK, Germany, France, Australia, Ireland, Spain, Italy, Netherlands and the euro area, with breakdowns by occupational sector, US state and metro, UK and German regions, and posted wage growth by country and sector. One row is a date x geography x sector x variable. It is a free real-time read on labour demand that leads official vacancy and employment data.",
+  "data_types": [
+    "job postings index",
+    "labour demand by sector and region",
+    "posted wage growth"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "country code (ISO2)",
+    "US state",
+    "CBSA/metro",
+    "sector display name",
+    "date"
+  ],
+  "update_frequency": "daily series, repository updated weekly",
+  "coverage": {
+    "start": "2020-02-01 (postings); 2019 (wages)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "raw.githubusercontent.com standard limits",
+    "endpoints": [
+      "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/{country}/{file}.csv",
+      "https://raw.githubusercontent.com/hiring-lab/indeed-wage-tracker/main/posted-wage-growth-by-country.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "28 plain csv files in two public GitHub repos, no key. Paths are fixed in the fetcher (the GitHub tree API has a 60 per hour anonymous quota); new countries need a path added."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://github.com/hiring-lab/job_postings_tracker/blob/master/LICENSE",
+    "redistribution": "conditional",
+    "notes": "Attribution to Indeed Hiring Lab required (Creative Commons Attribution 4.0)."
+  },
+  "size": {
+    "records_estimate": 3300000,
+    "bytes_estimate": 151300000,
+    "tokens_estimate": 55000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "GitHub tree API sizes of the 28 postings csv files = 151.1 MB plus 0.18 MB of wage csv. ./ofd test measured 2.73 bytes/token on the 300-row heads, so 151.3 MB / 2.73 = 55 M tokens. The aggregate files contain the same dates as the sector files (aggregate rows are the sector total), so true uniqueness may be slightly lower.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "hiring-lab/job_postings_tracker (official repo)",
+      "url": "https://github.com/hiring-lab/job_postings_tracker",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "File layout and documentation."
+    },
+    {
+      "name": "hiring-lab/indeed-wage-tracker",
+      "url": "https://github.com/hiring-lab/indeed-wage-tracker",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "Posted wage growth files."
+    }
+  ],
+  "prior_art_searched": "GitHub hiring-lab organisation (job_postings_tracker, indeed-wage-tracker, ai-tracker, remote-tracker, pay-transparency).",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows of three files (US aggregate, US by sector, wage growth by country). Full run: all 28 postings csv and 2 wage csv, 151 MB, via raw.githubusercontent.com (overwrite each week for newer data; the full run skips files that exist)."
+  },
+  "edges": [
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "JOLTS job openings and payrolls lag the Indeed postings index."
+    },
+    {
+      "to": "census-btos",
+      "type": "complements",
+      "via": "NAICS sector",
+      "note": "Firm-reported hiring difficulty versus posted demand."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date",
+      "note": "FRED republishes the Indeed index series."
+    },
+    {
+      "to": "dol-eta-ui-data-downloads",
+      "type": "complements",
+      "via": "state, week",
+      "note": "Unemployment claims versus postings."
+    },
+    {
+      "to": "census-lehd-j2j",
+      "type": "complements",
+      "via": "state, NAICS",
+      "note": "Quits and job changes versus postings."
+    },
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "country",
+      "note": "Labour-market statistics for the same economies."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Posted labour demand against administrative employment and wages."
+    },
+    {
+      "to": "census-lehd-qwi",
+      "type": "complements",
+      "via": "state, NAICS",
+      "note": "Hires and earnings dynamics against posted demand."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Indeed Hiring Lab AI, remote work and pay transparency trackers",
+      "url": "https://github.com/hiring-lab",
+      "why": "Further CC BY datasets (ai-tracker, remote-tracker, pay-transparency)."
+    },
+    {
+      "name": "Atlanta Fed Wage Growth Tracker",
+      "url": "https://www.atlantafed.org/chcs/wage-growth-tracker",
+      "why": "Median wage growth by group built from CPS; download links need checking."
+    }
+  ]
+}

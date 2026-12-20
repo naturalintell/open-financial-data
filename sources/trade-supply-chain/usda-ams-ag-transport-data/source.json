@@ -1,0 +1,178 @@
+{
+  "id": "usda-ams-ag-transport-data",
+  "name": "USDA AMS Agricultural Transportation Open Data (barge, rail, truck and ocean freight rates)",
+  "vertical": "trade-supply-chain",
+  "publisher": "USDA Agricultural Marketing Service (Transportation and Marketing Program)",
+  "jurisdiction": "US",
+  "homepage": "https://agtransport.usda.gov/",
+  "description": "A keyless Socrata portal with about 410 dashboard views over roughly 110 underlying tables: Mississippi and Pacific Northwest barge rates, US rail tariff rates and carloads by commodity, quarterly truck and ocean freight rates, Brazil and Ukraine transportation and landed costs for grain and soybeans, fertilizer rail and barge movements, prices and imports, ethanol and DDGS rail carloads, lock-by-lock barge movements and containerized agricultural trade by port. It is the open price history of moving agricultural and bulk commodities, a direct input to grain, fertilizer and railroad equities and to basis in commodity futures.",
+  "data_types": [
+    "time series",
+    "freight rates",
+    "tabular statistics"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "Socrata dataset id",
+    "commodity (STCC)",
+    "river system location",
+    "country / port"
+  ],
+  "update_frequency": "weekly to quarterly depending on dataset",
+  "coverage": {
+    "start": "1990s (barge rates from 2003)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling applies; no key needed for CSV exports",
+    "endpoints": [
+      "https://agtransport.usda.gov/api/views.json?limit=200&page=<n>",
+      "https://agtransport.usda.gov/resource/<id>.csv?$limit=50000&$offset=<m>&$order=:id"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key. About 110 underlying tables, paged through SODA /resource endpoints (about 250 requests for 12.4M rows, 50,000 rows a page, ordered by :id). Chart and map views export blank CSVs, so only table views are fetched. One table (aydk-xbyp) rejects SODA queries and is logged in failed.json."
+  },
+  "license": {
+    "name": "US federal government work (USDA open data)",
+    "url": "https://agtransport.usda.gov/",
+    "redistribution": "yes",
+    "notes": "USDA data are public domain; cite USDA AMS. No separate licence statement on the portal."
+  },
+  "size": {
+    "records_estimate": 12400000,
+    "bytes_estimate": 1700000000,
+    "tokens_estimate": 420000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "stb-public-use-waybill-sample",
+      "census-foreign-trade"
+    ],
+    "method": "SODA count(*) summed over the 110 underlying tables (one table view each) gives 12.42M rows; the largest are Waterborne Agricultural Trade Data 4.2M, Monthly Rail Grain Tariff Rates to the Mexico Border 3.0M, STB Railroad Service Metrics 1.6M. A 118,712-row table measured 143 bytes a row (17 MB), so about 1.7 GB, and ./ofd test measured 4.12 bytes per token, so about 420M tokens. Unique fraction 0.6: rail tariff series derive from the STB waybill sample and the waterborne trade tables overlap Census trade.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata Open Data API (SODA) documentation",
+      "url": "https://dev.socrata.com/docs/endpoints.html",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "views.json catalogue and rows.csv export endpoint pattern."
+    },
+    {
+      "name": "USDA AMS Agricultural Transportation Open Data Platform",
+      "url": "https://agtransport.usda.gov/",
+      "license": "US federal",
+      "used": "yes",
+      "notes": "The portal itself and its Grain Transportation Report data."
+    }
+  ],
+  "prior_art_searched": "GitHub search for agtransport and Socrata bulk downloaders (generic tools only), the portal catalogue and SODA docs.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of table datasets (catalogue order), each paged and capped at about 3 MB. Full run: one table view per underlying table (about 110), paged 50,000 rows at a time via /resource/<id>.csv?$order=:id (header repeated pages are dropped), written atomically to .csv.part then renamed; existing csv skipped on resume; failures and blank exports logged to failed.json."
+  },
+  "edges": [
+    {
+      "to": "stb-public-use-waybill-sample",
+      "type": "derived_from",
+      "via": "STCC commodity / rail rates",
+      "note": "Rail tariff and carload series are built on the waybill sample."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "via": "grain commodity / date",
+      "note": "Supply and demand forecasts that drive transportation demand."
+    },
+    {
+      "to": "usda-fas-psd",
+      "type": "complements",
+      "via": "commodity / country",
+      "note": "Production and export volumes behind the freight."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "via": "commodity / state",
+      "note": "Crop production by state."
+    },
+    {
+      "to": "fhwa-faf5-freight-flows",
+      "type": "complements",
+      "via": "commodity flows",
+      "note": "Tonnage by mode and commodity for the same movements."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "grain futures",
+      "note": "Barge and rail rates feed futures basis."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "via": "commodity / date",
+      "note": "Commodity prices alongside freight costs."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "soybean exports / port",
+      "note": "Brazilian export volumes and the landed-cost series."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "agricultural exports / port",
+      "note": "Containerized agricultural trade by port uses Census trade data."
+    },
+    {
+      "to": "fao-faostat-bulk",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Global crop and fertilizer statistics."
+    },
+    {
+      "to": "bts-freight-border-data",
+      "type": "complements",
+      "via": "port, mode",
+      "note": "BTS border and port indicators."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USDA AMS Grain Transportation Report (weekly PDF)",
+      "url": "https://www.ams.usda.gov/services/transportation-analysis/gtr",
+      "why": "Weekly narrative and tables on rail, barge, ocean and truck conditions."
+    },
+    {
+      "name": "USDA GATS (Global Agricultural Trade System)",
+      "url": "https://apps.fas.usda.gov/gats/default.aspx",
+      "why": "US agricultural trade by HS code; web query tool, registration for downloads."
+    },
+    {
+      "name": "USACE Lock Performance Monitoring System and Waterborne Commerce statistics",
+      "url": "https://ndclibrary.sec.usace.army.mil/",
+      "why": "Lock and port tonnage by commodity; site returned a thin landing page, data endpoints need work."
+    },
+    {
+      "name": "USDA AMS Market News (grain and fertilizer reports)",
+      "url": "https://mymarketnews.ams.usda.gov/",
+      "why": "Daily price reports; API needs a free key."
+    }
+  ]
+}

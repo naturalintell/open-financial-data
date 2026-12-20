@@ -1,0 +1,151 @@
+{
+  "id": "ny-local-assessment-rolls",
+  "name": "New York State property assessment data from local assessment rolls (all counties except NYC)",
+  "vertical": "real-estate",
+  "publisher": "NYS Department of Taxation and Finance, Office of Real Property Tax Services",
+  "jurisdiction": "US-NY",
+  "homepage": "https://data.ny.gov/Government-Finance/Property-Assessment-Data-from-Local-Assessment-Rolls/7vem-aaz7",
+  "description": "One row per taxable parcel per roll year (roll years 2021 to 2025): county, municipality, school district, SWIS code, print key, property class, address, frontage, depth, deed book and page, primary owner name, full market value, assessed value, exemptions and taxing details. 23.6 million rows. The statewide property-tax base and parcel-level value history outside New York City.",
+  "data_types": [
+    "property assessments",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "SWIS code",
+    "Print key (parcel ID)",
+    "County/municipality code",
+    "Property class",
+    "School district code"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2021 (roll years 2021-2025; one stray 2-digit roll year row)",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.ny.gov/resource/7vem-aaz7.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 23.6M rows at 25,000 per page (about 950 requests). The count query takes about 7 s."
+  },
+  "license": {
+    "name": "OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)",
+    "url": "https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52",
+    "redistribution": "yes",
+    "notes": "The OPEN-NY terms (PDF, 6 pages, March 2013) allow free reuse with no attribution, share-alike or pre-approval, only lawful use. Individual datasets state no separate licence. Rows include owner names."
+  },
+  "size": {
+    "records_estimate": 23608243,
+    "bytes_estimate": 9458973073,
+    "tokens_estimate": 4299533215,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from SoQL count(*): assessment-rolls 23,608,243. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 9,458,973,073 bytes; at the measured 2.20 bytes/token that is 4,299,533,215 tokens. Caution: the five roll years list the same ~4.7M parcels, so roughly 60% of the text (address, owner, class, deed) repeats from year to year and only values change; unique_fraction stays 1.0 because the field only measures overlap with other catalogued sources, and no other source holds these rolls.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows. Full run writes about 950 CSV pages of 25,000 rows (about 9.5 GB). The same parcels repeat across roll years, so content is much less unique than the row count implies."
+  },
+  "edges": [
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "Parcel / tax class",
+      "note": "NYC is not in this file; its assessments are published separately."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "via": "Parcel assessed values",
+      "note": "Another US county's assessor data."
+    },
+    {
+      "to": "king-county-assessor-data",
+      "type": "complements",
+      "via": "Parcel assessed values",
+      "note": "Another US county's assessor data."
+    },
+    {
+      "to": "maryland-sdat-real-property-assessments",
+      "type": "complements",
+      "via": "Parcel assessed values",
+      "note": "Another state's statewide parcel assessments."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "reports_on",
+      "via": "State property tax base",
+      "note": "Aggregate property tax revenue these rolls produce."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "State / county",
+      "note": "Price index against assessed values."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "Owner name",
+      "note": "Corporate owners matched by name to the NY business register."
+    },
+    {
+      "to": "connecticut-real-estate-sales",
+      "type": "complements",
+      "via": "Town / parcel address",
+      "note": "Sale prices to set against assessed values (Connecticut)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "New York State property sales (NYS ORPTS sales)",
+      "url": "https://data.ny.gov/",
+      "why": "Statewide recorded sales that would give transactions to pair with these assessments (dataset id to be confirmed)."
+    },
+    {
+      "name": "Florida DOR Name-Address-Legal property tax rolls (NAL, SDF)",
+      "url": "https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx",
+      "why": "Statewide parcel file including sales; large bulk files."
+    },
+    {
+      "name": "Los Angeles County Assessor parcel and roll data",
+      "url": "https://data.lacounty.gov/",
+      "why": "Large assessment dataset, to be checked."
+    }
+  ]
+}

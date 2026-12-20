@@ -1,0 +1,155 @@
+{
+  "id": "nse-india-bhavcopy",
+  "name": "NSE India Daily Equity Bhavcopy (end-of-day prices, 1994-present)",
+  "vertical": "public-markets",
+  "publisher": "National Stock Exchange of India",
+  "jurisdiction": "IN",
+  "homepage": "https://www.nseindia.com/all-reports",
+  "description": "One zipped CSV per trading day listing every security traded on NSE's capital market: open, high, low, close, last, previous close, traded quantity and value, number of trades and ISIN. It is the primary open price history for the Indian equity market (stocks, ETFs, bonds, SME and debt series) back to 1994.",
+  "data_types": [
+    "end-of-day prices",
+    "volume",
+    "reference data"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "NSE symbol",
+    "series",
+    "ISIN"
+  ],
+  "update_frequency": "daily after the close (about 6pm IST)",
+  "coverage": {
+    "start": "1994-11-07",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No published limit, but NSE's edge (Akamai) rejects bursts; fetch.py waits 0.3 s between requests and sends a plain 'open-financial-data/0.1' User-Agent. Non-trading days return 404.",
+    "endpoints": [
+      "https://nsearchives.nseindia.com/content/historical/EQUITIES/{YYYY}/{MON}/cm{DD}{MON}{YYYY}bhav.csv.zip",
+      "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{YYYYMMDD}_F_0000.csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Terms of Use prohibit automated collection and the data policy prohibits redistribution; the daily zips are otherwise static files (about 7,900 requests)."
+  },
+  "license": {
+    "name": "NSE Terms of Use and Data Sharing & Usage Policy (no automated collection, no redistribution)",
+    "url": "https://www.nseindia.in/static/nse-terms-of-use",
+    "redistribution": "no",
+    "notes": "Terms of Use clause 9 bans scraping and automated collection; clause 8 reserves all rights and bans copying or distribution without written permission. The Copyright policy permits personal, non-commercial or educational download only. Market data (explicitly including end-of-day and historical data) may be redistributed only under a Relevant Agreement with NSE Data & Analytics (https://www.nse.in/static/market-data/nse-data-policy)."
+  },
+  "size": {
+    "records_estimate": 10000000,
+    "bytes_estimate": 1150000000,
+    "tokens_estimate": 500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip sizes sampled for 1994-2026 (1998: 23 KB, 2005: 24 KB, 2010: 39 KB, 2020: 70 KB, 2026: 209 KB) x about 250 trading days per year = about 426 MB zipped; unzip ratios 2.5-3.1 = 1.15 GB; about 1,300 rows per day on average x 7,900 days = 10M rows. Measured 2.27-2.34 bytes per token with tokens.estimate_text on four years of files, so 1.15 GB / 2.3 = 0.5B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NSE all reports page (official)",
+      "url": "https://www.nseindia.com/all-reports",
+      "license": "NSE terms",
+      "used": "yes",
+      "notes": "Bhavcopy file naming; both layouts confirmed with live requests."
+    },
+    {
+      "name": "GitHub: BennyThadikaran/NseIndiaApi",
+      "url": "https://github.com/BennyThadikaran/NseIndiaApi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Maintained Python client for NSE bhavcopy and API endpoints; shows the UDiFF cut-over and header handling."
+    },
+    {
+      "name": "GitHub: vsjha18/nsepy and jugaad-data",
+      "url": "https://github.com/jugaad-py/jugaad-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Popular libraries that download the same legacy bhavcopy zips; reimplemented minimally here on the shared HTTP helper."
+    }
+  ],
+  "prior_art_searched": "NSE site, GitHub for bhavcopy downloaders (nsepy, jugaad-data, NseIndiaApi), PyPI.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Blocked on terms, not on technology: the static files were reachable and a fetcher worked technically, but none is shipped. A fetcher would be appropriate only after the publisher gives written consent. Size figures below describe the data if it were permitted; the source is difficulty 5 so it is excluded from the headline.",
+    "declared": "blocked",
+    "blocked_reason": "NSE's Terms of Use (updated 2025-10-29) prohibit any systematic or automated data collection (scraping, data mining, extraction, harvesting) on the website, and NSE's Data Sharing and Usage Policy requires a signed agreement for any redistribution of market data including end-of-day files. Human route: download individual bhavcopy files manually from https://www.nseindia.com/all-reports for personal use, or license history from NSE Data & Analytics."
+  },
+  "edges": [
+    {
+      "to": "bse-india-bhavcopy",
+      "type": "complements",
+      "via": "ISIN",
+      "note": "The other Indian exchange; many securities are dual listed and share ISINs."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "joins_on",
+      "via": "NSE symbol / ISIN",
+      "note": "Corporate announcements and filings for the same listed companies."
+    },
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "note": "Emerging-market and Asia Pacific factor returns include India."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Map to FIGIs."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "Indian market capitalisation and macro indicators."
+    },
+    {
+      "to": "india-nse-listed-securities",
+      "type": "joins_on",
+      "via": "symbol, ISIN",
+      "note": "Audit: shares an identifier with india-nse-listed-securities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NSE F&O, currency and debt bhavcopies",
+      "url": "https://www.nseindia.com/all-reports-derivatives",
+      "why": "Same archive host: futures and options bhavcopies, large and derivatives-slice relevant."
+    },
+    {
+      "name": "NSE security-wise delivery position (MTO) files",
+      "url": "https://nsearchives.nseindia.com/archives/equities/mto/",
+      "why": "Daily delivery quantities per security."
+    },
+    {
+      "name": "NSE index historical data and constituent lists",
+      "url": "https://www.niftyindices.com/reports/historical-data",
+      "why": "Nifty index levels and weights."
+    },
+    {
+      "name": "SEBI orders and circulars",
+      "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=1&smid=0",
+      "why": "Indian securities regulator rules and enforcement orders; regulation and enforcement slices."
+    },
+    {
+      "name": "NSE corporate announcements, results and shareholding patterns",
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements",
+      "why": "JS-rendered issuer disclosure; belongs to the company-filings Asia slice."
+    }
+  ]
+}

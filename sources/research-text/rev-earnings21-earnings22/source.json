@@ -1,0 +1,195 @@
+{
+  "id": "rev-earnings21-earnings22",
+  "name": "Rev Earnings-21 and Earnings-22: human-transcribed earnings calls (158 hours, CC BY-SA)",
+  "vertical": "research-text",
+  "publisher": "Rev.com (revdotcom/speech-datasets on GitHub)",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/revdotcom/speech-datasets",
+  "description": "169 earnings conference calls with verbatim human transcripts, speaker turn labels, token timestamps and entity tags: Earnings-21 (44 US calls from 2020, 39 hours) and Earnings-22 (125 calls from global companies, 119 hours, accented English). Built as ASR benchmarks, but the transcripts are complete, clean call text (prepared remarks plus analyst Q&A) and the audio is included for anyone who wants to build a larger ASR training set.",
+  "data_types": [
+    "text",
+    "earnings-call-transcripts",
+    "audio"
+  ],
+  "formats": [
+    "nlp (pipe-separated tokens)",
+    "json",
+    "csv",
+    "mp3"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "company name",
+    "financial quarter",
+    "file id"
+  ],
+  "update_frequency": "static (last release 202408)",
+  "coverage": {
+    "start": "2020",
+    "end": "2021"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub raw: no key; the fetcher issues about 170 requests and one API call for the tree.",
+    "endpoints": [
+      "https://github.com/revdotcom/speech-datasets",
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings21/transcripts/nlp_references/{file_id}.nlp",
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings22/transcripts/nlp_references/{file_id}.nlp",
+      "https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings22/metadata.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain files on raw.githubusercontent.com. The .nlp-to-running-text conversion is in fetch.py (stdlib). Audio (about 4 GB mp3) is available in the same repo but not fetched."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://github.com/revdotcom/speech-datasets/blob/main/earnings21/LICENSE.md",
+    "redistribution": "conditional",
+    "notes": "LICENSE.md in each directory: transcripts and alignment text files under CC BY-SA 4.0 (attribution, share-alike). Underlying call audio is company-published public material; Rev states the licence covers its transcripts."
+  },
+  "size": {
+    "records_estimate": 169,
+    "bytes_estimate": 7840000,
+    "tokens_estimate": 2000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "hf-earnings-call-transcripts",
+      "hf-defeatbeta-yahoo-finance-data"
+    ],
+    "method": "Measured: fetched all 169 transcripts (./ofd test): 7.84 MB of running text, 1,370,894 words over 158 hours (39 + 119; 8.7k words per hour), 3.92 bytes per token from the harness = about 2.0M tokens (the earlier 1.8M used 1.3 tokens per word, which undercounts this transcript style with disfluencies and numbers). Fully counted, no finance filter needed: every call is an earnings or results call. Overlap: Earnings-21 is 44 US calls from 2020, some of which may also be in the S&P 500 transcript sets from other vendors, so unique_fraction 0.95; Earnings-22 is mostly non-US issuers.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "revdotcom/speech-datasets",
+      "url": "https://github.com/revdotcom/speech-datasets",
+      "license": "CC BY-SA 4.0 (data); repo code Apache-2.0 per Rev",
+      "used": "yes",
+      "notes": "Official release; fetcher reads its .nlp format as documented in the README."
+    },
+    {
+      "name": "Earnings-21: A Practical Benchmark for ASR in the Wild (Del Rio et al., Interspeech 2021)",
+      "url": "https://arxiv.org/abs/2104.11348",
+      "license": "arXiv",
+      "used": "consulted",
+      "notes": "39-hour corpus of earnings calls spanning nine financial sectors, human-transcribed by Rev with entity tags. Shows the route: public call recordings, professional transcription, entity-level metadata."
+    },
+    {
+      "name": "Earnings-22 (Del Rio et al. 2022)",
+      "url": "https://arxiv.org/abs/2203.15591",
+      "license": "arXiv",
+      "used": "consulted",
+      "notes": "125 calls, 119 hours of accented English from global companies, to evaluate ASR."
+    },
+    {
+      "name": "distil-whisper/earnings22 (Hugging Face)",
+      "url": "https://huggingface.co/datasets/distil-whisper/earnings22",
+      "license": "CC BY-SA 4.0 (inherited)",
+      "used": "no",
+      "notes": "Chunked audio and text re-package of Earnings-22; no new transcripts."
+    }
+  ],
+  "prior_art_searched": "GitHub revdotcom, Hugging Face earnings22/earnings21 repackagings, the two Interspeech papers.",
+  "fetch": {
+    "sample_limit": 169,
+    "full_fetch_notes": "The whole set is small, so the sample is the full text set: limit=169 fetches every transcript (37 s, 7.6 MB). Audio (earnings21/media/*.mp3, earnings22/media/*.mp3, about 4 GB) is not downloaded; clone the repo sparsely for it."
+  },
+  "edges": [
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "ticker, quarter",
+      "note": "Same genre; this set adds human-verified transcripts with audio and non-US issuers."
+    },
+    {
+      "to": "kensho-spgispeech",
+      "type": "complements",
+      "via": "earnings call audio",
+      "note": "Both are ASR corpora built from earnings calls; SPGISpeech is 5,000 hours of S&P Global call audio."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Ticker in metadata.csv maps to CIK."
+    },
+    {
+      "to": "sec-8k-item-events",
+      "type": "reports_on",
+      "via": "ticker, financial quarter",
+      "note": "Each call accompanies an earnings 8-K (Item 2.02) release."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Calls discuss the same results as the 10-K and 10-Q."
+    },
+    {
+      "to": "finbert-yang-communication-corpus",
+      "type": "complements",
+      "via": "earnings calls",
+      "note": "The closed FinBERT corpus includes earnings calls; this is an open sample of the genre."
+    },
+    {
+      "to": "bloomberggpt-finpile",
+      "type": "complements",
+      "via": "earnings call genre",
+      "note": "Open counterpart for the call-transcript slice of private finance corpora."
+    },
+    {
+      "to": "hf-defeatbeta-yahoo-finance-data",
+      "type": "complements",
+      "via": "ticker symbol, call date",
+      "note": "Holds earnings call transcripts from another vendor for overlapping US issuers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MAEC: multimodal aligned earnings conference call dataset (3,443 S&P 1500 calls with audio)",
+      "url": "https://github.com/Earnings-Call-Dataset/MAEC-A-Multimodal-Aligned-Earnings-Conference-Call-Dataset-for-Financial-Risk-Prediction",
+      "why": "Audio plus text for earnings calls 2015-2018; licence unclear, check."
+    },
+    {
+      "name": "Qin and Yang 2019 earnings-call audio dataset (575 calls)",
+      "url": "https://github.com/GeminiLn/EarningsCall_Dataset",
+      "why": "Aligned audio and transcripts, research use."
+    },
+    {
+      "name": "Earnings-call audio at scale",
+      "url": "https://www.sec.gov/search-filings",
+      "why": "No open at-scale route: replays sit on company IR sites and Q4/ON24/Notified webcast hosts with per-event terms and short retention. The open transcript route is 8-K exhibits (already in sec-edgar-filings)."
+    },
+    {
+      "name": "Monetary-policy conference video datasets (central-bank press conferences)",
+      "url": "https://github.com/GeminiLn/EarningsCall_Dataset",
+      "why": "Search for MONOPOLY-style central bank video sets was inconclusive; verify before building."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Rev's token-level .nlp transcript files are joined back into running text, one paragraph per speaker turn.",
+    "inputs": [
+      "earnings21/transcripts/nlp_references/*.nlp (44 files)",
+      "earnings22/transcripts/nlp_references/*.nlp (125 files)",
+      "metadata CSVs"
+    ],
+    "steps": [
+      "./ofd fetch rev-earnings21-earnings22 (token + punctuation concatenation, new paragraph on speaker change)",
+      "Optional ASR training build: download the mp3 files from earnings21/media and earnings22/media and pair with the .nlp timestamps"
+    ],
+    "tools": [
+      "Python standard library"
+    ],
+    "compute": "Seconds on a laptop; no GPU."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "canada-elections-political-contributions",
+  "name": "Elections Canada political financing: contributions to candidates, parties and associations",
+  "vertical": "politics-influence",
+  "publisher": "Elections Canada",
+  "jurisdiction": "CA",
+  "homepage": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+  "description": "Open-data CSVs of every reported political contribution in Canada: recipient (candidate, riding, party, electoral district association, leadership or nomination contestant), contributor type, name, city, province, postal code, date and monetary or non-monetary amount, from 1993 for parties and 2000-2004 for candidates, with the main file covering 2004 onward. English headers. The money side of Canadian politics, joinable to lobbying and legislation.",
+  "data_types": [
+    "political contributions",
+    "donor records"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "Recipient ID",
+    "Contributor name and postal code",
+    "Form ID / Financial Report",
+    "Electoral District",
+    "Political Party of Recipient"
+  ],
+  "update_frequency": "continuous as returns are filed and audited",
+  "coverage": {
+    "start": "1993 (party annual returns)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.elections.ca/fin/oda/od_cntrbtn_de_e.zip",
+      "https://www.elections.ca/fin/oda/candidate_2000_2004_contributors_de_e.zip",
+      "https://www.elections.ca/fin/oda/candidate_pre_2000_contributors_e.zip",
+      "https://www.elections.ca/fin/oda/party_annual_2000-2004_contributors_e.zip",
+      "https://www.elections.ca/fin/oda/party_annual_1993-2000_contributors_e.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five direct zip downloads (213 MB for the main file, about 3.8 GB uncompressed). Sampling uses HTTP Range through the zip."
+  },
+  "license": {
+    "name": "Open Government Licence - Canada (as listed on open.canada.ca)",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "redistribution": "conditional",
+    "notes": "The Open Canada catalogue records for 'Contribution to all political entities, as filed' and the 2000-2004 and 1993-1999 party and candidate contribution files declare ca-ogl-lgo (OGL-Canada): attribution required, information provided as-is. The files contain donor names, cities and postal codes of individuals; handle as personal data under privacy law. The audited file od_cntrbtn_audt_e.zip is a reviewed subset of the main table and is skipped."
+  },
+  "size": {
+    "records_estimate": 16000000,
+    "bytes_estimate": 4100000000,
+    "tokens_estimate": 1120000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directory of od_cntrbtn_de_e.zip reports one CSV of 3,840,137,604 bytes (213.8 MB zip); the legacy files add about 250 MB (108 MB party 1993-2000, 15 MB candidates 2000-2004 plus the others, estimated). ./ofd test measured 3.65 bytes/token on a 1 MB head: 4.1 GB / 3.65 = 1.12B tokens. Rows estimated at about 250 bytes each.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Elections Canada Open Data (political financing)",
+      "url": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+      "license": "Elections Canada terms",
+      "used": "yes",
+      "notes": "File names and layout."
+    },
+    {
+      "name": "Open Canada: Political Financing Data Sets",
+      "url": "https://search.open.canada.ca/opendata/?search_text=contributions+elections",
+      "license": "OGL-Canada",
+      "used": "consulted",
+      "notes": "Catalogue entries pointing to the same files."
+    }
+  ],
+  "prior_art_searched": "Elections Canada site, open.canada.ca, GitHub.",
+  "fetch": {
+    "sample_limit": 1024,
+    "full_fetch_notes": "limit=N reads the first N KiB of od_cntrbtn_de_e.zip's CSV via HTTP Range (no full download). Full run downloads 5 zips (about 330 MB compressed). The CSV starts with a UTF-8 BOM; names contain commas inside quotes."
+  },
+  "edges": [
+    {
+      "to": "canada-lobbying-registry",
+      "type": "influences",
+      "via": "organisation or person name",
+      "note": "Donors and lobbyists overlap; contributions sit beside lobbying activity (registry itself is behind a bot challenge)."
+    },
+    {
+      "to": "canada-legisinfo-bills",
+      "type": "influences",
+      "via": "recipient MP, party and riding",
+      "note": "Money behind the parties and MPs who vote on federal bills."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "joins_on",
+      "via": "MP name and electoral district",
+      "note": "Links recipients to MPs, their votes and speeches."
+    },
+    {
+      "to": "canada-federal-corporations",
+      "type": "joins_on",
+      "via": "corporate contributor name",
+      "note": "Corporate donors against the federal corporation registry (no shared id; fuzzy name match)."
+    },
+    {
+      "to": "canada-proactive-disclosure-contracts-grants",
+      "type": "complements",
+      "via": "vendor or contributor name",
+      "note": "Federal contract and grant recipients that also donate."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "contribution record",
+      "note": "US counterpart campaign-finance bulk data."
+    },
+    {
+      "to": "brazil-tse-campaign-finance",
+      "type": "complements",
+      "via": "contribution record",
+      "note": "Brazilian counterpart."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "donor and recipient",
+      "note": "Ideology scores built from US campaign money."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Elections Canada third-party and leadership/nomination returns, expense returns",
+      "url": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+      "why": "Election expenses and third-party spending files on the same page."
+    },
+    {
+      "name": "Elections Canada voting results by poll",
+      "url": "https://www.elections.ca/content.aspx?section=res&dir=rep/off&document=index&lang=e",
+      "why": "Electoral outcomes to join with donations."
+    },
+    {
+      "name": "Provincial political-finance disclosures (Ontario, Quebec DGEQ, BC)",
+      "url": "https://www.elections.on.ca/en/political-financing.html",
+      "why": "Provincial donation records; formats vary."
+    },
+    {
+      "name": "Canada Lobbying Registry open data (blocked by Cloudflare challenge)",
+      "url": "https://open.canada.ca/data/en/dataset/70ef2117-1095-4d77-80eb-b87f2bada2a4",
+      "why": "Owned by canada-lobbying-registry."
+    }
+  ]
+}

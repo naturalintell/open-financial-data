@@ -1,0 +1,167 @@
+{
+  "id": "ecb-money-market-and-monetary-operations",
+  "name": "ECB Money Market: EUR short-term rate, EONIA, MMSR aggregates and open market operations",
+  "vertical": "fixed-income",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/EST",
+  "description": "Five ECB Data Portal flows covering the euro money market: the euro short-term rate (EUR STR) and its compounded indices, EONIA history to 2022, public aggregates from Money Market Statistical Reporting (volumes and rates in unsecured, repo, FX swap and OIS segments), euro-area MFI money market statistics, and open market operation results (MRO, LTRO, TLTRO tenders with allotments and rates). One row is one series observation; this is the euro counterpart of SOFR, repo and Fed facility data.",
+  "data_types": [
+    "time series",
+    "reference rates",
+    "central bank operations"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "SDMX series key",
+    "ISIN of rate/index (EST)",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented hard limit; ECB asks for moderate use",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/EST?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/EON?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/MMSR?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/MMS?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/OMO?format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST; each flow comes back whole in one request (largest is 17 MB)."
+  },
+  "license": {
+    "name": "ECB statistics reuse policy (CC BY 4.0 for most data)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "ECB data may be reused with attribution; the EON series carries a note that EONIA is owned by the European Money Markets Institute / EBF and is shown for historical reference."
+  },
+  "size": {
+    "records_estimate": 83010,
+    "bytes_estimate": 34650000,
+    "tokens_estimate": 12600000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full unfiltered downloads measured directly: EST 8.87 MB, EON 5.20 MB, MMSR 17.13 MB, MMS 2.84 MB, OMO 0.62 MB = 34.65 MB with 83,010 observation rows. ./ofd test measured 2.75 bytes/token on the first 100 KB of each flow: 34.65 MB / 2.75 = 12.6M tokens (verbose per-row metadata columns lower bytes/token).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB terms",
+      "used": "yes",
+      "notes": "Official SDMX REST service; fetcher follows its csvdata format."
+    },
+    {
+      "name": "sdmx1 (khaeru/sdmx)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with an ECB source; not needed for plain CSV."
+    },
+    {
+      "name": "ecbdata",
+      "url": "https://pypi.org/project/ecbdata/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin wrapper over the same API."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for ECB SDMX clients (sdmx1, ecbdata, pandasdmx) and the ECB API docs.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit=N cuts each flow body at about N KB. Full run is five requests totalling about 35 MB; re-run weekly (EST is published each TARGET day, OMO per operation)."
+  },
+  "edges": [
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "date, overnight rate",
+      "note": "SOFR/EFFR and Fed operations versus EUR STR and ECB tenders."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "Short rates anchor the front end of the euro yield curve."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "influences",
+      "via": "decision date",
+      "note": "Policy rate decisions set the corridor around EUR STR."
+    },
+    {
+      "to": "ofr-short-term-funding-monitor",
+      "type": "complements",
+      "via": "date",
+      "note": "US repo and money market monitor."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "German federal securities against euro short rates."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "SDMX flow",
+      "note": "These flows sit in the ECB Data Portal."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "date",
+      "note": "ECB policy rates in the cross-country BIS series."
+    },
+    {
+      "to": "ecb-bond-yields-and-systemic-stress-indicators",
+      "type": "complements",
+      "via": "date",
+      "note": "CISS and IRS long-term yields sit beside the money market rates here; the CISS money-market subindex is built from these rates."
+    },
+    {
+      "to": "ecb-cspp-pepp-corporate-bond-holdings",
+      "type": "complements",
+      "via": "date",
+      "note": "Eurosystem balance-sheet operations: open market tenders here, asset-purchase holdings there."
+    },
+    {
+      "to": "ofr-financial-stress-index",
+      "type": "complements",
+      "via": "date",
+      "note": "Funding-stress gauge for the US versus euro money market rates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB Interest rate statistics (MIR) and Government bond yield statistics (IRS)",
+      "url": "https://data.ecb.europa.eu/data/datasets/IRS",
+      "why": "Euro-area long-term government bond yields (Maastricht convergence criterion) and bank lending rates."
+    },
+    {
+      "name": "ECB Statistical Data Warehouse CISS (Composite Indicator of Systemic Stress)",
+      "url": "https://data.ecb.europa.eu/data/datasets/CISS",
+      "why": "Daily euro-area systemic stress composite across bond, money, equity and FX markets."
+    }
+  ]
+}

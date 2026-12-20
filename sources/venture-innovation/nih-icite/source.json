@@ -1,0 +1,144 @@
+{
+  "id": "nih-icite",
+  "name": "NIH iCite: PubMed article citation metrics and NIH Open Citation Collection",
+  "vertical": "venture-innovation",
+  "publisher": "NIH Office of Portfolio Analysis",
+  "jurisdiction": "US",
+  "homepage": "https://icite.od.nih.gov/",
+  "description": "One row per PubMed article (about 38 million): title, authors, journal, year, citation count, Relative Citation Ratio, NIH percentile, human/animal/molecular classification, clinical-citation flag, and the full list of citing and cited PMIDs. It turns NIH RePORTER grants and ClinicalTrials.gov studies into measurable research impact, and its references let patents and trials be linked to the science that underlies them.",
+  "data_types": [
+    "article metadata",
+    "citation graph",
+    "citation metrics"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "json"
+  ],
+  "identifiers": [
+    "PMID",
+    "DOI",
+    "citing and cited PMID lists"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1946",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "figshare CDN downloads; the live API (icite.od.nih.gov/api/pubs) allows up to 1000 PMIDs per call and asks users to keep the rate modest.",
+    "endpoints": [
+      "https://api.figshare.com/v2/collections/4586573/articles",
+      "https://api.figshare.com/v2/articles/{id}",
+      "https://icite.od.nih.gov/api/pubs?pmids={list}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Monthly snapshot on figshare under CC BY 4.0: two zip files, no key, no pagination. Large (14 GB plus 5 GB) but a single download each."
+  },
+  "license": {
+    "name": "CC BY 4.0 (figshare record); NIH iCite data are US Government work",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribute iCite / NIH Office of Portfolio Analysis. Underlying PubMed titles and author names are NLM data."
+  },
+  "size": {
+    "records_estimate": 38000000,
+    "bytes_estimate": 30882326234,
+    "tokens_estimate": 10600000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "openalex",
+      "semantic-scholar-s2orc"
+    ],
+    "method": "icite_metadata.zip holds one CSV of 30,882,326,234 bytes (zip directory read by Range request, snapshot 2026-11); 2.91 bytes/token measured by ./ofd test on 300 rows (mostly PMID lists) = 10.6B tokens. Citation edges and titles for PubMed articles also exist in OpenAlex and Semantic Scholar, so 0.4 is kept as unique (RCR, NIH percentile, clinical flags, PMID-keyed graph). Re-check: about 47% of the bytes in the sample are PMID lists (references, cited_by) and the rest is biomedical titles, authors and journals, none of it financial content and all of it also in OpenAlex, so it is marked marginal (counts zero in the headline) with unique_fraction 0.1; its value is the PMID-keyed RCR/clinical metrics for linking grants and trials.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NIH iCite API and data documentation",
+      "url": "https://icite.od.nih.gov/api",
+      "license": "public",
+      "used": "yes",
+      "notes": "Snapshot layout and API from the official help pages."
+    },
+    {
+      "name": "NIH figshare iCite collection",
+      "url": "https://nih.figshare.com/collections/iCite_Database_Snapshots_NIH_Open_Citation_Collection_/4586573",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "The fetcher resolves the newest snapshot through the figshare API."
+    }
+  ],
+  "prior_art_searched": "icite.od.nih.gov help, figshare collection, GitHub search 'icite'.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "Full run downloads icite_metadata.zip (14 GB) and open_citation_collection.zip (5 GB) from the newest figshare snapshot; resumable via .part files. Sample mode reads the first rows of the CSV through HTTP Range, no big download."
+  },
+  "edges": [
+    {
+      "to": "nih-reporter",
+      "type": "joins_on",
+      "via": "PMID (RePORTER publication links) / project core number",
+      "note": "Measures the research impact of NIH-funded projects."
+    },
+    {
+      "to": "clinicaltrials-gov",
+      "type": "joins_on",
+      "via": "PMID (trial results publications)",
+      "note": "Citation impact of trial publications."
+    },
+    {
+      "to": "openalex",
+      "type": "complements",
+      "via": "PMID / DOI",
+      "note": "Same scholarly graph from another provider; iCite adds RCR and clinical flags."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "via": "PMID / DOI",
+      "note": "Alternative citation graph and full text."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "reports_on",
+      "via": "non-patent-literature citations (PMID/DOI)",
+      "note": "Patents cite papers; iCite quantifies the cited science."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "complements",
+      "via": "DOI / publication",
+      "note": "Publication output of federally funded research."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NIH Open Citation Collection (COCI-like) on PubMed Central",
+      "url": "https://icite.od.nih.gov/download",
+      "why": "Smaller citation-pairs file; already inside this snapshot."
+    },
+    {
+      "name": "PubMed baseline and update files",
+      "url": "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/",
+      "why": "Abstract text for every article, the text companion to iCite."
+    },
+    {
+      "name": "Reliance on Science (patent-to-paper links)",
+      "url": "https://zenodo.org/records/7335621",
+      "why": "Matches patent citations to scientific papers."
+    }
+  ]
+}

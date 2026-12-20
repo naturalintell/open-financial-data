@@ -1,0 +1,169 @@
+{
+  "id": "alfred",
+  "name": "ALFRED: Archival FRED (every historical vintage of FRED series)",
+  "vertical": "macro",
+  "publisher": "Federal Reserve Bank of St. Louis",
+  "jurisdiction": "Global",
+  "homepage": "https://alfred.stlouisfed.org/",
+  "description": "The archive behind FRED: for each series, every value as it was first published and as later revised, with realtime_start and realtime_end dates giving the period each value was current, from the 1990s (and earlier for some series). One record is a (series, observation date, vintage window, value). It removes look-ahead bias, so it matters for forecasting and for studying how revisions to GDP, payrolls or inflation changed the picture.",
+  "data_types": [
+    "time series",
+    "vintages",
+    "revisions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FRED series id",
+    "vintage date",
+    "release id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1776",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "120 requests/minute per key",
+    "endpoints": [
+      "https://api.stlouisfed.org/fred/series/observations?realtime_start=1776-07-04&realtime_end=9999-12-31",
+      "https://api.stlouisfed.org/fred/series/vintagedates",
+      "https://api.stlouisfed.org/fred/releases",
+      "https://api.stlouisfed.org/fred/release/series"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Same API and key as FRED; two to three requests per series over tens of thousands of series; heavily revised series return many pages of 100,000 rows. Re-check: raised to 3 because the full collection needs one API call per series (about 840,000 series, over 100 hours at the 120 requests/minute cap)."
+  },
+  "license": {
+    "name": "FRED API Terms of Use (attribution; third-party series keep their own copyright)",
+    "url": "https://fred.stlouisfed.org/docs/api/terms_of_use.html",
+    "redistribution": "conditional",
+    "notes": "A later check read the API terms: no explicit grant to cache or redistribute data and no bulk limit beyond 'unreasonable bandwidth'. Series owned by third parties (marked 'Copyright' in the series notes) need the owner's permission beyond personal use. Required notice: 'This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.' Redistribution of the whole corpus is therefore conditional, not cleared."
+  },
+  "size": {
+    "records_estimate": 800000000,
+    "bytes_estimate": 24000000000,
+    "tokens_estimate": 6000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Assumed, not measured (no key): the latest vintage duplicates FRED's observations (about 2.0B tokens); revisions add roughly 2 to 3 further rows per observation for revised series (NIPA, employment, CPI seasonal factors, Z.1) and none for market series. About 6B tokens at about 7.5 tokens per [rs, re, date, value] row; unique_fraction 0.6 removes the part held in FRED.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://fredaccount.stlouisfed.org/apikeys and sign in, or create a free FRED account (name, email, password; confirm the email).",
+      "Click 'Request API Key', enter a short description of the use (for example 'open financial data research') and accept the terms; the 32-character key appears immediately.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line FRED_API_KEY=<your key>.",
+      "Run ./ofd test fred (and ./ofd test alfred). The key is sent only to api.stlouisfed.org as a query parameter."
+    ],
+    "env": [
+      "FRED_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "fredapi get_series_all_releases / get_series_vintage_dates",
+      "url": "https://github.com/mortada/fredapi",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Same realtime_start/realtime_end approach to pull all vintages."
+    },
+    {
+      "name": "ALFRED data download (xlsx/csv per series)",
+      "url": "https://alfred.stlouisfed.org/",
+      "license": "site terms",
+      "used": "consulted",
+      "notes": "Web downloads per series; alfred.stlouisfed.org was unreachable when checked, API route used instead."
+    },
+    {
+      "name": "FRED API v1 realtime documentation",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+      "license": "site terms",
+      "used": "yes",
+      "notes": "Defines the real-time period parameters."
+    }
+  ],
+  "prior_art_searched": "FRED API docs, GitHub fredapi and alfred wrappers, PyPI",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Not live-tested: the API needs a key that only a person can request; logic verified against a mocked API. limit = number of series, starting with release 53 (GDP). Full run: series list by release, then vintagedates and observations per series; start with the most-revised series (GDP, payrolls, CPI, Z.1, industrial production) since most FRED series have a single vintage. Same 120 requests/minute cap shared with FRED. Re-check: fred.stlouisfed.org web pages and fredgraph.csv hang for non-browser clients when checked, so only the keyed API route is usable."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series id",
+      "note": "ALFRED is the vintage history of the FRED series."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "vintages",
+      "note": "Curated academic real-time data set for the same revisions."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "GDP and PCE revisions",
+      "note": "Stores the earlier BEA estimates that flat files overwrite."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "payroll revisions",
+      "note": "Employment Situation revisions are in ALFRED."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "Z.1 revisions",
+      "note": "Earlier vintages of flow-of-funds series."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "via": "forecast vs outcome",
+      "note": "Evaluate CBO projections against first-release data."
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "NIPA vintages",
+      "note": "Revised NIPA series."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "via": "series",
+      "note": "Revised Census indicators."
+    },
+    {
+      "to": "fred-release-calendar",
+      "type": "complements",
+      "via": "release id",
+      "note": "Release dates for vintage dates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ALFRED release dates and release tables",
+      "url": "https://alfred.stlouisfed.org/",
+      "why": "Release calendar with historical dates; supports event studies."
+    },
+    {
+      "name": "Fed Reserve Bank of St. Louis Real-time data page for FRED-MD vintages",
+      "url": "https://www.stlouisfed.org/research/economists/mccracken/fred-databases",
+      "why": "Archived monthly vintages of FRED-MD."
+    }
+  ]
+}

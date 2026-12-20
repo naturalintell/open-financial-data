@@ -1,0 +1,149 @@
+{
+  "name": "SSRN abstract-level metadata via Crossref (DOI prefix 10.2139); SSRN full text blocked",
+  "publisher": "Elsevier (SSRN)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.ssrn.com/",
+  "description": "About 1.5M SSRN papers (DOI 10.2139/ssrn.<id>) as registered with Crossref: title, authors, dates, subjects and, for about half, the abstract. SSRN is the largest preprint server for finance, accounting, law and economics. ssrn.com itself returns HTTP 403 to scripted clients and its terms prohibit bulk download, so only the Crossref metadata route is collected; the PDFs stay blocked.",
+  "data_types": [
+    "working papers",
+    "abstracts",
+    "metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "SSRN abstract id",
+    "DOI (10.2139/ssrn.<id>)",
+    "JEL code",
+    "author id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Crossref public pool, no key. papers.ssrn.com returns HTTP 403 (bot challenge) and is never contacted.",
+    "endpoints": [
+      "https://api.crossref.org/works?filter=prefix:10.2139,from-pub-date:YYYY-MM-DD,until-pub-date:YYYY-MM-DD&rows=1000&cursor=*",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id={id} (blocked, not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Metadata and abstracts: keyless Crossref cursor paging, about 1,525 requests of 1000 (1.52M DOIs), a few hours. Full text is level 5: papers.ssrn.com 403 (verified during a later check), terms prohibit scraping, PDFs need a login and Elsevier permission; not collected."
+  },
+  "license": {
+    "name": "Crossref metadata (CC0 facts); abstracts and papers remain author copyright, SSRN terms prohibit scraping ssrn.com",
+    "url": "https://www.ssrn.com/index.cfm/en/terms-of-use/",
+    "redistribution": "conditional",
+    "notes": "Crossref states its metadata can be reused without restriction (https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/); abstracts were deposited by SSRN and belong to authors, so treat them like crossref-works abstracts. Paper PDFs are author copyright and not collected."
+  },
+  "size": {
+    "records_estimate": 1524337,
+    "bytes_estimate": 2900000000,
+    "tokens_estimate": 270000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "crossref-works",
+      "openalex"
+    ],
+    "method": "Crossref total-results for prefix:10.2139 = 1,524,337 DOIs, of which 756,328 have an abstract. Audit re-sample: 500 random 10.2139 works (select=title,abstract; JATS tags stripped): 739 bytes of title+abstract per work on average (49% carry an abstract; those with one average 1,412 bytes) = about 176 tokens at 4.2 bytes/token. 1.524M x 176 = 0.27B tokens (the earlier 0.69B used 755 tokens per record measured on whole JSON records in crossref-works, which includes metadata wrappers). The abstract-bearing 756k are also in crossref-works (has-abstract filter), hence unique_fraction 0.1.",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "Crossref REST API (official), prefix filter",
+      "url": "https://api.crossref.org/swagger-ui/index.html",
+      "license": "metadata CC0",
+      "used": "yes",
+      "notes": "filter=prefix:10.2139 with from/until-pub-date windows and cursor paging; verified live (1.52M works)."
+    },
+    {
+      "name": "Crossref API prefix 10.2139",
+      "url": "https://api.crossref.org/works?filter=prefix:10.2139",
+      "license": "metadata CC0",
+      "used": "consulted",
+      "notes": "Legitimate route to SSRN titles, authors and sometimes abstracts without scraping SSRN."
+    },
+    {
+      "name": "SSRN scraper scripts on GitHub (search)",
+      "url": "https://github.com/search?q=ssrn+scraper&type=repositories",
+      "license": "various",
+      "used": "no",
+      "notes": "Small scripts that hit papers.ssrn.com; they hit the bot challenge and breach SSRN terms, so deliberately not adapted."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = number of works (one cursor page of up to 1000). Full run walks month windows from now back to 1990 plus a pre-1990 bucket, resumable per window. Only SSRN abstract-level metadata is collected; ssrn.com PDFs are blocked (HTTP 403 and terms) and would need an Elsevier/SSRN data licence."
+  },
+  "edges": [
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI 10.2139",
+      "note": "SSRN registers DOIs with Crossref, giving a legal metadata route."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "SSRN papers are OpenAlex works."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "note": "RePEc indexes many of the same working papers."
+    },
+    {
+      "to": "nber-working-papers",
+      "type": "complements",
+      "note": "Overlapping finance and economics working papers."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "complements",
+      "note": "Quantitative finance preprints appear on both."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "note": "Corporate finance and accounting papers study these filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Law and finance papers on SSRN: Legal Scholarship Network",
+      "url": "https://www.ssrn.com/index.cfm/en/lsn/",
+      "why": "Securities regulation and corporate law scholarship."
+    },
+    {
+      "name": "Harvard Law School Forum on Corporate Governance",
+      "url": "https://corpgov.law.harvard.edu/",
+      "why": "Open-access commentary on SEC rules and governance, crawlable blog."
+    },
+    {
+      "name": "Oxford Business Law Blog",
+      "url": "https://blogs.law.ox.ac.uk/business-law-blog",
+      "why": "Open commentary on financial regulation."
+    },
+    {
+      "name": "VoxEU / CEPR columns",
+      "url": "https://cepr.org/voxeu",
+      "why": "Open economics columns with links to papers."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "ssrn",
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "cms-medicare-physician-provider-service",
+  "name": "CMS Medicare Physician & Other Practitioners by Provider and Service (every clinician x HCPCS code x place of service, 2013-2024)",
+  "vertical": "insurance",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "jurisdiction": "US",
+  "homepage": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service",
+  "description": "Medicare Part B fee-for-service utilisation and payments aggregated per clinician (NPI), HCPCS procedure code and place of service: services, beneficiaries, average submitted charge, Medicare allowed amount, payment and standardised amount, with provider type, credentials, address and RUCA. One of the largest open records of where Medicare money goes, from 2013 to the 2024 data year.",
+  "data_types": [
+    "payment aggregates",
+    "entity identifiers",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "json (API)"
+  ],
+  "identifiers": [
+    "Rendering NPI",
+    "HCPCS code",
+    "ZIP5",
+    "State FIPS",
+    "RUCA"
+  ],
+  "update_frequency": "annual (new data year each December)",
+  "coverage": {
+    "start": "2013",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; bulk CSVs are served from data.cms.gov file storage. The JSON API pages 5,000 rows per call.",
+    "endpoints": [
+      "https://data.cms.gov/data.json (catalogue with every year's CSV URL)",
+      "https://data.cms.gov/data-api/v1/dataset/{dataset-id}/data?size=5000&offset=0",
+      "https://data.cms.gov/data-api/v1/dataset/{dataset-id}/data/stats"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Twelve keyless CSVs of about 3 GB each. URLs are discovered from the CMS catalogue because the file path contains a rotating folder."
+  },
+  "license": {
+    "name": "CMS Open Data (public use files)",
+    "url": "https://data.cms.gov/about/terms",
+    "redistribution": "yes",
+    "notes": "Federal data, public use file. HCPCS descriptions may embed AMA CPT descriptors; CMS publishes the file regardless, check the CPT licence before redistributing description text."
+  },
+  "size": {
+    "records_estimate": 111902450,
+    "bytes_estimate": 36704003866,
+    "tokens_estimate": 11840001247,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD content lengths of the 12 yearly CSVs (2013-2024) sum to 36,704,003,866 bytes; ./ofd test measured 3.10 bytes/token and about 328 bytes/row on the first 2 MB of the 2024 file; 36.7 GB / 3.1 = 11.8B tokens, about 112M rows (the API reports 9.78M rows for 2024).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CMS Data API documentation",
+      "url": "https://data.cms.gov/api-docs",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Confirmed /data, /data/stats paging and the data.json catalogue that lists per-year CSV URLs."
+    }
+  ],
+  "prior_art_searched": "CMS developer docs and GitHub; the catalogue-driven bulk download is simpler than any community client.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit is MB of the newest year's CSV. Full run is 36.7 GB over 12 files, resumable. data.json is about 18 MB and is cached under .cache/ for a day."
+  },
+  "edges": [
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "Rendering NPI",
+      "note": "Industry payments to the same physicians."
+    },
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Same clinician population: Part B billing vs Part D prescribing."
+    },
+    {
+      "to": "cms-hospital-provider-cost-reports",
+      "type": "complements",
+      "via": "State / ZIP",
+      "note": "Hospital-side costs and revenue for the facilities where these services are delivered."
+    },
+    {
+      "to": "cms-medical-loss-ratio",
+      "type": "complements",
+      "via": "Medicare vs commercial",
+      "note": "Insurer-side premium and claims view of the same health spending."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "State FIPS / ZIP",
+      "note": "Population and insurance coverage context for utilisation."
+    },
+    {
+      "to": "ssa-trustees-reports",
+      "type": "reports_on",
+      "via": "Medicare Part B outlays",
+      "note": "Trustees project the programme spending these payments realise."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "Programme",
+      "note": "Medicare is also visible as federal outlays in USAspending assistance."
+    },
+    {
+      "to": "hhs-oig-leie-exclusions",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Excluded providers billing Medicare."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Medicare Physician & Other Practitioners by Provider (provider-level summary)",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider",
+      "why": "Same publisher, one row per NPI per year with totals and risk scores; smaller companion."
+    },
+    {
+      "name": "Medicare Inpatient and Outpatient Hospitals by Provider and Service",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider-and-service",
+      "why": "Facility DRG and APC payments; the hospital counterpart of this file."
+    },
+    {
+      "name": "Medicare DMEPOS by Referring Provider and Service / by Supplier",
+      "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-durable-medical-equipment-devices-supplies",
+      "why": "Equipment and supply payments, with supplier identifiers."
+    },
+    {
+      "name": "CMS Provider Data Catalog (hospital, nursing home, physician compare)",
+      "url": "https://data.cms.gov/provider-data/",
+      "why": "Facility quality and ownership tables that join on CCN and NPI."
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "statistics-netherlands-cbs",
+  "name": "Statistics Netherlands (CBS) Open Data OData API",
+  "vertical": "macro",
+  "publisher": "Centraal Bureau voor de Statistiek (Statistics Netherlands)",
+  "jurisdiction": "NL",
+  "homepage": "https://opendata.cbs.nl",
+  "description": "CBS's OData v3 service exposes about 6,000 tables (4,900 Dutch, 1,080 English translations): national accounts, CPI and house prices, labour, business statistics, trade, income and wealth, energy, population, and municipality- and neighbourhood-level regional data. The catalogue states RecordCount and ColumnCount, so the total is known: 3.8 billion rows in the Dutch tables. One record is one row of a table with coded dimensions. It is the largest keyless national statistical API in Europe by row count.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "regional statistics",
+    "business statistics",
+    "household finance"
+  ],
+  "formats": [
+    "json",
+    "atom-xml"
+  ],
+  "identifiers": [
+    "CBS table identifier (e.g. 83131NED)",
+    "Perioden (period codes)",
+    "Regio codes (municipality GM, neighbourhood BU/WK)",
+    "SBI 2008 industry codes",
+    "CBS dimension keys"
+  ],
+  "update_frequency": "daily to annual per table",
+  "coverage": {
+    "start": "1900s (table dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; OData v3 pages are 10,000 rows. CBS asks for friendly use; the shared client spaces calls at 0.2 s (about 380,000 page requests for a full run).",
+    "endpoints": [
+      "https://opendata.cbs.nl/ODataCatalog/Tables?$format=json",
+      "https://datasets.cbs.nl/CSV/CBS/nl/{id}",
+      "https://opendata.cbs.nl/ODataFeed/odata/{id}/TypedDataSet (fallback)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Lowered on re-check from 3: datasets.cbs.nl/CSV/CBS/nl/{id} serves one zip per table (Observations.csv long format plus code lists), so the full run is about 4,900 requests, not 380,000 OData pages. 4,908 of 4,933 Dutch tables have a zip (measured by HEAD: 64.3 GB zipped, largest 6.5 GB); 25 tables (211 M records) return 404 and fall back to the OData v3 page crawl. Dutch labels."
+  },
+  "license": {
+    "name": "CC BY 4.0 (CBS open data)",
+    "url": "https://www.cbs.nl/en-gb/about-us/website/copyright",
+    "redistribution": "yes",
+    "notes": "CBS publishes open data under CC BY 4.0 with source acknowledgement. The copyright page was not fetched in testing; confirm before redistribution."
+  },
+  "size": {
+    "records_estimate": 3821008978,
+    "bytes_estimate": 853000000000,
+    "tokens_estimate": 276000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later census: HEAD on all 4,933 Dutch table zips = 4,908 resolve, 64.3 GB zipped. Uncompressed size from remote zip directories of the 60 largest (41.9 GB zipped, ratio 14.0x) and 100 random others (ratio 9.3x on the remaining 22.4 GB) = about 792 GB of CSV; at 2.2 bytes/token measured on Observations.csv samples = 360 B tokens. The 25 tables without a zip (211.5 M catalogue records x ~290 B JSON = 61 GB at 3.4 bytes/token = 17 B tokens) are crawled via OData. Total 377 B. Observations.csv is long format (one row per measure value, with a sequential Id column), so information per token is low. AUDIT: Observations.csv rows are 'Id;Measure;<dims>;Perioden;Value;StringValue;ValueAttribute' where Id is a sequential counter, StringValue is empty and ValueAttribute is the literal 'None' on every sampled row (84106NED 22,000 rows, 83693NED 3,900 rows). Dropping those three columns leaves 68-75% of tokens (cf estimator), so the 360 B zip share is cut to 0.72 x 360 = 259 B; plus 17 B for the OData fallback tables = 276 B. Stays tabular; most of the bulk is neighbourhood/municipality regional tables, hence supporting.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cbsodata (J535D165)",
+      "url": "https://github.com/J535D165/cbsodata",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Maintained Python client for the same OData endpoints; confirmed paging and Dimension tables."
+    },
+    {
+      "name": "CBS Open Data documentation (official)",
+      "url": "https://www.cbs.nl/en-gb/our-services/open-data",
+      "license": "CBS terms",
+      "used": "yes",
+      "notes": "Endpoint patterns and catalogue."
+    },
+    {
+      "name": "DBnomics",
+      "url": "https://db.nomics.world",
+      "license": "per provider",
+      "used": "no",
+      "notes": "Does not include CBS."
+    },
+    {
+      "name": "CBS bulk CSV route datasets.cbs.nl/CSV/CBS/nl/{id} (as used by the official open-data portal)",
+      "url": "https://datasets.cbs.nl/CSV/CBS/nl/83131NED",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Found by a later check; one zip per table"
+    }
+  ],
+  "prior_art_searched": "CBS open data pages and GitHub (J535D165/cbsodata, ropensci cbsodataR not found)",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts tables (<=25,000 records, headline macro tables first). Full run: 4,933 Dutch tables, about 4,900 zip downloads (64.3 GB zipped, ~790 GB unzipped), resumable; 25 tables without a zip fall back to OData paging (10,000 rows per page). CBS_LANGUAGE=all adds the English twins (duplicate rows). No separate cbs-netherlands-statline source exists; this one is the only CBS node."
+  },
+  "edges": [
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "note": "Eurostat harmonised Dutch rows.",
+      "via": "NL"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD harmonised Dutch rows.",
+      "via": "NL"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF Netherlands series.",
+      "via": "NL"
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "note": "Dutch public procurement vs government statistics.",
+      "via": "NL"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Lobbying registry context."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "note": "Dutch business register data vs CBS business statistics.",
+      "via": "KvK"
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "Euro area aggregates vs Dutch national data.",
+      "via": "NL"
+    },
+    {
+      "to": "destatis-genesis",
+      "type": "complements",
+      "via": "NUTS",
+      "note": "German national statistics"
+    },
+    {
+      "to": "statbank-denmark",
+      "type": "complements",
+      "via": "country",
+      "note": "Nordic/neighbouring national statistical database."
+    },
+    {
+      "to": "scb-sweden-statistical-database",
+      "type": "complements",
+      "via": "country",
+      "note": "Another national statistical office database."
+    },
+    {
+      "to": "statfin-finland",
+      "type": "complements",
+      "via": "country",
+      "note": "Another national statistical office database."
+    }
+  ],
+  "leads": [
+    {
+      "name": "De Nederlandsche Bank statistics",
+      "url": "https://www.dnb.nl/en/statistics/",
+      "why": "Dutch banking, pension fund and insurer statistics."
+    },
+    {
+      "name": "Dutch Kadaster and BAG open data",
+      "url": "https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag",
+      "why": "Property register, joins to housing statistics."
+    },
+    {
+      "name": "Statistics Norway PxWeb API (data.ssb.no)",
+      "url": "https://data.ssb.no/api/v0/en/table/",
+      "why": "Keyless, tested live; ~23 subject areas of Norwegian statistics via PxWeb."
+    },
+    {
+      "name": "Statistics Denmark StatBank API",
+      "url": "https://api.statbank.dk/v1",
+      "why": "Keyless Danish statistics."
+    },
+    {
+      "name": "Statistics Finland PxWeb",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/en",
+      "why": "Keyless Finnish statistics (PxWeb standard)."
+    },
+    {
+      "name": "INSEE BDM and Sirene APIs",
+      "url": "https://api.insee.fr",
+      "why": "French macro series and company register; API credentials required ."
+    },
+    {
+      "name": "Swiss National Bank data portal",
+      "url": "https://data.snb.ch",
+      "why": "Keyless CSV cubes (tested: data.snb.ch/api/cube/{id}/data/csv/en)."
+    },
+    {
+      "name": "Bundesbank time-series SDMX API",
+      "url": "https://api.statistiken.bundesbank.de/rest/data/BBEX3",
+      "why": "94 dataflows, keyless with Accept: text/csv; per-row metadata makes flows very large."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "oecd-tiva-icio",
+  "name": "OECD trade in value added, bilateral trade by industry and product, FDI and services trade restrictiveness",
+  "vertical": "trade-supply-chain",
+  "publisher": "OECD (Directorate for Science, Technology and Innovation; Statistics and Data Directorate; Trade and Agriculture; Financial and Enterprise Affairs)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.oecd.org/en/data/datasets/trade-in-value-added.html",
+  "description": "OECD SDMX datasets on how trade and investment connect economies: Trade in Value Added indicators (TiVA, from the Inter-Country Input-Output tables: domestic value added in gross exports, foreign content, backward and forward participation, by country, partner and industry, 1995-2022), Balanced International Merchandise Trade by Industry and Product (BIMTS, HS2017 at 4 and 6 digits by partner, with industry attribution), FDI flows, positions and income by counterpart, the Services Trade Restrictiveness Index and policy detail, and export restrictions on critical raw materials. It is the main open source on global value chains, which is how supply chains map to value.",
+  "data_types": [
+    "input-output / value chains",
+    "trade flows",
+    "investment flows",
+    "policy indices",
+    "time series"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ISO3 country (REF_AREA, COUNTERPART_AREA)",
+    "ISIC Rev.4 industry",
+    "HS2017 4/6-digit",
+    "CPA product"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1995",
+    "end": "2023"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "OECD documents ~60 data downloads per hour per IP; HTTP 429 follows bursts. The fetcher pauses 30 s between files and waits 5 minutes on 429.",
+    "endpoints": [
+      "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/all",
+      "https://sdmx.oecd.org/sti-public/rest/data/OECD.SDD.TPS,DSD_BIMTS@DF_BIMTS_HS2017_4D,1.0/all?startPeriod=2020&endPeriod=2020",
+      "https://sdmx.oecd.org/public/rest/data/OECD.DAF.INV,DSD_FDI@DF_FDI_FLOW_CTRY,1.0/all",
+      "https://sdmx.oecd.org/public/rest/data/OECD.TAD.TPD,DSD_STRI@DF_STRI_MAIN,1.0/all"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX CSV, but the ~60 downloads/hour limit and multi-GB responses (BIMTS 6-digit alone is ~1.5 GB per year) stretch a full run over many hours; the raw ICIO matrix zips on oecd.org return 403 to scripts."
+  },
+  "license": {
+    "name": "OECD Terms and Conditions (CC BY 4.0 for most datasets)",
+    "url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "redistribution": "conditional",
+    "notes": "OECD data are published under CC BY 4.0 unless a dataset says otherwise; attribute OECD and keep the dataset citation."
+  },
+  "size": {
+    "records_estimate": 450000000,
+    "bytes_estimate": 43000000000,
+    "tokens_estimate": 21000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "un-comtrade",
+      "cepii-baci",
+      "imf-data"
+    ],
+    "method": "Measured (full download or Content-Length): TiVA MAINLV 3.57 GB, BIMTS 6-digit 2020 about 1.5 GB (12M rows), FDI_FLOW_CTRY 126 MB, STRI_MAIN 0.59 MB. Extrapolated, not measured: the other four TiVA indicators at ~2 GB each (~8 GB), BIMTS 6-digit 2007-2023 at ~25 GB, BIMTS 4-digit ~5 GB, other FDI and STRI ~0.5 GB: total ~43 GB. Tokens at 2.06 bytes/token measured on the sample. BIMTS and part of FDI repackage Comtrade and IMF data, so half is treated as overlapping. BIMTS 4-digit is an aggregation of 6-digit and the TiVA shares are derived from levels, so unique_fraction was lowered from 0.5 to 0.4. All 13 dataflow ids were checked against the live SDMX dataflow endpoint during a later check.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OECD Data Explorer API documentation",
+      "url": "https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf",
+      "license": "OECD terms",
+      "used": "yes",
+      "notes": "Dataflow ids, host split (public vs sti-public), CSV Accept header, rate limit."
+    },
+    {
+      "name": "pandasdmx",
+      "url": "https://github.com/dr-leo/pandaSDMX",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Generic SDMX client; loads whole responses in memory, unsuitable for multi-GB flows."
+    },
+    {
+      "name": "oecd-api / pyoecd style wrappers",
+      "url": "https://github.com/search?q=sdmx.oecd.org+rest&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small wrappers over the same URLs."
+    }
+  ],
+  "prior_art_searched": "OECD API documentation, OECD Data Explorer 'developer API' panel, GitHub code search for sdmx.oecd.org, PyPI pandasdmx/sdmx1",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = rows per dataflow (partial download via max_bytes cut at a line); sample touches 5 dataflows with 15 s gaps. Full run downloads 13 dataflow files (BIMTS one file per year 2007-2023 for both 4 and 6 digits), 30 s apart, waiting 5 minutes on HTTP 429 and skipping 404 flows; expect many hours. Flow ids for BIMTS 6D, STRI policy, FDI positions/income and export restrictions were taken from the OECD catalogue but only the five sampled flows were fetched in testing; a missing flow is skipped."
+  },
+  "edges": [
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "ISO3, HS6",
+      "note": "Reconciled bilateral trade used alongside value-added decomposition."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS6",
+      "note": "BIMTS rebalances Comtrade reports; ICIO tables are built from national input-output tables plus bilateral trade, not derived from Comtrade alone."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "WTO-OECD TiVA joint initiative; BATIS services trade."
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "ISO3"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "IMF FDI (CDIS) and balance of payments."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Same SDMX platform."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS2017"
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "US",
+      "note": "BEA input-output accounts feed ICIO for the US."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "country",
+      "note": "Physical shipping activity vs value-added trade."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD Inter-Country Input-Output (ICIO) tables, 2023 edition (zip of csv matrices)",
+      "url": "https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html",
+      "why": "Raw 3,000x3,000 country-industry matrices, 1995-2020; zips on oecd.org return 403 to scripts, so a person must download them in a browser."
+    },
+    {
+      "name": "OECD Services Trade Restrictiveness regulatory database",
+      "url": "https://sim.oecd.org/",
+      "why": "Underlying measure-by-measure regulations with legal texts for 50 countries."
+    },
+    {
+      "name": "OECD FDI Regulatory Restrictiveness Index",
+      "url": "https://data-explorer.oecd.org/?lc=en&df[ds]=dsDisplay.Filter&df[id]=DSD_FDIREG",
+      "why": "FDI policy index by country and sector; same API."
+    },
+    {
+      "name": "OECD Inventory of export restrictions on industrial raw materials",
+      "url": "https://qdd.oecd.org/subject.aspx?Subject=ExportRestrictions",
+      "why": "Measure-level export taxes, quotas and bans on raw materials since 2009."
+    },
+    {
+      "name": "Asian Development Bank Multiregional Input-Output Tables (MRIO)",
+      "url": "https://mrio.adbx.online/",
+      "why": "Alternative global IO tables, annual."
+    },
+    {
+      "name": "Eora26 / Exiobase / WIOD global MRIO databases",
+      "url": "https://worldmrio.com/",
+      "why": "Open or registration-gated global input-output tables for supply chain analysis."
+    },
+    {
+      "name": "UNCTAD-Eora Global Value Chain Database",
+      "url": "https://worldmrio.com/unctadgvc/",
+      "why": "GVC participation indicators."
+    }
+  ]
+}

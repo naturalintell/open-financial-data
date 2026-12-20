@@ -1,0 +1,128 @@
+{
+  "id": "cftc-fcm-financial-data",
+  "name": "CFTC Financial Data for Futures Commission Merchants (monthly workbooks)",
+  "vertical": "derivatives-commodities",
+  "publisher": "U.S. Commodity Futures Trading Commission (CFTC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.cftc.gov/MarketReports/financialfcmdata/index.htm",
+  "description": "Monthly Excel workbooks of financial data reported by every registered FCM: segregated customer funds, secured amounts, net capital and excess, total assets and liabilities, customer counts and concentration of positions. One workbook is one month; each lists all FCMs by name.",
+  "data_types": [
+    "broker financials",
+    "customer funds",
+    "net capital"
+  ],
+  "formats": [
+    "xlsx",
+    "xls"
+  ],
+  "identifiers": [
+    "FCM name",
+    "month"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2003",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.cftc.gov/MarketReports/financialfcmdata/index.htm",
+      "https://www.cftc.gov/MarketReports/financialfcmdata/HistoricalFCMReports/index.htm"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Links scraped from two HTML pages; direct file downloads of 20-100 KB each. cftc.gov rate-limits bursts (429), so the throttle matters, but 296 files is small."
+  },
+  "license": {
+    "name": "US government work, public domain",
+    "url": "https://www.cftc.gov/webpolicy/index.htm",
+    "redistribution": "yes",
+    "notes": "CFTC publications are public."
+  },
+  "size": {
+    "records_estimate": 20000,
+    "bytes_estimate": 6100000,
+    "tokens_estimate": 1800000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "296 distinct workbook links on the two pages (130 current + 166 historical); summed Content-Length = 6.1 MB (re-check 2026-12-11; the earlier 25 MB was an overestimate). Parsing the sample xlsx shows cell text is roughly 0.9x of workbook bytes (the 2026 files hold about 65 FCM rows each, 296 x 65 = about 19,000 records); 6.1 MB x 0.9 / 2.9 bytes/token (csv rate) = about 1.9M tokens, shown as 1.8M because old .xls files are binary.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub and PyPI for CFTC FCM data scrapers; CFTC page.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N newest N workbooks. Full run about 296 files, 6 MB, a few minutes. cftc.gov sits behind Cloudflare and answers HTTP 429 to bursts, so keep the default per-host throttle and rerun if a 429 appears (finished files are skipped)."
+  },
+  "edges": [
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "FCM customer funds back the positions reported in COT.",
+      "via": "clearing member"
+    },
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "Swap dealer and FCM activity."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "note": "FCMs clear at CME and the data reports their funds.",
+      "via": "clearing member"
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Enforcement against FCMs.",
+      "via": "FCM name"
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "note": "Dual-registered FCM broker-dealers.",
+      "via": "firm name / CRD"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Net capital and segregation rules the data reports against.",
+      "via": "17 CFR 1.17"
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "complements",
+      "via": "FCM / registrant name",
+      "note": "No-action and exemptive relief addressed to the same registrants."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFTC Cleared Margin reports",
+      "url": "https://www.cftc.gov/MarketReports/ClearedMargin",
+      "why": "Page returned 404; look for the current location."
+    },
+    {
+      "name": "CFTC Bank Participation Reports",
+      "url": "https://www.cftc.gov/MarketReports/BankParticipationReports/index.htm",
+      "why": "Bank positions in futures."
+    },
+    {
+      "name": "NFA FCM financial data",
+      "url": "https://www.nfa.futures.org/",
+      "why": "Self-regulator financial filings."
+    }
+  ]
+}

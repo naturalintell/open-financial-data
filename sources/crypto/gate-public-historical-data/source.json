@@ -1,0 +1,173 @@
+{
+  "id": "gate-public-historical-data",
+  "name": "Gate.io public historical data (spot deals, perpetual trades, candles, mark prices, funding, order books)",
+  "vertical": "crypto",
+  "publisher": "Gate.io",
+  "jurisdiction": "Global",
+  "homepage": "https://www.gate.com/developer/historical_quotes",
+  "description": "Gate.io's open data bucket (download.gatedata.org) holds gzipped CSV files with every spot trade per pair per month since 2018, USDT-margined perpetual trades since 2020, 1-minute candles, mark prices, funding applications and hourly order-book snapshots. Files are headerless CSV. It adds a large offshore altcoin venue to the cross-exchange trade tapes.",
+  "data_types": [
+    "tick trades",
+    "1-minute candlesticks",
+    "mark prices",
+    "funding rates",
+    "order book snapshots",
+    "derivatives",
+    "structured"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "Gate currency pair / contract (BTC_USDT)",
+    "trade id",
+    "unix timestamp"
+  ],
+  "update_frequency": "monthly (hourly order-book files)",
+  "coverage": {
+    "start": "2018-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static S3-style host. Bucket-root listing is a static stub that ignores prefix and marker, so file names must be built from pair and contract names (Gate public API, 200 requests per 10 s per IP)",
+    "endpoints": [
+      "https://download.gatedata.org/spot/deals/{YYYYMM}/{PAIR}-{YYYYMM}.csv.gz",
+      "https://download.gatedata.org/futures_usdt/trades/{YYYYMM}/{CONTRACT}-{YYYYMM}.csv.gz",
+      "https://download.gatedata.org/{spot|futures_usdt}/orderbooks/{YYYYMM}/{NAME}-{YYYYMMDDHH}.csv.gz",
+      "https://download.gatedata.org/futures_usdt/{candlesticks_1m|mark_prices|funding_applies}/{YYYYMM}/{CONTRACT}-{YYYYMM}.csv.gz",
+      "https://api.gateio.ws/api/v4/spot/currency_pairs",
+      "https://api.gateio.ws/api/v4/futures/usdt/contracts"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No key and plain GETs, but the bucket cannot be listed: the full run probes about 2,100 pairs x 100 months and 1,000 contracts x 80 months x 4 file types, most of which return 404, so request count is in the hundreds of thousands. Files have no header row. Rated 3 because the unlistable bucket forces hundreds of thousands of probe and download requests."
+  },
+  "license": {
+    "name": "No data licence stated; Gate terms of service apply",
+    "url": "https://www.gate.com/developer/historical_quotes",
+    "redistribution": "unknown",
+    "notes": "The developer page (behind a bot wall for scripted clients) offers the files for free download without stating licence or redistribution terms. Treat as unknown."
+  },
+  "size": {
+    "records_estimate": 20000000000,
+    "bytes_estimate": 1200000000000,
+    "tokens_estimate": 500000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD requests on the actual files: top-20 pairs by volume plus a 60-pair random sample of the rest, scaled by pair count, for 2023-01, 2024-01 and 2025-01 give spot deals of 1.1, 2.0 and 7.2 GB gzipped per month and futures trades 0.8, 1.5 and 1.7 GB (current tickers only, so delisted pairs are missed). Assumed about 1.5 GB per month for 100 spot months and 80 futures months, plus 10 percent for mark prices and candles: about 280 GB gzipped. Measured gunzip expansion 4.3x on deals and trades: 1.2 TB. Harness measured 2.37 bytes per token: 1.2e12 / 2.37 = 5e11. Order books (BTC_USDT is 2.8-4 MB gz per hourly file, 7x expansion) excluded.",
+    "confidence": "low",
+    "notes": "Order-book files add a multiple of the trade volume if collected; they are snapshot and update streams and are not counted here."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": [
+      "GATE_ORDERBOOKS (optional, 1 to enable hourly order books; iteration left to the collection run)"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "aoki-h-jp/gateio-bulk-downloader",
+      "url": "https://github.com/aoki-h-jp/gateio-bulk-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloader for the same host (USDT perpetual klines); confirmed host and layout."
+    },
+    {
+      "name": "Gate developer page: Historical Quotation Data",
+      "url": "https://www.gate.com/developer/historical_quotes",
+      "license": "n/a (official documentation)",
+      "used": "consulted",
+      "notes": "Official URL pattern with build_url and batch_download examples; page blocks scripted fetching, patterns re-verified by direct HEAD and GET requests."
+    }
+  ],
+  "prior_art_searched": "GitHub, Gate developer docs and announcements",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of months from 2024-01 sampled for BTC_USDT: spot deals, futures trades and one hour of both order books (each cut to the first 3 MB, with a .head.csv), plus candles, mark prices and funding for 2024-01. Full run builds names from the Gate public API pair and contract lists over all months (2018-01 spot, 2020-01 futures) and skips 404s; it is resumable. Order-book iteration (days x hours x pairs) is not implemented and raises if GATE_ORDERBOOKS=1. Columns by position: deals timestamp,trade_id,price,amount,side; futures trades timestamp,id,price,size; candles timestamp,volume,close,high,low,open; orderbooks timestamp,id,action,price,size,level_id,side."
+  },
+  "edges": [
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "via": "pair symbol, timestamp",
+      "note": "Largest venue tape; Gate lists many altcoins Binance does not."
+    },
+    {
+      "to": "okx-public-historical-data",
+      "type": "complements",
+      "via": "pair symbol, timestamp",
+      "note": "Another large offshore venue tape."
+    },
+    {
+      "to": "bybit-public-data",
+      "type": "complements",
+      "via": "contract symbol, timestamp",
+      "note": "Competing perpetual-futures tape."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "reports_on",
+      "via": "coin id / symbol",
+      "note": "Gate exchange listing data and coin metadata."
+    },
+    {
+      "to": "coinmetrics-community-data",
+      "type": "complements",
+      "via": "asset ticker, date",
+      "note": "Network metrics next to altcoin prices."
+    },
+    {
+      "to": "defillama-api",
+      "type": "complements",
+      "via": "token symbol, date",
+      "note": "Token prices of DeFi and long-tail assets traded mainly on Gate."
+    },
+    {
+      "to": "ethereum-blockchain",
+      "type": "complements",
+      "via": "token contract / symbol",
+      "note": "On-chain activity for ERC-20 tokens traded on Gate."
+    },
+    {
+      "to": "tardis-dev-free-first-day-datasets",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Tardis records Gate feeds as well but its licence blocks corpus use."
+    },
+    {
+      "to": "kraken-public-trades-api",
+      "type": "complements",
+      "via": "pair symbol, timestamp",
+      "note": "Cross-venue tape for the same pairs."
+    },
+    {
+      "to": "coinbase-exchange-public-trades-api",
+      "type": "complements",
+      "via": "pair symbol, timestamp",
+      "note": "Cross-venue tape for the same pairs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Gate.io API v4 public market endpoints",
+      "url": "https://www.gate.com/docs/developers/apiv4/",
+      "why": "Keyless candles, tickers, contract stats and insurance-fund history for recent windows."
+    },
+    {
+      "name": "Gate.io Proof of Reserves",
+      "url": "https://www.gate.com/proof-of-reserves",
+      "why": "Reserve attestations, a balance-sheet complement."
+    },
+    {
+      "name": "gateio-public-data delivery_usdt and futures_btc prefixes",
+      "url": "https://download.gatedata.org/delivery_usdt/orderbooks/202305/BTC_USDT_20230512-2023050508.csv.gz",
+      "why": "Delivery-futures order books exist under a different file-name pattern and could not be listed."
+    }
+  ]
+}

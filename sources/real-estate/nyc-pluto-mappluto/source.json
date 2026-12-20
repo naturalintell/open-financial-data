@@ -1,0 +1,149 @@
+{
+  "id": "nyc-pluto-mappluto",
+  "name": "NYC PLUTO (Primary Land Use Tax Lot Output)",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of City Planning via NYC Open Data",
+  "jurisdiction": "US",
+  "homepage": "https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page",
+  "description": "One row per NYC tax lot (about 858,000) with 108 attributes: land use, zoning district, building class, lot and building area, number of floors and units, year built, assessed values, owner name, FAR and many geographic codes. It is the standard attribute table for any parcel-level New York real estate analysis.",
+  "data_types": [
+    "property characteristics",
+    "zoning",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BBL",
+    "BIN",
+    "community district",
+    "census tract",
+    "zoning district"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/64uk-42ks.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless Socrata dataset of 858,312 rows (18 requests). Shapefile/GDB versions exist for geometry."
+  },
+  "license": {
+    "name": "NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)",
+    "url": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/",
+    "redistribution": "yes",
+    "notes": "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data'; the portal terms disclaim all warranties and bind the user to NYC.gov terms. NYC DCP data under NYC Open Data terms; MapPLUTO geometry is separate."
+  },
+  "size": {
+    "records_estimate": 858312,
+    "bytes_estimate": 1375874136,
+    "tokens_estimate": 457101041,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "nyc-dof-property-assessment"
+    ],
+    "method": "858,312 rows (Socrata metadata) x 1,603 B per row measured on 200 rows = 1.38 GB JSON, / 3.01 bytes per token measured. 0.7 because assessed value and owner fields repeat the DOF roll.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NYC Planning Labs PLUTO releases",
+      "url": "https://github.com/NYCPlanning/db-pluto",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Build pipeline and data dictionary for PLUTO; confirms field meanings."
+    },
+    {
+      "name": "nycdb",
+      "url": "https://github.com/nycdb/nycdb",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Loads PLUTO; not copied."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows. Full run is 858k rows in ~18 requests, ~1.4 GB JSONL."
+  },
+  "edges": [
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Lots in ACRIS deeds and mortgages."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed values for the same lots."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Permits per lot."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Aggregate permits for the five boroughs."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "FIPS tract",
+      "note": "Subsidised housing in the same tracts."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Housing maintenance records per lot."
+    },
+    {
+      "to": "nyc-dob-violations-complaints",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Violations per lot."
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Exemption and lien records per tax lot."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC Zoning Tax Lot Database / zoning GIS",
+      "url": "https://www.nyc.gov/site/planning/data-maps/open-data.page",
+      "why": "Zoning district polygons and the tax lot database."
+    },
+    {
+      "name": "NYC Housing Database (DCP)",
+      "url": "https://www.nyc.gov/site/planning/data-maps/open-data/dwn-housing-database.page",
+      "why": "Net housing unit change from DOB permits."
+    }
+  ]
+}

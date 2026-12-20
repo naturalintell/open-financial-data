@@ -1,0 +1,161 @@
+{
+  "id": "ffiec-census-flat-file",
+  "name": "FFIEC census data flat files (tract income, MFI, population and distressed/underserved designations used for CRA and HMDA)",
+  "vertical": "credit",
+  "publisher": "Federal Financial Institutions Examination Council (FFIEC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ffiec.gov/data/census/flat-files",
+  "description": "One row per census tract per year with the figures regulators use to classify neighbourhoods for CRA and HMDA: tract median family income, MSA/non-MSA median family income, tract income ratio and level (low, moderate, middle, upper), population, minority share, owner-occupied units, and the annual designations of distressed and underserved middle-income nonmetropolitan tracts, 1990 to present. It is the official lookup for 'is this a low-income tract' and the key to analysing HMDA and CRA lending by income of neighbourhood.",
+  "data_types": [
+    "tract income classification",
+    "designations",
+    "structured"
+  ],
+  "formats": [
+    "zip of csv or fixed-width .DAT",
+    "xlsx"
+  ],
+  "identifiers": [
+    "census tract (state+county+tract)",
+    "county FIPS",
+    "MSA/MD (CBSA)",
+    "tract income level"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1990",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None for the Internet Archive CDX and snapshot endpoints beyond polite use (the http helper spaces requests); ffiec.gov itself is CAPTCHA-walled",
+    "endpoints": [
+      "https://web.archive.org/cdx/search/cdx?url=ffiec.gov/census/*&output=json&fl=original,timestamp,length&filter=statuscode:200&filter=!mimetype:text/html",
+      "https://web.archive.org/web/<timestamp>id_/https://www.ffiec.gov/Census/Census_Flat_Files/<file>.zip",
+      "https://www.ffiec.gov/data/census/flat-files (canonical page, blocked to automated clients)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The canonical host is CAPTCHA-walled, but the Internet Archive holds a public snapshot of one flat-file zip per year (1990-2024, 2.2 GB zipped, about 10 GB unzipped) plus field definitions and crosswalks, reachable keyless through its CDX index. Level 2 for the size (35 zips of 8-105 MB each), the slow third-party host, headerless csv/.DAT members and layouts that change over time."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ffiec.gov/",
+    "redistribution": "yes",
+    "notes": "Federal work; the barrier was access. ffiec.gov blocks automated clients with a CAPTCHA (HTTP 403 to every page and zip, re-checked 2026-12-11), so the fetcher reads the Internet Archive Wayback Machine snapshots of the publisher's static files instead: keyless, no bypass of the publisher's protection. The newest snapshot may trail the live site by a year or more."
+  },
+  "size": {
+    "records_estimate": 2600000,
+    "bytes_estimate": 10500000000,
+    "tokens_estimate": 4900000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "census-acs-summary-file",
+      "census-2020-dhc-summary-file"
+    ],
+    "method": "CDX index: 1990-2002 files in \"Zip Files/\" 0.26 GB zipped, 2003-2024 flat files 1.95 GB zipped (2003-2011 about 97-105 MB each, 2012-2021 about 80 MB, 2022-2024 about 87 MB), total about 2.2 GB. Unzipped sizes read by Range request: 2024 303,982,696 bytes (3.5x), 2004 653,696,260 (6.2x), 1999 158,794,174 (5.3x); applying those ratios per era gives about 10.5 GB. Tokens = 10.5 GB / 2.13 bytes per token (./ofd test, 2024 csv head) = about 4.9B; about 75,000 tracts x 35 years = 2.6M rows. unique_fraction 0.1 (was 0.5): every year restates census tract demographics from the same decennial and ACS releases (the 2003-2011 files all rest on Census 2000), so only the income classification columns and year-to-year changes are new. A later check replaced the earlier 200M-token guess, which assumed 700 MB.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FFIEC census data documentation",
+      "url": "https://www.ffiec.gov/data/census",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Blocked to automated clients (403)."
+    },
+    {
+      "name": "Internet Archive Wayback CDX server",
+      "url": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "CDX query and id_ raw-replay URL pattern used to list and fetch the snapshots."
+    }
+  ],
+  "prior_art_searched": "FFIEC site (403 CAPTCHA), GitHub and data.gov for mirrors; none maintained, but the Internet Archive holds complete snapshots of ffiec.gov/Census (found by a later check via the CDX index).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "No limit: one CDX query, then every Census_Flat_Files zip (1990-2024, newest capture each; the 2003-2007 duplicates in \"Zip Files/\" skipped), field-definition xlsx, readme and the doc/ crosswalk xlsx from web.archive.org snapshots with the id_ flag; about 2.2 GB, resumable (existing files skipped); archive_manifest.json records snapshot timestamps. Sample limit N reads the newest year's zip through Range requests (not downloaded) and saves its header-less csv cut to N rows plus the newest definitions xlsx. The csv carries no header row: column names come from the definitions xlsx."
+  },
+  "edges": [
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "joins_on",
+      "via": "census tract",
+      "note": "Income level of each tract in which CRA small-business loans are reported."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract",
+      "note": "HMDA reports tract; FFIEC flat file supplies tract income level and minority share used in fair-lending screens."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "derived_from",
+      "via": "tract median family income",
+      "note": "Income and population inputs come from ACS/decennial tables."
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "derived_from",
+      "via": "MSA/MD code",
+      "note": "MSA median family income uses OMB metro definitions."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "tract 2010 to 2020",
+      "note": "Tract boundary changes between flat-file vintages."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "complements",
+      "via": "census tract / county",
+      "note": "Bank branch tract income level analysis."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "census tract",
+      "note": "Tract-level prices against tract income class."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "census tract",
+      "note": "HUD low-income tract and QCT/DDA designations."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "tract GEOID"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC HMDA/CRA geocoding system",
+      "url": "https://geomap.ffiec.gov/FFIECGeocMap/GeocodeMap1.aspx",
+      "why": "Address to tract and income-level lookup (interactive)."
+    },
+    {
+      "name": "CDFI Fund Investment Areas and Low-Income Community data",
+      "url": "https://www.cdfifund.gov/documents/data-releases",
+      "why": "Alternative tract-level low-income designations, open files."
+    },
+    {
+      "name": "FFIEC Census file definitions and MSA/tract crosswalks (doc/ folder)",
+      "url": "https://www.ffiec.gov/Census/doc/",
+      "why": "Fetched as part of this source from the archive; the tract and MFI year crosswalks (up to 14 MB xlsx) are useful standalone."
+    }
+  ]
+}

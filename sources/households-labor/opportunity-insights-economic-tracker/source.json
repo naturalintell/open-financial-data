@@ -1,0 +1,168 @@
+{
+  "id": "opportunity-insights-economic-tracker",
+  "name": "Opportunity Insights Economic Tracker: county, city and state high-frequency spending, jobs, claims and small-business series",
+  "vertical": "households-labor",
+  "publisher": "Opportunity Insights (Harvard University) with partner data providers",
+  "jurisdiction": "US",
+  "homepage": "https://tracktherecovery.org/",
+  "description": "Daily and weekly county, city and state series assembled from private-sector data: consumer card spending by category and income quartile (Affinity Solutions), employment by wage quartile (Paychex, Intuit, Earnin), small-business revenue and openings (Womply), job postings (Burning Glass), unemployment insurance claims, Google mobility, COVID cases and vaccination, and Zearn learning. It is the finest-grained public view of local economic activity through the pandemic and recovery, keyed by county FIPS and city.",
+  "data_types": [
+    "local economic activity time series",
+    "consumer spending",
+    "employment",
+    "small business",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "csv.gz"
+  ],
+  "identifiers": [
+    "county FIPS",
+    "state FIPS",
+    "city id (GeoIDs - City)",
+    "date"
+  ],
+  "update_frequency": "updated through the repository's last push (December 2026); some series ended 2022-2023",
+  "coverage": {
+    "start": "2020",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub contents API 60 requests/hour unauthenticated (one call needed); files from raw.githubusercontent.com",
+    "endpoints": [
+      "https://api.github.com/repos/OpportunityInsights/EconomicTracker/contents/data",
+      "https://raw.githubusercontent.com/OpportunityInsights/EconomicTracker/main/data/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "61 files, one directory listing call then plain downloads (about 790 MB)."
+  },
+  "license": {
+    "name": "Citation required (accompanying paper); no explicit open licence file in the repository",
+    "url": "https://github.com/OpportunityInsights/EconomicTracker",
+    "redistribution": "conditional",
+    "notes": "The README asks users to cite the accompanying paper and link tracktherecovery.org; the repository carries no LICENSE file and underlying series come from commercial partners, so redistribution should be confirmed with Opportunity Insights."
+  },
+  "size": {
+    "records_estimate": 15000000,
+    "bytes_estimate": 790000000,
+    "tokens_estimate": 600000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "dol-eta-ui-data-downloads"
+    ],
+    "method": "GitHub contents API: 58 csv files = 669.9 MB plus 3 csv.gz files = 119.9 MB compressed (assumed 5x expansion = 600 MB). csv at 2.12 bytes/token measured by ./ofd test on the sample: 316M tokens for csv plus 283M for the gz files = about 600M. Re-check: unique_fraction 0.75 (was 1.0): the COVID county files (about 218 MB of the 790 MB) are case, death and vaccination counts from public health sources that are redistributed elsewhere, and the UI-claims and Google Mobility series are republished from DOL and Google. A later check re-summed the GitHub listing: 669.9 MB csv + 119.9 MB gz in 61 files, as stated.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OpportunityInsights/EconomicTracker",
+      "url": "https://github.com/OpportunityInsights/EconomicTracker",
+      "license": "citation requested (no licence file)",
+      "used": "yes",
+      "notes": "The data repository itself is the bulk source; the fetcher lists its data/ folder through the contents API."
+    },
+    {
+      "name": "tracktherecovery.org methodology",
+      "url": "https://tracktherecovery.org/",
+      "license": "citation requested",
+      "used": "consulted",
+      "notes": "Series definitions and partner list."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "No limit: one contents-API call then downloads every csv and csv.gz in data/ (about 790 MB), resumable. The three .csv.gz files (COVID 2021, 2022, Google Mobility) stay compressed."
+  },
+  "edges": [
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Official quarterly county employment and wages against weekly private-sector employment."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "state/county FIPS",
+      "note": "LAUS unemployment and UI claims against the tracker's weekly series."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "PPP loans per county against small-business revenue and employment recovery."
+    },
+    {
+      "to": "sba-covid-eidl-loans",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "EIDL by county versus Womply small-business series."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Quarterly personal income and spending by county."
+    },
+    {
+      "to": "census-household-pulse-survey",
+      "type": "complements",
+      "via": "state / metro",
+      "note": "Survey view of household stress alongside spending."
+    },
+    {
+      "to": "census-population-estimates",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "Per-capita normalisation."
+    },
+    {
+      "to": "opportunity-insights-atlas",
+      "type": "complements",
+      "via": "county FIPS / commuting zone",
+      "note": "Long-run mobility context for local recoveries."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "County code changes (e.g. Connecticut regions) in the panel."
+    },
+    {
+      "to": "dol-eta-ui-data-downloads",
+      "type": "derived_from",
+      "via": "state / county, week",
+      "note": "The tracker's UI-claims series are built from DOL and state UI data"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Opportunity Insights real-time data (Chetty et al, Economic Connectedness)",
+      "url": "https://opportunityinsights.org/data/",
+      "why": "Other released panels of the same group."
+    },
+    {
+      "name": "Census Small Business Pulse Survey",
+      "url": "https://www.census.gov/data/experimental-data-products/small-business-pulse-survey.html",
+      "why": "Official weekly small-business conditions by state and metro."
+    },
+    {
+      "name": "Homebase / Paychex / Chase card-spend public aggregates",
+      "url": "https://www.jpmorganchase.com/institute/research",
+      "why": "Other high-frequency local activity trackers (JPMorgan Chase Institute is partly open)."
+    }
+  ]
+}

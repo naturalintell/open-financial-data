@@ -1,0 +1,103 @@
+{
+  "id": "peru-sunat-ruc-padron-reducido",
+  "name": "Peru SUNAT RUC Padron Reducido (taxpayer register)",
+  "vertical": "entities-ownership",
+  "publisher": "SUNAT (Superintendencia Nacional de Aduanas y de Administracion Tributaria)",
+  "jurisdiction": "PE",
+  "homepage": "http://www2.sunat.gob.pe/",
+  "description": "Daily-refreshed public register of every Peruvian taxpayer: RUC number, name or razon social, taxpayer status, domicile condition (habido or not) and address fields. About 18.6 million RUCs covering companies and individuals; the key to Peruvian procurement, customs and securities filings.",
+  "data_types": [
+    "entity register"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "RUC"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; one 396 MB file.",
+    "endpoints": [
+      "http://www2.sunat.gob.pe/padron_reducido_ruc.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless zip, pipe-separated latin-1."
+  },
+  "license": {
+    "name": "SUNAT public register (no explicit licence)",
+    "url": "http://www2.sunat.gob.pe/",
+    "redistribution": "unknown",
+    "notes": "No licence statement found; contains names of individual taxpayers."
+  },
+  "size": {
+    "records_estimate": 18580034,
+    "bytes_estimate": 1586772151,
+    "tokens_estimate": 565000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Read the whole zip stream once: member is 1,586,772,151 bytes uncompressed with 18,580,036 lines (15.6M individuals at 80 bytes, 2.4M companies at 120 bytes). 2.81 bytes/token measured by ./ofd test on individual-taxpayer rows -> ~565M tokens. About 84% of rows are individual taxpayers with name only.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "SUNAT padron page and GitHub; no maintained official client, the zip is read directly.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = text rows read from a Range prefix of the zip. Full run downloads the single 396 MB zip (resumable). The file is replaced daily, keep dated snapshots."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "RUC",
+      "note": "Peruvian LEI records use RUC."
+    },
+    {
+      "to": "gleif-oc-lei-mapping",
+      "type": "joins_on",
+      "via": "RUC (pe/<ruc>)",
+      "note": "OpenCorporates IDs."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "complements",
+      "via": "tax id",
+      "note": "Latin American entity register."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name",
+      "note": "Sanctioned Peruvian entities."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "complements",
+      "via": "RUC",
+      "note": "Wikidata company items carry tax ids."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Peru SMV (securities regulator) issuer filings",
+      "url": "https://www.smv.gob.pe/",
+      "why": "Listed company disclosures keyed by RUC."
+    }
+  ]
+}

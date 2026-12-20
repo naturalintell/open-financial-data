@@ -1,0 +1,163 @@
+{
+  "id": "spain-boe-legislation",
+  "name": "Spain: BOE consolidated legislation (open data API)",
+  "vertical": "regulation",
+  "publisher": "Agencia Estatal Boletin Oficial del Estado (BOE)",
+  "jurisdiction": "ES",
+  "homepage": "https://www.boe.es/datosabiertos/",
+  "description": "All consolidated Spanish national legislation (about 12,500 norms: constitution, laws, royal decrees, orders, including the Companies Act, securities market law, banking and insurance regulation and Bank of Spain circulars) with every dated version of every article as XML, plus metadata (rank, department, ELI, validity). The same API serves the daily gazette summaries, which make the whole BOE reachable. Spanish language.",
+  "data_types": [
+    "legislation",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "BOE identifier (BOE-A-yyyy-nnnn)",
+    "ELI url",
+    "rank (rango)",
+    "department code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1978 (constitution; older norms where still in force)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Documented as an open API; no stated limit. The shared throttle sends about 5 requests per second. Send an explicit User-Agent.",
+    "endpoints": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada?limit=5000&offset=0",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/{id}/texto",
+      "https://www.boe.es/datosabiertos/api/boe/sumario/{yyyymmdd}",
+      "https://www.boe.es/diario_boe/xml.php?id={BOE-A-id}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One list call per 5,000 norms and one text call per norm (12.5k requests). Send Accept: application/xml for the text endpoint. The list caps at about 12,500 total. The gazette itself (every provision since 1960) needs one summary call per day plus one call per item and was not built here."
+  },
+  "license": {
+    "name": "BOE conditions of re-use (licencia tipo of 27 June 2024, Spanish; Biblioteca Juridica Digital under CC BY-NC-ND 4.0)",
+    "url": "https://www.boe.es/informacion/aviso_legal/",
+    "redistribution": "conditional",
+    "notes": "Reuse of the electronic-office content is allowed under the Agency's standard re-use licence (attribution; no alteration of meaning); the Digital Legal Library parts are CC BY-NC-ND 4.0. Legislation text itself is official and not protected by copyright. Read the Spanish conditions page before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 12507,
+    "bytes_estimate": 1920000000,
+    "tokens_estimate": 47000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "12,507 norms (list endpoint) x 153 KB mean XML (60 random norms) = 1.92 GB. The XML is tag-heavy: on 14 random norms the tag-stripped text was 6.2 raw bytes per token, against 3.9 for raw XML, so about 310M tokens of whole-corpus text (the earlier 492M counted tags; versions of an article repeat inside the XML). The collection is all of a national statute book (health, agriculture, transport, criminal and so on), not only finance, so tokens_estimate is the financial share; 0.15 is a proxy taken from the shares measured on other statute books in this audit (Japan 14%, US Code 20%, CFR 22%, UK about 15%), not measured on this corpus, so confidence is low. About 47M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BOE open data API documentation (official)",
+      "url": "https://www.boe.es/datosabiertos/documentos/APIsumarioBOE.pdf",
+      "license": "BOE reuse",
+      "used": "yes",
+      "notes": "Endpoints and Accept header requirement."
+    },
+    {
+      "name": "BOE datos abiertos catalogue",
+      "url": "https://www.boe.es/datosabiertos/",
+      "license": "BOE reuse",
+      "used": "consulted",
+      "notes": "Also lists bulk XML downloads of the gazette."
+    }
+  ],
+  "prior_art_searched": "GitHub (boe.es api clients), BOE datosabiertos page, datos.gob.es.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts norms (most recently updated first). Full run pages the list (5,000 per call), saves norms.jsonl and one text XML per norm, resumable. The daily gazette (sumario + xml.php) is a separate, much larger walk not done here."
+  },
+  "edges": [
+    {
+      "to": "spain-borme",
+      "type": "complements",
+      "note": "Commercial-register gazette (BORME) is the companion gazette of the same publisher.",
+      "via": "BOE-A / BORME"
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "note": "Spanish laws transpose EU directives (MiFID, CRD, Solvency II).",
+      "via": "CELEX / ELI"
+    },
+    {
+      "to": "esma-registers",
+      "type": "governs",
+      "note": "CNMV and Spanish securities law govern Spanish entries in the EU registers."
+    },
+    {
+      "to": "eba-single-rulebook-qa",
+      "type": "implements",
+      "note": "Spanish bank law implements the EU single rulebook."
+    },
+    {
+      "to": "ecb-ssm-list-of-supervised-entities",
+      "type": "governs",
+      "note": "Spanish banking law governs supervised Spanish credit institutions."
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "complements",
+      "note": "German federal laws.",
+      "via": "legislation"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "note": "UK statutes.",
+      "via": "legislation"
+    },
+    {
+      "to": "japan-egov-laws",
+      "type": "complements",
+      "note": "Japanese statutes.",
+      "via": "legislation"
+    },
+    {
+      "to": "poland-sejm-eli-legal-acts",
+      "type": "complements",
+      "note": "Another ELI-addressed national legal register.",
+      "via": "ELI"
+    },
+    {
+      "to": "france-legifrance-legi",
+      "type": "complements",
+      "via": "legislation",
+      "note": "Consolidated national legislation of another EU member state."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BOE daily gazette (sumario + every disposition since 1960)",
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/20261210",
+      "why": "Complete official journal incl. CNMV and Bank of Spain resolutions; hundreds of thousands of items, keyless."
+    },
+    {
+      "name": "CNMV (securities regulator) sanctions and hechos relevantes",
+      "url": "https://www.cnmv.es/",
+      "why": "Spain's issuer disclosures; not catalogued."
+    },
+    {
+      "name": "Spanish court decisions (CENDOJ)",
+      "url": "https://www.poderjudicial.es/search/",
+      "why": "Large case-law corpus; access is search-form based."
+    }
+  ]
+}

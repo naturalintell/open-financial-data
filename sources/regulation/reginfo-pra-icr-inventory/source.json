@@ -1,0 +1,235 @@
+{
+  "id": "reginfo-pra-icr-inventory",
+  "name": "OIRA Paperwork Reduction Act information collection inventory (reginfo.gov XML)",
+  "vertical": "regulation",
+  "publisher": "OMB Office of Information and Regulatory Affairs (OIRA) / GSA reginfo.gov",
+  "jurisdiction": "US",
+  "homepage": "https://www.reginfo.gov/public/do/PRAXML",
+  "description": "The federal register of every approved information collection (form, report, recordkeeping rule) under the Paperwork Reduction Act. One record is an ICR with OMB control number, agency, title, abstract, form numbers and names, authorizing statutes (USC title and section, public law, statute at large, executive order), CFR citations, annual responses, burden hours and cost, and a Dodd-Frank flag. It is the machine-readable map from each federal law to the reports and forms it makes people file, for SEC, Fed, FDIC, OCC, CFPB, FinCEN, DOL and the rest.",
+  "data_types": [
+    "information collection requests",
+    "legal authority",
+    "form catalogue",
+    "burden estimates"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "OMB control number",
+    "ICR reference number",
+    "agency code",
+    "form number",
+    "USC citation",
+    "CFR citation",
+    "public law"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current active inventory (older ICRs via the PRA search UI)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Four large XML files regenerated daily; one request each.",
+    "endpoints": [
+      "https://www.reginfo.gov/public/do/PRAXML?type=inventory",
+      "https://www.reginfo.gov/public/do/PRAXML?type=pending",
+      "https://www.reginfo.gov/public/do/PRAXML?type=concluded",
+      "https://www.reginfo.gov/public/do/PRAXML?type=expiration"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four plain GET downloads (inventory is about 105 MB), no key, no pagination. Parsing is straightforward XML; AuthorizingStatute and CFRCitation are repeated child elements."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.reginfo.gov/public/jsp/Utilities/disclaimer.myjsp",
+    "redistribution": "yes",
+    "notes": "Federal government data. The XML includes agency contact names, emails and phone numbers of staff; drop AgencyContact when building the corpus."
+  },
+  "size": {
+    "records_estimate": 14000,
+    "bytes_estimate": 108000000,
+    "tokens_estimate": 2500000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full inventory 104.7 MB + pending 2.2 + concluded 1.1 + expiration 0.04 = 108 MB (HTTP Content-Length); 8.3 bytes per token measured by ./ofd test on indented XML gives 13M tokens for the whole file set. Counting every agency would mostly count USDA, Interior, DoD and similar non-financial paperwork, so tokens_estimate counts only the financial-regulator share: a full download of the inventory (10,763 ICRs, checked) shows Treasury/IRS/SEC/Fed/FDIC/OCC/CFPB/CFTC/FHFA/HUD-type agency codes are 19% of the bytes, about 2.5M tokens. The fetcher still saves all agencies.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "reginfo.gov XML Reports (official)",
+      "url": "https://www.reginfo.gov/public/do/PRAXML",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official daily XML dumps; schema at https://www.reginfo.gov/public/xml/PRAPWS.xsd."
+    },
+    {
+      "name": "reginfo.gov ICR search UI and ICR_info",
+      "url": "https://www.reginfo.gov/public/jsp/PRA/ICR_info.jsp",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Describes the data elements."
+    }
+  ],
+  "prior_art_searched": "reginfo.gov documentation, GitHub and PyPI for reginfo PRA scrapers; official XML bulk is better than any scraper.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = MB of the inventory kept in sample mode (3 gives a truncated, still mostly well-formed XML slice). Full run is four GET requests, about 108 MB, finishes in a couple of minutes. Re-run daily for a time series; historical ICR versions are only in the PRA search UI (lead). The XML carries agency contact names, emails and phone numbers (public staff contacts): drop AgencyContact when building the corpus."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "note": "Each ICR names the USC sections that authorize the collection (AuthorizingStatute/USCode).",
+      "via": "USC title/section"
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "CFRCitation ties each ICR to the CFR part that requires the filing.",
+      "via": "CFR title/part"
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "note": "PublicLaw and StatuteAtLarge elements cite the enacting laws.",
+      "via": "public law number / statute at large"
+    },
+    {
+      "to": "unified-agenda",
+      "type": "complements",
+      "note": "Rules that create or change collections appear in the Unified Agenda.",
+      "via": "agency code / RIN"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Every PRA notice in the Federal Register (30/60 day) carries the OMB control number.",
+      "via": "OMB control number"
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "governs",
+      "note": "Call Report forms are ICRs with burden and authority recorded here.",
+      "via": "form number FFIEC 031/041/051 / OMB 7100-0036 and 3064-0052"
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "governs",
+      "note": "FR Y-9C is an ICR; authority is the Bank Holding Company Act.",
+      "via": "form number FR Y-9C / OMB 7100-0128"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "governs",
+      "note": "SEC agency code 3235 lists every EDGAR form (10-K, 8-K, S-1, 13F...) with legal authority and burden hours.",
+      "via": "OMB 3235-xxxx / SEC form number"
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "governs",
+      "note": "Form 5500 is an ICR under ERISA; burden and authority recorded here.",
+      "via": "OMB 1210-0110 / form number"
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "governs",
+      "note": "The HMDA LAR collection and its Regulation C burden.",
+      "via": "OMB 3170-0008 (Reg C)"
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "governs",
+      "note": "Form D is an ICR under Securities Act Section 4(a)(2) / Reg D.",
+      "via": "OMB 3235-0076"
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "governs",
+      "note": "Form 13F is an ICR under Exchange Act 13(f).",
+      "via": "OMB 3235-0006"
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "governs",
+      "note": "Form ADV is an ICR under the Investment Advisers Act.",
+      "via": "OMB 3235-0049"
+    },
+    {
+      "to": "fincen-msb-registrants",
+      "type": "governs",
+      "note": "FinCEN MSB registration (RMSB) is an ICR under the Bank Secrecy Act.",
+      "via": "OMB 1506-0013"
+    },
+    {
+      "to": "reginfo-eo12866-reviews",
+      "type": "complements",
+      "note": "Rules reviewed under EO 12866 often change these collections.",
+      "via": "agency code / RIN"
+    },
+    {
+      "to": "fed-reporting-forms",
+      "type": "complements",
+      "note": "Fed form pages quote the same OMB control numbers.",
+      "via": "form number / OMB control number"
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "OMB control number 1545-xxxx / IRS form number",
+      "note": "IRS is the largest financial filer of ICRs here; each 1545 collection is one IRS form family"
+    },
+    {
+      "to": "sec-edgar-filer-manual",
+      "type": "complements",
+      "via": "SEC form type / OMB 3235-xxxx",
+      "note": "Filer Manual defines how the SEC forms whose burden is approved here are submitted"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "ICR reference number / docket id",
+      "note": "PRA comment dockets for each ICR sit on regulations.gov"
+    },
+    {
+      "to": "us-code-popular-names",
+      "type": "complements",
+      "via": "Public Law number / statute name",
+      "note": "Names the Acts cited as ICR authorizing statutes"
+    },
+    {
+      "to": "ffiec-examination-manuals",
+      "type": "complements",
+      "via": "FFIEC form number / OMB control number",
+      "note": "Call Report and other FFIEC form families carry OMB control numbers listed here"
+    }
+  ],
+  "leads": [
+    {
+      "name": "reginfo.gov ICR history (all past versions per control number)",
+      "url": "https://www.reginfo.gov/public/do/PRASearch",
+      "why": "Only the current inventory is in the XML; version history needs the search UI or per-ICR pages."
+    },
+    {
+      "name": "Federal Register PRA notices (60-day/30-day)",
+      "url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22Paperwork+Reduction+Act%22",
+      "why": "Free-text justification and burden methodology for each collection; filter by agency to get SEC, Fed, FDIC, OCC, CFPB."
+    },
+    {
+      "name": "OMB Information Collection Budget reports",
+      "url": "https://www.whitehouse.gov/omb/information-regulatory-affairs/reports/",
+      "why": "Annual government-wide burden totals by agency."
+    }
+  ]
+}

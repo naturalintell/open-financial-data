@@ -1,0 +1,162 @@
+{
+  "id": "public-plans-database",
+  "name": "Public Plans Data (Boston College CRR Public Plans Database)",
+  "vertical": "pensions",
+  "publisher": "Center for Retirement Research at Boston College, with MissionSquare Research Institute, NASRA and GFOA",
+  "jurisdiction": "US",
+  "homepage": "https://publicplansdata.org/",
+  "description": "Plan-by-plan annual data, 2001 to 2025, for more than 250 large US state and local government pension plans (about 95 percent of public pension assets and members): GASB funding schedules, assumed returns, actuarial costs, asset allocation and returns by asset class, membership, income statements, benefit provisions and credit ratings. It is the standard research panel for public pension funding, and PPD plan ids connect to the Census survey and individual plan annual reports.",
+  "data_types": [
+    "entity master",
+    "financial statements",
+    "actuarial",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "ppd_id",
+    "system_id",
+    "plan name",
+    "state abbreviation",
+    "EEGroupID",
+    "TierID"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2001",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://publicplansdata.org/api/?q=ListDataSets",
+      "https://publicplansdata.org/api/?q=ListVariables",
+      "https://publicplansdata.org/api/?q=QDataSet&dataset={table_name}&format=csv",
+      "https://publicplansdata.org/public-plans-database/download-full-data-set/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless documented API: 2 catalogue calls plus about 33 dataset calls return everything in one pass; each dataset is under 3 MB."
+  },
+  "license": {
+    "name": "CRR Public Plans Database terms (citation required)",
+    "url": "https://publicplansdata.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Site Terms of Use state no open licence for the data; the site asks for the suggested citation (Public Plans Data, CRR Boston College, MissionSquare, NASRA, GFOA). Confirm with info@publicplansdata.org before republishing raw data."
+  },
+  "size": {
+    "records_estimate": 181000,
+    "bytes_estimate": 18700000,
+    "tokens_estimate": 8100000,
+    "kind": "tabular",
+    "method": "Called every QDataSet once with no filter: 33 datasets, 18.70 MB of CSV and 181,326 data rows in total; divided by 2.31 bytes/token measured by ./ofd test on the 20-plan sample.",
+    "confidence": "high",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PPD API documentation",
+      "url": "https://publicplansdata.org/public-plans-database/api/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Official API; query types ListDataSets, ListVariables, QDataSet, QVariables drive the fetcher."
+    },
+    {
+      "name": "donboyd5/pdata",
+      "url": "https://github.com/donboyd5/pdata",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "R package that bundles a cleaned PPD extract; confirms the full-data-set CSV download and the data codebook."
+    }
+  ],
+  "prior_art_searched": "publicplansdata.org developer docs, GitHub (ppd, public plans database), R packages.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = highest ppd_id kept (filterppdid=1..N) across every dataset. Full run is about 35 requests and 19 MB; 2 datasets (detailed return/target by asset class) return empty from the API and are skipped; the full CSV is also at /public-plans-database/download-full-data-set/ (wide file, same variables)."
+  },
+  "edges": [
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "via": "plan name / state",
+      "note": "PPD national data and plan data are cross-checked against the Census survey."
+    },
+    {
+      "to": "calpers-investment-reports",
+      "type": "complements",
+      "via": "plan name",
+      "note": "CalPERS is plan ppd_id 9 (California PERF); annual reports are the primary source."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "complements",
+      "note": "Private-sector counterpart; public plans are exempt from ERISA reporting."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "State and local government retirement fund assets in the macro accounts."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "state",
+      "note": "Employer contributions and pension liabilities appear in state and local finance."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "state / issuer",
+      "note": "Unfunded pension liability drives municipal credit; disclosures on EMMA."
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "note": "Rating agency pension adjustments to state credit."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "note": "Public employment and compensation context."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PPD plan-level supplements (Police and Fire plan data)",
+      "url": "https://publicplansdata.org/public-plans-database/download-full-data-set/",
+      "why": "PFPlan_PPDSupplement.xlsx adds police and fire plan detail."
+    },
+    {
+      "name": "NASRA Public Fund Survey",
+      "url": "https://www.nasra.org/publicfundsurvey",
+      "why": "Predecessor/companion survey with plan summary statistics."
+    },
+    {
+      "name": "Pew state pension funding reports",
+      "url": "https://www.pewtrusts.org/en/topics/state-and-local-finance",
+      "why": "Fiscal analysis by state."
+    },
+    {
+      "name": "Equable State of Pensions",
+      "url": "https://equable.org/",
+      "why": "Annual reports and plan-level funding rankings."
+    },
+    {
+      "name": "Reason Foundation Pension Integrity Project Annual Pension Report",
+      "url": "https://reason.org/pension-integrity-project/",
+      "why": "Plan-level data from ACFRs, some downloadable."
+    }
+  ]
+}

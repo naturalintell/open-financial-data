@@ -1,0 +1,141 @@
+{
+  "id": "ca-sco-pension-liabilities",
+  "name": "California State Controller: pension, OPEB and retirement system datasets (By The Numbers)",
+  "vertical": "pensions",
+  "publisher": "California State Controller's Office (By The Numbers)",
+  "jurisdiction": "US",
+  "homepage": "https://bythenumbers.sco.ca.gov/",
+  "description": "Thirty-two Socrata datasets from the State Controller (GASB 68 and 75 disclosures and retirement system reports): net pension liability or asset and net OPEB liability for every California county, city, special district, transit operator and transportation planning agency (2016-17 onward), funding positions of CalPERS contracting agencies 2002-03 to 2023-24, retirement systems net pension liability, rates of return, additions and deductions, and lists of systems that filed late. The local-government and plan-level side of pension funding that the CalPERS and CalSTRS reports do not show.",
+  "data_types": [
+    "financial statements",
+    "pension liabilities",
+    "OPEB liabilities",
+    "tabular"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "entity name",
+    "fiscal year",
+    "entity type"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2017",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; fetcher pages 50,000 rows per request",
+    "endpoints": [
+      "https://api.us.socrata.com/api/catalog/v1?domains=bythenumbers.sco.ca.gov&q=pension",
+      "https://bythenumbers.sco.ca.gov/resource/{id}.json?$limit=50000&$offset=0"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata SODA API; 32 datasets, 159,866 rows in total, discovered through the catalog API."
+  },
+  "license": {
+    "name": "California State Controller open data (no explicit licence; public records)",
+    "url": "https://bythenumbers.sco.ca.gov/stories/s/Terms-of-Use/6zc3-hyg4",
+    "redistribution": "unknown",
+    "notes": "Public agency data published for reuse; confirm terms page before redistribution."
+  },
+  "size": {
+    "records_estimate": 159866,
+    "bytes_estimate": 22000000,
+    "tokens_estimate": 6300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from Socrata select count(*) on each of the 32 datasets: 159,866 rows. Sample rows are about 140 bytes of JSON content (the fetcher adds an 80-byte _dataset label that is not counted), so about 22 MB; ./ofd test measured 3.51 bytes per token on the sample, giving 6.3M tokens. Re-check: re-counted all 32 datasets via select count(*): 159,866 rows, matches. Fetcher now writes each dataset to a .part file and renames on completion so an interrupted full run cannot leave a truncated file that the resume logic would treat as finished.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API / Discovery API",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "Socrata docs",
+      "used": "yes",
+      "notes": "Catalog discovery and $limit/$offset paging."
+    },
+    {
+      "name": "sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client; plain HTTP is enough."
+    }
+  ],
+  "prior_art_searched": "data.ca.gov, Socrata catalog, GitHub (sco bythenumbers pension); no dedicated scraper.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = rows per dataset. Full run: 32 datasets, 159,866 rows, a few requests each at 50,000 rows per page; the sample test took about 2 minutes because of host throttling. Dataset names are discovered live (keywords pension, postemployment, retirement, funding position, rate of return), so new years appear automatically."
+  },
+  "edges": [
+    {
+      "to": "calpers-investment-reports",
+      "type": "complements",
+      "via": "retirement system name, fiscal year",
+      "note": "State-level pension plan reports versus local-government GASB 68 liabilities that participate in CalPERS."
+    },
+    {
+      "to": "calstrs-private-equity-performance",
+      "type": "complements",
+      "via": "state pension system",
+      "note": "California teachers' system; K-12 districts' CalSTRS liabilities are borne by the state."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "retirement system name, fiscal year",
+      "note": "Plan-level actuarial view versus employer-level GASB liabilities."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "joins_on",
+      "via": "government entity name (SCO entity_id has no FIPS; match by name/place)",
+      "note": "Census local government finance unit files hold the same cities and counties."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "via": "issuer name (pension obligation bond issuers)",
+      "note": "Municipal bond disclosures cite these pension liabilities as credit risks."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "note": "Census survey of the retirement systems themselves.",
+      "via": "retirement system name, fiscal year"
+    },
+    {
+      "to": "california-sco-by-the-numbers",
+      "type": "part_of",
+      "via": "bythenumbers.sco.ca.gov dataset id",
+      "note": "Pension datasets are also carried in the wider By The Numbers financial transactions node."
+    }
+  ],
+  "leads": [
+    {
+      "name": "California State Controller Government Compensation in California (public pay)",
+      "url": "https://publicpay.ca.gov/",
+      "why": "Employee pay and pension data for the same entities."
+    },
+    {
+      "name": "California local government financial transactions and annual reports",
+      "url": "https://bythenumbers.sco.ca.gov/",
+      "why": "The same Socrata portal holds city, county and special district finance datasets."
+    }
+  ]
+}

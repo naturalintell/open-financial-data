@@ -1,0 +1,186 @@
+{
+  "id": "ferc-forms",
+  "name": "FERC financial and operating forms: Form 1, 2, 6, 60 and 714 (via PUDL SQLite)",
+  "vertical": "derivatives-commodities",
+  "publisher": "Federal Energy Regulatory Commission (conversion by Catalyst Cooperative / PUDL)",
+  "jurisdiction": "US",
+  "homepage": "https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc1.html",
+  "description": "Annual and quarterly regulatory filings of FERC-jurisdictional utilities: Form 1 (electric utility financial statements, plant, purchased power, fuel, transmission lines), Form 2 (gas pipelines), Form 6 (oil pipelines), Form 60 (utility service companies) and Form 714 (balancing authority hourly load and planning-area forecasts). Delivered as nine SQLite databases covering the DBF era (1994-2020) and the XBRL era (2021-present), with one row per reported schedule line, keyed by respondent id.",
+  "data_types": [
+    "regulatory filings",
+    "financial statements",
+    "utility operations"
+  ],
+  "formats": [
+    "sqlite",
+    "zip",
+    "json"
+  ],
+  "identifiers": [
+    "FERC respondent ID (respondent_id_ferc)",
+    "CID (company identifier, XBRL)",
+    "EIA utility ID (via PUDL)",
+    "report year / filing id"
+  ],
+  "update_frequency": "nightly build; filings are annual (Form 1/2/6), quarterly (Form 6, 60) and annual (Form 714)",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; public S3 bucket",
+    "endpoints": [
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/stable/{ferc1|ferc2|ferc6|ferc60}_{dbf|xbrl}.sqlite.zip",
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/stable/ferc714_xbrl.sqlite.zip",
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/stable/ferc*_datapackage.json (schemas)",
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/?list-type=2&prefix=stable/ferc (listing)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Nine static zips on a public S3 bucket plus an XML bucket listing; no key or limit. Reading the SQLite files needs only the stdlib sqlite3 module."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (PUDL conversion of public FERC filings)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "The PUDL datapackage declares CC-BY-4.0 and requires attribution to Catalyst Cooperative; the underlying FERC filings are public US government records."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 5946000000,
+    "tokens_estimate": 1500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed uncompressed SQLite sizes of the 9 zips read from zip central directories: ferc1_dbf 0.80 GB, ferc1_xbrl 2.06 GB, ferc714_xbrl 2.20 GB, the rest 0.9 GB = 5.95 GB (0.96 GB zipped). Divided by an assumed 4 bytes/token because SQLite pages carry index and structure overhead (./ofd test cannot measure a binary DB); row total is a rough sum of table counts seen in the two sampled databases scaled by size. Low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "catalyst-cooperative/pudl",
+      "url": "https://github.com/catalyst-cooperative/pudl",
+      "license": "MIT (code), CC-BY-4.0 (data)",
+      "used": "yes",
+      "notes": "The PUDL project already extracts FERC DBF/XBRL filings to SQLite and hosts them on S3; this fetcher downloads their archives instead of re-parsing FERC's DBF/XBRL."
+    },
+    {
+      "name": "catalyst-cooperative/pudl-archiver",
+      "url": "https://github.com/catalyst-cooperative/pudl-archiver",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scrapers that archive FERC's raw Form 1/2/6/60/714 files to Zenodo; the upstream route if raw FERC files are wanted."
+    },
+    {
+      "name": "FERC Form 1 historical VFP data page",
+      "url": "https://www.ferc.gov/industries-data/electric/general-information/electric-industry-forms/form-1-1-f-3-q-electric-historical-vfp-data",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official DBF zips; page layout was not machine-readable (JS-built), hence PUDL."
+    }
+  ],
+  "prior_art_searched": "GitHub (PUDL, pudl-archiver, ferc-xbrl-extractor), PyPI, FERC forms pages, Zenodo.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N means the N smallest SQLite zips (ferc60_dbf, ferc60_xbrl, ...), downloaded whole. Full run: 9 sqlite zips (0.96 GB) plus 12 schema JSON files (about 11 MB), resumable. Each zip holds one .sqlite file readable with stdlib sqlite3. 'stable' is a moving alias for the latest PUDL release; use versioned prefixes (v2025.x) for reproducibility. PUDL also publishes cleaned tables (core_ferc1__*.parquet) and Form 714 hourly demand (about 120-180 MB each) which are in the same bucket but need a parquet reader."
+  },
+  "edges": [
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "joins_on",
+      "via": "FERC company/respondent ID",
+      "note": "Form 1 respondents are the sellers in EQR filings."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "via": "EIA utility ID / plant code",
+      "note": "Utility finances against EIA generation, fuel receipts and prices."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "company name / CIK",
+      "note": "Listed utility holding companies file both SEC 10-Ks and FERC forms; Form 1 is the subsidiary-level view."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "Parent holding-company filings."
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "joins_on",
+      "via": "plant identifiers",
+      "note": "Plant emissions vs plant costs in Form 1 schedules."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "18 CFR Part 141",
+      "note": "The rule text mandating Forms 1, 2, 6, 60 and 714 (the ecfr source governs this dataset)."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "FERC orders and rules published in the Federal Register describe form changes and rate cases."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Electricity price and cost indices."
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "via": "utility / respondent id",
+      "note": "Same utilities in EIA-861 and 923; PUDL maps FERC and EIA ids."
+    },
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "complements",
+      "via": "FERC docket / respondent",
+      "note": "Rate cases and orders on the utilities that file these forms."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FERC eLibrary (filings, orders, rate cases)",
+      "url": "https://elibrary.ferc.gov/",
+      "why": "Full text and PDF of every FERC order, tariff filing and rate case; large unique legal text corpus, session-based so needs approval to scrape."
+    },
+    {
+      "name": "FERC Form 1 raw DBF and XBRL filings",
+      "url": "https://www.ferc.gov/industries-data/electric/general-information/electric-industry-forms",
+      "why": "Upstream raw files if PUDL conversions are not trusted; includes footnote text."
+    },
+    {
+      "name": "FERC Form 1-F, 3-Q and Form 552 (gas transactions)",
+      "url": "https://www.ferc.gov/industries-data/natural-gas/overview/general-information/natural-gas-industry-forms",
+      "why": "Additional FERC forms not covered by PUDL."
+    },
+    {
+      "name": "PUDL core_ferc1 / out_ferc1 cleaned tables",
+      "url": "https://data.catalyst.coop/",
+      "why": "Parquet tables with plant and utility IDs linked to EIA; ready for joins."
+    },
+    {
+      "name": "FERC market oversight reports and enforcement actions",
+      "url": "https://www.ferc.gov/enforcement-legal/enforcement",
+      "why": "Energy market manipulation settlements, link to enforcement vertical."
+    },
+    {
+      "name": "FERC Order 2023 interconnection queue data (LBNL Queued Up)",
+      "url": "https://emp.lbl.gov/queues",
+      "why": "Interconnection queue dataset (xlsx) for generation projects."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "sec-trading-suspensions",
+  "name": "SEC trading suspensions (orders suspending trading in a security)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/enforcement-litigation/trading-suspensions",
+  "description": "List of SEC orders temporarily suspending trading in a stock (up to ten days) because of questions about accuracy of public information, social-media manipulation, or delinquent filings, with date, issuer, release number and the order PDF. Each is a precise market-event date for an issuer.",
+  "data_types": [
+    "trading suspension orders",
+    "enforcement actions"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "issuer name",
+    "ticker (in text)",
+    "release number (34-nnnnn)",
+    "date"
+  ],
+  "update_frequency": "as issued",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second; User-Agent must declare a contact address (OFD_CONTACT).",
+    "endpoints": [
+      "https://www.sec.gov/enforcement-litigation/trading-suspensions?page={0..13}",
+      "https://www.sec.gov/files/litigation/suspensions/{yyyy}/34-{n}.pdf",
+      "https://www.sec.gov/files/litigation/suspensions/{yyyy}/34-{n}-ts.pdf",
+      "https://www.sec.gov/files/litigation/suspensions/{yyyy}/34-{n}-o.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Simple server-rendered list plus PDFs, but a contact address is required."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#copyright",
+    "redistribution": "yes",
+    "notes": "SEC website content is public domain unless marked."
+  },
+  "size": {
+    "records_estimate": 1350,
+    "bytes_estimate": 300000000,
+    "tokens_estimate": 2700000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "List page shows \"1 to 100 of 1350 items\" over 14 pages (checked 2026-12 via a public fetch of the page). Each item has an order PDF and usually a second release/order PDF; assume 2 documents x ~1k tokens x 1,350 = ~2.7M. Token length ASSUMED, not measured (SEC refuses requests without a contact address).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-trading-suspensions. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Open .samples/sec-trading-suspensions/sec-trading-suspensions.jsonl: each line should have a date such as \"Oct. 14, 2026\", a respondent text with \"Release No. 34-...\", and links ending in .pdf; the same folder docs/ should hold the PDFs. If rows are empty, adjust DOC_RE / parse_list in sources/enforcement-legal/sec-trading-suspensions/fetch.py."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-litigation-releases fetcher (this repo)",
+      "url": "sources/enforcement-legal/sec-litigation-releases/fetch.py",
+      "license": "repo",
+      "used": "yes",
+      "notes": "Same Drupal list markup and document links."
+    }
+  ],
+  "prior_art_searched": "SEC site structure via sibling source; page itself returns HTTP 403 without a contact User-Agent.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Markup checked against the public page: 14 pages x 100 rows, dates as \"Oct. 14, 2026\", links to /files/litigation/suspensions/YYYY/34-NNNNN.pdf plus a \"See Also\" -ts.pdf or -o.pdf. limit = first N rows (newest first) plus their PDFs. Full run ~1,350 rows, ~2,700 files."
+  },
+  "edges": [
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Trading suspensions often precede litigation releases and administrative proceedings."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "ticker / date",
+      "note": "Exchange halts versus SEC suspensions."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "issuer name",
+      "note": "Delinquent-filing suspensions cite missing periodic reports."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Symbol status after suspension."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "reports_on",
+      "via": "ticker",
+      "note": "Most suspended issuers trade OTC."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Related criminal cases."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "issuer name -> CIK (name match; ticker only in text)"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Section 12(j) revocations",
+      "url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings",
+      "why": "Follow-on revocation of registration (already in the administrative proceedings list of sec-litigation-releases)."
+    }
+  ]
+}

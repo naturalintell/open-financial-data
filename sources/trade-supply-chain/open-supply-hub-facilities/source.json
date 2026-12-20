@@ -1,0 +1,179 @@
+{
+  "id": "open-supply-hub-facilities",
+  "name": "Open Supply Hub: production facilities (factories) and the brands that source from them",
+  "vertical": "trade-supply-chain",
+  "publisher": "Open Supply Hub (OS Hub)",
+  "jurisdiction": "Global",
+  "homepage": "https://opensupplyhub.org/",
+  "description": "A community-contributed registry of over 2.5 million production locations: facility name and address, coordinates, country, sector, facility and processing types, product types, parent company, number of workers, and which contributors (brands, retailers, civil-society lists) have reported each facility, with matching across contributed lists. It is the most open map of who manufactures for which apparel, footwear, electronics and consumer brand, so it connects listed companies to their supplier base and to sanctions, forced labor and ESG exposure.",
+  "data_types": [
+    "facility registry",
+    "supply chain mapping",
+    "geospatial"
+  ],
+  "formats": [
+    "json (GeoJSON)"
+  ],
+  "identifiers": [
+    "OS ID",
+    "facility name and address",
+    "parent company name",
+    "ISO country",
+    "contributor list id"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "API token required; usage tiers and request limits set per account in OS Hub terms",
+    "endpoints": [
+      "https://opensupplyhub.org/api/facilities/?page=<n>&pageSize=50&detail=true",
+      "https://opensupplyhub.org/api/facilities/count/",
+      "https://opensupplyhub.org/api/docs/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Every API call returns 401 without a token. A free registered account may export only 5,000 production locations a year; beyond that OS Hub sells blocks (self-serve price listed as $200 per 10,000 locations) and lists API integrations as a premium feature, so the full 2.5M-facility registry is effectively paywalled. The fetcher is written against the documented /facilities/ endpoint and could not be run live in this environment."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 for Facility Information (OS Hub Terms of Service s.2.2); software MIT",
+    "url": "https://info.opensupplyhub.org/terms-of-service",
+    "redistribution": "conditional",
+    "notes": "Terms of Service s.2.2 grant CC BY-SA 4.0 rights in Facility Information (attribution to OS Hub or the contributor, share-alike). Access is a revocable licence; the terms bar building a competing registry and say nothing about bulk limits, but the plans cap downloads (5,000 locations a year free, paid blocks beyond). Read the current terms before bulk use."
+  },
+  "size": {
+    "records_estimate": 2500000,
+    "bytes_estimate": 2500000000,
+    "tokens_estimate": 735000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "OS Hub's home page states 2,500,000+ production locations. Assumed about 1 KB of GeoJSON per facility with detail=true (not measured, no token) at 3.4 bytes per token (the repo's JSON rule), giving 2.5 GB and about 735M tokens. Full collection requires a paid plan; the free tier covers about 5,000 locations a year.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Open https://opensupplyhub.org/ and choose 'Register' (or 'Log in'), then confirm the verification email.",
+      "2. Log in and open your account settings (Settings, API tab); click 'Generate' or copy the existing API token. Free accounts get a token but a cap of about 5,000 production locations a year; the full registry needs a paid plan (see https://info.opensupplyhub.org/premium-data-downloads-analysis).",
+      "3. Read the Terms of Service at https://info.opensupplyhub.org/terms-of-service (facility data is CC BY-SA 4.0).",
+      "4. Add the line OS_HUB_API_KEY=<your token> to the .env file in the open-financial-data repo root.",
+      "5. Verify with: ./ofd test open-supply-hub-facilities --limit 50 (expect status passed and about 50 records in .samples/open-supply-hub-facilities/)."
+    ],
+    "env": [
+      "OS_HUB_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "opensupplyhub/open-supply-hub",
+      "url": "https://github.com/opensupplyhub/open-supply-hub",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Django REST application; the /api/facilities/ endpoint, pagination and detail parameters follow its documented behaviour."
+    },
+    {
+      "name": "opensupplyhub/open-supply-hub-api-examples",
+      "url": "https://github.com/opensupplyhub/open-supply-hub-api-examples",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Example calls with the Authorization: Token header."
+    },
+    {
+      "name": "OS Hub OpenAPI spec",
+      "url": "https://opensupplyhub.org/api/docs/?format=openapi",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Parameters page, pageSize, detail, countries; securityDefinitions Authorization header."
+    }
+  ],
+  "prior_art_searched": "GitHub (opensupplyhub org and search), OS Hub OpenAPI document, OS Hub terms and info site.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit = number of facilities (pages of 50). Full run: about 50,000 requests with detail=true; output is jsonl chunks of 200 pages; the fetcher resumes from the number of rows already written. The bulk 'facilities-downloads' endpoint exists but its limits depend on the plan. Unrun: written from the OpenAPI document and unverified until a key is added. Free-tier caps will stop a full run early; treat the free run as a sample of up to about 5,000 facilities."
+  },
+  "edges": [
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "facility / company name",
+      "note": "Match supplier factories against sanctioned and debarred entities."
+    },
+    {
+      "to": "dhs-uflpa-entity-list",
+      "type": "complements",
+      "via": "entity name / address",
+      "note": "Facilities in Xinjiang or owned by listed entities."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "parent company name / LEI",
+      "note": "Parent companies resolve to legal entities."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company name / jurisdiction",
+      "note": "Facility operators resolve to registered companies."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "brand / company name",
+      "note": "Brands in the registry that file 10-Ks and name suppliers."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "complements",
+      "via": "country / port / city",
+      "note": "Locations near ports and logistics hubs."
+    },
+    {
+      "to": "geonames-gazetteer",
+      "type": "joins_on",
+      "via": "city / ISO country / coordinates",
+      "note": "Geocode and normalise facility places."
+    },
+    {
+      "to": "sbti-targets",
+      "type": "complements",
+      "via": "company name",
+      "note": "Emissions targets of brands that disclose suppliers."
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "via": "coordinates / sector",
+      "note": "Facility-level emissions estimates near registered factories."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Open Supply Hub contributor list downloads (per brand supplier disclosures)",
+      "url": "https://opensupplyhub.org/lists",
+      "why": "Brand-level supplier lists, accessible through the same token."
+    },
+    {
+      "name": "Fair Labor Association and ETI supplier disclosure lists",
+      "url": "https://www.fairlabor.org/accountability/fair-labor-code/",
+      "why": "Brand member supplier lists."
+    },
+    {
+      "name": "Apparel Impact Institute and Higg Index facility data",
+      "url": "https://howtohigg.org/",
+      "why": "Facility environmental scores; member-only."
+    },
+    {
+      "name": "Bill of lading import records (Panjiva, ImportGenius, US CBP AMS via FOIA)",
+      "url": "https://www.cbp.gov/newsroom/accessibility/foia",
+      "why": "Shipment-level supplier to importer links; paid or FOIA only, candidate blocked node."
+    }
+  ]
+}

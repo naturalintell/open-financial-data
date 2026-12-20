@@ -1,0 +1,210 @@
+{
+  "id": "bis-statistics",
+  "name": "BIS Data Portal bulk download (27 statistical datasets)",
+  "vertical": "macro",
+  "publisher": "Bank for International Settlements",
+  "jurisdiction": "Global",
+  "homepage": "https://data.bis.org/bulkdownload",
+  "description": "The BIS Data Portal's bulk page offers 27 datasets as zipped flat CSV with full labels: central bank policy rates, effective exchange rates, US-dollar exchange rates, credit to the non-financial sector, total credit, debt securities, locational and consolidated banking statistics, OTC and exchange-traded derivatives, property prices, consumer prices, CPMI payment statistics, and global liquidity indicators. One record is one observation of one series. It is the main public source for cross-border bank exposures and global credit.",
+  "data_types": [
+    "time series",
+    "banking statistics",
+    "derivatives statistics",
+    "credit",
+    "exchange rates",
+    "payments"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "sdmx-xml"
+  ],
+  "identifiers": [
+    "ISO 3166 country code",
+    "BIS dataflow id (WS_*)",
+    "SDMX series key",
+    "currency code"
+  ],
+  "update_frequency": "quarterly, monthly or daily depending on dataset",
+  "coverage": {
+    "start": "1940s (policy rates and exchange rates; series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; static zip files, no stated limit.",
+    "endpoints": [
+      "https://data.bis.org/bulkdownload",
+      "https://data.bis.org/static/bulk/WS_{FLOW}_csv_flat.zip",
+      "https://stats.bis.org/api/v2/data/dataflow/BIS/{flow}/1.0/all?format=csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open static zip files linked from one page; the fetcher scrapes the link list so new datasets are picked up. Largest member is 18 GB uncompressed (LBS), so storage rather than access is the cost."
+  },
+  "license": {
+    "name": "BIS terms of use: non-commercial redistribution with source citation; BIS statistics have their own terms",
+    "url": "https://www.bis.org/terms_conditions.htm",
+    "redistribution": "conditional",
+    "notes": "bis.org/terms_conditions.htm allows downloading, displaying and redistributing BIS material for non-commercial purposes only, with the BIS cited as source; other uses need written permission from the BIS, and statistics in the Data Portal are excluded from the \"limited extract\" allowance and governed by the separate \"About BIS statistics\" terms. Commercial corpus use therefore needs permission. Corrected on re-check: earlier text claimed commercial reuse was not forbidden."
+  },
+  "size": {
+    "records_estimate": 220000000,
+    "bytes_estimate": 38239098007,
+    "tokens_estimate": 12300000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.07,
+    "overlaps_with": [
+      "bis-banking-statistics",
+      "bis-central-bank-policy-rates-and-assets",
+      "bis-debt-securities-statistics",
+      "bis-otc-derivatives-statistics",
+      "bis-property-prices",
+      "bis-total-credit-and-debt-service"
+    ],
+    "method": "Remote zip directories of all 27 csv_flat zips: 715 MB zipped, 38,239,098,007 bytes unzipped. Divided by 3.1 bytes/token measured on the first 1 MB of the four smallest datasets = 12.3 B tokens. Only 7% is unique: LBS (18.09 GB), CBS (4.81 GB), DEBT_SEC2 (9.14 GB) and NA_SEC_DSS (3.57 GB) are already catalogued as bis-banking-statistics and bis-debt-securities-statistics, leaving about 2.6 GB.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BIS bulk downloads and Data Portal API (official)",
+      "url": "https://data.bis.org/bulkdownload",
+      "license": "BIS terms",
+      "used": "yes",
+      "notes": "Bulk zip naming scheme and the SDMX API at stats.bis.org."
+    },
+    {
+      "name": "BIS statistics SDMX API docs",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "license": "BIS terms",
+      "used": "consulted",
+      "notes": "Alternative per-dataflow API access."
+    },
+    {
+      "name": "sdmx1",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Includes a BIS source definition."
+    }
+  ],
+  "prior_art_searched": "BIS data portal, stats.bis.org API docs, GitHub search for 'bis statistics bulk download' (no maintained scraper found, the official zips make one unnecessary)",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts datasets (smallest first); sample reads only the first ~1 MB of each zip's CSV through HTTP Range. Full run downloads 27 zips = 715 MB, resumable. The CSV has verbose per-row labels (wide text columns), unzipped 38 GB."
+  },
+  "edges": [
+    {
+      "to": "bis-banking-statistics",
+      "type": "part_of",
+      "note": "LBS and CBS datasets are catalogued separately.",
+      "via": "WS_LBS_D_PUB, WS_CBS_PUB"
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "part_of",
+      "note": "DEBT_SEC2 and NA_SEC_DSS datasets are catalogued separately.",
+      "via": "WS_DEBT_SEC2_PUB"
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "part_of",
+      "note": "CPMI payments datasets (WS_CPMI_*) are in this bulk set.",
+      "via": "WS_CPMI_*"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "Cross-border exposures vs IMF BOP/IIP and COFER.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "Euro area monetary and banking aggregates.",
+      "via": "country"
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "note": "US policy rate and credit series.",
+      "via": "US"
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "reports_on",
+      "note": "BIS statistics measure the banking system the Basel Committee regulates."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "note": "OTC derivatives notional outstanding (BIS) vs US trade repository data.",
+      "via": "derivatives"
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "note": "Policy rate series (WS_CBPOL) and central bank speeches.",
+      "via": "central bank"
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "part_of",
+      "via": "series key",
+      "note": "WS_TC and WS_DSR files are members of this bulk set"
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "part_of",
+      "via": "series key",
+      "note": "WS_SPP/WS_DPP"
+    },
+    {
+      "to": "bis-otc-derivatives-statistics",
+      "type": "part_of",
+      "via": "series key",
+      "note": "WS_OTC_DERIV2 etc."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "part_of",
+      "via": "series key",
+      "note": "WS_CBPOL, WS_CBTA"
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS Quarterly Review and Annual Economic Report (PDF)",
+      "url": "https://www.bis.org/publ/qtrpdf/index.htm",
+      "why": "Analytical text that references each dataset; large PDF corpus."
+    },
+    {
+      "name": "BIS Triennial Central Bank Survey (FX and OTC derivatives)",
+      "url": "https://www.bis.org/statistics/rpfx22.htm",
+      "why": "Global FX turnover by currency pair and country every three years."
+    },
+    {
+      "name": "BIS working papers and research hub",
+      "url": "https://www.bis.org/publ/work.htm",
+      "why": "Open-access working papers with RSS and bulk listing."
+    },
+    {
+      "name": "BIS Data Portal API (stats.bis.org SDMX v2)",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "why": "Alternative key-level access to the same series."
+    },
+    {
+      "name": "BIS Consolidated Banking Statistics immediate counterparty",
+      "url": "https://data.bis.org/topics/CBS",
+      "why": "Topic pages that document dimensions for WS_CBS_PUB."
+    }
+  ]
+}

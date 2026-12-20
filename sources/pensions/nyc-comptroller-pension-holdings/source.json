@@ -1,0 +1,159 @@
+{
+  "id": "nyc-comptroller-pension-holdings",
+  "name": "NYC Comptroller: pension fund holdings, proxy votes and asset allocation",
+  "vertical": "pensions",
+  "publisher": "New York City Office of the Comptroller (NYC Open Data)",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=Office%20of%20The%20Comptroller%20holdings",
+  "description": "Security-level holdings of the five NYC public retirement systems (NYCERS, Teachers, Police, Fire, BERS; about 1.3 million rows covering a roughly USD 300 billion portfolio), every proxy proposal the systems voted on (4.1 million rows with ISIN, ticker, proposal text and vote), plus the five-system asset allocation and pension expenses. One of the few US public pension funds that publishes full position-level holdings as open data.",
+  "data_types": [
+    "holdings",
+    "votes",
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "ISIN",
+    "SEDOL",
+    "ticker",
+    "provider security id",
+    "CUSIP (in security name/description)",
+    "system"
+  ],
+  "update_frequency": "quarterly (holdings), annual (votes)",
+  "coverage": {
+    "start": "2017",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata unauthenticated throttling applies (shared pool); the fetcher pages 50,000 rows per request and retries on 503",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/{id}.csv?$limit=50000&$offset=0&$order=:id",
+      "https://data.cityofnewyork.us/resource/fpxc-zjtm.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata CSV with offset paging: about 120 requests in total for 5.5 million rows. The endpoint is slow and occasionally returns 503; retries handle it."
+  },
+  "license": {
+    "name": "NYC Open Data Terms of Use",
+    "url": "https://opendata.cityofnewyork.us/overview/",
+    "redistribution": "yes",
+    "notes": "NYC Open Data: datasets are public information, accessed under the nyc.gov Terms of Use (no warranty) plus any agency terms; no use restriction is stated for the data itself."
+  },
+  "size": {
+    "records_estimate": 5470000,
+    "bytes_estimate": 1417000000,
+    "tokens_estimate": 571000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Socrata count(*): holdings 332,696 + 297,907 + 274,977 + 246,819 + 189,816 = 1,342,215 rows at about 325 B/row = 436 MB; proxy voting 4,109,234 rows at 239 B/row = 982 MB; asset allocation and expenses under 0.2 MB. Total about 1.42 GB, divided by 2.48 bytes/token measured by ./ofd test (300-row samples of all eight datasets).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "$limit/$offset/$order paging pattern; no third-party scraper needed."
+    },
+    {
+      "name": "NYC Comptroller pension holdings pages",
+      "url": "https://comptroller.nyc.gov/services/financial-matters/pension/",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Publisher site that links the same Open Data tables."
+    }
+  ],
+  "prior_art_searched": "NYC Open Data catalogue, Socrata docs, GitHub (nyc comptroller pension holdings).",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows per dataset. Full run: about 120 page files of 50,000 rows, 1.4 GB; resumable by page file but the order is by :id so rerun after the dataset is refreshed to pick up new rows (re-pull recommended per quarter). Add an app token via header X-App-Token if throttled (not required)."
+  },
+  "edges": [
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP / issuer",
+      "note": "NYC funds' 13F-reportable positions; this is the full holdings list including bonds and private assets."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "complements",
+      "via": "ISIN / issuer",
+      "note": "Same proxy contests voted by other institutions."
+    },
+    {
+      "to": "nbim-proxy-votes",
+      "type": "complements",
+      "via": "ISIN",
+      "note": "Compare votes of two large asset owners at the same meetings."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN to LEI mapping."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN / ticker / SEDOL",
+      "note": "Map holdings identifiers to FIGI."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "ticker / issuer",
+      "note": "Proxy proposals refer to DEF 14A filings."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "plan name",
+      "note": "The five NYC systems are in the PPD."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "note": "Aggregate holdings by asset class for the same systems."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "note": "NYC municipal debt sold and held."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC Comptroller pension fund monthly performance reports",
+      "url": "https://comptroller.nyc.gov/services/financial-matters/pension/performance-and-asset-allocation/",
+      "why": "Monthly performance PDFs and manager-level data."
+    },
+    {
+      "name": "NYS Common Retirement Fund investments",
+      "url": "https://www.osc.ny.gov/retirement/funds/common-retirement-fund",
+      "why": "Second-largest US public pension; holdings published as annual reports and a securities list."
+    },
+    {
+      "name": "Los Angeles LACERS and LACERA open data",
+      "url": "https://data.lacity.org/browse?q=LACERS",
+      "why": "Other city pensions on Socrata."
+    }
+  ]
+}

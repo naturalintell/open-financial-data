@@ -1,0 +1,142 @@
+{
+  "id": "sec-edgar-log-file-data-sets",
+  "name": "SEC EDGAR log file data sets (filing download traffic)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/about/data/edgar-log-file-data-sets",
+  "description": "Daily CSV logs of requests to EDGAR web servers: anonymised IP, timestamp, CIK, accession number, document, HTTP status, size and crawler/browser flags. It reveals which filings investors actually read and when, a unique attention signal that joins to every company filing. Low semantic value per row, but very large and trivially downloadable.",
+  "data_types": [
+    "logs",
+    "structured",
+    "attention"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "anonymised IP"
+  ],
+  "update_frequency": "static (two closed releases)",
+  "coverage": {
+    "start": "2003-01-01",
+    "end": "2025-06-30"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/dera/data/Public-EDGAR-log-file-data/{yyyy}/Qtr{q}/log{yyyymmdd}.zip",
+      "https://www.sec.gov/files/edgar{yyyy}.html"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 6,000 daily zips on static URLs, no limits beyond 10 requests/second and a contact email; difficulty 2 only because of the 2 TB-plus volume. 2017-07-01 to 2020-05-18 is no longer available on the SEC site (the page gives no reason)."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text. The log data page states no licence and offers the files 'as is', possibly incomplete; the 2020-2025 release omits some variables."
+  },
+  "size": {
+    "records_estimate": 16000000000,
+    "bytes_estimate": 1730000000000,
+    "tokens_estimate": 780000000000,
+    "kind": "tabular",
+    "method": "CONSERVATIVE: University of Notre Dame SRAF reports 1.73 TB uncompressed over 4,839 daily files for 2003-2015, more than 15 billion records; the 2016-2017 and 2020-2025 releases are not counted. Bytes per token 2.2 from the repo estimator on two representative rows (IP, timestamp, numeric ids tokenise poorly). Not measured by ./ofd test. Treat it as a loose figure. Marginal: server access logs are not financial content and count zero toward the headline.",
+    "confidence": "low",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-edgar-log-file-data-sets. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SRAF EDGAR Server Log (Notre Dame)",
+      "url": "https://sraf.nd.edu/data/edgar-server-log/",
+      "license": "unspecified (research page)",
+      "used": "consulted",
+      "notes": "Documents robot filtering of the raw logs and gives the raw size; fetcher downloads SEC's files directly."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "sample_limit_meaning": "N*1000 rows of the newest published daily file are kept; sample value 20.",
+    "full_fetch_notes": "Full run is 6,000+ zips, 2 TB or more uncompressed (compressed several hundred GB). Skip unwanted years; most users filter robots. Check that the second release (2020-05-19 to 2025-06-30) exists before running."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "SEC accession number",
+      "note": "Each row is a download of a filing."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "SEC accession number",
+      "note": "Which annual reports were read."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "note": "News attention versus filing attention."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "note": "Attention spikes and subsequent price moves, a studied relation."
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "CIK"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikipedia pageviews dumps",
+      "url": "https://dumps.wikimedia.org/other/pageviews/",
+      "why": "Another public attention series for companies."
+    },
+    {
+      "name": "Google Trends is not bulk-accessible",
+      "url": "https://trends.google.com/",
+      "why": "Not a source, noted as blocked alternative."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

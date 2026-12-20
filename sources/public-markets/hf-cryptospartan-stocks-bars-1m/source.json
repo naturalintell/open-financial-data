@@ -1,0 +1,147 @@
+{
+  "id": "hf-cryptospartan-stocks-bars-1m",
+  "name": "US stock and ETF 1-minute bars from 2016, scraped from Alpaca (CryptoSpartan, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "CryptoSpartan (Hugging Face user), source data Alpaca Markets",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m",
+  "description": "One row per one-minute bar per US stock or ETF from 2016 onward with open, high, low, close, volume, trade count, VWAP, ticker and company name, about 604 million rows in a single 10.9 GB Parquet file. It supplies the intraday price layer that most other open US datasets lack and joins to filings by ticker.",
+  "data_types": [
+    "intraday bars",
+    "VWAP",
+    "trade counts"
+  ],
+  "formats": [
+    "Parquet"
+  ],
+  "identifiers": [
+    "ticker symbol"
+  ],
+  "update_frequency": "static snapshot (last modified 2026-07)",
+  "coverage": {
+    "start": "2016-01",
+    "end": "2026-06"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads are rate limited per IP, helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/CryptoSpartan/stocks_bars_1m/tree/main",
+      "https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m/resolve/main/{path}",
+      "https://datasets-server.huggingface.co/rows?dataset=CryptoSpartan/stocks_bars_1m"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One anonymous file download of 10.9 GB; rows API works for sampling."
+  },
+  "license": {
+    "name": "MIT (as labelled on the card); data scraped from Alpaca's Historical Bars API",
+    "url": "https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m",
+    "redistribution": "unknown",
+    "notes": "The MIT tag covers the uploader's work only; Alpaca's market-data terms govern the bars, and Alpaca's free feed is IEX-sourced and not licensed for redistribution. Treat redistribution as unknown and check before publishing."
+  },
+  "size": {
+    "records_estimate": 604208214,
+    "bytes_estimate": 53800000000,
+    "tokens_estimate": 21800000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "hf-mito0o852-ohlcv-1m",
+      "hf-fabhaus-equities-5m-enriched"
+    ],
+    "method": "Datasets-server reports 604,208,214 rows. A 600-row CSV sample over 6 offsets measured 89 bytes per row: 6.04e8 x 89 = 5.38e10 bytes; harness measured 2.47 bytes per token: 5.38e10 / 2.47 = 2.18e10 tokens. unique_fraction 0.2 (re-check): hf-mito0o852-ohlcv-1m holds 1-minute bars for US tickers from 1992 (about 20-30M rows per month in 2016-2026, versus about 5M per month here), so most of these 2016-2026 minute bars repeat that set (different upstream feed, Alpaca IEX); hf-fabhaus-equities-5m-enriched is a 5-minute aggregation of the same stocks for 2024 onward.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server and Hub tree API",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Hugging Face terms",
+      "used": "yes",
+      "notes": "Helper approach reused from other Hugging Face sources."
+    },
+    {
+      "name": "CryptoSpartan/stocks_bars_1m dataset card",
+      "url": "https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m",
+      "license": "see card",
+      "used": "consulted",
+      "notes": "Schema and row counts read from the card and the API."
+    }
+  ],
+  "prior_art_searched": "Hugging Face search for ohlcv and minute bars; Alpaca docs for the upstream API.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of 100-row pages at evenly spaced offsets. Full run downloads the single 10.9 GB Parquet file (resumable only by skipping a completed file)."
+  },
+  "edges": [
+    {
+      "to": "hf-fabhaus-equities-5m-enriched",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "5-minute bars with indicators and fundamentals for the same names; these are the finer 1-minute bars."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Map tickers to SEC issuers."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Listing venue and ETF flag."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol, date",
+      "note": "Daily short volume against intraday price action."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "Halts and resumptions visible as gaps and jumps in minute bars."
+    },
+    {
+      "to": "hf-neigezhu-china-a-share-1min",
+      "type": "complements",
+      "via": "intraday bars",
+      "note": "Same data shape for China A-shares."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "ticker -> CIK, timestamp",
+      "note": "Price reaction to 8-K events at minute resolution."
+    },
+    {
+      "to": "hf-mito0o852-ohlcv-1m",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "Larger 1-minute US stock set that spans the same 2016-2026 period."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Alpaca Market Data API",
+      "url": "https://docs.alpaca.markets/docs/about-market-data-api",
+      "why": "Upstream source; free tier needs account keys."
+    },
+    {
+      "name": "mdelcristo/NQ-F_1min_OHLCV_Parquet",
+      "url": "https://huggingface.co/datasets/mdelcristo/NQ-F_1min_OHLCV_Parquet",
+      "why": "MIT-labelled Nasdaq-100 futures minute bars."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "census-population-estimates",
+  "name": "Census Population Estimates Program (PEP): state, county, metro, city and subcounty estimates by vintage",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau (Population Division)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/popest/data.html",
+  "description": "Annual estimates of resident population and components of change (births, deaths, domestic and international migration) for the nation, states, counties, metro and micro areas, combined statistical areas, cities and towns, with age, sex, race and Hispanic-origin detail for states, counties and metros, published as bulk csv for every vintage from 1970-1980 through 2020-2025 plus intercensal series. It is the denominator for per-capita lending, deposit, housing-permit and income comparisons between places and over time.",
+  "data_types": [
+    "population estimates",
+    "demographic components of change",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "txt"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "CBSA code",
+    "CSA code",
+    "place FIPS",
+    "SUMLEV"
+  ],
+  "update_frequency": "annual (December national/state, March county/metro, May-June city and detailed demographics)",
+  "coverage": {
+    "start": "1970",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/popest/datasets/<vintage>/<geography>/<totals|asrh>/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain static csv behind directory listings; about 8,500 files and 14 GB across all vintages (a single 2020 modified-race file is 2 GB). Latest vintage alone is 305 files and 0.6 GB."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Federal work."
+  },
+  "size": {
+    "records_estimate": 120000000,
+    "bytes_estimate": 14486020787,
+    "tokens_estimate": 5470000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "census-2020-dhc-summary-file",
+      "census-acs-summary-file"
+    ],
+    "method": "Recursive listing of /programs-surveys/popest/datasets (depth 4) summed the listed sizes of csv and txt files: 8,547 files, 14,486,020,787 bytes (listing sizes are rounded to K/M so +-5%). Divided by 2.65 bytes/token measured by ./ofd test on the sample = 5.47B tokens. unique_fraction 0.3: each vintage re-publishes and revises earlier years' estimates, and the base counts come from the 2020 Census (DHC) and ACS-compatible race categories. Re-check: unique_fraction lowered from 0.3 to 0.2: the folder tree holds about 30 overlapping vintages (2000-2001 ... 2020-2025) that each restate the whole earlier series, and the 2020 modified-race county files (several GB) restate Census 2020 counts.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census PEP datasets landing pages and file layouts",
+      "url": "https://www.census.gov/programs-surveys/popest/technical-documentation/file-layouts.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Column layouts per vintage."
+    },
+    {
+      "name": "censusdis / tidycensus get_estimates",
+      "url": "https://github.com/walkerke/tidycensus",
+      "license": "MIT",
+      "used": "no",
+      "notes": "API wrappers; bulk csv is simpler and complete."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "No limit: walks every vintage folder to depth 4 and downloads every csv/txt (about 14.5 GB, 8.5k files), resumable. Cheapest useful subset: the */totals/ folders of each vintage (a few hundred MB). The 2020/modified-race-data folder alone is several GB."
+  },
+  "edges": [
+    {
+      "to": "census-2020-dhc-summary-file",
+      "type": "derived_from",
+      "via": "state/county FIPS",
+      "note": "Estimates base is the 2020 Census count."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "complements",
+      "via": "county / CBSA / place FIPS",
+      "note": "Same geographies; ACS adds socioeconomic characteristics."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "joins_on",
+      "via": "county FIPS (GeoFIPS)",
+      "note": "Per-capita personal income uses population estimates."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "joins_on",
+      "via": "area FIPS",
+      "note": "Employment per capita by county."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "joins_on",
+      "via": "county / place FIPS",
+      "note": "Permits per 1,000 residents."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "county FIPS / CBSA",
+      "note": "Deposits per capita by market."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "county FIPS / CBSA",
+      "note": "Mortgage applications per capita."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Code changes (e.g. Connecticut planning regions) explain series breaks."
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "joins_on",
+      "via": "CBSA code",
+      "note": "Metro estimates follow OMB vintages."
+    },
+    {
+      "to": "census-saipe",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Income and poverty estimates for the same counties"
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Land area for density"
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "GEOID"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census PEP API (api.census.gov/data/<year>/pep/...)",
+      "url": "https://www.census.gov/data/developers/data-sets/popest-popproj.html",
+      "why": "Keyed API variant of the same estimates."
+    },
+    {
+      "name": "Census national, state and county population projections",
+      "url": "https://www.census.gov/programs-surveys/popproj.html",
+      "why": "Forward-looking demographics for long-horizon models."
+    },
+    {
+      "name": "UN World Population Prospects",
+      "url": "https://population.un.org/wpp/Download/Standard/CSV/",
+      "why": "Country-level equivalent for non-US place series."
+    }
+  ]
+}

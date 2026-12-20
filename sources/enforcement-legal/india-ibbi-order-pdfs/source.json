@@ -1,0 +1,144 @@
+{
+  "id": "india-ibbi-order-pdfs",
+  "name": "India IBBI insolvency order PDFs: NCLT, NCLAT, Supreme Court, High Court and Board orders under the IBC (full text)",
+  "vertical": "enforcement-legal",
+  "publisher": "Insolvency and Bankruptcy Board of India",
+  "jurisdiction": "IN",
+  "homepage": "https://ibbi.gov.in/orders",
+  "description": "The order documents themselves behind the IBBI order registers: about 32,000 NCLT bench orders (admissions, resolution plan approvals, liquidations), 5,800 NCLAT appeals, 880 Supreme Court and 640 High Court orders, 900 IBBI board and disciplinary orders, plus the IBC legal framework (Act, rules, regulations, circulars, guidelines). English PDFs of 10-50 pages with debtor name, case number, creditor claims and plan terms. Companion to the listings source indian-ibbi-insolvency, which holds only the register rows.",
+  "data_types": [
+    "court and tribunal orders",
+    "insolvency resolution plans",
+    "regulatory circulars"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "case number (e.g. CP (IB) No. 1021/MB/2023)",
+    "corporate debtor name",
+    "order date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "robots.txt disallows only login areas; fetcher throttles 0.2 s; server answers in roughly 1-3 s",
+    "endpoints": [
+      "https://ibbi.gov.in/orders/<category>?page=<N>",
+      "https://ibbi.gov.in/uploads/order/<hash>.pdf",
+      "https://ibbi.gov.in/legal-framework/<category>"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "About 2,850 list pages plus about 40,000 PDF downloads (roughly 25 GB); PDF text extraction needed later (pdftotext works on the samples; some orders may be scans). About 40,800 PDFs, roughly 34 GB."
+  },
+  "license": {
+    "name": "IBBI Website Policy: Copyright Policy (free reproduction with acknowledgement)",
+    "url": "https://ibbi.gov.in/home/website-policy",
+    "redistribution": "conditional",
+    "notes": "Copyright Policy: material may be reproduced free of charge in any format without specific permission if reproduced accurately, not in a misleading context, and with source acknowledged; third-party material excluded."
+  },
+  "size": {
+    "records_estimate": 40000,
+    "bytes_estimate": 34000000000,
+    "tokens_estimate": 250000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.96,
+    "overlaps_with": [
+      "indian-ibbi-insolvency",
+      "india-supreme-court-judgments",
+      "india-high-court-judgments"
+    ],
+    "method": "Register counts from the last list-page numbers: nclt 1,624 pages x 20, nclat 291, supreme-court 44, high-courts 32, ibbi 45, ipa-rvo 4 = about 40,000 rows. Measured with pdftotext on 6 sample orders: 7,000-69,000 characters (mean about 28,000, i.e. about 6,700 tokens at 4.2 chars/token). 40,000 x about 6,300 = about 250M tokens; confidence low because the mean over 40,000 orders is not known and scans would give no text. unique_fraction 1.0 for the PDF bodies; only the register metadata overlaps indian-ibbi-insolvency. Re-check: register page counts verified (nclt 1,624, nclat 291, supreme-court 44, high-courts 32, ibbi 45, ipa-rvo 4 pages). Listing sizes (mean PDF 958 KB nclt, 363 KB nclat, 292 KB supreme-court, 230 KB ibbi) give about 34 GB of PDF. pdftotext on 9 sample PDFs gave 4,100-69,000 characters (mean 18,800); the 250M figure is an assumption that includes some very long NCLT orders and no scans. unique_fraction 0.96 because the Supreme Court and High Court rows (about 1,500) may also appear in the judgment sources.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "indian-ibbi-insolvency (catalogue source of the register listings)",
+      "url": "https://ibbi.gov.in/orders/nclt",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Same list pages; this source adds the PDF bodies."
+    }
+  ],
+  "prior_art_searched": "IBBI order registers; GitHub search for NCLT/IBBI scrapers (none maintained).",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit = rows kept per category (nclt, ibbi, supreme-court sampled) and 3 PDFs per category downloaded. Full run: all list pages for 9 order categories and 6 legal-framework categories, then every PDF into pdf/<category>/ (resumable). Convert later with pdftotext. Run several workers per category; NCLT is 1,624 pages."
+  },
+  "edges": [
+    {
+      "to": "indian-ibbi-insolvency",
+      "type": "derived_from",
+      "via": "order PDF url (pdf_links in the register)",
+      "note": "The register listing gives each order's metadata; this source holds the document bodies."
+    },
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "case number, court",
+      "note": "General High Court judgments (AWS Open Data) overlapping IBC appeals."
+    },
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "case number",
+      "note": "Supreme Court IBC judgments appear in both."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "reports_on",
+      "via": "corporate debtor name, CIN",
+      "note": "Listed companies in insolvency also announce on BSE/NSE."
+    },
+    {
+      "to": "rbi-press-releases",
+      "type": "complements",
+      "via": "lender names",
+      "note": "RBI actions on banks and NBFCs align with IBC resolution outcomes."
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US federal court opinions incl. bankruptcy: jurisdiction counterpart."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US court opinions equivalent."
+    },
+    {
+      "to": "india-mca-company-master",
+      "type": "joins_on",
+      "via": "corporate debtor name / CIN in the order text",
+      "note": ""
+    }
+  ],
+  "leads": [
+    {
+      "name": "IBBI public announcements (claims calls) and CIRP data",
+      "url": "https://ibbi.gov.in/public-announcement",
+      "why": "Per-case claim windows; already covered by the listings node."
+    },
+    {
+      "name": "IBC Code and regulations text (India Code)",
+      "url": "https://www.indiacode.nic.in/",
+      "why": "Statute text for the IBC."
+    }
+  ]
+}

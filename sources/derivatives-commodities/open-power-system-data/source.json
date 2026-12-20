@@ -1,0 +1,153 @@
+{
+  "id": "open-power-system-data",
+  "name": "Open Power System Data (OPSD): European power time series, plant registers and weather",
+  "vertical": "derivatives-commodities",
+  "publisher": "Open Power System Data project (TU Berlin, ETH Zurich, DIW Berlin, Neon)",
+  "jurisdiction": "EU",
+  "homepage": "https://open-power-system-data.org/",
+  "description": "Curated open packages for European electricity: hourly, 30-minute and 15-minute time series of load, day-ahead prices, wind and solar generation per country (2014-12 to 2020-09, from ENTSO-E and TSOs), the German renewable plant register, conventional power plants for Europe, national generation capacity, and MERRA-2-derived weather. One row is a timestamp (series files) or a plant (registers).",
+  "data_types": [
+    "power prices",
+    "load",
+    "generation",
+    "plant registers",
+    "weather"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "country code",
+    "bidding zone",
+    "EIC code",
+    "plant id",
+    "timestamp"
+  ],
+  "update_frequency": "frozen (last release 2020-10)",
+  "coverage": {
+    "start": "2014-12",
+    "end": "2020-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://data.open-power-system-data.org/time_series/latest/time_series_{15,30,60}min_singleindex.csv",
+      "https://data.open-power-system-data.org/renewable_power_plants/latest/renewable_power_plants_DE.csv",
+      "https://data.open-power-system-data.org/conventional_power_plants/latest/conventional_power_plants_EU.csv",
+      "https://data.open-power-system-data.org/national_generation_capacity/latest/national_generation_capacity_stacked.csv",
+      "https://data.open-power-system-data.org/weather_data/latest/weather_data.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSV files behind a redirect, no key. Largest is 345 MB."
+  },
+  "license": {
+    "name": "Open licences per package (attribution)",
+    "url": "https://open-power-system-data.org/legal/",
+    "redistribution": "conditional",
+    "notes": "OPSD packages carry open data licences requiring attribution; confirm per package on the legal page."
+  },
+  "size": {
+    "records_estimate": 4000000,
+    "bytes_estimate": 868000000,
+    "tokens_estimate": 250000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "entsoe-transparency",
+      "energy-charts-api"
+    ],
+    "method": "Content-Length of the seven files = 868 MB (130+39+112 MB time series, 345 MB renewable plants, 234 MB weather, 1.3 + 6.5 MB registers); 3.47 bytes/token measured on a 4 MB head of the 60-minute series. Re-check: the 30- and 15-minute series are re-samplings of the 60-minute one and all three re-publish ENTSO-E data (already catalogued as entsoe-transparency, which is the primary), and the 234 MB MERRA-2 weather grid is not financial content, so only the plant registers (about 353 MB, 40%) are counted as unique.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Open-Power-System-Data GitHub",
+      "url": "https://github.com/Open-Power-System-Data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Package builders; the compiled CSVs are fetched directly."
+    }
+  ],
+  "prior_art_searched": "OPSD GitHub organisation and data platform.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes the first N files cut at 4 MB. Full run downloads 868 MB, resumable per file."
+  },
+  "edges": [
+    {
+      "to": "entsoe-transparency",
+      "type": "derived_from",
+      "note": "Load, price and generation series are compiled from ENTSO-E and TSO data.",
+      "via": "bidding zone / timestamp"
+    },
+    {
+      "to": "energy-charts-api",
+      "type": "complements",
+      "note": "Another compilation of the same European series, still updated.",
+      "via": "country / timestamp"
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "note": "GB system data not included in OPSD packages.",
+      "via": "GB"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "joins_on",
+      "note": "Conventional plants listed in the EU ETS registry.",
+      "via": "installation / plant location (no shared key; match on name and coordinates)"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "complements",
+      "note": "US plant inventory counterpart.",
+      "via": "plant register"
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Fuel prices that drive the day-ahead prices."
+    },
+    {
+      "to": "ember-electricity-data",
+      "type": "complements",
+      "via": "country / year generation by fuel",
+      "note": "Annual generation mix against OPSD hourly series and capacity."
+    },
+    {
+      "to": "wri-global-power-plant-database",
+      "type": "complements",
+      "via": "plant name / country / coordinates",
+      "note": "Global plant register against the OPSD European plant lists."
+    },
+    {
+      "to": "entsog-transparency",
+      "type": "complements",
+      "via": "country",
+      "note": "Gas flows feeding the power plants in the OPSD register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OPSD household data and when2heat",
+      "url": "https://data.open-power-system-data.org/",
+      "why": "Household load profiles and heat demand."
+    },
+    {
+      "name": "Open Energy Platform",
+      "url": "https://openenergyplatform.org/",
+      "why": "Further open energy datasets."
+    }
+  ]
+}

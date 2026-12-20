@@ -1,0 +1,164 @@
+{
+  "id": "ca-leginfo-pubinfo",
+  "name": "California Legislative Information bulk database (bill text, analyses, votes, code sections)",
+  "vertical": "regulation",
+  "publisher": "California Legislative Counsel Bureau (leginfo.legislature.ca.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://downloads.leginfo.legislature.ca.gov/",
+  "description": "The complete California legislative database as bulk zips, one per two-year session from 1989: every bill version as CAML XML, committee bill analyses, authors, history, floor and committee votes, and the current California codes by section (Financial, Corporations, Insurance, Commercial, Civil and the other 26 codes) with the code tables of contents. California is the biggest state law-maker for consumer finance, privacy, insurance and climate disclosure.",
+  "data_types": [
+    "bills",
+    "legal text",
+    "statutes",
+    "votes",
+    "legislative analyses"
+  ],
+  "formats": [
+    "zip",
+    "dat (tab-separated)",
+    "lob (CAML XML / docx)"
+  ],
+  "identifiers": [
+    "bill id (e.g. 20250AB__004899INT)",
+    "measure type and number",
+    "law code and section number",
+    "legislator",
+    "session year"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; static files.",
+    "endpoints": [
+      "https://downloads.leginfo.legislature.ca.gov/pubinfo_{year}.zip",
+      "https://downloads.leginfo.legislature.ca.gov/pubinfo_daily_{Mon|Tue|...}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "20 session zips, about 9.1 GB compressed. The .dat files are backtick-quoted tab-separated tables with a documented schema (pubinfo_Readme.pdf); long texts live in .lob files named by the table row. Bill analyses are mostly Word documents inside .lob files."
+  },
+  "license": {
+    "name": "California Legislative Counsel Bureau terms (public records; copyright notice on bill text)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes.xhtml",
+    "redistribution": "conditional",
+    "notes": "Bill and code text carries a Copyright Legislative Counsel Bureau notice; the site permits use of the information (see Legal Notice). Confirm before redistribution."
+  },
+  "size": {
+    "records_estimate": 860000,
+    "bytes_estimate": 24500000000,
+    "tokens_estimate": 260000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed uncompressed member sizes from the central directories of the 20 session zips: BILL_VERSION lobs 8.88 GB (302,647 files), BILL_ANALYSIS lobs 11.5 GB (394,643 files, mostly docx), LAW_SECTION lobs 0.23 GB, .dat tables about 1.9 GB. The earlier 2.27B counted bill XML tags (3.59 bytes per token). Bill XML is tag-heavy; tag-stripped legislative XML measured in this audit runs about 9 raw bytes per token (US Statutes volumes, not measured on these lobs), so bill text is about 1.0B tokens, of which about 40% is distinct across repeated versions (3.8 versions per bill) = 0.40B; analyses 0.57B (0.049 tokens per docx byte, measured on 5 docx); code sections 0.06B; .dat tables 0.65B are tabular and not counted as text. Whole text is about 1.0B. California legislation covers every subject, so tokens_estimate is the financial share, 0.15 (proxy from Japan 14%, UK 15%, US Code 20% measured in this audit, not measured on this corpus) = about 260M including a share of the tables. Low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "California Legislative Information PUBINFO documentation (official)",
+      "url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_Readme.pdf",
+      "license": "public records",
+      "used": "yes",
+      "notes": "Table layouts and lob naming."
+    },
+    {
+      "name": "Open States California scraper and legislators data",
+      "url": "https://github.com/openstates/openstates-scrapers",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Not copied (GPL); reference for field meanings only."
+    }
+  ],
+  "prior_art_searched": "GitHub (leginfo pubinfo loaders, openstates), LCB site.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts bill-version lob files (plus a quarter as many analyses and the same number of code sections) read from pubinfo_2025.zip with HTTP Range requests; also the head of BILL_TBL.dat and LAW_SECTION_TBL.dat. Full run downloads all 20 session zips (about 9.1 GB, resumable); use pubinfo_daily_*.zip for increments."
+  },
+  "edges": [
+    {
+      "to": "openstates-bulk-session-csv",
+      "type": "complements",
+      "note": "Multi-state bill and vote metadata; California text is richer here.",
+      "via": "bill id"
+    },
+    {
+      "to": "openstates-people",
+      "type": "joins_on",
+      "note": "California legislators in the authors and votes tables.",
+      "via": "legislator name"
+    },
+    {
+      "to": "ca-cal-access-campaign-finance",
+      "type": "influences",
+      "note": "Campaign money (Cal-Access) and the bills and votes in this database.",
+      "via": "legislator / committee"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "Federal lobbying; the state analogue is CA lobbying disclosure.",
+      "via": "bill number"
+    },
+    {
+      "to": "ny-dfs-enforcement-actions",
+      "type": "complements",
+      "note": "Another state's financial regulator."
+    },
+    {
+      "to": "pile-of-law-state-codes",
+      "type": "complements",
+      "note": "Older snapshot of all state codes including California.",
+      "via": "code section"
+    },
+    {
+      "to": "ca-sco-pension-liabilities",
+      "type": "reports_on",
+      "note": "State pension law (Government Code) behind California pension liabilities."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "governs",
+      "note": "California Corporations Code governs California entity filings.",
+      "via": "Corporations Code"
+    },
+    {
+      "to": "calfire-dins-damage-inspections",
+      "type": "complements",
+      "note": "Insurance and disaster legislation after wildfires."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "note": "State bills parallel federal statutes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "California Code of Regulations (OAL) and California Regulatory Notice Register",
+      "url": "https://oal.ca.gov/",
+      "why": "State administrative law including DFPI and CDI regulations; no bulk feed."
+    },
+    {
+      "name": "California DFPI enforcement actions and licensee data",
+      "url": "https://dfpi.ca.gov/",
+      "why": "State financial regulator; enforces the Financial Code in this database."
+    },
+    {
+      "name": "LegiScan bulk datasets (all states)",
+      "url": "https://legiscan.com/datasets",
+      "why": "All 50 states' bills as JSON by session; needs a free account and API key."
+    }
+  ]
+}

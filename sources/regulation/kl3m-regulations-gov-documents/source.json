@@ -1,0 +1,150 @@
+{
+  "id": "kl3m-regulations-gov-documents",
+  "name": "KL3M regulations.gov documents and comment attachments (pre-tokenized)",
+  "vertical": "regulation",
+  "publisher": "ALEA Institute (KL3M Data Project)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/alea-institute/kl3m-data-reg-docs",
+  "description": "549,689 parquet rows of regulations.gov content in the KL3M corpus: rule and notice documents (content.pdf/htm) and, unlike the Common Pile version, the comment attachments (attachment_N.pdf), for dockets of about 50 agencies, stored as token ids. The finance dockets (CFTC, EBSA, CFPB, SEC, CDFI, Ex-Im, BIS) are about 2% of it; the rest is environmental and transport rulemaking.",
+  "data_types": [
+    "rulemaking documents",
+    "public comment attachments"
+  ],
+  "formats": [
+    "parquet (kl3m-004-128k-cased token ids)"
+  ],
+  "identifiers": [
+    "regulations.gov document id",
+    "docket id",
+    "agency"
+  ],
+  "update_frequency": "static snapshot (kl3m-data 2025)",
+  "coverage": {
+    "start": "1995",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/alea-institute/kl3m-data-reg-docs/tree/main/data",
+      "https://huggingface.co/datasets/alea-institute/kl3m-data-reg-docs/resolve/main/data/train-{nnnnn}-of-00113.parquet",
+      "https://huggingface.co/alea-institute/kl3m-004-128k-cased/resolve/main/tokenizer.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "113 public parquet files (10 GB), no key; text is token ids (pyarrow and tokenizers needed). Rows are shuffled across agencies, so the finance filter is on the agency prefix of the docket id."
+  },
+  "license": {
+    "name": "CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material",
+    "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-snapshot-20250324",
+    "redistribution": "yes",
+    "notes": "Dataset card says CC-BY-4.0 and that every source was screened as public domain, US government work or permissively licensed; the KL3M paper (arXiv 2504.07854) documents the legal basis."
+  },
+  "size": {
+    "records_estimate": 549689,
+    "bytes_estimate": 28000000000,
+    "tokens_estimate": 55000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "common-pile-regulations",
+      "regulations-gov"
+    ],
+    "method": "Exact token count from the 113 parquet footers: 7.05B kl3m tokens (3.70 bytes per token measured by ./ofd test) over 549,689 rows. 13,593 rows from 14 random files: 92% of rows have a twin with the same id (text/plain and text/markdown extractions of one file), so unique tokens are about 52% = 3.7B; agency prefix of the docket id gives the finance share: CFTC 0.65%, EBSA 0.37%, CFPB 0.28%, CDFI/EIB/BIS/DOL-ETA about 0.2% of tokens in the sample, about 1.9% in all (only 33 CFPB and 67 CFTC documents, so +/-40%). 3.7B x 1.9% = about 70M tokens. Counted at unique_fraction 1.0 because the comment attachments are not in federal-register or common-pile-regulations; the existing regulations-gov source is difficulty 3 and counts nothing. Low confidence. Correction: tokens lowered from 70M to 55M (1.5% instead of 1.9%) because BIS (export controls) and DOL-ETA (employment training), about 0.4% of tokens, are not financial.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "alea-institute/kl3m-data (acquisition pipeline)",
+      "url": "https://github.com/alea-institute/kl3m-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Source code that produced the corpus; the S3 originals (s3://data.kl3m.ai) are requester-pays, so the Hugging Face parquet is the easy route."
+    },
+    {
+      "name": "alea-institute/kl3m-004-128k-cased tokenizer",
+      "url": "https://huggingface.co/alea-institute/kl3m-004-128k-cased",
+      "license": "CC-BY-4.0 (model card)",
+      "used": "yes",
+      "notes": "tokenizer.json is a byte-level BPE; fetch.py contains a stdlib decoder that turns token ids back into text."
+    },
+    {
+      "name": "Mirrulations (MoravianUniversity)",
+      "url": "https://github.com/MoravianUniversity/mirrulations",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "S3 mirror behind the directory's regulations-gov node."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card, GitHub alea-institute/kl3m-data, directory ./ofd search regulations.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "Sample mode: limit=N rows decoded from random row groups of random parquet files. 113 parquet files, 10 GB, resumable. Filter rows whose docket-id prefix is a financial agency (CFTC, SEC, CFPB, EBSA, FDIC, OCC, FRS, TREAS, CDFI, EIB, FHFA, NCUA, SBA, FINCEN, IRS); keep only text/markdown rows to avoid the duplicate extraction."
+  },
+  "edges": [
+    {
+      "to": "regulations-gov",
+      "type": "derived_from",
+      "via": "regulations.gov document id",
+      "note": "Pre-extracted subset of the Mirrulations layer; this route avoids the S3 crawl."
+    },
+    {
+      "to": "common-pile-regulations",
+      "type": "complements",
+      "via": "regulations.gov document id",
+      "note": "Common Pile has FR documents only; this adds comment attachments."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "SEC file number",
+      "note": ""
+    },
+    {
+      "to": "cftc-public-comments",
+      "type": "complements",
+      "via": "CFTC docket / RIN",
+      "note": "Comment letters on CFTC rules."
+    },
+    {
+      "to": "fdic-rulemaking-comments",
+      "type": "complements",
+      "via": "docket id",
+      "note": ""
+    },
+    {
+      "to": "federal-register",
+      "type": "joins_on",
+      "via": "docket id / RIN",
+      "note": "Each rulemaking document links to its Federal Register notice."
+    },
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "via": "RIN",
+      "note": "Rules planned in the Unified Agenda."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "via": "agency CFPB",
+      "note": "Rulemaking side of the CFPB."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KL3M dockets (RECAP docket sheets, 7.4B tokens)",
+      "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-dockets",
+      "why": "Tokenized PACER dockets; overlaps courtlistener-recap-archive."
+    }
+  ]
+}

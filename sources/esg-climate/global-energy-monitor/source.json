@@ -1,0 +1,177 @@
+{
+  "id": "global-energy-monitor",
+  "name": "Global Energy Monitor asset trackers and ownership graph (public Ownership Tracing API)",
+  "vertical": "esg-climate",
+  "publisher": "Global Energy Monitor",
+  "jurisdiction": "Global",
+  "homepage": "https://globalenergymonitor.org/",
+  "description": "About 59,000 fossil-fuel, steel, cement and bioenergy assets (coal plants and mines, gas and oil pipelines, oil and gas plants, iron and steel plants, iron ore mines, cement plants, bioenergy) with status, capacity, location and per-tracker fields, linked to about 27,700 owner entities (with LEI and PermID where known) through an ownership graph that traces assets to ultimate parents. A direct bridge from physical assets to listed companies and their financing.",
+  "data_types": [
+    "asset registry",
+    "ownership relationships",
+    "capacity and emissions estimates"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "GEM asset id (G/U/L/P/M prefixes)",
+    "GEM entity id (E...)",
+    "LEI",
+    "PermID",
+    "coordinates"
+  ],
+  "update_frequency": "continuous (trackers released two to four times a year)",
+  "coverage": {
+    "start": "current",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; limit capped at 500 rows per page (422 above).",
+    "endpoints": [
+      "https://api.globalenergymonitor.org/assets",
+      "https://api.globalenergymonitor.org/entities",
+      "https://api.globalenergymonitor.org/owners",
+      "https://api.globalenergymonitor.org/assets/{id}",
+      "https://api.globalenergymonitor.org/catalog/sources"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless JSON API, but about 75% of the content (asset detail, about 190 of 255 MB) needs one request per asset: 59k detail requests, 3-4 hours at the default throttle, plus 120 list pages. That is per-entity crawling (rubric 3). The official spreadsheet downloads and gem.wiki are behind a request form / Cloudflare (403) and are not used."
+  },
+  "license": {
+    "name": "CC BY 4.0 (GEM tracker data, unless otherwise noted)",
+    "url": "https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/",
+    "redistribution": "conditional",
+    "notes": "GEM states its tracker data is under CC BY 4.0 unless noted and offers a form to request a commercial exemption from its CC licence. Exceptions exist (e.g. methane-plume data from Carbon Mapper is CC BY-NC-SA). The API itself states no licence, so attribute GEM and the tracker named in each asset's source record."
+  },
+  "size": {
+    "records_estimate": 146000,
+    "bytes_estimate": 255000000,
+    "tokens_estimate": 80700000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API totals: 58,821 assets, 27,707 entities, 27,690 owner aggregates. Sample bytes per record (40 rows each): assets 0.53 KB, entities 0.56 KB, owners 0.62 KB, asset detail 3.2 KB. x totals = 31 + 16 + 17 + 190 = about 255 MB; / 3.16 bytes per token measured by ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GEM Ownership Tracing API (official, keyless)",
+      "url": "https://api.globalenergymonitor.org/",
+      "license": "CC BY 4.0 (tracker data); API licence not stated",
+      "used": "yes",
+      "notes": "Endpoint list read from its root document; paging and field names from live responses."
+    },
+    {
+      "name": "GEM interim maps data on public CDN",
+      "url": "https://globalenergymonitor.github.io/interim-maps/trackers/gcpt/",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Per-tracker GeoJSON (publicgemdata.nyc3.cdn.digitaloceanspaces.com/interim_maps/*.geojson) used by GEM's own map pages; alternative to the API for bulk."
+    },
+    {
+      "name": "GEM spreadsheet downloads",
+      "url": "https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/",
+      "license": "form-gated",
+      "used": "no",
+      "notes": "Download goes through a request form, so not scripted."
+    }
+  ],
+  "prior_art_searched": "GEM site and API root; GitHub search found only consumers of the Excel files.",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit = rows of assets, entities and owners lists and number of asset-detail records. Full run: about 120 list pages + 59k detail requests (resumable in blocks of 500 ids; budget 3-4 hours at the default 0.2 s spacing). Not fetched: /entities/{id}/owners and trace endpoints (27k calls) for the explicit relationship edge list; /ownership/graph may offer a bulk traversal worth testing later."
+  },
+  "edges": [
+    {
+      "to": "climate-trace",
+      "type": "joins_on",
+      "note": "Climate TRACE power, steel, cement and mining assets share owners, names and coordinates with GEM assets.",
+      "via": "asset name / coordinates / owner"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Entities carry LEIs.",
+      "via": "LEI"
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "note": "PermID and names map to Wikidata companies.",
+      "via": "PermID"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "US power plants and mines by EIA plant/mine code.",
+      "via": "plant id"
+    },
+    {
+      "to": "wri-global-power-plant-database",
+      "type": "complements",
+      "note": "Overlapping global power plant list with owners.",
+      "via": "plant name / coordinates"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Reported emissions at US plants and mines.",
+      "via": "facility"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "note": "Owner entities include SEC registrants and their subsidiaries.",
+      "via": "LEI"
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "note": "Entity names resolve to registered companies.",
+      "via": "company name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "GEM interim map GeoJSON files (per tracker)",
+      "url": "https://publicgemdata.nyc3.cdn.digitaloceanspaces.com/interim_maps/gcpt_map_2026-08.geojson",
+      "why": "Whole-tracker snapshots on GEM's CDN: GCPT shown; other trackers (GOGPT, GGIT, GOIT, GIST, GCT) follow the same pattern."
+    },
+    {
+      "name": "GEM Global Energy Ownership Tracker",
+      "url": "https://globalenergymonitor.org/projects/global-energy-ownership-tracker/",
+      "why": "Parent-subsidiary ownership data feeding the entity graph."
+    },
+    {
+      "name": "GEM wiki (gem.wiki)",
+      "url": "https://www.gem.wiki/",
+      "why": "Per-asset narrative pages with sources; returned HTTP 403 (Cloudflare) to scripted clients."
+    },
+    {
+      "name": "Banking on Climate Chaos / fossil finance datasets",
+      "url": "https://www.bankingonclimatechaos.org/",
+      "why": "Bank financing of fossil assets; links banks to owners; check terms."
+    },
+    {
+      "name": "Urgewald Global Coal Exit List",
+      "url": "https://www.coalexit.org/",
+      "why": "Company-level coal exposure; data licensed on request."
+    },
+    {
+      "name": "Global Oil and Gas Extraction Tracker",
+      "url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+      "why": "Field-level oil and gas production and reserves."
+    }
+  ]
+}

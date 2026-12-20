@@ -1,0 +1,166 @@
+{
+  "id": "bis-otc-derivatives-statistics",
+  "name": "BIS derivatives statistics: OTC outstanding, OTC turnover and exchange-traded derivatives (bulk)",
+  "vertical": "derivatives-commodities",
+  "publisher": "Bank for International Settlements (BIS)",
+  "jurisdiction": "Global",
+  "homepage": "https://data.bis.org/topics/OTC_DER",
+  "description": "Full bulk dataflows from the BIS Data Portal for the global derivatives market: semi-annual OTC derivatives outstanding (notional and gross market value by risk category, instrument, counterparty sector, maturity and currency), the triennial OTC turnover survey (by instrument, currency pair, execution method, reporting country) and exchange-traded futures and options turnover and open interest. One row is one SDMX series observation.",
+  "data_types": [
+    "derivatives statistics",
+    "notional amounts",
+    "turnover",
+    "time series"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "BIS series key",
+    "reporting country (ISO)",
+    "currency (ISO 4217)",
+    "risk category",
+    "instrument",
+    "exchange"
+  ],
+  "update_frequency": "semi-annual (OTC outstanding), triennial (turnover), quarterly (exchange-traded)",
+  "coverage": {
+    "start": "1986",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://data.bis.org/static/bulk/WS_OTC_DERIV2_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_DER_OTC_TOV_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_XTD_DERIV_csv_flat.zip",
+      "https://data.bis.org/bulkdownload"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static zips (1.5, 3.0 and 13.9 MB), no key. The portal has a Cloudflare turnstile for browser users but the static bulk URLs answer plain HTTP."
+  },
+  "license": {
+    "name": "BIS terms and conditions (reuse with attribution)",
+    "url": "https://www.bis.org/about/terms-conditions",
+    "redistribution": "conditional",
+    "notes": "BIS permits copying and reuse of statistics with the source acknowledged; read the terms page for commercial limits."
+  },
+  "size": {
+    "records_estimate": 1800000,
+    "bytes_estimate": 920000000,
+    "tokens_estimate": 277000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "bis-statistics"
+    ],
+    "method": "Unzipped sizes read from the three zips: 61 MB + 125 MB + 734 MB = 920 MB; 3.32 bytes/token measured on 5,000-row heads by ./ofd test. Rows from measured row widths (267, 542 and 547 bytes). Re-check: the same three flat zips are part of the bis-statistics bulk source (27 datasets, which counts these 920 MB in its own total), so unique_fraction is 0 here to avoid counting them twice.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sdmx1",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "SDMX client that can read the BIS API; the bulk zips avoid it."
+    },
+    {
+      "name": "BIS R package",
+      "url": "https://cran.r-project.org/package=BIS",
+      "license": "GPL-3",
+      "used": "no",
+      "notes": "GPL; not copied."
+    }
+  ],
+  "prior_art_searched": "PyPI, CRAN, BIS data portal bulk download page.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N is the first N datasets; sample reads only the first 5,000 CSV rows of each through HTTP Range (no full zip download). Full run downloads the three zips (19 MB) and unzips them (about 920 MB of CSV), resumable. Same data as WS_OTC_DERIV2, WS_DER_OTC_TOV and WS_XTD_DERIV inside bis-statistics."
+  },
+  "edges": [
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "US weekly swap exposure versus BIS global outstanding notional.",
+      "via": "risk category / notional"
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "note": "Trade-level US swap prints behind the aggregate OTC statistics.",
+      "via": "instrument / currency"
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "note": "EU derivatives reference and transparency data.",
+      "via": "instrument class"
+    },
+    {
+      "to": "bis-statistics",
+      "type": "part_of",
+      "note": "These three dataflows are also inside the 27-dataset BIS bulk download.",
+      "via": "WS_OTC_DERIV2 / WS_DER_OTC_TOV / WS_XTD_DERIV dataflows"
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "joins_on",
+      "note": "Same reporting-bank countries; derivatives exposures versus cross-border claims.",
+      "via": "reporting country"
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "note": "Exchange-traded volumes against BIS XTD aggregates.",
+      "via": "exchange"
+    },
+    {
+      "to": "cboe-cfe-futures-statistics",
+      "type": "complements",
+      "note": "Exchange-level futures volume and open interest.",
+      "via": "exchange"
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "ECB derivatives holdings and MFI data.",
+      "via": "euro area"
+    },
+    {
+      "to": "occ-options-volume",
+      "type": "complements",
+      "via": "exchange-traded options volume",
+      "note": "US listed options volume against BIS exchange-traded turnover."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "commodity / instrument class",
+      "note": "Positioning in US futures against global exchange-traded turnover."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS semi-annual OTC derivatives statistics press tables (Excel)",
+      "url": "https://www.bis.org/statistics/derstats.htm",
+      "why": "Published tables and commentary text."
+    },
+    {
+      "name": "BIS quarterly review derivatives chapters",
+      "url": "https://www.bis.org/publ/qtrpdf/",
+      "why": "Analysis text on derivatives markets."
+    }
+  ]
+}

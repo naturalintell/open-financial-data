@@ -1,0 +1,159 @@
+{
+  "id": "resourcecontracts-org",
+  "name": "ResourceContracts.org: full text of oil, gas, mining and concession contracts (NRGI / World Bank)",
+  "vertical": "public-finance",
+  "publisher": "Natural Resource Governance Institute (NRGI) with the World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://resourcecontracts.org",
+  "description": "OCR and human-reviewed full text of about 5,100 signed contracts between governments and companies for oil, gas and mining rights plus some timber, plantation and renewable-energy concessions, with page-level text: production-sharing agreements, concessions, exploration licences, joint-operating agreements, royalty and tax clauses, stability and arbitration terms, in 70+ countries. Each record carries OCDS ids, country, year signed, resource and contract type. It is real signed commercial and fiscal contract prose, the closest open analogue to credit agreements and project-finance documents for the extractive sector.",
+  "data_types": [
+    "contract full text",
+    "extractive-sector agreements",
+    "OCR text"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "open_contracting_id (OCDS)",
+    "ISO country code",
+    "resource type",
+    "contract type"
+  ],
+  "update_frequency": "irregular (new contracts added by NRGI and partner governments)",
+  "coverage": {
+    "start": "1900s (earliest contracts); mostly 1990-2022",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; the fetcher uses the shared 0.2 s per-host throttle.",
+    "endpoints": [
+      "https://api.resourcecontracts.org/contracts?per_page=100&from=OFFSET",
+      "https://api.resourcecontracts.org/contract/{id}/text",
+      "https://api.resourcecontracts.org/contracts/summary"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API. Listing is offset-paged (100 per call, 52 calls) and text needs one call per contract (about 5,100 calls, one per second is fine). `page=` is ignored: use `from=`. Some scanned contracts have empty OCR text (2 of 80 sampled)."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 (site terms)",
+    "url": "https://resourcecontracts.org/terms",
+    "redistribution": "conditional",
+    "notes": "The site states content is licensed under Attribution-ShareAlike 4.0 International; the contracts themselves are public documents published by governments. Attribute NRGI and share derivatives alike."
+  },
+  "size": {
+    "records_estimate": 5125,
+    "bytes_estimate": 730000000,
+    "tokens_estimate": 175000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listing total 5,125 contracts (counted, 52 list pages). Later re-sample of 40 random contracts (seed 7, random offsets, independent of the earlier 80): 0 empty, mean 145.7 thousand characters, 137.1 thousand after stripping <br /> markup; the earlier 80-contract sample gave 156.6 thousand with 5 percent empty. Taking 137k clean characters x 5,125 x 0.95 non-empty = about 667M characters, at about 4.0 characters per token = about 170-175M tokens; distribution is heavy-tailed (5k to 980k characters), so uncertainty is wide. Supporting not core: signed concession and licence contracts with fiscal terms, but much of each is technical and boilerplate rather than financial prose.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NRGI resourcecontracts API docs",
+      "url": "https://api.resourcecontracts.org",
+      "license": "CC BY-SA 4.0",
+      "used": "consulted",
+      "notes": "Endpoints confirmed live; no official bulk dump found, so the fetcher walks the listing."
+    },
+    {
+      "name": "NRGI/ResourceContracts GitHub",
+      "url": "https://github.com/NRGI",
+      "license": "various",
+      "used": "no",
+      "notes": "Application source repos, not a bulk-download client."
+    }
+  ],
+  "prior_art_searched": "resourcecontracts.org developer pages, api.resourcecontracts.org, github.com/NRGI, PyPI",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "About 52 list calls plus 5,125 text calls, roughly 20-30 minutes at default throttle and about 800 MB JSON on disk. Resumable (existing contracts/{id}.json skipped). Strip <br /> from page text when parsing. Pages with empty text are scanned images with no OCR. About 5 percent of contracts are scanned images with empty text; keep the record, skip the body."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "via": "country, project",
+      "note": "World Bank documents describe the same extractive-sector projects and fiscal regimes."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "open_contracting_id (OCDS)",
+      "note": "ResourceContracts records carry OCDS-style open_contracting_id values; the registry lists OCDS procurement publishers (not confirmed that ResourceContracts is one)."
+    },
+    {
+      "to": "aiddata-chinese-lending-datasets",
+      "type": "complements",
+      "via": "country, counterparty",
+      "note": "Resource-backed loans and concession contracts cover the same host governments."
+    },
+    {
+      "to": "world-bank-projects-operations",
+      "type": "complements",
+      "via": "country",
+      "note": "Lending projects for oil, gas and mining sectors."
+    },
+    {
+      "to": "imf-article-iv-country-reports-dsa",
+      "type": "reports_on",
+      "via": "country, resource revenue",
+      "note": "IMF reports analyse resource-revenue regimes set by these contracts."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "influences",
+      "via": "resource (oil, gas, metals)",
+      "note": "Royalty and profit-share terms are priced against commodity prices."
+    },
+    {
+      "to": "jodi-oil-gas",
+      "type": "complements",
+      "via": "country, resource (oil, gas)",
+      "note": "Production and trade volumes for the countries whose petroleum contracts are published here."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "resource, country",
+      "note": "Energy production and price data against which petroleum fiscal terms are read."
+    },
+    {
+      "to": "colombia-secop-ii-contracts",
+      "type": "complements",
+      "via": "",
+      "note": "Another government contract text/records source, from the procurement side."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "company / contracting party name",
+      "note": "Listed oil and mining companies file the same concessions and production-sharing agreements as exhibits and describe them in 10-K/20-F."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenOil Contracts and OpenOil Fiscal Models",
+      "url": "https://openoil.net",
+      "why": "Annotated contract clauses and fiscal models that sit on top of the same contracts."
+    },
+    {
+      "name": "Rights and Resources / ResourceContracts annotations (per-clause tags)",
+      "url": "https://api.resourcecontracts.org/contract/{id}/annotations",
+      "why": "Human-tagged clause categories for training clause classifiers."
+    }
+  ]
+}

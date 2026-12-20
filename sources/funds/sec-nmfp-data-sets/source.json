@@ -1,0 +1,160 @@
+{
+  "id": "sec-nmfp-data-sets",
+  "name": "SEC Form N-MFP Data Sets",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/dera-form-n-mfp-data-sets",
+  "description": "Structured extracts of Form N-MFP, the monthly report of every US money market fund: series-level assets, WAM/WAL, daily and weekly liquid assets, NAV per share, net flows, yields, and security-level portfolio holdings (issuer, instrument, maturity, yield, repo collateral, ratings). September 2010 onward (quarterly files to 2022 Q2, monthly after).",
+  "data_types": [
+    "fund holdings",
+    "money market funds",
+    "liquidity",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID",
+    "class ID",
+    "CUSIP",
+    "LEI",
+    "accession number"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2010-09",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/form-n-mfp-data-sets/{yyyy}q{q}_nmfp.zip",
+      "https://www.sec.gov/files/dera/data/form-n-mfp-data-sets/{yyyymmdd}-{yyyymmdd}_nmfp.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 100 static zip files, 1.1 GB total; the only requirement is a contact email in the User-Agent."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 6839400000,
+    "tokens_estimate": 2279800000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes read from the SEC download page: 1140 MB compressed in total. Page-reported totals: 722 MB across 47 quarterly zips plus 417 MB across 53 monthly zips (1,140 MB). Assumed 6x expansion (unmeasured).  Divided by 3.0 bytes/token (assumed typical TSV; not measured on a sample). The page lists 100 files, 1,139.9 MB. AUDIT 2026-12-11: unique_fraction 1.0 -> 0.1: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-nmfp-data-sets. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every zip listed on the SEC data set page (about 1.1 GB compressed) and keeps them zipped; resumable. In sample mode the newest zip is read through HTTP Range requests. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "ofr-us-money-market-fund-data",
+      "type": "derived_from",
+      "note": "OFR aggregates are built from N-MFP."
+    },
+    {
+      "to": "ofr-short-term-funding-monitor",
+      "type": "complements"
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "note": "Repo and ON RRP rates behind fund repo holdings."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements"
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "note": "Money funds report on N-MFP not N-PORT."
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK"
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "EU MMF register (esma_registers_mmf04)."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements"
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "note": "Ratings of eligible money-market securities."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Reporting form and filing rules sit in 17 CFR (Parts 249, 274)."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "note": "Parsed extract of filings held in the full archive."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Money Market Fund Statistics",
+      "url": "https://www.sec.gov/dera/data/money-market-fund-information",
+      "why": "Monthly SEC statistics workbook on money funds."
+    },
+    {
+      "name": "SEC Form N-MFP readme",
+      "url": "https://sec.gov/files/nmfp_readme.pdf",
+      "why": "Table definitions."
+    },
+    {
+      "name": "Form N-MFP3 filings on EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "New form version from 2024 may need raw XML collection if data sets lag (SEC paused updates in 2025)."
+    }
+  ]
+}

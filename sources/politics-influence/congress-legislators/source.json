@@ -1,0 +1,167 @@
+{
+  "id": "congress-legislators",
+  "name": "unitedstates/congress-legislators (every member of Congress since 1789, with cross-reference ids)",
+  "vertical": "politics-influence",
+  "publisher": "@unitedstates project (GovTrack, Sunlight Foundation alumni, volunteers)",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/unitedstates/congress-legislators",
+  "description": "The canonical open table of every US senator, representative, delegate and executive-branch officer: biographical data, each term with party, state, district and dates, committee assignments, social media, district offices, and the id crosswalk (bioguide, thomas, lis, govtrack, opensecrets, fec, votesmart, icpsr, wikidata, ballotpedia, cspan, house_history). It is the join table that connects votes, donations, lobbying, trades and bills.",
+  "data_types": [
+    "people",
+    "terms",
+    "committees",
+    "identifier crosswalk"
+  ],
+  "formats": [
+    "yaml",
+    "csv"
+  ],
+  "identifiers": [
+    "bioguide",
+    "govtrack",
+    "opensecrets",
+    "fec",
+    "icpsr",
+    "lis",
+    "thomas",
+    "wikidata",
+    "ballotpedia",
+    "votesmart",
+    "cspan"
+  ],
+  "update_frequency": "as members change (several commits per month)",
+  "coverage": {
+    "start": "1789",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static GitHub Pages files.",
+    "endpoints": [
+      "https://unitedstates.github.io/congress-legislators/{file}.yaml|csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Ten static files, 13 MB total."
+  },
+  "license": {
+    "name": "CC0 1.0 (public domain dedication)",
+    "url": "https://github.com/unitedstates/congress-legislators/blob/main/LICENSE",
+    "redistribution": "yes",
+    "notes": "Repository is CC0."
+  },
+  "size": {
+    "records_estimate": 12800,
+    "bytes_estimate": 12845865,
+    "tokens_estimate": 3700000,
+    "kind": "mixed",
+    "method": "Measured: 10 files totalling 12.85 MB (12,232 historical + 539 current legislators) / 3.46 bytes per token from ./ofd test. The CSV files duplicate the YAML; counting both. The two CSV files (1.7 MB) repeat fields of the YAML,. Negligible.",
+    "confidence": "high",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "unitedstates/congress-legislators",
+      "url": "https://github.com/unitedstates/congress-legislators",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "The dataset itself; fetcher pulls its published files from GitHub Pages."
+    },
+    {
+      "name": "unitedstates/congress",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Scrapers for bills, votes and amendments from govinfo/congress.gov."
+    }
+  ],
+  "prior_art_searched": "GitHub (unitedstates org), Voteview and govtrack data pages.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = number of files (10 is everything). Files are re-downloaded each run because the repo changes daily."
+  },
+  "edges": [
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "Voteview members carry bioguide and icpsr ids.",
+      "via": "bioguide/icpsr"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "joins_on",
+      "note": "Each legislator lists their FEC candidate ids.",
+      "via": "FEC candidate id"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Covered-official and government-entity fields in lobbying reports name these members."
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "joins_on",
+      "note": "Disclosure filers are matched to members by name and state/district.",
+      "via": "name + StateDst"
+    },
+    {
+      "to": "senate-financial-disclosures",
+      "type": "joins_on",
+      "note": "Senate filers matched by name and state.",
+      "via": "name + state"
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "joins_on",
+      "note": "Sponsors and cosponsors carry bioguide ids.",
+      "via": "bioguide"
+    },
+    {
+      "to": "congressional-record",
+      "type": "joins_on",
+      "note": "Speakers in the Record are identified by bioguide id.",
+      "via": "bioguide"
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "note": "Wikidata ids connect members to the open knowledge graph.",
+      "via": "wikidata"
+    }
+  ],
+  "leads": [
+    {
+      "name": "unitedstates/congress bill/vote/amendment scrapers",
+      "url": "https://github.com/unitedstates/congress",
+      "why": "Bulk bill status and roll-call vote XML with sponsors."
+    },
+    {
+      "name": "GovTrack bulk data",
+      "url": "https://www.govtrack.us/developers/data",
+      "why": "Bills, votes and members since 1973 with stable ids."
+    },
+    {
+      "name": "Bioguide (Biographical Directory of the US Congress)",
+      "url": "https://bioguide.congress.gov/",
+      "why": "Authoritative biographies."
+    },
+    {
+      "name": "US state legislators: Open States",
+      "url": "https://open.pluralpolicy.com/data/",
+      "why": "State legislator, bill and vote bulk data (needs registration for the API)."
+    },
+    {
+      "name": "ProPublica Congress API (retired)",
+      "url": "https://projects.propublica.org/api-docs/congress-api/",
+      "why": "Retired; listed to avoid rediscovery."
+    }
+  ]
+}

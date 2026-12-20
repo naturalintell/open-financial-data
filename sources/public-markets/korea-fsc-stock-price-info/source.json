@@ -1,0 +1,149 @@
+{
+  "id": "korea-fsc-stock-price-info",
+  "name": "Korea FSC stock price information: daily prices and market cap of all KRX-listed securities (data.go.kr)",
+  "vertical": "public-markets",
+  "publisher": "Financial Services Commission (Korea), via Public Data Portal",
+  "jurisdiction": "KR",
+  "homepage": "https://www.data.go.kr/data/15094808/openapi.do",
+  "description": "Official daily end-of-day record for every KOSPI, KOSDAQ and KONEX security: close, change, open, high, low, volume, traded value, shares outstanding and market capitalisation, from 2013. It is the legitimate open route to Korean listed prices now that the KRX data marketplace is a login-gated portal.",
+  "data_types": [
+    "daily prices",
+    "market capitalisation",
+    "trading volume"
+  ],
+  "formats": [
+    "JSON"
+  ],
+  "identifiers": [
+    "ISIN",
+    "short code",
+    "corporate registration number"
+  ],
+  "update_frequency": "daily (next business day)",
+  "coverage": {
+    "start": "2013-01-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free development key: 10,000 calls per day (production account can be raised on request). Data updates once a day, about 1 p.m. on the next business day.",
+    "endpoints": [
+      "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getStockPriceInfo_V2?serviceKey={key}&resultType=json&beginBasDt={YYYYMMDD}&endBasDt={YYYYMMDD}&numOfRows=1000&pageNo={n}",
+      "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getSecuritiesPriceInfo_V2 (ETFs and other beneficiary certificates)",
+      "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getPreemptiveRightCertificatePriceInfo_V2 and getPreemptiveRightSecuritiesPriceInfo_V2"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key from data.go.kr (development accounts are auto-approved), then paging by month: about 7.8M share rows = about 7,800 calls of 1,000 rows, plus the ETF and rights operations, so the 10,000 calls per day dev quota means a multi-day resumable run. Terms (no redistribution, no commercial use) are restrictive. Written from the portal's published swagger spec (V2 path, which a later check found: an earlier version used the discontinued /service/GetStockSecuritiesInfoService path, which answers NO_OPENAPI_SERVICE_ERROR); not run end to end because no key exists."
+  },
+  "license": {
+    "name": "KOGL Type 4 (Korea Open Government Licence: attribution, no commercial use, no derivatives)",
+    "url": "https://www.data.go.kr/data/15094808/openapi.do",
+    "redistribution": "no",
+    "notes": "Stated on the dataset page (read in a later check): public work type 4, source attribution, no commercial use, no modification. The page adds that unauthorised third-party provision and redistribution is strictly prohibited whether or not commercial, and that commercial users must buy the data from the owner, Korea Exchange (KRX Data Marketplace, data.krx.co.kr). An earlier version wrongly recorded Type 1 with commercial use allowed."
+  },
+  "size": {
+    "records_estimate": 7800000,
+    "bytes_estimate": 2700000000,
+    "tokens_estimate": 1100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED, not measured: about 2,300 listed shares on average (about 1,800 in 2013 rising to about 2,800 in 2026) x about 3,400 trading days = 7.8M rows; each JSON row with 15 fields and a Korean name about 350 bytes = 2.7 GB; at an assumed 2.4 bytes per token for numeric JSON = 1.1B tokens. ETF (beneficiary certificate) rows are not included and would add a few million rows.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://www.data.go.kr/ and sign up or log in (free; you can use a social login).",
+      "Open https://www.data.go.kr/data/15094808/openapi.do and click 'Request for use' (활용신청).",
+      "Tick the terms (the data is KOGL type 4: attribution, non-commercial, no redistribution), pick the development account (개발계정); approval is automatic, often within minutes.",
+      "Open My Page > Open API > Development account (마이페이지 > 오픈API > 개발계정), click the service, and copy the 'General Decoding key' (일반 인증키(Decoding)).",
+      "Add to .env: DATA_GO_KR_KEY=<the decoding key, not the encoded one>",
+      "Verify: ./ofd test korea-fsc-stock-price-info --limit 2 (should write sample/stock_since_*.jsonl). Error SERVICE_KEY_IS_NOT_REGISTERED_ERROR just after approval means wait up to an hour."
+    ],
+    "env": [
+      "DATA_GO_KR_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Public Data Portal dataset 15094808 (official)",
+      "url": "https://www.data.go.kr/data/15094808/openapi.do",
+      "license": "Korea Open Government Licence",
+      "used": "yes",
+      "notes": "Endpoint, parameters and field names from the portal's swagger spec for GetStockSecuritiesInfoService_V2."
+    },
+    {
+      "name": "FinanceDataReader",
+      "url": "https://github.com/FinanceData/FinanceDataReader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community client for KRX prices; different upstream."
+    }
+  ],
+  "prior_art_searched": "data.go.kr, GitHub for GetStockSecuritiesInfoService.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = pages of 1000 rows of the shares operation over the last 10 days (sample/ folder). Full run walks month by month back to 2013-01 using beginBasDt/endBasDt, for all four operations (stock, securities, two rights operations), one file per operation and month, resumable (a month file is written only when all its pages are in; the current month is refreshed). Needs DATA_GO_KR_KEY and at least two days at the dev quota. Not live-tested: needs a key; the V2 endpoint and parameters come from the portal's swagger JSON."
+  },
+  "edges": [
+    {
+      "to": "korea-ecos-statistics",
+      "type": "complements",
+      "via": "date",
+      "note": "Bank of Korea macro series."
+    },
+    {
+      "to": "twse-daily-quotes",
+      "type": "complements",
+      "via": "daily prices (same data type, different exchange)",
+      "note": "Taiwan counterpart."
+    },
+    {
+      "to": "jpx-topix-constituent-weights",
+      "type": "complements",
+      "via": "daily prices (same data type, different exchange)",
+      "note": "Japan counterpart."
+    },
+    {
+      "to": "csindex-constituents-weights",
+      "type": "complements",
+      "via": "index membership",
+      "note": "Asian index data."
+    },
+    {
+      "to": "korea-fsc-press-releases",
+      "type": "complements",
+      "via": "issuer",
+      "note": "FSC enforcement news relating to listed firms."
+    },
+    {
+      "to": "korea-dart",
+      "type": "joins_on",
+      "via": "corporate stock code (srtnCd) / ISIN",
+      "note": "Prices for the issuers whose filings are in DART."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "complements",
+      "via": "listed security reference data",
+      "note": "US counterpart reference data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KRX Data Marketplace",
+      "url": "https://data.krx.co.kr/",
+      "why": "Primary exchange portal (index constituents, short selling, investor flows); login and JS gated, not reachable from the test machine."
+    },
+    {
+      "name": "FSC GetStockMarketIndex and GetKrxListedInfoService",
+      "url": "https://www.data.go.kr/data/15094807/openapi.do",
+      "why": "Index daily levels and the listed-company list from the same ministry."
+    }
+  ]
+}

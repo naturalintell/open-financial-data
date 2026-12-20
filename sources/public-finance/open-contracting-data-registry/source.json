@@ -1,0 +1,188 @@
+{
+  "id": "open-contracting-data-registry",
+  "name": "Open Contracting Partnership Data Registry (OCDS procurement from ~135 publishers)",
+  "vertical": "public-finance",
+  "publisher": "Open Contracting Partnership",
+  "jurisdiction": "Global",
+  "homepage": "https://data.open-contracting.org/",
+  "description": "A registry that republishes national, regional and municipal public procurement data from about 135 publishers in the Open Contracting Data Standard (OCDS): tenders, awards, contracts and implementation for Colombia, Chile, Peru, Paraguay, Guatemala, Mexico, Italy, Poland, Spain, Moldova, Ukraine, Nigeria, Uganda, Canada and more, plus OpenTender-processed EU data. Each contracting process is one JSON object with buyer, supplier, amounts, CPV/UNSPSC items and dates.",
+  "data_types": [
+    "procurement notices",
+    "contract awards",
+    "structured",
+    "free text"
+  ],
+  "formats": [
+    "jsonl.gz",
+    "csv.tar.gz",
+    "xlsx"
+  ],
+  "identifiers": [
+    "OCID",
+    "Buyer and supplier national IDs",
+    "CPV / UNSPSC codes",
+    "Currency",
+    "Country"
+  ],
+  "update_frequency": "monthly-to-daily depending on publisher",
+  "coverage": {
+    "start": "varies by publisher (2007 onward)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; downloads redirect to a CDN. The registry says it rate-limits abusive clients.",
+    "endpoints": [
+      "https://data.open-contracting.org/en/search/",
+      "https://data.open-contracting.org/en/publication/{id}",
+      "https://data.open-contracting.org/en/publication/{id}/download?name=full.jsonl.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "135 keyless gzip JSON-lines files (one all-time file per publication, 1 MB to 5 GB), discovered from the registry search page and each publication page's JSON-LD. Total 39.4 GB compressed. The fetcher needs about 136 page fetches to enumerate."
+  },
+  "license": {
+    "name": "Varies per publisher (mostly CC BY 4.0, CC0 or national open licences)",
+    "url": "https://data.open-contracting.org/en/",
+    "redistribution": "conditional",
+    "notes": "Each publication page states its licence; the registry itself is open. Check per-publisher terms before redistribution."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 315000000000,
+    "tokens_estimate": 98000000000,
+    "kind": "mixed",
+    "method": "Sum of the 135 full.jsonl.gz sizes read from each publication page's JSON-LD = 39.4 GB compressed (the larger ones are rounded to 0.1 GB by the registry). A later check inflated the first 12 MB of the 8 largest files (about 21 GB of the 39 GB): ratios Colombia 11.6, Guatemala 7.8, Chile 8.0, Peru 9.5, Paraguay 12.7, Brazil 13.4, Italy OpenTender 6.8, TED OpenTender 6.1; size-weighted mean 9.1x. Using a more cautious 8x gives about 315 GB of JSON, at about 5 KB per process line about 60M processes. Tokens = 315 GB / 3.2 bytes per token (./ofd test measured 3.25 on the small sample files; a stricter BPE-style count on the same text gave 2.4, so this is not conservative). About 39% of the compressed volume is OpenTender re-processing of TED and national EU notices, plus the UK Contracts Finder / Find a Tender and Australian Department of Finance publications that duplicate catalogued sources, so unique_fraction is 0.55. Prefix-based extrapolation: low confidence.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.55,
+    "overlaps_with": [
+      "eu-ted-procurement",
+      "uk-contracts-finder-find-a-tender",
+      "australia-austender",
+      "france-boamp-procurement"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OCP Data Registry (official)",
+      "url": "https://data.open-contracting.org/",
+      "license": "CC BY 4.0 (per publisher)",
+      "used": "yes",
+      "notes": "Download URLs and the schema.org JSON-LD on publication pages."
+    },
+    {
+      "name": "open-contracting/kingfisher-collect",
+      "url": "https://github.com/open-contracting/kingfisher-collect",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "OCP's Scrapy-based collector for the original publisher APIs (one spider per country), for sources that need live collection rather than the registry copy."
+    },
+    {
+      "name": "open-contracting/pelican / data-registry",
+      "url": "https://github.com/open-contracting/data-registry",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Code of the registry itself."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts publications (the smallest ones; first 2 MB of compressed data each, inflated with zlib). Full run enumerates about 136 pages then downloads every full.jsonl.gz (39.4 GB, resumable per file, no Range needed). Largest: Colombia 5 GB, Italy OpenTender 3.3 GB, TED OpenTender 3.2 GB. Disk need is about 39 GB compressed (about 315 GB if inflated). The sample takes the smallest publications, so it shows structure but not typical record size."
+  },
+  "edges": [
+    {
+      "to": "eu-ted-procurement",
+      "type": "derived_from",
+      "note": "The 'Europe: Tenders Electronic Daily (OpenTender)' publication reprocesses TED."
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "note": "UK data published through the same standard."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "US counterpart (not OCDS)."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "note": "Brazilian federal spending and contracts."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "company names / national IDs",
+      "note": "Suppliers can be screened against sanctions and PEP data."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Winning suppliers resolve to beneficial owners."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Resolve supplier names to registries."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "note": "Procurement financed by multilateral lending."
+    }
+  ],
+  "leads": [
+    {
+      "name": "open-contracting/kingfisher-collect spiders",
+      "url": "https://kingfisher-collect.readthedocs.io/",
+      "why": "Direct collectors for national portals (Mexico CompraNet, Colombia SECOP, Chile ChileCompra, Paraguay, Uganda, Moldova) when registry copies lag."
+    },
+    {
+      "name": "Opentender.eu bulk exports",
+      "url": "https://opentender.eu/all/download",
+      "why": "Cleaned multi-country tender exports with integrity indicators."
+    },
+    {
+      "name": "World Bank Procurement (Major Contract Awards, Procurement Notices)",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0037729",
+      "why": "World Bank-financed contracts worldwide; CSV and API."
+    },
+    {
+      "name": "AusTender OCDS API",
+      "url": "https://api.tenders.gov.au/",
+      "why": "Australian federal contract notices, keyless OCDS (see australia-austender)."
+    },
+    {
+      "name": "Canada Buyandsell / CanadaBuys tender notices open data",
+      "url": "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/open-data",
+      "why": "Canadian federal tender and award notices as CSV."
+    },
+    {
+      "name": "SECOP I and II Colombia open data on datos.gov.co",
+      "url": "https://www.datos.gov.co/",
+      "why": "Socrata API of every Colombian public contract."
+    },
+    {
+      "name": "Mexico CompraNet open data",
+      "url": "https://upcp-compranet.buengobierno.gob.mx/",
+      "why": "Federal procurement from 2010 in CSV."
+    },
+    {
+      "name": "Global Public Procurement Database (GPPD)",
+      "url": "https://www.gppd.info/",
+      "why": "Cross-country procurement legal frameworks and data."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "ia-tv-news-financial-captions",
+  "name": "Internet Archive TV News Archive: CNBC, Bloomberg TV and Fox Business captions (via GDELT TV API snippets)",
+  "vertical": "research-text",
+  "publisher": "Internet Archive (TV News Archive)",
+  "jurisdiction": "US",
+  "homepage": "https://archive.org/details/tv",
+  "description": "Closed-caption speech from the Internet Archive's recordings of US financial television (CNBC, Bloomberg TV, Fox Business, 2009 to present), reachable keylessly as ~35-second caption snippets through the GDELT TV 2.0 API, each with the Archive show id, show name and air time. The Archive's own full-hour caption files are access-restricted, so this route yields finance-term-matched snippets, not complete transcripts; they are verbatim anchor and guest speech about markets, earnings and policy.",
+  "data_types": [
+    "broadcast transcripts",
+    "closed captions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Internet Archive show id (STATION_YYYYMMDD_HHMMSS_Show)",
+    "station",
+    "air time"
+  ],
+  "update_frequency": "static (GDELT TV index appears frozen since mid-2024)",
+  "coverage": {
+    "start": "2009-07",
+    "end": "2024-05 (GDELT TV index returns nothing after mid-May 2024)"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GDELT asks for one request per 5 s; max 250 clips per request; a station is mandatory in the query; data from 2009-07-02. Full captions at archive.org/download/<id>/<id>.cc5.txt remain 401/403 (restricted). Observed 2026-12: no clips are returned for any date after mid-May 2024.",
+    "endpoints": [
+      "https://api.gdeltproject.org/api/v2/tv/tv?query={term}%20station:{CNBC|BLOOMBERG|FBC}&mode=clipgallery&format=json&maxrecords=250&startdatetime={ts}&enddatetime={ts}",
+      "https://archive.org/metadata/{ia_show_id}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless but about 220,000 throttled requests (5 s each) for the whole 2009-present window and only term-matched snippets come back. Complete transcripts are restricted (HTTP 401/403 on cc5.txt) and need a research-access request to the Internet Archive (level 5 for that route)."
+  },
+  "license": {
+    "name": "Broadcaster copyright; Internet Archive provides access for research under restricted conditions",
+    "url": "https://archive.org/details/tv",
+    "redistribution": "conditional",
+    "notes": "GDELT TV snippets are short caption excerpts under GDELT's free-with-citation terms; the underlying broadcasts are broadcaster copyright. Full caption files need Internet Archive research access and must not be redistributed."
+  },
+  "size": {
+    "records_estimate": 20000000,
+    "bytes_estimate": 4000000000,
+    "tokens_estimate": 800000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "gdelt"
+    ],
+    "method": "NOT MEASURED end to end. Ceiling for full captions: 160,376 shows (scrape API: CNBC 47,191, Bloomberg 53,427, FBC 59,758) x 65 KB = 2.6e9 tokens (restricted). Snippet route: a one-day CNBC 'market' query returned 245 clips (~0.7 KB each); assume ~12 terms x 3 stations x 6,000 days with heavy duplicate clips across terms, ~20M distinct clips x ~40 tokens = 8e8 tokens. Unique 0.3 because the same broadcast words are repeated across terms and overlap the restricted full captions.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "GDELT TV 2.0 API",
+      "url": "https://blog.gdeltproject.org/gdelt-2-0-television-api-debuts/",
+      "license": "open with citation",
+      "used": "yes",
+      "notes": "clipgallery mode, station:<name> filter, startdatetime/enddatetime window."
+    }
+  ],
+  "prior_art_searched": "Internet Archive metadata/scrape APIs, TV News Archive research documentation, GDELT TV API.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = clips from one request (CNBC, term 'market', 2024-03-01, max 250). Full run loops every day since 2009-07-02 to 2024-06-01 x 3 stations x 12 finance terms (about 200,000 requests at 5 s = about 13 days of polite running), one jsonl per station-day-term, resumable. Output is term-conditioned snippets with heavy overlap between terms (dedupe on ia_show_id + snippet). The Archive's restricted full captions (cc5.txt) need Internet Archive research access, which a human must request at https://archive.org/details/tv."
+  },
+  "edges": [
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "station, air time",
+      "note": "GDELT TV API indexes the same captions."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "meeting date",
+      "note": "Live coverage of Fed press conferences."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Anchor commentary around earnings versus the calls themselves."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Broadcast of testimony and speeches."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Hearing coverage."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GDELT TV 2.0 API",
+      "url": "https://api.gdeltproject.org/api/v2/tv/tv?query=%22federal%20reserve%22%20station:CNBC&mode=ClipGallery&format=json",
+      "why": "Keyless caption snippets by station with timestamps; throttled to 1 request per 5 s."
+    },
+    {
+      "name": "C-SPAN transcripts and video library",
+      "url": "https://www.c-span.org/",
+      "why": "Closed-caption transcripts of hearings; terms restrict reuse (blocked)."
+    },
+    {
+      "name": "Podcast Index database dump",
+      "url": "https://podcastindex.org/",
+      "why": "Open podcast feed metadata (no transcripts) with a free API key ."
+    }
+  ]
+}

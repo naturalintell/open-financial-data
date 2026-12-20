@@ -1,0 +1,169 @@
+{
+  "name": "English Wikipedia dump (wikitext; finance and economics subset selectable)",
+  "publisher": "Wikimedia Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://dumps.wikimedia.org/enwiki/",
+  "description": "Full wikitext of every English Wikipedia page, in ~72 bz2 part files updated twice a month. Encyclopaedic text on companies, markets, instruments, economic concepts, central banks, regulations and biographies; the pages carry Wikidata ids and infobox fields (ticker, ISIN, industry, revenue) and are a standard general-knowledge anchor next to specialised financial text.",
+  "data_types": [
+    "encyclopaedic text",
+    "wikitext",
+    "metadata"
+  ],
+  "formats": [
+    "xml",
+    "bz2"
+  ],
+  "identifiers": [
+    "Wikipedia page id",
+    "title",
+    "Wikidata QID (via page props)",
+    "category"
+  ],
+  "update_frequency": "twice monthly",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Wikimedia asks for at most 2 parallel connections to dumps.wikimedia.org; mirrors exist.",
+    "endpoints": [
+      "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream{N}.xml-p{a}p{b}.bz2",
+      "https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream.xml.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static files, no key. 72 multistream parts totalling ~27 GB bz2. The dump has no category filter: finance/economics pages must be selected afterwards from the category tree or a title list (e.g. WikiProject Economics / Business / Finance lists)."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 and GFDL",
+    "url": "https://dumps.wikimedia.org/legal.html",
+    "redistribution": "conditional",
+    "notes": "Share-alike with attribution; some files within pages (images) have separate licences but the dump is text only."
+  },
+  "size": {
+    "records_estimate": 220000,
+    "bytes_estimate": 2900000000,
+    "tokens_estimate": 210000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "Finance and economics share only. Live siteinfo: 7,276,535 articles, 5.34B article words (cirrussearch-article-words) = about 7.1B clean-prose tokens at 1.33 tokens per word (the 27B figure for the dump is wikitext with markup, templates and tables). Finance share from WikiProject tag categories on the English talk pages (live counts): Companies 134,495, Business 59,323, Finance & Investment 26,977, Economics 25,542 plus smaller Banking, Accounting and Insurance projects; the union after overlaps is about 200k articles, 2.8% of articles. Sampled lengths show finance articles are not shorter than average (Finance & Investment mean 11.8 KB of wikitext vs about 5-7 KB for a random article), so word share taken as 3% => 0.21B tokens, about 220k articles. The full dump (27 GB bz2, 95 GB wikitext) must be downloaded and filtered by category or WikiProject tag after parsing. Overlaps conceptually with the multilingual dumps only through translated articles; those are different texts.",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "Wikimedia dumps (official)",
+      "url": "https://dumps.wikimedia.org/",
+      "license": "CC BY-SA 4.0",
+      "used": "yes",
+      "notes": "Part-file naming and multistream layout used directly; first part is read as concatenated bz2 streams."
+    },
+    {
+      "name": "WikiExtractor",
+      "url": "https://github.com/attardi/wikiextractor",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "Standard wikitext-to-text extractor; AGPL so referenced only, use as a separate downstream tool."
+    },
+    {
+      "name": "mwparserfromhell / mwxml",
+      "url": "https://github.com/mediawiki-utilities/python-mwxml",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Streaming XML dump readers for the later parsing stage."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit>=1 reads the first 3 MB of part 1 (multistream bz2 decoded stream by stream; cut at the last full </page>). Full run downloads every part file listed on https://dumps.wikimedia.org/enwiki/latest/ (resumable, ~27 GB). Other languages (dewiki, frwiki, jawiki, ...) use the same layout: change BASE. Wikitext markup must be stripped downstream (WikiExtractor is AGPL: run as a separate tool or use mwparserfromhell)."
+  },
+  "edges": [
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "Wikidata QID",
+      "note": "Company and organisation pages map to Wikidata items."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker (infobox)",
+      "note": "Company infoboxes list exchange tickers."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "LEI (some infoboxes)",
+      "note": "Organisation records versus encyclopaedic descriptions."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "Background knowledge for entities that the news mentions."
+    },
+    {
+      "to": "openstax-textbooks",
+      "type": "complements",
+      "note": "Concept coverage overlaps with finance and economics textbooks."
+    },
+    {
+      "to": "stackexchange-dumps",
+      "type": "complements",
+      "note": "Explanations versus Q&A on the same concepts."
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "Wikidata QID (page sitelinks)",
+      "note": "Every enwiki article maps to a Wikidata item; join gives company identifiers (LEI, CIK, ticker)."
+    },
+    {
+      "to": "wikipedia-multilingual-dumps",
+      "type": "complements",
+      "via": "interwiki",
+      "note": "Other-language editions of the same encyclopaedia."
+    },
+    {
+      "to": "wikinews-dumps",
+      "type": "complements",
+      "note": "Sister Wikimedia project, news side."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikipedia in other languages (de, fr, ja, zh, es, ...)",
+      "url": "https://dumps.wikimedia.org/backup-index.html",
+      "why": "Same format; non-English coverage of local companies and regulators."
+    },
+    {
+      "name": "Wikipedia pageviews (hourly/daily)",
+      "url": "https://dumps.wikimedia.org/other/pageviews/",
+      "why": "Attention signal per article; companies' pageviews as a sentiment feature."
+    },
+    {
+      "name": "Wikimedia Enterprise HTML dumps",
+      "url": "https://dumps.wikimedia.org/other/enterprise_html/",
+      "why": "Parsed HTML articles, avoids wikitext parsing."
+    },
+    {
+      "name": "DBpedia abstracts and infobox extraction",
+      "url": "https://www.dbpedia.org/resources/",
+      "why": "Pre-parsed infobox facts (CC BY-SA)."
+    },
+    {
+      "name": "Wikibooks and Wikiversity economics texts",
+      "url": "https://dumps.wikimedia.org/enwikibooks/",
+      "why": "Open textbooks on finance and economics."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "wikipedia-dumps",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

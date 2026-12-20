@@ -1,0 +1,170 @@
+{
+  "id": "japan-edinet-document-text",
+  "name": "EDINET annual, semi-annual and quarterly securities reports as text (10-year archive via the EDINET API v2)",
+  "vertical": "company-filings",
+  "publisher": "Financial Services Agency of Japan (EDINET)",
+  "jurisdiction": "JP",
+  "homepage": "https://disclosure2.edinet-fsa.go.jp/",
+  "description": "The long Japanese prose filings of EDINET: annual securities reports (有価証券報告書, about 100 pages each), their amendments, and quarterly and semi-annual reports, for every registrant over the API's 10-year retention. Fetched as the XBRL-to-CSV zip, whose TextBlock rows hold the narrative sections (business, risks, MD&A, governance, notes). This is the text-focused route into EDINET, kept apart from japan-edinet (which fetches every document type including short large-holding reports and tabular XBRL facts).",
+  "data_types": [
+    "annual securities reports",
+    "quarterly and semi-annual reports",
+    "Japanese corporate disclosure text"
+  ],
+  "formats": [
+    "zip (CSV)",
+    "pdf"
+  ],
+  "identifiers": [
+    "EDINET code",
+    "securities code",
+    "corporate number (JCN)",
+    "EDINET docID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Not formally published; FSA asks for moderate use. One list call per calendar day (3,650 for 10 years) plus one download per filing; the http helper throttles per host.",
+    "endpoints": [
+      "https://api.edinet-fsa.go.jp/api/v2/documents.json?date=YYYY-MM-DD&type=2&Subscription-Key=KEY",
+      "https://api.edinet-fsa.go.jp/api/v2/documents/{docID}?type=5&Subscription-Key=KEY (CSV zip; type=2 PDF, type=1 XBRL+HTML)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key (self-service registration, a human step), then plain day-by-day listing and one download per document, about 40k annual reports plus roughly 100k periodic ones. Text blocks inside CSV are HTML fragments that need stripping later. Could not run live without a key; endpoints follow the FSA spec and match sources/company-filings/japan-edinet."
+  },
+  "license": {
+    "name": "Public Data License v1.0 (EDINET Terms of Use)",
+    "url": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html",
+    "redistribution": "conditional",
+    "notes": "PDL 1.0 (CC BY 4.0 compatible): attribution required, commercial use allowed. Key terms of the API also require moderate request rates."
+  },
+  "size": {
+    "records_estimate": 39000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "japan-edinet"
+    ],
+    "method": "Only annual securities reports are counted. Count: about 3,900 per year (3,942 reports filed in 2024 per the range3/edinet-annual manifest) x 10 years of API retention = about 39,000. Mean: 24 yuho PDFs sampled at random from that 2024 set gave 110k non-space characters (about 100k tokens at the project cjk rate of 2.6 bytes/token); older reports are shorter, so a mean of 77k is used, giving about 3.0B tokens. Quarterly and semi-annual reports (about 100k filings, estimated 15-25k tokens each, unmeasured) are fetched but NOT counted. japan-edinet is mixed and not part of the text total, so no double count arises; the keyless 2024 slice hf-range3-edinet-annual-pdfs is held at unique_fraction 0.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Open https://api.edinet-fsa.go.jp/api/auth/index.aspx?mode=1 (official EDINET API key page; allow pop-ups for api.edinet-fsa.go.jp).",
+      "2. Create an account with your own email address, complete the verification step and accept the EDINET API terms yourself.",
+      "3. Use the key issuance screen (https://api.edinet-fsa.go.jp/WEEE0090.aspx) to issue a key; copy the Subscription-Key. The API is free.",
+      "4. Add the line EDINET_API_KEY=<the key> to .env in the open-financial-data repo root.",
+      "5. Verify with: ./ofd test japan-edinet-document-text --limit 3"
+    ],
+    "env": [
+      "EDINET_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sources/company-filings/japan-edinet (this repo)",
+      "url": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html",
+      "license": "PDL 1.0",
+      "used": "yes",
+      "notes": "Same endpoints (documents.json, documents/{id}?type=5) with a docTypeCode filter for the prose report types."
+    },
+    {
+      "name": "matthelmer/edinet-tools",
+      "url": "https://github.com/matthelmer/edinet-tools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "v2 client; docTypeCode list checked against it."
+    },
+    {
+      "name": "SakanaAI/EDINET-Bench",
+      "url": "https://github.com/SakanaAI/EDINET-Bench",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Shows the per-section text extraction of yuho used for benchmarking."
+    }
+  ],
+  "prior_art_searched": "GitHub (edinet api v2 clients, EDINET-Bench), PyPI edinet-tools, Hugging Face (edinet datasets).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Sample: limit = number of filings (doc types 120-170); 3 is enough. About 3,650 daily list calls, then about 40k annual and about 100k periodic downloads of roughly 0.3-2 MB each (tens of GB). Resumable: existing list JSON and documents are skipped. Annual reports cluster in late June (about 2,300 in one month), so shard by date. Set EDINET_DOC_TYPES=120,130 for annual reports only (the counted part). Text extraction: the CSV (UTF-16, tab separated) rows with element IDs ending in TextBlock carry HTML to strip."
+  },
+  "edges": [
+    {
+      "to": "japan-edinet",
+      "type": "part_of",
+      "via": "EDINET docID",
+      "note": "Prose subset of the full EDINET document API."
+    },
+    {
+      "to": "japan-fsa-edinet-xbrl-taxonomy",
+      "type": "derived_from",
+      "via": "XBRL element names (jpcrp_cor TextBlock items)",
+      "note": "Taxonomy defining the text-block elements parsed from the CSV."
+    },
+    {
+      "to": "jpx-listed-issuers",
+      "type": "joins_on",
+      "via": "securities code",
+      "note": "Listing market, sector and ticker of each filer."
+    },
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "complements",
+      "via": "securities code",
+      "note": "Earnings releases and timely disclosures that precede the annual report."
+    },
+    {
+      "to": "japan-sesc-announcements",
+      "type": "reports_on",
+      "via": "company name / EDINET code",
+      "note": "Misstatements in these reports lead to SESC penalty recommendations."
+    },
+    {
+      "to": "japan-fsa-administrative-actions",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Administrative dispositions concerning filers and their auditors."
+    },
+    {
+      "to": "japan-egov-laws",
+      "type": "complements",
+      "via": "Financial Instruments and Exchange Act Art. 24",
+      "note": "The FIEA and Cabinet Office Ordinance on Disclosure mandate the content of these reports."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "company (match by name or LEI)",
+      "note": "US 10-K / 10-Q counterpart."
+    },
+    {
+      "to": "hf-range3-edinet-annual-pdfs",
+      "type": "complements",
+      "via": "EDINET docID",
+      "note": "Keyless HF mirror of the 2024 annual reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDINET securities registration statements (docTypeCode 030/040) and tender offer documents",
+      "url": "https://api.edinet-fsa.go.jp/api/v2/documents.json",
+      "why": "Long prospectus-type prose (about 700 per year) not counted here; set EDINET_DOC_TYPES to fetch."
+    },
+    {
+      "name": "EDINET English-language documents (type=4)",
+      "url": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html",
+      "why": "English translations exist for a few hundred filers."
+    }
+  ]
+}

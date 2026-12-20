@@ -1,0 +1,174 @@
+{
+  "id": "uk-hm-treasury-publications",
+  "name": "HM Treasury publications (policy papers, consultations, statistics, speeches, correspondence)",
+  "vertical": "public-finance",
+  "publisher": "HM Treasury",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/organisations/hm-treasury",
+  "description": "Every document HM Treasury has published on GOV.UK: policy papers, consultations and outcomes, Budget and Spring Statement material, official statistics, speeches, ministerial correspondence, press releases, FOI releases and transparency data. One record is the full Content API JSON for a document, with the body HTML. It is the UK counterpart of Treasury/IRS policy material and the origin of most financial-services legislation that later reaches the FCA and PRA rulebooks.",
+  "data_types": [
+    "policy papers",
+    "consultations",
+    "speeches",
+    "statistics releases",
+    "correspondence"
+  ],
+  "formats": [
+    "json",
+    "html (in JSON body)"
+  ],
+  "identifiers": [
+    "GOV.UK base_path",
+    "content_id",
+    "document_type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000s (earliest GOV.UK documents migrated from 2010; HMT archive back to 1997)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK documents a 10 requests per second limit per IP for the search and content APIs; the fetcher's per-host throttle stays far below it.",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?filter_organisations={org}&filter_public_timestamp=from:{y}-01-01,to:{y}-12-31&count=500&start={n}",
+      "https://www.gov.uk/api/content/{base_path}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, structured JSON, but about 10,000 content requests (one per document) at throttled speed; attachments (PDF, xlsx, ODS) are separate downloads not covered by the body JSON."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0 allows copying, adapting and commercial use with attribution; some embedded third-party material and personal data (names of individuals) are excluded or carry data-protection duties. GOV.UK content is under OGL unless marked otherwise."
+  },
+  "size": {
+    "records_estimate": 9960,
+    "bytes_estimate": 190000000,
+    "tokens_estimate": 10400000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Search API total 9,960 documents (2026-12-11). A later check measured visible text (HTML stripped) of 40 random documents: mean 1.05k tokens (median 0.7k, p90 2.1k) x 9,960 = 10.4M. An earlier count had used raw JSON bytes including markup (58M). PDF attachments not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GOV.UK Search API documentation",
+      "url": "https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html",
+      "license": "MIT (docs repo)",
+      "used": "yes",
+      "notes": "Filters, fields, ordering and paging of search.json."
+    },
+    {
+      "name": "GOV.UK Content API (content-store)",
+      "url": "https://content-api.publishing.service.gov.uk/reference.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "/api/content/<base_path> returns the full document JSON including the body HTML."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the GOV.UK developer docs; the official Search and Content APIs are the supported route, no better maintained bulk dump exists.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = number of newest documents. Full run writes one JSONL per year (2000-today), skips years already on disk. Measured in a later check: about 1.8 s per document (listing plus content call), so the full run is roughly 5.0 hours. Current-year file is never refreshed once written (delete it to re-run). Documents that error are skipped silently."
+  },
+  "edges": [
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "HMT drafts the primary and secondary legislation that appears on legislation.gov.uk.",
+      "via": "Finance Acts, SIs"
+    },
+    {
+      "to": "fca-handbook",
+      "type": "influences",
+      "note": "Treasury policy and consultations on financial services lead to FCA and PRA rule changes.",
+      "via": "FSMA rules"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "influences",
+      "note": "Ministerial statements and answers follow Treasury publications.",
+      "via": "minister statements"
+    },
+    {
+      "to": "uk-hmrc-govuk-publications",
+      "type": "complements",
+      "note": "HMRC implements the tax policy documents published by HMT.",
+      "via": "tax policy"
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "HMT fiscal documents set the baseline that ONS public-sector finance data measures.",
+      "via": "public finances"
+    },
+    {
+      "to": "boe-publications-corpus",
+      "type": "complements",
+      "note": "Treasury remits and Mansion House speeches steer Bank of England publications.",
+      "via": "monetary and financial stability policy"
+    },
+    {
+      "to": "treasury-tax-policy-documents",
+      "type": "complements",
+      "note": "US Treasury Office of Tax Policy counterpart."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "governs",
+      "note": "HMT is the sanctions authority through OFSI.",
+      "via": "UK sanctions regime"
+    },
+    {
+      "to": "cbo-publications",
+      "type": "complements",
+      "note": "US fiscal-scorekeeping counterpart for budget documents."
+    },
+    {
+      "to": "uk-obr-forecasts-and-databank",
+      "type": "complements",
+      "via": "fiscal events (Budget, Spring Statement)",
+      "note": "OBR forecasts accompany each Budget."
+    },
+    {
+      "to": "uk-ofsi-publications",
+      "type": "complements",
+      "via": "sanctions notices",
+      "note": "OFSI documents co-published under HM Treasury."
+    },
+    {
+      "to": "uk-nao-reports",
+      "type": "complements",
+      "note": "NAO audit reports on Treasury-funded spending."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HM Treasury attachments (Budget red book PDFs, OBR tables)",
+      "url": "https://www.gov.uk/government/organisations/hm-treasury",
+      "why": "PDF and spreadsheet attachments of policy papers hold the numbers behind each fiscal event."
+    },
+    {
+      "name": "GOV.UK Government Actuary's Department",
+      "url": "https://www.gov.uk/government/organisations/government-actuarys-department",
+      "why": "Actuarial valuations of public sector pension schemes."
+    },
+    {
+      "name": "UK Government Investments and National Wealth Fund publications",
+      "url": "https://www.gov.uk/government/organisations/uk-government-investments",
+      "why": "Holdings in banks (NatWest, Lloyds legacy) and state-owned companies."
+    }
+  ]
+}

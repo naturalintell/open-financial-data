@@ -1,0 +1,142 @@
+{
+  "id": "korea-precedents-hf-law-go-kr",
+  "name": "Korean court precedents 171,599 cases from law.go.kr, with 50k tax-tribunal cases (Hugging Face bulk Parquet, Oct 2026 snapshot)",
+  "vertical": "enforcement-legal",
+  "publisher": "joonhok-exo-ai (Hugging Face), re-hosting Ministry of Government Legislation (law.go.kr) open API data",
+  "jurisdiction": "KR",
+  "homepage": "https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents",
+  "description": "Full text of every precedent in the Korean national law information centre: 89,687 Supreme Court and lower-court judgments, 49,891 cases from the National Tax Service legal information system (tax tribunal and court rulings), 2,946 local-tax cases and 29,075 workers' compensation cases, each with case name, number, date, court, holding (판시사항), summary (판결요지), cited statutes and the full judgment text. For finance the value is in tax law (every NTS and local-tax case), commercial, banking, securities, insolvency and fair-trade judgments of the Supreme Court. A keyless bulk file route that replaces the key-gated per-case law.go.kr API.",
+  "data_types": [
+    "court judgments",
+    "tax rulings",
+    "case metadata"
+  ],
+  "formats": [
+    "parquet",
+    "csv"
+  ],
+  "identifiers": [
+    "precedent serial number (판례정보일련번호)",
+    "case number (사건번호)",
+    "cited statute (참조조문)"
+  ],
+  "update_frequency": "periodic re-snapshots by the maintainer (Oct 2026 latest)",
+  "coverage": {
+    "start": "1947",
+    "end": "2026-10"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no stated limit; datasets-server /rows API (used for the sample) returns HTTP 429 under bursts.",
+    "endpoints": [
+      "https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents/resolve/main/data/train-0000{0..4}-of-00005.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=joonhok-exo-ai/korean_law_open_data_precedents&config=default&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five Parquet files (530 MB) over plain HTTPS, no key. Parquet needs pyarrow or DuckDB to read (not in the standard library), so the fetcher saves the raw shards."
+  },
+  "license": {
+    "name": "OpenRAIL (dataset card) over Korean public data (law.go.kr open data, KOGL-style public use)",
+    "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+    "redistribution": "conditional",
+    "notes": "The card declares openrail; original judgments are public records published by the Ministry of Government Legislation under the open-data terms of law.go.kr. Some pre-2010 judgments contain unredacted party names (card warning): handle personal data with care."
+  },
+  "size": {
+    "records_estimate": 171599,
+    "bytes_estimate": 1639000000,
+    "tokens_estimate": 319000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "korea-law-go-kr-open-api"
+    ],
+    "method": "All five Parquet shards were downloaded and the 전문 (judgment text) column summed in full: 171,599 rows, 1.64 GB UTF-8 of judgment text (Supreme Court 867 MB, NTS tax 496 MB, workers' comp 234 MB, local tax 41 MB). Only the financial share is counted: all NTS and local-tax cases (537 MB, tax law), plus Supreme Court cases whose case name, holding or cited statutes mention tax or a finance keyword (세무 type, bank, bill/cheque, insurance, securities, stock, Commercial Act, loans, bankruptcy/rehabilitation, deposits, bonds, trusts, funds, derivatives, fair trade; 30,662 cases, 293 MB); workers' comp excluded. Financial bytes 830 MB / 2.6 bytes per token (project cjk rate) = about 319M tokens. Whole-corpus figure: 1.64 GB = about 630M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "joonhok-exo-ai/korean_law_open_data_precedents",
+      "url": "https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents",
+      "license": "OpenRAIL",
+      "used": "yes",
+      "notes": "The dataset itself; card documents sources, counts and removed ids."
+    },
+    {
+      "name": "law.go.kr Open API (prec target)",
+      "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+      "license": "Korean public data terms",
+      "used": "consulted",
+      "notes": "Original per-case API (needs OC key); see korea-law-go-kr-open-api."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (korean law, 판례), GitHub (law.go.kr crawlers), law.go.kr open API guide.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample: limit = number of rows from the datasets-server /rows API at the NTS tax-case region (offset 100,000); 20 is enough. Five shards of 40,000 rows (44-142 MB each, 530 MB total) plus removed_ids.csv, resumable. Parquet columns: 판례정보일련번호, 사건명, 사건번호, 선고일자, 선고, 법원명, 사건종류명, 판결유형, 판시사항, 판결요지, 참조조문, 참조판례, 전문, 데이터출처명. Filter 데이터출처명 in (대법원, 국세법령정보시스템, 지방세법령정보시스템) for the financial part. Row order by source (probed): Supreme Court from 0, NTS tax cases from about 89,700 through at least 118,000, workers' comp around 130,000; exact boundaries unverified, so filter on 데이터출처명. Sample caveat: the datasets-server /rows API rate-limits shared IPs (HTTP 429); the fetcher retries, then falls back to a 3 MB prefix of shard 4 (needs pyarrow to read). The records themselves were verified by downloading and reading all five shards with pyarrow (171,599 rows, sources and sizes as in size.method)."
+  },
+  "edges": [
+    {
+      "to": "korea-law-go-kr-open-api",
+      "type": "derived_from",
+      "via": "precedent serial number",
+      "note": "Same precedent database as the law.go.kr open API; bulk mirror that avoids the per-case key route."
+    },
+    {
+      "to": "korea-fsc-press-releases",
+      "type": "complements",
+      "via": "statute citations (자본시장법, 금융소비자보호법)",
+      "note": "Regulator actions whose court challenges appear in the judgments."
+    },
+    {
+      "to": "korea-dart",
+      "type": "complements",
+      "via": "company name in case text",
+      "note": "Corporate disclosures of companies that appear as parties."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "via": "none (tax adjudication, other jurisdiction)",
+      "note": "Tax court rulings counterpart."
+    },
+    {
+      "to": "korea-ecos-statistics",
+      "type": "complements",
+      "via": "none (macro context for tax and credit rulings)",
+      "note": "Bank of Korea statistics covering the periods of the cases."
+    },
+    {
+      "to": "hf-geniacllm-hanrei-v2",
+      "type": "complements",
+      "via": "none (Japanese court-judgment counterpart)",
+      "note": "Japanese judgments, finance and tax share counted separately."
+    },
+    {
+      "to": "korea-dart-docs-hf-dartlab",
+      "type": "complements",
+      "via": "company names in case text",
+      "note": "Periodic-report text of the companies that appear as parties."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Rootpye/korean-lawdata1-4 and Wookhyeon/korean-law-articles (HF)",
+      "url": "https://huggingface.co/datasets/Wookhyeon/korean-law-articles",
+      "why": "Statute articles mirrored from law.go.kr (CC0 / apache); small."
+    },
+    {
+      "name": "Korean Supreme Court Comprehensive Legal Information (glaw.scourt.go.kr)",
+      "url": "https://glaw.scourt.go.kr/",
+      "why": "Court's own decision DB; per-case scraping, difficulty 3-4, not built."
+    }
+  ]
+}

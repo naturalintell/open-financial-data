@@ -1,0 +1,123 @@
+{
+  "id": "pcaob-inspection-reports",
+  "name": "PCAOB firm inspection reports and Part I.A / I.B deficiency datasets",
+  "vertical": "enforcement-legal",
+  "publisher": "Public Company Accounting Oversight Board (PCAOB)",
+  "jurisdiction": "US",
+  "homepage": "https://pcaobus.org/oversight/inspections/firm-inspection-reports",
+  "description": "Per-firm inspection reports from 2004 on (annual for the largest firms, triennial for others): audit deficiencies by auditing standard and issuer, the share of audits reviewed with deficiencies, and Part II quality-control criticisms once public. Since April 2025 the PCAOB also posts the findings as CSV, XML and JSON datasets (Part I.A, Part I.B, firm level), refreshed quarterly.",
+  "data_types": [
+    "inspection reports",
+    "audit deficiencies",
+    "audit quality datasets"
+  ],
+  "formats": [
+    "pdf",
+    "csv",
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "PCAOB firm ID",
+    "inspection year",
+    "issuer reference key",
+    "auditing standard"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2004",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "n/a (blocked)",
+    "endpoints": [
+      "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "pcaobus.org (including the firm-inspection-reports page and dataset links) returns an HTTP 403 Cloudflare challenge to scripted clients, and the direct file URLs of the datasets could not be discovered without the page. Passing the challenge would be bot-detection bypass. A third-party Hugging Face card (emperor-mew/pcaob-inspections) points to a commercial API of unverified accuracy and was not used."
+  },
+  "license": {
+    "name": "PCAOB website terms of use",
+    "url": "https://pcaobus.org/about/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "Public data; no stated licence."
+  },
+  "size": {
+    "records_estimate": 0,
+    "bytes_estimate": 110000000,
+    "tokens_estimate": 8000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (blocked). Rough estimate from the publisher's catalogue size and 14 bytes/token for PDF text.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "Human route: open the page in a browser and download the Part I.A / I.B / firm-level CSV, XML or JSON files (about quarterly updates), or ask the PCAOB for a bulk export. Once the asset URLs on assets.pcaobus.org are known (they are not behind the challenge, compare pcaob-form-ap) a fetcher is a plain download loop. The firm-level dataset joins to pcaob-form-ap on PCAOB firm ID.",
+    "declared": "blocked",
+    "blocked_reason": "pcaobus.org (including the firm-inspection-reports page and dataset links) returns an HTTP 403 Cloudflare challenge to scripted clients, and the direct file URLs of the datasets could not be discovered without the page. Passing the challenge would be bot-detection bypass. A third-party Hugging Face card (emperor-mew/pcaob-inspections) points to a commercial API of unverified accuracy and was not used."
+  },
+  "edges": [
+    {
+      "to": "pcaob-form-ap",
+      "type": "joins_on",
+      "via": "PCAOB firm ID",
+      "note": "Same audit firms; Form AP lists the engagements, inspections assess them."
+    },
+    {
+      "to": "pcaob-auditing-standards",
+      "type": "reports_on",
+      "via": "auditing standard cited per deficiency",
+      "note": "Each deficiency cites the standard breached."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "issuer CIK (via Form AP issuer reference)",
+      "note": "Issuers whose audits were inspected."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "influences",
+      "via": "auditor name",
+      "note": "Inspection findings precede some disciplinary and SEC actions."
+    },
+    {
+      "to": "uk-frc-library",
+      "type": "complements",
+      "via": "audit quality reviews",
+      "note": "UK FRC publishes the equivalent audit quality inspection reports."
+    },
+    {
+      "to": "pcaob-enforcement-orders",
+      "type": "influences",
+      "via": "PCAOB firm ID",
+      "note": "Persistent deficiencies lead to disciplinary orders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Hugging Face emperor-mew/pcaob-inspections (third-party card, API at api.morvs.ai)",
+      "url": "https://huggingface.co/datasets/emperor-mew/pcaob-inspections",
+      "why": "A mirror route if its accuracy can be validated against the PDFs."
+    },
+    {
+      "name": "Big-4 and network transparency reports",
+      "url": "https://www.pwc.com/gx/en/about/transparency-report.html",
+      "why": "Annual audit-firm transparency reports (PDF), one per network and country."
+    }
+  ]
+}

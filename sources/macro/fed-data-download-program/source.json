@@ -1,0 +1,168 @@
+{
+  "id": "fed-data-download-program",
+  "name": "Federal Reserve Board Data Download Program (H.8, H.15, G.19, H.4.1 and others)",
+  "vertical": "macro",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/data.htm",
+  "description": "Preformatted SDMX-style XML packages for the Board's statistical releases: H.8 bank assets and liabilities, H.15 interest rates, H.4.1 Fed balance sheet, G.19 consumer credit, G.17 industrial production, H.6 money stock, H.10 exchange rates, CP commercial paper, SLOOS and SCOOS surveys, E.2, G.20 and DSR. One record is a series with its full observation history plus a structure file giving labels and units. It is the primary place for monetary, credit and rate series, and the Fed has announced that the packages retire on 2027-03-31.",
+  "data_types": [
+    "time series",
+    "monetary statistics",
+    "interest rates",
+    "surveys"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "DDP series name (e.g. H15/H15/RIFLGFCY10_N.B)",
+    "release code",
+    "unique identifier"
+  ],
+  "update_frequency": "weekly to quarterly depending on release",
+  "coverage": {
+    "start": "1913",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zips per release",
+    "endpoints": [
+      "https://www.federalreserve.gov/datadownload/Output.aspx?rel={REL}&filetype=zip",
+      "https://www.federalreserve.gov/datadownload/Output.aspx?rel={REL}&series={hash}&filetype=csv&from=&to=&label=include&layout=seriescolumn",
+      "https://www.federalreserve.gov/data.htm"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless static zips, 14 releases, about 90 MB compressed in total. Retirement of the preformatted packages is scheduled for 2027-03-31, so collect soon."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board data are federal works; the Board asks for citation."
+  },
+  "size": {
+    "records_estimate": 120000,
+    "bytes_estimate": 569000000,
+    "tokens_estimate": 205000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "fred",
+      "fed-g19-consumer-credit",
+      "fed-z1-financial-accounts"
+    ],
+    "method": "Sum of uncompressed *_data.xml, *_struct.xml sizes across the 14 non-Z.1 packages measured with unzip -l (about 569 MB; H4.1 128 MB, CP 113 MB, G17 88 MB, H8 80 MB, H15 71 MB), divided by 2.77 bytes/token measured on the G.19 data file. unique_fraction 0.7 because FRED mirrors most of these series and G.19 is also catalogued separately.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Fed Data Download Program package links",
+      "url": "https://www.federalreserve.gov/data.htm",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "The Output.aspx?rel=...&filetype=zip pattern is the official preformatted package download; release list scraped from data.htm."
+    },
+    {
+      "name": "fredapi",
+      "url": "https://github.com/mortada/fredapi",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Alternative route to the same series via FRED (needs a key)."
+    },
+    {
+      "name": "pandas-datareader FRED/Fed readers",
+      "url": "https://github.com/pydata/pandas-datareader",
+      "license": "BSD-3-Clause",
+      "used": "no",
+      "notes": "Wrappers for FRED, not the Board's DDP."
+    }
+  ],
+  "prior_art_searched": "Fed DDP pages, GitHub search for federalreserve datadownload scrapers, PyPI",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of release packages (smallest first: G19, DSR, CHGDEL, SLOOS). Full run downloads 14 zips (about 90 MB compressed, 569 MB uncompressed XML), resumable. The Board states preformatted packages retire 2027-03-31 and DDP pages 2027-07-01; the replacement is per-release data pages under /releases/ and FRED. Z.1 is excluded because fed-z1-financial-accounts holds its better CSV."
+  },
+  "edges": [
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "Z.1 series",
+      "note": "DDP also serves a Z.1 package; the Z.1 source holds the CSV edition."
+    },
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series id",
+      "note": "FRED carries H.15, H.8, G.19, H.4.1 series under the same release series names."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "part_of",
+      "via": "G.19",
+      "note": "G.19 is one DDP release."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "policy rates and SOMA",
+      "note": "H.4.1 balance sheet and H.15 rates complement NY Fed operations data."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "policy decisions",
+      "note": "FOMC decisions move H.15 policy rates and the H.4.1 balance sheet."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "bank balance sheets",
+      "note": "H.8 is built from FR 2644 and Call Reports."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "Treasury yields",
+      "note": "H.15 Treasury constant maturities are the Treasury yield curve."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "bank capital",
+      "note": "Macro scenarios use H.15 and G.17 series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed Board release pages with direct CSV data (H.8, H.15, G.17 under /releases/)",
+      "url": "https://www.federalreserve.gov/releases/h15/",
+      "why": "Successor route once DDP packages retire on 2027-03-31."
+    },
+    {
+      "name": "FRB Financial Stability monitoring data (dataviz)",
+      "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20251107.pdf",
+      "why": "Biannual Financial Stability Report; text plus charts linking to DDP series."
+    },
+    {
+      "name": "Fed Reserve Bank of Kansas City Financial Stress Index",
+      "url": "https://www.kansascityfed.org/research/indicators-data/kcfsi/",
+      "why": "Derived from many DDP and market series."
+    },
+    {
+      "name": "Fed FR 2900 / money market statistics (H.6 tables)",
+      "url": "https://www.federalreserve.gov/releases/h6/",
+      "why": "Release text and revision notes."
+    }
+  ]
+}

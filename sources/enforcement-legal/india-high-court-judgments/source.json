@@ -1,0 +1,137 @@
+{
+  "id": "india-high-court-judgments",
+  "name": "Indian High Court judgments and orders (AWS Open Data, 1950-present)",
+  "vertical": "enforcement-legal",
+  "publisher": "eCourts India High Courts (compiled by Dattaraj Rao / OpenJustice India on AWS Open Data)",
+  "jurisdiction": "IN",
+  "homepage": "https://registry.opendata.aws/indian-high-court-judgments/",
+  "description": "About 19 million judgments and orders from India's ~25 High Courts as PDFs, with per-case JSON/parquet metadata (CNR number, parties, judges, filing and decision dates, disposal). Covers commercial, banking recovery, tax, company-law and writ litigation that never reaches the Supreme Court.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "case metadata"
+  ],
+  "formats": [
+    "pdf",
+    "json",
+    "parquet",
+    "tar"
+  ],
+  "identifiers": [
+    "CNR number",
+    "case number",
+    "court code",
+    "bench",
+    "decision date"
+  ],
+  "update_frequency": "periodic (new part-*.tar files)",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Public S3 bucket; no limit documented.",
+    "endpoints": [
+      "https://indian-high-court-judgments.s3.amazonaws.com/?prefix=data/tar/",
+      "https://indian-high-court-judgments.s3.amazonaws.com/data/tar/year={yyyy}/court={code}/bench={bench}/data.tar",
+      "https://indian-high-court-judgments.s3.amazonaws.com/metadata/json/year={yyyy}/court={code}/bench={bench}/{id}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key and static tars, but the volume is 1.6 TB and most text needs PDF extraction; older and some court PDFs are scans (Calcutta 2008 sample: 47 bytes/char, mostly image) needing OCR."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (compilation); judgments are public records",
+    "url": "https://registry.opendata.aws/indian-high-court-judgments/",
+    "redistribution": "conditional",
+    "notes": "Attribution required for the compilation; check court-specific restrictions on personal data."
+  },
+  "size": {
+    "records_estimate": 19479918,
+    "bytes_estimate": 1577000000000,
+    "tokens_estimate": 4000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). Whole corpus: 19,479,918 PDFs (data.index.json files). pdftotext on 1,842 PDFs read from the heads of 24 randomly chosen data.tar files (years 2006-2025, many courts): 98% have a text layer, mean 5,090 characters per PDF (62 KB mean PDF), so ~99B characters, ~24B tokens at 4.2 chars/token (bytes-based 12.3 bytes/char over the 1,577 GB gives ~30B; earlier 15B assumed 25 bytes/char, which the sample contradicts). The courts hear writs, bail and service matters of all kinds, so only the finance share counts: vocabulary density (income tax/assessee, excise, customs, GST, bank/loan, SARFAESI, Companies Act, insolvency, cheque, securities >= 8 per 10k chars) gave 19.6% of characters; a second proxy, case-type prefix and party names on 586 metadata JSONs, gave 12.5%. Taking ~16.5%: tokens_estimate = ~4.0B. Tar heads are sorted by file name, so the sample is not fully random; low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AWS Open Data Registry entry",
+      "url": "https://registry.opendata.aws/indian-high-court-judgments/",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "Bucket layout (data/tar, metadata/json|parquet|tar)."
+    },
+    {
+      "name": "vanga/indian-high-court-judgments (builder)",
+      "url": "https://github.com/vanga/indian-high-court-judgments",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scraper for eCourts that produces the bucket; not needed."
+    }
+  ],
+  "prior_art_searched": "AWS Open Data registry, GitHub (vanga/indian-high-court-judgments)",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit counts PDFs (+ metadata JSON) read from the head of year=2022/court=14_25/bench=manipurhc_pg/data.tar. Full run downloads every data and metadata tar (~1.6 TB); in practice choose courts/years from data/tar/ listing or the per-bench *.index.json (file_count, total_size). Resumable. Re-check: bucket has 6,368 objects under data/tar/ (1,304 data.tar, 2,063 part-*.tar, 3,001 index files); data.index.json lists per-part files and any superseded names."
+  },
+  "edges": [
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "CNR / court",
+      "note": "Appeals to the Supreme Court."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Litigation of listed companies."
+    },
+    {
+      "to": "sebi-orders",
+      "type": "reports_on",
+      "via": "SEBI order",
+      "note": "High Courts hear writs against SEBI/RBI actions."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "US counterpart."
+    },
+    {
+      "to": "indian-ibbi-insolvency",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Insolvency matters (leads)"
+    }
+  ],
+  "leads": [
+    {
+      "name": "eCourts services (case status)",
+      "url": "https://services.ecourts.gov.in/",
+      "why": "Live case status; CAPTCHA-protected, not for bulk."
+    },
+    {
+      "name": "NJDG High Court statistics",
+      "url": "https://njdg.ecourts.gov.in/hcnjdg_v2/",
+      "why": "Pendency and disposal figures per court."
+    },
+    {
+      "name": "Debt Recovery Tribunals orders",
+      "url": "https://drt.gov.in/",
+      "why": "Bank loan recovery orders."
+    }
+  ]
+}

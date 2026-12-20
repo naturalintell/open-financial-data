@@ -1,0 +1,169 @@
+{
+  "id": "fed-h41-weekly-release-archive",
+  "name": "Federal Reserve H.4.1 Weekly Release Archive (balance sheet, SOMA holdings, factors affecting reserves)",
+  "vertical": "fixed-income",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/releases/h41/",
+  "description": "Every weekly H.4.1 release since January 1997 as a dated HTML page: the factors supplying and absorbing reserve balances, the consolidated statement of condition of the Federal Reserve Banks (Treasury securities, agency debt and MBS, repo, reverse repo, discount window and facility loans, liabilities), each Reserve Bank's balance sheet, and since 2010 the maturity distribution of SOMA securities holdings. It is the primary weekly record of Federal Reserve bond purchases, runoff and lending, including QE and QT.",
+  "data_types": [
+    "balance sheet tables",
+    "central bank holdings",
+    "weekly release"
+  ],
+  "formats": [
+    "html",
+    "xml (zip)"
+  ],
+  "identifiers": [
+    "release date",
+    "Reserve Bank",
+    "security class and maturity bucket"
+  ],
+  "update_frequency": "weekly (Thursday 4:30 pm ET)",
+  "coverage": {
+    "start": "1997-01-02",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none documented; shared client throttles",
+    "endpoints": [
+      "https://www.federalreserve.gov/releases/h41/YYYYMMDD/",
+      "https://www.federalreserve.gov/releases/h41/current/",
+      "https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 1,500 static dated HTML pages, no key; table parsing is needed and holiday weeks shift the date by a day (fetcher tries Wed/Thu/Fri). Pages from 2022 are 670 KB of mostly markup."
+  },
+  "license": {
+    "name": "US Government work (Federal Reserve Board website terms)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are public; the Board asks for attribution."
+  },
+  "size": {
+    "records_estimate": 1500,
+    "bytes_estimate": 220000000,
+    "tokens_estimate": 12500000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "fed-data-download-program",
+      "nyfed-markets-data"
+    ],
+    "method": "Weekly Thursdays 1997-2026 give about 1,550 pages. Visible text measured on sample pages: 12.5k characters (1997-2009, 680 weeks), 24-39k (2010-2021, 620 weeks), 54k (2022-2026, 250 weeks) = 40M characters; at about 3.2 characters per token for numeric tables this is 12.5M tokens. Raw HTML 25 KB (old), 55 KB (2010s), 670 KB (2022+) = about 220 MB. unique_fraction 0.5 because headline series also appear in the Data Download Program and SOMA data in the NY Fed API.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "H.4.1 XML data package (FRB_h41_xml.zip)",
+      "url": "https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Official machine-readable series; fetched alongside the HTML pages in the full run."
+    },
+    {
+      "name": "Federal Reserve Data Download Program",
+      "url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "CSV series access; covered by fed-data-download-program."
+    },
+    {
+      "name": "FRED H.4.1 series (WALCL etc.)",
+      "url": "https://fred.stlouisfed.org/release?rid=20",
+      "license": "public",
+      "used": "consulted",
+      "notes": "Series mirror."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for H.4.1 scrapers; found series-level clients (fredapi, pandas-datareader) but nothing for the historical HTML archive.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N takes the N most recent weeks. Full run is about 1,550 GETs (about 220 MB of HTML) plus the 9 MB XML zip; resumable by file. Re-run weekly."
+  },
+  "edges": [
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "H.4.1 series",
+      "note": "Same weekly numbers as time series; this archive adds the full tables, Reserve Bank detail and SOMA maturities."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "SOMA holdings, CUSIP",
+      "note": "Security-level SOMA holdings and operations behind the aggregate H.4.1 lines."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "reports_on",
+      "via": "CUSIP, maturity",
+      "note": "Fed holdings of auctioned Treasury securities."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "Yields around QE and QT balance sheet changes."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "implements",
+      "via": "FOMC balance sheet decisions",
+      "note": "The H.4.1 shows how FOMC statements and implementation notes translate into holdings."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "Federal Reserve sector",
+      "note": "Quarterly flow of funds sector accounts for the Fed."
+    },
+    {
+      "to": "ofr-short-term-funding-monitor",
+      "type": "complements",
+      "via": "date",
+      "note": "Reverse repo and repo volumes."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "central bank operations",
+      "note": "ECB open market operations counterpart."
+    },
+    {
+      "to": "freddie-mac-monthly-volume-summaries",
+      "type": "complements",
+      "via": "agency MBS",
+      "note": "Agency MBS purchases and runoff on the Fed balance sheet versus agency issuance."
+    },
+    {
+      "to": "sec-form-10-d-abs-distribution-reports",
+      "type": "complements",
+      "via": "MBS",
+      "note": "Securitised assets context."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed Board H.4.1 annual and weekly SOMA holdings detail",
+      "url": "https://www.federalreserve.gov/monetarypolicy/bst_recenttrends.htm",
+      "why": "Balance sheet trends and SOMA holdings tables."
+    },
+    {
+      "name": "Fed Board FRB statistical releases (H.15, H.8, H.6, G.17) archives",
+      "url": "https://www.federalreserve.gov/releases/",
+      "why": "Other weekly/monthly release archives in the same dated-page structure."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "geonames-gazetteer",
+  "name": "GeoNames gazetteer: allCountries place names, admin codes and lookups",
+  "vertical": "trade-supply-chain",
+  "publisher": "GeoNames",
+  "jurisdiction": "Global",
+  "homepage": "https://www.geonames.org/export/",
+  "description": "The GeoNames geographical database of about 13 million named places (cities, ports, airports, industrial areas, administrative divisions, features) with alternate names, coordinates, feature class and code, country, admin1-4 codes, population, elevation and time zone, plus lookups for country info, admin divisions and feature codes. It resolves free-text origins and destinations in shipping, customs and filings to coordinates and country codes.",
+  "data_types": [
+    "gazetteer",
+    "geospatial",
+    "reference data"
+  ],
+  "formats": [
+    "txt (tsv)",
+    "zip"
+  ],
+  "identifiers": [
+    "geonameid",
+    "ISO 3166-1 alpha-2",
+    "admin1-4 codes",
+    "feature code",
+    "IATA/ICAO via alternate names"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented for the download server",
+    "endpoints": [
+      "https://download.geonames.org/export/dump/allCountries.zip",
+      "https://download.geonames.org/export/dump/countryInfo.txt",
+      "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static files; one 423 MB zip."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "conditional",
+    "notes": "The readme states Creative Commons Attribution 4.0; attribution to GeoNames is required. Some alternate-name and shape data may carry other terms."
+  },
+  "size": {
+    "records_estimate": 13000000,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 513000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "geonames-postal-codes"
+    ],
+    "method": "allCountries.txt is 1,791,055,702 bytes (remote zip listing) of 423 MB compressed; ./ofd test measured 3.49 bytes per token on the first 3,000 rows, giving about 513M tokens. Unique fraction stays 1.0: the separate geonames-postal-codes source is a different file with postal codes only.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GeoNames export dump documentation",
+      "url": "https://download.geonames.org/export/dump/readme.txt",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Column layout and file list."
+    },
+    {
+      "name": "ilkon/geonames-importer",
+      "url": "https://github.com/ilkon/geonames-importer",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shell importer, shows the same file set."
+    }
+  ],
+  "prior_art_searched": "GitHub search for geonames import scripts, GeoNames export readme.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = first N rows of allCountries.txt via Range reads of the remote zip (the Range reads take about a minute for 3,000 rows; use a smaller limit if the test is slow). Full run: allCountries.zip 423 MB plus 5 small lookups. alternateNamesV2.zip (multi-GB) is not fetched."
+  },
+  "edges": [
+    {
+      "to": "geonames-postal-codes",
+      "type": "complements",
+      "via": "ISO country / admin code",
+      "note": "Postal code database from the same publisher."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "ISO country, place name, coordinates",
+      "note": "UN/LOCODE places geocoded by GeoNames."
+    },
+    {
+      "to": "ourairports-airports",
+      "type": "complements",
+      "via": "coordinates / IATA code",
+      "note": "Airport facilities versus GeoNames airport features."
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "place name / coordinates",
+      "note": "US place coordinates."
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "GeoNames ID (property P1566)",
+      "note": "Wikidata places carry geonameid."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "ISO country / city",
+      "note": "Legal entity addresses to geocode."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "port / district names",
+      "note": "Customs districts and ports to coordinates."
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "complements",
+      "via": "country / region codes",
+      "note": "NUTS regions versus GeoNames admin divisions."
+    },
+    {
+      "to": "open-supply-hub-facilities",
+      "type": "complements",
+      "via": "place, country",
+      "note": "Place names and coordinates for production locations."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GeoNames alternateNamesV2 and postal code dumps",
+      "url": "https://download.geonames.org/export/dump/",
+      "why": "Multilingual name variants for matching company addresses."
+    },
+    {
+      "name": "NGA World Port Index (Pub. 150)",
+      "url": "https://msi.nga.mil/Publications/WPI",
+      "why": "3,800 ports with depth and facilities; download endpoint returned HTTP 503 during testing."
+    },
+    {
+      "name": "Natural Earth boundaries",
+      "url": "https://www.naturalearthdata.com/downloads/",
+      "why": "Public-domain country and port polygons."
+    }
+  ]
+}

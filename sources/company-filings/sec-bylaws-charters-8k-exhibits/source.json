@@ -1,0 +1,173 @@
+{
+  "id": "sec-bylaws-charters-8k-exhibits",
+  "name": "SEC 8-K Item 5.03 exhibits: charter and bylaw amendments (EX-3.x)",
+  "vertical": "company-filings",
+  "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "The text of certificates of incorporation, articles and bylaws that US issuers file as exhibit 3.x to Form 8-K under Item 5.03 whenever they amend them. This is where forum-selection, advance-notice, proxy-access, supermajority, classified-board, poison-pill and dual-class provisions become readable public documents, indexed by CIK and accession so they connect to the same company's proxy and vote results.",
+  "data_types": [
+    "legal documents",
+    "governance",
+    "text"
+  ],
+  "formats": [
+    "json",
+    "text"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2004",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+      "https://www.sec.gov/Archives/edgar/data/<cik>/<accession>.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Two-stage: index from submissions.zip, then about 150,000 complete submission text files at 10 requests/second (a few hours) with EX-3 extraction. The extraction regex and filter were unit-tested on mock data. Charters filed with S-1/10-K are not covered (lead). Re-check: the fetcher downloads each complete submission .txt, which also contains the main document and every other exhibit, so the transfer is far larger than the 3.5 GB kept (estimate 20 to 50 GB over 125k filings). A cheaper route is to read each filing's index page and fetch only the EX-3 files, which would need live testing."
+  },
+  "license": {
+    "name": "US federal government work, public domain (SEC)",
+    "url": "https://www.sec.gov/privacy.htm#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public; filer content may contain third-party copyright but is freely accessible."
+  },
+  "size": {
+    "records_estimate": 75000,
+    "bytes_estimate": 3500000000,
+    "tokens_estimate": 600000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.05,
+    "overlaps_with": [
+      "sec-8k-current-reports"
+    ],
+    "method": "ASSUMPTION, not measured: Item 5.03 was introduced with the August 2004 8-K restructuring, so the span is about 2004-2026; about 5,000 8-K filings per year carry Item 5.03 (about 125k), roughly 60% attach an EX-3 amendment or restatement (about 75k exhibits) averaging about 8k tokens (bylaws 20 to 40 pages, short amendments a page) = 600M tokens. Raw HTML/text about 3.5 GB. Exhibits are part of the 8-K corpus already counted in sec-8k-current-reports, so unique_fraction is 0.05. An earlier 700M estimate assumed 9,000 filings a year from 2001 and was lowered.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored). A template is in .env.example.",
+      "Add the line OFD_CONTACT=your-email@your-domain on its own line, using an address SEC can reach you at. It is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires. No account or key is needed.",
+      "Run ./ofd test sec-bylaws-charters-8k-exhibits --limit 5 from the repo root.",
+      "Expect status passed, an index.jsonl and a few files under .samples/sec-bylaws-charters-8k-exhibits/. If sec.gov answers 403, the address was not accepted: use a real, reachable one."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools (dgunning/edgartools)",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shows how filing items and attachments are parsed; not used (no pip installs)."
+    },
+    {
+      "name": "SEC EDGAR submissions API",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "items field of the submissions arrays selects Item 5.03 filings."
+    },
+    {
+      "name": "sec-api.io exhibit and item extractors",
+      "url": "https://sec-api.io/docs/sec-filings-item-extraction-api",
+      "license": "commercial API",
+      "used": "no",
+      "notes": "Paid; confirms the structure."
+    }
+  ],
+  "prior_art_searched": "GitHub (edgartools, edgar-crawler, bylaws datasets), SEC developer pages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of Item 5.03 filings. Full run: submissions.zip index, then up to about 150k complete .txt submissions (each 100 KB to several MB) with a .done marker per accession; run in date shards if needed. Extracts EX-3* documents only."
+  },
+  "edges": [
+    {
+      "to": "sec-8k-current-reports",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "Exhibits of 8-K filings reporting Item 5.03."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "derived_from",
+      "via": "CIK / items field",
+      "note": "Index built from submissions.zip."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "influences",
+      "via": "CIK",
+      "note": "Charter and bylaw provisions determine what proposals and voting standards appear in proxy statements."
+    },
+    {
+      "to": "sec-8k-item-507-vote-results",
+      "type": "influences",
+      "via": "CIK",
+      "note": "Amendments are often approved at a meeting reported under Item 5.07."
+    },
+    {
+      "to": "delaware-division-of-corporations",
+      "type": "complements",
+      "via": "entity name",
+      "note": "State of incorporation registry behind the charters."
+    },
+    {
+      "to": "delaware-chancery-opinions",
+      "type": "influences",
+      "via": "company name",
+      "note": "Court rulings interpret bylaw and charter provisions."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "CIK to ticker."
+    },
+    {
+      "to": "harvard-corpgov-forum",
+      "type": "complements",
+      "via": "topic",
+      "note": "Commentary on bylaw amendments, proxy access and forum selection."
+    },
+    {
+      "to": "sec-8k-item-events",
+      "type": "joins_on",
+      "via": "accession number",
+      "note": "Event index of 8-K item codes: Item 5.03 filings can be listed from it."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "SEC accession number",
+      "note": "Subset or derivative of the whole EDGAR archive node."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Exhibit 3.1/3.2 attached to 10-K, 10-Q and S-1 filings",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Initial charters and bylaws of IPO issuers; EDGAR full-text search form filter and exhibit type."
+    },
+    {
+      "name": "Charter and bylaw research datasets (Cremers, Litov, Sepe; Coates)",
+      "url": "https://papers.ssrn.com/",
+      "why": "Academic coded datasets of staggered boards and takeover defences to validate extracted provisions."
+    }
+  ]
+}

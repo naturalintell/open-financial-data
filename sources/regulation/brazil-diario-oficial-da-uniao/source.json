@@ -1,0 +1,193 @@
+{
+  "id": "brazil-diario-oficial-da-uniao",
+  "name": "Brazil Diario Oficial da Uniao (DOU): federal gazette article text, 2024 CSV mirror (official 2002-present XML needs INLABS)",
+  "vertical": "regulation",
+  "publisher": "Imprensa Nacional (Presidency of Brazil)",
+  "jurisdiction": "BR",
+  "homepage": "https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados",
+  "description": "The federal official gazette. Section 1 carries laws, decrees, ministerial, Central Bank (BCB), CVM, CMN and tax-authority norms; Section 2 personnel acts; Section 3 contracts, procurement notices, company and cooperative notices and financial statements of public bodies. Published as structured XML (plus PDF) per day and section, with extra editions.",
+  "data_types": [
+    "laws and regulations",
+    "procurement and contract notices",
+    "corporate notices"
+  ],
+  "formats": [
+    "csv (HTML text column)",
+    "xml (official)"
+  ],
+  "identifiers": [
+    "DOU section, page and artigo id",
+    "CNPJ (in contract extracts)",
+    "act number (Resolucao CMN/BCB/CVM, Portaria, Decreto)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2024 (mirror); 2002 official open-data zips and last four months on INLABS not fetched",
+    "end": "2024 (mirror)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no limit that matters for one 2 GB file",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/gerson-vfs/dou-brazil-dataset/tree/main/default/train",
+      "https://huggingface.co/datasets/gerson-vfs/dou-brazil-dataset/resolve/main/default/train/2024.csv",
+      "https://inlabs.in.gov.br/logar.php (official daily XML, free account, last four months)",
+      "https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados (official monthly zips from 2002; not reachable when checked)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The fetcher downloads the keyless Hugging Face mirror (one 2.14 GB CSV for 2024; the repo also holds the raw monthly XML zips, 5.6 GB, which duplicate it). The text column is HTML (about 20% markup) and the sample day is Section 3 only, so the mirror is unevenly curated and covers one year. The 2002-2023 history and 2025 onward exist only on the official routes: INLABS (free account, last four months) and the Imprensa Nacional monthly zips (in.gov.br gave no connection and dados.gov.br returned HTTP 401); Cloudflare protection is reported by third-party scrapers."
+  },
+  "license": {
+    "name": "Mirror repo declares MIT; underlying acts are Brazilian official acts (CC0 on dados.gov.br monthly datasets, INLABS terms for the daily service)",
+    "url": "https://huggingface.co/datasets/gerson-vfs/dou-brazil-dataset",
+    "redistribution": "conditional",
+    "notes": "The Hugging Face card says license: mit but names no curator or source ('More Information Needed'), so provenance is the uploader's word. Brazilian official acts are not copyright-protected under Lei 9.610 art. 8 and dados.gov.br lists the DOU datasets as CC0 (seen in a search snippet, not on the page). The Imprensa Nacional says the XML does not replace the certified PDF. INLABS use is under its own terms."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 2138517935,
+    "tokens_estimate": 20000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "File size 2,138,517,935 bytes from the Hugging Face tree API; row count not measured (the first 3 MB holds 1,671 rows, so very roughly 1M rows). A later check measured the markup share on 12 windows spread over the file (about 1.5 MB each): visible text after stripping tags is about 80% of the bytes, so about 1.65G characters, about 0.41B tokens at about 4 characters per Portuguese token for the whole 2024 mirror (test.json bytes_per_token 2.97 counts markup, CNPJ digits and the sample day only). Section mix in those windows: 89% Section 3 notices, 11% Sections 1-2. Financial share by a strict list (Banco Central, CMN, CVM, valores mobiliarios, instituicoes financeiras, tributo, aduaneiro, Receita Federal, credito, seguros, debenture, capital social, balanco, falencia ...): 2,000-character chunks with at least 3 terms were 3.0%; a loose list including contrato, licitacao, pregao matched 41% but that is procurement boilerplate. A later check used 5%: 0.41B x 5% = 20M recorded. The previous 0.5B 'core' placeholder assumed 2002-2026 history that this fetcher does not download.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": [
+      "Optional, for history before 2024 or after the mirror: INLABS gives the last four months only. Open https://inlabs.in.gov.br/ in a browser, register a free account with your own e-mail, then download the XML zips yourself or adapt the Imprensa-Nacional/inlabs script (login POST to /logar.php, cookie inlabs_session_cookie, zips at index.php?p=YYYY-MM-DD&dl=YYYY-MM-DD-DO1.zip).",
+      "For 2002 onward open https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados in a browser and download the monthly S01/S02/S03 zips; no login is needed but the link ids are opaque."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "gerson-vfs/dou-brazil-dataset (Hugging Face)",
+      "url": "https://huggingface.co/datasets/gerson-vfs/dou-brazil-dataset",
+      "license": "MIT (as declared on the card)",
+      "used": "yes",
+      "notes": "The CSV and the tree API used by fetch.py; only 2024 present."
+    },
+    {
+      "name": "Imprensa-Nacional/inlabs (official download scripts)",
+      "url": "https://github.com/Imprensa-Nacional/inlabs",
+      "license": "not stated in repo listing",
+      "used": "consulted",
+      "notes": "Login URL, cookie name and zip URL pattern come from its inlabs-auto-download-xml.py; a later check removed it from fetch.py (needs an account) and kept the route in manual_setup."
+    },
+    {
+      "name": "gestaogovbr/Ro-dou",
+      "url": "https://github.com/gestaogovbr/Ro-dou",
+      "license": "per repo",
+      "used": "consulted",
+      "notes": "Airflow clipping of the DOU through INLABS."
+    },
+    {
+      "name": "Base dos Dados DOU table 2019-2024",
+      "url": "https://basedosdados.org/dataset/0bd844d9-454a-4c47-83e2-fc15df4f5ed7",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "BigQuery copy; needs a Google Cloud account."
+    }
+  ],
+  "prior_art_searched": "GitHub (Imprensa-Nacional, scrapy-dou, dou-collector, Ro-dou), dados.gov.br, Base dos Dados, Hugging Face.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N downloads the first N megabytes of the newest year's CSV (one day of Section 3 notices, cut mid-row). Full run lists default/train/*.csv through the Hugging Face tree API and downloads each (2.14 GB for 2024, resumable). Older years and the official XML are not covered; the INLABS fetcher written earlier was never run and was removed because it needed credentials."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "governs",
+      "via": "CVM resolution number; CNPJ",
+      "note": "CVM norms are published in DOU Section 1."
+    },
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "complements",
+      "via": "Resolucao CMN/BCB",
+      "note": "Central Bank and CMN resolutions are gazetted in Section 1."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "reports_on",
+      "via": "contract and notice number; CNPJ",
+      "note": "DOU Section 3 carries contract extracts and notices of the purchases in Compras.gov.br."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "reports_on",
+      "via": "contract number; CNPJ",
+      "note": "Contract extracts published in DOU correspond to spending records."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Company notices and contracts name firms by CNPJ."
+    },
+    {
+      "to": "brazil-camara-dados-abertos",
+      "type": "complements",
+      "via": "law and bill number",
+      "note": "Laws passed by Congress are promulgated in the DOU."
+    },
+    {
+      "to": "brazil-senado-dados-abertos",
+      "type": "complements",
+      "via": "law and bill number",
+      "note": "Same, Senate side."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "complements",
+      "via": "process number",
+      "note": "Decisions and notices appear in the DOU."
+    },
+    {
+      "to": "brazil-querido-diario-municipal-gazettes",
+      "type": "complements",
+      "via": "law and notice text",
+      "note": "Municipal counterpart of the federal gazette."
+    },
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "process number",
+      "note": "Federal audit court decisions are summarised and cited in DOU Section 1."
+    },
+    {
+      "to": "brazil-cvm-ipe-documents",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Issuer notices in DOU Section 3 parallel CVM IPE filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Imprensa Nacional DOU open-data monthly zips (2002-present)",
+      "url": "https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados",
+      "why": "Official full history as XML per section and month; not reachable when checked, link ids opaque; the real route to 2002-2023 text."
+    },
+    {
+      "name": "Querido Diario (municipal gazettes of Brazil)",
+      "url": "https://queridodiario.ok.org.br/",
+      "why": "Open Knowledge Brasil archive of 144,000+ municipal gazette files with API api.queridodiario.ok.org.br and files at data.queridodiario.ok.org.br; its API refused TLS handshakes when checked, so it was not built."
+    },
+    {
+      "name": "State gazettes (DOE-SP, DOERJ, DOE-MG)",
+      "url": "https://www.doe.sp.gov.br/",
+      "why": "State official journals with company and procurement notices."
+    },
+    {
+      "name": "SIGPub Diario Oficial dos Municipios (HF endomorphosis/ipfs_brazil_municipal_laws)",
+      "url": "https://huggingface.co/datasets/endomorphosis/ipfs_brazil_municipal_laws",
+      "why": "Small HF corpus of municipal laws."
+    }
+  ]
+}

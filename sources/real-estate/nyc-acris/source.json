@@ -1,0 +1,172 @@
+{
+  "id": "nyc-acris",
+  "name": "NYC ACRIS Real Property Records (Master, Legals, Parties, Remarks, References)",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Finance via NYC Open Data",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=acris",
+  "description": "Every recorded real property document in New York City since 1966: deeds, mortgages, satisfactions, UCC filings and liens. Master gives document type, dates and dollar amount; Legals link each document to borough/block/lot; Parties list grantors and grantees with addresses; Remarks and References add free text and links between documents. It is the only open source of NYC property ownership chains and mortgage history.",
+  "data_types": [
+    "property transactions",
+    "ownership records",
+    "mortgages and liens",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "ACRIS document_id",
+    "CRFN",
+    "BBL (borough, block, lot)",
+    "party name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1966",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles anonymous clients; optional free app token raises limits (not required). Large queries can be slow.",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/bnx9-e6tj.json",
+      "https://data.cityofnewyork.us/resource/8h5j-fqxa.json",
+      "https://data.cityofnewyork.us/resource/636b-3b5g.json",
+      "https://data.cityofnewyork.us/resource/9p4w-7npp.json",
+      "https://data.cityofnewyork.us/resource/pwkr-dpni.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata API, ~101.5 M rows = ~2,100 requests of 50,000 rows (5-10 s each). Offset paging times out beyond a few million rows (verified: offset 30M on parties never returns), so the five big tables use keyset paging on `document_id` (pages cut at document boundaries; resumable). The legacy rows.csv export is removed by Socrata on 2026-12-16; the SODA3 export.csv is a single non-resumable stream. Personal-property (UCC) tables are left as a lead."
+  },
+  "license": {
+    "name": "NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)",
+    "url": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/",
+    "redistribution": "yes",
+    "notes": "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data'; the portal terms disclaim all warranties and bind the user to NYC.gov terms. NYC Open Data is public information with no restrictions on use; contains names of private parties, handle with care."
+  },
+  "size": {
+    "records_estimate": 101500000,
+    "bytes_estimate": 28000000000,
+    "tokens_estimate": 10000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts re-checked with $select=count(*): master 17.16M, legals 22.87M, parties 46.84M, remarks 5.73M, references 8.78M. Bytes per row measured on 300-row samples at early and late document_ids as JSON lines (405-415, 318, 257-270, 202-208, 260 B) gives ~30 GB; divided by 2.71 bytes/token measured by ./ofd test = ~11 B tokens; 10 B kept as a conservative figure.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "nycdb",
+      "url": "https://github.com/nycdb/nycdb",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Loads ACRIS and other NYC housing datasets into Postgres; confirmed dataset ids and join pattern. AGPL so no code copied."
+    },
+    {
+      "name": "sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Unmaintained since 2022; the SODA API is plain paged GETs."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows (first page) of every dataset (10 datasets). Full run: ~101.5 M rows, ~30 GB JSON lines. The five big tables use keyset paging on `document_id` (`document_id > last ORDER BY document_id`, pages cut at document boundaries, page files `<table>__pNNNNNNN.jsonl`, `<table>.done` marker); code tables use offset paging. Resumable. Optional SOCRATA_APP_TOKEN in .env."
+  },
+  "edges": [
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed values and tax class for the same lots."
+    },
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Land-use and building attributes per lot."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Construction permits for lots that trade."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "note": "UK counterpart: transaction register."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "note": "French counterpart: transaction register."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "note": "Mortgages recorded here are the lending activity HMDA aggregates."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "party name",
+      "note": "Corporate grantors and grantees (LLCs) resolve to registry entities."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "joins_on",
+      "via": "party name",
+      "note": "Shell-company buyers in NYC real estate appear in leaks."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Housing maintenance records for the same lots."
+    },
+    {
+      "to": "nyc-dob-violations-complaints",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Building violations for the same lots."
+    },
+    {
+      "to": "philadelphia-property-records",
+      "type": "complements",
+      "via": null,
+      "note": "Another large US recorder dataset."
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Tax liens and exemptions on the lots whose deeds and mortgages are recorded here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ACRIS Personal Property tables (UCC)",
+      "url": "https://data.cityofnewyork.us/resource/sv7x-dduq.json",
+      "why": "UCC master, legals, parties, references, remarks: secured-credit filings."
+    },
+    {
+      "name": "NYC DOF Property Sales (rolling and annualized)",
+      "url": "https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page",
+      "why": "Cleaned sales per BBL, 2003 onward."
+    }
+  ]
+}

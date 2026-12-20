@@ -1,0 +1,150 @@
+{
+  "id": "pbgc-sfa-applications",
+  "name": "PBGC Special Financial Assistance (ARPA) plan applications",
+  "vertical": "pensions",
+  "publisher": "Pension Benefit Guaranty Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://www.pbgc.gov/arp-sfa/applications",
+  "description": "Redacted applications by distressed multiemployer union pension plans for American Rescue Plan Special Financial Assistance (about USD 70 billion paid so far): each PDF has plan history, census summaries, actuarial assumptions, projected cash flows, investment returns and financial statements, with the PBGC status and approval of each. A rare public corpus of full actuarial valuations written in prose plus tables for about 300 plans.",
+  "data_types": [
+    "filings",
+    "actuarial",
+    "text",
+    "financial statements"
+  ],
+  "formats": [
+    "pdf",
+    "xlsx",
+    "html"
+  ],
+  "identifiers": [
+    "plan name",
+    "EIN + plan number (inside the PDFs)"
+  ],
+  "update_frequency": "weekly (Fridays)",
+  "coverage": {
+    "start": "2021",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://www.pbgc.gov/arp-sfa/applications?page={n}",
+      "https://www.pbgc.gov/documents/{slug}",
+      "https://www.pbgc.gov/sites/default/files/documents/sfa-application-status-current.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Paged HTML list (14 pages) plus redirecting PDF links, no JS or login. PDFs are large (mean about 22 MB) and need text extraction; some pages are scans."
+  },
+  "license": {
+    "name": "US Government work (public domain); contains plan-submitted data",
+    "url": "https://www.pbgc.gov/about/privacy-and-security/website-policies",
+    "redistribution": "yes",
+    "notes": "Federal agency publication; PBGC redacts personal information before posting."
+  },
+  "size": {
+    "records_estimate": 292,
+    "bytes_estimate": 5100000000,
+    "tokens_estimate": 25000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "292 linked PDFs. Content-Length of 30 random PDFs: mean 17.4 MB (skewed: 27 of 30 under 4 MB or 15-42 MB) = about 5.1 GB. pdftotext -layout on 7 PDFs (1-42 MB): 0.5-1.1 MB text each, 64k-188k tokens (tokens.estimate_text), about 70k for the typical small file and 110-160k for large ones; mean about 85k x 292 = 25M tokens. Earlier 100M figure assumed 64 bytes/token with no measurement and was dropped. Few 90-130 MB files may be scans with no text.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PBGC SFA status workbook",
+      "url": "https://www.pbgc.gov/sites/default/files/documents/sfa-application-status-current.xlsx",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Official machine-readable list, saved alongside the scraped table."
+    }
+  ],
+  "prior_art_searched": "GitHub (pbgc sfa), PBGC site; no public scraper found.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of application PDFs (over 8 MB skipped in sample mode). Full run: 14 listing pages + 292 PDFs, about 6.4 GB; resumable. Plans with several revisions: only the most recent linked application per plan row is listed; older revisions are on the per-plan history pages /arp-sfa/sfa-applications/<id> (lead)."
+  },
+  "edges": [
+    {
+      "to": "pbgc-data",
+      "type": "part_of",
+      "note": "SFA payments reported in PBGC data tables M-3, M-20, M-21."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "joins_on",
+      "via": "EIN + plan number",
+      "note": "Applicants are multiemployer plans filing Form 5500 with Schedule MB."
+    },
+    {
+      "to": "dol-form-5500-schedules",
+      "type": "joins_on",
+      "via": "EIN + plan number",
+      "note": "Schedule MB actuarial data for the same plans."
+    },
+    {
+      "to": "federal-register",
+      "type": "implements",
+      "note": "PBGC interim final rule on SFA (29 CFR 4262) in the Federal Register."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "29 CFR part 4262."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "implements",
+      "note": "ARPA section 9704 created the SFA programme."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "Funds are paid from Treasury general fund."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Multiemployer plan sponsors lobbied on ARPA SFA; context only."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "SFA disbursements are federal outlays."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PBGC SFA per-plan application history pages",
+      "url": "https://www.pbgc.gov/arp-sfa/sfa-applications",
+      "why": "Every revision and supplement per plan, plus press releases; /arp-sfa/sfa-applications/<id>."
+    },
+    {
+      "name": "PBGC SFA approval letters and press releases",
+      "url": "https://www.pbgc.gov/news/press",
+      "why": "Amounts and plan summaries."
+    },
+    {
+      "name": "PBGC multiemployer program 5-year report",
+      "url": "https://www.pbgc.gov/employers-practitioners/multiemployer/datasets-reports",
+      "why": "Statutory long-range projections (ME-PIMS)."
+    },
+    {
+      "name": "SFA application assumptions and methods public comments",
+      "url": "https://www.regulations.gov/docket/PBGC-2021-0002",
+      "why": "Public comment docket on the SFA rule."
+    }
+  ]
+}

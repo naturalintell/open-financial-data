@@ -1,0 +1,140 @@
+{
+  "id": "nhtsa-fars-crss-crash-data",
+  "name": "NHTSA FARS (fatal crashes 1975-) and CRSS (sampled police-reported crashes 2016-)",
+  "vertical": "insurance",
+  "publisher": "National Highway Traffic Safety Administration (NHTSA) NCSA",
+  "jurisdiction": "US",
+  "homepage": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+  "description": "Crash-level census and sample of US motor vehicle crashes: FARS has every fatal crash since 1975 (crash, vehicle, person, event, distraction, damage and other tables with county, time, weather, light, roadway, vehicle make/model/body type, driver and occupant age, injury and restraint use); CRSS is a nationally representative sample of police-reported crashes from 2016. They are the main public data for auto liability and physical damage risk, the largest property and casualty line.",
+  "data_types": [
+    "crash records",
+    "auto insurance risk",
+    "geospatial"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "ST_CASE",
+    "state/county FIPS",
+    "VIN-derived make/model",
+    "case number",
+    "year"
+  ],
+  "update_frequency": "annual (final file about 18 months after the year; annual report file in the autumn)",
+  "coverage": {
+    "start": "1975",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published (static.nhtsa.gov, S3-backed).",
+    "endpoints": [
+      "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip",
+      "https://static.nhtsa.gov/nhtsa/downloads/CRSS/2023/CRSS2023CSV.zip",
+      "https://www.nhtsa.gov/file-downloads?p=nhtsa/downloads/FARS/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One zip per year at a predictable URL; the fetcher probes years with HEAD requests."
+  },
+  "license": {
+    "name": "US Government work (NHTSA), public domain",
+    "url": "https://www.nhtsa.gov/about-nhtsa/privacy-policy",
+    "redistribution": "yes",
+    "notes": "NHTSA data files are freely usable. Person-level rows are de-identified (no names)."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 12000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real compressed total from HEAD content-lengths: FARS 1975-2024 (50 zips) 647.4 MB and CRSS 2016-2024 (9 zips) 397.3 MB. Expansion measured on two zips: FARS 2024 11.9x and CRSS 2023 13.8x; older FARS years expand less, so 10x for FARS (6.5 GB) and 13.8x for CRSS (5.5 GB) = about 12 GB. bytes_per_token 3.22 measured by ./ofd test; rows approximated at 200 B. CRSS samples overlap FARS fatal crashes only marginally, so unique_fraction is 1.0. Marked marginal in a later check: coded crash, vehicle and person records with every code column repeated as a text label (STATE/STATENAME); no premiums, losses or exposure values, so it counts zero toward the headline though it is useful as auto-liability risk context.",
+    "confidence": "low",
+    "tokens_estimate": 3727000000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NHTSA FARS data download page and manuals",
+      "url": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "URL pattern for yearly National CSV zips and the analytical user's manual."
+    }
+  ],
+  "prior_art_searched": "GitHub (FARS download, NHTSA CRSS), NHTSA data pages; many analysis repos, no maintained bulk downloader needed.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit is lines of the accident/crash and person tables of the newest FARS zip, read through HTTP Range. Full run downloads every yearly FARS and CRSS zip (about 1.0 GB compressed, 12 GB expanded), resumable. Table and column names change between eras (see the FARS Analytical User's Manual)."
+  },
+  "edges": [
+    {
+      "to": "nhtsa-complaints-recalls",
+      "type": "complements",
+      "via": "make/model/year",
+      "note": "Vehicle defects and recalls next to crash outcomes for the same vehicles."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "influences",
+      "via": "CPI motor vehicle insurance index",
+      "note": "Crash frequency and severity are the loss drivers behind auto insurance premium inflation."
+    },
+    {
+      "to": "tx-tdi-insurance-open-data",
+      "type": "complements",
+      "via": "automobile coverage type",
+      "note": "Texas auto complaints and rate filings in the same period."
+    },
+    {
+      "to": "ny-dfs-insurance-premiums-and-complaints",
+      "type": "complements",
+      "via": "auto insurer complaint rankings",
+      "note": "New York auto insurer experience."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "state/county FIPS",
+      "note": "Population and commuting exposure behind crash rates."
+    },
+    {
+      "to": "serff-filing-access",
+      "type": "influences",
+      "via": "auto rate filings, state",
+      "note": "Crash frequency and severity drive private-passenger-auto rate filings."
+    },
+    {
+      "to": "naic-data",
+      "type": "influences",
+      "via": "auto lines, state",
+      "note": "Auto liability loss drivers behind NAIC auto market data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NHTSA Crash Investigation Sampling System (CISS) and NASS-GES",
+      "url": "https://www.nhtsa.gov/crash-data-systems/crash-investigation-sampling-system",
+      "why": "In-depth crash investigations with damage and injury detail."
+    },
+    {
+      "name": "NHTSA State Data System / state crash data (e.g. Texas CRIS, Florida)",
+      "url": "https://cris.dot.state.tx.us/public/Query/app/landing",
+      "why": "Crash-level records including non-fatal crashes by state; mostly portal-based."
+    },
+    {
+      "name": "IIHS Highway Loss Data Institute insurance loss tables",
+      "url": "https://www.iihs.org/ratings/insurance-losses-by-make-and-model",
+      "why": "Claim frequency and severity by vehicle model, HTML tables."
+    }
+  ]
+}

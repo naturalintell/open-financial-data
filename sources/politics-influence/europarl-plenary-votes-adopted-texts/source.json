@@ -1,0 +1,163 @@
+{
+  "id": "europarl-plenary-votes-adopted-texts",
+  "name": "European Parliament Open Data Portal: plenary roll-call votes, meetings and adopted texts",
+  "vertical": "politics-influence",
+  "publisher": "European Parliament",
+  "jurisdiction": "US",
+  "homepage": "https://data.europarl.europa.eu/",
+  "description": "European Parliament plenary sittings and what happened in them: every vote result (reports, amendments, roll-call votes) per sitting, and the texts adopted by Parliament (TA-term-year-number) with EuroVoc subject tags and links to the texts in 24 languages. It is where MiFID, Basel implementation, CRR/CRD, MiCA, AML and sustainable-finance legislation gets its parliamentary votes, and the document ids tie each vote to the procedure file and to the final EUR-Lex act.",
+  "data_types": [
+    "plenary meetings",
+    "vote results",
+    "roll-call votes",
+    "adopted texts",
+    "EuroVoc subjects"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "meeting id (MTG-PL-date)",
+    "vote activity id",
+    "TA document id",
+    "procedure reference (e.g. 2021/0170(COD))",
+    "EuroVoc concept",
+    "report number (A9-0138/2024)"
+  ],
+  "update_frequency": "after each plenary session",
+  "coverage": {
+    "start": "2004",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "The API limits requests per endpoint; the http helper throttles and retries. limit max 500 per page.",
+    "endpoints": [
+      "https://data.europarl.europa.eu/api/v2/meetings?year={y}&format=application/ld%2Bjson",
+      "https://data.europarl.europa.eu/api/v2/meetings/{MTG-PL-date}/vote-results",
+      "https://data.europarl.europa.eu/api/v2/adopted-texts?year={y}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON-LD API; year windows and one request per sitting. Coverage varies by year: meetings appear from 2014 and several earlier years returned empty in testing."
+  },
+  "license": {
+    "name": "CC BY 4.0 (EP Open Data Portal)",
+    "url": "https://data.europarl.europa.eu/en/terms-and-conditions",
+    "redistribution": "conditional",
+    "notes": "Attribution to the European Parliament required."
+  },
+  "size": {
+    "records_estimate": 13000,
+    "bytes_estimate": 450000000,
+    "tokens_estimate": 150000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "europarl-legislative-procedures"
+    ],
+    "method": "Adopted texts: 2025 sample ~25-43 KB per record x ~450-500 per year (2019 returned 500, the page cap) x ~12 years = ~230 MB. Plenary vote-results per sitting measured on 2016-2024 samples: 3-15 KB in many sittings, 80-110 KB mid-size, 0.3-2.7 MB in the heaviest 2024 sittings; assume ~300 KB mean x ~650 sittings = ~200 MB. Meetings JSON ~20 MB. ~450 MB / 3.04 bytes per token (measured) = ~150M tokens. Procedure ids overlap europarl-legislative-procedures, hence 0.8.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EP Open Data Portal API documentation",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "OpenAPI v2 specification."
+    },
+    {
+      "name": "HowTheyVote.eu",
+      "url": "https://github.com/HowTheyVote/data",
+      "license": "CC BY-SA / ODbL",
+      "used": "consulted",
+      "notes": "Community-maintained dataset of EP roll-call votes with MEP positions (parsed from the same plenary minutes)."
+    }
+  ],
+  "prior_art_searched": "EP open data portal, GitHub HowTheyVote, parltrack.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = sittings and adopted texts from the latest full year. Full run walks 2004..now; ~700 vote-result requests plus year pages of adopted texts at 500 rows; resumable."
+  },
+  "edges": [
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "part_of",
+      "via": "procedure reference / adopted text id",
+      "note": "Votes and adopted texts are events within the procedure files."
+    },
+    {
+      "to": "eur-lex",
+      "type": "influences",
+      "via": "procedure number to CELEX",
+      "note": "Parliament's adopted position becomes the regulation or directive published in EUR-Lex."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "influences",
+      "via": "rapporteur / MEP id",
+      "note": "Lobbying of rapporteurs targets these reports."
+    },
+    {
+      "to": "eu-parliament-open-data-meps",
+      "type": "joins_on",
+      "via": "MEP person id",
+      "note": "Members cast the votes."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "concept",
+      "note": "Other legislature."
+    },
+    {
+      "to": "ireland-oireachtas-api",
+      "type": "complements",
+      "via": "directive transposition",
+      "note": "National bills transposing EU acts."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "governs",
+      "via": "MiFID/MAR/EMIR regulations",
+      "note": "MiFID II / MiFIR, passed by plenary vote, mandate the FIRDS and FITRS datasets."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "via": "procedure reference / CELEX of the proposal",
+      "note": "Parliament votes and adopted texts on Commission proposals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HowTheyVote.eu dataset",
+      "url": "https://github.com/HowTheyVote/data",
+      "why": "Per-MEP vote positions for every roll call, easier than parsing RCV activities."
+    },
+    {
+      "name": "EP committee meetings and documents (open data portal)",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "why": "ECON committee agendas and amendments."
+    },
+    {
+      "name": "EP verbatim reports of plenary debates (CRE)",
+      "url": "https://www.europarl.europa.eu/plenary/en/debates-video.html",
+      "why": "Full text of debates on financial files."
+    },
+    {
+      "name": "EU Parliament lobby meetings (Integrity Watch EU)",
+      "url": "https://www.integritywatch.eu/",
+      "why": "MEP/Commission meetings with lobbyists, joins to transparency register."
+    }
+  ]
+}

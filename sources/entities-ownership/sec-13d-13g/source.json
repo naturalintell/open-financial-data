@@ -1,0 +1,203 @@
+{
+  "id": "sec-13d-13g",
+  "name": "SEC Schedule 13D and 13G beneficial ownership filings",
+  "vertical": "entities-ownership",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Filings by anyone who acquires more than 5% of a class of voting equity: the filer(s), subject company, CUSIP, number of shares and percent of class, sole/shared voting and dispositive power, source of funds and (13D) purpose, plans and contracts. 13G is the short form for passive and institutional holders, 13D the activist form with narrative text. Since Dec 2024 the filings carry structured XML. The primary open source of who owns what in US-listed companies.",
+  "data_types": [
+    "beneficial ownership",
+    "activism narrative",
+    "ownership percentages"
+  ],
+  "formats": [
+    "sgml",
+    "html",
+    "xml",
+    "txt"
+  ],
+  "identifiers": [
+    "CIK (filer and subject)",
+    "CUSIP",
+    "accession number",
+    "form type"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email (set OFD_CONTACT).",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/daily-index/{yyyy}/QTR{q}/form.{yyyymmdd}.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index files are trivial, but there is one request per filing: about 1.5M filings at 10 requests/s is roughly two days. Pre-2025 filings are free-text documents that need parsing for the ownership percentages; post-2024 filings are XML."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 37500000000,
+    "tokens_estimate": 7500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Not measured on a sample. Assumption: SC 13G and 13G/A about 40-50k and 13D/13D/A about 5-7k filings a year over 1994-2026, about 1.5M filings; mean full-submission text about 25 KB (13G ~15 KB, 13D ~80 KB); 5.0 bytes per token for SGML/HTML-wrapped prose. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<an email address SEC can reach you at> to .env (a real address of yours; it goes only into the User-Agent header sent to sec.gov, as SEC fair access policy requires).",
+      "Run ./ofd test sec-13d-13g. The address is sent only to sec.gov, inside the User-Agent header, as SEC fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC EDGAR full-index and daily-index (official)",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "form.idx lists every filing with its form type, which is how 13D/G filings are discovered."
+    },
+    {
+      "name": "SEC EDGAR Schedule 13D/G technical specification (official)",
+      "url": "https://www.sec.gov/submit-filings/edgar-filer-manual",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "XML schema for filings from Dec 2024."
+    },
+    {
+      "name": "sec-api / edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python library with Schedule13 parsing; useful for the parsing stage, not needed for fetching."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://github.com/jadchaar/sec-edgar-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-CIK downloader; the index approach here is more efficient for one form family."
+    }
+  ],
+  "prior_art_searched": "EDGAR index docs, edgartools and sec-edgar-downloader on GitHub.",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "Needs OFD_CONTACT (URL patterns follow the documented EDGAR index layout and were unit-checked against a sample index excerpt). limit = filings, found by walking the daily index back from yesterday. Full run reads every quarterly form.idx from 1994 Q1 and downloads each filing submission .txt (skipped if present); about 1.5M files. Also write index.jsonl rows (form, company, CIK, date, path). Structured data after Dec 2024 is inside the .txt as <XML> documents."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "Form families inside the EDGAR archive."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Subject company and filer filing histories."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP / filer",
+      "note": "13F holdings versus 13D/G stakes above 5%."
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Section 16 insiders versus 5% holders."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Map CUSIP of the class to FIGI/ticker."
+    },
+    {
+      "to": "gleif-level2-relationships",
+      "type": "complements",
+      "via": "LEI / name",
+      "note": "Legal-entity parents of corporate filers."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "17 CFR 240.13d-1",
+      "note": "Exchange Act Rules 13d-1 to 13d-102 mandate the filings."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "15 USC 78m(d)-(g)",
+      "note": "Section 13(d) and 13(g) of the Exchange Act."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "influences",
+      "note": "The 2023 amendments (shorter deadlines, structured data) went through public comment."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "issuer / filer name",
+      "note": "Enforcement for late or false beneficial ownership reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form 3, 4, 5 insider transactions (XML)",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
+      "why": "Section 16 insider holdings; covered by a company-filings source, but pairs with 5% holders."
+    },
+    {
+      "name": "SEC 13F Official List of Section 13(f) Securities",
+      "url": "https://www.sec.gov/divisions/investment/13flists.htm",
+      "why": "CUSIP list for mapping holdings."
+    },
+    {
+      "name": "SEC EX-21 subsidiaries exhibits in 10-K filings",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Subsidiary lists per issuer: parent-subsidiary edges from SEC filers (extract from 10-K exhibits)."
+    },
+    {
+      "name": "SEC DEF 14A beneficial ownership tables (security ownership of management)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Table of >5% holders and insiders in every proxy statement."
+    },
+    {
+      "name": "SEC Form 144 and Schedule 13D/G XML technical schema",
+      "url": "https://www.sec.gov/submit-filings/technical-specifications",
+      "why": "Schemas to parse the post-2024 structured filings."
+    },
+    {
+      "name": "WhaleWisdom / 13f.info (secondary)",
+      "url": "https://13f.info/",
+      "why": "Aggregated 13F/13G views; not open licensed."
+    }
+  ]
+}

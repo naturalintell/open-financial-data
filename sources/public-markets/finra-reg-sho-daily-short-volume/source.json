@@ -1,0 +1,163 @@
+{
+  "id": "finra-reg-sho-daily-short-volume",
+  "name": "FINRA Reg SHO Daily Short Sale Volume Files",
+  "vertical": "public-markets",
+  "publisher": "FINRA",
+  "jurisdiction": "US",
+  "homepage": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files",
+  "description": "One row per symbol per trading day per reporting facility (consolidated NMS, Nasdaq TRFs, NYSE TRF, ORF, ADF) with short sale volume, short exempt volume and total reported volume. It is the only free daily view of short selling intensity across all US stocks and ETFs, and underpins short-squeeze, price-discovery and market-quality research.",
+  "data_types": [
+    "short sale volume",
+    "trade reporting",
+    "market structure"
+  ],
+  "formats": [
+    "pipe-delimited text"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "reporting facility"
+  ],
+  "update_frequency": "daily (by about 6pm ET on each trading day)",
+  "coverage": {
+    "start": "2018-08-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No documented limit; the CDN serves static files. Throttled by the helper to 5 requests/s.",
+    "endpoints": [
+      "https://cdn.finra.org/equity/regsho/daily/{CNMS|FNSQ|FNQC|FNYX|FORF|FNRA}shvol{YYYYMMDD}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically trivial (static files and a keyless Data API) but the FINRA Terms of Use forbid bulk copying, scraping and AI/ML use without written permission, so automated collection is not allowed."
+  },
+  "license": {
+    "name": "FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted)",
+    "url": "https://www.finra.org/terms-of-use",
+    "redistribution": "no",
+    "notes": "The FINRA Terms of Use (modified 2023-11-09) allow content for your own non-commercial personal or professional use only, forbid building a database from the site, bulk copying or scraping tools, and use in any machine learning or AI program, and require written permission for anything else. These files are published by FINRA for download and are fetched here as static files (or its keyless Data API), but the terms do not grant redistribution or training rights. Get written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material before bulk collection for a corpus. Earlier text calling this 'free, conditional with attribution' was unsupported."
+  },
+  "size": {
+    "records_estimate": 75000000,
+    "bytes_estimate": 3300000000,
+    "tokens_estimate": 660000000,
+    "kind": "tabular",
+    "method": "Measured on 3 trading days (18 files, 4.75 MB, 121,744 rows = 1.58 MB and 40.6k rows per day). ./ofd test's bytes_per_token (2.26) is measured on the first 3 MB only, so tokens = bytes / 2.26, not the capped sample token count. 1.58 MB x about 2,100 trading days since 2018-08-01 = 3.3 GB = 1.46B tokens (earlier years are smaller, so mildly high). Deduplicated within the source (unique_fraction left at 1.0, tokens_estimate = 1.46B raw x 0.45 = 0.66B): CNMS (the consolidated file, 0.55 MB/day) is the sum of the FNSQ+FNQC+FNYX(+FNRA) trade-reporting-facility files (verified: symbol A on 2026-12-11, 237,583+12,834+83 = 250,500 short volume = CNMS), so those three files are a venue breakdown of the same volume; FORF (OTC) is separate. Counting CNMS + FORF as unique plus a share for the venue split.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FINRA Reg SHO daily files page (official)",
+      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files",
+      "license": "FINRA terms",
+      "used": "yes",
+      "notes": "URL pattern and file prefixes taken from the official catalogue; confirmed by live requests."
+    },
+    {
+      "name": "GitHub search: finra short volume downloaders",
+      "url": "https://github.com/search?q=CNMSshvol&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many small scripts loop over dates with the same URL pattern; none is a maintained library, so the loop is reimplemented on the shared http helper."
+    }
+  ],
+  "prior_art_searched": "GitHub code search for the CNMSshvol file name, FINRA data catalogue page.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched.",
+    "declared": "blocked",
+    "blocked_reason": "FINRA Terms of Use (modified 2023-11-09, read in audit) forbid developing a database of data from the website, copying the site in bulk or using data mining, scraping or harvesting tools, and bar use in machine learning or AI programs; written permission is required for anything else. Human route: ask FINRA for written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material, or use the files interactively for personal non-commercial analysis only."
+  },
+  "edges": [
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Daily short volume versus twice-monthly outstanding short positions."
+    },
+    {
+      "to": "sec-fails-to-deliver",
+      "type": "complements",
+      "via": "ticker symbol / CUSIP",
+      "note": "Delivery failures often follow high short volume; both are Reg SHO outputs."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol directory gives security name, ETF flag and listing exchange."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Off-exchange venue volume for the same symbols."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "17 CFR 242.200-204 (Regulation SHO) mandates short sale marking and reporting. (edge direction: this dataset records activity regulated by the rule)"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Map symbols to issuers via SEC company_tickers."
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "reports_on",
+      "note": "FINRA actions cite short sale marking and Reg SHO violations."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "via": "Rule 4560 / Reg SHO",
+      "note": "FINRA rules and notices on short sale marking and reporting"
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "note": "FINRA TRACE aggregates: the fixed-income counterpart of FINRA trade-reporting statistics"
+    },
+    {
+      "to": "uk-fca-net-short-positions",
+      "type": "complements",
+      "note": "Audit: same subject from another angle or jurisdiction as uk-fca-net-short-positions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINRA Reg SHO threshold securities lists",
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=RegSHOThreshold",
+      "why": "Daily list of securities with persistent fails; ties to sec-fails-to-deliver."
+    },
+    {
+      "name": "FINRA short sale volume pre-2018 archive",
+      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+      "why": "Earlier history may exist behind the data catalogue pages; CDN files before 2018-08 answer 403."
+    },
+    {
+      "name": "FINRA Reg SHO daily short sale volume via Data API (regShoDaily)",
+      "url": "https://developer.finra.org/catalog",
+      "why": "API variant of the same data, requires a FINRA API credential."
+    },
+    {
+      "name": "Cboe US equities short sale volume",
+      "url": "https://www.cboe.com/us/equities/market_statistics/short_sale/",
+      "why": "Per-exchange short sale volume files from Cboe, for exchange-level resolution."
+    }
+  ]
+}

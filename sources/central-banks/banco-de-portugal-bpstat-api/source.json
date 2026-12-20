@@ -1,0 +1,173 @@
+{
+  "id": "banco-de-portugal-bpstat-api",
+  "name": "Banco de Portugal BPstat: national and financial accounts, balance of payments, bank, interest-rate, price and corporate statistics (JSON-stat API)",
+  "vertical": "central-banks",
+  "publisher": "Banco de Portugal",
+  "jurisdiction": "PT",
+  "homepage": "https://bpstat.bportugal.pt/",
+  "description": "Keyless JSON-stat API of the Portuguese central bank's statistics portal: 75 domains and 172 datasets holding about 67,700 series, including national financial accounts and their sector interlinkages, balance of payments and international investment position, monetary financial institution balance sheets, bank and financial-stability indicators, interest rates by sector, loans and deposits, securities issues and holdings, exchange rates, prices and HICP, public finance and debt, and the Central Balance-Sheet Database indicators for Portuguese corporations by sector and region. One record is a series with dimensions and a dated observation vector.",
+  "data_types": [
+    "national accounts",
+    "financial accounts",
+    "balance of payments",
+    "banking statistics",
+    "interest rates",
+    "corporate statistics"
+  ],
+  "formats": [
+    "json (JSON-stat 2.0)"
+  ],
+  "identifiers": [
+    "series id",
+    "dataset id",
+    "domain id",
+    "reference date",
+    "institutional sector"
+  ],
+  "update_frequency": "daily to quarterly by dataset",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host. Large cubes are served 10 series per page via extension.next_page.",
+    "endpoints": [
+      "https://bpstat.bportugal.pt/data/v1/domains?lang=EN",
+      "https://bpstat.bportugal.pt/data/v1/domains/{domain}/datasets/?lang=EN",
+      "https://bpstat.bportugal.pt/data/v1/domains/{domain}/datasets/{dataset}?lang=EN",
+      "https://bpstat.bportugal.pt/data/v1/series/?series_ids={ids}&lang=EN"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key, but about 6,100 paged requests for the full cube set; JSON-stat needs a parser (raw JSON is saved)."
+  },
+  "license": {
+    "name": "Banco de Portugal BPstat terms of use (reuse with source credited)",
+    "url": "https://bpstat.bportugal.pt/terms",
+    "redistribution": "conditional",
+    "notes": "Terms page could not be read (JS-rendered). Banco de Portugal states BPstat statistics are disseminated free of charge as a public service; no licence name is published that could be verified. Treat reuse as attribution-required until confirmed with info@bportugal.pt."
+  },
+  "size": {
+    "records_estimate": 60716,
+    "bytes_estimate": 370000000,
+    "tokens_estimate": 135000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "ecb-data-portal",
+      "eurostat"
+    ],
+    "method": "Enumerated the catalogue: 172 dataset listings but only 143 distinct datasets (some are filed under two domains) holding 60,716 series (the earlier 67,685 double-counted). Fetched page 1 of every distinct dataset and extrapolated bytes per series x num_series = about 370 MB across about 6,100 pages (about 8 series per page; 127 reference dates per quarterly series). At the 2.72 bytes/token measured on the sample = about 135M tokens. Euro-area aggregates and some rates also flow into the ECB data portal.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BPstat API documentation",
+      "url": "https://bpstat.bportugal.pt/data/docs",
+      "license": "Banco de Portugal",
+      "used": "yes",
+      "notes": "domains/datasets/series endpoints and next_page paging."
+    },
+    {
+      "name": "bpstat Python / R wrappers",
+      "url": "https://github.com/search?q=bpstat",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community wrappers exist; not copied."
+    }
+  ],
+  "prior_art_searched": "BPstat docs, GitHub/PyPI/CRAN for bpstat clients.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = number of dataset pages (smallest datasets first). Full run: about 6,100 page requests at about 1 s each (under 2 hours), ~370 MB; resumable per page file (named domain_datasetid_page). Pages are JSON-stat 2.0; series labels come from extension.series."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "reference area=PT, SDMX concept",
+      "note": "Euro-area aggregates fed by Portuguese statistics."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "national accounts, HICP",
+      "note": "Eurostat holds the same ESA tables."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=PT",
+      "note": "Same-country BIS statistics."
+    },
+    {
+      "to": "banque-de-france-webstat",
+      "type": "complements",
+      "via": "national financial accounts",
+      "note": "Sister national central bank portal."
+    },
+    {
+      "to": "bundesbank-time-series",
+      "type": "complements",
+      "via": "national central bank",
+      "note": "Peer NCB statistics."
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "complements",
+      "via": "country=PT",
+      "note": "Bank-level supervisory aggregates."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "country=PT",
+      "note": "Lending conditions."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "provider BPortugal",
+      "note": "DBnomics redistributes BPstat series."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country=PT",
+      "note": "IMF series for Portugal."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "Eurosystem",
+      "note": "Portuguese balance sheet within Eurosystem."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "central bank statistics",
+      "note": "Peer national central bank database"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Banco de Portugal Financial Stability Report, Economic Bulletin and Working Papers",
+      "url": "https://www.bportugal.pt/en/publications",
+      "why": "Portuguese central bank text."
+    },
+    {
+      "name": "Banco de Portugal Central Credit Register and Central Balance-Sheet Database studies",
+      "url": "https://www.bportugal.pt/en/page/central-balance-sheet-database",
+      "why": "Corporate microdata (access by request)."
+    }
+  ]
+}

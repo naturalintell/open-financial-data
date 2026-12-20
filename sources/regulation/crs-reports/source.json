@@ -1,0 +1,187 @@
+{
+  "id": "crs-reports",
+  "name": "Congressional Research Service reports (EveryCRSReport.com archive)",
+  "vertical": "regulation",
+  "publisher": "Congressional Research Service (Library of Congress); archive by EveryCRSReport.com (Civic Impulse)",
+  "jurisdiction": "US",
+  "homepage": "https://www.everycrsreport.com/download.html",
+  "description": "Nonpartisan analyst reports, issue briefs (In Focus), insights and legal sidebars written for members of Congress, with every revision kept. One record is a report version as an HTML fragment plus a per-report JSON of topics and revisions. It is plain-English explanation of financial laws and proposals (banking reform, tax, trade, crypto, housing finance) that tends to precede and explain legislation.",
+  "data_types": [
+    "policy analysis",
+    "reports",
+    "legal analysis"
+  ],
+  "formats": [
+    "html",
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "CRS report number (R/RL/RS/IF/IN/LSB)",
+    "Bill number (in text)",
+    "US Code citation (in text)",
+    "topic"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1970s (mostly 1996-present; a few pre-1990)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; the archive is static files on a CDN. Use the listed bulk script pattern (sequential) and be polite.",
+    "endpoints": [
+      "https://www.everycrsreport.com/reports.csv",
+      "https://www.everycrsreport.com/reports/{number}.json",
+      "https://www.everycrsreport.com/files/{date}_{number}_{sha1}.html",
+      "https://www.everycrsreport.com/files/{date}_{number}_{sha1}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open CSV index plus static per-report JSON and HTML, no key, but about 23,700 JSON and 49,000 HTML requests for the full archive (about 12 GB); PDF twins not fetched."
+  },
+  "license": {
+    "name": "US Congress work product; CRS reports are not copyrighted but may include third-party material",
+    "url": "https://www.everycrsreport.com/about.html",
+    "redistribution": "conditional",
+    "notes": "CRS says its reports are public information and may be reproduced; some contain copyrighted images or text used with permission. EveryCRSReport republishes them openly. Confirm for commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 49100,
+    "bytes_estimate": 12300000000,
+    "tokens_estimate": 120000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "reports.csv lists 23,679 reports; 40 random reports averaged 2.08 HTML versions and 302 KB per latest version, so about 49,100 versions and about 12.3 GB of HTML; ./ofd test measured 8.18 raw HTML bytes per token of visible text (tags already excluded) = 1.5B tokens of whole-archive text. Revisions of a report are near-identical (about 60% repeated text), so distinct text is about 0.6B. CRS covers every policy area, so tokens_estimate is the finance, economics and tax share: the titles in reports.csv match a finance and economics vocabulary (finance, bank, tax, insolvency, credit, insurance, securities, mortgage, Federal Reserve, monetary, derivative, payment, loan, pension, fiscal, debt, budget, economy, trade, tariff and similar) in 21.7% of 23,679 reports; 0.6B x 0.20 = 120M. Title matching is crude (it includes trade and budget reports), so low confidence. The repeated revisions are discounted in tokens_estimate itself, so unique_fraction is 1.0 (no other catalogued source holds this text).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "joshdata/crs-reports-website (bulk-download.py)",
+      "url": "https://github.com/JoshData/crs-reports-website",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "Documented bulk layout (reports.csv, per-report JSON, versioned files) from the project's download page; the repo is the site generator (CC0, last push 2024-11)."
+    },
+    {
+      "name": "Congress.gov CRS Products API",
+      "url": "https://api.congress.gov/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs a free api.data.gov key and only lists the recent products; EveryCRSReport is the keyless full archive."
+    },
+    {
+      "name": "crsreports.congress.gov",
+      "url": "https://crsreports.congress.gov/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official source; search UI only."
+    },
+    {
+      "name": "alexanderfurnas/Every_CRS_scraper",
+      "url": "https://github.com/alexanderfurnas/Every_CRS_scraper",
+      "license": "MIT",
+      "used": "no",
+      "notes": "2018 scraper of the same archive; stale."
+    },
+    {
+      "name": "alexanderfurnas/Every_CRS_scraper",
+      "url": "https://github.com/alexanderfurnas/Every_CRS_scraper",
+      "license": "MIT",
+      "used": "no",
+      "notes": "2018 scraper of the same archive; stale."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'everycrsreport' and 'crs reports' (2026-12); everycrsreport.com download page; Congress.gov API docs.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit counts reports (newest-updated first) and each report brings all of its HTML versions (6 reports gave 90 files, 16 MB because one report has dozens of versions). Full run is 23,679 JSON files plus about 49,000 HTML files (about 12 GB); PDF twins (about 1-2 GB each year) are not fetched. Resumable: existing files are skipped; refresh by comparing the sha1 column in reports.csv."
+  },
+  "edges": [
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "note": "Reports explain bills and statutes by number.",
+      "via": "bill number"
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "note": "Reports cite and explain US Code sections.",
+      "via": "US Code citation"
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "note": "Sister legislative-branch analysis; CRS and GAO reports on the same topic."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "note": "Reports summarise major final rules and their legal basis."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Hearing topics and CRS testimony cover the same issues."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "reports_on",
+      "note": "CRS reports on capital-markets and securities law changes."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "note": "CRS analyses of Federal Reserve policy complement Fed testimony."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "note": "CRS reports analyse enacted laws.",
+      "via": "public law number"
+    },
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "note": "Same legislation from the analyst and committee sides.",
+      "via": "bill number"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Congress.gov CRS Products API",
+      "url": "https://api.congress.gov/v3/crsreport",
+      "why": "Official metadata API with a free key; lists products with Congress.gov links."
+    },
+    {
+      "name": "CRS Reports at crsreports.congress.gov (official)",
+      "url": "https://crsreports.congress.gov/",
+      "why": "Source of record; check for products newer than the EveryCRSReport snapshot."
+    },
+    {
+      "name": "Open CRS (Demand Progress)",
+      "url": "https://opencrs.com/",
+      "why": "Alternative archive of CRS products, useful as a cross-check for gaps."
+    },
+    {
+      "name": "CBO publications and cost estimates",
+      "url": "https://www.cbo.gov/about/products/bulk-data",
+      "why": "Budget-office analysis on the same bills; official bulk data page."
+    },
+    {
+      "name": "Congressional Budget Office cost estimate feed",
+      "url": "https://www.cbo.gov/publications/all/cost-estimates",
+      "why": "Bill-level fiscal analysis; links to BILLSTATUS entries."
+    }
+  ]
+}

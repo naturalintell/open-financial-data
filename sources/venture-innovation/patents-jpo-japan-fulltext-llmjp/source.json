@@ -1,0 +1,149 @@
+{
+  "name": "Japanese patents full text (JPO published data, LLM-jp Corpus v4 ja_patent, 5.2M documents)",
+  "vertical": "venture-innovation",
+  "publisher": "LLM-jp Corpus Building WG (NII, Japan) from Japan Patent Office published data files; HF mirror Podtech",
+  "jurisdiction": "JP",
+  "homepage": "https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_patent",
+  "description": "Text of about 5.2 million Japanese patent and utility model publications (1990s to 2021) extracted from the JPO's published XML: bibliographic head, abstract, claims and detailed description in Japanese, one JSON per document with a path to the source file. It is the only open full-text route to JPO patents, the world's second-largest patent filer, and was built as a pretraining corpus (LLM-jp states 68B tokens in its own tokenizer).",
+  "data_types": [
+    "patent full text (Japanese)",
+    "abstracts",
+    "claims",
+    "descriptions"
+  ],
+  "formats": [
+    "jsonl.gz"
+  ],
+  "identifiers": [
+    "JPO document path (year/kind/serial)",
+    "publication kind (S, B9, etc.)"
+  ],
+  "update_frequency": "static (LLM-jp Corpus v4 release)",
+  "coverage": {
+    "start": "1993",
+    "end": "2021"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads, no documented limit",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/Podtech/llm-jp-corpus-v4-ja_patent/tree/main",
+      "https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_patent/resolve/main/{0000..0620}.jsonl.gz",
+      "https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "621 static jsonl.gz shards (0.7 MB to 190 MB, 58.2 GB total) on a CDN, no key, JSON lines readable with the standard library. The mirror is third-party (Podtech); the primary distribution is the LLM-jp GitLab. Shards are in publication order by directory, not by date."
+  },
+  "license": {
+    "name": "CC BY 4.0 (LLM-jp Corpus v4 sub-corpus ja_patent)",
+    "url": "https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4",
+    "redistribution": "conditional",
+    "notes": "Attribution to the LLM-jp Corpus Building WG (NII) and to the patent text preparers named in the upstream README (JST ACT-X project JPMJAX22A4: Kawano, Nonaka, Yoshino). The README states the upstream text is from JPO published data files; Japanese patent publications are not subject to copyright under Japanese Copyright Act art. 13, which should be confirmed by counsel before redistribution."
+  },
+  "size": {
+    "records_estimate": 5210000,
+    "bytes_estimate": 332000000000,
+    "tokens_estimate": 68000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.65,
+    "overlaps_with": [
+      "wipo-patentscope",
+      "patents-google-publications-hf-mirror"
+    ],
+    "method": "Real count: the file tree lists 621 shards totalling 58,194,622,098 bytes gzip. Mean measured on 12 shards spread over the range (6 MB Range heads gunzipped, 6,186 documents): 11,170 gzip bytes per document, so about 5.21M documents; gunzip ratio 5.71 and 21,774 characters (2.93 UTF-8 bytes per character) per document, so about 332 GB, 113B characters. Tokens: 68B, equal to the publisher's own figure (68B in README, LLM-jp tokenizer) and to 332 GB / 4.89 bytes per token measured by ./ofd test on 20 documents; a general-purpose tokenizer would give more (about 1 token per 1.3 characters, 87B), so 68B is the conservative end. Unique fraction 0.65: the same invention appears as an application publication and again as a granted-patent publication with the same description (about 35% repeat, not de-duplicated upstream: every sampled document has minhash cluster id -1), and the Google mirror carries a Japanese abstract for some of these.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "LLM-jp Corpus v4",
+      "url": "https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4",
+      "license": "CC BY 4.0 (ja_patent)",
+      "used": "consulted",
+      "notes": "Primary distribution and corpus README that names the JPO published data as source."
+    },
+    {
+      "name": "Podtech/llm-jp-corpus-v4-ja_patent (Hugging Face)",
+      "url": "https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_patent",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "The shard layout and listing endpoint used by the fetcher."
+    }
+  ],
+  "prior_art_searched": "Hugging Face search (japanese patent, jpo, ja_patent), LLM-jp GitLab README, JPO J-PlatPat terms (no bulk download offered), WebSearch for JPO bulk full text.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "621 shards, 58.2 GB gzip (332 GB text), resumable by skipping existing files. Records: {text, meta:{local_path, dedup_meta}}; text starts with the bracketed section headings (【要約】 abstract, 【特許請求の範囲】 claims, 【発明の詳細な説明】 description). Full-width digits and Latin letters throughout. The upstream GitLab needs an NII account for some corpora, the Hugging Face mirror does not."
+  },
+  "edges": [
+    {
+      "to": "wipo-patentscope",
+      "type": "complements",
+      "via": "patent document number",
+      "note": "PCT international applications that enter JP national phase also appear in PATENTSCOPE (blocked there)."
+    },
+    {
+      "to": "patents-google-publications-hf-mirror",
+      "type": "complements",
+      "via": "JP publication number",
+      "note": "The Google table has JP abstracts and family ids; this holds the JP claims and descriptions."
+    },
+    {
+      "to": "allenai-us-patents",
+      "type": "complements",
+      "via": "family",
+      "note": "US counterparts of Japanese filings (same inventions in English; translations count once)."
+    },
+    {
+      "to": "kipris-korea-patents",
+      "type": "complements",
+      "via": "family",
+      "note": "Korean counterparts in the same families."
+    },
+    {
+      "to": "epo-open-patent-services",
+      "type": "joins_on",
+      "via": "JP publication number",
+      "note": "Bibliographic and legal-status data for the same JP publications."
+    },
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "reports_on",
+      "via": "applicant company name",
+      "note": "Applicants are listed Japanese companies whose disclosures discuss R&D and patents."
+    },
+    {
+      "to": "japan-edinet-document-text",
+      "type": "reports_on",
+      "via": "applicant company name",
+      "note": "Annual securities reports describe patent portfolios and R&D of the same applicants."
+    },
+    {
+      "to": "jpx-listed-issuers",
+      "type": "joins_on",
+      "via": "applicant company name (to issuer name)",
+      "note": "Listed Japanese issuers are the largest JP patent applicants."
+    }
+  ],
+  "leads": [
+    {
+      "name": "LLM-jp Corpus v4 other sub-corpora (ja_kaken, ja_kokkai_giji, ja_sip_comprehensive)",
+      "url": "https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4",
+      "why": "Other CC BY Japanese text collections from the same release; check for finance and economics share."
+    },
+    {
+      "name": "JPO J-PlatPat and JPO bulk data (Japanese patent gazettes)",
+      "url": "https://www.j-platpat.inpit.go.jp/",
+      "why": "Primary JPO sources; no bulk download is offered to the public, the LLM-jp corpus is the open route."
+    }
+  ],
+  "id": "patents-jpo-japan-fulltext-llmjp"
+}

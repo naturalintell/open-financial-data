@@ -1,0 +1,173 @@
+{
+  "id": "sbir-sttr-awards",
+  "name": "SBIR/STTR Awards (SBIR.gov)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Small Business Administration (SBIR.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sbir.gov/data-resources",
+  "description": "One record per Small Business Innovation Research or Technology Transfer award made by any participating federal agency since 1983: awardee firm, agency, phase, amount, topic, solicitation, firm size and ownership flags, UEI/DUNS, and the full abstract. It is the canonical record of non-dilutive federal seed funding for startups, and the join point between early-stage companies, patents and later SEC filings.",
+  "data_types": [
+    "award records",
+    "company text (abstracts)",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "UEI",
+    "DUNS",
+    "SBIR agency tracking number",
+    "contract/grant number",
+    "solicitation number",
+    "topic code",
+    "state/zip"
+  ],
+  "update_frequency": "monthly (file regenerated; full-abstract file observed refreshed on a monthly-to-annual cadence)",
+  "coverage": {
+    "start": "1983",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for static files",
+    "endpoints": [
+      "https://data.www.sbir.gov/awarddatapublic/award_data.csv",
+      "https://data.www.sbir.gov/mod_awarddatapublic_no_abstract/award_data_no_abstract.csv",
+      "https://api.www.sbir.gov/public/api/awards (returned 403 to scripted clients when tested; bulk file used instead)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static CSV (about 368 MB) on a keyless CloudFront/S3 URL; supports Range requests. The JSON API is blocked to scripted clients, so ignore it. The file contains contact names, phone numbers and email addresses of company and PI points of contact; strip or hash them at the parsing stage."
+  },
+  "license": {
+    "name": "US Government data (no restriction stated)",
+    "url": "https://www.sbir.gov/data-resources",
+    "redistribution": "yes",
+    "notes": "Published by SBA as open government data; the SBIR.gov site states the data is public. Contains personal contact fields, handle under the project's privacy policy."
+  },
+  "size": {
+    "records_estimate": 219784,
+    "bytes_estimate": 367551355,
+    "tokens_estimate": 87300000,
+    "kind": "mixed",
+    "method": "Content-Length of award_data.csv = 367,551,355 bytes; row count 219,784 from the no-abstract companion file; 4.21 bytes/token measured by ./ofd test on a 200-award sample, so 367.55M / 4.21 = 87.3M tokens.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "nih-reporter",
+      "nsf-awards"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SBIR.gov official data files and API docs",
+      "url": "https://www.sbir.gov/api",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "The bulk CSV URL comes from the Data Resources page; the API was tested and returns 403 for non-browser clients."
+    },
+    {
+      "name": "SBIR Awards dataset on data.gov / GitHub community loaders",
+      "url": "https://github.com/search?q=sbir+award_data.csv&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many projects simply download award_data.csv; no extra scraper is required."
+    }
+  ],
+  "prior_art_searched": "sbir.gov Data Resources and API pages, GitHub code search for award_data.csv, data.gov catalogue.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "One 368 MB download via http.download (resumable). Sample = first 200 awards (newest first) via Range request. Row count verified at 219,784 awards."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "UEI / contract number",
+      "note": "SBIR contracts and grants appear as federal awards in USAspending."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "company name / UEI",
+      "note": "SBIR-funded firms' patents and their later assignment (exit) events."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "assignee organization name",
+      "note": "Patent output of SBIR awardees."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "company name / state",
+      "note": "Private raises by SBIR awardees (Form D)."
+    },
+    {
+      "to": "nih-reporter",
+      "type": "complements",
+      "via": "project number",
+      "note": "HHS SBIR/STTR awards are also NIH RePORTER projects (activity codes R41-R44)."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "complements",
+      "via": "award number",
+      "note": "NSF SBIR/STTR awards are in the NSF award database too."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "influences",
+      "via": "topic / solicitation",
+      "note": "SBIR topics and solicitations are published as federal opportunities."
+    },
+    {
+      "to": "sec-form-c-crowdfunding",
+      "type": "complements",
+      "note": "Alternative early-stage funding channels."
+    },
+    {
+      "to": "grants-gov-opportunities",
+      "type": "influences",
+      "note": "Federal funding opportunity notices (incl. SBIR topics cross-posted) lead to awards."
+    },
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "Applications filed by SBIR awardees."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SBIR.gov Solicitations and Topics API/CSV",
+      "url": "https://www.sbir.gov/api/solicitation",
+      "why": "Topic text describing what agencies want funded, joins to awards by topic code."
+    },
+    {
+      "name": "SBIR.gov Company Portfolio data",
+      "url": "https://www.sbir.gov/data-resources",
+      "why": "Company-level roll-ups with award counts and total dollars."
+    },
+    {
+      "name": "DoD SBIR/STTR Innovation Portal (DSIP) topics",
+      "url": "https://www.dodsbirsttr.mil/topics-app/",
+      "why": "Defense SBIR topic and BAA text; separate from SBIR.gov."
+    },
+    {
+      "name": "SBA SBIR Annual Reports and Commercialization data",
+      "url": "https://www.sbir.gov/reports",
+      "why": "Program-level commercialisation outcomes."
+    }
+  ]
+}

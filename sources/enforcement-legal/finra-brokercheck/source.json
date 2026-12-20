@@ -1,0 +1,149 @@
+{
+  "id": "finra-brokercheck",
+  "name": "FINRA BrokerCheck (registered brokers, advisers and firms with disclosures)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Industry Regulatory Authority",
+  "jurisdiction": "US",
+  "homepage": "https://brokercheck.finra.org/",
+  "description": "Registration history and disclosure records (customer complaints, regulatory actions, criminal matters, terminations, financials) for roughly 600,000 registered representatives and 3,400 broker-dealer firms, keyed by CRD number. It links individuals to employers, to FINRA and state actions and to SEC adviser registrations.",
+  "data_types": [
+    "registration records",
+    "disclosures",
+    "entity master"
+  ],
+  "formats": [
+    "json (undocumented site API)",
+    "pdf reports"
+  ],
+  "identifiers": [
+    "CRD number",
+    "SEC number",
+    "firm CRD",
+    "IARD",
+    "branch addresses",
+    "licenses and exam history"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current registrations plus historical disclosures",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Undocumented; site API at api.brokercheck.finra.org (Elasticsearch-style search, per-CRD detail).",
+    "endpoints": [
+      "https://api.brokercheck.finra.org/search/firm?query={name}&start=0&nrows=12",
+      "https://api.brokercheck.finra.org/search/individual?query={name}",
+      "https://api.brokercheck.finra.org/search/individual/{crd}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The search API answers keyless GETs (tested for firm search), but BrokerCheck's Terms of Use forbid bulk copying and scraping except narrow permitted uses (investor protection, academic, compliance or regulatory) with written permission otherwise, and there is no listing endpoint, so a full crawl would mean ~600K per-person lookups. Not built; FINRA's licensed data feeds are the compliant route."
+  },
+  "license": {
+    "name": "FINRA BrokerCheck Terms of Use (permitted uses only)",
+    "url": "https://www.finra.org/investors/learn-to-invest/choosing-investment-professional/about-brokercheck/permitted-uses",
+    "redistribution": "no",
+    "notes": "Bulk compilation requires written permission from FINRA except for permitted purposes; no commercial lead-generation use."
+  },
+  "size": {
+    "records_estimate": 600000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 1500000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed ~600K individuals + 3,400 firms at ~10 KB of JSON per detail record (not measured; blocked) / ~4 bytes per token = ~1.5B tokens. Not counted toward the easy headline because difficulty is 5.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Decide whether your use falls under FINRA's permitted uses (investor protection, academic, compliance or regulatory) at https://www.finra.org/investors/learn-to-invest/choosing-investment-professional/about-brokercheck/permitted-uses.",
+      "2. Otherwise request written permission or a data licence from FINRA (see https://developer.finra.org/ for the Firm Registration Data API and the BrokerCheck data licence).",
+      "3. After approval, implement a fetcher against the API licence or the permitted-use route (the unlicensed site API endpoints above show the record schema)."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FINRA Developer API (Firm Registration Data)",
+      "url": "https://developer.finra.org/",
+      "license": "FINRA API terms",
+      "used": "consulted",
+      "notes": "Licensed route to registration data."
+    },
+    {
+      "name": "apify FINRA BrokerCheck scrapers",
+      "url": "https://apify.com/jungle_synthesizer/finra-brokercheck-scraper",
+      "license": "commercial actor",
+      "used": "no",
+      "notes": "Third-party scrapers of the site API; use is subject to FINRA's terms."
+    },
+    {
+      "name": "SEC IAPD adviser data (Form ADV bulk)",
+      "url": "https://adviserinfo.sec.gov/compilationReports",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Public bulk files for investment adviser representatives, the SEC-side equivalent."
+    }
+  ],
+  "prior_art_searched": "FINRA terms and permitted-uses pages, developer.finra.org, apify, GitHub",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If permission is obtained: enumerate CRDs (search by name prefix or from SEC IAPD/Form ADV bulk) and fetch /search/individual/{crd} detail JSON.",
+    "declared": "blocked",
+    "blocked_reason": "BrokerCheck Terms of Use prohibit bulk copying/scraping outside permitted uses and no bulk export exists; get written permission or the licensed data feed from FINRA."
+  },
+  "edges": [
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "joins_on",
+      "via": "CRD number",
+      "note": "Disciplinary actions are BrokerCheck disclosures."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "CRD number",
+      "note": "Adviser representatives and firms are registered under CRD/IARD."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "individual/firm name",
+      "note": "SEC cases against brokers show up as BrokerCheck regulatory events."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "individual name",
+      "note": "Criminal disclosures match DOJ cases."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "complements",
+      "note": "Another professional-registration disclosure system (auditors)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Investment Adviser Public Disclosure (IAPD) compilation reports",
+      "url": "https://adviserinfo.sec.gov/compilationReports",
+      "why": "Public bulk XML of adviser firms and representatives with disclosure flags; the open alternative."
+    },
+    {
+      "name": "NASAA / state securities regulator actions",
+      "url": "https://www.nasaa.org/",
+      "why": "State-level enforcement orders."
+    },
+    {
+      "name": "NMLS Consumer Access",
+      "url": "https://www.nmlsconsumeraccess.org/",
+      "why": "Mortgage originator licences and actions (terms limit scraping)."
+    }
+  ]
+}

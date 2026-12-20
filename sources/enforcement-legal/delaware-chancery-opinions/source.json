@@ -1,0 +1,143 @@
+{
+  "id": "delaware-chancery-opinions",
+  "name": "Delaware Court of Chancery and Supreme Court of Delaware opinions and orders",
+  "vertical": "enforcement-legal",
+  "publisher": "Delaware Judiciary (courts.delaware.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://courts.delaware.gov/opinions/",
+  "description": "Every published opinion and order of the Delaware Court of Chancery (the main US forum for mergers, appraisal, fiduciary-duty, stockholder and SPAC litigation) and the Delaware Supreme Court since 2000, as PDFs with case number, date and judicial officer. Corporate-law doctrine from these decisions shapes deal terms, disclosure and governance of most US public companies.",
+  "data_types": [
+    "court opinions",
+    "orders",
+    "corporate litigation"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "case number (C.A. No.)",
+    "party names",
+    "judicial officer",
+    "opinion id (download.aspx?id)"
+  ],
+  "update_frequency": "daily as opinions issue",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher uses the shared throttle.",
+    "endpoints": [
+      "https://courts.delaware.gov/opinions/List.aspx?ag=court+of+chancery&period=year&year={YYYY}&results=100&page={N}",
+      "https://courts.delaware.gov/opinions/download.aspx?id={id}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain GET paging by court and year, 100 rows per page, then ~20,000 PDF downloads. No auth or JS needed."
+  },
+  "license": {
+    "name": "State of Delaware website terms (rights reserved)",
+    "url": "https://courts.delaware.gov/terms.aspx",
+    "redistribution": "unknown",
+    "notes": "Terms page reserves copyright in site material and says reproduction needs a request to the State Court Administrator; it does not mention automated access. US judicial opinions are generally uncopyrightable, but the site asserts rights, so check before redistributing. Electronic orders may differ from official printed versions."
+  },
+  "size": {
+    "records_estimate": 19700,
+    "bytes_estimate": 3600000000,
+    "tokens_estimate": 85000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "courtlistener"
+    ],
+    "method": "Listing counts per year (Chancery ~80 in 2002 rising to ~340 in 2025, about 5,700 over 2000-2026; Supreme Court ~420-640 a year, about 14,000). Sample of 10 Chancery PDFs: mean 40k extracted chars (~9k tokens, pdftotext); Supreme Court items are mostly short orders, assumed ~2.5k tokens. 5.7k x 9k + 14k x 2.5k = ~86M. Verified 2026-12: Chancery 3-4 list pages (100 rows) per year in 2010-2025, Supreme Court 5-7 pages.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CourtListener (Free Law Project) Delaware courts coverage",
+      "url": "https://www.courtlistener.com/",
+      "license": "public domain / CC",
+      "used": "consulted",
+      "notes": "Carries many Delaware opinions; this source adds the complete orders list straight from the court."
+    },
+    {
+      "name": "Justia Delaware Court of Chancery decisions",
+      "url": "https://law.justia.com/cases/delaware/court-of-chancery/",
+      "license": "site terms",
+      "used": "no",
+      "notes": "Mirror of the court site; not needed."
+    }
+  ],
+  "prior_art_searched": "GitHub-style web search for a Delaware Chancery scraper (none found), CourtListener, Justia. The List.aspx GET parameters were read from the page's own submitFormGet() JavaScript.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = newest N Chancery opinions. Full run: 2 courts x 27 years of list pages (~300 requests) plus ~19,700 PDFs; resumable by skipping existing PDFs. Add the Superior Court (Complex Commercial Litigation) with ag=superior+court if wanted."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "case name / citation",
+      "note": "State-court opinions also carried in CourtListener; this is the court's own complete list including orders."
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "C.A. number / docket",
+      "note": "Federal dockets of the same corporate disputes."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "citation",
+      "note": "Historical Delaware reporters; this covers 2000 onward."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Chancery opinions describe deals and disclosures made in 8-K, proxy and merger filings."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Merger proxy disclosure is the subject of many stockholder suits."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Material agreements and litigation events reported in 8-Ks."
+    },
+    {
+      "to": "delaware-division-of-corporations",
+      "type": "joins_on",
+      "via": "company name / file number",
+      "note": "Delaware-incorporated parties in the litigation"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Delaware Superior Court Complex Commercial Litigation Division opinions",
+      "url": "https://courts.delaware.gov/opinions/List.aspx?ag=superior+court",
+      "why": "Business-court opinions, same fetcher with another ag value."
+    },
+    {
+      "name": "Delaware Division of Corporations entity search",
+      "url": "https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx",
+      "why": "Entity register for most US corporations; captcha-gated."
+    }
+  ]
+}

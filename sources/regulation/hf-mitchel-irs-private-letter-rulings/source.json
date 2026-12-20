@@ -1,0 +1,154 @@
+{
+  "id": "hf-mitchel-irs-private-letter-rulings",
+  "name": "IRS private letter rulings and other written determinations 1999-2026: 45,587 full texts (Hugging Face andrew-mitchel/private-letter-rulings)",
+  "vertical": "regulation",
+  "publisher": "andrew-mitchel on Hugging Face (text from IRS weekly written-determination PDFs, pdfminer with pytesseract OCR fallback)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings",
+  "description": "The text of 45,587 IRS written determinations released under IRC section 6110 from 1999 to November 2026: private letter rulings, technical advice memoranda, chief counsel advice and similar, one row per determination keyed by the 9-digit written-determination number (year, week of release, sequence). Taxpayer-specific analysis of how the Internal Revenue Code applies to real transactions (mergers, reorganisations, partnerships, retirement plans, tax-exempt bonds).",
+  "data_types": [
+    "private letter rulings",
+    "technical advice memoranda",
+    "chief counsel advice",
+    "tax rulings"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "written determination number (YYYYWWSSS)",
+    "IRC section index numbers"
+  ],
+  "update_frequency": "periodic (last update December 2026)",
+  "coverage": {
+    "start": "1999",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face resolve URL, Range requests supported, no key.",
+    "endpoints": [
+      "https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings/resolve/main/plrs.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 209 MB parquet file; the fetcher carries a small pure-Python parquet reader. The official route (irs-written-determinations) is about 65,000 requests plus OCR of image-only PDFs, which this copy has already done."
+  },
+  "license": {
+    "name": "MIT (dataset card); rulings are US government works",
+    "url": "https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings",
+    "redistribution": "yes",
+    "notes": "Card declares MIT for the compilation; IRS rulings are public records released with taxpayer identity redacted. Text is pdfminer or OCR output."
+  },
+  "size": {
+    "records_estimate": 45587,
+    "bytes_estimate": 563250830,
+    "tokens_estimate": 140600000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "irs-written-determinations"
+    ],
+    "method": "Ran the full fetch (45,587 rows, 563.0 MB of text, 101 s; 314 rows under 200 characters, i.e. image-only PDFs without OCR). tokens.estimate_text on a 1% random sample (447 rulings) gives 4.00 bytes per token: 563.0M / 4.00 = 140.6M tokens (mean 3.1k per ruling). unique_fraction 0: same documents as irs-written-determinations (IRS weekly PDFs), so counting both would double-count; this source is the one collectable at difficulty 1 (the IRS route is rated 3). If the IRS source is kept uncounted, restore this one to 1.0. Taxpayer identity is redacted by the IRS under section 6110.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "andrew-mitchel/private-letter-rulings (Hugging Face)",
+      "url": "https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "The dataset itself; built from the weekly PDFs at irs.gov/written-determinations."
+    },
+    {
+      "name": "parquet-format specification",
+      "url": "https://github.com/apache/parquet-format",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "fetch.py re-implements the needed part of the format in stdlib; spec followed, no code copied."
+    },
+    {
+      "name": "IRS written determinations index (this directory: irs-written-determinations)",
+      "url": "https://www.irs.gov/written-determinations",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Original per-PDF route, difficulty 3."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (private letter rulings, IRS), irs.gov, GitHub.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "Sample mode (limit=30): 30 rows (Range-reads the first dictionary page of the text column, about 7 to 15 MB; takes 1 to 1.5 minutes because the pages are decompressed in pure Python). Full run reads the whole 209 MB file over Range requests and decodes it in pure Python (about 10 CPU-minutes) into irs_private_letter_rulings.jsonl (45,587 lines of wd_number + text). Alternatively download plrs.parquet and read it with pyarrow."
+  },
+  "edges": [
+    {
+      "to": "irs-written-determinations",
+      "type": "derived_from",
+      "via": "written determination number",
+      "note": "Same documents as the IRS weekly PDF releases, text already extracted."
+    },
+    {
+      "to": "hf-mitchel-us-tax-court-opinions",
+      "type": "complements",
+      "via": "IRC sections discussed",
+      "note": "Litigated tax disputes versus private rulings."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "IRC section index numbers (UILC)",
+      "note": "Rulings interpret specific Title 26 sections."
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "IRC sections, IRS procedures",
+      "note": "IRS operating procedures."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "IRC sections",
+      "note": "Forms and publications whose rules rulings clarify."
+    },
+    {
+      "to": "treasury-tax-policy-documents",
+      "type": "complements",
+      "via": "topic: tax policy",
+      "note": "Treasury tax policy guidance."
+    },
+    {
+      "to": "fr-dgfip-bofip-tax-doctrine",
+      "type": "complements",
+      "via": "topic: advance tax rulings",
+      "note": "French rescrits."
+    },
+    {
+      "to": "uk-hmrc-internal-manuals",
+      "type": "complements",
+      "via": "topic: administrative tax guidance",
+      "note": "UK counterpart."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "company names in rulings on mergers and reorganisations (taxpayer names redacted, so weak)",
+      "note": "Transactions ruled on often appear in 8-Ks and proxy statements."
+    }
+  ],
+  "leads": [
+    {
+      "name": "andrew-mitchel other IRS datasets on Hugging Face",
+      "url": "https://huggingface.co/andrew-mitchel",
+      "why": "Same author may publish related IRS and tax-court corpora; not enumerated."
+    }
+  ]
+}

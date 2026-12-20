@@ -1,0 +1,159 @@
+{
+  "id": "internet-archive-econ-books",
+  "name": "Internet Archive: digitised English books and reports on economics, finance, banking, accounting, commerce, tax, insurance, law and business (OCR text)",
+  "vertical": "research-text",
+  "publisher": "Internet Archive",
+  "jurisdiction": "Global",
+  "homepage": "https://archive.org",
+  "description": "~201,000 non-restricted English-language text items matched on economics, finance, banking, accounting, commerce, taxation, political economy, insurance, law or business subject metadata, each with a derived plain-text OCR file (_djvu.txt): 19th-20th century treatises, government reports, annual reports, journals and modern open textbooks.",
+  "data_types": [
+    "OCR book text",
+    "item metadata"
+  ],
+  "formats": [
+    "json",
+    "txt"
+  ],
+  "identifiers": [
+    "IA identifier",
+    "LCCN",
+    "OCLC",
+    "ISBN",
+    "licenseurl"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1700s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless; Internet Archive asks scrapers to stay near one request per second.",
+    "endpoints": [
+      "https://archive.org/services/search/v1/scrape?q=...&fields=...&cursor=",
+      "https://archive.org/download/{id}/{id}_djvu.txt",
+      "https://archive.org/metadata/{id}/files"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Cursor listing is trivial but ~200k per-item text requests (about 2.5 days at 1 per second) with OCR noise and mixed rights."
+  },
+  "license": {
+    "name": "Mixed: public domain scans, CC licences (licenseurl field), and unknown for in-copyright items",
+    "url": "https://archive.org/about/terms.php",
+    "redistribution": "unknown",
+    "notes": "No blanket licence; keep licenseurl and date, and prefer pre-1929 items for unrestricted redistribution."
+  },
+  "size": {
+    "records_estimate": 95000,
+    "bytes_estimate": 38000000000,
+    "tokens_estimate": 8800000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "gutenberg-econ-law-books",
+      "common-pile-books-scholarly",
+      "archive-org-financial-manuals",
+      "archive-org-commercial-financial-chronicle",
+      "archive-org-us-treasury-and-regulator-annual-reports"
+    ],
+    "method": "Finance and economics share only. Search total 201,106 (advancedsearch and scrape agree); the query also matches subject:law and subject:business, which pulls in general law reports, local histories, campaign-finance data files and similar. Audit sample: 70 items drawn at random result pages across the whole result set, OCR text size by HEAD on _djvu.txt: 57 of 70 (81%) have a text file; mean 739 KB, median 137 KB (heavy tail: multi-volume sets reach 3-5 MB). Items whose subject metadata names economics, finance, banking, accounting, taxation, insurance, political economy or commerce are 47% of items and 32% of text bytes, with a mean of 502 KB of text each (27 items). Estimate: 201,106 x 47% x 81% x 502 KB = 38 GB at 4.37 bytes/token = 8.8B tokens. The earlier 6.0B used an assumed 130 KB mean on all 201k items including law and business. Very uncertain (+/-50%) because of the tail and the small sample. Half of the tokens are counted as unique because the archive-org-* sources and Gutenberg hold overlapping scans.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "internetarchive python library",
+      "url": "https://github.com/jjjake/internetarchive",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL: only API usage documented, not copied."
+    },
+    {
+      "name": "Archive.org Scrape API docs",
+      "url": "https://archive.org/help/aboutsearch.htm",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Cursor paging endpoint."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit meaning: items listed; 40, OCR text for the first 5. The scrape API's cache is keyed on `count` alone (the first query for a given count is served to all later queries, and count=100 returns a canned single item), so the fetcher uses a count unique to this query and aborts if the rows do not match the query subjects. 21 listing pages of ~5,000, then ~200k text downloads at 1 per second (about 2.5 days), resumable (texts skipped if present); can be sharded by identifier prefix. OFD_SKIP_FULLTEXT=1 lists only. The listing itself is rewritten on each run."
+  },
+  "edges": [
+    {
+      "to": "gutenberg-econ-law-books",
+      "type": "complements",
+      "via": "title / LCCN",
+      "note": "Curated subset of the same classics."
+    },
+    {
+      "to": "common-pile-books-scholarly",
+      "type": "complements",
+      "via": "IA identifier",
+      "note": "Common Pile pre_1929_books is built from Internet Archive OCR text."
+    },
+    {
+      "to": "hathitrust-hathifiles-econ-law",
+      "type": "joins_on",
+      "via": "OCLC / LCCN",
+      "note": "Same books digitised by different libraries."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "via": "title",
+      "note": "Fed archival documents hosted at IA and FRASER."
+    },
+    {
+      "to": "openalex",
+      "type": "complements",
+      "via": "title / ISBN",
+      "note": "Book works in OpenAlex."
+    },
+    {
+      "to": "crossref-works",
+      "type": "complements",
+      "via": "ISBN / DOI",
+      "note": "Book DOIs."
+    },
+    {
+      "to": "archive-org-financial-manuals",
+      "type": "complements",
+      "via": "IA identifier",
+      "note": "Curated IA subsets (investment manuals) that also match this broad subject query."
+    },
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "IA identifier",
+      "note": "Curated IA weekly issues; may match the broad query."
+    },
+    {
+      "to": "archive-org-us-treasury-and-regulator-annual-reports",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Internet Archive full-text search",
+      "url": "https://archive.org/advancedsearch.php",
+      "why": "Extend the query to French and German items"
+    },
+    {
+      "name": "IA scholar (fatcat)",
+      "url": "https://scholar.archive.org",
+      "why": "Preserved journal articles with full text"
+    }
+  ]
+}

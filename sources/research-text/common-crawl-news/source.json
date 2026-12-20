@@ -1,0 +1,176 @@
+{
+  "name": "Common Crawl CC-NEWS (news article WARCs, 2016-08 to present)",
+  "publisher": "Common Crawl Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://commoncrawl.org/blog/news-dataset-available",
+  "description": "A continuous crawl of news sites worldwide, delivered as ~1.07 GB WARC files every three hours (about 30,000 HTTP responses each). Contains the raw HTML of articles from thousands of outlets including wire services, financial press and regional business news; the only openly downloadable, time-stamped, large-scale news archive and the raw material for news-sentiment and event studies. Only a minority is financial: on six sampled files about 8 percent of article text was business, markets or economy coverage, so collection should filter by outlet or section, or classify after download.",
+  "data_types": [
+    "news articles",
+    "HTML",
+    "metadata"
+  ],
+  "formats": [
+    "warc.gz"
+  ],
+  "identifiers": [
+    "URL",
+    "domain",
+    "WARC record id",
+    "crawl timestamp"
+  ],
+  "update_frequency": "every ~3 hours",
+  "coverage": {
+    "start": "2016-08",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. data.commoncrawl.org (CloudFront/S3) answers HTTP 503 SlowDown when hammered; the helper backs off. Common Crawl asks for few parallel connections.",
+    "endpoints": [
+      "https://data.commoncrawl.org/crawl-data/CC-NEWS/{yyyy}/{mm}/warc.paths.gz",
+      "https://data.commoncrawl.org/crawl-data/CC-NEWS/{yyyy}/{mm}/CC-NEWS-{ts}-{n}.warc.gz",
+      "s3://commoncrawl/crawl-data/CC-NEWS/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open static files with path lists, no key, but the full collection is ~51,700 WARC files of 1.07 GB (~55 TB) that must be fetched through a 503 SlowDown throttle, then the HTML parsed and boilerplate-stripped. Finance-only selection needs a domain filter or classifier because the crawl is general news. Sample and per-month path listings occasionally return 503; retry with backoff."
+  },
+  "license": {
+    "name": "Common Crawl terms of use (data contributed under fair use; publishers hold the copyright)",
+    "url": "https://commoncrawl.org/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "Common Crawl does not claim rights to the content; each article belongs to its publisher. Using it to train models is common but redistribution of articles is not cleared. Check counsel before releasing a derived news corpus."
+  },
+  "size": {
+    "records_estimate": 1600000000,
+    "bytes_estimate": 55000000000000,
+    "tokens_estimate": 50000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "Financial share of the article text only, as the guide requires for general-purpose text. Volume: about 51,700 WARC files of about 1.07 GB = about 55 TB gzip (counted from warc.paths.gz for 2016-08 to 2026-12; 12 random HEADs). Measured on 8 MB prefixes of six random WARCs from 2017, 2019, 2021, 2023, 2024 and 2026 (1,318 pages, 48 MB): all visible text is 84k tokens per compressed MB, but text inside <p> elements (the article body, without menus, footers and link lists) is 29k tokens per MB, 35 percent of visible text. That gives about 1.6T tokens of article body, or 1.3T after an assumed 0.8 factor for near-duplicate wire copy. The whole crawl is 4.5T tokens of visible text. Audit re-measurement on the same six prefixes (1,175 article pages of at least 100 words): pages under business/markets/economy/money/tax/property-type URL sections or on financial outlets hold 8.8 percent of body tokens, but only 23 percent of those pages pass the finance classifier used for fineweb-hf and finepdfs (at least 2 strong terms and at least 12 finance terms per 1,000 words), so section membership overstates finance content (it includes local property, tax-bill and general business pages). The classifier alone flags 3.9 percent of body tokens (0.0 to 6.3 percent by crawl month, 48 pages, so about +/-40 percent) and misses non-English pages. Taken as 4 percent, the same standard as FineWeb (2.5 to 3 percent), giving 1.3T x 4% = about 50B tokens, range 25B to 90B. The earlier 8 percent (100B) was the midpoint of the section share and the classifier share and is withdrawn.",
+    "confidence": "low",
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "Common Crawl CC-NEWS announcement and layout (official)",
+      "url": "https://commoncrawl.org/blog/news-dataset-available",
+      "license": "Common Crawl terms",
+      "used": "yes",
+      "notes": "Month/warc.paths.gz layout and file naming used directly."
+    },
+    {
+      "name": "news-please (fhamborg)",
+      "url": "https://github.com/fhamborg/news-please",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Reference extractor for CC-NEWS WARCs (CommonCrawl news-please-cc mode) into title/text/date JSON; use in the parsing stage."
+    },
+    {
+      "name": "commoncrawl/news-crawl",
+      "url": "https://github.com/commoncrawl/news-crawl",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "The StormCrawler configuration that produces CC-NEWS; documents what is and is not captured."
+    },
+    {
+      "name": "cc_news dataset on Hugging Face (vblagoje/cc_news)",
+      "url": "https://huggingface.co/datasets/vblagoje/cc_news",
+      "license": "unknown (derived from CC-NEWS)",
+      "used": "consulted",
+      "notes": "A pre-extracted ~700k-article slice of 2017-2019; shows the extraction output format."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of WARC files (prefix of 12 MB each, from the middle of 2024-01) and the 50-line path list for the month. A truncated .warc.gz is valid up to the cut. Full run iterates every month 2016-08..today, downloads every WARC (resumable, existing skipped), ~55 TB: shard across machines, 2-4 connections each. Months occasionally 503 on warc.paths.gz; the code retries 6 times then raises."
+  },
+  "edges": [
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "note": "GDELT codes events from similar news; CC-NEWS holds the article text."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company name / ticker",
+      "note": "News coverage of events disclosed in 8-Ks."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker / company name",
+      "note": "Entity linking of news to listed companies."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "via": "ticker, date",
+      "note": "News flow moves prices; event-study pairing."
+    },
+    {
+      "to": "hkex-news",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "News about issuers' exchange announcements."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "reports_on",
+      "note": "News coverage of central bank communications."
+    },
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "note": "Entity background for the companies and people in the news."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "FineWeb is built from the main crawls and excludes CC-NEWS; some news-site pages appear in both, which is why fineweb-hf carries a low unique_fraction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Common Crawl main crawl columnar index (CC-MAIN) filtered to finance domains",
+      "url": "https://commoncrawl.org/get-started",
+      "why": "Per-domain extraction for ft.com, reuters.com, bloomberg.com, wsj.com, cnbc.com, sec.gov etc. via the Athena/Parquet index; reaches beyond news crawls."
+    },
+    {
+      "name": "News Crawl (WMT) statmt.org",
+      "url": "https://data.statmt.org/news-crawl/",
+      "why": "Open multilingual news text since 2007, pre-extracted plain text per language and year."
+    },
+    {
+      "name": "GDELT Global Knowledge Graph and DOC 2.0 API",
+      "url": "https://www.gdeltproject.org/data.html",
+      "why": "Event and entity graph over the same news; politics slice."
+    },
+    {
+      "name": "FineWeb / FineWeb-Edu and Dolma web corpora",
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb",
+      "why": "Derived, cleaned Common Crawl corpora; useful baseline for comparing against the finance corpus."
+    },
+    {
+      "name": "Pile of Law",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "why": "256 GB of legal and regulatory text including SEC and CFPB material; compare against regulation slice."
+    },
+    {
+      "name": "Financial news datasets on the Hub (e.g. Scottswi/fenrix-financial-news-lake, zeroshot/twitter-financial-news-sentiment)",
+      "url": "https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment",
+      "why": "Existing labelled financial news sets, see hf-financial-nlp-datasets."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "common-crawl-news",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

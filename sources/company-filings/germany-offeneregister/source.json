@@ -1,0 +1,139 @@
+{
+  "id": "germany-offeneregister",
+  "name": "OffeneRegister.de: German company register snapshot (companies and officers, 2017-2019)",
+  "vertical": "company-filings",
+  "publisher": "OpenCorporates (published through the OffeneRegister.de project)",
+  "jurisdiction": "DE",
+  "homepage": "https://offeneregister.de/daten/",
+  "description": "A frozen open-data snapshot of about 5.1 million German companies and their officers, collected from the Handelsregisterbekanntmachungen between June 2017 and January 2019: name, register court and number, status, registered address and officers with roles and dates. It is the only openly licensed bulk copy of German register data, since the official Handelsregister, Unternehmensregister and Bundesanzeiger portals forbid or technically block bulk collection.",
+  "data_types": [
+    "company register records",
+    "officers",
+    "addresses"
+  ],
+  "formats": [
+    "jsonl (bzip2)",
+    "sqlite (gzip)"
+  ],
+  "identifiers": [
+    "register court + HRA/HRB number",
+    "OpenCorporates company number (EUID-style)",
+    "officer name"
+  ],
+  "update_frequency": "none (static snapshot, last modified February 2019)",
+  "coverage": {
+    "start": "register state as of 2017-2019",
+    "end": "2019-01"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; static file on a plain web server (observed slow, about 1 MB/s).",
+    "endpoints": [
+      "https://daten.offeneregister.de/de_companies_ocdata.jsonl.bz2",
+      "https://daten.offeneregister.de/openregister.db.gz",
+      "https://offeneregister.de/daten/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two static files; the 260 MB bz2 downloads in minutes. The data is old, so it complements rather than replaces live registers."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (as stated by OpenCorporates; not to be marketed as 'Handelsregister')",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribute OpenCorporates; section 8.2 of the German Commercial Code forbids using the designation 'Handelsregister' for the dataset; the file contains personal data (GDPR)."
+  },
+  "size": {
+    "records_estimate": 5100000,
+    "bytes_estimate": 4270000000,
+    "tokens_estimate": 1300000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the bz2 is 260,455,433 bytes. A later check decompressed 8 MB slices at four offsets of the file (start, 100 MB, 200 MB, 250 MB): bzip2 ratio 15.3x to 18.0x, mean about 16.4x, so about 4.27 GB uncompressed (the earlier 38x ratio was wrong, it came from reading only the first 900 KB bzip2 stream). Line sizes range from 600 to 1,700 bytes, consistent with the publisher's 5.1M companies. 4.27 GB / 3.3 bytes per token measured by ./ofd test = about 1.3B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OffeneRegister data README (official)",
+      "url": "https://offeneregister.de/daten/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "File list and schema description."
+    },
+    {
+      "name": "bundesAPI (community German open-data APIs)",
+      "url": "https://github.com/bundesAPI",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community wrappers for Handelsregister/Bundesanzeiger; their terms warn about rate limits and CAPTCHAs, so not used."
+    }
+  ],
+  "prior_art_searched": "GitHub (bundesanzeiger, unternehmensregister, handelsregister scrapers) and OpenCorporates dumps.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit counts companies from the first 3 MB of the bz2 stream (about 40 s, server is slow). Full run downloads the 260 MB bz2 once (resumable)."
+  },
+  "edges": [
+    {
+      "to": "germany-unternehmensregister",
+      "type": "complements",
+      "via": "company name / court + number",
+      "note": "Official portal this dataset substitutes for; blocked to bulk access."
+    },
+    {
+      "to": "opencorporates",
+      "type": "derived_from",
+      "via": "company number",
+      "note": "Collected by OpenCorporates."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "register court + number (RA000xxx)",
+      "note": "GLEIF records German register ids per court."
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "governs",
+      "note": "HGB, GmbHG and AktG define the register and its disclosure."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "German listed issuers' annual reports in ESEF."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "company",
+      "note": "Beneficial ownership for German entities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Handelsregister.de (official portal, 60 queries per hour limit)",
+      "url": "https://www.handelsregister.de/",
+      "why": "Live register extracts; terms limit automated queries."
+    },
+    {
+      "name": "Handelsregisterbekanntmachungen portal",
+      "url": "https://www.handelsregisterbekanntmachungen.de/",
+      "why": "Register notices the OffeneRegister snapshot was built from."
+    },
+    {
+      "name": "GLEIF German entries",
+      "url": "https://www.gleif.org/en/lei-data/gleif-concatenated-file",
+      "why": "LEI data covers German companies with register ids."
+    }
+  ]
+}

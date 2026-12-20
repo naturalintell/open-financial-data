@@ -1,0 +1,169 @@
+{
+  "id": "wikipedia-index-constituent-changes",
+  "name": "Index constituent changes from Wikipedia: S&P 500, 400, 600, Dow Jones, Nasdaq-100, DAX, CAC 40, FTSE 100, EURO STOXX 50, Nikkei 225, Hang Seng, NIFTY 50",
+  "vertical": "public-markets",
+  "publisher": "Wikipedia contributors (Wikimedia Foundation)",
+  "jurisdiction": "Global",
+  "homepage": "https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500",
+  "description": "Wikitext of the editor-maintained pages that record index membership changes: effective date, ticker added, ticker removed, reason (acquisition, market-cap migration) and the index provider's announcement as a cited source, back to 1957 for the S&P 500 and 1896 for the Dow, plus current constituent tables with date added. Index inclusion and deletion is a classic announcement-versus-effective-date event for price-pressure and flow studies.",
+  "data_types": [
+    "index membership changes",
+    "constituent lists",
+    "corporate events"
+  ],
+  "formats": [
+    "wikitext"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "CIK (S&P 500 list)",
+    "index name"
+  ],
+  "update_frequency": "as changes are announced (editors update within days)",
+  "coverage": {
+    "start": "1957",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Wikimedia API etiquette: identify the client, one request at a time; Wikimedia returns HTTP 429 when many clients share an IP, so the fetcher pauses 1.5 s between pages and the harness retries with backoff.",
+    "endpoints": [
+      "https://en.wikipedia.org/w/api.php?action=parse&page=<title>&prop=wikitext|revid&format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "15 page requests. Wikitext tables need a parser (mwparserfromhell or regex) later; page layouts change."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 (Wikipedia text)",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "redistribution": "conditional",
+    "notes": "Share-alike with attribution to Wikipedia contributors; the facts (dates, tickers) are not copyrightable but the text is licensed."
+  },
+  "size": {
+    "records_estimate": 6000,
+    "bytes_estimate": 1500000,
+    "tokens_estimate": 450000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "wikipedia-dumps"
+    ],
+    "method": "Sample pages: Historical components of the S&P 500 143 KB, List of S&P 500 companies 87 KB, List of S&P 400 334 KB; assumed 15 pages averaging 100 KB = 1.5 MB / 3.4 bytes per token (wikitext close to xml/json). The same pages are inside wikipedia-dumps, hence 0.6 here. Audit: these pages are all inside wikipedia-dumps (the more complete parent), so unique_fraction is 0.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MediaWiki Action API: parse",
+      "url": "https://www.mediawiki.org/wiki/API:Parse",
+      "license": "CC BY-SA",
+      "used": "yes",
+      "notes": "Endpoint and parameters."
+    },
+    {
+      "name": "fja05680/sp500 (historical S&P 500 components)",
+      "url": "https://github.com/fja05680/sp500",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community CSV built from these changes; useful validation."
+    }
+  ],
+  "prior_art_searched": "GitHub (sp500 historical constituents), PyPI, Wikipedia API docs.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts pages. Full run is the same 15 pages; re-run monthly to track announcements. For a complete history of other indices extend the PAGES list."
+  },
+  "edges": [
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Map added/removed tickers to CIK."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "S&P 500 list includes CIK; join to filings."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "via": "ticker + effective date",
+      "note": "Price reaction to index inclusion and exclusion."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "influences",
+      "via": "CIK + quarter",
+      "note": "Index funds' holdings change at effective dates."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company + date",
+      "note": "M&A 8-Ks explain many removals."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol master."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Map to FIGI for consistent identifiers."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "ticker/CUSIP",
+      "note": "Index ETF holdings at each period."
+    },
+    {
+      "to": "wikipedia-dumps",
+      "type": "derived_from",
+      "via": "page title",
+      "note": "Subset of the full encyclopedia dump."
+    },
+    {
+      "to": "csindex-constituents-weights",
+      "type": "complements",
+      "via": "index constituent",
+      "note": "Chinese index changes."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol + date",
+      "note": "Short volume around index inclusion."
+    }
+  ],
+  "leads": [
+    {
+      "name": "S&P Dow Jones Indices press releases (announcements)",
+      "url": "https://press.spglobal.com/index.php?s=2429",
+      "why": "Primary announcement text and dates the wiki tables cite."
+    },
+    {
+      "name": "FTSE Russell reconstitution lists",
+      "url": "https://www.lseg.com/en/ftse-russell/russell-reconstitution",
+      "why": "Annual Russell 1000/2000/3000 membership files."
+    },
+    {
+      "name": "iShares ETF historical holdings",
+      "url": "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf",
+      "why": "Daily constituent holdings per ETF; site returned an HTML consent page to the harness, so needs review."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "ucc-filings",
+  "name": "US state UCC lien filings (Colorado, Connecticut, Oregon open data)",
+  "vertical": "credit",
+  "publisher": "Colorado Secretary of State, Connecticut Secretary of the State, Oregon Secretary of State (via Socrata portals)",
+  "jurisdiction": "US",
+  "homepage": "https://data.colorado.gov/Business/Uniform-Commercial-Code-UCC-Filing-Information-in-C/wffy-3uut",
+  "description": "Uniform Commercial Code financing statements, amendments, continuations and terminations: who (debtor) pledged what (collateral) to whom (secured party), with filing and lapse dates. Colorado publishes the full relational set (filings, debtors, secured parties, collateral); Connecticut publishes lien filings and Oregon a monthly filing list plus secured-party register. UCC-1 filings are the earliest public trace of a company's secured borrowing and the key to reconstructing liens at bankruptcy.",
+  "data_types": [
+    "liens",
+    "secured lending",
+    "collateral descriptions",
+    "entities"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "UCC file number",
+    "debtor organization name",
+    "secured party name",
+    "state organization id",
+    "filing date"
+  ],
+  "update_frequency": "daily to monthly depending on state",
+  "coverage": {
+    "start": "1963 (Oregon secured parties); mostly 2000s-present",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; paged 50,000 rows with the shared 1 request/s throttle",
+    "endpoints": [
+      "https://data.colorado.gov/resource/wffy-3uut.csv",
+      "https://data.colorado.gov/resource/8upq-58vz.csv",
+      "https://data.colorado.gov/resource/ap62-sav4.csv",
+      "https://data.colorado.gov/resource/4am6-w6u4.csv",
+      "https://data.ct.gov/resource/xfev-8smz.csv",
+      "https://data.oregon.gov/resource/snfi-f79b.csv",
+      "https://data.oregon.gov/resource/2kf7-i54h.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SODA CSV endpoints. About 9.6M rows in 7 datasets, roughly 190 requests of 50,000 rows."
+  },
+  "license": {
+    "name": "Open data (state portals, terms vary)",
+    "url": "https://data.colorado.gov/",
+    "redistribution": "conditional",
+    "notes": "State open-data terms; Colorado and Connecticut publish as open government data, Oregon under its open-data policy. Debtor records can name sole proprietors (personal data): downstream use should respect that."
+  },
+  "size": {
+    "records_estimate": 9557000,
+    "bytes_estimate": 1935985419,
+    "tokens_estimate": 709152168,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts read from each dataset (count(*)): CO filings 2.62M, debtors 2.03M, secured parties 2.11M, collateral 1.72M; CT liens 0.85M; OR secured parties 0.22M; OR monthly list 4.5k. Bytes per row from the first 200 rows of each (143-368 bytes) times the row count = 1.94 GB; divided by 2.73 bytes/token measured by ./ofd test. Sample is the oldest rows by :id so +/-30%.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "$limit/$offset/$order=:id paging, same pattern as the sibling us-state-business-registries source."
+    },
+    {
+      "name": "Colorado Open Data portal UCC datasets",
+      "url": "https://data.colorado.gov/browse?q=UCC",
+      "license": "open data",
+      "used": "consulted",
+      "notes": "Documentation of the four-table UCC layout (filing, debtor, secured party, collateral joined on fileid)."
+    }
+  ],
+  "prior_art_searched": "data.colorado.gov, data.ct.gov, data.oregon.gov, Socrata catalog API (api.us.socrata.com) for UCC datasets; GitHub search for UCC scrapers (all state-portal-specific).",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run pages 50,000 rows per request (about 190 requests, ~1.9 GB CSV); skips pages already on disk. Oregon monthly list is a rolling snapshot of the last month, so schedule re-runs. Other states (Delaware, Florida, NY, California, Texas) sell or restrict UCC data: see leads. Fix applied in a later check: row counts now read from the .json endpoint (the .csv endpoint broke every full run)."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-assignments",
+      "type": "complements",
+      "via": "debtor / secured party names",
+      "note": "Patent security interests are recorded at USPTO and mirrored by UCC-1 filings against the same debtor."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "debtor organization name / state organization id",
+      "note": "Colorado debtor rows carry the organization id of the entity in the state register."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "company name",
+      "note": "Material credit agreements and security interests (Item 1.01/2.03) are the public-company view of the same liens."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "borrower name",
+      "note": "SBA-guaranteed loans are usually secured by UCC filings."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "reports_on",
+      "via": "debtor name",
+      "note": "Lien filings are what secured creditors assert in bankruptcy."
+    },
+    {
+      "to": "us-bankruptcy-claims-registers",
+      "type": "complements",
+      "via": "debtor name",
+      "note": "Secured claims in a claims register can be matched back to UCC financing statements."
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "complements",
+      "via": "charge registers",
+      "note": "UK equivalent: registered charges on company assets."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal entity name",
+      "note": "Name match from UCC debtor to LEI for entities that have one."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Delaware UCC filings (Division of Corporations)",
+      "url": "https://corp.delaware.gov/",
+      "why": "Most corporate debtors are Delaware entities, so most UCC-1s are filed there; search is paid per request."
+    },
+    {
+      "name": "Washington State UCC data",
+      "url": "https://dor.wa.gov/",
+      "why": "Check for an open data release."
+    },
+    {
+      "name": "IACA / state UCC bulk programs (Texas SOS, Florida Secured Transaction Registry)",
+      "url": "https://www.sos.state.tx.us/ucc/",
+      "why": "Some states sell bulk UCC files; Florida publishes lien indices."
+    },
+    {
+      "name": "Oregon monthly dataset archive",
+      "url": "https://data.oregon.gov/browse?q=UCC",
+      "why": "Oregon posts one new-filings dataset per month; only the latest is in this source."
+    }
+  ]
+}

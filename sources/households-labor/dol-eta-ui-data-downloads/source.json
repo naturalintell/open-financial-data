@@ -1,0 +1,147 @@
+{
+  "id": "dol-eta-ui-data-downloads",
+  "name": "DOL ETA Unemployment Insurance data downloads (weekly claims, benefits, trust funds)",
+  "vertical": "households-labor",
+  "publisher": "US Department of Labor, Employment and Training Administration",
+  "jurisdiction": "US",
+  "homepage": "https://oui.doleta.gov/unemploy/DataDownloads.asp",
+  "description": "About 70 CSV files of state UI programme data: the ETA 539 weekly claims and insured unemployment report (the source of the Thursday initial claims headline, by state since 1986), continued claims, benefit payments and exhaustions, extended benefits, UI financial data and trust fund balances, recipiency and overpayment statistics. One record is a state-week or state-month report line. It is a high-frequency labour-market indicator that macro nowcasts and FRED series (ICSA, CCSA) are built on.",
+  "data_types": [
+    "time series",
+    "administrative data",
+    "state data"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "state code",
+    "report date (rptdate)",
+    "ETA report number (ar539 etc.)"
+  ],
+  "update_frequency": "weekly (claims), monthly and quarterly (other reports)",
+  "coverage": {
+    "start": "1971",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://oui.doleta.gov/unemploy/DataDownloads.asp",
+      "https://oui.doleta.gov/unemploy/csv/ar539.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSVs on a keyless host, about 70 files and 162 MB."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "redistribution": "yes",
+    "notes": "DOL data are federal government works; the DOL copyright page says material is public domain unless noted."
+  },
+  "size": {
+    "records_estimate": 2300000,
+    "bytes_estimate": 161937104,
+    "tokens_estimate": 75000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Sum of Content-Length over the 70 CSV links on DataDownloads.asp = 161.9 MB; ./ofd test measured 2.15 bytes/token on a 7.6 MB sample (ar539 and neighbours). unique_fraction 0.9 because FRED republishes national totals of weekly claims.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DOL ETA data downloads page",
+      "url": "https://oui.doleta.gov/unemploy/DataDownloads.asp",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "The official list of CSV links; fetcher scrapes it."
+    },
+    {
+      "name": "ETA 539 documentation",
+      "url": "https://oui.doleta.gov/dmstree/handbooks/402/402_4/4024/4024c1/4024c1.pdf",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Column definitions for c1..c23 in ar539."
+    },
+    {
+      "name": "FRED ICSA / CCSA series",
+      "url": "https://fred.stlouisfed.org/series/ICSA",
+      "license": "site terms",
+      "used": "no",
+      "notes": "National aggregates only."
+    }
+  ],
+  "prior_art_searched": "DOL ETA pages, GitHub (ar539 loaders), PyPI",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of files; sample mode cuts each at 2 MB with a Range request. Full run downloads about 70 CSVs, 162 MB, resumable; weekly files are overwritten, so keep dated copies."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "ICSA, CCSA series",
+      "note": "National initial and continued claims series on FRED are aggregates of ar539."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "state unemployment rate (LAUS)",
+      "note": "Insured unemployment vs LAUS unemployment by state."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "state employment",
+      "note": "Covered employment denominators for insured unemployment rates."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "via": "labour vs activity",
+      "note": "Claims lead retail and manufacturing indicators."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "unemployment trust fund",
+      "note": "UI trust fund balances and Title XII advances appear in Treasury data."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "labour market vintage",
+      "note": "Employment vintages vs claims."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOL ETA Weekly Claims news release archive (text)",
+      "url": "https://www.dol.gov/ui/data.pdf",
+      "why": "Weekly text release, high-signal for macro nowcasting."
+    },
+    {
+      "name": "DOL OFLC H-1B and PERM disclosure data",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "why": "Labour certification microdata; households-labor slice."
+    },
+    {
+      "name": "ETA Unemployment Insurance Data Map and state UI laws",
+      "url": "https://oui.doleta.gov/unemploy/statistics.asp",
+      "why": "State programme parameters."
+    }
+  ]
+}

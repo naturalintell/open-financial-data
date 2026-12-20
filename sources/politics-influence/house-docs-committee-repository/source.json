@@ -1,0 +1,178 @@
+{
+  "id": "house-docs-committee-repository",
+  "name": "US House Committee Repository (docs.house.gov): hearings, witness lists, markups, documents",
+  "vertical": "politics-influence",
+  "publisher": "US House of Representatives",
+  "jurisdiction": "US",
+  "homepage": "https://docs.house.gov/Committee/",
+  "description": "The House Committee Repository holds one page per committee event since about 2013: hearings, markups and meetings of every House committee including Financial Services and Ways and Means, with the measures considered, witness panels (name, title, organisation) and links to each witness's testimony, financial disclosure form and CV, plus hearing transcripts and committee prints. It is the witness-list and markup layer that joins lobbying and trade associations (who testifies) to bills (what is marked up).",
+  "data_types": [
+    "committee events",
+    "witness lists",
+    "testimony document links",
+    "bills considered"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "EventID",
+    "committee code (e.g. HSBA)",
+    "bill number (HR/S/H.Res)",
+    "document filename HHRG-congress-committee-type-name-date"
+  ],
+  "update_frequency": "daily when committees meet",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No robots.txt (404) and no stated limits; the http helper throttles per host.",
+    "endpoints": [
+      "https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID={n}",
+      "http://docs.house.gov/meetings/{committee}/{subcommittee}/{yyyymmdd}/{EventID}/HHRG-...pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static ASP.NET pages by sequential id, no login or JavaScript needed for the event page; about 20,000 requests with many empty ids to skip. Testimony PDFs are a second stage (3: PDF text extraction)."
+  },
+  "license": {
+    "name": "US Government work (House Committee Repository)",
+    "url": "https://docs.house.gov/Committee/Help.aspx",
+    "redistribution": "yes",
+    "notes": "Official House publication; testimony itself belongs to the witnesses but is published by the House. No explicit licence stated."
+  },
+  "size": {
+    "records_estimate": 17000,
+    "bytes_estimate": 510000000,
+    "tokens_estimate": 2400000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "congressional-hearings"
+    ],
+    "method": "Probed EventIDs 100000-119999 in blocks of 20 on 2026-12-11: ~14-19 of 20 ids live from 105000 to 119700 (event 119000 is March 2026, 119600 is Dec 2026), none above ~119800; ~19,700 ids x ~85% = ~17,000 events. Page HTML ~30 KB (46 bytes of markup per token of text); visible text ~1.5-2.6 KB per page (one sampled page: 1,463 chars) = ~700 tokens per event => ~12M tokens for all House committees. Only the finance share counts (the repository covers every committee, Financial Services, Ways and Means, Budget and part of Energy and Commerce are roughly a fifth of events): 12M x 0.2 = 2.4M. Witness lists and measures for printed hearings repeat the front matter of congressional-hearings, so unique_fraction 0.5. Linked PDFs (testimony, CVs) NOT counted. Mostly witness lists and metadata, hence supporting, not core.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "unitedstates/congress-legislators committee data",
+      "url": "https://github.com/unitedstates/congress-legislators",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Committee membership, not events."
+    },
+    {
+      "name": "ProPublica Congress API committees",
+      "url": "https://projects.propublica.org/api-docs/congress-api/",
+      "license": "discontinued",
+      "used": "no",
+      "notes": "The API was shut down; not usable."
+    }
+  ],
+  "prior_art_searched": "GitHub for docs.house.gov scrapers, ProPublica Congress API, congress.gov API committee-meeting endpoint.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit = live events fetched from id 117600 upward. Full run walks ids 100000..~119500 (stops after 400 misses past 119000), resumable; second stage should read the HTML for PDF links (HHRG testimony files) and fetch them."
+  },
+  "edges": [
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "hearing date + committee; HHRG document ids",
+      "note": "The govinfo CHRG transcripts are the printed record of events listed here."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "bill number in measures considered",
+      "note": "Events list the bills they consider or mark up."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "committee code",
+      "note": "Committee assignments and members."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "via": "witness organisation = LDA client / registrant (fuzzy)",
+      "note": "Industry witnesses are often the lobbying registrants and clients."
+    },
+    {
+      "to": "cbo-publications",
+      "type": "complements",
+      "via": "bill number",
+      "note": "CBO cost estimates are produced for bills marked up."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "bill/topic",
+      "note": "CRS reports requested for the same hearings."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "reports_on",
+      "via": "witness + date",
+      "note": "Fed Chair and officials' testimony appears as witness documents."
+    },
+    {
+      "to": "federal-register",
+      "type": "influences",
+      "via": "hearing topics",
+      "note": "Oversight of rulemaking."
+    },
+    {
+      "to": "house-clerk-roll-call-votes",
+      "type": "complements",
+      "via": "bill number in measures considered",
+      "note": "Floor votes on the measures that committees consider."
+    },
+    {
+      "to": "congress-gov-api",
+      "type": "complements",
+      "via": "committee system code + event date (Congress.gov committee-meeting endpoint)",
+      "note": "Congress.gov carries the same committee meetings via API."
+    },
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "via": "bill number / committee",
+      "note": "Committee reports on bills heard here."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "note": "Hearings and markups against the floor debate.",
+      "via": "date, bill"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Senate committee hearings and witness lists (senate.gov / banking.senate.gov)",
+      "url": "https://www.banking.senate.gov/hearings",
+      "why": "Senate counterpart; senate.gov returned HTTP 403 to scripted clients."
+    },
+    {
+      "name": "Congress.gov committee-meeting API",
+      "url": "https://api.congress.gov/",
+      "why": "Structured committee meeting records, needs a free key (see congress-gov-api)."
+    },
+    {
+      "name": "House Financial Services Committee hearing pages",
+      "url": "https://financialservices.house.gov/calendar/",
+      "why": "Per-committee pages with video and prepared statements."
+    }
+  ]
+}

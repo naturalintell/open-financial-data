@@ -1,0 +1,166 @@
+{
+  "id": "harvard-dataverse-cooperative-election-study",
+  "name": "Cooperative (Congressional) Election Study common content and cumulative files, 2006-2025 (Harvard Dataverse)",
+  "vertical": "politics-influence",
+  "publisher": "Cooperative Election Study (Harvard University, Brian Schaffner, Stephen Ansolabehere and team) via Harvard Dataverse",
+  "jurisdiction": "US",
+  "homepage": "https://dataverse.harvard.edu/dataverse/cces",
+  "description": "Annual national survey of 50,000 to 60,000 US adults (about 64,000 in 2020 to 2024) with party identification, vote choice, issue positions on taxes, regulation, trade and government spending, validated turnout and matched legislator votes. The cumulative 2006-2025 file lets researchers tie public opinion about economic policy to congressional representation and election results.",
+  "data_types": [
+    "survey microdata",
+    "public opinion",
+    "vote choice"
+  ],
+  "formats": [
+    "csv",
+    "tab",
+    "dta",
+    "sav",
+    "rds",
+    "feather",
+    "pdf"
+  ],
+  "identifiers": [
+    "case id / caseid",
+    "year",
+    "state FIPS and congressional district",
+    "county FIPS",
+    "voter-file matched ids in validated versions"
+  ],
+  "update_frequency": "annual (new wave each year, common content released the following spring)",
+  "coverage": {
+    "start": "2006",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Dataverse default; the host's firewall returns 403 for the stock python-urllib User-Agent; the project's honest User-Agent is accepted.",
+    "endpoints": [
+      "https://dataverse.harvard.edu/api/search?q=*&subtree=cces&type=dataset",
+      "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/:latest/files?persistentId=doi:10.7910/DVN/II2DB6",
+      "https://dataverse.harvard.edu/api/access/datafile/{fileId}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open Dataverse API with stable file ids. About 26 datasets and 80 files; 2018 to 2024 are large csv files (180 to 255 MB), older years are .tab, and the cumulative file is Stata/feather/rds only (binary, needs a parser later)."
+  },
+  "license": {
+    "name": "CC0 1.0 (Harvard Dataverse default for these datasets)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "yes",
+    "notes": "Dataverse terms for each dataset list CC0; the CES asks that users cite the dataset. Voter-validated files contain no direct identifiers."
+  },
+  "size": {
+    "records_estimate": 1200000,
+    "bytes_estimate": 1790000000,
+    "tokens_estimate": 440000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "anes"
+    ],
+    "method": "Dataverse file lists for the 26 selected datasets give 1.79 GB of csv/tab text (2018 to 2024 csv: 255+135+227+... MB, older .tab files, contextual and policy files). The cumulative 2006-2025 file and the 2007, 2009, 2010, 2014 yearly files exist only as .dta/.rds/.feather/.sav (about 6.8 GB across all selected datasets, counted as zero because they need a parser and repeat other files). Measured bytes per token on the three tab samples ranged 2.0 to 6.4 (mean about 4); 1.79 GB / 4.0 = 440M tokens. The cumulative file repeats the yearly files, hence unique_fraction 0.8.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Harvard Dataverse API",
+      "url": "https://guides.dataverse.org/en/latest/api/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Search, file-list and datafile access endpoints."
+    },
+    {
+      "name": "kuriwaki/cces_cumulative",
+      "url": "https://github.com/kuriwaki/cces_cumulative",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Builds the cumulative file from yearly files; not needed since the cumulative file itself is on Dataverse."
+    }
+  ],
+  "prior_art_searched": "GitHub (cces cumulative, pyDataverse), Dataverse guides.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = datasets (each file cut at 3 MB, truncated rows). A later check listed the 26 selected datasets: full run downloads about 1.8 GB of csv/tab plus 6.8 GB of binary Stata/rds/feather/sav duplicates (8.7 GB in total with PDFs); filter to csv/tab for the text. The firewall rejects the stock python-urllib User-Agent; the project's honest User-Agent is accepted (no browser spoofing)."
+  },
+  "edges": [
+    {
+      "to": "anes",
+      "type": "complements",
+      "note": "Another national election survey; same items on party ID and policy.",
+      "via": "state / year / vote choice"
+    },
+    {
+      "to": "general-social-survey",
+      "type": "complements",
+      "note": "Long-run attitude series."
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "CES matches respondents to the roll-call votes and ideology of their representatives.",
+      "via": "legislator / district"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Representatives of each respondent.",
+      "via": "district -> bioguide id"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Campaign money in the districts surveyed.",
+      "via": "state, district, candidate"
+    },
+    {
+      "to": "mit-election-lab-returns",
+      "type": "complements",
+      "note": "Actual returns against surveyed vote choice.",
+      "via": "state / county FIPS"
+    },
+    {
+      "to": "umich-surveys-of-consumers",
+      "type": "complements",
+      "note": "Economic sentiment survey for the same years."
+    },
+    {
+      "to": "census-relationship-files-legislative",
+      "type": "joins_on",
+      "note": "District geography.",
+      "via": "congressional district"
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "state, district",
+      "note": "Donor-based ideology next to survey-based voter preferences."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party family",
+      "note": "Party context for party identification."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CES team modules on Harvard Dataverse",
+      "url": "https://dataverse.harvard.edu/dataverse/cces",
+      "why": "Roughly 300 university team modules with extra questions (some on finance and taxes); excluded here as small and topical."
+    },
+    {
+      "name": "Pew Research Center datasets",
+      "url": "https://www.pewresearch.org/tools-and-resources/",
+      "why": "Registration needed; large opinion archive."
+    }
+  ]
+}

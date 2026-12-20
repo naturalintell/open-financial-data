@@ -1,0 +1,143 @@
+{
+  "id": "census-sipp",
+  "name": "Census SIPP: Survey of Income and Program Participation public-use files (2018 onward)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/sipp.html",
+  "description": "Longitudinal household survey with monthly income by source, employment, assets and liabilities (savings, home equity, debt), programme participation and eligibility, health insurance and childcare, redesigned in 2014 and released annually as panel-year person-month files. One row is a person-month. It is the richest open source on household balance sheets and income volatility, complementing the SCF's once-in-three-years snapshot.",
+  "data_types": [
+    "monthly income",
+    "assets and liabilities",
+    "programme participation",
+    "employment",
+    "household debt",
+    "longitudinal households"
+  ],
+  "formats": [
+    "csv in zip (pipe-delimited)",
+    "json schema"
+  ],
+  "identifiers": [
+    "SSUID (sample unit id)",
+    "PNUM",
+    "SPANEL",
+    "SWAVE",
+    "state FIPS (TST_INTV)",
+    "year"
+  ],
+  "update_frequency": "annual (summer)",
+  "coverage": {
+    "start": "2018 (2014 redesign panels: reference year 2013 onward)",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/sipp/data/datasets/{year}/pu{year}_csv.zip",
+      "https://www2.census.gov/programs-surveys/sipp/data/datasets/{year}/pu{year}_schema.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eight static zips of 50-100 MB, no key. Each unzips to a 3-6 GB pipe-delimited file; replicate weights (rw*_csv.zip, 585 MB each) are optional and skipped."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 4000000,
+    "bytes_estimate": 34130000000,
+    "tokens_estimate": 18000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "census-cps-asec"
+    ],
+    "method": "open_remote_zip member sizes of pu{year}.csv for 2018-2025: 5.63+4.51+4.72+5.28+3.87+3.73+3.43+2.96 = 34.1 GB. ./ofd test measured 1.89 bytes/token on 1,000 to 3,000 rows (7.8 KB per row, hundreds of sparse columns), so 34.1 GB / 1.89 = 18 B tokens. unique_fraction 0.5: person-month rows repeat slowly changing attributes and many columns are blank or -1 flags; the sparse columns tokenise densely but carry little information. Low confidence on token count. Downgraded to supporting and unique_fraction 0.2 at a later check: 56% of fields in the 2025 sample rows are blank or -1/-9 flags across 5,203 columns, so the token count is mostly padding rather than financial information, and it is survey microdata rather than records of financial transactions.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census SIPP python and R input examples (official)",
+      "url": "https://www2.census.gov/programs-surveys/sipp/data/datasets/2024/2024_sipp_python_input_example.py",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Reading the pipe-delimited file with the schema json."
+    },
+    {
+      "name": "Census SIPP datasets page",
+      "url": "https://www.census.gov/programs-surveys/sipp/data/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory naming."
+    }
+  ],
+  "prior_art_searched": "Census SIPP data pages and GitHub (sipp download). Official zips are directly downloadable.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = person-month rows from the head of the newest pu{year}.csv, read from the remote zip by Range (no full download; 1,000 rows is about 8 MB). Full run: pu{year}_csv.zip and pu{year}_schema.json for 2018-2025, about 0.8 GB compressed, 34 GB uncompressed."
+  },
+  "edges": [
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "household income, assets, debt",
+      "note": "Triennial wealth snapshot versus the SIPP panel."
+    },
+    {
+      "to": "census-cps-asec",
+      "type": "complements",
+      "via": "household income, state FIPS",
+      "note": "Annual income survey on the same population."
+    },
+    {
+      "to": "census-household-pulse-survey",
+      "type": "complements",
+      "via": "state",
+      "note": "Pandemic-era household stress against SIPP programme data."
+    },
+    {
+      "to": "nyfed-survey-of-consumer-expectations",
+      "type": "complements",
+      "via": "household debt",
+      "note": "Household balance sheets and expectations."
+    },
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "household finances",
+      "note": "Savings and emergency funds."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "household assets",
+      "note": "Macro household balance sheet versus micro."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "household income",
+      "note": "Large-sample cross-section."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SIPP earlier panels 1984-2008 and 2014 panel",
+      "url": "https://www.census.gov/programs-surveys/sipp/data/datasets/",
+      "why": "Fixed-width .dat files with Stata/SAS dictionaries under sipp/data/datasets/{1984..2014}."
+    }
+  ]
+}

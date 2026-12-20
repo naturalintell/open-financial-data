@@ -1,0 +1,141 @@
+{
+  "id": "hf-expected-value-dukascopy-ticks",
+  "name": "Dukascopy FX tick data as Parquet, 9 pairs 2003-2026 (expected-value, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "expected-value (Hugging Face user), derived from Dukascopy Bank SA public historical data",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/expected-value/dukascopy-ticks",
+  "description": "Every bid/ask tick, with bid and ask volumes, for nine FX pairs (USD/JPY from 2003, the others from 2020-04) as one monthly Parquet file per pair, about 2.08 billion ticks. It is the only openly downloadable tick history for FX at this scale and supports microstructure, spread, volatility and event-reaction studies around central-bank and macro releases.",
+  "data_types": [
+    "FX ticks",
+    "bid ask quotes",
+    "quote volumes"
+  ],
+  "formats": [
+    "Parquet"
+  ],
+  "identifiers": [
+    "currency pair",
+    "timestamp"
+  ],
+  "update_frequency": "monthly (new month files appended)",
+  "coverage": {
+    "start": "2003-05",
+    "end": "2026-08"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads are rate limited per IP, helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/expected-value/dukascopy-ticks/tree/main",
+      "https://huggingface.co/datasets/expected-value/dukascopy-ticks/resolve/main/{path}",
+      "https://datasets-server.huggingface.co/rows?dataset=expected-value/dukascopy-ticks"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain anonymous HTTPS downloads of about 900 Parquet files, 21.4 GB. Needs a Parquet reader later. The datasets-server /rows API crashed on this repo at test time, so the sample uses first-rows plus the smallest raw file."
+  },
+  "license": {
+    "name": "MIT (as labelled on the card); underlying data is Dukascopy's",
+    "url": "https://huggingface.co/datasets/expected-value/dukascopy-ticks",
+    "redistribution": "unknown",
+    "notes": "The card labels the repo MIT but says to check the provider's terms; Dukascopy's historical feed has its own conditions (see dukascopy-tick-data). The MIT label cannot grant rights over Dukascopy's data."
+  },
+  "size": {
+    "records_estimate": 2077663471,
+    "bytes_estimate": 104000000000,
+    "tokens_estimate": 42000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "dukascopy-tick-data"
+    ],
+    "method": "Datasets-server /size reports 2,077,663,471 rows (21.4 GB Parquet). A 100-row CSV sample measured 50 bytes per row (5,029 bytes / 100 rows): 2.08e9 x 50 = 1.04e11 bytes; harness measured 2.46 bytes per token: 1.04e11 / 2.46 = 4.2e10 tokens. unique_fraction 0 (re-check): this is a re-encoding of nine pairs from the Dukascopy feed already catalogued as dukascopy-tick-data (the more primary, more complete source, which is blocked and so not counted); this source is the practical collection route to the same content. Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server and Hub tree API",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Hugging Face terms",
+      "used": "yes",
+      "notes": "Same helper approach as hf-neigezhu-china-a-share-1min."
+    },
+    {
+      "name": "expected-value/dukascopy-ticks dataset card",
+      "url": "https://huggingface.co/datasets/expected-value/dukascopy-ticks",
+      "license": "see card",
+      "used": "consulted",
+      "notes": "Schema and row counts read from the card and the API."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for dukascopy; GitHub dukascopy-node and duka downloaders were already noted under dukascopy-tick-data.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of 100-row pages requested from /rows (falls back to the first 100 rows via /first-rows when /rows errors) plus the smallest raw Parquet file. Full run downloads about 906 files, 21.4 GB, resumable by skipping existing files. qleap/dukascopy-ticks-ohlcv holds the 1-minute aggregation (0.38 GB) of the same data. Rows carry no currency-pair column: the pair is only in the directory name (<pair>/<YYYY_MM>.parquet), so keep the path when parsing."
+  },
+  "edges": [
+    {
+      "to": "dukascopy-tick-data",
+      "type": "derived_from",
+      "via": "currency pair, timestamp",
+      "note": "Parquet re-encoding of nine pairs of the Dukascopy historical feed."
+    },
+    {
+      "to": "histdata-fx-tick-archive",
+      "type": "complements",
+      "via": "currency pair",
+      "note": "Second free FX archive for cross-checks."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date",
+      "note": "Macro releases and rates to align tick reactions with."
+    },
+    {
+      "to": "fred-release-calendar",
+      "type": "complements",
+      "via": "release timestamp",
+      "note": "Event times for announcement studies on tick data."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "currency",
+      "note": "Positioning in currency futures against spot FX price action."
+    },
+    {
+      "to": "hf-polymarket-orderbook-archive",
+      "type": "complements",
+      "via": "timestamp",
+      "note": "Another order-book scale dataset on Hugging Face."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "GBP, date",
+      "note": "BoE FX and rate series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "qleap/dukascopy-ticks-ohlcv and qleap/fx_majors_tick_ohlcv",
+      "url": "https://huggingface.co/datasets/qleap/dukascopy-ticks-ohlcv",
+      "why": "1-minute OHLCV aggregation of the same ticks (0.38 GB); derived, low unique value."
+    },
+    {
+      "name": "Rogendo/forex-dukas-copy",
+      "url": "https://huggingface.co/datasets/Rogendo/forex-dukas-copy",
+      "why": "Another Dukascopy mirror on the Hub; not probed."
+    }
+  ]
+}

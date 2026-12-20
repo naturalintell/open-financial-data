@@ -1,0 +1,80 @@
+"""Fetch dolma35-olmo-crawled-finance-business: the finance_and_business topic folder of the crawled-PDF pool of Dolma 3.5 (olmOCR-2 text).
+
+Source: https://huggingface.co/datasets/allenai/dolma3.5_pool (ODC-By, not gated, no token), folder
+dolma4pdfs/olmo-crawled-pdfs_ngram_filtered/__label__finance_and_business/qual_00NN/shard_XXXXXXXX.jsonl.zst
+(20 quality buckets, 1,949 shards, about 123 GB zstd). One line = one web-crawled PDF converted by olmOCR-2 and tagged with a
+WebOrganizer topic: {"id", "text", "url", "source", "created", "added", "metadata": {"combined_quality_score", "wo_topic",
+"pdf-total-pages", ...}}.
+
+fetch(out_dir, limit=None)
+  limit=N    -> sample: Range-read the first ~8 MB of one shard of quality bucket qual_0009, decompress it with the system `zstd`
+                binary (the standard library cannot read zstd) and keep the first N documents as sample.jsonl. Without `zstd`
+                the raw slice is saved as sample.jsonl.zst.
+  limit=None -> list the folder through the Hub tree API and download every shard (about 123 GB), resumable.
+"""
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from ofd import http
+
+REPO = "allenai/dolma3.5_pool"
+BASE = "dolma4pdfs/olmo-crawled-pdfs_ngram_filtered/__label__finance_and_business"
+TREE = "https://huggingface.co/api/datasets/%s/tree/main/" % REPO
+RESOLVE = "https://huggingface.co/datasets/%s/resolve/main/" % REPO
+
+
+def tree(path):
+    """One directory level of the Hub tree API (follows the Link-header paging at 1000 entries)."""
+    out, url, params = [], TREE + path, {"limit": 1000}
+    while url:
+        r = http.get(url, params=params)
+        out += r.json()
+        m = re.search(r'<([^>]+)>;\s*rel="next"', r.headers.get("link", ""))
+        url, params = (m.group(1) if m else None), None
+    return out
+
+
+def shards(buckets=None):
+    """All (path, size) shard files of the folder, bucket by bucket."""
+    res = []
+    for b in tree(BASE):
+        if b["type"] != "directory" or (buckets and b["path"].rsplit("/", 1)[-1] not in buckets):
+            continue
+        res += [(x["path"], x["size"]) for x in tree(b["path"]) if x["type"] == "file"]
+    return sorted(res)
+
+
+def fetch(out_dir, limit=None):
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if limit is not None:
+        path = shards({"qual_0009"})[0][0]
+        raw = http.get(RESOLVE + path, max_bytes=8_000_000).content
+        if shutil.which("zstd"):
+            p = subprocess.run(["zstd", "-dc"], input=raw, capture_output=True)  # truncated stream: keep what decoded
+            good = []
+            for ln in p.stdout.decode("utf-8", errors="replace").split("\n")[:-1]:
+                try:
+                    json.loads(ln)
+                except ValueError:
+                    break
+                good.append(ln)
+                if len(good) >= limit:
+                    break
+            dest = out_dir / "sample.jsonl"
+            dest.write_text("\n".join(good) + "\n", encoding="utf-8")
+            return {"files": [str(dest)], "records": len(good), "notes": "first %d docs of %s" % (len(good), path)}
+        dest = out_dir / "sample.jsonl.zst"
+        dest.write_bytes(raw)
+        return {"files": [str(dest)], "records": 0, "notes": "zstd binary missing: raw slice of %s saved undecoded" % path}
+    done = []
+    for path, size in shards():
+        dest = out_dir / path.split("/__label__finance_and_business/", 1)[-1].replace("/", "__")
+        if not (dest.exists() and dest.stat().st_size == size):
+            http.download(RESOLVE + path, dest, timeout=900)
+        done.append(str(dest))
+    return {"files": done, "records": None, "notes": "%d shards downloaded" % len(done)}

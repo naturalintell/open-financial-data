@@ -1,0 +1,183 @@
+{
+  "id": "usgs-water-data",
+  "name": "USGS Water Data OGC API: monitoring locations, daily streamflow and water values, time-series metadata, peaks and field measurements",
+  "vertical": "esg-climate",
+  "publisher": "US Geological Survey (Water Data for the Nation)",
+  "jurisdiction": "US",
+  "homepage": "https://api.waterdata.usgs.gov/ogcapi/v0/",
+  "description": "The USGS National Water Information System served through the new OGC API: about 1.9 million monitoring locations (surface water, groundwater, springs, wells, outfalls) with agency, state, county, HUC, site type and drainage area; daily values of streamflow, gage height, temperature and other parameters; annual peak flows; time-series and field-measurement metadata; and the code tables. It is the physical hydrology layer for drought, flood, hydropower, utility and agricultural risk, and the primary source for the id the Water Quality Portal and ECHO discharge data refer to.",
+  "data_types": [
+    "monitoring locations",
+    "daily hydrologic values",
+    "peak flows",
+    "field measurements",
+    "code tables"
+  ],
+  "formats": [
+    "json (GeoJSON features)"
+  ],
+  "identifiers": [
+    "monitoring_location_id (USGS-<site number>)",
+    "parameter_code",
+    "statistic_id",
+    "HUC",
+    "state + county FIPS",
+    "agency code"
+  ],
+  "update_frequency": "daily for daily values; locations and metadata continuously",
+  "coverage": {
+    "start": "1890",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "50 requests per hour per IP without a key; 1,000 per hour with a free key (api.waterdata.usgs.gov/signup, sent as X-Api-Key). Over the limit returns HTTP 429. Max 10,000 features per request; cursor paging only (offset is capped at 40,000).",
+    "endpoints": [
+      "https://api.waterdata.usgs.gov/ogcapi/v0/collections/{collection}/items?f=json&limit=10000&skipGeometry=true",
+      "https://api.waterdata.usgs.gov/ogcapi/v0/collections?f=json"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless access works but is capped at 50 requests per hour, so the full crawl (hundreds of thousands of cursor-paged requests for daily values) needs the optional free key and days of polite fetching; cursor paging cannot be parallelised."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "redistribution": "yes",
+    "notes": "USGS data are in the public domain; the API terms ask that keys not be shared."
+  },
+  "size": {
+    "records_estimate": 1000000000,
+    "bytes_estimate": 420000000000,
+    "tokens_estimate": 100000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "wqp-water-quality-portal"
+    ],
+    "method": "No server-side total is exposed. Sample shows 420 bytes (3.02 bytes/token, 140 tokens) per daily-value feature in JSON. Assumed about 1.0 billion daily values nationally (about 20,000 active and historical gages x 30-60 years x several parameters x 365 days), giving 1e9 x 140 = 1e11 tokens; JSON keys inflate this about 3x versus CSV. The figure is a guess at order of magnitude only. Site rows overlap the Water Quality Portal registry. Marked marginal: gauge time series are generic telemetry; only the monitoring-location and code tables are reference data.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [
+      "OPTIONAL but needed for a full crawl (keyless limit is 50 requests/hour).",
+      "1. Open https://api.waterdata.usgs.gov/signup in a browser.",
+      "2. Enter your name and email address in the form and submit; the key is emailed to you (free).",
+      "3. Add the line USGS_WATERDATA_API_KEY=<your key> to the .env file at the repository root.",
+      "4. Verify with: ./ofd test usgs-water-data --limit 200"
+    ],
+    "env": [
+      "USGS_WATERDATA_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "DOI-USGS/dataretrieval-python",
+      "url": "https://github.com/DOI-USGS/dataretrieval-python",
+      "license": "CC0 / public domain",
+      "used": "consulted",
+      "notes": "Official client with waterdata module for these OGC collections (cursor paging, api key handling)."
+    },
+    {
+      "name": "USGS Water Data APIs documentation",
+      "url": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Collections list, cursor paging and key header."
+    }
+  ],
+  "prior_art_searched": "USGS API docs, dataRetrieval for R and Python, USGS Water Data blog on API changes.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = features per collection (one request each for five collections). Full run dumps every collection in COLLECTIONS by cursor, saving a page file per request and a _state.json so it resumes; set USGS_WATERDATA_API_KEY first or the run stops with HTTP 429 after 50 requests per hour. The daily collection dominates (about a billion rows); consider filtering it by monitoring_location_id or time window instead of a global walk, and the continuous (15-minute) collection is deliberately excluded."
+  },
+  "edges": [
+    {
+      "to": "wqp-water-quality-portal",
+      "type": "joins_on",
+      "note": "WQP serves USGS NWIS sites and results under the same identifiers.",
+      "via": "monitoring location id (USGS-<site number>)"
+    },
+    {
+      "to": "epa-echo-npdes-dmr",
+      "type": "complements",
+      "note": "Streamflow at gages near permitted dischargers whose effluent violations are in DMR data.",
+      "via": "state, HUC, nearest gage"
+    },
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "Flow conditions for facilities with water compliance issues.",
+      "via": "facility location"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "Facility locations for proximity joins to gages.",
+      "via": "latitude/longitude, county FIPS"
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "note": "Floods and storms against measured peak flows.",
+      "via": "county, date"
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "note": "Riverine flood risk against observed peaks.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "complements",
+      "note": "Flood insurance claims versus gage peaks.",
+      "via": "county FIPS, date"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Hydropower generation against streamflow.",
+      "via": "state, year"
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "note": "Irrigation and crop yields against water availability.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "note": "Sites carry state and county codes.",
+      "via": "state + county FIPS"
+    },
+    {
+      "to": "noaa-ibtracs-tropical-cyclones",
+      "type": "complements",
+      "note": "Storm tracks against flood response.",
+      "via": "date"
+    }
+  ],
+  "leads": [
+    {
+      "name": "USGS continuous (instantaneous) values collection",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous",
+      "why": "15-minute sensor data; far larger than daily values."
+    },
+    {
+      "name": "USGS NWIS legacy bulk and RDB services",
+      "url": "https://waterservices.usgs.gov/",
+      "why": "Legacy services being retired; useful for historical RDB dumps."
+    },
+    {
+      "name": "USGS National Hydrography Dataset / NHDPlus",
+      "url": "https://www.usgs.gov/national-hydrography",
+      "why": "River network to link outfalls to downstream gages."
+    }
+  ]
+}

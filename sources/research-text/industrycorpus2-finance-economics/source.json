@@ -1,0 +1,151 @@
+{
+  "id": "industrycorpus2-finance-economics",
+  "name": "BAAI IndustryCorpus2 finance_economics: Chinese and English finance web text (Hugging Face)",
+  "vertical": "research-text",
+  "publisher": "Beijing Academy of Artificial Intelligence (BAAI)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics",
+  "description": "28.9 million documents of Chinese (about 45% of the bytes) and English web and news text that BAAI's industry classifier assigned to finance and economics, split into high, middle and low quality tiers with per-document quality, perplexity and repetition scores. A record is one page of text. It is the largest ungated Chinese finance text body found, and the only one with an English half classified by the same model.",
+  "data_types": [
+    "web pages",
+    "news articles",
+    "plain text"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "document id",
+    "industry_type",
+    "quality tier"
+  ],
+  "update_frequency": "static (2024 release)",
+  "coverage": {
+    "start": "2013",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless Hugging Face resolve URLs; the datasets-server /rows API refuses this repo (1.4 GB row groups), so use the parquet files directly.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/BAAI/IndustryCorpus2_finance_economics/tree/main?recursive=true",
+      "https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics/resolve/main/{chinese|english}/{high|middle|low}/rank_NNNNN.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "148 parquet shards of 0.3-0.9 GB, 90.4 GB, plain keyless downloads; reading them needs a parquet library (pyarrow, duckdb) in the collection run, which is why this is 2 and not 1. The parent repo BAAI/IndustryCorpus2 is gated (auto-approve form); this subset repo is not."
+  },
+  "license": {
+    "name": "Apache-2.0 (compilation); page text remains the original publishers' copyright",
+    "url": "https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics",
+    "redistribution": "conditional",
+    "notes": "BAAI tags the data Apache-2.0 and its gated parent asks users not to run experiments that harm human subjects. The text is Chinese and English web content of mixed provenance (WuDao-style Chinese corpora and Common Crawl English), so the compilation licence does not clear the underlying pages."
+  },
+  "size": {
+    "records_estimate": 28896639,
+    "bytes_estimate": 145000000000,
+    "tokens_estimate": 24000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "fineweb-hf",
+      "finefineweb-finance",
+      "common-crawl-main-wet",
+      "fineweb2-multilingual",
+      "hf-baai-industrycorpus2-finance-zh"
+    ],
+    "method": "Count: datasets-server /size reports 28,896,639 rows, 90.42 GB parquet and 148.76 GB in memory (Arrow, all columns; text is nearly all of it, so about 145 GB of text); the 148 listed files split 51 Chinese (40.9 GB) and 95 English (49.6 GB), taken as 45% / 55% of the text bytes. Tokens: 145 GB x 45% / 2.6 bytes per token (CJK, ofd tokens.BYTES_PER_TOKEN) = 2.5e10 plus 145 GB x 55% / 4.2 = 1.9e10, total 4.4e10 for the subset. Finance purity (the subset is a classifier recall): literal text runs of at least 400 characters read from the snappy-compressed heads of 6 random shards per language (25 English runs, 33 Chinese runs, not row-level) pass a keyword-density classifier 24% English and 82% Chinese; the older BAAI/IndustryCorpus_finance v1 rows (310 English documents read through datasets-server) pass 76%, so English purity is taken as 35% and Chinese as 70%: 2.5e10 x 0.7 + 1.9e10 x 0.35 = 2.4e10. Unique 0.5: the English half is Common Crawl text that fineweb-hf and FineFineWeb also hold; the Chinese half is largely not elsewhere. Re-check: hf-baai-industrycorpus2-finance-zh is the same repo's Chinese half and is already zeroed in favour of this source, so it is not counted twice.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BAAI/IndustryCorpus2 dataset card (gated parent)",
+      "url": "https://huggingface.co/datasets/BAAI/IndustryCorpus2",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Describes the 31-industry split and quality tiers; the ungated per-industry mirror BAAI/IndustryCorpus2_finance_economics is used instead so no login is needed."
+    },
+    {
+      "name": "FlagData (BAAI data-processing toolkit)",
+      "url": "https://github.com/FlagOpen/FlagData",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline that produced the quality, perplexity and repetition fields."
+    }
+  ],
+  "prior_art_searched": "Hugging Face (BAAI repos and search for other industry-classified Chinese corpora), GitHub FlagOpen, BAAI dataset cards.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit is unused for the data (sample = file tree, size, and the first 2 MB of the middle parquet shard plus the readable literal text runs inside it; the datasets-server /rows API returns a scan-size error for this repo). Full run downloads all 148 parquet files (90.4 GB), resumable; the collection run must read parquet (pyarrow or duckdb) and should keep the high and middle tiers and filter English documents with a finance keyword pass (about 35% pass)."
+  },
+  "edges": [
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Another classifier's finance cut of English web text; the English half of this set overlaps it."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "via": "URL",
+      "note": "Common Crawl English text of the same kind."
+    },
+    {
+      "to": "fineweb2-multilingual",
+      "type": "complements",
+      "note": "Multilingual web text including Chinese; this subset is pre-cut to finance."
+    },
+    {
+      "to": "hf-duxiaoman-fincorpus",
+      "type": "complements",
+      "note": "Chinese financial announcements, news and exam text; this set is general Chinese finance web text."
+    },
+    {
+      "to": "hf-multilingual-financial-sets",
+      "type": "complements",
+      "note": "Smaller curated multilingual finance sets."
+    },
+    {
+      "to": "bbt-fincorpus",
+      "type": "complements",
+      "note": "The closed 256 GB Chinese financial corpus (request-only); this is the open analogue."
+    },
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "note": "Chinese listed-company announcements versus Chinese finance web text."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "note": "The English half and part of the Chinese half come from Common Crawl."
+    },
+    {
+      "to": "hf-baai-industrycorpus2-finance-zh",
+      "type": "complements",
+      "via": "repo BAAI/IndustryCorpus2_finance_economics chinese/",
+      "note": "the Chinese half of this repo, catalogued separately and counted here"
+    }
+  ],
+  "leads": [
+    {
+      "name": "IndustryCorpus2 news_media, real_estate_construction, law_judiciary, current_affairs_government_administration subsets",
+      "url": "https://huggingface.co/BAAI",
+      "why": "Same per-industry ungated mirrors (BAAI/IndustryCorpus2_<industry>); the news_media and real_estate subsets hold a finance share not yet measured."
+    },
+    {
+      "name": "BAAI/IndustryCorpus2_finance_economics datasets-server first-rows",
+      "url": "https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics/viewer",
+      "why": "Rows were not readable through the API (row groups of 1.4 GB); a collection run with pyarrow should measure the real finance share and the Chinese/English token split to replace this estimate."
+    }
+  ]
+}

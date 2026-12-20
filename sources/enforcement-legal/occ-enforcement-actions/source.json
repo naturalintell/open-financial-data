@@ -1,0 +1,159 @@
+{
+  "id": "occ-enforcement-actions",
+  "name": "OCC enforcement actions search (orders against national banks and individuals)",
+  "vertical": "enforcement-legal",
+  "publisher": "Office of the Comptroller of the Currency",
+  "jurisdiction": "US",
+  "homepage": "https://apps.occ.gov/EASearch",
+  "description": "Every public OCC enforcement action since 1989 (about 6,100): cease-and-desist orders, civil money penalties, formal agreements, prompt corrective action directives, removals and prohibitions against national banks, federal savings associations and institution-affiliated parties, each with party, charter number, action type, penalty amount, start and termination dates and a link to the order PDF. It is the primary record of which banks and bankers the national bank regulator disciplined and why.",
+  "data_types": [
+    "enforcement actions",
+    "regulatory orders",
+    "legal text"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "xlsx"
+  ],
+  "identifiers": [
+    "OCC charter number",
+    "docket / AA-EC number",
+    "OCC EA document number (eaYYYY-NNN)",
+    "institution and individual names"
+  ],
+  "update_frequency": "monthly (third Thursday release)",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented. Server-rendered table is slow: ~3 s for page 0 and 80+ s for deep pages at 250 rows; use long timeouts.",
+    "endpoints": [
+      "https://apps.occ.gov/EASearch/Search/Table?q=&pg={n}&pgsz=250&srt=1&isAdv=false",
+      "https://apps.occ.gov/EASearch/api/WebSearch/Count?q=",
+      "https://occ.gov/static/enforcement-actions/ea{YYYY}-{NNN}.pdf",
+      "https://occ.gov/static/ots/enforcement/ots-enforcement-order-listing.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain GETs returning an HTML table (no JS, no session), then PDF downloads; ~25 slow table pages and ~8,000 PDFs. Python's urllib must prefer IPv4 for occ.gov (the AAAA address hangs); the fetcher patches getaddrinfo."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.occ.gov/about/policies/web-privacy-policy.html",
+    "redistribution": "yes",
+    "notes": "occ.gov states no explicit copyright terms; content is a US federal government work (17 USC 105) and enforcement actions are public by statute (12 USC 1818(u)). Some orders name private individuals."
+  },
+  "size": {
+    "records_estimate": 6074,
+    "bytes_estimate": 900000000,
+    "tokens_estimate": 50000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "WebSearch/Count API reports 6,074 actions; ~1.7 order PDFs each (start and termination docs) => ~8,000 PDFs at ~110 KB (21 sampled PDFs). pdftotext on 6 sampled PDFs: 4.2-4.6 bytes/char (text layer, ~17 bytes/token) => ~25K characters / ~6K tokens per order x 8,000 = ~50M tokens. Table metadata adds ~3M.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OCC Enforcement Actions Search",
+      "url": "https://apps.occ.gov/EASearch",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Fetcher reads the app's own Table view; no API exists."
+    },
+    {
+      "name": "OCC OTS enforcement order listing (xlsx)",
+      "url": "https://occ.gov/static/ots/enforcement/ots-enforcement-order-listing.xlsx",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Legacy OTS-era orders listing; fetch separately for pre-2011 thrift actions."
+    },
+    {
+      "name": "GitHub search for OCC enforcement scrapers",
+      "url": "https://github.com/search?q=occ+enforcement+actions+scraper",
+      "license": "varies",
+      "used": "no",
+      "notes": "Nothing maintained found; the table is simple HTML."
+    }
+  ],
+  "prior_art_searched": "GitHub search (occ enforcement actions scraper), OCC site, data.gov",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts table rows (and their linked PDFs). Full run: ~25 table pages of 250 rows (some take 80+ s; timeout is 240 s) then ~8,000 order PDFs, resumable by skipping existing PDFs; PDF text extraction (pdftotext) is a later stage. The page size of 1,000 works but takes ~36 s."
+  },
+  "edges": [
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "charter / RSSD (via name)",
+      "note": "OCC charters map to RSSD IDs of the banks disciplined."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "OCC charter",
+      "note": "BankFind carries the OCC charter number."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "note": "Parallel Federal Reserve orders (state member banks, holding companies)."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "bank name",
+      "note": "Many enforcement actions precede failures."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "reports_on",
+      "via": "bank",
+      "note": "Capital and asset quality deterioration shown in call reports before orders."
+    },
+    {
+      "to": "fdic-enforcement-decisions-orders",
+      "type": "complements",
+      "note": "FDIC-supervised bank orders."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "note": "Consumer-protection actions against the same large banks."
+    },
+    {
+      "to": "ncua-administrative-orders",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Credit-union regulator counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OCC news releases on monthly enforcement actions",
+      "url": "https://www.occ.gov/topics/laws-and-regulations/enforcement-actions/index-enforcement-actions.html",
+      "why": "Monthly summaries with links to each order; dated narrative."
+    },
+    {
+      "name": "OCC Interpretations and Actions / Enforcement Action Types",
+      "url": "https://occ.gov/topics/laws-and-regulations/enforcement-actions/enforcement-action-types/index-enforcement-action-types.html",
+      "why": "Reference on action types and statutory authority (12 USC 1818)."
+    },
+    {
+      "name": "FFIEC / OCC Reports of Interest",
+      "url": "https://www.occ.gov/publications-and-resources/publications/",
+      "why": "OCC publications that cite enforcement themes."
+    }
+  ]
+}

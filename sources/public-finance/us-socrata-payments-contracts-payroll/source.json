@@ -1,0 +1,177 @@
+{
+  "id": "us-socrata-payments-contracts-payroll",
+  "name": "US state and city payments, contracts and payroll on Socrata (Chicago, Connecticut, NYC, Dallas, Cook County and others)",
+  "vertical": "public-finance",
+  "publisher": "Various US state and local governments (Socrata open-data portals)",
+  "jurisdiction": "US",
+  "homepage": "https://dev.socrata.com/",
+  "description": "Fourteen of the largest transaction-level public-money datasets on Socrata portals that are not in the other checkbook source: Chicago payments and contracts, Connecticut's open expenditure ledger (current and archive), NYC citywide payroll and City Record procurement notices, Dallas vendor payments, Cook County check register, Montgomery County MD spending, New York State authority procurement reports, Vermont and College Station vendor payments and New Jersey agency purchasing. About 31 million rows of who got paid what by which agency.",
+  "data_types": [
+    "vendor payments",
+    "public contracts",
+    "public payroll",
+    "procurement notices"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "vendor name",
+    "contract number / PIN",
+    "department",
+    "fund",
+    "agency"
+  ],
+  "update_frequency": "daily to monthly, per dataset",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Anonymous SODA requests are throttled per IP; an optional app token (not used) raises the limit. The helper adds its own spacing.",
+    "endpoints": [
+      "https://<portal>/resource/<id>.csv?$limit=50000&$offset=<n>&$order=:id",
+      "https://<portal>/resource/<id>.json?$select=count(*)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless paging, about 630 requests of 50,000 rows for the full set. Several datasets are 6-7M rows; expect hours at anonymous throttle rates. Dataset ids can be retired by the portals. Deep offsets on the 6-7M row datasets are slow on Socrata; the page loop is resumable per part."
+  },
+  "license": {
+    "name": "Per publisher (mostly public-domain / open government data terms)",
+    "url": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "redistribution": "conditional",
+    "notes": "Each city or state sets its own terms; most are open data with no restriction but check per portal. NYC payroll names individual public employees with pay."
+  },
+  "size": {
+    "records_estimate": 31300000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 3500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Live count(*) per dataset sums to 31.3M rows. Bytes per row measured on a 200-row CSV page per dataset (79 to 437 B) times rows = about 10.0 GB; 2.83 bytes per token measured by ./ofd test on 3.8 MB (1,000 rows from each of 14 datasets) = 3.5B tokens. Overlap check: four of the 14 datasets are also catalogued separately as stand-alone sources (chicago-vendor-payments-and-contracts: s4vu-giwb and rsxa-ify5; nyc-citywide-payroll: k397-673e; ny-authority-procurement-reports: ehig-g5x3). Those three sources already carry unique_fraction 0 and name this source in overlaps_with, so the tokens are counted once, here, at 1.0; do not also zero this source.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata Open Data API (SODA) docs",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "public docs",
+      "used": "yes",
+      "notes": "$limit, $offset, $order=:id paging and $select=count(*)."
+    },
+    {
+      "name": "xmunoz/sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python SODA client; not needed, plain HTTP."
+    },
+    {
+      "name": "socrata-discovery-finance-datasets (this repo)",
+      "url": "https://api.us.socrata.com/api/catalog/v1?q=checkbook&only=datasets",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Discovery of more finance datasets across all portals."
+    }
+  ],
+  "prior_art_searched": "Socrata catalog API (checkbook, vendor payments, contracts, payroll), GitHub (sodapy).",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows taken from each of the 14 datasets (1,000 takes about 40 seconds). Full run pages each dataset in 50,000-row CSV parts ordered by :id, resumable per part; the large ones (Connecticut x2, NYC payroll, Montgomery, Vermont) are 2.7 GB, 2.7 GB, 1.5 GB, 1.1 GB and 0.6 GB. Row counts are written to row_counts.json. Add an X-App-Token header via config if throttled. Dataset ids are in DATASETS in fetch.py."
+  },
+  "edges": [
+    {
+      "to": "us-open-checkbooks-socrata",
+      "type": "complements",
+      "via": "concept",
+      "note": "Same record type for other portals (Los Angeles, Delaware, Austin, Kansas City)."
+    },
+    {
+      "to": "california-sco-by-the-numbers",
+      "type": "complements",
+      "via": "concept",
+      "note": "California local-government transactions."
+    },
+    {
+      "to": "socrata-discovery-finance-datasets",
+      "type": "derived_from",
+      "via": "dataset id",
+      "note": "These datasets were picked from the Socrata catalogue."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "government name / FIPS",
+      "note": "Aggregate state and local finance versus the transactions behind it."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "NYC agency",
+      "note": "NYC revenue side versus spending and payroll here."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "vendor name / UEI",
+      "note": "Federal pass-through grants appear as state and city vendor payments."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "reports_on",
+      "via": "issuer name",
+      "note": "Spending of issuers whose bonds trade on EMMA."
+    },
+    {
+      "to": "chicago-vendor-payments-and-contracts",
+      "type": "complements",
+      "via": "Socrata dataset id",
+      "note": "Same two Chicago datasets (s4vu-giwb, rsxa-ify5), fetched here as well; that source carries unique_fraction 0."
+    },
+    {
+      "to": "nyc-citywide-payroll",
+      "type": "complements",
+      "via": "Socrata dataset id",
+      "note": "Same NYC payroll dataset (k397-673e), fetched here as well; that source carries unique_fraction 0."
+    },
+    {
+      "to": "ny-authority-procurement-reports",
+      "type": "complements",
+      "via": "Socrata dataset id",
+      "note": "Same NY state authority procurement dataset (ehig-g5x3), fetched here as well; that source carries unique_fraction 0."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other checkbook portals on Socrata (Pittsburgh, Kansas City by year, Mesa, Baton Rouge, Atlanta, Denver, Riverside County)",
+      "url": "https://api.us.socrata.com/api/catalog/v1?only=datasets&q=checkbook",
+      "why": "Dozens more ledgers found by the catalogue search; same fetcher pattern."
+    },
+    {
+      "name": "NYC Checkbook NYC (Comptroller)",
+      "url": "https://www.checkbooknyc.com/",
+      "why": "NYC's own spending site, the main NYC ledger; API is XML POST based and not on Socrata."
+    },
+    {
+      "name": "Texas Comptroller Where the Money Goes / TxSmartBuy",
+      "url": "https://comptroller.texas.gov/transparency/",
+      "why": "State of Texas payments and purchasing, bulk CSV downloads."
+    },
+    {
+      "name": "Ohio Checkbook and Illinois Comptroller Ledger",
+      "url": "https://checkbook.ohio.gov/",
+      "why": "State ledgers with bulk exports."
+    }
+  ]
+}

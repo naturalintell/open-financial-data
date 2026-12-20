@@ -1,0 +1,156 @@
+{
+  "id": "eib-open-data-projects",
+  "name": "EIB open data: financed projects and EIF-supported equity funds",
+  "vertical": "private-markets",
+  "publisher": "European Investment Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://www.eib.org/en/publications-research/eib-open-data",
+  "description": "The European Investment Bank's public project lists as full Excel exports: about 30,000 financed operations since 1959 (name, region, country, sector, signature date, signed amount in EUR and a free-text description of the operation) and the pipeline of about 4,800 projects to be financed (date, id, title, country, sector, status). It covers EIB and EIF lending, intermediated SME credit lines, venture debt, risk-sharing guarantees and fund commitments, and therefore documents the public anchor capital behind European venture, private-credit and infrastructure markets.",
+  "data_types": [
+    "structured",
+    "transactions",
+    "text"
+  ],
+  "formats": [
+    "xlsx"
+  ],
+  "identifiers": [
+    "project id (pipeline)",
+    "operation name",
+    "country",
+    "sector"
+  ],
+  "update_frequency": "daily (new signatures and pipeline entries)",
+  "coverage": {
+    "start": "1959",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "none published; one request per export, the loans export takes about 20 seconds",
+    "endpoints": [
+      "https://www.eib.org/provider-eib-plr/app/loans/excel?...&loanPartYearFrom=1959&loanPartYearTo=<year>",
+      "https://www.eib.org/provider-eib-plr/app/pipelines/excel?...&yearFrom=2000&yearTo=<year>"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless GET requests, each returning a complete xlsx regardless of the paging parameters. The endpoint is undocumented (it is the portal's own Excel export button) and could change; the page lists no formal API. xlsx needs parsing later."
+  },
+  "license": {
+    "name": "No open licence stated; EIB website terms of use apply",
+    "url": "https://www.eib.org/en/terms-of-use.htm",
+    "redistribution": "unknown",
+    "notes": "The original licence URL (/en/about/legal-notice) returns 404. The EIB terms of use say content may not be commercially exploited, republished or used for derivative works without EIB's prior written permission 'except as otherwise expressly permitted under copyright law'. The data.europa.eu catalogue entry states no licence. Treat redistribution and commercial training use as unconfirmed; ask EIB."
+  },
+  "size": {
+    "records_estimate": 34800,
+    "bytes_estimate": 2300000,
+    "tokens_estimate": 1300000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED: the sample is the full export. Financed list: dimension A1:G29976 (29,975 operations), shared-strings XML 3.83 MB; pipeline: A1:F4822 (4,821 rows), shared strings 0.45 MB. Distinct text is about 4.3 MB at about 4 bytes/token = 1.07M tokens, plus about 30k rows of numbers and dates (about 0.2M), rounded to 1.3M.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.europa.eu: Projects financed by the EIB",
+      "url": "https://data.europa.eu/data/datasets/projects-financed-by-the-european-investment-bank",
+      "license": "EU reuse",
+      "used": "consulted",
+      "notes": "The catalogue entry points at the same EIB project portal."
+    },
+    {
+      "name": "Zenodo: EIB projects in ACP, OCT, Africa, Asia and Latin America 1975-2023",
+      "url": "https://zenodo.org/records/10578601",
+      "license": "see record",
+      "used": "no",
+      "notes": "A researcher extract limited to non-EU regions."
+    }
+  ],
+  "prior_art_searched": "Web search and GitHub for EIB project data scrapers and open-data APIs; found only the data.europa.eu catalogue entries and a Zenodo extract. The Excel export endpoint was taken from the EIB portal's own link and the data.europa.eu distribution URLs.",
+  "fetch": {
+    "sample_limit": null,
+    "full_fetch_notes": "2 requests, about 25 seconds, 2.3 MB. The year bounds are set from today's date. For per-project detail (promoter, environmental summary, documents) the portal has per-project pages at eib.org/en/projects/loans/all/<id> which are not fetched here.",
+    "sample_limit_meaning": "limit is ignored: each export is a single 0.2-2 MB file, so sample mode equals the full run."
+  },
+  "edges": [
+    {
+      "to": "world-bank-projects-operations",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Multilateral development bank project finance, same structure."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "complements",
+      "via": "country, company name",
+      "note": "EIB venture debt and RDI loans fund firms that also hold Horizon grants."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "project name, country",
+      "note": "EIB-financed infrastructure is procured through TED notices."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "promoter name (to LEI)",
+      "note": "Promoters and intermediaries can be matched to LEI entities."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "fund name",
+      "note": "EIF-backed AIFs appear in ESMA's AIF register."
+    },
+    {
+      "to": "uk-hmrc-venture-capital-schemes-statistics",
+      "type": "complements",
+      "via": "country, year",
+      "note": "National public support for venture capital next to EIB/EIF support."
+    },
+    {
+      "to": "sba-sbic",
+      "type": "complements",
+      "via": "programme type",
+      "note": "US government-leveraged small-cap fund programme analogous to EIF fund commitments."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "note": "Related private-markets source (audit)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EIB Investment funds / equity co-investment portfolio",
+      "url": "https://www.eib.org/en/products/equity/investment-funds/index.htm",
+      "why": "List of the venture and private-equity funds in which the EIB Group has invested; HTML/PDF fund list."
+    },
+    {
+      "name": "EIF (European Investment Fund) annual reports and investment activity",
+      "url": "https://www.eif.org/news_centre/publications/index.htm",
+      "why": "EIF is Europe's largest LP in VC funds; annual reports carry fund-by-fund commitments."
+    },
+    {
+      "name": "EIBIS investment survey microdata and reports",
+      "url": "https://www.eib.org/en/publications-research/economics/surveys-data/eibis/index.htm",
+      "why": "EIB Group Survey of firms' investment, finance and climate; tabular firm-level data on SME financing."
+    },
+    {
+      "name": "EIB per-project pages",
+      "url": "https://www.eib.org/en/projects/loans/index.htm",
+      "why": "Full project cards with promoters, environmental and social summaries and documents."
+    }
+  ]
+}

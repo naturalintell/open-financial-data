@@ -1,0 +1,130 @@
+{
+  "id": "nyc-dob-violations-complaints",
+  "name": "NYC DOB violations, ECB violations and complaints received",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Buildings",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=DOB%20violations",
+  "description": "Department of Buildings violations, Environmental Control Board (ECB) violations with penalty and respondent fields, and complaints received about construction, illegal conversions and unsafe buildings across NYC. One row is a violation or a complaint. Paired with permits it shows enforcement risk and construction liability on NYC property.",
+  "data_types": [
+    "violations",
+    "penalties",
+    "complaints"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BIN",
+    "BBL (boro, block, lot)",
+    "DOB violation number",
+    "ECB violation number",
+    "complaint number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles by IP without an app token; optional SOCRATA_APP_TOKEN raises it.",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/3h2n-5cm9.json",
+      "https://data.cityofnewyork.us/resource/6bgk-3dad.json",
+      "https://data.cityofnewyork.us/resource/eabe-havv.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging, about 7.5 M rows in 3 datasets (roughly 150 requests)."
+  },
+  "license": {
+    "name": "NYC Open Data terms of use",
+    "url": "https://opendata.cityofnewyork.us/overview/#termsofuse",
+    "redistribution": "yes",
+    "notes": "Free public use, no registration. ECB records name respondents (owners and contractors) of record."
+  },
+  "size": {
+    "records_estimate": 7493492,
+    "bytes_estimate": 4659801911,
+    "tokens_estimate": 1378639618,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts via $select=count(*): DOB violations 2,478,431; ECB 1,850,059; complaints 3,165,002. Bytes per row measured on 200-row samples (561 / 1,129 / 373 B) times count, divided by 3.38 bytes per token.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NYC Open Data Socrata API",
+      "url": "https://dev.socrata.com/foundry/data.cityofnewyork.us/3h2n-5cm9",
+      "license": "terms of use",
+      "used": "yes",
+      "notes": "Official SODA endpoints; paged by :id."
+    }
+  ],
+  "prior_art_searched": "GitHub, Socrata docs, NYC Open Data catalogue",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run is about 7.5 M rows, ~6 GB JSONL, resumable by page file."
+  },
+  "edges": [
+    {
+      "to": "nyc-dob-permits",
+      "type": "complements",
+      "via": "BIN / BBL",
+      "note": "Permits and certificates of occupancy for the same buildings; violations show where work was unpermitted."
+    },
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Lot attributes for violation analysis."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed value and sale price for the same lots."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Deeds and mortgages on lots with open ECB penalties (penalties can become liens)."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "complements",
+      "via": "BBL / BIN",
+      "note": "HPD housing-code enforcement for residential buildings."
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "via": "address / employer",
+      "note": "Construction-site safety enforcement on the same projects."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC DOB Safety Violations and Facade (FISP) filings",
+      "url": "https://data.cityofnewyork.us/browse?q=DOB%20safety%20violations",
+      "why": "Facade inspection and boiler results by building."
+    },
+    {
+      "name": "NYC OATH hearings case status",
+      "url": "https://data.cityofnewyork.us/browse?q=OATH%20hearings",
+      "why": "Adjudication and penalty status of ECB summonses, successor to ECB hearings."
+    }
+  ]
+}

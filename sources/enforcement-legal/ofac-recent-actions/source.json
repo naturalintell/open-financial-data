@@ -1,0 +1,173 @@
+{
+  "id": "ofac-recent-actions",
+  "name": "OFAC Recent Actions: dated sanctions designations, delistings, general licenses and advisories (about 2002-present)",
+  "vertical": "enforcement-legal",
+  "publisher": "U.S. Department of the Treasury, Office of Foreign Assets Control",
+  "jurisdiction": "US",
+  "homepage": "https://ofac.treasury.gov/recent-actions",
+  "description": "One page per OFAC action date (about 3,300): release date, heading naming the sanctions programmes affected (Russia-related, Iran-related, Counter Terrorism, Cyber-related, Venezuela-related...), link to the Treasury press release, and the full body listing SDN additions and removals with names, addresses and identifiers, new and amended general licenses, FAQ changes and advisories. These are the dated rule-like events that move sanctioned companies, banks, shipping and commodities; the list itself is held in ofac-sdn.",
+  "data_types": [
+    "sanctions actions",
+    "designations",
+    "general licenses",
+    "event timeline"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "action date",
+    "sanctions programme tag",
+    "SDN uid / entity name"
+  ],
+  "update_frequency": "as actions are issued (several per week)",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No documented limit; the harness throttles to 5 requests/second.",
+    "endpoints": [
+      "https://ofac.treasury.gov/recent-actions?page={N}",
+      "https://ofac.treasury.gov/recent-actions/{YYYYMMDD}",
+      "https://ofac.treasury.gov/rss.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTML; about 400 index pages and 3,300 action pages."
+  },
+  "license": {
+    "name": "U.S. government work, public domain",
+    "url": "https://ofac.treasury.gov/",
+    "redistribution": "yes",
+    "notes": "Treasury content is public; underlying SDN data is open."
+  },
+  "size": {
+    "records_estimate": 3300,
+    "bytes_estimate": 40000000,
+    "tokens_estimate": 4000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "ofac-sdn"
+    ],
+    "method": "Index pages 0 to ~399 list 7-10 actions each (probed pages 20, 60, 120, 200, 300 and 400: about 3,300 actions, page 400 empty). Sample page <main> block averages about 12 KB; at 10.3 bytes per token measured (html) and some pages far longer for big SDN updates gives about 4M tokens. SDN additions listed here also exist in ofac-sdn, hence unique 0.5.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OFAC recent actions RSS",
+      "url": "https://ofac.treasury.gov/rss.xml",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Recent items only."
+    },
+    {
+      "name": "OFAC Sanctions List Service",
+      "url": "https://sanctionslist.ofac.treas.gov/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Structured list, see ofac-sdn."
+    }
+  ],
+  "prior_art_searched": "OFAC site, GitHub (ofac recent actions scraper).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts action pages, newest first. Full run pages ?page=0.. until an empty page (about 400 pages) then downloads each action's page, keeping the <main> block; resumable."
+  },
+  "edges": [
+    {
+      "to": "ofac-sdn",
+      "type": "reports_on",
+      "via": "SDN entries and action date",
+      "note": "Actions are the dated changes to the SDN list."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "via": "entity name and date",
+      "note": "Parallel EU, UN and UK actions."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "action date",
+      "note": "OFAC publishes designations and rules in the Federal Register."
+    },
+    {
+      "to": "ofac-civil-penalties-enforcement",
+      "type": "complements",
+      "via": "entity",
+      "note": "Penalties follow violations of these programmes."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Aggregated sanctions entities."
+    },
+    {
+      "to": "noaa-marinecadastre-ais",
+      "type": "complements",
+      "via": "vessel and date",
+      "note": "Designated vessels' tracks after designation."
+    },
+    {
+      "to": "bis-entity-list",
+      "type": "complements",
+      "via": "entity",
+      "note": "Parallel export-control listings."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "via": "date and address",
+      "note": "Crypto-address designations (Tornado Cash, exchanges) versus token prices."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "event date",
+      "note": "News coverage of sanctions events."
+    },
+    {
+      "to": "ofac-sanctioned-crypto-addresses",
+      "type": "reports_on",
+      "via": "digital currency address and action date",
+      "note": "Designations list crypto addresses."
+    },
+    {
+      "to": "bis-export-enforcement-orders",
+      "type": "complements",
+      "via": "entity",
+      "note": "Parallel Commerce enforcement against same entities."
+    },
+    {
+      "to": "sec-trading-suspensions",
+      "type": "complements",
+      "via": "entity",
+      "note": "Sanctioned issuers may be suspended."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury press releases (home.treasury.gov)",
+      "url": "https://home.treasury.gov/news/press-releases",
+      "why": "Press release text for each action, plus tariff and financial policy announcements."
+    },
+    {
+      "name": "OFAC general licenses archive",
+      "url": "https://ofac.treasury.gov/faqs/",
+      "why": "FAQs and licenses per programme."
+    }
+  ]
+}

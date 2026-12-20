@@ -1,0 +1,184 @@
+{
+  "id": "opencorporates",
+  "name": "OpenCorporates (global company database)",
+  "vertical": "entities-ownership",
+  "publisher": "OpenCorporates Ltd",
+  "jurisdiction": "Global",
+  "homepage": "https://opencorporates.com/",
+  "description": "The largest aggregation of company registers (200M+ companies across 140+ jurisdictions): company number, name, jurisdiction, status, incorporation and dissolution dates, registered address, officers, previous names and filings, with canonical OpenCorporates URLs used as identifiers elsewhere (Wikidata P1320, GLEIF OCID mapping). Access to the data at scale is paid or by a public-benefit application.",
+  "data_types": [
+    "company register aggregate",
+    "officers",
+    "identifier crosswalk"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "OpenCorporates id (jurisdiction_code/company_number)",
+    "company number",
+    "jurisdiction code"
+  ],
+  "update_frequency": "continuous (each register refreshed on its own schedule)",
+  "coverage": {
+    "start": "varies by register",
+    "end": "present"
+  },
+  "access": {
+    "method": "request",
+    "auth": "paid",
+    "rate_limit": "API requires a key; free tier only for approved public-benefit/open-data projects with strict daily caps; bulk data delivered to licensees.",
+    "endpoints": [
+      "https://api.opencorporates.com/v0.4/companies/search",
+      "https://api.opencorporates.com/v0.4/companies/{jurisdiction}/{number}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Commercial licence or public-benefit application required for any bulk use; the website prohibits scraping and is bot-protected. The underlying registers are mostly available directly (see the national-register sources in this directory)."
+  },
+  "license": {
+    "name": "ODbL 1.0 share-alike (open data) / commercial licences",
+    "url": "https://opencorporates.com/terms-of-use-2/",
+    "redistribution": "conditional",
+    "notes": "Data is made available under ODbL for public-benefit uses on application; commercial users need a paid licence. Not a free download. Terms of use: database under ODbL (attribution, share-alike); financial institutions, corporations and government bodies are not free permitted users and need a paid subscription; automated extraction and high-volume pulls are prohibited and an API key is required."
+  },
+  "size": {
+    "records_estimate": 220000000,
+    "bytes_estimate": 110000000000,
+    "tokens_estimate": 31428571428,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "uk-psc-register",
+      "canada-federal-corporations",
+      "us-state-business-registries",
+      "poland-krs-api",
+      "latvia-ur-open-data",
+      "estonia-ariregister-open-data",
+      "australia-abn-bulk-extract"
+    ],
+    "method": "Publisher states about 220M companies; assumed 500 bytes of core JSON per company (name, number, status, dates, address; officers and filings excluded) and 3.5 bytes/token. Not measured (no access); the figure is an unverified assumption. unique_fraction 0.5: much of the content is re-published national registers that are also catalogued directly.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Decide whether the project qualifies as public benefit; if so apply at https://opencorporates.com/info/public-benefit-data (otherwise request a quote at https://opencorporates.com/pricing).",
+      "After approval OpenCorporates issues an API token or a bulk-delivery location; the guide at their knowledge base explains the file layout.",
+      "Store the token as OPENCORPORATES_API_TOKEN in .env and write a fetcher against the documented API or bulk files (none exists yet)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OpenCorporates API v0.4 (official)",
+      "url": "https://api.opencorporates.com/documentation/API-Reference",
+      "license": "ODbL / commercial",
+      "used": "consulted",
+      "notes": "Key required; documented rate limits."
+    },
+    {
+      "name": "OpenCorporates bulk-delivery guide",
+      "url": "https://knowledge.opencorporates.com/",
+      "license": "commercial",
+      "used": "consulted",
+      "notes": "Describes bulk files for licensees."
+    },
+    {
+      "name": "opencorporates-reconcile / community clients",
+      "url": "https://github.com/search?q=opencorporates+api",
+      "license": "varies",
+      "used": "no",
+      "notes": "All depend on the API key."
+    }
+  ],
+  "prior_art_searched": "OpenCorporates API docs, terms of use and GitHub; every client needs a key, so nothing reusable for keyless bulk.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "To unblock: apply for public-benefit access at https://opencorporates.com/info/public-benefit-data or buy an API/bulk licence (https://opencorporates.com/pricing). Until then take the same registers directly: uk-psc-register, canada-federal-corporations, australia-abn-bulk-extract, estonia-ariregister-open-data, latvia-ur-open-data, poland-krs-api, us-state-business-registries, plus Wikidata P1320 for the id crosswalk.",
+    "declared": "blocked",
+    "blocked_reason": "Bulk and high-volume API access requires a paid licence or an approved public-benefit application; site terms prohibit scraping and the website sits behind bot protection."
+  },
+  "edges": [
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "OpenCorporates id (P1320)",
+      "note": "Wikidata links about 580k companies."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "OCID (GLEIF OpenCorporates mapping)",
+      "note": "GLEIF publishes an OCID-to-LEI relationship file."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "derived_from",
+      "via": "company number",
+      "note": "Ingests the UK register."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "derived_from",
+      "via": "company number / jurisdiction",
+      "note": "Ingests US state registers."
+    },
+    {
+      "to": "canada-federal-corporations",
+      "type": "derived_from",
+      "note": "Ingests this register."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "derived_from",
+      "note": "Ingests KRS."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "complements",
+      "note": "Cross-referenced in investigations."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "OpenCorporates URL",
+      "note": "OpenSanctions links entities to OpenCorporates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenCorporates public benefit data access",
+      "url": "https://opencorporates.com/info/public-benefit-data",
+      "why": "The route to free bulk data for qualifying non-commercial projects."
+    },
+    {
+      "name": "GLEIF OCID-to-LEI mapping",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping",
+      "why": "Open join between LEI and OpenCorporates ids."
+    },
+    {
+      "name": "Denmark CVR open data (virk.dk)",
+      "url": "https://datacvr.virk.dk/data/",
+      "why": "Danish register; listed in the Europe slice."
+    },
+    {
+      "name": "Czech ARES REST API",
+      "url": "https://ares.gov.cz/stranky/vyvoj-info",
+      "why": "Keyless Czech register API."
+    },
+    {
+      "name": "Ukraine Unified State Register (data.gov.ua)",
+      "url": "https://data.gov.ua/",
+      "why": "Bulk register incl. beneficiaries."
+    },
+    {
+      "name": "Norway Brønnøysund and France INPI/Sirene open data",
+      "url": "https://data.brreg.no/enhetsregisteret/api/docs/index.html",
+      "why": "Open national registers that substitute for the OpenCorporates feed."
+    }
+  ]
+}

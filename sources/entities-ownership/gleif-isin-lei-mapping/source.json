@@ -1,0 +1,128 @@
+{
+  "id": "gleif-isin-lei-mapping",
+  "name": "GLEIF ISIN-to-LEI relationship file",
+  "vertical": "entities-ownership",
+  "publisher": "GLEIF / ANNA (Association of National Numbering Agencies)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files",
+  "description": "A two-column join table (LEI, ISIN) mapping roughly 9.6 million securities to the legal entity that issued them. It is the cleanest free bridge from security identifiers to the entity graph (LEI Level 1/2, SEC CIK, national registers).",
+  "data_types": [
+    "identifier mapping"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "LEI",
+    "ISIN"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2019",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zip served by mapping.gleif.org (no Range support).",
+    "endpoints": [
+      "https://mapping.gleif.org/api/v2/isin-lei/latest",
+      "https://mapping.gleif.org/api/v2/isin-lei/{uuid}/download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 34 MB zip per day, listed by a JSON endpoint."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "redistribution": "yes",
+    "notes": "Published under the same CC0 terms as LEI data."
+  },
+  "size": {
+    "records_estimate": 9574988,
+    "bytes_estimate": 325549567,
+    "tokens_estimate": 142784897,
+    "kind": "tabular",
+    "method": "Downloaded the full latest file once: 325,549,567 bytes uncompressed, 9,574,988 rows. Bytes/token measured by ./ofd test on 20,000 rows.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GLEIF mapping API (official)",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "/api/v2/isin-lei/latest returns the download link used here."
+    }
+  ],
+  "prior_art_searched": "GLEIF mapping docs and GitHub search for isin-lei clients; the official daily file is the best route.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = CSV rows, read from the first ~1.2 MB of the zip by inflating the prefix with zlib (server has no Range support). Full run downloads the 34 MB zip; keep only one snapshot per month for history."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Issuer entity record for each ISIN."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "OpenFIGI maps the same ISINs to FIGIs and tickers."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "FIRDS instrument reference data keyed on ISIN with issuer LEI."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "ISIN / LEI",
+      "note": "Fund holdings list ISIN and issuer LEI."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP vs ISIN",
+      "note": "US CUSIPs are embedded in US ISINs."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "via": "CUSIP/ISIN",
+      "note": "Bond trades by identifier."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GLEIF BIC-to-LEI mapping",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping/download-bic-to-lei-relationship-files",
+      "why": "Bank BIC to LEI join table."
+    },
+    {
+      "name": "ANNA Service Bureau ISIN databases",
+      "url": "https://www.anna-web.org/",
+      "why": "ISIN reference data; commercial, but national numbering agencies publish free lookups."
+    },
+    {
+      "name": "ESMA FIRDS full files",
+      "url": "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds_files",
+      "why": "EU instrument reference data with ISIN, issuer LEI and CFI."
+    }
+  ]
+}

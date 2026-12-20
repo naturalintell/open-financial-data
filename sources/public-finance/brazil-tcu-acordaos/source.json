@@ -1,0 +1,139 @@
+{
+  "id": "brazil-tcu-acordaos",
+  "name": "Brazil TCU (Tribunal de Contas da Uniao) jurisprudence open data: full-text acordaos 1992-present",
+  "vertical": "public-finance",
+  "publisher": "Tribunal de Contas da Uniao (TCU)",
+  "jurisdiction": "BR",
+  "homepage": "https://sites.tcu.gov.br/dados-abertos/jurisprudencia/",
+  "description": "Every decision (acordao) of Brazil's federal audit court, as full-text CSV files, one per year from 1992: summary, operative decision, report of the technical unit and the rapporteur's vote. They cover audits of federal spending, public procurement and contracts, state-owned companies and banks, privatisations and concessions, special accounts proceedings and pension and personnel grants. Also selected case law, consultation answers, summaries and bulletins. The Portuguese-language counterpart of GAO decisions and the NAO reports.",
+  "data_types": [
+    "audit court decisions",
+    "case law",
+    "audit reports",
+    "votes"
+  ],
+  "formats": [
+    "csv (pipe-delimited, quoted)"
+  ],
+  "identifiers": [
+    "acordao number and year",
+    "TCU process number (PROC)",
+    "entity (ENTIDADE)",
+    "ata number",
+    "CNPJ in text"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1992",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; static files on the TCU site. Helper throttle applies.",
+    "endpoints": [
+      "https://sites.tcu.gov.br/dados-abertos/jurisprudencia/arquivos/jurisprudencia-arquivos.csv (index)",
+      "https://sites.tcu.gov.br/dados-abertos/jurisprudencia/arquivos/acordao-completo/acordao-completo-{yyyy}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSV files listed in an index CSV; no key, no pagination. 7.7 GB in about 40 files. Multi-line quoted fields need a CSV parser (pipe delimiter)."
+  },
+  "license": {
+    "name": "TCU open data (attribution; share-alike per the Open Knowledge definition quoted on the dados abertos page)",
+    "url": "https://sites.tcu.gov.br/dados-abertos/",
+    "redistribution": "conditional",
+    "notes": "The dados abertos page does not name a formal licence: it quotes the Open Knowledge Foundation definition of open data (free use, reuse and redistribution, at most credit authorship and share under the same licence). Treat as attribution plus share-alike until TCU confirms; terms at portal.tcu.gov.br/termos-de-uso.htm. Re-check: index totals recounted at 7,734 MB of acordao-completo files (7,868 MB all bases)."
+  },
+  "size": {
+    "records_estimate": 300000,
+    "bytes_estimate": 7800000000,
+    "tokens_estimate": 1100000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Index lists the acordao-completo yearly files at 7,678 MB in total (counted from the index sizes) plus about 130 MB of other bases. Eight 3 MB samples from 1995-2025 gave 3.6 bytes per token (tokens.estimate_text on the text columns) and 3.4 from ./ofd test, so about 2.2B tokens for everything; internal repetition between ACORDAO, DECISAO and the report is small, left at 1.0. Financial share: TCU decisions are about public money, but pension grants, personnel and administrative cases are not financial. A loose keyword test (licitacao, contrato, orcamento, tributo, credito, convenio, tomada de contas, banco and similar, 2+ hits in subject and summary) gave 0.53-0.94 per year, mean 0.75, tokens-weighted; discounted to 0.5 for the looseness. tokens_estimate = 2.2B x 0.5 = 1.1B. The record count is extrapolated from bytes per record in samples (12-67 KB), so low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub search for TCU acordaos open data (only small analysis repos); the TCU publishes the bulk files itself, which is the supported route.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of yearly files (newest first, plus the oldest), first 1 MB of each. Full run: about 40 files, 7.8 GB, resumable by skipping existing files. The AI-generated overview file (acordao-completo-resumo.csv) is skipped as derived text. Parse with csv delimiter '|' and a large field_size_limit."
+  },
+  "edges": [
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "note": "US counterpart: supreme audit institution reports and decisions."
+    },
+    {
+      "to": "gao-bid-protest-decisions",
+      "type": "complements",
+      "note": "Both rule on public procurement and appropriations disputes."
+    },
+    {
+      "to": "uk-nao-reports",
+      "type": "complements",
+      "note": "UK supreme audit institution."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "reports_on",
+      "via": "contract and procurement numbers, entity CNPJ",
+      "note": "Acordaos review the federal procurements recorded here."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "reports_on",
+      "via": "federal spending, convenios, entity",
+      "note": "Audited federal spending."
+    },
+    {
+      "to": "brazil-siconfi-finbra",
+      "type": "complements",
+      "via": "state and municipal accounts",
+      "note": "Audit decisions on transfers to states and municipalities beside their accounts."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ in interested parties",
+      "note": "Parties named in decisions join to the company register."
+    },
+    {
+      "to": "brazil-tesouro-transparente-public-debt",
+      "type": "complements",
+      "note": "Debt and fiscal reports are reviewed in the annual government accounts opinions."
+    },
+    {
+      "to": "brazil-stj-integras-decisoes",
+      "type": "complements",
+      "note": "Brazilian higher-court decisions beside the audit court's decisions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TCU processos and peças (case files)",
+      "url": "https://pesquisa.apps.tcu.gov.br/",
+      "why": "Underlying case documents behind the acordaos; search-driven, not bulk."
+    },
+    {
+      "name": "TCU publicações (audit reports, PDF)",
+      "url": "https://portal.tcu.gov.br/publicacoes-institucionais/",
+      "why": "Full audit and fiscal-governance reports in PDF."
+    },
+    {
+      "name": "Tribunais de Contas dos Estados (TCE-SP, TCE-RJ, TCE-MG)",
+      "url": "https://www.tce.sp.gov.br/",
+      "why": "State audit courts hold comparable decision text for state and municipal finance."
+    }
+  ]
+}

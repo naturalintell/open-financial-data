@@ -1,0 +1,168 @@
+{
+  "id": "govinfo-crpt-committee-reports",
+  "name": "Congressional committee reports (GovInfo CRPT, 1995-present, HTML text)",
+  "vertical": "regulation",
+  "publisher": "US Government Publishing Office",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/app/collection/crpt",
+  "description": "One record is a House, Senate or conference committee report (for example H. Rept. 118-1 or S. Rept. 117-70) that accompanies a bill to the floor: the purpose, section-by-section analysis, CBO cost estimate, changes to existing law and dissenting views. For financial legislation it is the authoritative statement of legislative intent, written by the Banking, Financial Services, Agriculture and Ways and Means committees.",
+  "data_types": [
+    "committee reports",
+    "legislative history",
+    "section-by-section analysis"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "GovInfo package id (CRPT-118hrpt1)",
+    "report number",
+    "bill number",
+    "congress"
+  ],
+  "update_frequency": "continuous during sessions",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No key. Sitemaps enumerate every package; one request per report. GovInfo asks bulk users to keep request rates modest.",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/CRPT_sitemap_index.xml",
+      "https://www.govinfo.gov/sitemap/CRPT_{year}_sitemap.xml",
+      "https://www.govinfo.gov/content/pkg/{package}/html/{package}.htm",
+      "https://www.govinfo.gov/content/pkg/{package}/pdf/{package}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key, but about 19,900 individual report files and no bulk zip; missing renderings come back as an HTTP 200 error page, so content must be checked. The API route (api.govinfo.gov, key from api.data.gov) offers the same packages with MODS metadata."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "Congressional publications are not copyrighted."
+  },
+  "size": {
+    "records_estimate": 17500,
+    "bytes_estimate": 1980000000,
+    "tokens_estimate": 80000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "congress-gov-api"
+    ],
+    "method": "Counted 19,889 packages across the 32 year sitemaps (1995-2026). 60 random packages: 12% have no HTML, the other 53 averaged 113 KB, so about 17,500 reports x 113 KB = 1.98 GB; ./ofd test measured 4.91 bytes per token (the HTML is a plain-text <pre> block, so tags are few) = 403M tokens of whole-collection text. Committee reports cover every subject (defence, health, transport), so tokens_estimate is the financial share: 0.20 (US Code 20%, CFR 22%, Federal Register 15% measured in this audit; not measured on the reports themselves) = about 80M. Congress.gov carries the same committee-report text, so unique_fraction is 0.9.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo API and bulk data docs",
+      "url": "https://api.govinfo.gov/docs/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "The /collections/CRPT endpoint needs an api.data.gov key; the sitemap route was used to stay keyless."
+    },
+    {
+      "name": "usgpo/api",
+      "url": "https://github.com/usgpo/api",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official examples; package id patterns reused."
+    }
+  ],
+  "prior_art_searched": "github.com/usgpo, PyPI govinfo clients, unitedstates/congress (no committee report fetcher found)",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "19,889 packages listed, about 17,500 with HTML (about 2 GB); roughly 2 hours at the default throttle. Resumable by file. About 12 percent of packages have no HTML rendering and are skipped (the fetcher detects GovInfo's HTTP-200 error page); fetch /pdf/{package}.pdf for those. Years before 1995 are not in the collection.",
+    "sample_limit_meaning": "limit = number of reports, drawn from the three newest year sitemaps. 12 is a sensible sample."
+  },
+  "edges": [
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "bill number + congress",
+      "note": "Each report accompanies a bill whose text and status are in BILLS/BILLSTATUS."
+    },
+    {
+      "to": "govinfo-billsum-bill-summaries",
+      "type": "complements",
+      "via": "bill number + congress",
+      "note": "CRS summary of the same bill."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "bill number / committee",
+      "note": "Hearings precede the markup and report."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "via": "report number",
+      "note": "Floor debate cites the report."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "influences",
+      "via": "bill number -> public law",
+      "note": "Reports are legislative history for the enacted law."
+    },
+    {
+      "to": "us-code",
+      "type": "influences",
+      "via": "Changes in existing law section",
+      "note": "Reports list US Code sections amended."
+    },
+    {
+      "to": "cbo-publications",
+      "type": "complements",
+      "via": "bill number",
+      "note": "CBO cost estimates are reproduced inside the reports."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "bill number",
+      "note": "CRS analyses of the same measures."
+    },
+    {
+      "to": "house-docs-committee-repository",
+      "type": "complements",
+      "via": "committee / bill number",
+      "note": "Markups and witness documents from the same committees."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GovInfo CPRT committee prints",
+      "url": "https://www.govinfo.gov/app/collection/cprt",
+      "why": "Committee prints (compilations, staff studies, Dodd-Frank law-in-print) on the same sitemap scheme."
+    },
+    {
+      "name": "GovInfo SERIALSET (US Serial Set)",
+      "url": "https://www.govinfo.gov/app/collection/serialset",
+      "why": "Bound historical reports and documents back to 1789 on the same platform."
+    },
+    {
+      "name": "GovInfo CDOC congressional documents",
+      "url": "https://www.govinfo.gov/app/collection/cdoc",
+      "why": "House and Senate documents including presidential messages and treaties."
+    },
+    {
+      "name": "Congress.gov committee-report pages",
+      "url": "https://www.congress.gov/committee-reports",
+      "why": "Report to bill links and committee metadata (available through congress-gov-api)."
+    }
+  ]
+}

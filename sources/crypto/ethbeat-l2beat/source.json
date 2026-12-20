@@ -1,0 +1,162 @@
+{
+  "id": "ethbeat-l2beat",
+  "name": "ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics",
+  "publisher": "ETHBEAT / L2BEAT sp. z o.o.",
+  "jurisdiction": "PL",
+  "homepage": "https://ethbeat.org/",
+  "description": "Risk and value analytics for Ethereum layer 2s and layer 3s (about 300 projects): stage, risk rosette, total value secured by token and source, daily activity, contracts and permissions, plus reviews of bridges, privacy protocols, ZK proving systems and DeFi protocols as machine-readable markdown. L2BEAT, now renamed ETHBEAT, is the reference for what is secured on rollups and how safe it is.",
+  "data_types": [
+    "TVS time series",
+    "activity time series",
+    "risk reviews",
+    "contracts and permissions",
+    "markdown reports"
+  ],
+  "formats": [
+    "json",
+    "markdown"
+  ],
+  "identifiers": [
+    "ETHBEAT project id/slug",
+    "chain id",
+    "contract address",
+    "token id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Rate limited (HTTP 429 over the limit), no key; fetcher paces 0.4 s/request. Static /v1/crops files are not limited.",
+    "endpoints": [
+      "https://api.ethbeat.org/v1/projects",
+      "https://api.ethbeat.org/v1/project/{projectId}",
+      "https://api.ethbeat.org/v1/tvs/{projectId}?range=max",
+      "https://api.ethbeat.org/v1/activity/{projectId}?range=max",
+      "https://ethbeat.org/llms.txt",
+      "https://ethbeat.org/layer2s/projects/{slug}.md"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Documented keyless API plus markdown pages that the site publishes for machines (llms.txt); about 1,600 requests with a rate limit. The old l2beat.com/api/scaling endpoints redirect to ethbeat.org, are disallowed in robots.txt and stop on 15 Dec 2026, so they are not used."
+  },
+  "license": {
+    "name": "ETHBEAT terms of service; repository l2beat/l2beat is MIT",
+    "url": "https://ethbeat.org/terms-of-service",
+    "redistribution": "conditional",
+    "notes": "The code and project configs in github.com/l2beat/l2beat are MIT. The site's robots.txt carries 'Content-Signal: ai-train=yes, search=yes, ai-input=yes' and the terms do not forbid automated access to the documented API; they disclaim accuracy. No explicit data licence found: confirm before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 3000,
+    "bytes_estimate": 140000000,
+    "tokens_estimate": 47000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts from the index pages: 238 scaling-project, 29 privacy, 27 interop, 27 zk-catalog and 13 DeFi markdown pages (sizes measured 30-270 KB, mean about 130 KB for the large ones, about 40 MB in all). API: 298 projects; per-project TVS history 0.14-0.55 MB x about 200 active = 60 MB, activity about 20 MB, project/contracts/tokens JSON about 18 MB. Total about 140 MB; harness measured 3.01 bytes/token on the sample, 140e6 / 3.01 = 4.7e7 tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ETHBEAT API docs and OpenAPI schema",
+      "url": "https://api.ethbeat.org/docs",
+      "license": "public API, no key",
+      "used": "yes",
+      "notes": "The fetcher follows the documented endpoints and the llms.txt markdown pages."
+    },
+    {
+      "name": "l2beat/l2beat monorepo (project configs, discovery)",
+      "url": "https://github.com/l2beat/l2beat",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Holds every project config with risks and permissions as TypeScript; much larger and needs a build; left as a lead."
+    },
+    {
+      "name": "L2BEAT unofficial scrapers of l2beat.com/api/scaling",
+      "url": "https://github.com/search?q=l2beat+api+scaling",
+      "license": "various",
+      "used": "no",
+      "notes": "Target old endpoints that are robots-disallowed and being shut down."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of projects for the API files and pages per markdown section. Full run: 6 list endpoints, 5 calls per project x 298 projects, plus about 335 markdown pages; about 1,900 requests at 0.4 s, resumable. Do not call l2beat.com/api (robots-disallowed; redirected to ethbeat.org)."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "reports_on",
+      "note": "Rollups settle to Ethereum; TVS, batch posting and blob costs are read from this chain."
+    },
+    {
+      "to": "defillama-api",
+      "type": "complements",
+      "note": "Competing TVL aggregator; DefiLlama chain TVL vs ETHBEAT TVS."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "note": "Token prices behind TVS valuations."
+    },
+    {
+      "to": "snapshot-governance",
+      "type": "complements",
+      "note": "ETHBEAT governance and delegate research relate to DAO voting."
+    },
+    {
+      "to": "crypto-dao-governance-forums",
+      "type": "complements",
+      "note": "Rollup governance discussion."
+    },
+    {
+      "to": "ethereum-eips",
+      "type": "complements",
+      "note": "Blob and data availability EIPs (4844) shape rollup costs shown here."
+    },
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "reports_on",
+      "via": "chain",
+      "note": "Rollup activity for Arbitrum and Base is in the AWS bucket."
+    }
+  ],
+  "leads": [
+    {
+      "name": "l2beat/l2beat repository project configs and discovery history",
+      "url": "https://github.com/l2beat/l2beat/tree/main/packages/config",
+      "why": "Structured risk, contract and permission definitions for every project, MIT licensed, with discovery diffs over time."
+    },
+    {
+      "name": "ETHBEAT publications and research (blog, governance reviews)",
+      "url": "https://ethbeat.org/publications",
+      "why": "Long-form research text on rollup risks and governance."
+    },
+    {
+      "name": "ETHBEAT CROPS static data (/v1/crops/*.json)",
+      "url": "https://api.ethbeat.org/docs",
+      "why": "Static, unlimited files reviewing protocols for censorship resistance, open source, privacy and security."
+    },
+    {
+      "name": "Growthepie layer-2 analytics API",
+      "url": "https://docs.growthepie.xyz/api",
+      "why": "Open L2 usage, fees and economics data."
+    },
+    {
+      "name": "Dune and Flipside community dashboards",
+      "url": "https://dune.com/",
+      "why": "SQL-queryable on-chain datasets; need a free account."
+    }
+  ],
+  "vertical": "crypto"
+}

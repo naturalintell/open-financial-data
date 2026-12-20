@@ -1,0 +1,182 @@
+{
+  "id": "ec-have-your-say",
+  "name": "European Commission 'Have your say': initiatives, public consultations and stakeholder feedback (finance topics)",
+  "vertical": "regulation",
+  "publisher": "European Commission (Secretariat-General, Better Regulation portal)",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/info/law/better-regulation/have-your-say",
+  "description": "Every Commission initiative (roadmap, call for evidence, public consultation, draft delegated and implementing act) with the respondent feedback it received: one record per submission with organisation, EU Transparency Register number, country, respondent type, free text and attached position papers. The finance topics (FINANCE, ECFIN, TAX, COMP, CONSUM) hold the consultations behind EU capital markets, banking, insurance, payments and taxation law, so this is the primary record of what industry and civil society told the Commission before a Directive or Regulation was proposed.",
+  "data_types": [
+    "consultation feedback",
+    "position papers",
+    "initiative metadata"
+  ],
+  "formats": [
+    "JSON",
+    "PDF",
+    "DOCX"
+  ],
+  "identifiers": [
+    "initiative id",
+    "publication id",
+    "EU Transparency Register number (trNumber)",
+    "Ares reference",
+    "CELEX (via legal act)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher uses the shared host throttle. The language parameter of /api/allFeedback must be upper case (EN); lower case redirects to a block page.",
+    "endpoints": [
+      "https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?topic=FINANCE&size=100&page=0&language=en",
+      "https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/{initiativeId}",
+      "https://ec.europa.eu/info/law/better-regulation/api/allFeedback?publicationId={id}&keywords=&language=EN&page=0&size=100&sort=dateFeedback,DESC",
+      "https://ec.europa.eu/info/law/better-regulation/api/download/{documentId}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API, but undocumented (reverse-engineered from the portal's Angular bundle), picky about parameters, and about 45k attachments to download. Some open-consultation publications return 400 for feedback and are skipped."
+  },
+  "license": {
+    "name": "Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "Read in a later check: EU-owned content is licensed CC BY 4.0 (credit given, changes indicated). Respondent submissions are third-party content, so reuse of the letters and PDFs may need rightholder permission. Feedback marked ANONYMOUS or WITHINFO can carry respondent names; individual citizen names are personal data, so treat first and surname fields as sensitive when redistributing."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 60000000000,
+    "tokens_estimate": 170000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "ec-have-your-say-feedback"
+    ],
+    "method": "Measured on the finance-topic initiatives: FINANCE 80.8k feedback rows, ECFIN 21.7k, TAX 35k, COMP 8.7k (CONSUM excluded from the estimate: one campaign holds about 360k form letters). Sample: 174 rows = 140 KB JSON at 3.09 bytes/token, about 260 tokens a row = 38M tokens. About 25 percent of rows carry a PDF; 12 sampled PDFs averaged 12.5 KB of extracted text (pdftotext), so about 37k PDFs x 3.5k tokens = 130M. Overlap: ec-have-your-say-feedback (mirror-eu) already catalogues the same portal's feedback rows for all topics, so the ~38M tokens of row text here are duplicate; the ~130M tokens of attachment PDFs are not fetched by that source, hence unique_fraction 0.75 (not 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "No maintained public scraper found",
+      "url": "https://github.com/search?q=brpapi+better-regulation&type=code",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Endpoints were read from the portal's own JavaScript bundle (main-*.js, ApiService)."
+    }
+  ],
+  "prior_art_searched": "GitHub code search for brpapi/better-regulation, europa.eu developer pages (no public API documentation exists), the portal's Angular bundle.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "Sample (limit=4): 4 initiatives that have feedback, 40 feedback rows and 4 attachments per publication. Iterates topics FINANCE, ECFIN, TAX, CONSUM, COMP; about 560 initiatives have published feedback. Full run is roughly 2,000 JSON requests plus about 45k attachment downloads (tens of GB of PDFs). Resumable: feedback files and attachments are skipped when present. Officer contact fields are dropped from initiative JSON. The CONSUM topic includes mass-campaign publications (hundreds of thousands of identical form-letter rows): restrict to FINANCE/ECFIN/TAX/COMP if size matters."
+  },
+  "edges": [
+    {
+      "to": "eu-transparency-register",
+      "type": "joins_on",
+      "via": "trNumber = EU Transparency Register identification number",
+      "note": "Each feedback row names the responding organisation by its register number, linking comments to the lobby register."
+    },
+    {
+      "to": "eur-lex",
+      "type": "influences",
+      "via": "initiative reference / CELEX of the resulting act",
+      "note": "Consultations precede the Commission proposals that become the Directives and Regulations in EUR-Lex."
+    },
+    {
+      "to": "esma-consultation-responses",
+      "type": "complements",
+      "via": "same legislative dossiers",
+      "note": "ESMA consults on the technical standards the Commission consultation set up."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "US lobbying filings by the same trade associations and banks."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "organisation name (fuzzy) to LEI",
+      "note": "Corporate respondents can be matched to legal entities."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "respondent organisation",
+      "note": "Fund managers and trading venues that respond are listed in the ESMA registers."
+    },
+    {
+      "to": "bcbs-consultation-comments",
+      "type": "complements",
+      "via": "topic",
+      "note": "Banks respond to both EU and Basel proposals with the same arguments."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "complements",
+      "via": "legislative proposal",
+      "note": "ECB opinions on the same Commission proposals."
+    },
+    {
+      "to": "ec-have-your-say-feedback",
+      "type": "complements",
+      "via": "initiative id / publication id / feedback id",
+      "note": "Same portal and API: that source holds feedback rows for all topics without attachments; this one adds the finance-topic attachments."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "influences",
+      "via": "initiative reference / Ares number",
+      "note": "Consultation feedback precedes the Commission proposal and impact assessment."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "influences",
+      "via": "procedure reference",
+      "note": "Initiatives lead to proposals that open Parliament procedures."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "topic and respondent organisation",
+      "note": "US equivalent: public comments on proposed rules."
+    },
+    {
+      "to": "eu-financial-transparency-system",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "EU funding recipients overlap with consultation respondents."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "topic and respondent organisation",
+      "note": "US securities rule comment letters."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Commission Have your say in other topics (ENV, DIGITAL, JUST)",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say",
+      "why": "Same API, other topics; ESG and digital rules also matter to finance."
+    },
+    {
+      "name": "Commission consultation factual summary reports",
+      "url": "https://commission.europa.eu/law/law-making-process/planning-and-proposing-law/public-consultations_en",
+      "why": "Analysis of the responses per consultation."
+    }
+  ]
+}

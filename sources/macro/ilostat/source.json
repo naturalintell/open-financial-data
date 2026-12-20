@@ -1,0 +1,174 @@
+{
+  "id": "ilostat",
+  "name": "ILOSTAT (International Labour Organization statistics, bulk indicator tables)",
+  "vertical": "macro",
+  "publisher": "International Labour Organization",
+  "jurisdiction": "Global",
+  "homepage": "https://ilostat.ilo.org/data/",
+  "description": "ILOSTAT holds about 1,970 indicator tables with 435 million observations on employment, unemployment, wages and earnings, labour income share, working time, informality, labour cost, strikes, social protection, ILO modelled estimates and projections, for roughly 190 economies. One record is one observation of one indicator keyed by country, source, sex, classification and period. It is the most complete public source of labour-market data and wage series for macro and equity research.",
+  "data_types": [
+    "time series",
+    "labour statistics",
+    "wages",
+    "household survey aggregates"
+  ],
+  "formats": [
+    "csv",
+    "csv.gz"
+  ],
+  "identifiers": [
+    "ISO 3166 alpha-3 ref_area",
+    "ILO indicator id",
+    "ISIC rev.4/ISCO-08 classification codes",
+    "survey source id"
+  ],
+  "update_frequency": "continuous; ILO modelled estimates updated twice a year",
+  "coverage": {
+    "start": "1938 (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. The rplumber.ilo.org service has no stated limit; the shared client spaces requests at 0.2 s. The main ilostat.ilo.org pages return 403 to scripts, but the data API is open.",
+    "endpoints": [
+      "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv",
+      "https://rplumber.ilo.org/data/indicator/?id={indicator_id}&format=.csv.gz",
+      "https://rplumber.ilo.org/metadata/toc/ref_area/?lang=en&format=.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, one request per indicator (1,971 requests). Difficulty 2 because the biggest indicators have 4-5 million rows each (served as large single responses), codes need the separate dictionary downloads to decode, and ILO's documented bulk page is behind a bot wall."
+  },
+  "license": {
+    "name": "CC BY 4.0 (ILO data and metadata)",
+    "url": "https://www.ilo.org/rights-and-permissions",
+    "redistribution": "yes",
+    "notes": "ILO Rights and permissions page: databases and datasets with their referential metadata are CC BY 4.0 as of 3 May 2023 (excluding restricted microdata; older publications are not automatically covered). ILOSTAT asks for its standard citation. ilostat.ilo.org terms page is behind a bot wall (403)."
+  },
+  "size": {
+    "records_estimate": 435488037,
+    "bytes_estimate": 31000000000,
+    "tokens_estimate": 14100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "un-data",
+      "dbnomics"
+    ],
+    "method": "Table of contents sums n.records.all over 1,971 indicators = 435,488,037 rows. Measured 71 bytes/row on EMP_2EMP_SEX_AGE_NB_A (94,168 rows, 6.7 MB) => about 31 GB; divided by 2.2 bytes/token measured on that sample (short codes and numbers).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Rilostat (ILO R package)",
+      "url": "https://github.com/ilostat/Rilostat",
+      "license": "GitHub shows NOASSERTION",
+      "used": "consulted",
+      "notes": "Official R client; confirmed the rplumber.ilo.org endpoints and toc structure; not copied."
+    },
+    {
+      "name": "ILOSTAT bulk download facility (official)",
+      "url": "https://ilostat.ilo.org/data/bulk/",
+      "license": "ILO CC BY 4.0",
+      "used": "consulted",
+      "notes": "Documented bulk CSV.gz per indicator at ilo.org/ilostat-files; the bulk page returned 403 to scripts, so the equivalent data API is used."
+    },
+    {
+      "name": "ILOSTAT SDMX web service",
+      "url": "https://sdmx.ilo.org/",
+      "license": "ILO",
+      "used": "consulted",
+      "notes": "Alternative SDMX access, not tested."
+    }
+  ],
+  "prior_art_searched": "ILOSTAT site and GitHub (ilostat/Rilostat); no maintained stdlib scraper needed",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts indicators (1,000-300,000 records, headline labour tables first). Full run: 1,971 gzip CSV files, ~31 GB uncompressed (~4 GB gzipped), resumable. Dictionary (code list) downloads are leads."
+  },
+  "edges": [
+    {
+      "to": "un-data",
+      "type": "complements",
+      "note": "SDG labour indicators come from ILO.",
+      "via": "ISO3, indicator"
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "WDI republishes ILO modelled estimates.",
+      "via": "ISO3, year"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD labour flows for members.",
+      "via": "ISO3"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "Wages and unemployment vs IMF macro data.",
+      "via": "ISO3"
+    },
+    {
+      "to": "dol-h1b-lca-disclosure",
+      "type": "complements",
+      "note": "Wage microdata for US visa workers vs national wage statistics.",
+      "via": "country"
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "note": "US employment and wages by industry.",
+      "via": "US"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the ILO provider.",
+      "via": "indicator code"
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "FRED labour market series.",
+      "via": "US"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ILOSTAT dictionaries (classification and code lists)",
+      "url": "https://rplumber.ilo.org/metadata/dic/?var=sex&lang=en&format=.csv",
+      "why": "Needed to decode the coded rows; same API."
+    },
+    {
+      "name": "ILO publications and working papers (ilo.org)",
+      "url": "https://www.ilo.org/publications",
+      "why": "Open-access text on labour markets, wages and social protection."
+    },
+    {
+      "name": "ILO NORMLEX labour standards database",
+      "url": "https://normlex.ilo.org",
+      "why": "Ratifications and supervisory comments; joins to regulation sources."
+    },
+    {
+      "name": "ILOSTAT SDMX web service",
+      "url": "https://sdmx.ilo.org/rest",
+      "why": "Alternative access with SDMX dataflows."
+    },
+    {
+      "name": "ILO Social Protection data (WSPR)",
+      "url": "https://www.social-protection.org/gimi/WSPDB.action",
+      "why": "Social security expenditure and coverage."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "sec-xbrl-company-facts",
+  "name": "EDGAR XBRL company facts and frames",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "description": "companyfacts.zip contains, per filer, every XBRL fact ever filed in 10-K/10-Q/8-K/20-F/40-F and others (us-gaap, dei, ifrs-full and custom tags, with units, period, fiscal year, form, accession, filed date). The same facts are served cross-sectionally by the frames API. It is the machine-readable core of US public company financials.",
+  "data_types": [
+    "financials",
+    "structured",
+    "xbrl"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "XBRL tag",
+    "fiscal year/period"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: max 10 requests/second per client, declared User-Agent with contact email required; excess traffic is blocked temporarily",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+      "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik10}.json",
+      "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik10}/{taxonomy}/{tag}.json",
+      "https://data.sec.gov/api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One zip (about 1.3-1.5 GB), plus keyless JSON APIs. The frames API is a re-slice of the same facts, so the zip alone is enough."
+  },
+  "license": {
+    "name": "SEC website reuse policy (public information, cite SEC as source)",
+    "url": "https://www.sec.gov/about/privacy-information",
+    "redistribution": "yes",
+    "notes": "SEC's site policy (Website Dissemination) says information on sec.gov is public and may be copied or redistributed without SEC permission; the SEC asks that it be cited as the source. It does not use the words 'public domain' or 'copyright'. SEC marks and logos may not be reused. Filers' exhibits can contain third-party copyrighted text."
+  },
+  "size": {
+    "records_estimate": 600000000,
+    "bytes_estimate": 16000000000,
+    "tokens_estimate": 4700000000,
+    "kind": "tabular",
+    "method": "PRELIMINARY: about 18k filers with XBRL and 6-10k facts each; zip about 1.3-1.5 GB, JSON compresses about 10-12x so about 16 GB raw; /3.4 bytes per token. Not measured. Frames API content duplicates the zip and is not added.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "sec-financial-statement-and-notes"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=<your own email address> (SEC asks automated clients to identify an address it can reach; use your own, not a shared one).",
+      "Run ./ofd test sec-xbrl-company-facts. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it."
+    },
+    {
+      "name": "secfsdstools",
+      "url": "https://github.com/HansjoergW/sec-fincancial-statement-data-set",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python tooling to download, index and query the DERA Financial Statement data sets; confirms URL patterns and table layouts."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 5,
+    "sample_limit_meaning": "N = zip members extracted (cut at 2 MB each) plus one frames API response; sample value 5.",
+    "full_fetch_notes": "Full run downloads the zip once. Facts are restated across filings: each fact repeats for every filing that reports it."
+  },
+  "edges": [
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "complements",
+      "note": "Same XBRL data as quarterly flat tables with presentation context."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-financial-statement-and-notes",
+      "type": "complements",
+      "note": "Notes data adds footnote text the facts API lacks."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Aggregates of company facts are comparable with macro series."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "note": "Extracted from EX-101 exhibits of filings."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "European equivalent of XBRL filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC XBRL US GAAP taxonomy and DEI",
+      "url": "https://www.sec.gov/data-research/standard-taxonomies",
+      "why": "Definitions of every tag; needed to interpret facts."
+    },
+    {
+      "name": "SEC EDGAR XBRL RSS feeds",
+      "url": "https://www.sec.gov/Archives/edgar/xbrlrss.all.xml",
+      "why": "Monthly XBRL RSS archives list every XBRL filing, useful for incremental updates."
+    },
+    {
+      "name": "XBRL US Financial Report API (registration)",
+      "url": "https://xbrl.us/home/use/xbrl-api/",
+      "why": "Normalised XBRL; needs registration, so a lead only."
+    }
+  ],
+  "prior_art_searched": "GitHub (dgunning/edgartools, sec-edgar, datamule, sec-edgar-downloader, EDGAR-CRAWLER), PyPI, SEC developer pages (sec.gov/search-filings/edgar-application-programming-interfaces), Hugging Face datasets"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "gie-agsi-alsi",
+  "name": "GIE AGSI+ and ALSI: European gas storage and LNG terminal transparency",
+  "vertical": "derivatives-commodities",
+  "publisher": "Gas Infrastructure Europe (GIE)",
+  "jurisdiction": "EU",
+  "homepage": "https://agsi.gie.eu/",
+  "description": "Daily gas storage inventories, injections, withdrawals, working gas volume and fullness per country, company and facility (AGSI+), and daily LNG send-out, inventory and capacity per terminal (ALSI), for the EU and neighbours since 2011. One record is a day for one entity.",
+  "data_types": [
+    "gas storage",
+    "LNG",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "country",
+    "EIC code",
+    "facility",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2011",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Documented per-minute limit; fetcher throttles",
+    "endpoints": [
+      "https://agsi.gie.eu/api?country=&from=&till=&size=300&page=",
+      "https://alsi.gie.eu/api?country=&from=&till=&size=300&page="
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key needed (verified: the API returns Invalid or missing API key); paged JSON."
+  },
+  "license": {
+    "name": "GIE AGSI/ALSI data usage rules (free reuse, GIE credit mandatory)",
+    "url": "https://agsi.gie.eu/data-usage",
+    "redistribution": "conditional",
+    "notes": "The API login page says all data on AGSI and ALSI may be used or repackaged in any way provided GIE, AGSI or ALSI is clearly named as the source; without credit GIE may disable the API key. Only the subset of data shown on the platforms (not full REMIT data) is served. Read 2026-12."
+  },
+  "size": {
+    "records_estimate": 1600000,
+    "bytes_estimate": 530000000,
+    "tokens_estimate": 150000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "entsog-transparency"
+    ],
+    "method": "Assumed, not measured (no key could be used): AGSI about 26 country rows plus roughly 240 company and facility rows per day, ALSI about 80 terminal, company and country rows per day, over about 5,000 and 3,700 days gives about 1.6M daily rows at about 330 bytes of JSON (13 fields) = 530 MB; 3.5 bytes/token assumed. Unique fraction 0.7 (overlaps_with lists entsog-transparency, which also carries storage-related gas data) because the EU and NE aggregate queries repeat country-level series. A later check reduced the earlier 235M-token guess.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "GIE_API_KEY"
+    ],
+    "steps": [
+      "Open https://agsi.gie.eu/account (the 'API Login' page). Registration is free and one account covers both AGSI and ALSI.",
+      "Fill in the registration form on that page (name, email, organisation; the mailing-list box is optional) and submit it, then confirm the email GIE sends.",
+      "Log in on the same page. The personal API key is shown after login (the API documentation is also only visible after login).",
+      "Add the line GIE_API_KEY=<your key> to .env in the repo root (the fetcher sends it as the x-key header).",
+      "Run ./ofd test gie-agsi-alsi; it should write about 3 JSON files under .samples/gie-agsi-alsi/agsi/."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "gie-py",
+      "url": "https://github.com/fboerman/gie-py",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for AGSI and ALSI; shows the x-key header and paging."
+    },
+    {
+      "name": "gie (R)",
+      "url": "https://github.com/cran/gie",
+      "license": "MIT",
+      "used": "no",
+      "notes": "R wrapper."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, CRAN.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Untested without a key (the unauthenticated API answers 'Invalid or missing API key'); written against the documented API and the gie-py client. limit=N is the first N countries, last 30 days, storage only. Full run: 26 countries x 16 yearly chunks x 2 systems (about 830 requests, plus paging at size=300), resumable per yearly file. No keyless route exists: the API gate is the registration."
+  },
+  "edges": [
+    {
+      "to": "entsog-transparency",
+      "type": "complements",
+      "note": "Gas flows and storage nominations versus inventories.",
+      "via": "country / EIC"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "US natural gas storage and prices."
+    },
+    {
+      "to": "jodi-oil-gas",
+      "type": "complements",
+      "note": "Gas stocks and trade.",
+      "via": "country"
+    },
+    {
+      "to": "energy-charts-api",
+      "type": "complements",
+      "note": "Gas-fired power generation and prices.",
+      "via": "country"
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "TTF and Henry Hub monthly prices."
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "Gas-to-coal switching affects emissions."
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "via": "country / bidding zone",
+      "note": "Gas storage levels against gas-fired generation and power prices."
+    },
+    {
+      "to": "ember-electricity-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Gas burn for power against storage drawdown."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ENTSOG Gas Storage dashboards",
+      "url": "https://transparency.entsog.eu/",
+      "why": "Storage nominations."
+    }
+  ]
+}

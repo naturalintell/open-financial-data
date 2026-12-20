@@ -1,0 +1,158 @@
+{
+  "id": "za-open-gazettes-archive",
+  "name": "Open Gazettes South Africa: national and provincial Government Gazette archive (42,254 issues, 1958-2021, PDF)",
+  "vertical": "regulation",
+  "publisher": "OpenUp (Code4SA) with Government Printing Works authorisation",
+  "jurisdiction": "ZA",
+  "homepage": "https://archive.opengazettes.org.za/",
+  "description": "One record is one issue of the South African Government Gazette, a provincial gazette (Gauteng, KwaZulu-Natal, Eastern Cape, Western Cape and others, plus the former Transvaal) or a Tender Bulletin. Contents include regulations, tax and customs notices, estate, liquidation and insolvency notices, company and trust notices, and public tenders. A JSON-lines index with page counts and a static file tree make it a true bulk source.",
+  "data_types": [
+    "gazette issues",
+    "legal notices",
+    "tenders",
+    "insolvency notices"
+  ],
+  "formats": [
+    "pdf",
+    "jsonl (index)"
+  ],
+  "identifiers": [
+    "gazette volume and issue number",
+    "jurisdiction code (ZA, ZA-GT...)",
+    "publication date"
+  ],
+  "update_frequency": "frozen at 2021 (successor Gazettes.Africa has closed; newer issues only at gpwonline.co.za)",
+  "coverage": {
+    "start": "1958",
+    "end": "2021"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented; CDN-fronted static files",
+    "endpoints": [
+      "https://archive.opengazettes.org.za/index/gazette-index-latest.jsonlines",
+      "https://archive.opengazettes.org.za/archive/{jurisdiction}/{year}/{unique_id}-dated-{date}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "One 30 MB index plus 42,254 static PDFs (about 1.98 million pages, about 4.5 GB). The harness only saves the PDFs: text needs pdftotext (PDF parsing is rubric level 3), scans before about 1990 carry an OCR layer of uneven quality and at least one sampled PDF (ZA-NL 2006) had no text layer at all."
+  },
+  "license": {
+    "name": "Government Printing Works re-share authorisation No. 11733 (23 March 2016); site terms not retrievable",
+    "url": "https://archive.opengazettes.org.za/",
+    "redistribution": "conditional",
+    "notes": "The site says gazettes from the Government Printing Works are re-shared under Government Printers Authorization No. 11733 dated 23 March 2016 (PDF linked from the home page). The site's terms-of-use page returned 404 when checked, so reuse conditions for model training are unconfirmed; code is open source."
+  },
+  "size": {
+    "records_estimate": 42254,
+    "bytes_estimate": 4500000000,
+    "tokens_estimate": 54000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count and page numbers from the full index: 42,254 issues, 1,984,299 pages. An earlier pass ran pdftotext on 42 random PDFs over six eras: 5,023 / 5,183 / 3,239 / 1,635 / 2,362 / 1,373 characters per page for 1958-89 / 1990-2000 / 2001-07 / 2008-12 / 2013-17 / 2018-21, giving 4.5 billion characters, 1.08B tokens at 4.2 characters per token for the whole archive (low confidence, heavy-tailed, OCR layers, some PDFs without text). Note: test.json sample_tokens (948k) is meaningless here because the harness counted the 30 MB index file, not PDF text. Financial share re-measured later on the 8 sample PDFs with a strict list (Reserve Bank, FAIS/financial sector, tax, customs, companies act, liquidation, sequestration, exchange control, estates): 2,000-character chunks with at least 3 terms were 3.7% (1.9% at 5). The earlier 10% came from a looser keyword list including 'tender'. A later check used 5%: 1.08B x 5% = 54M recorded; whole-corpus 1.08B. Not counted toward the headline anyway (difficulty 3).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OpenUpSA/opengazettes",
+      "url": "https://github.com/OpenUpSA/opengazettes",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "README documents the jsonlines index endpoint; the fetcher reads it directly."
+    },
+    {
+      "name": "Laws.Africa Gazettes.Africa",
+      "url": "https://gazettes.africa/",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Successor site now shows Gazettes.Africa has closed."
+    }
+  ],
+  "prior_art_searched": "GitHub (OpenUpSA/Code4SA opengazettes), gazettes.africa, laws.africa announcements.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit=N downloads the full 30 MB index and N PDFs of at most 60 pages evenly spread over time (sample is about 50 MB, mostly the index). Full run is 42,254 PDFs, about 4 GB plus the index in raw PDF form; run pdftotext afterwards. Newer issues (2022 on) are on gpwonline.co.za, not here. Run pdftotext afterwards; PDFs without a text layer need OCR (not covered)."
+  },
+  "edges": [
+    {
+      "to": "south-africa-jse-sens",
+      "type": "complements",
+      "via": "company name",
+      "note": "Company, liquidation and trust notices complement listed-issuer announcements."
+    },
+    {
+      "to": "south-africa-sarb-web-api",
+      "type": "complements",
+      "via": "Reserve Bank regulations and exchange-control notices",
+      "note": "Currency and banking notices appear in the Government Gazette."
+    },
+    {
+      "to": "za-fais-ombud-determinations",
+      "type": "complements",
+      "via": "FSCA/FAIS notices",
+      "note": "Licensing and regulatory notices under the FAIS Act are gazetted."
+    },
+    {
+      "to": "za-pmg-committee-meetings",
+      "type": "complements",
+      "via": "Act and bill title",
+      "note": "Bills discussed in committee are promulgated here."
+    },
+    {
+      "to": "australia-austender",
+      "type": "complements",
+      "via": "tender notices",
+      "note": "Foreign counterpart of public procurement notices."
+    },
+    {
+      "to": "canada-gazette-regulations",
+      "type": "complements",
+      "via": "gazette regulations",
+      "note": "Same document type in another Commonwealth jurisdiction."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "insolvency and company notices",
+      "note": "Commonwealth gazette notices of liquidation and estates."
+    },
+    {
+      "to": "thailand-royal-gazette-ratchakitcha",
+      "type": "complements",
+      "via": "gazette notices",
+      "note": "Same document type (government gazette) in another jurisdiction."
+    },
+    {
+      "to": "spain-boe-daily-gazette",
+      "type": "complements",
+      "via": "gazette notices",
+      "note": "Same document type in another jurisdiction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GPW online gazettes 2022-present",
+      "url": "https://www.gpwonline.co.za/",
+      "why": "Current South African Government Gazette; terms need checking."
+    },
+    {
+      "name": "Kenya Law Kenya Gazette",
+      "url": "https://new.kenyalaw.org/gazettes/",
+      "why": "Kenya Gazette in HTML and PDF with notices on companies, insolvency and tenders."
+    },
+    {
+      "name": "Gazettes.Africa archive",
+      "url": "https://gazettes.africa/",
+      "why": "Closed; pan-African gazette collection formerly by Laws.Africa."
+    }
+  ]
+}

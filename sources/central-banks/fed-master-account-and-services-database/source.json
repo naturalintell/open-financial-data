@@ -1,0 +1,143 @@
+{
+  "id": "fed-master-account-and-services-database",
+  "name": "Federal Reserve Master Account and Services Database (existing access and access requests)",
+  "vertical": "central-banks",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/paymentsystems/master-account-and-services-database-about.htm",
+  "description": "Quarterly disclosure of which institutions hold Federal Reserve Bank master accounts and payment services, and of every pending, approved, rejected or withdrawn request for access with its access tier (Tier 1 federally insured, Tier 2, Tier 3 uninsured novel charters). Each record is an institution with its location, Reserve Bank district, insurance regime and dates. It is the best public map of which fintech, crypto and special-purpose banks can reach Fedwire, FedACH and FedNow directly.",
+  "data_types": [
+    "register",
+    "payment system access",
+    "fintech charters"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "institution name",
+    "state, city",
+    "Reserve Bank district"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2023",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None",
+    "endpoints": [
+      "https://www.federalreserve.gov/paymentsystems/account-and-access-disclosure/holder-data.json",
+      "https://www.federalreserve.gov/paymentsystems/account-and-access-disclosure/requestor-data.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two static JSON files (found via /config/app-config.json used by the page's Angular app)."
+  },
+  "license": {
+    "name": "US federal government work (Federal Reserve Board website policies)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are generally public information; no restriction found for reuse."
+  },
+  "size": {
+    "records_estimate": 8568,
+    "bytes_estimate": 2000000,
+    "tokens_estimate": 600000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full fetch returned 8,568 records (holder-data.json 1.93 MB, requestor-data.json 59 kB). About 2.0 MB divided by about 3.3 bytes/token for short JSON records = 0.6M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve master account disclosure page",
+      "url": "https://www.federalreserve.gov/paymentsystems/master-account-and-services-database-about.htm",
+      "license": "US government",
+      "used": "yes",
+      "notes": "The page loads holder-data.json and requestor-data.json through /config/app-config.json."
+    }
+  ],
+  "prior_art_searched": "federalreserve.gov payment systems pages and the Angular app configuration; GitHub search found no scrapers.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit=N keeps the first N records per file. Full run is two requests."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "institution name, city, state",
+      "note": "Holders that are FDIC-insured banks."
+    },
+    {
+      "to": "ncua-call-reports",
+      "type": "joins_on",
+      "via": "institution name, city, state",
+      "note": "Credit-union holders (NCUA-insured)."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "institution name",
+      "note": "RSSD attributes for holders and requestors."
+    },
+    {
+      "to": "fed-orders-bank-applications",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Fed approvals of the bank charters and applications behind requestors."
+    },
+    {
+      "to": "fed-reg-ii-debit-interchange",
+      "type": "complements",
+      "via": "payment system access",
+      "note": "Reg II issuer data for the banks with access."
+    },
+    {
+      "to": "fed-payments-study-data",
+      "type": "complements",
+      "via": "Fedwire, FedACH",
+      "note": "US payment volumes carried by account holders."
+    },
+    {
+      "to": "fincen-msb-registrants",
+      "type": "complements",
+      "via": "fintechs seeking charters",
+      "note": "Non-bank money transmitters versus institutions seeking direct Fed access."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "Account and Services Guidelines (87 FR 51099)",
+      "note": "The Board's Guidelines for Evaluating Account and Services Requests set the tiers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OCC special purpose national bank charters and fintech decisions",
+      "url": "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-actions/index-interpretations-and-actions.html",
+      "why": "Charter approvals that precede Fed access requests."
+    },
+    {
+      "name": "Federal Reserve FMU supervision and designated FMUs",
+      "url": "https://www.federalreserve.gov/paymentsystems/designated_fmu_about.htm",
+      "why": "Fed rules and supervision of designated financial market utilities."
+    },
+    {
+      "name": "FedNow participants list",
+      "url": "https://www.frbservices.org/financial-services/fednow/organizations",
+      "why": "Institutions live on the FedNow instant-payment service; page is JavaScript-rendered."
+    }
+  ]
+}

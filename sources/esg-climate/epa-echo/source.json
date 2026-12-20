@@ -1,0 +1,181 @@
+{
+  "id": "epa-echo",
+  "name": "EPA ECHO national downloads (facility compliance, enforcement cases, permits, inspections, penalties)",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency, Office of Enforcement and Compliance Assurance",
+  "jurisdiction": "US",
+  "homepage": "https://echo.epa.gov/tools/data-downloads",
+  "description": "Enforcement and Compliance History Online bulk tables: the ECHO_EXPORTER facility summary (about 1.5 million regulated facilities with 5-year violation, inspection, penalty and flag columns), federal civil enforcement cases with penalties and defendants, plus program tables for Clean Water Act permits and violations (ICIS-NPDES), RCRA hazardous waste, Clean Air Act (ICIS-Air, AFS), Safe Drinking Water and combined reported emissions. Core evidence for environmental liability, fines and enforcement risk by company site.",
+  "data_types": [
+    "enforcement cases",
+    "inspections",
+    "violations",
+    "penalties",
+    "permits",
+    "facility registry"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "FRS registry id",
+    "NPDES id",
+    "RCRA handler id",
+    "PWSID",
+    "ICIS-Air program id",
+    "case number",
+    "EPA region",
+    "parent via DUNS (some tables)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1970s (program dependent; cases from 1990)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zip files.",
+    "endpoints": [
+      "https://echo.epa.gov/files/echodownloads/{echo_exporter,case_downloads,npdes_downloads,rcra_downloads,ICIS-AIR_downloads,afs_downloads,SDWA_latest_downloads,POLL_RPT_COMBINED_EMISSIONS,pipeline_caa_downloads,pipeline_rcra_downloads,biosolids_annual_report}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eleven static zip files, no key, Range supported. Output is 13.8 GB uncompressed. FRS crosswalk, DMRs, limits and demographics are separate sources."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/web-policies-and-notices",
+    "redistribution": "yes",
+    "notes": "EPA publishes these data without restriction; facility and company names are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 13814000000,
+    "tokens_estimate": 5375000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "epa-tri",
+      "epa-ghgrp"
+    ],
+    "method": "Central directories of the 11 zips read by HTTP Range: uncompressed members sum to 13.81 GB (exporter 2.17, case 0.40, npdes 2.29, rcra 0.63, ICIS-Air 0.84, AFS 0.80, SDWA 5.16, combined emissions 1.16, others 0.4). / 2.57 bytes per token measured by ./ofd test. Records are a rough 60M (about 230 B per row). 10% unique haircut because POLL_RPT_COMBINED_EMISSIONS re-publishes TRI/GHGRP/NEI.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA ECHO data downloads (official)",
+      "url": "https://echo.epa.gov/tools/data-downloads",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Zip names and the data dictionaries come from this page; ECHO's own download list is what the fetcher mirrors."
+    },
+    {
+      "name": "edgi-govdata-archiving/ECHO-Pipeline",
+      "url": "https://github.com/edgi-govdata-archiving/ECHO-Pipeline",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "EDGI's archiver scans the same downloads page and mirrors the zips; confirms the file list and the schema JSON approach."
+    },
+    {
+      "name": "edgi-govdata-archiving/ECHO_modules",
+      "url": "https://github.com/edgi-govdata-archiving/echo_modules",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Analysis package over a Postgres copy of the same tables."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for ECHO downloaders and mirrors; EPA ECHO downloads page.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = data rows per CSV member, first 3 members of each zip, read with Range requests (zips are not downloaded). Full run downloads 11 zips (about 2.0 GB compressed total (central-directory re-check: 13.81 GB uncompressed, 2.02 GB zipped)) as-is, resumable. Skipped on purpose and catalogued elsewhere: npdes_dmrs_*, npdes_limits (epa-echo-npdes-dmr), frs_downloads (epa-frs), npdes_eff_downloads (16.8 GB, derived from DMRs), echo_demographics, spatial layers."
+  },
+  "edges": [
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "REGISTRY_ID is the FRS id shared with every EPA program table.",
+      "via": "REGISTRY_ID"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "ECHO adds inspections and enforcement for TRI reporters.",
+      "via": "REGISTRY_ID / TRI id"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "ECHO_EXPORTER flags GHGRP reporters.",
+      "via": "REGISTRY_ID"
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "note": "DOJ environmental settlements correspond to CASE_ENFORCEMENTS rows (DOJ docket numbers).",
+      "via": "DOJ docket number"
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "note": "Civil judicial cases in ECHO have federal court dockets.",
+      "via": "docket / case name"
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Federal facilities and contractors in both datasets.",
+      "via": "facility / recipient name"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "note": "Environmental penalties above thresholds are disclosed in SEC filings (Reg S-K Item 103).",
+      "via": "company name"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "40 CFR enforcement and permit programs (Parts 122, 260-270, 70, 141)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EPA AQS AirData (monitor-level air quality, hourly files per pollutant-year)",
+      "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+      "why": "Keyless zips (hourly_88101_2024.zip is 66 MB); possibly hundreds of GB for all years but generic monitor telemetry, so likely 'marginal' value."
+    },
+    {
+      "name": "ECHO npdes_eff_downloads (effluent violations by monitoring period)",
+      "url": "https://echo.epa.gov/files/echodownloads/npdes_eff_downloads.zip",
+      "why": "16.8 GB uncompressed, derived from DMRs."
+    },
+    {
+      "name": "ECHO echo_demographics (census demographics around facilities)",
+      "url": "https://echo.epa.gov/files/echodownloads/echo_demographics.zip",
+      "why": "EJScreen-style context for environmental justice joins."
+    },
+    {
+      "name": "EPA SEMS Superfund site data",
+      "url": "https://www.epa.gov/superfund/search-superfund-sites-where-you-live",
+      "why": "Liable-party and cleanup-cost records per company."
+    },
+    {
+      "name": "EPA CAMPD power plant hourly emissions bulk files",
+      "url": "https://campd.epa.gov/data/bulk-data-files",
+      "why": "Hourly emissions by unit; bulk API wants an api.data.gov key. Candidate for a later addition as needs_setup."
+    },
+    {
+      "name": "EPA Enforcement Annual Results",
+      "url": "https://www.epa.gov/enforcement/enforcement-annual-results-numbers-glance",
+      "why": "Aggregate counts for sanity checks."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "courtlistener",
+  "name": "CourtListener / RECAP bulk data (opinions, dockets, citations, judges)",
+  "vertical": "enforcement-legal",
+  "publisher": "Free Law Project",
+  "jurisdiction": "US",
+  "homepage": "https://www.courtlistener.com/help/api/bulk-data/",
+  "description": "Quarterly bulk CSV dumps of the largest open US court archive: about 9 million appellate, district, state, bankruptcy and tax opinions with full text and citation graph, plus dockets with RECAP-sourced PACER metadata, judges and judicial financial disclosures. It is the main open source for securities, fraud, bankruptcy and antitrust case law that follows regulator enforcement.",
+  "data_types": [
+    "court opinions",
+    "dockets",
+    "citation graph",
+    "judge records",
+    "legal text"
+  ],
+  "formats": [
+    "csv (bz2)",
+    "sql"
+  ],
+  "identifiers": [
+    "CourtListener opinion/cluster/docket id",
+    "PACER case id",
+    "docket number",
+    "court id",
+    "reporter citation",
+    "judge id"
+  ],
+  "update_frequency": "quarterly (end of March/June/Sept/Dec)",
+  "coverage": {
+    "start": "1658 (colonial reports; bulk of data 1800s-present)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Public S3 bucket, no limit documented; be polite with parallel downloads.",
+    "endpoints": [
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?prefix=bulk-data/",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/{table}-{YYYY-MM-DD}.csv.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain HTTPS downloads of dated bz2 CSVs from a public S3 bucket, no key. Opinions file is 55 GB compressed, so budget disk and time, but nothing needs crawling. Parsing needs escapechar='\\\\' CSV handling and picking one text column per row (several hold the same text in different markup)."
+  },
+  "license": {
+    "name": "Free of known copyright restrictions (CC Public Domain Mark 1.0), per Free Law Project",
+    "url": "https://www.courtlistener.com/help/api/bulk-data/",
+    "redistribution": "yes",
+    "notes": "The bulk-data page states 'Our bulk data files are free of known copyright restrictions' with the Public Domain Mark. Opinions are judicial works; judge financial disclosures are public records but contain personal data, so check FLP terms before republishing them."
+  },
+  "size": {
+    "records_estimate": 11000000,
+    "bytes_estimate": 330000000000,
+    "tokens_estimate": 3700000000,
+    "kind": "text",
+    "method": "AUDIT RE-DERIVATION (financial share only). Whole opinions table: 55.25 GB bz2; ten 4 MB ranges at offsets from 1 GB to 54 GB (bz2 blocks decoded independently) gave 8,000 opinions averaging 13.3K visible characters (best text column, tags stripped) and 2.28 visible characters per compressed byte, so ~11M opinions, ~126B characters, ~30.7B tokens at 4.1 chars/token for the whole table (earlier figure 27B). The table is general: criminal, family, civil rights, immigration, torts. Per-court tags are not in the opinions table, so the finance, commercial, bankruptcy, securities, banking and tax share was measured by vocabulary density on those 8,000 opinions (bankruptcy/creditor, securities/shareholder/SEC, tax/IRS, bank/loan/mortgage/guaranty terms >= 8 hits per 10k chars; spot-read to check precision): 12.1% of characters (9% at a stricter cut, 19% at a looser one). tokens_estimate = 12% x 30.7B = ~3.7B. Dockets (5.1 GB) and clusters are metadata and not counted. Overlaps harvard-case-law (CAP supplied much pre-2018 text).",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "freelawproject/courtlistener bulk-data docs",
+      "url": "https://www.courtlistener.com/help/api/bulk-data/",
+      "license": "CC0 / AGPL code",
+      "used": "yes",
+      "notes": "Official description of the S3 layout; fetcher lists the bucket directly and picks the newest dated snapshot per table."
+    },
+    {
+      "name": "freelawproject/eyecite",
+      "url": "https://github.com/freelawproject/eyecite",
+      "license": "BSD-2-Clause",
+      "used": "consulted",
+      "notes": "Citation extraction library; use in the parsing stage to link opinions to statutes and cases."
+    },
+    {
+      "name": "HF free-law/Caselaw_Access_Project and common-pile/caselaw_access_project",
+      "url": "https://huggingface.co/datasets/common-pile/caselaw_access_project",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Pre-processed derivative of CAP data."
+    }
+  ],
+  "prior_art_searched": "GitHub (freelawproject), Hugging Face datasets, CourtListener docs",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit counts opinions. Sample reads ~1.5 MB of the opinions bz2 by Range and decompresses the prefix. Full run (limit=None) downloads the latest snapshot of 17 tables (about 75 GB, mostly opinions 55 GB and dockets 5 GB), resumable via .part files; add more TABLES (e.g. search_opinioncluster_panel) as needed. Decode CSV with escapechar backslash, doublequote off."
+  },
+  "edges": [
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "reporter citation",
+      "note": "CAP supplied much of the historical text; same cases, different markup and metadata."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "docket number / court",
+      "note": "Federal civil, criminal and bankruptcy case-level stats keyed by court and docket number."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "docket number",
+      "note": "SEC civil actions are litigated in district courts that appear as CourtListener dockets."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "defendant / docket number",
+      "note": "DOJ announcements of indictments, pleas and sentences map to dockets."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "note": "Tax Court opinions are also in CourtListener."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "company name / CIK",
+      "note": "Securities litigation opinions name issuers whose filings are on EDGAR."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Amicus and litigation activity of lobbying clients."
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "via": "court / docket number",
+      "note": "Official GovInfo copies of many federal opinions."
+    },
+    {
+      "to": "us-cit-slip-opinions",
+      "type": "part_of",
+      "via": "docket number",
+      "note": "Court of International Trade opinions also appear in CourtListener."
+    },
+    {
+      "to": "delaware-chancery-opinions",
+      "type": "complements",
+      "via": "case caption / docket",
+      "note": "Delaware Chancery opinions on the court site versus CourtListener copies."
+    },
+    {
+      "to": "pile-of-law",
+      "type": "influences",
+      "via": "opinion text",
+      "note": "Pile of Law repackages CourtListener opinions and docket entries."
+    }
+  ],
+  "leads": [
+    {
+      "name": "RECAP Archive document PDFs on CourtListener storage",
+      "url": "https://www.courtlistener.com/recap/",
+      "why": "Millions of PACER filings (complaints, rulings) as PDFs, available via API with a free token; richest source of securities class action pleadings."
+    },
+    {
+      "name": "CourtListener REST API v4 (financial disclosures, RECAP dockets, alerts)",
+      "url": "https://www.courtlistener.com/help/api/rest/",
+      "why": "Needs free token; adds live dockets and judge financial disclosures."
+    },
+    {
+      "name": "Pile of Law (HF)",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "why": "256 GB aggregated legal corpus (CC-BY-NC-SA) including court opinions, CFPB, SEC and agency documents; overlap with several sources, so treat as a cross-check, not additive."
+    },
+    {
+      "name": "Bankruptcy Data Project / UCLA-LoPucki BRD",
+      "url": "https://lopucki.law.ufl.edu/",
+      "why": "Large public-company bankruptcy dataset with case outcomes; access by request."
+    }
+  ]
+}

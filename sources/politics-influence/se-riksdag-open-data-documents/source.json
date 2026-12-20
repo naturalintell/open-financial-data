@@ -1,0 +1,151 @@
+{
+  "id": "se-riksdag-open-data-documents",
+  "name": "Swedish Riksdag open data: bills, motions, committee reports, chamber minutes and questions (plain-text bulk, 1971-present)",
+  "vertical": "politics-influence",
+  "publisher": "Sveriges riksdag (Riksdagsforvaltningen)",
+  "jurisdiction": "SE",
+  "homepage": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+  "description": "Every Riksdag document since 1971 as plain-text bulk zips by type and period: government bills (prop, including the annual budget bill), motions, committee reports (bet, with the finance and taxation committees), chamber minutes (prot), interpellations and written questions, committee opinions and EU fact memos. About 3 GB of compressed text in the core types. Counted here is the finance and taxation share, taken as the Finance Committee (FiU) and Taxation Committee (SkU) share of the corpus.",
+  "data_types": [
+    "government bills",
+    "motions",
+    "committee reports",
+    "chamber minutes",
+    "parliamentary questions"
+  ],
+  "formats": [
+    "zip (text, json, xml, html, csv, sql)"
+  ],
+  "identifiers": [
+    "dok_id (e.g. H601AU14)",
+    "riksmote (parliamentary year)",
+    "beteckning",
+    "committee code (organ: FiU, SkU, NU...)",
+    "intressent_id (member)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1971",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zips. The server is slow (about 1 MB/s) and throttles bursts of HEAD requests.",
+    "endpoints": [
+      "https://data.riksdagen.se/dataset/dokument/{type}-{period}.text.zip",
+      "https://data.riksdagen.se/dataset/dokument/{type}-{period}.json.zip",
+      "https://data.riksdagen.se/dokumentlista/?doktyp=bet&utformat=json",
+      "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/dokument/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zip files, no key. File names are listed on the open-data page. Text, JSON, XML, HTML, CSV and SQL variants of every archive exist; the text zip is the cleanest for training. The json zip adds metadata (committee organ, date, title) but triples the size."
+  },
+  "license": {
+    "name": "Free use without fees or licences, attribute Sveriges riksdag as source",
+    "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+    "redistribution": "yes",
+    "notes": "Riksdag statement: open data may be used freely without fees or licences; always name Sveriges riksdag as the source."
+  },
+  "size": {
+    "records_estimate": 600000,
+    "bytes_estimate": 1600000000,
+    "tokens_estimate": 400000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "parlamint-parliamentary-debates"
+    ],
+    "method": "HEAD content-length of the 178 text.zip archives: 4.06 GB, of which the core parliamentary types (prop 894 MB, prot 584, mot 488, bet 472, written questions 90, frsrdg 39, utskottsdokument 35, yttr 23, ip 21, fpm 13, rskr 9, other 20) are 2.74 GB; SOU/Ds/EU-commission documents (1.4 GB) are excluded. bet-2018-2021.text.zip: 41.6 MB zip expands to 161.6 MB text (ratio 3.88) with 1,621 documents, so core text = 2.74 GB x 3.9 = ~10.7 GB. At 3.2 characters per token for Swedish (harness measured 2.8-3.0 bytes per token on the sample) that is ~3.3B tokens. Financial share: in the 1,621 committee reports of 2018-2021 (json.zip, text length by committee organ) the Finance Committee (FiU) is 7.8% and Taxation (SkU) 4.5% = 12.3%; the same share is assumed for the other core types (low confidence for prot and prop; the budget bill alone is a single FiU-bound prop). Tokens = 3.3B x 0.123 = ~400M. unique 0.95 because ParlaMint-SE holds the 2014-2022 chamber minutes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Riksdagen open data portal",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+      "license": "open",
+      "used": "yes",
+      "notes": "Official file list and API documentation; the fetcher scrapes the file names from that page."
+    },
+    {
+      "name": "riksdagen.se dokumentlista API",
+      "url": "https://data.riksdagen.se/dokumentlista/",
+      "license": "open",
+      "used": "consulted",
+      "notes": "Query API with committee (organ) and type filters, useful to subset the finance committees without the bulk zips."
+    }
+  ],
+  "prior_art_searched": "data.riksdagen.se, riksdagen.se open data page, GitHub 'riksdagen open data' (several scrapers of the same API, e.g. Swedish politics datasets), ParlaMint-SE.",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "Full run downloads about 2.7 GB of core text.zip archives (111 files) at ~1 MB/s (about 1 hour) and writes docs/*.jsonl. SOU, Ds, kom archives and the unused sql/csv/html variants are skipped (SOU/Ds 1.1 GB are government inquiries with a financial share not measured). For the finance subset use the json.zip 'organ' field FiU/SkU or the dokumentlista API with organ=FiU / SkU. Avoid bursts of requests: the server stops answering rapid HEAD loops."
+  },
+  "edges": [
+    {
+      "to": "parlamint-parliamentary-debates",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "ParlaMint-SE holds the 2014-2022 chamber minutes with CAP topics; this source adds bills, motions and committee reports."
+    },
+    {
+      "to": "riksbank-publications",
+      "type": "reports_on",
+      "via": "Riksbank, Finance Committee (FiU) hearings",
+      "note": "The Finance Committee reviews Riksbank monetary policy; its reports cite the Riksbank's decisions."
+    },
+    {
+      "to": "scb-sweden-statistical-database",
+      "type": "reports_on",
+      "via": "budget and tax statistics",
+      "note": "Budget bill and Finance Committee reports rest on SCB statistics."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive / regulation numbers",
+      "note": "Government bills implement EU directives (fpm EU fact memos cite the Commission proposals)."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "topic",
+      "note": "Parliamentary debates from another jurisdiction."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "complements",
+      "via": "EU procedure number",
+      "note": "EU fact memos (fpm) cite the procedures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Riksdag SOU, Ds and Commission documents (sou/ds/kom zips)",
+      "url": "https://data.riksdagen.se/dataset/dokument/sou-2015-2019.text.zip",
+      "why": "1.4 GB of government inquiry reports (SOU 970 MB zip); includes finance inquiries (bank regulation, tax reform) but share not measured."
+    },
+    {
+      "name": "Riksdag anföranden (speeches) dataset",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/anforanden/",
+      "why": "Speech-level records with speaker and debate; chamber minutes already hold the text."
+    },
+    {
+      "name": "Riksdag voteringar (votes) and ledamoter datasets",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+      "why": "Roll-call votes and member master data for joins."
+    },
+    {
+      "name": "Regeringskansliet rattsliga dokument (government offices open data)",
+      "url": "https://www.regeringen.se/",
+      "why": "Ministry press releases and SOU/Ds PDFs, Finansdepartementet."
+    }
+  ]
+}

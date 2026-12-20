@@ -1,0 +1,160 @@
+{
+  "id": "korea-dart-docs-hf-dartlab",
+  "name": "Korean DART business, half-year and quarterly report text, 2015-2026, per company (DartLab dart/docs, Hugging Face)",
+  "vertical": "company-filings",
+  "publisher": "eddmpython DartLab (Hugging Face), re-hosting FSS DART (OpenDART) filings",
+  "jurisdiction": "KR",
+  "homepage": "https://huggingface.co/datasets/eddmpython/dartlab-data",
+  "description": "Section-by-section text of every business report (사업보고서), half-year report and quarterly report of about 2,700 KOSPI/KOSDAQ companies since 2015, one Parquet file per company (3,141 files, 42.5 GB). Each row is one report section (company overview, business, risk, MD&A, governance, notes) with the raw DART XML and a cleaned text version with simple HTML tables, keyed by DART receipt number. It is the practical bulk route to DART narrative text, which the key-gated OpenDART document API only serves one filing at a time.",
+  "data_types": [
+    "periodic reports (business, half-year, quarterly)",
+    "Korean corporate disclosure text"
+  ],
+  "formats": [
+    "parquet",
+    "arrow"
+  ],
+  "identifiers": [
+    "stock code (종목코드)",
+    "DART corp_code",
+    "DART receipt number (rcept_no)"
+  ],
+  "update_frequency": "rolling (dataset last modified 2026-12)",
+  "coverage": {
+    "start": "2015",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; no stated limit.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/eddmpython/dartlab-data?blobs=true (file listing)",
+      "https://huggingface.co/datasets/eddmpython/dartlab-data/resolve/main/dart/docs/<stock_code>.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "3,141 static files (42.5 GB) behind plain HTTPS, no key; a single listing call enumerates them. Parquet needs pyarrow or DuckDB to read, so the fetcher stores raw files. 209 small companies are .arrow instead of .parquet."
+  },
+  "license": {
+    "name": "CC BY 4.0 (dataset card); underlying DART disclosures are public filings",
+    "url": "https://huggingface.co/datasets/eddmpython/dartlab-data",
+    "redistribution": "conditional",
+    "notes": "Card says cc-by-4.0 (attribution to the DartLab dataset). Underlying filings come from FSS DART / OpenDART, whose terms (opendart.fss.or.kr) require source attribution; check them before redistributing."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 42540000000,
+    "tokens_estimate": 4500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "korea-dart",
+      "hf-dartlab-dart-event-disclosures"
+    ],
+    "method": "File sizes from the HF listing: dart/docs = 3,141 files, 42.54 GB. Sample: 13 files (3 chosen across the size distribution, 10 drawn at random with seed 11; 152 MB, 340 reports) read with pyarrow; section_content_mixed with tags stripped and whitespace collapsed. Prose outside tables came to 0.28 (first 3 files) and 0.32 (random 10) UTF-8 bytes per Parquet byte (per-file range 0.15-0.51); a further 0.23 per byte is text inside tables (financial notes, counted as 0). Using 0.28: 42.5 GB x 0.28 = 11.9 GB prose / 2.6 bytes per token (project cjk rate) = about 4.6B, stated as 4.5B. Cross-check: 125 KB of prose per report x about 100k reports (2,700 firms x about 4 reports x about 10 years) = 12.5 GB. section_content (raw XML) is not counted. Note: the 0.28 prose-per-Parquet-byte ratio could not be re-measured here (no pyarrow; standard library only); cross-check by report count (about 95k reports at 0.45 MB Parquet each) is consistent. Confidence stays medium.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "eddmpython/dartlab",
+      "url": "https://github.com/eddmpython/dartlab",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Library that reads these files; the dataset card documents the layout."
+    },
+    {
+      "name": "OpenDART document.xml API",
+      "url": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003",
+      "license": "OpenDART terms",
+      "used": "consulted",
+      "notes": "The original, key-gated per-filing route (see korea-dart)."
+    },
+    {
+      "name": "HF dataset-viewer / Hub file API",
+      "url": "https://huggingface.co/docs/hub/api",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "?blobs=true listing and resolve URLs drive the fetcher."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (dart, korean financial, 사업보고서), GitHub (dart-fss, OpenDartReader, dartlab), PyPI.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Sample: limit = number of files between 0.5 and 6 MB; 3 is enough. 3,141 files, 42.5 GB, one request each; resumable by skipping existing files. Columns: corp_code, corp_name, stock_code, year, rcept_date, rcept_no, report_type, section_order, section_title, section_url, section_content (raw XML), section_content_mixed (use this), atocid, assocnote. Same release holds dart/panel (24.9 GB), a re-parse of the same filings with XBRL joins, which must not be counted again; dart/contentIndex (1.2 TB) is search-index junk; edgar/* repeats SEC filings already counted."
+  },
+  "edges": [
+    {
+      "to": "korea-dart",
+      "type": "derived_from",
+      "via": "DART receipt number (rcept_no)",
+      "note": "Bulk mirror of DART periodic report text; avoids per-filing OpenDART calls."
+    },
+    {
+      "to": "hf-dartlab-dart-event-disclosures",
+      "type": "complements",
+      "via": "rcept_no / corp_code",
+      "note": "Same DartLab release: event and ad-hoc filings (dart/allFilings) alongside these periodic-report sections; the event source carries the 0.85 unique fraction."
+    },
+    {
+      "to": "korea-fsc-stock-price-info",
+      "type": "joins_on",
+      "via": "stock code",
+      "note": "Daily prices of the same listed companies."
+    },
+    {
+      "to": "korea-ecos-statistics",
+      "type": "complements",
+      "via": "none (macro context for MD&A text)",
+      "note": "Bank of Korea macro series."
+    },
+    {
+      "to": "korea-law-go-kr-open-api",
+      "type": "complements",
+      "via": "statute names cited in reports",
+      "note": "Statutes behind disclosure items."
+    },
+    {
+      "to": "korea-precedents-hf-law-go-kr",
+      "type": "complements",
+      "via": "company names, statutes",
+      "note": "Court cases involving the filers."
+    },
+    {
+      "to": "japan-edinet-document-text",
+      "type": "complements",
+      "via": "none (Japanese counterpart)",
+      "note": "EDINET annual and quarterly report text."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "none (US counterpart)",
+      "note": "10-K and 10-Q text."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DartLab dart/allFilings daily filing lists (13 GB) and dart/report structured disclosures",
+      "url": "https://huggingface.co/datasets/eddmpython/dartlab-data/tree/main/dart",
+      "why": "Event disclosure lists and 28 structured report types (dividends, executives, holders); tabular, not counted."
+    },
+    {
+      "name": "alwaysgood/korean-financial-cpt (HF)",
+      "url": "https://huggingface.co/datasets/alwaysgood/korean-financial-cpt",
+      "why": "Naver Finance research notes (150 MB), Hankyung and Maeil news, BOK glossary; licence 'other' and scraped from news sites, so not built."
+    },
+    {
+      "name": "DART audit reports (감사보고서) and non-listed companies",
+      "url": "https://dart.fss.or.kr/",
+      "why": "Roughly 30k audit reports a year not in this set; need the OpenDART key route (korea-dart)."
+    }
+  ]
+}

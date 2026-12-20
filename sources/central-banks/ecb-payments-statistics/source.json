@@ -1,0 +1,155 @@
+{
+  "id": "ecb-payments-statistics",
+  "name": "ECB Payment Statistics (PAY, PCN, PCP, PCT, PDD, PEM, PIS, PLB, PMC, PPC, PTN, PTT)",
+  "vertical": "central-banks",
+  "publisher": "European Central Bank (Eurosystem payments statistics, Regulation ECB/2020/59)",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/PAY",
+  "description": "Harmonised euro area and EU payment statistics collected from payment service providers: counts and values of credit transfers, direct debits, card payments, e-money payments, payment initiation services, cash withdrawals, payment cards in circulation, terminals, post-office giro payments and fraud losses by liability bearer. Each row is one time series observation by reporting country, counterpart country, instrument, channel and unit. It is the primary official record of how euro-area money moves between accounts and cards.",
+  "data_types": [
+    "time series",
+    "payments statistics",
+    "payment fraud statistics",
+    "SDMX"
+  ],
+  "formats": [
+    "csv",
+    "sdmx"
+  ],
+  "identifiers": [
+    "ISO country code (REF_AREA, COUNT_AREA)",
+    "ECB series key",
+    "ECB dataflow id (PAY, PCP, PCT...)"
+  ],
+  "update_frequency": "semi-annual and annual",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No fixed limit documented; requests are throttled to one per second by the shared client",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/{FLOW}?format=csvdata&startPeriod=YYYY&endPeriod=YYYY",
+      "https://data-api.ecb.europa.eu/service/dataflow/ECB"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API with CSV output. 12 dataflows x 7 five-year windows, a few hundred MB in total; the server is slow (about 5 to 15 seconds per window) so allow an hour."
+  },
+  "license": {
+    "name": "ECB reuse policy (attribution)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "ECB statistics may be reused free of charge for commercial and non-commercial purposes provided the source is acknowledged; no alteration of meaning."
+  },
+  "size": {
+    "records_estimate": 4224305,
+    "bytes_estimate": 1280677378,
+    "tokens_estimate": 479654448,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "ecb-data-portal",
+      "bis-payments-statistics"
+    ],
+    "method": "Downloaded each of the 12 dataflows in full once and counted rows and uncompressed bytes (4224305 rows, 1281 MB, via gzip -dc | wc). Divided by the 2.67 bytes/token measured by ./ofd test on the sample CSV (series TITLE columns make rows verbose). ecb-data-portal's default full run already fetches these same dataflows (PAY, PSS etc. are not in its SKIP list), so this source's tokens are counted there: unique_fraction 0.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB reuse policy",
+      "used": "yes",
+      "notes": "SDMX 2.1 REST syntax and csvdata format parameter."
+    },
+    {
+      "name": "sdmx1 (PyPI)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Generic SDMX client; not needed because the CSV endpoint is a plain GET."
+    }
+  ],
+  "prior_art_searched": "ECB Data Portal developer pages, PyPI (sdmx1, ecbdata), GitHub search for ECB SDMX scrapers.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit=N keeps the newest 5-year window of each of the 12 dataflows, truncated to N*20 kB. The full run downloads 12 flows x 7 windows (1990 onward) as CSV, about 1.3 GB uncompressed; existing window files are skipped so it resumes. PCP, PTT and PAY are the largest (385, 256 and 153 MB)."
+  },
+  "edges": [
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country, instrument, year",
+      "note": "CPMI Red Book covers the same payment instruments for all CPMI countries; ECB flows give the euro-area detail by counterpart country."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "ECB dataflow id",
+      "note": "These twelve dataflows are a subset of the ECB Data Portal."
+    },
+    {
+      "to": "ecb-target-and-settlement-statistics",
+      "type": "complements",
+      "via": "REF_AREA, year",
+      "note": "Settlement-system flows (TARGET, retail systems) behind the instruments counted here."
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "complements",
+      "via": "REF_AREA",
+      "note": "Bank-level supervisory data for the PSPs whose payment volumes are reported here."
+    },
+    {
+      "to": "eba-psd2-payment-institutions-register",
+      "type": "complements",
+      "via": "country of the PSP",
+      "note": "Register of the PSPs whose activity feeds these statistics; PIS flows count PSD2 payment initiation services."
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "PSD2 Directive (EU) 2015/2366, SEPA Regulation 260/2012",
+      "note": "Payment instruments and fraud data defined by EU payments law."
+    },
+    {
+      "to": "bcb-pix-statistics",
+      "type": "complements",
+      "via": "instant-payment instruments",
+      "note": "Euro area credit transfer data (including instant, via PST/TIPS) alongside Brazil's Pix."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "REF_AREA",
+      "note": "Euro-area bank balance-sheet side."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB TARGET Services statistics (T2, T2S, TIPS) annual reports",
+      "url": "https://www.ecb.europa.eu/paym/target/html/index.en.html",
+      "why": "Narrative reports and monthly TARGET volumes."
+    },
+    {
+      "name": "EBA/ECB report on payment fraud",
+      "url": "https://www.eba.europa.eu/publications-and-media/publications/2024-report-payment-fraud",
+      "why": "Joint analysis built on PLB/PAY fraud data."
+    },
+    {
+      "name": "ECB Report on card payments in Europe",
+      "url": "https://www.ecb.europa.eu/stats/payment_statistics/html/index.en.html",
+      "why": "Publication layer over these series."
+    }
+  ]
+}

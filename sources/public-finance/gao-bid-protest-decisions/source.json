@@ -1,0 +1,155 @@
+{
+  "id": "gao-bid-protest-decisions",
+  "name": "GAO bid protest and appropriations decisions (Comptroller General B-decisions, GovInfo 1989-2008)",
+  "vertical": "public-finance",
+  "publisher": "US Government Accountability Office",
+  "jurisdiction": "US",
+  "homepage": "https://www.gao.gov/legal/bid-protests",
+  "description": "Written decisions of the Comptroller General on federal procurement protests and appropriations law (B-numbers), 1989-2008, as plain text with MODS metadata (B-number, title with protester and date). Each decision names the protester, the agency, the solicitation and the award, and resolves who wins a federal contract; it is the dispute record for the contract flow in the Commerce Business Daily, SAM.gov, FPDS and USAspending. About 3,960 decisions are open on GovInfo (dense from 1995, roughly 240 a year); decisions from 2009 onward sit on gao.gov, which answers scripted clients with HTTP 403 and is not fetched.",
+  "data_types": [
+    "administrative decisions",
+    "legal text"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "B-number (e.g. B-423000)",
+    "solicitation number",
+    "protester and awardee names",
+    "agency"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1989 (sparse before 1995)",
+    "end": "2008 (GovInfo collection ends; later decisions are only on the bot-blocked gao.gov)"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No key; static GovInfo files. The shared throttle keeps requests to about 5 per second.",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/GAOREPORTS_sitemap_index.xml",
+      "https://www.govinfo.gov/sitemap/GAOREPORTS_{year}_sitemap.xml",
+      "https://www.govinfo.gov/content/pkg/GAOREPORTS-B-{number}/html/GAOREPORTS-B-{number}.htm",
+      "https://www.govinfo.gov/metadata/pkg/GAOREPORTS-B-{number}/mods.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static files on GovInfo: one sitemap per year, filter package ids that start GAOREPORTS-B-, then one HTML (plain text in <pre>) and one MODS file per decision, about 8,000 small requests and 62 MB. Easy, but only for 1989-2008: the current gao.gov decision search, product pages and PDFs answer HTTP 403 to non-browser clients (checked 2026-12-12), so decisions from 2009 on need a browser-based collection under GAO's terms or a request to GAO."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.gao.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "GAO products are in the public domain unless a page notes third-party material. Protected-material decisions appear only in redacted public versions."
+  },
+  "size": {
+    "records_estimate": 3961,
+    "bytes_estimate": 62000000,
+    "tokens_estimate": 14100000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "gao-reports"
+    ],
+    "method": "Counted every GAOREPORTS-B-* package in all 20 yearly GovInfo sitemaps: 3,961. Mean decision text 15.6 KB over 40 random decisions across years (median 13.7 KB, no 404s): 3,961 x 15.6 KB = 62 MB. 4.4 bytes per token measured by ./ofd test on 40 decisions: 62e6 / 4.4 = 14.1M tokens. The same packages are inside the gao-reports source (its GovInfo GAOREPORTS walk takes every package, B-decisions included), so unique_fraction is 0 here and gao-reports keeps the tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo GAOREPORTS collection (official sitemaps and package files)",
+      "url": "https://www.govinfo.gov/app/collection/gaoreports",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Package layout; B-number decisions are the GAOREPORTS-B-* packages."
+    },
+    {
+      "name": "GAO bid protest annual reports and search pages",
+      "url": "https://www.gao.gov/legal/bid-protests",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Describes the decision database for 2009 onward; no API and bot-blocked (HTTP 403)."
+    },
+    {
+      "name": "Free Law Project / CourtListener",
+      "url": "https://www.courtlistener.com/",
+      "license": "CC BY-ND (site), public domain data",
+      "used": "no",
+      "notes": "Court of Federal Claims and Federal Circuit protest litigation is in CourtListener; GAO decisions are not."
+    }
+  ],
+  "prior_art_searched": "GitHub (gao bid protest scrapers), GovInfo GAOREPORTS collection (reports only), GAO site.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts decisions (newest first, 2008 backwards). Full run walks the 20 yearly GAOREPORTS sitemaps, keeps packages whose id starts GAOREPORTS-B-, and downloads html + mods for each (3,961 decisions, about 8,000 requests, 62 MB), resumable by file. Decisions from 2009 onward are not reachable: gao.gov returns HTTP 403 to non-browser clients and no API or bulk file exists; a human can collect them in a browser or ask GAO."
+  },
+  "edges": [
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "reports_on",
+      "note": "Protests challenge the solicitations and awards posted in SAM.gov.",
+      "via": "solicitation number"
+    },
+    {
+      "to": "usaspending",
+      "type": "reports_on",
+      "note": "Protested awards appear as contract actions in USAspending.",
+      "via": "award id, awardee name"
+    },
+    {
+      "to": "canadabuys-tenders-awards",
+      "type": "complements",
+      "note": "Canadian procurement review is handled by CITT."
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "note": "Court of Federal Claims opinions on protests.",
+      "via": "solicitation number"
+    },
+    {
+      "to": "govinfo-commerce-business-daily",
+      "type": "reports_on",
+      "note": "Protests name the CBD-era solicitation; CBD 1996-2001 overlaps the decisions of 1995-2001.",
+      "via": "solicitation number"
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "reports_on",
+      "note": "Decisions interpret the Federal Acquisition Regulation in the CFR.",
+      "via": "FAR citation"
+    },
+    {
+      "to": "gao-reports",
+      "type": "part_of",
+      "via": "GovInfo GAOREPORTS package id",
+      "note": "The B-decisions are packages of the same GovInfo GAOREPORTS collection that gao-reports walks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GAO bid protest decisions 2009 onward (gao.gov search)",
+      "url": "https://www.gao.gov/legal/bid-protests/search",
+      "why": "About 500-700 published decisions a year after the GovInfo collection ends; bot-blocked (HTTP 403), needs a browser or a request to GAO."
+    },
+    {
+      "name": "Court of Federal Claims bid protest decisions",
+      "url": "https://www.uscfc.uscourts.gov/opinions-orders",
+      "why": "The judicial route for the same disputes; reachable through CourtListener."
+    },
+    {
+      "name": "GAO decisions on appropriations law and Antideficiency Act",
+      "url": "https://www.gao.gov/legal/appropriations-law/decisions",
+      "why": "Same site, same block; matters for public-finance law."
+    }
+  ]
+}

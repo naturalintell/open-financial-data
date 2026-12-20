@@ -1,0 +1,173 @@
+{
+  "id": "fdic-bankfind-financials",
+  "name": "FDIC BankFind: Financials (Statistics on Depository Institutions)",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "One record per FDIC-insured institution per quarter-end, 1984 to present, carrying all 2,377 Statistics on Depository Institutions (SDI) fields: balance sheet, income, loan composition, past dues and charge-offs, capital ratios and derived performance ratios, keyed by CERT and RSSD. It is the standard panel for studying US bank health, and the fetcher requests the full field set rather than the 161-field default.",
+  "data_types": [
+    "quarterly bank financials",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "RSSD ID (FED_RSSD)",
+    "RSSDHCR (holding company)",
+    "OCC charter",
+    "FIPS",
+    "CBSA"
+  ],
+  "update_frequency": "quarterly (about 2 months after quarter end)",
+  "coverage": {
+    "start": "1984",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; 10,000 rows per request maximum. Fetcher pulls 2,000 rows x 4 field chunks per page.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/financials?filters=REPDTE:YYYYMMDD&fields=...&limit=2000&offset=N",
+      "https://api.fdic.gov/banks/docs/risview_properties.yaml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API, but about 1.69M rows x 2,377 fields means roughly 850 pages x 4 requests (3,400 calls, ~45 GB of JSON); URLs cap the field list so fields are fetched in four chunks and merged on ID."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work, not subject to copyright in the US."
+  },
+  "size": {
+    "records_estimate": 1687023,
+    "bytes_estimate": 45000000000,
+    "tokens_estimate": 17100000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.25,
+    "overlaps_with": [
+      "ffiec-call-reports",
+      "chicago-fed-commercial-bank-data-1976-2021"
+    ],
+    "method": "API meta.total = 1,687,023 institution-quarters x about 27 KB of null-stripped JSON per row (measured 22 KB in 1984, 31 KB in 2004, 35 KB in 2014, 32 KB in 2024 on 20-row samples with all 2,377 fields) = ~45 GB, divided by 2.63 bytes/token from ./ofd test. unique_fraction 0.25 (audit, was 0.4): SDI is derived from Call Reports, which are held raw for 2001-2026 in ffiec-call-reports and for 1976-2010 in chicago-fed-commercial-bank-data-1976-2021, so the 1984-2000 history is not unique after all; what remains unique is the SDI-computed ratios, aggregates and flags (judgement, not measured: roughly a quarter of the fields).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin Python wrapper over the same BankFind Suite endpoints; confirmed endpoint names, filters and paging parameters. Not needed: the API is plain GETs."
+    },
+    {
+      "name": "fdic (PyPI)",
+      "url": "http://github.com/aocks/fdic",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL licence, so not adapted."
+    },
+    {
+      "name": "FDIC BankFind Suite API documentation",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official API; parameters (filters, fields, sort_by, offset, limit<=10000) and the risview_properties.yaml field list come from here."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FDIC BankFind clients; the official API docs at banks.data.fdic.gov/docs.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = rows (30 gives one page of the newest quarter). Full run walks every quarter-end from 1984-03-31 to today, ~170 files, one JSONL per quarter (resumable, finished quarters skipped). Expect hours and ~45 GB; run quarter by quarter if disk is tight. Null fields are dropped to halve size; field names come from fields.txt in the source folder."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Institution master record for each CERT."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "derived_from",
+      "via": "RSSD ID / CERT",
+      "note": "SDI is built from the quarterly Call Reports."
+    },
+    {
+      "to": "ffiec-ubpr",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "UBPR ratio view of the same filers."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Branch-level deposits for the same institutions."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "FDIC CERT",
+      "note": "Financial condition leading up to failures."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "via": "RSSDHCR",
+      "note": "Holding-company consolidated financials."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Aggregate bank balance-sheet series."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Stress projections for the largest of these banks."
+    },
+    {
+      "to": "chicago-fed-commercial-bank-data-1976-2021",
+      "type": "complements",
+      "via": "FDIC CERT / RSSD ID",
+      "note": "Same call-report financials for 1984-2010, raw form; SDI fields derive from them."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Structure events explain breaks in the quarterly series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDIC Quarterly Banking Profile",
+      "url": "https://www.fdic.gov/quarterly-banking-profile",
+      "why": "Quarterly narrative report on industry condition (PDF text), 1984 to present; pairs the numbers here with commentary."
+    },
+    {
+      "name": "FDIC BankFind summary endpoint (annual aggregates by state)",
+      "url": "https://api.fdic.gov/banks/summary",
+      "why": "8,107-row aggregate table of industry totals by state and year since 1934; same API, trivial to add."
+    },
+    {
+      "name": "FDIC Financial Institution Letters",
+      "url": "https://www.fdic.gov/news/financial-institution-letters",
+      "why": "Supervisory guidance letters to banks (text)."
+    }
+  ]
+}

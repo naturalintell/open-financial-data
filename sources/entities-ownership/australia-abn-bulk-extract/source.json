@@ -1,0 +1,150 @@
+{
+  "id": "australia-abn-bulk-extract",
+  "name": "Australian Business Register ABN Bulk Extract",
+  "vertical": "entities-ownership",
+  "publisher": "Australian Business Register (Australian Taxation Office) via data.gov.au",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/data/dataset/abn-bulk-extract",
+  "description": "Weekly extract of the public ABN Lookup data: every Australian Business Number (about 20.7 million, active and cancelled) with entity type (company, trust, partnership, individual), status and dates, main legal name and trading/other names, GST registration, ASIC/ACN number, and state and postcode. The national identity spine for Australian businesses, joinable to ASIC company data and ASX issuers.",
+  "data_types": [
+    "business register",
+    "entity reference"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "ABN",
+    "ACN (ASIC number)",
+    "entity type code",
+    "GST status"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1999-11 (GST/ABN introduction)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; static zips from data.gov.au.",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_show?id=abn-bulk-extract",
+      "https://data.gov.au/data/dataset/5bd7fcab-e315-42cb-8daf-50b7efc2027e/resource/{id}/download/public_split_1_10.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless zips resolved via the CKAN API; Range requests supported."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 3.0 Australia",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "redistribution": "conditional",
+    "notes": "CC BY 3.0 AU: attribution to the Australian Business Register required. Individual (sole trader) names are included in the public ABN data."
+  },
+  "size": {
+    "records_estimate": 20700000,
+    "bytes_estimate": 12752310269,
+    "tokens_estimate": 2833846726,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip directories: 10 XML files of ~638 MB in each of 2 zips = 12,752,310,269 bytes uncompressed; 2 x 10 x 1,037,200 = ~20.7M records (RecordCount in the first file header); 4.5 bytes/token measured by ./ofd test on 2,000 records (XML markup is compact for the tokenizer).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.gov.au CKAN API (official)",
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=abn-bulk-extract",
+      "license": "CC BY 3.0 AU",
+      "used": "yes",
+      "notes": "Resource URLs change on each weekly publication."
+    },
+    {
+      "name": "ABN Bulk Extract readme and XSD (official)",
+      "url": "https://data.gov.au/data/dataset/abn-bulk-extract",
+      "license": "CC BY 3.0 AU",
+      "used": "consulted",
+      "notes": "Schema of the <ABR> record."
+    },
+    {
+      "name": "abn-lookup (various community clients)",
+      "url": "https://github.com/search?q=abn+bulk+extract",
+      "license": "varies",
+      "used": "no",
+      "notes": "Mostly loaders into databases; fetching is trivial."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = <ABR> records from the first XML file of the first zip (Range-streamed). Full run downloads two ~500 MB zips (12.8 GB unzipped XML, one record per line, parse line by line). Republished weekly; resource ids change."
+  },
+  "edges": [
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "ACN / ABN",
+      "note": "ASIC company register carries the ABN."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "complements",
+      "via": "ABN / ACN",
+      "note": "ASX issuers are ABN entities."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ABN (RA000014)",
+      "note": "Australian LEI records carry the ABN."
+    },
+    {
+      "to": "australia-austender",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Government contract suppliers are keyed by ABN."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Entity screening."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "note": "Australia has no public beneficial ownership register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ASIC company dataset (data.gov.au)",
+      "url": "https://data.gov.au/data/dataset/asic-companies",
+      "why": "Weekly company register extract with ACN, type, class, status and registration dates."
+    },
+    {
+      "name": "ATO tax transparency report (large corporate entities)",
+      "url": "https://data.gov.au/data/dataset/corporate-tax-transparency",
+      "why": "Total income, taxable income and tax payable for large corporates by ABN."
+    },
+    {
+      "name": "ABN Lookup web services (JSON/SOAP)",
+      "url": "https://abr.business.gov.au/Tools/WebServices",
+      "why": "Per-ABN detail including historical names; needs a free GUID registration."
+    },
+    {
+      "name": "ASIC AFS licensee and credit licensee registers",
+      "url": "https://data.gov.au/data/organization/asic",
+      "why": "Financial services licensee data."
+    }
+  ]
+}

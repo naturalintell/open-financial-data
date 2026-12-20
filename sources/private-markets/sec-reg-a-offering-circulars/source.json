@@ -1,0 +1,152 @@
+{
+  "id": "sec-reg-a-offering-circulars",
+  "name": "SEC Regulation A offering circulars and periodic reports (full text)",
+  "vertical": "private-markets",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Full documents of Regulation A filings on EDGAR: Form 1-A offering statements with the Part II offering circular (business, risk factors, use of proceeds, management, financial statements), amendments, 253G circular supplements, annual 1-K and semiannual 1-SA reports and 1-U current reports. Long prose on small and mid-sized private issuers, including real-estate funds and fintech platforms, that never register under the Securities Act.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "html",
+    "txt",
+    "xml"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SEC file number (024-)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015-06",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, contact email in User-Agent",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession-no-dashes}/index.json",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession-no-dashes}/{document}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index files are trivial, but each filing is a separate folder (listing request plus one or more document requests): roughly 80,000-120,000 requests, about 3 hours at SEC's rate limit. Documents are HTML with embedded financial statements; later HTML to text conversion."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings and data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 40000,
+    "bytes_estimate": 4500000000,
+    "tokens_estimate": 320000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "method": "ESTIMATE, not measured: assume about 40,000 Reg A filings 2015-2026 (about 6k 1-A/1-A/A/POS at about 40k tokens, 3.5k 1-K at 30k, 1.5k 1-SA at 10k, 10k 1-U at 2k, 15k 253G supplements at 6k) = about 470M, rounded down to 400M. HTML at about 9 bytes/token = about 4.5 GB incl. exhibits. An earlier estimate's 60k documents at 12k tokens rested on a vendor's '12,000 filings' remark for only 1-A/1-K/1-Z and was not defensible. Raw volume about 400M tokens; amendments restate earlier text (about 20%), so tokens_estimate counts the distinct 320M. sec-edgar-filings explicitly excludes these forms from its own count. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low",
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-reg-a-offering-circulars. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-api.io Form 1-A API",
+      "url": "https://sec-api.io/docs/reg-a-offering-statements-api",
+      "license": "commercial",
+      "used": "no",
+      "notes": "Paid; not adapted."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents the EDGAR folder index.json pattern used here; no Reg A specific tooling found."
+    },
+    {
+      "name": "SEC EDGAR full-index and index.json access docs",
+      "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+      "license": "US public domain",
+      "used": "yes",
+      "notes": "URL patterns used."
+    }
+  ],
+  "prior_art_searched": "Web searches for open-source Reg A / Form 1-A scrapers on GitHub (none found); sec-api.io; Apify.",
+  "fetch": {
+    "sample_limit": 2,
+    "sample_limit_meaning": "N = filings from the newest quarter that has any matching forms; sample value 2.",
+    "full_fetch_notes": "Iterates quarterly form.idx files from 2015 Q2, downloads every text-like document in each filing folder (resumable per filing). Cap 8 MB per document to skip embedded PDFs. Overlaps with sec-reg-a-data-sets only in identifiers. SEC requires a contact User-Agent (OFD_CONTACT); URL patterns follow SEC documentation and were checked offline against the form.idx column layout."
+  },
+  "edges": [
+    {
+      "to": "sec-reg-a-data-sets",
+      "type": "complements",
+      "via": "CIK, accession number",
+      "note": "Structured fields for the same filings."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "EDGAR form types 1-A, 1-K, 1-SA, 1-U, 253G."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "via": "CIK, file number 024-",
+      "note": "SEC staff comments on Reg A offering statements."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "note": "Alternative private offering route."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Regulation A, 17 CFR 230.251-263."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Reg A secondary market and funding portal filings (Form C-AR)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Sibling Reg CF disclosure text."
+    },
+    {
+      "name": "SEC Regulation A statistics workbook",
+      "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-offerings",
+      "why": "Aggregate counts."
+    },
+    {
+      "name": "State blue-sky merit review filings (NASAA Electronic Filing Depository)",
+      "url": "https://www.nasaaefd.org/",
+      "why": "Not public except by request."
+    }
+  ]
+}

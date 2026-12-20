@@ -1,0 +1,159 @@
+{
+  "id": "france-decp-consolidated",
+  "name": "DECP: French public procurement awards (Donnees essentielles de la commande publique, consolidated)",
+  "vertical": "public-finance",
+  "publisher": "Etalab / DINUM and the Direction des affaires juridiques (Bercy), on data.gouv.fr",
+  "jurisdiction": "FR",
+  "homepage": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+  "description": "One record per awarded French public contract or framework agreement above EUR 40,000 (and many below): buyer SIRET, contract object, CPV code, procedure, execution place, duration, amount, number of offers received, price form, subcontracting, social and environmental considerations, and each awardee's SIRET. It is the award-side counterpart of the BOAMP notices and shows exactly which companies get French state, hospital and municipal money.",
+  "data_types": [
+    "procurement awards",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "SIRET (buyer)",
+    "SIRET (awardee)",
+    "CPV code",
+    "commune code"
+  ],
+  "update_frequency": "monthly rebuild of the consolidated files (daily at times)",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; static files on static.data.gouv.fr.",
+    "endpoints": [
+      "https://www.data.gouv.fr/api/1/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+      "https://static.data.gouv.fr/resources/donnees-essentielles-de-la-commande-publique-fichiers-consolides/..."
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless data.gouv.fr API lists the files; yearly files are 0.5-0.9 GB each of pretty-printed JSON. Two layouts: decp-2019.json (944 MB, notification dates 2015-2023, legacy list layout with a 'modifications' array) and decp-2022.json (21 MB, legacy, a stale 2024-11 cut), versus decp-2024/2025/2026.json (new 'marches.marche' layout, a mix of notification dates). Monthly files 2024-01 onward are cuts of the new yearly ones. Parsing needs both layouts and de-duplication."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence (fr-lo) 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution required. The dataset notes that data quality varies by buyer platform."
+  },
+  "size": {
+    "records_estimate": 1700000,
+    "bytes_estimate": 2960000000,
+    "tokens_estimate": 507000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "france-boamp-procurement",
+      "open-contracting-data-registry"
+    ],
+    "method": "Resource sizes from the data.gouv.fr API for the yearly files decp-2019 (944 MB), 2022 (21 MB), 2024 (553 MB), 2025 (701 MB), 2026 (742 MB) sum to 2.96 GB; 5.84 bytes per token measured by ./ofd test on two 2 MB pretty-printed samples (about 1,150 awards per 2 MB, so about 1.7M awards). The 2019 file's year-range and the small 2022 file may overlap, hence confidence medium and unique_fraction 0.85 (some awards are also in BOAMP and the OCP registry copy).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ColinMaudry/decp-processing",
+      "url": "https://github.com/ColinMaudry/decp-processing",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Produces the consolidated files from the source platforms; the output files are what this fetcher fetches. Only referenced, none of its GPL code is copied."
+    },
+    {
+      "name": "data.gouv.fr dataset page (official)",
+      "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+      "license": "Licence Ouverte",
+      "used": "yes",
+      "notes": "Resource list via the keyless API."
+    },
+    {
+      "name": "decp.info",
+      "url": "https://decp.info/",
+      "license": "open",
+      "used": "no",
+      "notes": "Web explorer on the same data."
+    }
+  ],
+  "prior_art_searched": "data.gouv.fr, GitHub (decp), PyPI.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of monthly files (max 2), first 2 MB of each, cut at an award boundary and closed into valid JSON. Full run downloads decp-<yyyy>.json for every year (about 3 GB), skipping existing files; re-run monthly because the current-year file is rebuilt. Checked by Range reads: decp-2019.json holds notification dates 2015-10 to 2023-12 in the legacy layout, decp-2022.json is a 21 MB stale legacy cut (2008-2024 dates, probably a subset), decp-global.json (1.06 GB, last built 2026-09) is a flattened re-cut of everything and is skipped; some date fields hold typos (year 0221, 2300, 5054). De-duplicate by id+buyer+notification date when parsing. decp.xml and decp.ocds.json (2023 snapshots) and decp-global.json are the same records in other shapes and are skipped."
+  },
+  "edges": [
+    {
+      "to": "france-boamp-procurement",
+      "type": "complements",
+      "via": "buyer SIRET / contract reference",
+      "note": "BOAMP carries the tender notices; DECP carries what was awarded and for how much."
+    },
+    {
+      "to": "france-insee-sirene",
+      "type": "joins_on",
+      "via": "SIRET",
+      "note": "Identifies buyers and awardees (sector, size, location)."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN (first 9 digits of SIRET)",
+      "note": "Company register for awardees."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Insolvency and legal events of awardees."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "CPV / buyer",
+      "note": "Above-EU-threshold French awards also appear in TED."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "OCDS",
+      "note": "The registry lists the OCDS-format French feed."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "organisation identifiers",
+      "note": "Lobbying register entities that also win public contracts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PLACE (Plateforme des achats de l'Etat) tender documents",
+      "url": "https://www.marches-publics.gouv.fr/",
+      "why": "State tender documents (cahiers des charges) are text, not in DECP."
+    },
+    {
+      "name": "decp-processing output (Parquet/CSV tabular export)",
+      "url": "https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-tabulaires",
+      "why": "Flattened tabular version, easier to ingest; same records."
+    },
+    {
+      "name": "Spain PLACSP open data (licitaciones perfiles del contratante, yearly ATOM zips 2012-2026)",
+      "url": "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx",
+      "why": "Whole Spanish public procurement as yearly zips of ATOM/XML. contrataciondelsectorpublico.gob.es served a certificate chain that the macOS trust store rejects, so it was not fetched; try from a host with the FNMT root CA."
+    },
+    {
+      "name": "Italy ANAC open data (CIG tenders and awards)",
+      "url": "https://dati.anticorruzione.it/opendata",
+      "why": "Italian national tender register; the portal's WAF rejected scripted requests (Request Rejected) during research."
+    }
+  ]
+}

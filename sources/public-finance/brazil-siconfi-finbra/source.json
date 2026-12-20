@@ -1,0 +1,165 @@
+{
+  "id": "brazil-siconfi-finbra",
+  "name": "Brazil SICONFI / FINBRA: annual accounts (DCA) of every state and municipality (Tesouro Nacional)",
+  "vertical": "public-finance",
+  "publisher": "Secretaria do Tesouro Nacional (STN), Brazil",
+  "jurisdiction": "BR",
+  "homepage": "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf",
+  "description": "Line-item annual accounts (Declaracao de Contas Anuais, successor of FINBRA) for each of the roughly 5,600 Brazilian municipalities, 26 states, the Federal District and the Union: realised revenue by source, expenses by function and sub-function, balance-sheet assets and liabilities, and budget-execution items. It is the municipal and state counterpart of the Census Annual Survey of State and Local Government Finances and underpins Brazilian sub-sovereign credit analysis.",
+  "data_types": [
+    "government accounts",
+    "budget execution",
+    "balance sheet",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "IBGE municipality code",
+    "CNPJ",
+    "UF",
+    "account code (cod_conta)"
+  ],
+  "update_frequency": "annual (DCA); the same API also carries bimonthly RREO and four-monthly RGF",
+  "coverage": {
+    "start": "2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key and no stated limit; fetcher throttles to about one request per second.",
+    "endpoints": [
+      "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/entes",
+      "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=&no_anexo=&id_ente=",
+      "https://apidatalake.tesouro.gov.br/docs/siconfi/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and well-behaved, but there is no bulk file: one request per entity x annex x year, about 435,000 requests for 2014 onward (62,000 entity-years x 7 annexes) (days at one request per second). The helper throttle sets the pace."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) per Tesouro Transparente catalogue",
+    "url": "https://www.tesourotransparente.gov.br/",
+    "redistribution": "conditional",
+    "notes": "Catalogue entries on Tesouro Transparente list odc-odbl (attribution and share-alike); confirm before redistributing."
+  },
+  "size": {
+    "records_estimate": 52000000,
+    "bytes_estimate": 17600000000,
+    "tokens_estimate": 5700000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "./ofd test fetched 12 entities spread across the entity list for 2023 (7 annexes): 11,702 rows, 4.0 MB, 3.1 bytes per token, mean about 334 KB per entity-year. Years 2014-2025 (2013 returns nothing, verified) x 5,598 entities x about 0.93 that actually file (24/25 and 23/25 in a random check) = about 62,000 entity-years; early years run about 15% smaller (spot checks of 2015 vs 2025), so about 17.6 GB / 3.1 = 5.7B tokens. Rows repeat the institution name and account labels, so information density per token is low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SICONFI open-data API docs (official)",
+      "url": "https://apidatalake.tesouro.gov.br/docs/siconfi/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Endpoint parameters and annex names."
+    },
+    {
+      "name": "Base dos Dados / basedosdados.org SICONFI tables",
+      "url": "https://basedosdados.org/dataset/br-tesouro-siconfi",
+      "license": "CC BY 4.0 (per dataset)",
+      "used": "consulted",
+      "notes": "BigQuery mirror of the same data; not used."
+    },
+    {
+      "name": "rsiconfi (R client)",
+      "url": "https://github.com/tchiluanda/rsiconfi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "R client; MIT licence, endpoint list consulted only."
+    }
+  ],
+  "prior_art_searched": "GitHub (siconfi), Base dos Dados, Tesouro Transparente.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of entities (spread evenly over the entity list), year 2023, 7 DCA annexes (I-AB, I-C, I-D, I-E, I-F, I-G, I-HI); 12 takes about 70 seconds. Full run covers every entity and every year 2014..latest-complete, one JSONL per entity-year, resumable; budget several days at the throttled rate and consider running it by state. /rreo, /rgf and /msc_* endpoints are not covered and are listed as leads. The anexos-relatorios endpoint hung during research, so annex names are hard-coded."
+  },
+  "edges": [
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "concept",
+      "note": "US state and local government finances; same role in another country."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "IBGE municipality code / CNPJ",
+      "note": "Federal transfers to municipalities and spending."
+    },
+    {
+      "to": "brazil-tesouro-direto",
+      "type": "complements",
+      "via": "concept",
+      "note": "Federal debt securities of the same Treasury."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "date",
+      "note": "Macro series for the fiscal period."
+    },
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "complements",
+      "via": "IBGE code",
+      "note": "Population and household context per municipality."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "concept",
+      "note": "Sovereign debt side of the Brazilian public sector."
+    },
+    {
+      "to": "brazil-tesouro-transparente-public-debt",
+      "type": "complements",
+      "via": "UF / entity",
+      "note": "State and federal debt stock behind the balance sheets reported in the DCA."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "complements",
+      "via": "IBGE municipality code",
+      "note": "What each municipality spends (DCA) versus what it buys (purchase records)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SICONFI RREO and RGF endpoints",
+      "url": "https://apidatalake.tesouro.gov.br/docs/siconfi/",
+      "why": "Bimonthly budget execution and fiscal-responsibility reports, same API, finer time resolution."
+    },
+    {
+      "name": "SICONFI MSC (Matriz de Saldos Contabeis)",
+      "url": "https://apidatalake.tesouro.gov.br/docs/siconfi/",
+      "why": "Monthly accounting balance matrices per entity, very large."
+    },
+    {
+      "name": "CAPAG municipal payment-capacity ratings",
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset/capag-municipios",
+      "why": "Treasury credit-capacity grade A-D per municipality (XLSX)."
+    },
+    {
+      "name": "Tesouro Transparente datasets",
+      "url": "https://www.tesourotransparente.gov.br/ckan/",
+      "why": "Federal debt, cash and fiscal result datasets."
+    }
+  ]
+}

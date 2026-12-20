@@ -1,0 +1,213 @@
+{
+  "id": "cook-county-assessor",
+  "name": "Cook County Assessor open data (sales, assessed values, parcel characteristics, appeals)",
+  "vertical": "real-estate",
+  "publisher": "Cook County Assessor's Office (Illinois)",
+  "jurisdiction": "US",
+  "homepage": "https://datacatalog.cookcountyil.gov/browse?q=assessor",
+  "description": "Parcel-level property data for Cook County, Illinois (Chicago and suburbs, about 1.8 million PINs): every recorded sale with buyer and seller names, mailed, certified and board assessed values by PIN and year, residential, condo and commercial characteristics, parcel universe and addresses, permits, appeals and tax-exempt parcels. One of the richest open assessor datasets in the US, and the one most often used to study assessment equity and property tax appeals.",
+  "data_types": [
+    "property assessments",
+    "property transactions",
+    "property characteristics",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "PIN (14-digit parcel id)",
+    "township code",
+    "neighborhood code",
+    "deed doc number"
+  ],
+  "update_frequency": "weekly to annual by dataset",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles anonymous clients; optional SOCRATA_APP_TOKEN raises limits",
+    "endpoints": [
+      "https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.json",
+      "https://datacatalog.cookcountyil.gov/resource/uzyt-m557.json",
+      "https://datacatalog.cookcountyil.gov/resource/pabr-t5kh.json",
+      "https://datacatalog.cookcountyil.gov/resource/nj4t-kc8j.json",
+      "https://datacatalog.cookcountyil.gov/resource/x54s-btds.json",
+      "https://datacatalog.cookcountyil.gov/resource/3r7i-mrz4.json",
+      "https://datacatalog.cookcountyil.gov/resource/csik-bsws.json",
+      "https://datacatalog.cookcountyil.gov/resource/3723-97qp.json",
+      "https://datacatalog.cookcountyil.gov/resource/6yjf-dfxs.json",
+      "https://datacatalog.cookcountyil.gov/resource/y282-6ig3.json",
+      "https://datacatalog.cookcountyil.gov/resource/vgzx-68gb.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata API, but about 202 million rows: ~4,100 requests of 50,000 rows (5-15 s each, several hours). Offset paging times out beyond a few million rows, so the large tables use keyset paging on `pin` (fetcher cuts pages at PIN boundaries; resumable). Per-dataset CSV export at /api/v3/views/<id>/export.csv exists but is a single non-resumable stream."
+  },
+  "license": {
+    "name": "No explicit licence on the portal; Cook County website Terms of Use apply (as-is, no warranty)",
+    "url": "https://www.cookcountyil.gov/terms-use",
+    "redistribution": "unknown",
+    "notes": "The Socrata dataset metadata carries no licence field (only attribution: Cook County Assessor's Office). The previously cited terms URL returned 404. The County Terms of Use state the site content is copyrighted. The Assessor also sells a commercial database subscription (Data Subscription Agreement) for its own web database, which prohibits redistribution; the open-data portal copies are free to access but confirm with opendata@cookcountyil.gov before redistributing a derived corpus. Sales and appeals include private party names."
+  },
+  "size": {
+    "records_estimate": 202245943,
+    "bytes_estimate": 225773248729,
+    "tokens_estimate": 76793622016,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.33,
+    "overlaps_with": [
+      "us-city-building-permits"
+    ],
+    "method": "Row counts re-checked with $select=count(*): assessed values 50.67M, parcel addresses 50.67M, historical parcel universe 50.67M, residential characteristics 30.66M, condo 11.44M, sales 2.72M, current universe 1.86M, others 3.5M = 202.2M. JSON-line bytes per row measured on 200-row samples at the start AND at later keys (366-392, 590-609, 2,221-2,550, 964-1,055, 541-599, 527-531, 3,872 B): sum ~226 GB; divided by 2.94 bytes/token measured by ./ofd test. Audit: all 11 row counts re-checked live and match. The only overlap with another catalogued source is the Chicago share of the permits table (~0.16B tokens, in us-city-building-permits); the earlier overlaps_with entry nyc-dof-property-assessment is a different city and was removed. The rest of the 0.33 is a deliberately conservative discount for year-to-year repetition inside this source (the schema requires a named overlap, so us-city-building-permits is listed).  parcel_universe_historical (~41B tokens) and addresses repeat the same per-PIN attributes every year (counted 0.15 and 0.3), residential/condo characteristics repeat across years (0.6), sales/assessed values/appeals/permits are unique (1.0). Marked supporting because most rows are reference attributes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ccao-data-science GitHub organisation",
+      "url": "https://github.com/ccao-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The assessor's own pipelines and the data dictionary for these datasets; confirms dataset ids."
+    },
+    {
+      "name": "Cook County Open Data portal (Socrata SODA)",
+      "url": "https://datacatalog.cookcountyil.gov/",
+      "license": "open data",
+      "used": "yes",
+      "notes": "Standard paged SODA API used directly."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows (first page) of every dataset (11 datasets). Full run: ~202 M rows, ~226 GB JSON lines. Tables over 1M rows use keyset paging on `pin` (`pin > last ORDER BY pin`, pages cut at PIN boundaries, page files `<table>__pNNNNNNN.jsonl`, `<table>.done` marks a finished table); small tables use $order=:id offset paging. Resumable. Rows with a null pin would be skipped by the keyset filter (none seen in samples). Start with parcel_sales, assessed_values, residential_characteristics. Optional SOCRATA_APP_TOKEN raises throttling."
+  },
+  "edges": [
+    {
+      "to": "nyc-acris",
+      "type": "complements",
+      "note": "Chicago-area counterpart to NYC deed and mortgage records (here as sales)."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "note": "Another large US assessor roll."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "FIPS tract",
+      "note": "Mortgage lending in Cook County census tracts."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "FIPS county 17031",
+      "note": "County permits aggregate Cook County permits."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "FIPS county / tract",
+      "note": "Official HPI for Cook County tracts."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "note": "Sales register comparison."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "ZIP / county",
+      "note": "Income and property tax context."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "influences",
+      "note": "Property assessments set the local property tax base reported in state and local finance data."
+    },
+    {
+      "to": "boston-property-assessment",
+      "type": "complements",
+      "via": null,
+      "note": "Another city assessor roll."
+    },
+    {
+      "to": "philadelphia-property-records",
+      "type": "complements",
+      "via": null,
+      "note": "Another US recorder/assessor dataset."
+    },
+    {
+      "to": "maryland-sdat-real-property-assessments",
+      "type": "complements",
+      "via": null,
+      "note": "Another US state assessment roll."
+    },
+    {
+      "to": "allegheny-county-property-assessments-sales",
+      "type": "complements",
+      "via": null,
+      "note": "Another US county assessment and sales dataset."
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "complements",
+      "via": "Chicago permit records",
+      "note": "The assessor permits table is partly built from municipal permits including Chicago, which us-city-building-permits holds in full (about 0.16B of the 76.8B tokens overlap)."
+    },
+    {
+      "to": "ny-local-assessment-rolls",
+      "type": "complements",
+      "via": null,
+      "note": "Another large US assessment roll."
+    },
+    {
+      "to": "king-county-assessor-data",
+      "type": "complements",
+      "via": null,
+      "note": "Another US county assessor dataset."
+    },
+    {
+      "to": "fhfa-uad-puf",
+      "type": "complements",
+      "via": "property address / PIN",
+      "note": "Appraisals behind GSE mortgages on the same homes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Cook County Treasurer / Clerk property tax bills",
+      "url": "https://www.cookcountytreasurer.com/",
+      "why": "Tax bills and delinquency by PIN."
+    },
+    {
+      "name": "Cook County Recorder of Deeds / Clerk tax sales",
+      "url": "https://www.cookcountyclerkil.gov/",
+      "why": "Tax sale and recorded document data."
+    },
+    {
+      "name": "Assessor ML valuation model data (ccao-data/model-res-avm)",
+      "url": "https://github.com/ccao-data/model-res-avm",
+      "why": "Residential AVM code and assessed value model; data release on the portal (p2kt-hk36)."
+    },
+    {
+      "name": "Illinois Department of Revenue Property Tax Statistics",
+      "url": "https://tax.illinois.gov/research/taxstats/propertytaxstatistics.html",
+      "why": "State-level property tax aggregates by county."
+    }
+  ]
+}

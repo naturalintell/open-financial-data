@@ -1,0 +1,145 @@
+{
+  "id": "fed-mdrm-data-dictionary",
+  "name": "Federal Reserve MDRM Data Dictionary (Micro Data Reference Manual item codes)",
+  "vertical": "banking",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/apps/mdrm/",
+  "description": "The master dictionary of every regulatory reporting item the Federal Reserve and FFIEC agencies collect: roughly 88,000 mnemonic + item-code identifiers (for example RCON2170 total assets, BHCK2170, RIAD4340 net income) with item name, reporting form, start and end dates, confidentiality flag and the long definition and comparability history. It is the decoder ring for Call Report, FR Y-9C, FR Y-14 and UBPR column names, which otherwise are opaque codes.",
+  "data_types": [
+    "data dictionary",
+    "reference",
+    "item definitions"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "MDRM identifier (mnemonic + item code)",
+    "Reporting form number"
+  ],
+  "update_frequency": "quarterly (regenerated daily, changes follow form revisions)",
+  "coverage": {
+    "start": "1970s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; one 8 MB zip.",
+    "endpoints": [
+      "https://www.federalreserve.gov/apps/mdrm/pdf/MDRM.zip",
+      "https://www.federalreserve.gov/apps/mdrm/data-dictionary"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless zip. The CSV has multi-line quoted descriptions with HTML entities (&#x0D;) and a PUBLIC banner line before the header, so use a real CSV parser."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are US government works; the Board asks for no attribution beyond courtesy."
+  },
+  "size": {
+    "records_estimate": 87732,
+    "bytes_estimate": 91199175,
+    "tokens_estimate": 23100000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full CSV is 91,199,175 bytes (zip member size from the zip directory); 87,732 rows counted from a downloaded copy. Sample of 299,968 bytes measured 3.95 bytes/token, so 91.2 MB / 3.95 = 23.1M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FFIEC / Fed MDRM official download page",
+      "url": "https://www.federalreserve.gov/apps/mdrm/data-dictionary",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official bulk zip linked from the data-dictionary page; fetcher reads it by HTTP Range."
+    },
+    {
+      "name": "Fed README for MDRM_CSV.csv",
+      "url": "https://www.federalreserve.gov/apps/mdrm/pdf/MDRM.zip",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Column definitions are inside the zip and downloaded with the sample."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for MDRM parsers (several small pandas snippets, none maintained); the official zip is simpler than any wrapper.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = about N*1500 bytes of the CSV. Full run downloads the 8 MB zip and extracts the 91 MB CSV; seconds."
+  },
+  "edges": [
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "MDRM identifier (RCON/RCFD/RIAD item codes)",
+      "note": "Call Report bulk column names are MDRM codes; this dictionary defines them."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "joins_on",
+      "via": "MDRM identifier (BHCK/BHCP item codes)",
+      "note": "FR Y-9C items are BHCK codes."
+    },
+    {
+      "to": "ffiec-ubpr",
+      "type": "joins_on",
+      "via": "MDRM identifier (UBPR item codes)",
+      "note": "UBPR ratios carry UBPR-prefixed MDRM codes."
+    },
+    {
+      "to": "fed-reporting-forms",
+      "type": "reports_on",
+      "via": "Reporting form number",
+      "note": "Dictionary items map to the forms and instructions catalogued there."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "MDRM identifier (FR Y-14 items)",
+      "note": "FR Y-14 stress-test collections use MDRM items."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "complements",
+      "via": "MDRM identifier",
+      "note": "FDIC RIS variables derive from the same Call Report items."
+    },
+    {
+      "to": "ncua-call-reports",
+      "type": "complements",
+      "via": "account code",
+      "note": "Credit-union equivalent uses NCUA account codes instead of MDRM."
+    },
+    {
+      "to": "chicago-fed-commercial-bank-data-1976-2021",
+      "type": "joins_on",
+      "via": "MDRM identifier (RCFD/RCON/RIAD codes)",
+      "note": "Chicago Fed 1976-2010 Call Report files use MDRM mnemonics as variable names."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC Call Report forms and instructions (031/041/051)",
+      "url": "https://www.ffiec.gov/resources/reporting-forms",
+      "why": "The instruction PDFs give the prose definition behind each MDRM item."
+    },
+    {
+      "name": "FFIEC CDR taxonomy / XBRL schema",
+      "url": "https://cdr.ffiec.gov/public/",
+      "why": "XBRL concept names map to MDRM codes."
+    }
+  ]
+}

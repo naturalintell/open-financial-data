@@ -1,0 +1,119 @@
+{
+  "id": "nmls-consumer-access",
+  "name": "NMLS Consumer Access (mortgage loan originators, lenders, brokers and other state-licensed financial firms and individuals)",
+  "vertical": "entities-ownership",
+  "publisher": "State Regulatory Registry LLC (CSBS)",
+  "jurisdiction": "US",
+  "homepage": "https://www.nmlsconsumeraccess.org/",
+  "description": "The public lookup of the Nationwide Multistate Licensing System: for each licensed mortgage loan originator, mortgage company, consumer lender, debt collector and money transmitter, the NMLS id, state licences, employment history, and public regulatory actions. It links people to the firms they originate loans for and to state enforcement.",
+  "data_types": [
+    "professional licences",
+    "employment history",
+    "regulatory actions",
+    "people and firms"
+  ],
+  "formats": [
+    "html (lookup application)"
+  ],
+  "identifiers": [
+    "NMLS ID (individual and company)",
+    "state licence numbers",
+    "firm name"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not documented.",
+    "endpoints": [
+      "https://www.nmlsconsumeraccess.org/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "A scripted GET of the site, including its terms page, returned HTTP 403 (bot protection) when tested; the lookup is per entity with no bulk or API."
+  },
+  "license": {
+    "name": "NMLS Consumer Access terms of use (page not retrievable by script)",
+    "url": "https://www.nmlsconsumeraccess.org/TermsOfUse.aspx",
+    "redistribution": "unknown",
+    "notes": "Could not read the terms; assume no bulk reuse. State regulators receive NMLS data through their own channel."
+  },
+  "size": {
+    "records_estimate": 600000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 900000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED, not measured: roughly 600,000 individual and company records x ~5 kB of detail / ~3.3 bytes per token = ~900M tokens. Blocked, not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Review the terms of use in a normal browser.",
+      "Ask CSBS / State Regulatory Registry about a data licence.",
+      "In parallel, harvest state-published licensee lists (state regulator open-data portals)."
+    ],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "NMLS Consumer Access (403), GitHub; no feed found",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Some states publish licensee lists as open data (search state Socrata portals for 'mortgage' and 'licensee').",
+    "declared": "blocked",
+    "blocked_reason": "nmlsconsumeraccess.org (including its terms page) returns HTTP 403 to scripted clients (re-verified later); the lookup is per entity with no bulk file or public API, so collection by script would circumvent bot protection. A Socrata catalogue search by a later check found no US state open-data table of mortgage originators; HMDA's originator NMLSR ID field is the indirect public route."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "NMLS ID",
+      "note": "HMDA records carry the loan originator NMLSR ID"
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "reports_on",
+      "via": "NMLS ID / company name",
+      "note": "Federal actions against licensed lenders and originators"
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "complements",
+      "via": "person name",
+      "note": "Overlapping individuals dual registered as brokers and loan originators"
+    },
+    {
+      "to": "sec-iapd-compilation-feeds",
+      "type": "complements",
+      "via": "person name",
+      "note": "Advisers who also originate mortgages"
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Complaints naming licensed lenders"
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "complements",
+      "via": "person name / firm name",
+      "note": "Dual-licensed advisers and mortgage originators"
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMDA originator NMLSR ID field",
+      "url": "https://ffiec.cfpb.gov/data-publication/",
+      "why": "HMDA LAR carries originator NMLSR IDs for 2018+, giving an indirect public identifier list of active originators."
+    }
+  ]
+}

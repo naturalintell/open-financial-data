@@ -1,0 +1,162 @@
+{
+  "name": "Reddit finance communities (r/wallstreetbets, r/investing, r/stocks, r/personalfinance, r/CryptoCurrency ...) via Arctic Shift",
+  "publisher": "Arctic Shift (Arthur Heitmann) archive of Reddit",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/ArthurHeitmann/arctic_shift",
+  "description": "All posts and comments of 19 finance-related subreddits since their creation: author, timestamp, score, title or body, thread links. About 7.6M posts and 184M comments (183.7M comments, mostly r/wallstreetbets with 93.7M, r/CryptoCurrency 39.4M, r/personalfinance 15.8M). The largest open record of retail-investor discussion and sentiment, including the 2021 GameStop episode.",
+  "data_types": [
+    "social media posts",
+    "comments",
+    "retail investor discussion"
+  ],
+  "formats": [
+    "json",
+    "zst"
+  ],
+  "identifiers": [
+    "Reddit id (t1_/t3_)",
+    "subreddit",
+    "author",
+    "created_utc",
+    "cashtag/ticker (in text)"
+  ],
+  "update_frequency": "monthly dumps; API near real time",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "'Limited API, no guarantees' (README): returns HTTP 429/'Timeout. Maybe slow down' under load; monthly .zst dumps by torrent are the intended bulk route.",
+    "endpoints": [
+      "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit={s}&sort=asc&after={date}&limit=100",
+      "https://arctic-shift.photon-reddit.com/api/comments/search",
+      "https://arctic-shift.photon-reddit.com/api/time_series?key=r/{s}/comments/count&precision=year",
+      "https://academictorrents.com/details/cad23a4958be1af511a0f85d7cdb6b5ff50ea972 (2026-10 dump)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "The API works without a key but ~1.9M calls would be needed for 191M rows at 100 per call, and it times out under load (HTTP 422 'Timeout'): the sample alone took 130 s. The realistic route is the Arctic Shift monthly .zst dumps on Academic Torrents (needs a torrent client, outside this fetcher). Reddit's terms on data use are also unresolved."
+  },
+  "license": {
+    "name": "Reddit user content under Reddit's terms; Arctic Shift tooling open source",
+    "url": "https://www.redditinc.com/policies/data-api-terms",
+    "redistribution": "unknown",
+    "notes": "Reddit's Data API Terms restrict commercial use and require deletion handling; users retain rights in their posts. Treat as research-only until counsel signs off. Do not assume redistribution is allowed. Arctic Shift own code licence is not declared in the repository."
+  },
+  "size": {
+    "records_estimate": 191000000,
+    "bytes_estimate": 70000000000,
+    "tokens_estimate": 22000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "method": "Row counts from the Arctic Shift time_series endpoint per subreddit (sum of yearly counts): 7,601,477 posts and 183,748,259 comments over the 19 subreddits (r/economics and r/Economics are the same count and counted once). ./ofd test on 180 rows with the selected fields: 366 bytes/row, 3.11 bytes/token = ~118 tokens/row: 191.3M rows x 118 = 22.6B tokens (sample is wsb 2012-era comments plus 30 posts per sub, so +/-40%).",
+    "confidence": "low"
+  },
+  "prior_art": [
+    {
+      "name": "Arctic Shift (ArthurHeitmann/arctic_shift)",
+      "url": "https://github.com/ArthurHeitmann/arctic_shift",
+      "license": "no licence declared in repository metadata",
+      "used": "yes",
+      "notes": "API parameters (subreddit, after, sort, limit, fields) and rate-limit behaviour used as documented; its dumps and zst tooling are the bulk route."
+    },
+    {
+      "name": "Arctic Shift download links (monthly .zst dumps, Academic Torrents)",
+      "url": "https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md",
+      "license": "Reddit terms",
+      "used": "consulted",
+      "notes": "Official list of the monthly zst dump torrents (2005-06 to present, e.g. the 2005-06 to 2024-12 bundle) and the download tool. Needs a torrent client, so not scriptable here; the right route for the full volume. The old Pushshift torrent link in this entry returned 404 during a later check."
+    },
+    {
+      "name": "PRAW / Reddit official API",
+      "url": "https://www.reddit.com/dev/api/",
+      "license": "Reddit terms",
+      "used": "no",
+      "notes": "Needs OAuth credentials and returns only recent items; not suitable for history."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = comments from r/wallstreetbets plus limit/3 posts from each of the first three subreddits. Full run pages every post and comment of SUBREDDITS oldest first (resumable from the last created_utc in each .jsonl) but at ~100 rows per slow call it is impractical; prefer the monthly .zst dumps and filter by subreddit. The API sometimes answers its own timeouts with HTTP 422; the code sleeps and retries."
+  },
+  "edges": [
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "influences",
+      "via": "ticker",
+      "note": "r/wallstreetbets activity preceded short squeezes visible in short volume."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "influences",
+      "via": "ticker",
+      "note": "Retail crowding in discussed stocks."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "influences",
+      "via": "ticker, date",
+      "note": "Mentions and prices for event studies."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker / cashtag",
+      "note": "Match $TICKER mentions to issuers."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "note": "Institutional holdings versus retail attention."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "via": "coin symbol",
+      "note": "r/CryptoCurrency discussion versus coin prices."
+    },
+    {
+      "to": "stackexchange-dumps",
+      "type": "complements",
+      "note": "Expert Q&A versus retail discussion."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Arctic Shift monthly dumps (RC_/RS_ .zst)",
+      "url": "https://github.com/ArthurHeitmann/arctic_shift/releases",
+      "why": "All of Reddit by month, ~3 TB; filter to finance subreddits locally."
+    },
+    {
+      "name": "Additional finance subreddits: r/SecurityAnalysis, r/ETFs, r/Fire, r/REBubble, r/Forex, r/pennystocks, r/SPACs, r/options",
+      "url": "https://arctic-shift.photon-reddit.com/api/subreddits/search?subreddit_prefix=stock",
+      "why": "Extend SUBREDDITS; use the subreddits search endpoint to find more by prefix."
+    },
+    {
+      "name": "StockTwits API",
+      "url": "https://api.stocktwits.com/developers/docs",
+      "why": "Cashtag-tagged retail messages with bullish/bearish labels."
+    },
+    {
+      "name": "Hacker News full dump",
+      "url": "https://github.com/HackerNews/API",
+      "why": "Startup, VC and tech discussion."
+    },
+    {
+      "name": "Twitter/X academic archive",
+      "url": "https://developer.x.com/en/docs/x-api",
+      "why": "Financial Twitter; paid API now, blocked for free collection."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "reddit-finance-arctic-shift",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

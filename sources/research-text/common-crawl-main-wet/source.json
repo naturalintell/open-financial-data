@@ -1,0 +1,171 @@
+{
+  "id": "common-crawl-main-wet",
+  "name": "Common Crawl main crawls: WET plain-text extracts (finance share)",
+  "vertical": "research-text",
+  "publisher": "Common Crawl Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://commoncrawl.org/get-started",
+  "description": "Plain-text extracts (WET files) of every page in the Common Crawl main web crawls since 2008, about 100,000 files and 2-3 billion pages per crawl. One record is a page URL plus its extracted text; the finance-relevant slice (broker and bank sites, issuer investor-relations pages, financial blogs, forums, regulators) is a roughly 1-3% share that has to be cut by domain list, URL pattern or classifier because no finance filter exists upstream.",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "forum text"
+  ],
+  "formats": [
+    "warc.wet.gz"
+  ],
+  "identifiers": [
+    "URL",
+    "domain",
+    "crawl id",
+    "language"
+  ],
+  "update_frequency": "monthly crawl (about one crawl every 4-6 weeks)",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Common Crawl asks for few parallel connections and answers 503 SlowDown when over its limit; use the S3 bucket (s3://commoncrawl, anonymous) from inside AWS for speed.",
+    "endpoints": [
+      "https://index.commoncrawl.org/collinfo.json",
+      "https://data.commoncrawl.org/crawl-data/{crawl}/wet.paths.gz",
+      "https://data.commoncrawl.org/crawl-data/{crawl}/segments/{seg}/wet/{file}.warc.wet.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Every file is a trivial keyless download, but one crawl is 100,000 files and about 6.6 TB gzipped (about 18 TB of text) and the finance subset needs a filter pass over all of it, per crawl, across 100+ crawls. Nothing here is hard to fetch; the volume makes the full collection a data-engineering job (run it next to the data in AWS)."
+  },
+  "license": {
+    "name": "Common Crawl Terms of Use (data collection); underlying page content remains the copyright of each site",
+    "url": "https://commoncrawl.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Common Crawl grants access to the crawl but not rights in the pages; republishing text needs the page owner's licence or a fair-use/TDM basis. CCBot honours robots.txt, so reuters.com, ft.com, wsj.com, bloomberg.com and nytimes.com are largely absent."
+  },
+  "size": {
+    "records_estimate": 750000000,
+    "bytes_estimate": 4300000000000,
+    "tokens_estimate": 500000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "dolma3-pool-cc-finance-business",
+      "nemotron-cc-finance",
+      "hplt-v2-cleaned-finance"
+    ],
+    "method": "Finance-relevant share only. One WET file is about 66 MB gz (3 sampled, 65-68 MB) x 100,000 files = 6.6 TB gz per crawl; sample 12 MB gz expanded to 32.5 MB text in 3,585 pages (2.7x), so about 18 TB / 4.2 bytes per token = 4.2T raw tokens per crawl. Cross-crawl deduplication is assumed to leave about 43T unique tokens in all crawls (anchor: FineWeb keeps 18.5T English tokens after dedup and quality filtering, English is about 43% of crawled pages, raw is about 1.5x the filtered size) of which the keyword-density classifier (at least 2 strong finance terms and 12 finance terms per 1,000 words) flagged 0.97% of words in the 3,468-page sample (2.0% among English pages, 26 of 1,127). Taken as 1.5% overall x 65T = about 1T tokens. Low confidence: classifier is crude, one 12 MB sample, dedup factor assumed. Reconciliation (text hunt, web-crawl task): 50,564 pages from 7 crawls (2013-2026) put body text at 31% of WET bytes and financial text at 1.3% of body text (3.8% of English) at 60-70% precision; with cross-crawl repeats and the Dolma 3 dedup funnel the unique finance, economics and business text is about 0.5T tokens (range 0.3-0.8T), not the earlier 1000B. The easy routes to it are dolma3-pool-cc-finance-business, nemotron-cc-finance and hplt-v2-cleaned-finance.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Common Crawl get-started and data docs",
+      "url": "https://commoncrawl.org/get-started",
+      "license": "CC terms of use",
+      "used": "yes",
+      "notes": "Path layout, wet.paths.gz listing and range-request behaviour taken from the official docs."
+    },
+    {
+      "name": "ccmr / cc-pyspark (commoncrawl/cc-pyspark)",
+      "url": "https://github.com/commoncrawl/cc-pyspark",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reference Spark jobs for running a per-WET filter over a whole crawl; use for the collection run."
+    },
+    {
+      "name": "warcio",
+      "url": "https://github.com/webrecorder/warcio",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Standard WARC reader for the saved files (not needed for the fetcher itself)."
+    },
+    {
+      "name": "HuggingFace datatrove",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline that produced FineWeb from the same WET/WARC files; reusable URL and language filters."
+    }
+  ],
+  "prior_art_searched": "GitHub (commoncrawl org, cc-pyspark, cc-mrjob), PyPI (warcio, cdx_toolkit), HuggingFace datatrove docs, Common Crawl get-started page.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of WET files (1-3), each cut to the first 12 MB. Full run defaults to the newest 4 crawls (about 400,000 files, 26 TB gz); extend CRAWLS in the collection run and add a domain/keyword pre-filter so only finance pages are stored. Run from AWS us-east-1 against s3://commoncrawl where egress is free."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "CC-NEWS is the news-only crawl; main-crawl WET adds blogs, forums, IR pages and regulator sites."
+    },
+    {
+      "to": "common-crawl-finance-domain-index",
+      "type": "complements",
+      "via": "URL, crawl id",
+      "note": "The finance domain index gives the WARC byte offsets of the finance pages in these same crawls (the index is built over this crawl, not the reverse)."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "via": "URL",
+      "note": "FineWeb is the cleaned, deduplicated English derivative of the same crawls."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "issuer domain -> ticker/CIK",
+      "note": "Issuer websites in EDGAR let investor-relations pages be tied to a CIK."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "article URL",
+      "note": "GDELT indexes news URLs that also appear in the crawl."
+    },
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "note": "Encyclopedic context for the same companies and instruments."
+    },
+    {
+      "to": "reddit-finance-arctic-shift",
+      "type": "complements",
+      "note": "Social discussion versus open-web commentary."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Common Crawl columnar index (Parquet)",
+      "url": "https://commoncrawl.org/blog/index-to-warc-files-and-urls-in-columnar-format",
+      "why": "Filter by domain with Athena/DuckDB before fetching a single WARC; the practical way to cut the finance subset."
+    },
+    {
+      "name": "Common Crawl web graphs (host and domain level)",
+      "url": "https://commoncrawl.org/web-graphs",
+      "why": "Link graph between finance publishers, issuers and regulators; free Parquet."
+    },
+    {
+      "name": "OpenWebSearch.eu Open Web Index",
+      "url": "https://openwebindex.eu/",
+      "why": "Open, enriched web index with language and topic labels; may offer a finance topic cut."
+    },
+    {
+      "name": "Dolma (AI2)",
+      "url": "https://huggingface.co/datasets/allenai/dolma",
+      "why": "ODC-By/AI2 ImpACT mix of CC, Reddit, books; derived, overlaps FineWeb."
+    },
+    {
+      "name": "RedPajama-Data-V2",
+      "url": "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2",
+      "why": "CC-derived with quality signals per document; filter on finance domains."
+    }
+  ]
+}

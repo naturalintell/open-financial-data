@@ -1,0 +1,152 @@
+{
+  "id": "sec-form-adv-brochures",
+  "name": "SEC Form ADV Part 2A brochures (bulk PDFs, 2007-2024)",
+  "vertical": "private-markets",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/foia-services/frequently-requested-documents/form-adv-data",
+  "description": "The plain-English narrative brochure every registered adviser must file and update annually: services, fee schedules, investment strategies and their risks, conflicts of interest, custody, disciplinary history and, for private fund managers, how funds are valued and carried interest handled. SEC publishes monthly zips of all brochures (about 400-600 MB each) plus CSV files that map each PDF to the adviser CRD. A very large body of unique professional prose about asset managers.",
+  "data_types": [
+    "text",
+    "filings",
+    "documents"
+  ],
+  "formats": [
+    "pdf",
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "CRD",
+    "SEC file number (801-)",
+    "brochure version ID"
+  ],
+  "update_frequency": "monthly until Dec 2024; since Jan 2025 only per-firm on IAPD",
+  "coverage": {
+    "start": "2007",
+    "end": "2024-12 (bulk); 2025+ via IAPD"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, contact email in User-Agent",
+    "endpoints": [
+      "https://www.sec.gov/files/adv-brochures-{yyyy}-{month}.zip",
+      "https://www.sec.gov/foia/docs/adv/part2/adv_brochures_{yyyy}_{mon}.zip (2021)",
+      "https://www.sec.gov/files/adv-brochure-mapping-{yyyymmdd}-{yyyymmdd}.csv",
+      "https://www.sec.gov/files/adv-brochures-{yyyy}-{part}-{total}.zip (2007-2019 archive)",
+      "index pages: https://www.sec.gov/foia-services/frequently-requested-documents/form-adv-data and https://www.sec.gov/foia/form-adv-part-2-data-archive"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "172 zip downloads (90 monthly zips 2020-2024, 82 archive zips 2007-2019) plus 28 mapping CSVs, each zip 0.4-0.7 GB for 2024: simple but about 50-60 GB and slow. Naming varies by year and folder, so the fetcher reads links from the two index pages (checked: 118 files on the 2020-2024 page, 82 on the archive). From 2025 SEC no longer publishes brochure zips (IAPD only)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "Brochures are public SEC filings. Each PDF is the adviser's own text; SEC redistributes it as public record."
+  },
+  "size": {
+    "records_estimate": 300000,
+    "bytes_estimate": 60000000000,
+    "tokens_estimate": 2400000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "method": "ESTIMATE, not measured: SEC page lists 2024 monthly zips of 385-663 MB (mean about 480 MB); 90 monthly zips 2020-2024 (about 40 GB if all similar, older months smaller) + 82 archive zips 2007-2019 (sizes not listed) = about 50-60 GB of PDFs. At 14 bytes per token (tokens.BYTES_PER_TOKEN pdf) = about 4B tokens. Raw volume about 4B tokens; annual re-filing of near-identical brochures is assumed to repeat about 40%, so tokens_estimate counts the distinct 2.4B. Audit: the archive page lists 82 zips for 2007-2019 with no sizes (many are 2009-2010 two-file years, 2011-2019 split into 4-11 parts), so the 50-60 GB total and the 14 bytes/token PDF convention remain unmeasured; scanned brochures would yield no text. Figure left unchanged, confidence low; re-measure with pdftotext on a sample spanning years.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-form-adv-brochures. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC Form ADV Part 2 data archive (official)",
+      "url": "https://www.sec.gov/foia/form-adv-part-2-data-archive",
+      "license": "US public domain",
+      "used": "yes",
+      "notes": "Fetcher reads the file links from this page and the newer Form ADV data page."
+    },
+    {
+      "name": "Apify IAPD scrapers returning Part 2A PDF links",
+      "url": "https://apify.com/automation-lab/sec-investment-adviser-public-disclosure-scraper",
+      "license": "commercial",
+      "used": "no",
+      "notes": "Per-firm link harvesters; bulk zips make them unnecessary through 2024."
+    }
+  ],
+  "prior_art_searched": "Web searches for GitHub/PyPI projects that bulk-download ADV brochures (none maintained found); SEC FOIA pages; Apify store.",
+  "fetch": {
+    "sample_limit": 3,
+    "sample_limit_meaning": "N = PDFs read out of the newest brochure zip with HTTP Range requests (plus the newest mapping CSV); sample value 3.",
+    "full_fetch_notes": "Downloads every brochure zip and mapping CSV listed on both pages (about 50-60 GB, resumable). For 2025 onward the brochure PDFs exist only per firm on IAPD (see sec-iapd-adviser-api, link in the detail JSON). Extract text with a PDF tool in the processing stage; many brochures repeat year to year, so de-duplicate by CRD and version."
+  },
+  "edges": [
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "CRD",
+      "note": "Part 1 structured answers for the same advisers."
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "complements",
+      "via": "CRD",
+      "note": "Per-firm JSON with brochure and Form CRS links, and the only source for 2025 onward."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "note": "Brochures describe the private funds whose offerings appear in Form D."
+    },
+    {
+      "to": "sec-private-fund-statistics",
+      "type": "complements",
+      "note": "Narrative descriptions behind the Form PF aggregates."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CRD, firm name",
+      "note": "Same managers' reported holdings."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "CRD, firm name",
+      "note": "Brochures disclose disciplinary history that enforcement documents describe."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Required by Advisers Act Rule 204-3 (17 CFR 275.204-3) and Form ADV Part 2."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Form CRS (Part 3) relationship summaries on IAPD",
+      "url": "https://adviserinfo.sec.gov/",
+      "why": "Two-page client summaries; PDF links appear in IAPD JSON."
+    },
+    {
+      "name": "FCA firm brochures / Pillar 3 disclosures of UK managers",
+      "url": "https://register.fca.org.uk/",
+      "why": "UK analogue of narrative adviser disclosures."
+    },
+    {
+      "name": "Preqin / PitchBook fund manager profiles",
+      "url": "https://www.pitchbook.com/",
+      "why": "Commercial analogue, paywalled."
+    }
+  ]
+}

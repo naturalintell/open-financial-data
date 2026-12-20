@@ -1,0 +1,192 @@
+{
+  "id": "destatis-genesis",
+  "name": "Destatis GENESIS-Online web service",
+  "vertical": "macro",
+  "publisher": "Statistisches Bundesamt (Destatis), Germany",
+  "jurisdiction": "DE",
+  "homepage": "https://www-genesis.destatis.de/",
+  "description": "About 20,000 tables of German federal statistics: national accounts, CPI, labour market, industry, foreign trade, public finance, construction, population and microcensus. One record is a cell of a table with its classification values and period.",
+  "data_types": [
+    "time series",
+    "statistical tables",
+    "national accounts",
+    "prices"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "json"
+  ],
+  "identifiers": [
+    "GENESIS table code",
+    "WZ2008 (NACE)",
+    "AGS municipality key",
+    "NUTS"
+  ],
+  "update_frequency": "continuous per table",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "fair use; large tables need asynchronous jobs",
+    "endpoints": [
+      "https://genesis.destatis.de/genesisWS/rest/2020/catalogue/tables",
+      "https://genesis.destatis.de/genesisWS/rest/2020/data/tablefile"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free account required; large tables must be requested as background jobs; ~20,000 tables."
+  },
+  "license": {
+    "name": "Data licence Germany - attribution - 2.0 (dl-de/by-2-0)",
+    "url": "https://www.destatis.de/EN/Service/Legal-Notice/CopyrightGENESISOnlineDatabase.html",
+    "redistribution": "conditional",
+    "notes": "Data licence Germany - attribution - 2.0; commercial reuse allowed, name source and licence."
+  },
+  "size": {
+    "records_estimate": 2000000000,
+    "bytes_estimate": 60000000000,
+    "tokens_estimate": 20000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed, not measured (login required): ~20,000 tables x 3 MB CSV, order of magnitude only. Destatis press release: over 1.2 billion figures from 306 statistics (2021).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "GENESIS_USER",
+      "GENESIS_PASSWORD"
+    ],
+    "steps": [
+      "Open https://genesis.destatis.de/datenbank/online and use \"Registration\" (top right) to create a free account with an e-mail address; confirm the activation mail. The web service rejects anonymous calls (checked: error 15 without credentials), and the old host www-genesis.destatis.de now redirects with HTTP 307.",
+      "Optionally create an API token under \"My account\"; with a token, use it as GENESIS_USER and leave the password empty.",
+      "Add to the .env file in the repo root: GENESIS_USER=<user name or token> and GENESIS_PASSWORD=<password, or leave empty with a token>",
+      "Verify: ./ofd test destatis-genesis (expect status passed)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pystatis",
+      "url": "https://github.com/CorrelAid/pystatis",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Maintained client for GENESIS/Regionalstatistik/Zensus; credentials as headers username/password, API token as username."
+    },
+    {
+      "name": "Destatis web service docs",
+      "url": "https://www.destatis.de/EN/Service/OpenData/api-webservice.html",
+      "license": "dl-de/by-2-0",
+      "used": "yes",
+      "notes": "REST 2020 method names."
+    }
+  ],
+  "prior_art_searched": "GitHub (pystatis, destatis), GENESIS help pages.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of tables (default 5). FULL RUN: the catalogue is enumerated by code prefix (the API returns at most 2,500 tables per call, a full page is split by next digit), then data/tablefile (format ffcsv) per table; tables above the synchronous size limit return a JSON error that is logged to data/_failed.txt and would need the asynchronous jobs API (not implemented). Written against the documented API; untested without credentials."
+  },
+  "edges": [
+    {
+      "to": "bundesbank-time-series",
+      "type": "complements",
+      "via": "period",
+      "note": "Bundesbank monetary data versus federal statistics."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "period",
+      "note": "Yields versus inflation and GDP."
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "complements",
+      "via": "WZ2008 industry code",
+      "note": "Company filings versus sector statistics."
+    },
+    {
+      "to": "germany-offeneregister",
+      "type": "complements",
+      "via": "WZ2008 industry code",
+      "note": "Register entities versus sector statistics."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "NACE, NUTS, period",
+      "note": "Harmonised German series."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "period",
+      "note": "Euro-area aggregates including Germany."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids / SDMX",
+      "note": "DBnomics mirrors a subset of national series; the national office is the primary source."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "insee-bdm",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "istat-sdmx",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "ine-spain-tempus",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    },
+    {
+      "to": "statistics-netherlands-cbs",
+      "type": "complements",
+      "via": "NACE, period",
+      "note": "Euro-area national statistics"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Regionalstatistik (regionalstatistik.de)",
+      "url": "https://www.regionalstatistik.de/genesis/online",
+      "why": "Federal states and municipalities; same API, separate database."
+    },
+    {
+      "name": "Zensus 2022 database",
+      "url": "https://ergebnisse.zensus2022.de/datenbank/online/",
+      "why": "Census 2022 tables, same web service family."
+    },
+    {
+      "name": "Destatis Pressemitteilungen",
+      "url": "https://www.destatis.de/EN/Press/_node.html",
+      "why": "Release text corpus."
+    }
+  ]
+}

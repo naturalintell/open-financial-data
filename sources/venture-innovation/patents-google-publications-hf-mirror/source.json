@@ -1,0 +1,197 @@
+{
+  "name": "Google Patents Public Data publications table (Hugging Face Parquet export, 166.9M publications, US full text)",
+  "vertical": "venture-innovation",
+  "publisher": "Google Patents Public Data (IFI CLAIMS, DOCDB and national offices), exported to Hugging Face by labofsahil",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/labofsahil/patents-publications-dataset",
+  "description": "The patents.publications table of Google Patents Public Data as 56 Parquet files: 166.9M patent publications from about 100 offices (CN, JP, US, WO, KR, EP, GB, FR, DE and others, 1782 to 2025), each with title, abstract, claims (US and a few offices) and description (US only) in the original language, plus HTML copies of claims and description, family id, CPC/IPC, citations and assignees. It is the keyless route to the BigQuery table that google-patents-public-data describes at difficulty 3, and the only open source of non-US patent abstracts at this scale.",
+  "data_types": [
+    "patent full text (US description and claims)",
+    "patent titles and abstracts (all offices)",
+    "bibliographic metadata",
+    "citations",
+    "classification"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "publication_number",
+    "application_number",
+    "family_id",
+    "pct_number",
+    "CPC",
+    "IPC",
+    "assignee (harmonized)"
+  ],
+  "update_frequency": "static snapshot (file dates to 2026-01)",
+  "coverage": {
+    "start": "1782",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads of public datasets, no documented limit; the API tree listing counts toward the 500 requests per 5 minutes API window",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/labofsahil/patents-publications-dataset/tree/main",
+      "https://huggingface.co/datasets/labofsahil/patents-publications-dataset/resolve/main/patents-publications-{000000000000..000000000055}.parquet",
+      "https://datasets-server.huggingface.co/size?dataset=labofsahil/patents-publications-dataset"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "56 static Parquet files on a Range-capable CDN, no key. The work is 1.03 TB of bandwidth and disk, not requests. Row groups are about 1 GB uncompressed so reading needs pyarrow or DuckDB and column projection (read only the *_localized text columns, not the *_html columns). Not a faithful BigQuery clone: it is a third-party export with no dataset card."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Google Patents Public Data); underlying texts are patent office publications",
+    "url": "https://support.google.com/faqs/answer/7049585",
+    "redistribution": "conditional",
+    "notes": "Google publishes the BigQuery table under CC BY 4.0 with attribution to Google Patents Public Data. The Hugging Face repository itself has no dataset card or licence field, so the mirror's provenance rests on the column schema matching patents-public-data.patents.publications; verify before redistributing. US patent text is a US government work."
+  },
+  "size": {
+    "records_estimate": 166866499,
+    "bytes_estimate": 1435000000000,
+    "tokens_estimate": 351000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "allenai-us-patents",
+      "harvard-hupd-patent-applications",
+      "uspto-patent-grants-fulltext",
+      "uspto-patent-applications-fulltext",
+      "google-patents-public-data",
+      "epo-open-patent-services",
+      "lens-org-patents-scholarly",
+      "cnipa-china-patents",
+      "cipo-canada-patents",
+      "patents-jpo-japan-fulltext-llmjp",
+      "patents-china-abstract-claims-hf",
+      "patents-inpi-france-fulltext-hf",
+      "patents-ep-granted-english-cleaned-hf"
+    ],
+    "method": "Real counts from the Parquet footers of all 56 files (read by HTTP Range, thrift-decoded): 166,866,499 rows; uncompressed bytes of the plain-text columns description 1,098 GB, abstract 201 GB, claims 120 GB, title 15.8 GB (the *_html columns, another 1,460 GB, are markup copies and not counted). Tokens from a decoded sample of 3 row groups in 3 files (171,844 rows, country mix CN 28%, JP 23%, US 17%): 4.19 bytes/token on descriptions, 4.2 on claims, 3.6 on abstracts, so 262B + 29B + 56B + 4B = 351B tokens. Descriptions and claims exist almost only for US documents (description present on 17% of rows, all US; claims on 13%, 75% of US rows); every other office carries title and abstract only (abstract present on 75% of rows), and about half of the abstract bytes are second-language translations of the same abstract, which count once. Unique fraction 0.2 (about 70B) rather than 1.0: the US post-1976 description text of grants is already counted in allenai-us-patents (7.9M documents) and applications repeat grants (A1/B2 pairs); estimated from US row mix in 14 sampled row groups (pre-1976 OCR patents 17% of US rows, design 7%, 2001+ grants 29%, applications and 1976-2000 grants 46%): pre-1976 OCR text about 11B + never-granted applications about 33B + US claims (absent in allenai) about 23B + non-US abstracts and titles de-duplicated across families and translations about 14B = about 80B, rounded down to 70B. The pre-1976 text size is assumed (12 KB per patent), not measured. Correction 2026-12: unique fraction cut from 0.2 to 0.1 (about 35B). The 33B 'never-granted applications' term double-counted US application text already held by allenai-us-patents (which covers published applications), harvard-hupd-patent-applications and uspto-patent-applications-fulltext, and the non-US abstracts overlap patents-jpo-japan-fulltext-llmjp (its text opens with the abstract), patents-china-abstract-claims-hf, patents-inpi-france-fulltext-hf. What is left: pre-1976 OCR text (about 11B, assumed) + US claims not in other sources + residual non-US abstracts; low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "labofsahil/patents-publications-dataset (Hugging Face)",
+      "url": "https://huggingface.co/datasets/labofsahil/patents-publications-dataset",
+      "license": "unspecified on the repo; Google CC BY 4.0 upstream",
+      "used": "yes",
+      "notes": "The file layout and the footer-based column accounting. The fetcher includes a small pure-Python Parquet/Snappy reader (standard library only) so the sample proves real rows."
+    },
+    {
+      "name": "Google Patents Public Data (BigQuery patents-public-data.patents.publications)",
+      "url": "https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Upstream table; needs a Google Cloud project, which is why google-patents-public-data is difficulty 3."
+    },
+    {
+      "name": "google/patents-public-data (GitHub)",
+      "url": "https://github.com/google/patents-public-data",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Schema documentation and example queries for the same table."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (patent, patents, google patents; 25 results per term), GitHub google/patents-public-data, Kaggle and Zenodo mentions; no other full export of the table found.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "56 files of 9 to 21 GB, 1.03 TB in total, resumable (existing files skipped). Sample mode reads only the footer of file 0 plus the first pages of four columns of one row group (a few MB). For the collection run: project only the *_localized text columns; claims_localized and description_localized hold one struct per language, so take the original-language element; skip the *_html columns (markup duplicates); dedupe US documents against allenai-us-patents on publication number before counting."
+  },
+  "edges": [
+    {
+      "to": "google-patents-public-data",
+      "type": "derived_from",
+      "via": "publication_number",
+      "note": "Same BigQuery table; this is the keyless Parquet export of it (set that source's count to zero in favour of this one)."
+    },
+    {
+      "to": "allenai-us-patents",
+      "type": "complements",
+      "via": "publication_number",
+      "note": "US description text overlaps; this adds claims, pre-1976 OCR text, unissued applications and non-US abstracts."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "complements",
+      "via": "application number",
+      "note": "HUPD applications 2004-2018 are a subset of the US application text here."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "derived_from",
+      "via": "patent number",
+      "note": "US grants text originates from USPTO bulk XML."
+    },
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "derived_from",
+      "via": "publication number",
+      "note": "US application text originates from USPTO bulk XML."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Disambiguated inventors and assignees for the US rows."
+    },
+    {
+      "to": "epo-open-patent-services",
+      "type": "joins_on",
+      "via": "family_id / publication_number",
+      "note": "DOCDB family and legal status for the same publications."
+    },
+    {
+      "to": "lens-org-patents-scholarly",
+      "type": "complements",
+      "via": "publication_number",
+      "note": "Lens carries the same patents with scholarly citations."
+    },
+    {
+      "to": "kpss-patent-values",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Stock-market value of US patents (KPSS) joins on the US patent number."
+    },
+    {
+      "to": "patents-jpo-japan-fulltext-llmjp",
+      "type": "complements",
+      "via": "publication_number",
+      "note": "Japanese full text for patents whose abstracts only are in this table."
+    },
+    {
+      "to": "patents-china-abstract-claims-hf",
+      "type": "complements",
+      "via": "publication_number",
+      "note": "Chinese claims for the CN abstracts held here."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "assignee_harmonized name",
+      "note": "Patent assignees match SEC registrants by name; patents explain R&D and IP risk factors in 10-Ks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Google Patents Public Data on Zenodo or Kaggle exports with description text for non-US offices",
+      "url": "https://github.com/google/patents-public-data",
+      "why": "Only US rows carry description text in this export; check whether CN, KR, DE, EP descriptions exist elsewhere in the BigQuery table (patents-public-data.patents.publications_201710 era) and in other mirrors."
+    },
+    {
+      "name": "PatentsView full text bulk tables (brief summary, detail description, claims)",
+      "url": "https://data.uspto.gov/support/transition-guide/patentsview",
+      "why": "Official US claims and description tables, now on the USPTO Open Data Portal."
+    }
+  ],
+  "id": "patents-google-publications-hf-mirror"
+}

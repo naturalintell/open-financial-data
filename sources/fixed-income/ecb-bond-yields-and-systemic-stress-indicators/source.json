@@ -1,0 +1,161 @@
+{
+  "id": "ecb-bond-yields-and-systemic-stress-indicators",
+  "name": "ECB Long-Term Bond Yields (IRS), Composite Indicator of Systemic and Sovereign Stress (CISS) and Financial Market Data (FM)",
+  "vertical": "fixed-income",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/CISS",
+  "description": "Three ECB Data Portal flows: IRS gives monthly 10-year government bond yields used for Maastricht convergence for EU members since 1993; CISS gives the daily Composite Indicator of Systemic Stress for the euro area and the sovereign stress indicator (SovCISS) for each euro-area country, with sub-indices for bond, money, equity, FX and intermediary markets; FM gives daily benchmark bond yields, equity indices, exchange rates and commodity prices. One row is a series observation; together they track sovereign spreads and stress in euro-area bond markets.",
+  "data_types": [
+    "time series",
+    "bond yields",
+    "stress indicators"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "SDMX series key",
+    "ISO country code",
+    "date"
+  ],
+  "update_frequency": "daily (CISS, FM), monthly (IRS)",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented hard limit",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/IRS?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/CISS?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/FM?format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST, one unfiltered request per flow (largest is 84 MB, a few seconds)."
+  },
+  "license": {
+    "name": "ECB statistics reuse policy (CC BY 4.0 for most data)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Attribution required; some FM series come from Bloomberg or other providers and carry provider notes (PROVIDER_FM column), so check redistribution of individual market series. FM mixes ECB-compiled series with commercial-provider market data (Bloomberg, Refinitiv), so the CC BY terms may not cover every FM series; keep PROVIDER_FM when redistributing."
+  },
+  "size": {
+    "records_estimate": 421000,
+    "bytes_estimate": 124400000,
+    "tokens_estimate": 43300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "ecb-yield-curves"
+    ],
+    "method": "Full unfiltered downloads measured directly: IRS 6.38 MB (13,961 rows), CISS 84.32 MB (313,105 rows), FM 33.74 MB (94,221 rows) = 124.4 MB. ./ofd test measured 2.87 bytes/token on the first 100 KB of each flow: 124.4 MB / 2.87 = 43.3M tokens. unique_fraction 0.8 as FM benchmark yields partly duplicate ecb-yield-curves.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB terms",
+      "used": "yes",
+      "notes": "Official SDMX REST service."
+    },
+    {
+      "name": "ECB CISS methodology (Holló, Kremer, Lo Duca)",
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1426.pdf",
+      "license": "ECB",
+      "used": "consulted",
+      "notes": "Documents how the stress index is built."
+    },
+    {
+      "name": "sdmx1 / ecbdata",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python clients for the same API."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for ECB SDMX clients and CISS data loaders.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit=N cuts each flow at about N KB. Full run is three requests totalling about 125 MB. Re-run weekly."
+  },
+  "edges": [
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "date, country",
+      "note": "Aggregate euro yield curves versus country convergence yields and sovereign stress."
+    },
+    {
+      "to": "ofr-financial-stress-index",
+      "type": "complements",
+      "via": "date",
+      "note": "US counterpart stress index (OFR FSI)."
+    },
+    {
+      "to": "eurostat-government-debt-and-bond-yields",
+      "type": "complements",
+      "via": "country, month",
+      "note": "Eurostat publishes the same Maastricht yield (irt_lt_mcby_m) alongside government debt."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "DE, date",
+      "note": "Bund yields behind sovereign spreads."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "influences",
+      "via": "decision date",
+      "note": "Policy announcements move the stress and sovereign yield series."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "country, date",
+      "note": "Rating actions versus sovereign stress spikes."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "date",
+      "note": "Money market rates in the money-market segment of CISS."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "SDMX flow",
+      "note": "Flows in the ECB Data Portal."
+    },
+    {
+      "to": "ecb-cspp-pepp-corporate-bond-holdings",
+      "type": "complements",
+      "via": "date",
+      "note": "Sovereign and corporate stress and yields against Eurosystem asset-purchase holdings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB interest rate statistics (MIR) bank lending and deposit rates",
+      "url": "https://data.ecb.europa.eu/data/datasets/MIR",
+      "why": "Bank interest rates; belongs partly in the banking slice."
+    },
+    {
+      "name": "ECB Internal Liquidity Management (ILM) flow: Eurosystem balance sheet items",
+      "url": "https://data.ecb.europa.eu/data/datasets/ILM",
+      "why": "Eurosystem balance sheet items (ILM) complement H.4.1."
+    }
+  ]
+}

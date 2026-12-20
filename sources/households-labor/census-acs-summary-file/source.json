@@ -1,0 +1,181 @@
+{
+  "id": "census-acs-summary-file",
+  "name": "Census ACS Summary File (table-based, 1-Year and 5-Year)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+  "description": "The full ACS estimate tables (about 1,200 tables including race/ethnicity iterations) with margins of error for every geography the survey publishes: nation, state, county, place, tract, block group, ZCTA, PUMA. One row is a geography and columns are table cells (income distribution, rent and mortgage burden, home value, poverty, employment, commuting, insurance, education). It is the geographic complement to PUMS microdata and the standard source for neighbourhood-level household finance variables.",
+  "data_types": [
+    "small-area household statistics",
+    "income distribution",
+    "housing costs",
+    "poverty",
+    "demographics"
+  ],
+  "formats": [
+    "dat (pipe delimited)",
+    "zip"
+  ],
+  "identifiers": [
+    "GEO_ID (e.g. 1400000US..., tract GEOID)",
+    "state/county/tract/block group FIPS",
+    "table id (B19013)",
+    "ZCTA"
+  ],
+  "update_frequency": "annual (1-Year in September, 5-Year in December)",
+  "coverage": {
+    "start": "2021 (table-based format); earlier years use the older sequence-based layout",
+    "end": "2025 (1-Year), 2024 (5-Year)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/5YRData/5YRData.zip",
+      "https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/1YRData/1YRData.zip",
+      "https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/documentation/",
+      "https://api.census.gov/data/{year}/acs/acs5 (key)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "8 zips, no key; the 5-Year zips are 12 GB each (zip64, handled by Range reads). Per-table .dat files are also served unzipped. 2022 5-Year is not published in this layout, and pre-2021 vintages use the sequence-based layout (a lead)."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Estimates with margins of error; small-area cells carry sampling error."
+  },
+  "size": {
+    "records_estimate": 20000000000.0,
+    "bytes_estimate": 150000000000.0,
+    "tokens_estimate": 66000000000.0,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "census-acs-pums"
+    ],
+    "method": "Content-length of 8 zips: 5-Year 2021, 2023, 2024 = 36.7 GB; 1-Year 2021-2025 = 2.76 GB. Zip directories read live: 2024 5-Year 48.5 GB raw from 12.37 GB (3.9x), 2023/2024 1-Year 1.35 GB raw from 0.56 GB (2.4x), so about 150 GB raw. ./ofd test measured 2.25 bytes per token on two sample tables, giving 66 B tokens raw. unique_fraction 0.4: the 5-Year windows (2017-21, 2019-23, 2020-24) overlap by 3-4 of 5 years, 1-Year tables are subsets of the same survey years, and the estimates derive from the same responses as PUMS.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census ACS summary file directory and table-based SF documentation (official)",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Layout and zip names from live listings."
+    },
+    {
+      "name": "censusdis/censusdis",
+      "url": "https://github.com/censusdis/censusdis",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Python API client for ACS tables; the API route needs a key and one call per table/geography, so bulk zips are used."
+    },
+    {
+      "name": "walkerke/tidycensus",
+      "url": "https://github.com/walkerke/tidycensus",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "R client for the same tables via the API."
+    }
+  ],
+  "prior_art_searched": "GitHub (tidycensus, censusdis); Census summary file pages.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of two tables (b19013g and b01001) from the newest 5-Year zip, read by Range. Full run downloads every 1-Year and 5-Year zip found (about 40 GB), resumable. The geography file (GEO_ID to names) is in the documentation folder and should be fetched in the collection run."
+  },
+  "edges": [
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state, PUMA/county FIPS",
+      "note": "Tables vs microdata of the same survey."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "tract/block group FIPS",
+      "note": "Residential demographics vs workplace jobs."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract",
+      "note": "Tract income and demographics against mortgage applications."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "tract/county FIPS",
+      "note": "Rents and incomes for affordability analysis."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "tract/ZCTA",
+      "note": "Home values."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "ZCTA",
+      "note": "ZIP-level tax return statistics."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "complements",
+      "via": "tract/county FIPS",
+      "note": "Branch location against neighbourhood demographics (CRA analysis)."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "state/county/place FIPS",
+      "note": "Local government finance with resident incomes."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "joins_on",
+      "via": "GEOID",
+      "note": "Geometries for ACS tables."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ACS Summary File sequence-based layout 2009-2020",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2020/",
+      "why": "Earlier vintages in the older Estimates/MOE sequence files; same data, different format."
+    },
+    {
+      "name": "Decennial Census 2020 DHC / Redistricting data at block level",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/",
+      "why": "Block-level population and housing counts; tens of GB."
+    },
+    {
+      "name": "ACS migration flows and commuting flows",
+      "url": "https://www.census.gov/topics/population/migration/guidance/county-to-county-migration-flows.html",
+      "why": "Origin-destination county flows."
+    },
+    {
+      "name": "Census Small Area Income and Poverty Estimates (SAIPE)",
+      "url": "https://www.census.gov/programs-surveys/saipe.html",
+      "why": "Annual county and school-district poverty estimates; small CSV."
+    },
+    {
+      "name": "Opportunity Atlas / Opportunity Insights neighbourhood data",
+      "url": "https://opportunityinsights.org/data/",
+      "why": "Tract-level mobility outcomes from tax records."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "singapore-acra-entities",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "ACRA information on corporate entities (27 per-letter CSVs)",
+      "url": "https://data.gov.sg/collections/2/view",
+      "why": "More detailed per-letter entity datasets."
+    },
+    {
+      "name": "SGX announcements API",
+      "url": "https://www.sgx.com/securities/company-announcements",
+      "why": "Singapore exchange announcements; API returned 401 without a token in testing."
+    },
+    {
+      "name": "MAS financial institutions directory and enforcement",
+      "url": "https://eservices.mas.gov.sg/fid",
+      "why": "Regulated entity register."
+    },
+    {
+      "name": "MAS statistics (eservices.mas.gov.sg/statistics)",
+      "url": "https://eservices.mas.gov.sg/statistics/",
+      "why": "Banking and market statistics."
+    },
+    {
+      "name": "data.gov.sg SingStat and company datasets",
+      "url": "https://data.gov.sg/",
+      "why": "Other open datasets."
+    }
+  ],
+  "name": "Singapore ACRA: entities registered with ACRA (UEN register)",
+  "publisher": "Accounting and Corporate Regulatory Authority (ACRA), via data.gov.sg",
+  "jurisdiction": "SG",
+  "homepage": "https://data.gov.sg/datasets/d_3f960c10fed6145404ca7b821f263b87/view",
+  "description": "Monthly CSV of every entity ever issued a Singapore UEN by ACRA, including companies, sole proprietorships, partnerships, LLPs and foreign companies, with status (live/deregistered), entity type, issue date and registered address street and postcode. The base entity register for Singapore-listed issuers and funds; financial statements and officers are paid via BizFile.",
+  "data_types": [
+    "entity master",
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "UEN",
+    "entity name",
+    "postal code"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1903",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "data.gov.sg open API: moderate anonymous limits.",
+    "endpoints": [
+      "https://api-open.data.gov.sg/v1/public/api/datasets/d_3f960c10fed6145404ca7b821f263b87/poll-download",
+      "https://api-production.data.gov.sg/v2/public/api/datasets/d_3f960c10fed6145404ca7b821f263b87/metadata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless API call returns a pre-signed CSV URL; 235 MB file."
+  },
+  "license": {
+    "name": "Singapore Open Data Licence v1.0",
+    "url": "https://data.gov.sg/open-data-licence",
+    "redistribution": "yes",
+    "notes": "Open licence with attribution; allows commercial reuse and redistribution."
+  },
+  "size": {
+    "records_estimate": 2800000,
+    "bytes_estimate": 234941248,
+    "tokens_estimate": 65000000,
+    "kind": "tabular",
+    "method": "Content-length of the CSV (234,941,248 bytes) / 3.6 bytes per token measured by ./ofd test (sample of 200 KB). Rows estimated at ~84 bytes each.",
+    "confidence": "high",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "data.gov.sg developer API",
+      "url": "https://guide.data.gov.sg/developer-guide/api-overview",
+      "license": "Singapore Open Data Licence",
+      "used": "yes",
+      "notes": "Official poll-download flow."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "Sample mode: N = kilobytes from the head of the CSV (sample 200). One 235 MB file. The pre-signed URL expires quickly: request it right before downloading. Monthly refresh. Later fix: sample downloads are saved as acra_entities.sample.csv so a full run never skips on a truncated file."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "UEN",
+      "note": "LEI records for Singapore entities carry UEN."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "UEN",
+      "note": "Registry mirror."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "",
+      "note": "Peer national company register."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "",
+      "note": "Regional market."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "",
+      "note": "Peer registry."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

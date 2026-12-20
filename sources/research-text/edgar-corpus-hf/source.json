@@ -1,0 +1,156 @@
+{
+  "name": "EDGAR-CORPUS (10-K annual reports split by Item, 1993-2020) on Hugging Face",
+  "publisher": "Loukas et al. (eloukas) via Hugging Face",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+  "description": "About 220k 10-K filings from all US-listed filers 1993-2020 already parsed into plain-text Items (Business, Risk Factors, Properties, Legal Proceedings, MD&A, Financial Statements, ...), one JSON line per filing keyed by CIK and year. The most used open corpus for training and evaluating financial-report language models, and the baseline against which a fuller EDGAR corpus can be compared.",
+  "data_types": [
+    "annual reports",
+    "full text",
+    "sectioned text"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "CIK",
+    "filename (CIK_year)",
+    "year"
+  ],
+  "update_frequency": "static (2020 snapshot)",
+  "coverage": {
+    "start": "1993",
+    "end": "2020"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub plain HTTPS downloads, no token for public datasets; the Hub throttles anonymous clients at high concurrency.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/eloukas/edgar-corpus/tree/main/{year}",
+      "https://huggingface.co/datasets/eloukas/edgar-corpus/resolve/main/{year}/{train|validate|test}.jsonl"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "84 static JSONL files (28 years x 3 splits, 40.7 GB), no key. Hub tree API lists the sizes."
+  },
+  "license": {
+    "name": "Apache-2.0 (dataset); underlying filings are US government public records",
+    "url": "https://huggingface.co/datasets/eloukas/edgar-corpus",
+    "redistribution": "yes",
+    "notes": "The underlying 10-K text is public SEC data; the dataset card states Apache-2.0."
+  },
+  "size": {
+    "records_estimate": 220000,
+    "bytes_estimate": 40700000000,
+    "tokens_estimate": 9200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "sec-10k-annual-reports"
+    ],
+    "method": "Hub tree API: 84 files totalling 40,699,852,536 bytes. ./ofd test measured 4.41 bytes per token on 7.8 MB of 1993 and 2018 samples: 40.7 GB / 4.41 = 9.2B tokens. Record count (~220k filings) is the figure published with the corpus, not recounted. unique_fraction 0 (audit): a parsed extract of 10-K filings that sec-edgar-filings holds in full and raw form; the Item segmentation adds structure, not tokens. Earlier 0.05.",
+    "confidence": "high"
+  },
+  "prior_art": [
+    {
+      "name": "EDGAR-CRAWLER (nlpaueb/edgar-crawler)",
+      "url": "https://github.com/nlpaueb/edgar-crawler",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "The authors' toolkit that built the corpus (download and Item-extract 10-Ks); GPL, so not copied. Used to confirm the section naming (section_1, section_1A ... section_15)."
+    },
+    {
+      "name": "EDGAR-CORPUS paper (Loukas et al. 2021)",
+      "url": "https://aclanthology.org/2021.econlp-1.2/",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Describes the corpus; provides the filing count."
+    },
+    {
+      "name": "Hugging Face Hub files API",
+      "url": "https://huggingface.co/docs/hub/api",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "tree and resolve endpoints used directly; no client library needed."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit>0 = sample mode: first 4 MB of 1993/train.jsonl and 2018/train.jsonl cut at the last full line. Full run: every <year>/<split>.jsonl, ~40.7 GB, resumable. Extends only to 2020: later years need the EDGAR-CRAWLER toolkit or the sec-10k-annual-reports source."
+  },
+  "edges": [
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "derived_from",
+      "via": "CIK + year",
+      "note": "Parsed Items of the same 10-K filings."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "via": "CIK + accession",
+      "note": "Source archive."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Filer metadata (SIC, name, tickers) for each CIK."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "joins_on",
+      "via": "CIK + fiscal year",
+      "note": "Numbers matching the narrative of each annual report."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "complements",
+      "via": "CIK + year",
+      "note": "Structured numbers versus Item text."
+    },
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "complements",
+      "note": "Catalogue of similar corpora on the Hub."
+    }
+  ],
+  "leads": [
+    {
+      "name": "JanosAudran/financial-reports-sec",
+      "url": "https://huggingface.co/datasets/JanosAudran/financial-reports-sec",
+      "why": "Sentence-level 10-K data labelled with next-day returns (EDGAR-CORPUS derived)."
+    },
+    {
+      "name": "hexscr/sec-filings",
+      "url": "https://huggingface.co/datasets/hexscr/sec-filings",
+      "why": "SEC filings text on the Hub; seen in the catalogue."
+    },
+    {
+      "name": "juand-r/ai-sec-10k-filings-since-2020",
+      "url": "https://huggingface.co/datasets/juand-r/ai-sec-10k-filings-since-2020",
+      "why": "10-K text since 2020, fills EDGAR-CORPUS's 2021+ gap."
+    },
+    {
+      "name": "PatronusAI/financebench",
+      "url": "https://huggingface.co/datasets/PatronusAI/financebench",
+      "why": "Question answering over 10-K and 10-Q pages (CC BY-NC)."
+    },
+    {
+      "name": "takala/financial_phrasebank",
+      "url": "https://huggingface.co/datasets/takala/financial_phrasebank",
+      "why": "Labelled financial news sentences, classic sentiment benchmark (CC BY-NC-SA)."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "edgar-corpus-hf",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "argentina-boletin-oficial",
+  "name": "Argentina Boletin Oficial: national normativa (Primera Seccion: laws, decrees, BCRA, CNV, tax resolutions), keyless mirror; live site holds company (Segunda) and procurement (Tercera) notices",
+  "vertical": "regulation",
+  "publisher": "Direccion Nacional del Registro Oficial, Argentina",
+  "jurisdiction": "AR",
+  "homepage": "https://www.boletinoficial.gob.ar/",
+  "description": "One record is one piece of national normativa (law, decree, resolution, disposition, BCRA communication) with its full Spanish text, from 1893 to the present, as 411,000 JSON-lines rows. This is the Primera Seccion; the Segunda Seccion (company notices: incorporations, mergers, capital changes, balance sheets, bankruptcies) and Tercera Seccion (procurement) exist only on the live site, whose firewall bans bulk clients, so they are catalogued here but not fetched.",
+  "data_types": [
+    "laws and regulations",
+    "company notices",
+    "procurement notices"
+  ],
+  "formats": [
+    "jsonl",
+    "html (live site)"
+  ],
+  "identifiers": [
+    "aviso id",
+    "CUIT (in company notices)",
+    "norm number (Resolucion, Decreto)"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "1893 (mirror, normativa); 2010 (live site listings)",
+    "end": "present (mirror refreshed daily)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN for the mirror; the live site's F5 firewall answered 429 with Retry-After 3600 after about 100 requests in a few minutes",
+    "endpoints": [
+      "https://huggingface.co/datasets/marianbasti/boletin-oficial-argentina/resolve/main/boletin-oficial-argentina.jsonl",
+      "https://www.boletinoficial.gob.ar/seccion/{primera|segunda|tercera}/{YYYYMMDD} (live site, untested)",
+      "https://www.argentina.gob.ar/normativa (official source of the mirror)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "fetch.py downloads one keyless 2.07 GB JSON-lines file from a Hugging Face mirror (Primera Seccion only). Rating the live-site route for Segunda and Tercera would be 4: about 2 million requests, a session-cookie infinite-scroll listing and a firewall that bans clients for an hour; it was never completed."
+  },
+  "license": {
+    "name": "Mirror card declares Apache-2.0; underlying normativa are Argentine official acts",
+    "url": "https://huggingface.co/datasets/marianbasti/boletin-oficial-argentina",
+    "redistribution": "conditional",
+    "notes": "The card says license: apache-2.0 and that the data is refreshed daily from argentina.gob.ar/normativa using the sandbox-ai/Boletin-Oficial-Argentina library. Argentine laws and regulations are public documents; no terms page for the live Boletin Oficial was located. Provenance rests on the uploader."
+  },
+  "size": {
+    "records_estimate": 410983,
+    "bytes_estimate": 2070709464,
+    "tokens_estimate": 40000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "bcra-argentina-comunicaciones"
+    ],
+    "method": "Rows 410,983 and 2,070,709,464 bytes from the Hugging Face datasets-server size endpoint. A later check sampled 14 windows of 2 MB spread over the file (5,015 rows): mean full_text 4,420 characters per row, so about 1.8G characters; the summary field repeats the start of full_text in about half of the rows and is excluded, and the file's JSON overhead is about 12%; taking about 1.6G body characters at 4 characters per token gives about 0.4B tokens whole-file (test.json bytes_per_token 3.92 counts the whole JSON line). Mix: Resoluciones 55%, Decretos 15%, Disposiciones 14%, BCRA 4% of rows, Superintendencia de Seguros 2%. Financial share: 2,000-character chunks with at least 5 finance, tax, BCRA, CNV, insurance, securities terms were 6.4%; a later check used 10%: 0.4B x 10% = 40M recorded. The previous 0.8B estimate counted the Segunda and Tercera sections (daily counts of 400 and 120 were assumptions, never measured) which this fetcher does not download. Unique fraction 0.8 because BCRA communications are in bcra-argentina-comunicaciones.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "marianbasti/boletin-oficial-argentina (Hugging Face)",
+      "url": "https://huggingface.co/datasets/marianbasti/boletin-oficial-argentina",
+      "license": "Apache-2.0 (as declared on the card)",
+      "used": "yes",
+      "notes": "The JSONL file fetch.py downloads; Primera Seccion normativa only."
+    },
+    {
+      "name": "sandbox-ai/Boletin-Oficial-Argentina (library that builds the mirror)",
+      "url": "https://github.com/sandbox-ai/Boletin-Oficial-Argentina",
+      "license": "not checked",
+      "used": "consulted",
+      "notes": "Named on the dataset card as the daily updater; scrapes argentina.gob.ar/normativa."
+    },
+    {
+      "name": "Boletin Oficial site structure and JSON scroll endpoint",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Listing, /seccion/actualizar and detalleAviso patterns read from the site's own pages and JavaScript."
+    },
+    {
+      "name": "datos.gob.ar boletin oficial datasets",
+      "url": "https://datos.gob.ar/",
+      "license": "CC-BY (portal default)",
+      "used": "consulted",
+      "notes": "May hold metadata extracts; not checked in depth."
+    }
+  ],
+  "prior_art_searched": "GitHub and datos.gob.ar searched only briefly; no maintained scraper adopted.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes an N-megabyte window 85% into the JSONL file (recent years, whole lines only). Full run downloads the 2.07 GB file (resumable). Segunda and Tercera sections are NOT covered: the live-site route is UNTESTED end to end and no scraper is shipped, because the firewall banned the test client (429, Retry-After 3600) and a later re-run was still banned. If used, keep to one request per 1.5 s, stop on any 429 with a long Retry-After, and consider asking the Registro Oficial for a bulk export."
+  },
+  "edges": [
+    {
+      "to": "argentina-bcra-statistics-api",
+      "type": "governs",
+      "via": "BCRA Comunicacion A / resolution number",
+      "note": "BCRA norms are gazetted in Primera Seccion."
+    },
+    {
+      "to": "spain-borme",
+      "type": "complements",
+      "via": "company notices",
+      "note": "Counterpart commercial gazette."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "company notices",
+      "note": "Counterpart of civil and commercial announcements."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "insolvency and company notices",
+      "note": "Counterpart gazette."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "procurement notices",
+      "note": "Tercera Seccion carries procurement notices; OCDS publishers cover Argentine procurement."
+    },
+    {
+      "to": "brazil-diario-oficial-da-uniao",
+      "type": "complements",
+      "via": "gazette",
+      "note": "Neighbouring federal gazette with similar sections."
+    },
+    {
+      "to": "bcra-argentina-comunicaciones",
+      "type": "complements",
+      "via": "BCRA Comunicacion A / B number",
+      "note": "BCRA norms appear as gazetted resolutions here and as the full communications there."
+    },
+    {
+      "to": "spain-boe-daily-gazette",
+      "type": "complements",
+      "via": "gazette",
+      "note": "Same document type in another jurisdiction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Boletin Oficial Segunda and Tercera Seccion (company and procurement notices)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "why": "Company notices and tenders are the high-volume finance-relevant part and are only on the live site; needs a polite, resumable crawl run from a clean IP."
+    },
+    {
+      "name": "Argentina CNV (Comision Nacional de Valores) resolutions and issuer filings (AIF)",
+      "url": "https://www.argentina.gob.ar/cnv",
+      "why": "Securities regulator rules and prospectuses."
+    },
+    {
+      "name": "IGJ company registry notices",
+      "url": "https://www.argentina.gob.ar/justicia/igj",
+      "why": "Registry behind Segunda Seccion notices."
+    }
+  ]
+}

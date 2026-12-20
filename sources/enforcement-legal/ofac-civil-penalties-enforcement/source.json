@@ -1,0 +1,148 @@
+{
+  "id": "ofac-civil-penalties-enforcement",
+  "name": "OFAC civil penalties and enforcement information (settlements, penalties, findings of violation)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Treasury, Office of Foreign Assets Control",
+  "jurisdiction": "US",
+  "homepage": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
+  "description": "Every OFAC enforcement release since 2003 (current year read from the index page): year tables with date, respondent, number of penalties and total USD, and the PDF settlement agreement, penalty notice or finding of violation describing the sanctions violations, base penalty and mitigating factors. The main record of which banks and companies paid for sanctions breaches.",
+  "data_types": [
+    "enforcement actions",
+    "civil penalties",
+    "sanctions violations"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "jsonl"
+  ],
+  "identifiers": [
+    "respondent name",
+    "penalty amount (USD)",
+    "release date",
+    "sanctions programme"
+  ],
+  "update_frequency": "as actions are published (about 12-20 a year)",
+  "coverage": {
+    "start": "2003",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/{YYYY}-enforcement-information",
+      "https://ofac.treasury.gov/media/{n}/download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static year pages and direct PDF downloads."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://ofac.treasury.gov/",
+    "redistribution": "yes",
+    "notes": "Treasury website content is public domain unless marked."
+  },
+  "size": {
+    "records_estimate": 355,
+    "bytes_estimate": 96000000,
+    "tokens_estimate": 1300000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Distinct /media PDF links: 345 on the 2003-2025 year pages plus 10 on the index page, which carries the current-year (2026) table because the year URL 404s (355 total; the earlier 385 was unsupported). 10 sampled PDFs averaged 270 KB and 15.5k extracted characters (~3.6k tokens, pdftotext); x355 = ~1.3M. The year tables also list ~1,080 rows in all (many older rows without a PDF).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OFAC recent actions / enforcement pages",
+      "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Year pages parsed directly."
+    }
+  ],
+  "prior_art_searched": "ofac.treasury.gov and GitHub; no maintained scraper beyond the site itself.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = newest N table rows with PDFs. Full run: index page (holds the current-year table) + 23 year pages, ~355 PDFs, minutes. Fixed in a later check: the 2026 table was previously missed."
+  },
+  "edges": [
+    {
+      "to": "ofac-sdn",
+      "type": "reports_on",
+      "via": "sanctions programme / entity name",
+      "note": "Penalties are for dealings with SDN-listed persons and embargoed countries."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "note": "Other jurisdictions' lists and enforcement."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Sanctioned entities appearing in penalty narratives."
+    },
+    {
+      "to": "uk-ofsi-publications",
+      "type": "complements",
+      "note": "UK OFSI monetary penalties are the counterpart."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "respondent name",
+      "note": "Parallel DOJ sanctions-evasion prosecutions and DPAs."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "bank name",
+      "note": "Bank regulators often settle in parallel."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "institution name",
+      "note": "Bank respondents map to RSSD via NIC."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "note": "OFAC enforcement guidelines and Federal Register notices."
+    },
+    {
+      "to": "ofac-recent-actions",
+      "type": "complements",
+      "via": "date / sanctions programme"
+    },
+    {
+      "to": "bis-export-enforcement-orders",
+      "type": "complements",
+      "via": "respondent name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "OFAC recent actions feed",
+      "url": "https://ofac.treasury.gov/recent-actions",
+      "why": "Dated feed of designations and general licences, event data for market reactions."
+    },
+    {
+      "name": "OFAC historical SDN archive",
+      "url": "https://ofac.treasury.gov/sanctions-list-service/historical-lists",
+      "why": "Point-in-time lists."
+    }
+  ]
+}

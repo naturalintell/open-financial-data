@@ -1,0 +1,172 @@
+{
+  "id": "enron-email-corpus-cmu",
+  "name": "Enron email corpus (FERC release, CMU maildir of about 517,000 messages)",
+  "vertical": "enforcement-legal",
+  "publisher": "Carnegie Mellon University (Cohen), from the Federal Energy Regulatory Commission Enron investigation",
+  "jurisdiction": "US",
+  "homepage": "https://www.cs.cmu.edu/~enron/",
+  "description": "About 517,000 emails from 150 mostly senior Enron mailboxes, made public by FERC in 2003 during its investigation of the Western energy crisis and Enron's collapse, then cleaned by CMU. The largest public corpus of real internal corporate communication: trading, deal structuring, accounting treatment, regulatory strategy, legal advice and management of a firm that went bankrupt for accounting fraud.",
+  "data_types": [
+    "corporate email (headers and body)"
+  ],
+  "formats": [
+    "tar.gz (maildir)",
+    "jsonl (fetcher output)"
+  ],
+  "identifiers": [
+    "Message-ID",
+    "Enron mailbox owner",
+    "email address"
+  ],
+  "update_frequency": "static (2015-05-07 release)",
+  "coverage": {
+    "start": "1998",
+    "end": "2002"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 443 MB tar.gz over plain HTTP (Accept-Ranges supported). The fetcher parses it to JSONL with the standard library; sample mode reads only a prefix of the stream."
+  },
+  "license": {
+    "name": "Public record released by FERC; CMU distribution with no licence stated",
+    "url": "https://www.cs.cmu.edu/~enron/",
+    "redistribution": "unknown",
+    "notes": "Emails were placed in the public record by FERC (2003) and attachments and some personal messages were removed by CMU. Contains names and addresses of Enron employees and correspondents; the user should decide on pseudonymisation before redistribution. CMU asks users to cite Klimt and Yang (2004). The CMU page distributes the set for researchers, asks users to be sensitive to the privacy of the people involved and notes that many were not involved in the investigation; it still contains ordinary employees' names, addresses and personal messages."
+  },
+  "size": {
+    "records_estimate": 517401,
+    "bytes_estimate": 1230000000,
+    "tokens_estimate": 75000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Archive is 443 MB gz holding 517,401 messages (CMU). Parsed the first 90 MB of the stream (91,873 messages): mean 2,207 characters of subject plus body; tokens.estimate_text gives 4.12 characters per token, so 517k x 2,207 / 4.12 = 277M raw tokens. Same sample: only 63% of message bodies are distinct (the same mail sits in several folders such as all_documents, sent and discussion_threads) and the distinct ones hold 67% of the characters; the rate rises as more mailboxes are read, so 60% distinct is assumed for the whole archive = 166M. Finance and business share: a 40-term lexicon (contract, trading, price, credit, swap, FERC, hedge, audit, ...) at 4 or more hits and 2% density flags 42% of characters (15% of messages, the long ones); the rest is scheduling, personal and forwarded chatter. 166M x 0.45 = 75M tokens. Re-check on the 16,267-message sample: mean subject+body 2,085 characters, 79% distinct bodies in the first 15 MB (63% over 90 MB in a first measurement), 3.84 characters per token; arithmetic reproduces about 75M after dedup and the lexicon share. The 0.45 finance share is a lexicon proxy, so confidence kept medium at best.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "The Pile (EleutherAI) Enron Emails component",
+      "url": "https://github.com/EleutherAI/the-pile",
+      "license": "MIT (code); component from CMU release",
+      "used": "consulted",
+      "notes": "Gao et al. 2020 use this same CMU release (0.88 GiB of text, 5.1 GB deduplicated notes in the paper's appendix) as the Enron Emails component; confirms the route and that it is raw material for pretraining."
+    },
+    {
+      "name": "Klimt and Yang (2004) The Enron Corpus: A New Dataset for Email Classification Research",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-540-30115-8_22",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Describes how the FERC release was cleaned (duplicates, bounced mail); the original paper for the data."
+    },
+    {
+      "name": "EDRM Enron Email Data Set (v2, with attachments)",
+      "url": "https://edrm.net/resources/data-sets/edrm-enron-email-data-set/",
+      "license": "public record",
+      "used": "no",
+      "notes": "Larger rebuild from the FERC PST files with attachments; the download location was not reachable without a browser during this check, kept as a lead."
+    }
+  ],
+  "prior_art_searched": "CMU Enron page, The Pile paper and repository, Hugging Face Enron datasets, EDRM data set page.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit=15 reads the first 15 MB of the gzip stream (about 16,000 messages, 8 s). Full run: 443 MB download plus about 10 minutes of parsing, output about 1.2 GB of JSONL; resumable download."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "Enron Corp CIK 72859",
+      "note": "Enron's own 10-K, 10-Q and 8-K filings that the emails discuss."
+    },
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "derived_from",
+      "via": "FERC Enron investigation (docket PA02-2)",
+      "note": "The emails were released by FERC in its Enron investigation."
+    },
+    {
+      "to": "ferc-enforcement-actions",
+      "type": "reports_on",
+      "via": "Enron market manipulation",
+      "note": "Enforcement outcomes of the Western energy crisis investigation."
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "reports_on",
+      "via": "Enron bankruptcy and criminal cases",
+      "note": "Court record of the cases for which the emails are evidence."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "Enron officers",
+      "note": "SEC litigation against Enron executives."
+    },
+    {
+      "to": "fcic-resource-library",
+      "type": "complements",
+      "via": "corporate internal documents",
+      "note": "Another released corporate email and document set from a financial crisis."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "via": "wholesale power trading",
+      "note": "Modern power transaction reports for the market Enron traded."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements",
+      "via": "accounting disclosure",
+      "note": "SEC staff correspondence with issuers on accounting treatment."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDRM Enron v2 with attachments (PST)",
+      "url": "https://edrm.net/resources/data-sets/edrm-enron-email-data-set/",
+      "why": "About 1.7M items with attachments, likely several times the text of the CMU maildir."
+    },
+    {
+      "name": "FERC Enron documents and Western energy crisis records",
+      "url": "https://www.ferc.gov/industries-data/electric/enron-related-documents",
+      "why": "Official FERC release of Enron documents including Aspen Systems document images; the site returned 403 to an automated client."
+    },
+    {
+      "name": "Hugging Face Enron email derivatives",
+      "url": "https://huggingface.co/datasets?search=enron",
+      "why": "Deduplicated and thread-reconstructed versions; useful for checking the dedup rate."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Maildir messages in the tarball are parsed to JSONL (headers plus plain-text body); dedup and finance-share filtering are later stages.",
+    "inputs": [
+      "enron_mail_20150507.tar.gz"
+    ],
+    "steps": [
+      "./ofd fetch enron-email-corpus-cmu (full run downloads the tarball and writes emails.jsonl)",
+      "drop exact duplicate bodies (md5 of stripped body) to remove cross-folder copies",
+      "optional: keep messages passing the business lexicon filter used for the size estimate",
+      "privacy pass before any training use: pseudonymise names and addresses of non-executive employees and drop clearly personal threads"
+    ],
+    "tools": [
+      "Python standard library email and tarfile"
+    ],
+    "compute": "Download about 2 minutes; parsing 517k messages about 10 CPU-minutes."
+  }
+}

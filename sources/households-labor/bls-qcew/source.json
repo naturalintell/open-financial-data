@@ -1,0 +1,156 @@
+{
+  "id": "bls-qcew",
+  "name": "BLS Quarterly Census of Employment and Wages (QCEW) singlefiles",
+  "vertical": "households-labor",
+  "publisher": "US Bureau of Labor Statistics",
+  "jurisdiction": "US",
+  "homepage": "https://www.bls.gov/cew/",
+  "description": "Near-universe count of US establishments, employment and wages built from state unemployment-insurance tax filings (about 95% of jobs). One row is a county x ownership x NAICS industry x establishment-size cell per quarter, with establishments, monthly employment, total and taxable wages, UI contributions and location quotients. It is the benchmark for payroll employment and the best local-wage dataset for sizing sector and regional exposure.",
+  "data_types": [
+    "employment",
+    "wages",
+    "establishment counts",
+    "regional economics"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "area_fips (county/MSA/state FIPS)",
+    "NAICS industry code",
+    "ownership code",
+    "SIC (pre-2001)"
+  ],
+  "update_frequency": "quarterly (about 5 months after quarter end)",
+  "coverage": {
+    "start": "1990 (singlefiles); 1975 via by-area/by-industry slices",
+    "end": "2026 Q2 as of test"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for data.bls.gov/cew. NOTE www.bls.gov and download.bls.gov return 403 to scripted clients; data.bls.gov/cew is open.",
+    "endpoints": [
+      "https://data.bls.gov/cew/data/files/{year}/csv/{year}_qtrly_singlefile.zip",
+      "https://data.bls.gov/cew/data/files/{year}/csv/{year}_annual_singlefile.zip",
+      "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{area_fips}.csv",
+      "https://data.bls.gov/cew/data/api/{year}/{qtr}/industry/{naics}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "73 static zips (37 quarterly, 37 annual) 1990-2026, no key. Full download is about 11 GB compressed. Zip members are single CSVs up to 2.2 GB, so use streaming parsers."
+  },
+  "license": {
+    "name": "US Government work (public domain); BLS data may be reused with citation",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "redistribution": "yes",
+    "notes": "BLS states its data are in the public domain and may be reused with citation. The BLS copyright page returns 403 to scripts, so the policy was not read live (previously cited linksite.htm is the link policy, not the licence)."
+  },
+  "size": {
+    "records_estimate": 1400000000.0,
+    "bytes_estimate": 80000000000.0,
+    "tokens_estimate": 31500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed content-length of 37 quarterly zips (8.86 GB) and 37 annual zips (2.21 GB) for 1990-2026. Measured zip ratio 7.25x (2022 qtrly: 2,187,945,780 B csv from 301,667,541 B zip) gives about 80 GB csv; ./ofd test measured 2.03 bytes per token on 2,000 rows, so 39.4 B tokens raw. Annual files are averages of the same cells as the quarterly files, so the estimate counts only quarterly (64 GB, 31.5 B tokens) and treats the annual files as duplicate within this source. Audit: re-measured 2.04-2.06 bytes per token on 3 MB heads of the 1995, 2008 and 2022 quarterly singlefiles (remote zip), confirming 2.03. Counted figure stays the quarterly-only 31.5 B (the download with annual files is 39.4 B).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BLS QCEW open data access examples (official)",
+      "url": "https://data.bls.gov/cew/doc/access/data_access_examples.htm",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "URL patterns for singlefiles and the area/industry CSV API are taken from the official documentation."
+    },
+    {
+      "name": "benzipperer/qcew",
+      "url": "https://github.com/benzipperer/qcew",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Scripts that process the QCEW public-use files; confirms the singlefile layout."
+    },
+    {
+      "name": "armollica/qcew-data",
+      "url": "https://github.com/armollica/qcew-data",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Downloads QCEW into a database."
+    }
+  ],
+  "prior_art_searched": "GitHub search 'qcew', BLS developer pages.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = data rows from the newest quarterly singlefile, read by HTTP Range from the remote zip. Full run saves 74 zips (about 11 GB), skipping existing files. Unzip and parse later; each CSV is 0.5-2.2 GB. Pre-1990 data exists only as per-area/per-industry files (not covered)."
+  },
+  "edges": [
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "area_fips, NAICS",
+      "note": "LABSTAT flat files publish selected QCEW series; singlefiles hold every cell."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "NAICS, state/county FIPS",
+      "note": "FRED redistributes state and county wage and employment series built from QCEW."
+    },
+    {
+      "to": "bea-api",
+      "type": "influences",
+      "via": "state/county FIPS",
+      "note": "BEA personal income and GDP-by-state wage components are benchmarked on QCEW."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "state/county FIPS, NAICS",
+      "note": "LODES/QWI are built from the same state UI wage records, adding worker residence and demographics."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "county FIPS, NAICS",
+      "note": "BDS/CBP give establishment dynamics and size classes for the same universe."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "NAICS (via SIC mapping)",
+      "note": "Sector wage and employment trends to set against listed-company headcount and labour cost."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Local wage levels against fair market rents and housing affordability."
+    }
+  ],
+  "leads": [
+    {
+      "name": "QCEW by-area and by-industry slice files (1975-1989)",
+      "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
+      "why": "Pre-1990 history is only in the older slice files; www.bls.gov is bot-blocked so needs a manual or browser route."
+    },
+    {
+      "name": "BLS Business Employment Dynamics (BED)",
+      "url": "https://www.bls.gov/bdm/",
+      "why": "Gross job gains and losses from the same QCEW microdata; flat files at download.bls.gov (bot-blocked)."
+    },
+    {
+      "name": "QCEW State and Area Employment and Wages quarterly news releases and county employment wage tables",
+      "url": "https://www.bls.gov/cew/publications/",
+      "why": "Prose releases usable as text."
+    }
+  ]
+}

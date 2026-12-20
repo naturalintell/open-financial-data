@@ -1,0 +1,174 @@
+{
+  "id": "usitc-hts-schedule",
+  "name": "USITC Harmonized Tariff Schedule of the United States (current release)",
+  "vertical": "trade-supply-chain",
+  "publisher": "US International Trade Commission",
+  "jurisdiction": "US",
+  "homepage": "https://hts.usitc.gov/",
+  "description": "Every line of the US tariff schedule (about 36,000 rows from 2-digit chapter headings down to 10-digit statistical suffixes) with indentation hierarchy, descriptions, units of quantity, general, special (FTA) and column-2 duty rates, footnotes that cite the Chapter 99 trade-action headings (Section 232, 301, IEEPA) and quota quantities. It is the legal key to what any imported good costs at the border and is the code system joined by every US trade statistic.",
+  "data_types": [
+    "tariff schedule",
+    "classification tables",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "HTS8 / HTS10 code",
+    "HS6 prefix",
+    "Chapter 99 heading",
+    "unit of quantity"
+  ],
+  "update_frequency": "irregular, 20-30 revisions per year (187 releases listed)",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; whole schedule is a single 12.6 MB response",
+    "endpoints": [
+      "https://hts.usitc.gov/reststop/exportList?from=0101&to=9999&format=JSON&styles=false",
+      "https://hts.usitc.gov/reststop/releaseList",
+      "https://hts.usitc.gov/reststop/search?keyword="
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless request returns the whole schedule. The release= parameter is ignored by the server, so history has to be captured by repeated runs."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usitc.gov/policies/",
+    "redistribution": "yes",
+    "notes": "Official US government publication."
+  },
+  "size": {
+    "records_estimate": 35819,
+    "bytes_estimate": 12900000,
+    "tokens_estimate": 3500000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "exportList returned 35,819 rows / 12,654,408 bytes for the current release (2026HTSRev24); plus ~2.4 MB General Notes binary. 12.65 MB / 3.67 bytes per token (./ofd test measure on a 566 KB slice) = 3.45M tokens. One release only; revisions are near-duplicates and are not counted.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "USITC HTS REST API (official, used by hts.usitc.gov)",
+      "url": "https://hts.usitc.gov/reststop/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "exportList and releaseList endpoints found from the site's own REST routes and verified live."
+    },
+    {
+      "name": "hts-api / usitc-hts wrappers on GitHub",
+      "url": "https://github.com/search?q=hts.usitc.gov+reststop&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several small scripts use exportList the same way; none needed."
+    }
+  ],
+  "prior_art_searched": "GitHub code search for hts.usitc.gov/reststop, USITC HTS site, PyPI hts",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of chapters in sample mode (chapters 01..N). Full run: 1 request for the whole schedule (12.6 MB), plus releaseList.json and General Notes. History: the server ignores release=, so schedule a weekly run and keep each result; USITC also posts historical PDFs/CSVs at https://hts.usitc.gov/ (archive tab) and in the Federal Register Presidential proclamations. General Notes download is a PDF (save raw)."
+  },
+  "edges": [
+    {
+      "to": "census-foreign-trade",
+      "type": "joins_on",
+      "via": "HTS10",
+      "note": "Every import statistic line is an HTS item."
+    },
+    {
+      "to": "usitc-dataweb",
+      "type": "joins_on",
+      "via": "HTS10",
+      "note": "DataWeb tariff provisions use HTS codes."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "part_of",
+      "via": "HS6",
+      "note": "US schedule extends the 6-digit international HS."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "joins_on",
+      "via": "HS6"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "HTS chapter 99 headings",
+      "note": "Presidential proclamations and USTR notices published in the Federal Register change HTS lines (Section 232/301/IEEPA); HTS does not govern the Register."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "19 USC 1202",
+      "note": "HTSUS is established under 19 U.S.C. 1202."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "19 CFR",
+      "note": "Customs regulations on classification and valuation."
+    },
+    {
+      "to": "uk-trade-tariff-api",
+      "type": "complements",
+      "via": "HS6",
+      "note": "UK Global Tariff counterpart."
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "HS6",
+      "note": "EU CN schedule counterpart."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "HTS / Schedule B",
+      "note": "Schedule B export codes map to HTS."
+    },
+    {
+      "to": "cbp-cross-rulings",
+      "type": "complements",
+      "via": "HTS number",
+      "note": "CBP rulings classify goods to HTS lines."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USITC Section 232 / 301 / IEEPA tariff actions (Chapter 99 notes)",
+      "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+      "why": "Chapter 99 holds the additional-duty headings behind current trade-war tariffs."
+    },
+    {
+      "name": "USITC Investigations (Section 201, 337, AD/CVD injury) via EDIS",
+      "url": "https://edis.usitc.gov/external/",
+      "why": "Public documents of every USITC investigation; text-heavy, joins to HTS and company names."
+    },
+    {
+      "name": "USITC Interactive Tariff and Trade DataWeb saved-query archive",
+      "url": "https://dataweb.usitc.gov/",
+      "why": "Companion to usitc-dataweb."
+    },
+    {
+      "name": "USITC trade remedy case data (AD/CVD orders)",
+      "url": "https://www.usitc.gov/trade_remedy/",
+      "why": "Antidumping and countervailing duty orders with HTS scope."
+    }
+  ]
+}

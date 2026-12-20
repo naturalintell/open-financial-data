@@ -1,0 +1,181 @@
+{
+  "id": "france-inpi-rne",
+  "name": "France INPI Registre national des entreprises (RNE): formalities, annual accounts and deeds",
+  "vertical": "company-filings",
+  "publisher": "INPI (Institut national de la propriete industrielle) for the Registre national des entreprises",
+  "jurisdiction": "FR",
+  "homepage": "https://data.inpi.fr/",
+  "description": "France's single company register since 2023 (successor of the RNCS): for every legal entity and sole trader the full formalities record (legal form, capital, directors and representatives, beneficial-owner flags, establishments, activity, events), plus the annual accounts filed since 2017 (balance sheet, income statement, notes as structured data and PDF) and company deeds and articles since 1993. Distributed free through an authenticated API and a nightly SFTP stock.",
+  "data_types": [
+    "company register records",
+    "annual accounts",
+    "company deeds and statutes",
+    "officers"
+  ],
+  "formats": [
+    "json",
+    "pdf",
+    "xml (accounts)"
+  ],
+  "identifiers": [
+    "SIREN",
+    "SIRET",
+    "greffe",
+    "legal form code",
+    "NAF/APE code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1993 (deeds); accounts from 2017; RNE from 2023",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Per-account quotas apply (INPI documents a daily call limit per account; not verified). Pages of up to 100 records.",
+    "endpoints": [
+      "https://registre-national-entreprises.inpi.fr/api/sso/login",
+      "https://registre-national-entreprises.inpi.fr/api/companies/diff?from={d}&to={d}&pageSize=100&page={n}",
+      "https://registre-national-entreprises.inpi.fr/api/companies/{siren}",
+      "https://registre-national-entreprises.inpi.fr/api/bilans?siren={siren}",
+      "https://registre-national-entreprises.inpi.fr/api/bilans/{id}",
+      "https://registre-national-entreprises.inpi.fr/api/actes?siren={siren}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free data.inpi.fr account is required (a human must register and accept terms); the API is rate-limited per account and the full register plus accounts is millions of calls. A bulk SFTP stock exists for account holders. The fetcher is written against INPI's documentation but could not be run without credentials."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence v2.0 (Etalab) with INPI re-use conditions",
+    "url": "https://www.inpi.fr/ressources/formalites-dentreprises/RNE",
+    "redistribution": "conditional",
+    "notes": "Data is open data under the Etalab licence; personal data of sole traders and directors is subject to specific non-diffusion rules in the RNE re-use conditions (some fields are withheld). Verify the current RNE terms."
+  },
+  "size": {
+    "records_estimate": 12000000,
+    "bytes_estimate": 100000000000,
+    "tokens_estimate": 30000000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "france-bodacc"
+    ],
+    "method": "Assumed about 12M register entries (legal entities and sole traders) x about 8 KB of formalities JSON = 100 GB, at 3.4 bytes per token; structured accounts and PDF deeds not included. Not measured: no credentials available, so low confidence. Event content partly duplicates BODACC notices.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://data.inpi.fr/register and create a free account with your own email address; confirm the activation email.",
+      "Sign in at https://data.inpi.fr/ and accept the RNE data conditions of use when asked.",
+      "In the repo root create or edit .env and add the lines INPI_RNE_USERNAME=<your account email> and INPI_RNE_PASSWORD=<your account password>.",
+      "Run ./ofd test france-inpi-rne. A success prints the number of companies changed in the last 3 days; a 401 means the credentials or terms acceptance are wrong.",
+      "For the complete stock instead of API calls, ask INPI for SFTP access for the same account (see the 'Acces a l'ensemble des donnees' page on data.inpi.fr) and download the stock files."
+    ],
+    "env": [
+      "INPI_RNE_USERNAME",
+      "INPI_RNE_PASSWORD"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "jordankanta/inpi-rne-php (packagist kanta-inc/inpi-rne-php)",
+      "url": "https://github.com/jordankanta/inpi-rne-php",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Authentication flow (POST api/sso/login, Bearer token), page size limit 100 and INPI documentation PDFs for formalites v2.5, actes v1.2 and comptes annuels v1.3 are in its data folder."
+    },
+    {
+      "name": "gilles13/apiinpirne",
+      "url": "https://github.com/gilles13/apiinpirne",
+      "license": "other",
+      "used": "consulted",
+      "notes": "R package for the same API."
+    },
+    {
+      "name": "INPI RNE API documentation (official PDFs)",
+      "url": "https://www.inpi.fr/ressources/formalites-dentreprises/RNE",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Endpoint definitions. (Re-check: the old direct PDF link returned 404; this is the INPI RNE resources page.)"
+    }
+  ],
+  "prior_art_searched": "GitHub (inpi rne api clients), data.gouv.fr dataset 'registre-national-des-entreprises', INPI docs.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Not live-tested: needs credentials. limit counts companies changed in the last 3 days. Full run walks monthly diff windows from 2017 and fetches each company's accounts index; for a complete stock use INPI's SFTP instead. Endpoint paths other than login follow the INPI PDFs and may need adjusting on first run."
+  },
+  "edges": [
+    {
+      "to": "france-bodacc",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "BODACC notices change the register records held here."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Listed issuers' regulated information."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "GLEIF carries the French register id (RA000189)."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "Global aggregation."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "French beneficial-owner data feeds Open Ownership where public."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "Company property transactions."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU company-law directives and the PACTE law created the RNE."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "Lobbying register entities carry SIREN."
+    }
+  ],
+  "leads": [
+    {
+      "name": "INSEE SIRENE stock (base SIRENE des entreprises et de leurs etablissements)",
+      "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      "why": "Keyless entity register with SIREN/SIRET for the whole population, the cheapest way to enumerate entities."
+    },
+    {
+      "name": "Annuaire des entreprises search API",
+      "url": "https://recherche-entreprises.api.gouv.fr/",
+      "why": "Keyless search with directors and key financial figures drawn from filed accounts."
+    },
+    {
+      "name": "Infogreffe open data (financial statements of commercial companies)",
+      "url": "https://opendata.datainfogreffe.fr/",
+      "why": "Older RCS open data with annual-accounts figures."
+    },
+    {
+      "name": "data.economie.gouv.fr Ratios financiers des entreprises",
+      "url": "https://data.economie.gouv.fr/",
+      "why": "Ratios derived from filed accounts by sector."
+    }
+  ]
+}

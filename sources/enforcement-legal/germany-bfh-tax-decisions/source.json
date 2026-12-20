@@ -1,0 +1,152 @@
+{
+  "id": "germany-bfh-tax-decisions",
+  "name": "Germany: Bundesfinanzhof (Federal Fiscal Court) decisions 2010-present",
+  "vertical": "enforcement-legal",
+  "publisher": "German Federal Ministry of Justice / juris (rechtsprechung-im-internet.de)",
+  "jurisdiction": "DE",
+  "homepage": "https://www.rechtsprechung-im-internet.de/",
+  "description": "Every decision of the Bundesfinanzhof, Germany's supreme tax court, published since 2010: judgments, orders and Gerichtsbescheide on income, corporate, trade, inheritance, VAT and procedural tax law, as structured XML with cited norms (for example EStG, KStG, AO), headnotes, Tenor, Tatbestand and reasoning. The German counterpart of the US Tax Court and Court of Federal Claims corpus, and the interpretive layer on top of the federal tax statutes.",
+  "data_types": [
+    "court decisions",
+    "tax law",
+    "legal text"
+  ],
+  "formats": [
+    "xml (zipped)",
+    "jsonl"
+  ],
+  "identifiers": [
+    "Aktenzeichen (file number)",
+    "doknr (STRE...)",
+    "ECLI (when present)",
+    "statute norm citations"
+  ],
+  "update_frequency": "daily (new decisions added as the court publishes)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; throttled to 5 req/s by the shared helper. TOC is one 16 MB file.",
+    "endpoints": [
+      "https://www.rechtsprechung-im-internet.de/rii-toc.xml",
+      "https://www.rechtsprechung-im-internet.de/jportal/docs/bsjrs/jb-{doknr}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One TOC file lists all federal court decisions; each decision is a small static zip. About 11.8k BFH zips of about 10 kB each."
+  },
+  "license": {
+    "name": "German official works (amtliche Werke, section 5 UrhG); free reuse of decisions",
+    "url": "https://www.rechtsprechung-im-internet.de/jportal/portal/page/bsjrsprod.psml?doc.id=jpf_impressum",
+    "redistribution": "conditional",
+    "notes": "Court decisions are not protected by copyright in Germany; the juris-prepared headnotes and metadata carry a notice. The site states the data may be reused with source attribution. Read the Impressum before republishing headnotes. The Impressum URL could not be opened during a later check (host unreachable); terms not re-checked."
+  },
+  "size": {
+    "records_estimate": 11799,
+    "bytes_estimate": 320000000,
+    "tokens_estimate": 70000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "11,799 BFH items in rii-toc.xml (counted). Mean XML per decision 22 kB (random 12 older/newer decisions) to 47 kB (15 newest), taken as about 27 kB: 11,799 x 27 kB = 320 MB XML; visible text about 60% of that at about 3.3 bytes/token in German = about 58M, rounded up to 70M for the headnotes.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "floleuerer/deutsche-rechtsprechung-mcp",
+      "url": "https://github.com/floleuerer/deutsche-rechtsprechung-mcp",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "MCP server that reads the same rii-toc.xml and per-decision zip pattern; confirmed the URL scheme."
+    },
+    {
+      "name": "Open Legal Data (openlegaldata.io)",
+      "url": "https://static.openlegaldata.io/dumps/de/",
+      "license": "ODC-By",
+      "used": "no",
+      "notes": "Larger multi-court dump (all German courts) that includes BFH; heavier and a derived aggregate."
+    }
+  ],
+  "prior_art_searched": "GitHub (bundesAPI, openlegaldata), publisher's own TOC documentation.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit counts decisions, newest first. Full run downloads about 11.8k zips (about 120 MB compressed) at about 5 req/s, roughly 40 minutes; resumable (existing zips skipped). Each zip holds one XML. The TOC (16 MB) is re-downloaded each run and rewritten as bfh_index.jsonl. Other federal courts (BGH, BVerwG, BAG, BSG, BVerfG) are in the same TOC and could be added by changing the court prefix."
+  },
+  "edges": [
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "complements",
+      "via": "statute norm citations (EStG, KStG, AO, UStG, ErbStG)",
+      "note": "The BFH interprets the federal tax statutes held in Gesetze im Internet; each decision lists the norms it applies."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "via": "topic (corporate, transfer pricing, partnerships)",
+      "note": "Counterpart tax-court corpus in another jurisdiction."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "EU directive and CJEU case citations",
+      "note": "BFH rulings apply EU VAT and parent-subsidiary directives and refer questions to the CJEU."
+    },
+    {
+      "to": "uk-hmrc-internal-manuals",
+      "type": "complements",
+      "via": "topic",
+      "note": "Administrative tax guidance vs court interpretation, UK vs Germany."
+    },
+    {
+      "to": "uk-upper-tribunal-tax-chancery-decisions",
+      "type": "complements",
+      "via": "topic (appellate tax court reasoning)",
+      "note": "UK tax tribunal decisions as the closest English-language counterpart."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CJEU case numbers and ECLI cited in BFH references for a preliminary ruling",
+      "note": "BFH refers VAT and direct-tax questions to the CJEU and applies the answers."
+    },
+    {
+      "to": "germany-open-legal-data-cases",
+      "type": "part_of",
+      "via": "Aktenzeichen (file number), ECLI",
+      "note": "The Open Legal Data dump contains the BFH decisions as a subset of all German courts; this source is the primary, official source."
+    },
+    {
+      "to": "oecd-tax-beps-publications",
+      "type": "complements",
+      "via": "topic (transfer pricing, Pillar Two, treaty interpretation)",
+      "note": "German tax law and BFH rulings apply the OECD transfer-pricing and treaty standards."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other German federal courts in the same TOC (BGH, BVerwG, BAG, BSG, BVerfG, BPatG)",
+      "url": "https://www.rechtsprechung-im-internet.de/rii-toc.xml",
+      "why": "About 74k more decisions with identical fetch code; BGH holds corporate and capital-markets law."
+    },
+    {
+      "name": "Finanzgerichte (state tax courts) decisions via Open Legal Data",
+      "url": "https://static.openlegaldata.io/dumps/de/",
+      "why": "First-instance German tax cases not on the federal site."
+    },
+    {
+      "name": "BMF-Schreiben (Federal Ministry of Finance tax circulars)",
+      "url": "https://www.bundesfinanzministerium.de/Web/DE/Service/Publikationen/BMF_Schreiben/bmf_schreiben.html",
+      "why": "German administrative tax guidance, the equivalent of IRS notices."
+    }
+  ]
+}

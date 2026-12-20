@@ -1,0 +1,182 @@
+{
+  "id": "ec-have-your-say-feedback",
+  "name": "European Commission Have Your Say: initiatives, consultations and feedback",
+  "vertical": "politics-influence",
+  "publisher": "European Commission",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/info/law/better-regulation/have-your-say",
+  "description": "The European Commission's Have Your Say portal: about 4,200 initiatives (calls for evidence, roadmaps, public consultations, draft delegated and implementing acts) with every publication stage, and the public feedback submitted to each, mainly from companies, trade associations, NGOs and citizens. A feedback record carries the respondent's organisation, country, size, user type, EU Transparency Register number, feedback text (for open-text stages) and attachment metadata. It is the EU's equivalent of regulations.gov comments: the direct link between lobbying and the rules that follow.",
+  "data_types": [
+    "public consultations",
+    "stakeholder feedback",
+    "initiatives",
+    "regulatory roadmaps"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "initiative id",
+    "publication id",
+    "Ares reference",
+    "Transparency Register number (trNumber)",
+    "feedback id",
+    "DG code",
+    "legal basis"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Undocumented JSON API behind the public portal; helper throttle 0.2 s per request. Page size 100 for feedback.",
+    "endpoints": [
+      "https://ec.europa.eu/info/law/better-regulation/brpapi/searchInitiatives?page={n}&size=100&language=EN",
+      "https://ec.europa.eu/info/law/better-regulation/brpapi/groupInitiatives/{initiativeId}",
+      "https://ec.europa.eu/info/law/better-regulation/api/allFeedback?publicationId={id}&page={n}&size=100"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON, but it is the portal's own undocumented API, so paths may change. About 4,200 initiative detail calls plus roughly 9,000 feedback pages at 100 records. Attached position papers (PDF/DOCX) are not downloaded by this fetcher. Records contain personal names of respondents; handle accordingly."
+  },
+  "license": {
+    "name": "Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 for documents",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "Reuse with acknowledgement. Feedback records include names and some personal data of citizens who consented to publication; apply the portal's feedback rules and GDPR when redistributing."
+  },
+  "size": {
+    "records_estimate": 870000,
+    "bytes_estimate": 1250000000,
+    "tokens_estimate": 300000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "ec-have-your-say"
+    ],
+    "method": "Searched listing totalElements = 4,186 initiatives. Random sample of 42 initiatives (every 3rd of pages 0-40) had 8,690 feedback records in total = 207 per initiative, so ~866,000 feedback records. Sample measured ~2.15 KB per record with text and 48 KB per initiative detail; 1.2 KB average per record is assumed (many OPC-stage records have no text) = ~1.04 GB, plus 4,186 x 48 KB = 0.2 GB for initiatives; 1.25 GB / 4.13 bytes per token (measured) = ~300M tokens. Heavy tail: a few campaigns carry 100k+ records, so the total is uncertain. Re-check: duplicate of ec-have-your-say (finance-topic subset of the same portal, which also fetches attachment PDFs). The more complete source keeps the headline weight, so unique_fraction is 0 here. corpus_value set to supporting because this source is unfiltered by topic (all 4,186 initiatives, including a ~360k-row consumer-protection campaign), not finance-specific.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Have Your Say portal (official)",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say",
+      "license": "Commission reuse policy",
+      "used": "yes",
+      "notes": "The portal's single-page app calls the JSON endpoints used here; paths read from its public JavaScript bundle."
+    },
+    {
+      "name": "EU Open Data Portal: Have your say datasets",
+      "url": "https://data.europa.eu/data/datasets?query=have%20your%20say",
+      "license": "CC BY 4.0",
+      "used": "no",
+      "notes": "No complete bulk export of feedback found."
+    }
+  ],
+  "prior_art_searched": "GitHub search for better-regulation / have-your-say scrapers (none maintained found), data.europa.eu, portal JS bundle.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = initiatives; in sample mode only the first 100 feedback records of each publication are fetched, in the full run every page. Resumable per initiative and per publication file. Public feedback attachments (documentId / fileName) can be downloaded in a later stage from the portal's download endpoint. Initiative listing order is unsorted: finish by checking totalElements."
+  },
+  "edges": [
+    {
+      "to": "eu-transparency-register",
+      "type": "joins_on",
+      "via": "Transparency Register number (trNumber)",
+      "note": "Respondent organisations identify themselves with their register number; links feedback to declared lobbying spend and meetings."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "influences",
+      "via": "initiative reference / Ares number",
+      "note": "Consultation feedback precedes the proposal and impact assessment that summarises it."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "influences",
+      "via": "procedure reference",
+      "note": "Initiatives lead to Commission proposals that open Parliament procedures."
+    },
+    {
+      "to": "eur-lex",
+      "type": "influences",
+      "via": "legal basis / delegated or implementing act CELEX",
+      "note": "Draft delegated and implementing acts put out for feedback become acts in EUR-Lex."
+    },
+    {
+      "to": "esma-consultation-responses",
+      "type": "complements",
+      "via": "organisation / Transparency Register number",
+      "note": "Same respondents answer supervisory authority consultations in parallel."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "US equivalent: public comments on proposed rules."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "US securities rule comment letters."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "Transatlantic lobbyists appear in both systems."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "complements",
+      "via": "initiative id / publication id",
+      "note": "DUPLICATE: same portal and same feedback API. ec-have-your-say (expand:chain-comment-and-opinion) is limited to finance topics but also downloads attachment PDFs; this source holds feedback rows and initiative records for all topics."
+    },
+    {
+      "to": "ec-competition-cases",
+      "type": "complements",
+      "via": "legal basis / DG COMP initiative",
+      "note": "Competition consultations (DG COMP) appear here; the case decisions are in the competition register."
+    },
+    {
+      "to": "fca-consultation-responses",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Same type of record (consultation responses), UK."
+    },
+    {
+      "to": "fsb-consultation-responses",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Same type of record (consultation responses), global standard setter."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Commission 'Have your say' campaign attachments (position papers)",
+      "url": "https://ec.europa.eu/info/law/better-regulation/have-your-say",
+      "why": "PDF/DOCX position papers attached to feedback hold the substantive industry argument."
+    },
+    {
+      "name": "Commission expert group register (Register of Commission expert groups)",
+      "url": "https://ec.europa.eu/transparency/expert-groups-register/",
+      "why": "Membership and meeting minutes of the groups advising on financial rules."
+    },
+    {
+      "name": "Commission meetings with interest representatives (Commissioners, cabinets, DGs)",
+      "url": "https://ec.europa.eu/transparencyregister/public/consultation/displaymeetings.do",
+      "why": "Dated lobbyist meetings, join on Transparency Register number."
+    }
+  ]
+}

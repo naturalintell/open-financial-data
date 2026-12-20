@@ -1,0 +1,246 @@
+{
+  "id": "crawl-fdic-bank-websites",
+  "name": "Websites of FDIC-insured banks, read from Common Crawl (host list from FDIC BankFind WEBADDR)",
+  "vertical": "banking",
+  "publisher": "Constructed from FDIC BankFind (host list) and Common Crawl (pages)",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "What US banks publish about themselves on their own sites: deposit and loan product terms, fee schedules, privacy and e-sign disclosures, CRA statements, rate pages, calculators, news and investor pages, plus PDFs such as agreements and annual reports. The crawl list is the WEBADDR field of every FDIC institution (4,080 registrable domains), and the text is read from Common Crawl captures by byte range, so no bank server is contacted.",
+  "data_types": [
+    "bank website pages",
+    "product disclosures",
+    "fee schedules",
+    "PDF documents"
+  ],
+  "formats": [
+    "JSON lines (CDX rows)",
+    "WARC records",
+    "text"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "registrable domain",
+    "URL"
+  ],
+  "update_frequency": "Common Crawl: a new crawl about every 4-5 weeks; host list: as its registry",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "data.commoncrawl.org (S3) answers 503 SlowDown when asked too fast: single thread and back off in the sample; from inside AWS (us-east-1) it is unthrottled in practice. FDIC API is keyless.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/institutions?fields=CERT,NAME,WEBADDR,ACTIVE&limit=10000",
+      "https://data.commoncrawl.org/cc-index/collections/{crawl}/indexes/cluster.idx",
+      "https://data.commoncrawl.org/cc-index/collections/{crawl}/indexes/cdx-{NNNNN}.gz",
+      "https://data.commoncrawl.org/{warc_filename} (Range)",
+      "s3://commoncrawl/cc-index/table/cc-main/warc/ (columnar, Parquet)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Inputs are keyless and static, but the full collection is about 1.5 million page records read by byte range plus PDF parsing, per-entity crawling over 4,080 domains, best run in AWS us-east-1 with the columnar join. Construction adds HTML-to-text and pdftotext; Common Crawl truncates records at 1 MiB so long PDFs arrive cut. In the 30-domain measurement 29 had at least one capture over six crawls; in the live 4-domain sample, 2 returned pages in the one sample crawl."
+  },
+  "license": {
+    "name": "Mixed: registry list public; page text is each publisher's copyright",
+    "url": "https://commoncrawl.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Common Crawl terms of use apply to the archive; pages and PDFs remain the copyright of their publishers (fair use / text and data mining exceptions differ by jurisdiction). Training use is common practice but redistribution of raw text is not cleared. robots.txt exclusions are already reflected in what CCBot captured."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 647000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.19,
+    "overlaps_with": [
+      "common-crawl-main-wet",
+      "crawl-wikidata-company-websites",
+      "dolma35-olmo-crawled-finance-business",
+      "finepdfs-hf"
+    ],
+    "method": "Real count: 4,080 registrable domains from 27,839 FDIC institution records (4,126 with a WEBADDR, all active). Measured on 30 random domains x 6 crawls spread 2017-2026 (static index lookups, status 200): mean 184 unique URLs per domain over the 6 crawls with a 2,000 cap (trimmed median 36; one domain had 26,443), 2.7% of URLs are PDFs; 29 of 30 domains captured at least once. All-crawl union taken as 2x the 6-crawl union (union grew 20, 41, 58, 97, 106, 122 per domain over 1..6 crawls on the trimmed sample, still rising: assumption, low confidence) = 369 URLs per domain = 1.5M URLs. Page text measured on 195 HTML and 4 PDF records at 21 domains (CC-MAIN-2026-43): 563 tokens per HTML page including the 10% that are empty JS shells, 1,507 tokens per PDF (4 PDFs), keeping 72% after removing lines repeated on 3+ pages of a host (template boilerplate) = 654M body tokens. Finance share: 99.9% of HTML tokens and 90% of PDF tokens sit in pages whose finance-term density is at least 8 per 1,000 words (terms listed in the fetch notes), giving 647M. OVERLAP: the strict rule used to size common-crawl-main-wet (at least 2 strong finance terms and 12 per 1,000 words) passes 81% of HTML tokens and 58% of PDF tokens here, so about 81% of this corpus is already inside the 1T figure of common-crawl-main-wet (and the PDFs inside finepdfs-hf); the unique remainder is 19% and 7% of the domains also sit in crawl-wikidata-company-websites. Counted: 647M x 0.19 = 120M. Re-check: difficulty raised to 3 (about 1.5M requests), so this no longer counts toward the difficulty 1-2 headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cdx_toolkit (Common Crawl and Wayback CDX client)",
+      "url": "https://github.com/cocrawler/cdx_toolkit",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Index lookup and WARC range-read pattern; fetch.py reimplements it over the static cluster.idx so it does not load the shared index server (which refused connections after a burst of requests while measuring)."
+    },
+    {
+      "name": "commoncrawl/cc-index-table (columnar URL index, schema and SQL examples)",
+      "url": "https://github.com/commoncrawl/cc-index-table",
+      "license": "Apache-2.0 (per repository)",
+      "used": "yes",
+      "notes": "The full-build join (host list x url_host_registered_domain, fetch_status=200) is the documented Athena/DuckDB pattern; not run because the repo forbids new dependencies."
+    },
+    {
+      "name": "commoncrawl/cc-pyspark",
+      "url": "https://github.com/commoncrawl/cc-pyspark",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reference jobs for filtering by domain and reading WARC records at scale."
+    },
+    {
+      "name": "warcio",
+      "url": "https://github.com/webrecorder/warcio",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Record parsing semantics; fetch.py parses the one-record gzip member by hand to stay stdlib-only."
+    },
+    {
+      "name": "HuggingFace datatrove (FineWeb and FinePDFs pipelines)",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Text extraction, PDF handling and dedup stages for the production run; FinePDFs is the closest comparable PDF corpus (see overlap)."
+    },
+    {
+      "name": "BeanCounter (Wang and Levy, NeurIPS 2024 datasets track): 159B tokens of business text from EDGAR",
+      "url": "https://arxiv.org/abs/2409.17827",
+      "license": "paper; dataset on Hugging Face (see card)",
+      "used": "consulted",
+      "notes": "Reports that under 0.1% of its text appears in Common Crawl derived sets, evidence that firm-published text built from registries differs from generic web crawls."
+    },
+    {
+      "name": "FinTral (Bhatia et al. 2024): pretraining data includes the top 5,000 company websites",
+      "url": "https://arxiv.org/abs/2402.10986",
+      "license": "paper",
+      "used": "consulted",
+      "notes": "Precedent for company-website text in finance LLM pretraining; selection method not documented there."
+    },
+    {
+      "name": "Kinne and Axenbeck, Web mining of firm websites (ZEW DP 18-033) and the ARGUS crawler",
+      "url": "https://ftp.zew.de/pub/zew-docs/dp/dp18033.pdf",
+      "license": "paper; crawler licence not verified",
+      "used": "consulted",
+      "notes": "Builds a firm-website corpus from a business register's URL field and crawls it, the same registry-to-crawl-list construction done here through an open archive instead of live crawling."
+    }
+  ],
+  "prior_art_searched": "GitHub (commoncrawl org, cocrawler, huggingface/datatrove), arXiv (BeanCounter, FinTral, FinBERT2), ZEW discussion papers on firm-website mining, Hugging Face (FinePDFs, FineWeb dataset cards), Common Crawl documentation of the columnar and static indexes.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "Sample: limit = number of registry domains looked up (max 12), spread evenly through the sorted host list, in crawl CC-MAIN-2026-43; up to 3 HTML pages and 1 PDF per domain become text. Full run: all 4,080 domains x the newest OFD_CRAWLS crawls (default 4), index rows to index/<crawl>/<domain>.jsonl, then up to 200 pages and 50 PDFs per host-crawl into pages.jsonl; resumable per (crawl, domain). Each lookup is about 20 small range requests on cluster.idx plus 1-3 blocks of cdx-N.gz (250 KB each), about 7 s single-threaded; for all 130 crawls use the columnar join in construction.steps instead. Finance term lists used in measurement: strong = annual percentage, fdic, securities, shareholder, dividend, net income, financial statement, fiscal year, investor, mortgage, bond, earnings, interest rate, insurance, audit, revenue, loan, deposit, credit union, budget, portfolio, equity, assets, liabilit; density counts those plus bank, credit, fund, tax, fee, payment, financ, invest, capital, rate, savings, debt, cash, income, expense, fiscal, treasury, pension, appropriation, apr, apy. Note: fetch.py's full mode (limit=None) reads at most 200 HTML and 50 PDF records per host and crawl from the newest OFD_CRAWLS crawls (default 4), skipping URLs already read in a newer crawl; the token estimate assumes the complete columnar-index build in construction.steps (every URL, capped at 2,000 per domain, all crawls), which has not been run. A fetch.py-only run reaches a subset of the estimate."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "derived_from",
+      "via": "WEBADDR -> registrable domain; FDIC CERT",
+      "note": "host list is the WEBADDR field of this register"
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "hosts.csv carries CERT: attach each bank's text to its call-report financials"
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT / RSSD ID",
+      "note": "NIC holds the holding-company parent and a URL field for the same banks"
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "part_of",
+      "via": "Common Crawl URL",
+      "note": "the HTML pages are the same captures that WET files extract; about 81% of the tokens pass the finance rule that sizes that source"
+    },
+    {
+      "to": "finepdfs-hf",
+      "type": "complements",
+      "via": "URL",
+      "note": "PDF captures of these banks are in FinePDFs when they passed its filters; here they are selected by registry instead of by classifier"
+    },
+    {
+      "to": "common-crawl-finance-domain-index",
+      "type": "complements",
+      "via": "registrable domain",
+      "note": "same index technique, but a registry-derived host list instead of a hand-picked publisher list"
+    },
+    {
+      "to": "wayback-cdx-investor-relations",
+      "type": "complements",
+      "via": "URL",
+      "note": "Wayback is the alternative archive for pages Common Crawl missed or for older snapshots"
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "branch pages on these sites describe the branches listed there"
+    },
+    {
+      "to": "fdic-cra-performance-evaluations",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "CRA statements and public files on bank sites versus regulator evaluations"
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "branch deposit data per institution next to the bank's own rate and fee pages"
+    },
+    {
+      "to": "common-crawl-finance-hosts-index-warc",
+      "type": "complements",
+      "via": "registrable domain",
+      "note": "same Common Crawl range-read route, for regulators and finance publishers"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC NIC bank holding company and credit union URL fields",
+      "url": "https://www.ffiec.gov/npw/FinancialReport/DataDownload",
+      "why": "Adds BHC and non-FDIC entities; the download returned 403 to a plain client, so it needs a browser-like session or manual fetch"
+    },
+    {
+      "name": "NCUA credit union websites (Credit Union Locator)",
+      "url": "https://mapping.ncua.gov/",
+      "why": "About 4,500 federally insured credit unions with websites; no keyless bulk file found for the URL field"
+    },
+    {
+      "name": "Wayback CDX for banks missing from Common Crawl",
+      "url": "http://web.archive.org/cdx/search/cdx",
+      "why": "24% of sampled bank domains have no Common Crawl capture; Wayback may hold them"
+    }
+  ],
+  "construction": {
+    "method": "crawl",
+    "summary": "A registry's website field becomes a host list; the host list is joined with the Common Crawl URL index; the matching WARC records are read by byte range and turned into body text and PDF text, with no request ever sent to the firms' own servers.",
+    "inputs": [
+      "FDIC BankFind institutions API (host list)",
+      "Common Crawl cluster.idx / cdx-N.gz or the columnar index (page pointers)",
+      "Common Crawl WARC files by byte range (page bytes)"
+    ],
+    "steps": [
+      "./ofd fetch crawl-fdic-bank-websites (full run) writes hosts.csv: registrable domains of every FDIC WEBADDR (hosts.csv: domain, institutions, example name, CERT)",
+      "Full build, per crawl CC-MAIN-YYYY-WW: DuckDB: INSTALL httpfs; LOAD httpfs; SET s3_region='us-east-1'; COPY (SELECT url, url_host_registered_domain AS d, content_mime_detected, warc_filename, warc_record_offset, warc_record_length FROM read_parquet('s3://commoncrawl/cc-index/table/cc-main/warc/crawl=CC-MAIN-YYYY-WW/subset=warc/*.parquet') WHERE fetch_status=200 AND url_host_registered_domain IN (SELECT domain FROM read_csv_auto('hosts.csv'))) TO 'rows_YYYY-WW.parquet'  (column names per the cc-index-table schema; not run; the tested route is the static cluster.idx lookup in fetch.py)",
+      "Keep status 200 HTML and PDF only (drop robots.txt, images), de-duplicate by normalised URL across crawls keeping the newest, cap at 2,000 URLs per registrable domain",
+      "Read each record: GET https://data.commoncrawl.org/<warc_filename> with Range: bytes=<offset>-<offset+length-1>, gunzip the member, split WARC / HTTP headers / body",
+      "HTML: strip script, style, nav, footer, aside, forms, drop lines under 4 words (html_text() in fetch.py); PDF: pdftotext -enc UTF-8 (common crawl truncates records at 1 MiB, so long reports arrive cut; refetch those few from the origin or take them from FinePDFs)",
+      "Remove lines that repeat on 3+ pages of one host (templates), then MinHash near-duplicates across hosts"
+    ],
+    "tools": [
+      "DuckDB (MIT) or AWS Athena over the Common Crawl columnar index",
+      "curl or boto3 (anonymous s3://commoncrawl) for range reads",
+      "trafilatura (Apache-2.0) or the html_text() in fetch.py for HTML",
+      "poppler pdftotext (GPL, used as an external binary only)",
+      "datatrove MinHash (Apache-2.0) for near-duplicate removal"
+    ],
+    "compute": "About 1.5M range requests plus HTML/PDF parsing: roughly 20 CPU-hours; a 32-thread AWS us-east-1 job finishes in an afternoon. The columnar join reads about 10-20 GB of Parquet column chunks per crawl."
+  }
+}

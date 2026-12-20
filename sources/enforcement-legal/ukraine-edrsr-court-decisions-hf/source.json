@@ -1,0 +1,154 @@
+{
+  "id": "ukraine-edrsr-court-decisions-hf",
+  "name": "Ukraine EDRSR: 6.7M civil and commercial court decisions (facts section), Hugging Face parquet",
+  "vertical": "enforcement-legal",
+  "publisher": "overthelex (Hugging Face), compiled from the State Register of Court Decisions of Ukraine (State Judicial Administration)",
+  "jurisdiction": "UA",
+  "homepage": "https://huggingface.co/datasets/overthelex/ua-case-outcome-6m",
+  "description": "6,690,284 substantive first-instance decisions (judgment code 3, civil and commercial courts, 2008-2026) from Ukraine's open register of court decisions (about 100 million documents in all). Each row holds the facts section of the decision (ustanovyv), the outcome label (approved, dismissed, partial), jurisdiction (civil or commercial), date and register id. Civil dockets are dominated by loan, bank-debt, utility-debt, consumer-credit and insurance claims and commercial dockets by contract and bankruptcy disputes. Reasoning and operative parts are not included.",
+  "data_types": [
+    "court opinions",
+    "legal text (facts sections)",
+    "labels"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "EDRSR doc_id",
+    "adjudication date",
+    "jurisdiction (civil/commercial)"
+  ],
+  "update_frequency": "irregular (dataset snapshots)",
+  "coverage": {
+    "start": "2008",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, ungated. The datasets-server row API rate-limits (HTTP 429); use the parquet files.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/overthelex/ua-case-outcome-6m/tree/main/{pre_war|hybrid_war|full_scale}",
+      "https://huggingface.co/datasets/overthelex/ua-case-outcome-6m/resolve/main/{config}/{split}-{NNNNN}-of-{MMMMM}.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 210 static parquet shards (36 GB), no key. The official register (reyestr.court.gov.ua) has no bulk download, which is why this third-party extract is the easy route; it is a derived, partial-text extract by one compiler, so provenance is single-sourced. Needs a parquet reader."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (compiler's dataset card); source decisions are public by Ukrainian law",
+    "url": "https://huggingface.co/datasets/overthelex/ua-case-outcome-6m",
+    "redistribution": "conditional",
+    "notes": "Attribution to the compiler and to the State Judicial Administration. The register publishes decisions under the Law On Access to Court Decisions (2005); anonymisation placeholders such as [PERSON] replace party names."
+  },
+  "size": {
+    "records_estimate": 6690284,
+    "bytes_estimate": 100000000000,
+    "tokens_estimate": 4700000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Card row counts: pre_war 543,262 + hybrid_war 4,187,126 + full_scale 1,959,896 = 6,690,284. datasets-server statistics give mean text length 4,617 characters (pre_war, exact) and 10,963 (full_scale, partial); 120-row draws gave 5,872, 6,024 and 11,116 characters; total about 49.9 G characters (3.2 + 25.1 + 21.6), about 100 GB UTF-8 (Cyrillic, 2 bytes per character), matching 35.6 GB of zstd parquet. At 3.2 characters per token (Ukrainian, assumed from tokenizer-fertility reports) = 15.6B tokens, facts sections only. Financial share: keyword screen (credit, bank, loan, debt, insurance, tax, bankruptcy, interest, leasing, bills, securities; at least 3 hits) flagged 33%, 82% and 40% of 120 rows per config, but the rows were 4 contiguous runs per config (clustered), so only 30% is counted: 15.6B x 0.30 = 4.7B. AUDIT: 212 parquet shards, 35.6 GB confirmed via the Hub tree. A fresh random-offset screen (8 draws x 100 rows per config, finance terms at least 3 hits) gave 42%, 30% and 54% of characters and mean lengths 4.2k, 7.4k and 10.9k characters, so the 30% used is conservative. Debt-collection and consumer-credit cases concern anonymised private individuals ([PERSON] placeholders).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "overthelex/ua-case-outcome-6m dataset card",
+      "url": "https://huggingface.co/datasets/overthelex/ua-case-outcome-6m",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "Config and shard layout; fetcher lists shards through the Hub tree API."
+    },
+    {
+      "name": "Unified State Register of Court Decisions (EDRSR)",
+      "url": "https://reyestr.court.gov.ua/",
+      "license": "open access by law",
+      "used": "consulted",
+      "notes": "Official register: per-document search portal, no bulk dump found."
+    }
+  ],
+  "prior_art_searched": "data.gov.ua (no register dataset found), reyestr.court.gov.ua, Hugging Face (overthelex ua-court-citation-graph, ukrainian-court-decisions 428K benchmark).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts parquet shards (the smallest). Full run lists pre_war, hybrid_war and full_scale through the Hub tree API and downloads every parquet shard (about 36 GB), resumable. Columns: text, label, language, jurisdiction, adjudication_date, doc_id. The text is the facts section only; the full decisions would need the official register."
+  },
+  "edges": [
+    {
+      "to": "poland-saos-court-judgments",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "Central and eastern European case-law corpora."
+    },
+    {
+      "to": "brazil-repojus-court-decisions-hf",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "Large national first- and second-instance corpora."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "ECLI-style identifiers",
+      "note": "National court decision corpora."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "cited EU law",
+      "note": "Ukrainian courts cite EU-Ukraine association law."
+    },
+    {
+      "to": "pile-of-law",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "English-language legal pretraining corpus."
+    },
+    {
+      "to": "hf-turkish-court-decisions-danistay-emsal",
+      "type": "complements",
+      "via": "court decisions (civil and commercial courts)",
+      "note": "First-instance civil and commercial court decision corpora."
+    },
+    {
+      "to": "cn-caipan-judgments-archive",
+      "type": "complements",
+      "via": "court decisions",
+      "note": "Large first-instance judgment corpora from another jurisdiction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "overthelex/ua-court-citation-graph and ua-statute-retrieval",
+      "url": "https://huggingface.co/datasets/overthelex/ua-court-citation-graph",
+      "why": "Citation graph over 99.5M register documents: would add the cited-statute structure."
+    },
+    {
+      "name": "Official EDRSR register (reyestr.court.gov.ua)",
+      "url": "https://reyestr.court.gov.ua/",
+      "why": "Primary source for full decisions (operative and reasoning parts) and the other 90M documents; per-document access."
+    },
+    {
+      "name": "Taiwan Judicial Yuan open data (judgments)",
+      "url": "https://opendata.judicial.gov.tw/",
+      "why": "Official bulk judgment feed (JSON, daily change lists) for Taiwan courts including financial and commercial cases; needs a free platform account and works only 00:00-06:00 Taiwan time; unreachable from the build host so not built."
+    },
+    {
+      "name": "Austria RIS Judikatur open API",
+      "url": "https://data.bka.gv.at/ris/api/v2.6/Judikatur",
+      "why": "About 1M decisions (VwGH 358k incl. tax, BVwG 293k, Justiz 139k, Lvwg 79k) as XML per document, CC-BY; small average text, one request per document."
+    },
+    {
+      "name": "Indonesia Supreme Court decisions directory",
+      "url": "https://putusan3.mahkamahagung.go.id/",
+      "why": "Millions of decisions including commercial, bankruptcy and tax courts; Cloudflare challenge blocks automated access."
+    }
+  ]
+}

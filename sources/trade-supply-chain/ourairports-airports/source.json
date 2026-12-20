@@ -1,0 +1,139 @@
+{
+  "id": "ourairports-airports",
+  "name": "OurAirports: airports, runways, frequencies and navaids (public domain CSV)",
+  "vertical": "trade-supply-chain",
+  "publisher": "OurAirports (David Megginson)",
+  "jurisdiction": "Global",
+  "homepage": "https://ourairports.com/data/",
+  "description": "Community-maintained, public-domain reference tables: about 86,500 airports and airfields with ICAO, IATA and local codes, type, coordinates, elevation, municipality, region and scheduled-service flag, plus 50,000 runways, 30,000 radio frequencies, 11,000 navaids and country and region lookups. It supplies the airport side of the physical network that air freight statistics, airline filings and UN/LOCODE locations refer to.",
+  "data_types": [
+    "reference data",
+    "identifier register",
+    "geospatial"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ICAO code",
+    "IATA code",
+    "ISO 3166-1 alpha-2",
+    "ISO 3166-2 region",
+    "GPS code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub Pages static hosting; no documented limit",
+    "endpoints": [
+      "https://davidmegginson.github.io/ourairports-data/airports.csv",
+      "https://ourairports.com/data/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Six static CSV files, 20 MB in all."
+  },
+  "license": {
+    "name": "Public domain (declared by OurAirports)",
+    "url": "https://ourairports.com/data/",
+    "redistribution": "yes",
+    "notes": "OurAirports states the data is released into the public domain; the mirror repository carries an Unlicense file. No accuracy guarantee."
+  },
+  "size": {
+    "records_estimate": 178000,
+    "bytes_estimate": 20200000,
+    "tokens_estimate": 7900000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HTTP content lengths of the six CSVs sum to 20.2 MB (airports 12.8, runways 4.1, navaids 1.5, frequencies 1.3, regions 0.49, countries 0.02); line counts airports 86.5k, runways 50k, frequencies 30.4k, navaids 11k. ./ofd test measured 2.57 bytes per token on the sample, giving 7.9M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "davidmegginson/ourairports-data",
+      "url": "https://github.com/davidmegginson/ourairports-data",
+      "license": "Unlicense",
+      "used": "yes",
+      "notes": "Daily CSV exports published on GitHub Pages; the fetcher reads these files."
+    }
+  ],
+  "prior_art_searched": "GitHub search for ourairports (official data repo plus client libraries), ourairports.com/data page.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows kept from each large table (roughly, cut by bytes at a line boundary); lookup tables are always whole. Full run: 6 files, 20 MB, a few seconds."
+  },
+  "edges": [
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "IATA code / UN/LOCODE",
+      "note": "UN/LOCODE rows flag airports and carry an IATA code that matches iata_code here."
+    },
+    {
+      "to": "geonames-gazetteer",
+      "type": "complements",
+      "via": "coordinates / ISO country",
+      "note": "Place names around each airport."
+    },
+    {
+      "to": "eurostat-transport-freight-ports",
+      "type": "complements",
+      "via": "ICAO / IATA airport code",
+      "note": "Eurostat air freight tables (avia_*) are keyed by airport."
+    },
+    {
+      "to": "bts-freight-border-data",
+      "type": "complements",
+      "via": "IATA airport code",
+      "note": "US air cargo and airport statistics."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "port / airport district codes",
+      "note": "Schedule D districts include air ports of entry."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "location",
+      "note": "Maritime counterpart: port calls versus airport infrastructure."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Entity jurisdictions for airport operators and airlines."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenFlights airlines, airports and routes",
+      "url": "https://openflights.org/data.html",
+      "why": "Airline route network and carrier codes; ODbL, stale after 2017."
+    },
+    {
+      "name": "BTS T-100 international segment (air freight tonnage by carrier and airport pair)",
+      "url": "https://www.transtats.bts.gov/Tables.asp?QO_VQ=EEE",
+      "why": "Monthly air cargo tons by airport pair; form-driven download, would need a per-month crawler."
+    },
+    {
+      "name": "ICAO and IATA airport codes official lists",
+      "url": "https://www.iata.org/en/services/data/",
+      "why": "Authoritative code sets; paid."
+    }
+  ]
+}

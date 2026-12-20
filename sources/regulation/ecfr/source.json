@@ -1,0 +1,225 @@
+{
+  "id": "ecfr",
+  "name": "eCFR: Electronic Code of Federal Regulations (current text, all 50 titles)",
+  "vertical": "regulation",
+  "publisher": "Office of the Federal Register / GPO",
+  "jurisdiction": "US",
+  "homepage": "https://www.ecfr.gov/developers/documentation/api/v1",
+  "description": "The continuously updated, unofficial editorial compilation of every US federal regulation, organised by title, chapter, part and section. One record is a CFR title as structured XML (Title 12 Banking, 17 Securities, 31 Treasury and so on) together with the dated version history of each section. It is the codified rule text behind every financial regulator's requirements.",
+  "data_types": [
+    "legal text",
+    "regulations",
+    "version history"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "CFR citation (title/part/section)",
+    "agency slug",
+    "Federal Register citation",
+    "US Code authority citation"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2017 (daily point-in-time versions); current text for all titles",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Requests must accept gzip (HTTP 406 otherwise). Be polite: one title at a time.",
+    "endpoints": [
+      "https://www.ecfr.gov/api/versioner/v1/titles.json",
+      "https://www.ecfr.gov/api/versioner/v1/full/{date}/title-{n}.xml",
+      "https://www.ecfr.gov/api/versioner/v1/versions/title-{n}.json",
+      "https://www.ecfr.gov/api/versioner/v1/structure/{date}/title-{n}.json",
+      "https://www.ecfr.gov/api/admin/v1/agencies.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless API, one request per title (50 titles). Responses are large (up to ~100 MB for Title 40) and must be requested with gzip."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-developer-resources",
+    "redistribution": "yes",
+    "notes": "The eCFR is an unofficial compilation; the official legal edition is the annual CFR on govinfo (see govinfo-cfr-annual-editions). No copyright restriction."
+  },
+  "size": {
+    "records_estimate": 50,
+    "bytes_estimate": 860000000,
+    "tokens_estimate": 40000000,
+    "kind": "text",
+    "method": "Whole eCFR: about 860 MB XML (current edition; re-check ratio 0.72 of the 1.19 GB GovInfo edition). Tag-stripped text of live Titles 7, 17 and 31 measured 4.8-5.2 bytes per token, about 0.81 of the raw-XML token count, so about 182M tokens of whole-CFR text (the previous 225M counted tags). The CFR is all 50 titles (EPA, FDA, transport, defence), so tokens_estimate is the financial share: Titles 12, 13, 16, 17, 19, 26, 27 and 31 are 21.9% of 2024 edition bytes (zip directory sizes), giving about 40M.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "eCFR Versioner and Admin APIs (official)",
+      "url": "https://www.ecfr.gov/developers/documentation/api/v1",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Endpoints and the gzip requirement come from the official docs."
+    },
+    {
+      "name": "govinfo bulk CFR",
+      "url": "https://www.govinfo.gov/bulkdata/CFR",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official annual editions; built separately as govinfo-cfr-annual-editions."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Extracts CFR, US Code and Statutes at Large citations from text; useful for the later linking stage. (The earlier reference to a unitedstates/cfr repository was wrong: no such repository exists.)"
+    },
+    {
+      "name": "AlextheYounga/ecfr",
+      "url": "https://github.com/AlextheYounga/ecfr",
+      "license": "other (unclear)",
+      "used": "no",
+      "notes": "Small community eCFR API wrapper; licence unclear and the official API needs no wrapper."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Extracts CFR, US Code and Statutes at Large citations from text; useful for the later linking stage. (The earlier reference to a unitedstates/cfr repository was wrong: no such repository exists.)"
+    },
+    {
+      "name": "AlextheYounga/ecfr",
+      "url": "https://github.com/AlextheYounga/ecfr",
+      "license": "other (unclear)",
+      "used": "no",
+      "notes": "Small community eCFR API wrapper; licence unclear and the official API needs no wrapper."
+    }
+  ],
+  "prior_art_searched": "GitHub repo searches 'ecfr' and the unitedstates org listing (2026-12); eCFR developer docs; GovInfo bulk docs. Only thin wrappers exist; the official versioner API is the better route.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts titles (financial titles first, so 1 = Title 17). Full run is 50 titles, about 0.86 GB uncompressed, a few minutes. http.download forces identity encoding and the API answers 406 to that, so the fetcher uses http.get (gzip) and holds one title in memory (max ~100 MB). For history, call /versioner/v1/full/{date}/title-N.xml for past dates (eCFR keeps daily snapshots from 2017) and structure/{date} for diffs."
+  },
+  "edges": [
+    {
+      "to": "federal-register",
+      "type": "derived_from",
+      "note": "Each final rule published in the Federal Register amends the CFR text compiled here.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "complements",
+      "note": "The official annual print-edition snapshots of the same code, 1996-present."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "joins_on",
+      "note": "Rules here trace back to dockets where public comments were filed.",
+      "via": "Docket ID"
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "Every CFR part cites the statute that authorises it (authority line).",
+      "via": "US Code citation"
+    },
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "note": "Planned rulemakings link to the CFR parts they will change.",
+      "via": "RIN / CFR citation"
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "governs",
+      "note": "Title 17 Parts 200-299 hold the SEC rules adopted through these releases.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "FINRA rules are SRO rules approved under SEC authority and not codified in the CFR."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "governs",
+      "note": "17 CFR Parts 229, 240 and 249 define the forms and disclosure items filed on EDGAR.",
+      "via": "CFR citation / form type"
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "governs",
+      "note": "12 CFR Part 225 requires bank holding companies to file the FR Y-9C.",
+      "via": "12 CFR 225"
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "governs",
+      "note": "12 CFR Part 304 and the banking agencies' rules require quarterly call reports.",
+      "via": "12 CFR"
+    },
+    {
+      "to": "federal-register-agencies",
+      "type": "complements",
+      "note": "The agency directory names the issuing agencies of each CFR title and chapter.",
+      "via": "agency slug"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "joins_on",
+      "note": "Paperwork Reduction Act collections cite the CFR sections that impose them.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "reginfo-eo12866-reviews",
+      "type": "joins_on",
+      "note": "Rules amending the eCFR are reviewed by OIRA under EO 12866.",
+      "via": "RIN / CFR citation"
+    },
+    {
+      "to": "us-code-popular-names",
+      "type": "complements",
+      "note": "Popular-name Acts help resolve the statutory authority lines in CFR parts.",
+      "via": "statute citation"
+    }
+  ],
+  "leads": [
+    {
+      "name": "eCFR historical daily snapshots (2017-present)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2020-01-01/title-12.xml",
+      "why": "Point-in-time text for every date since 2017; a time-series of the rulebook for event studies."
+    },
+    {
+      "name": "Cornell LII CFR",
+      "url": "https://www.law.cornell.edu/cfr/text",
+      "why": "Readable HTML mirror with cross references; not for bulk scraping."
+    },
+    {
+      "name": "Code of Federal Regulations annual editions 1938-1995 (GovInfo/FDsys scans)",
+      "url": "https://www.govinfo.gov/app/collection/cfr",
+      "why": "Pre-1996 volumes exist as PDF/text only."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "why": "CC0 citation extractor for CFR/USC references, to build the regulation-to-statute edges."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "why": "CC0 citation extractor for CFR/USC references, to build the regulation-to-statute edges."
+    }
+  ]
+}

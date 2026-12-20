@@ -1,0 +1,154 @@
+{
+  "id": "fdic-failed-banks",
+  "name": "FDIC Failures and Assistance Transactions",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "Every FDIC-insured bank and thrift failure or assistance transaction since 1934: name, city, charter class, failure date, acquirer, resolution type (payoff, purchase and assumption, assistance), assets and deposits at failure, and estimated cost to the insurance fund. The essential event table for bank-failure and contagion research.",
+  "data_types": [
+    "event list",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "FIN (failure id)",
+    "savings-and-loan program id"
+  ],
+  "update_frequency": "as failures occur",
+  "coverage": {
+    "start": "1934",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/failures?limit=10000&sort_by=FAILYR"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless API call returns all ~4,100 rows."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work, not subject to copyright in the US."
+  },
+  "size": {
+    "records_estimate": 4120,
+    "bytes_estimate": 2624297,
+    "tokens_estimate": 890000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full run measured: 4,120 rows, 2,624,297 bytes; divided by 2.94 bytes/token from ./ofd test.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin Python wrapper over the same BankFind Suite endpoints; confirmed endpoint names, filters and paging parameters. Not needed: the API is plain GETs."
+    },
+    {
+      "name": "fdic (PyPI)",
+      "url": "http://github.com/aocks/fdic",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL licence, so not adapted."
+    },
+    {
+      "name": "FDIC BankFind Suite API documentation",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official API; parameters (filters, fields, sort_by, offset, limit<=10000) and the risview_properties.yaml field list come from here."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FDIC BankFind clients; the official API docs at banks.data.fdic.gov/docs.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "A full run (verified) is 1 request, 2.6 MB, under a second."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Institution record of the failed bank (null CERT for pre-1934-era assistance rows)."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Pre-failure financial condition."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "reports_on",
+      "via": "FDIC CERT",
+      "note": "Failure appears as a structure-change event."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "CERT -> RSSD",
+      "note": "Last Call Report filed before failure."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Enforcement orders often precede failures; join on institution name."
+    },
+    {
+      "to": "occ-enforcement-actions",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Enforcement orders often precede failures; join on institution name."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Bank failure counts and macro stress."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "name/date",
+      "note": "Holding-company 8-Ks around failures and FDIC resolutions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDIC Failed Bank List (CSV on fdic.gov)",
+      "url": "https://www.fdic.gov/bank-failures/failed-bank-list",
+      "why": "Publisher's own list; compare with the API."
+    },
+    {
+      "name": "FDIC Failed bank material loss reviews (OIG)",
+      "url": "https://www.fdicoig.gov/reports-and-publications",
+      "why": "Text post-mortems of individual failures."
+    },
+    {
+      "name": "FDIC Resolutions handbook and receivership data",
+      "url": "https://www.fdic.gov/resources/resolutions/",
+      "why": "Receivership dividend and claim data for failed banks."
+    }
+  ]
+}

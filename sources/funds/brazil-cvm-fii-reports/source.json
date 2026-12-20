@@ -1,0 +1,160 @@
+{
+  "id": "brazil-cvm-fii-reports",
+  "name": "Brazil CVM FII reports (real-estate investment funds: monthly, quarterly, annual and financial statements)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/fii-doc-inf_mensal",
+  "description": "Complete periodic disclosure of Brazilian real-estate investment funds (FII, including FIAGRO): monthly balance sheet and quota data, quarterly property-level detail (acquisitions, disposals, rental income by tenant and contract, vacancy), annual information with managers, service providers and experience, and annual financial statements. One of the most liquid retail REIT-like markets, with property-level transparency that US REITs lack in bulk form.",
+  "data_types": [
+    "fund_reports",
+    "real_estate",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_Fundo",
+    "Codigo_ISIN",
+    "ticker (via B3)"
+  ],
+  "update_frequency": "monthly / quarterly / annual",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/",
+      "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/",
+      "https://dados.cvm.gov.br/dados/FII/DOC/INF_ANUAL/DADOS/",
+      "https://dados.cvm.gov.br/dados/FII/DOC/DFIN/DADOS/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open directory listings, one file per year per report type (2016-present), about 42 MB compressed."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "ODbL: attribution and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 3500000,
+    "bytes_estimate": 302000000,
+    "tokens_estimate": 90000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listings: INF_MENSAL 8.0 MB, INF_TRIMESTRAL 15.6 MB, INF_ANUAL 17.4 MB zipped, inflation 7.2x/7.3x/7.7x measured on the newest zips, DFIN 1.5 MB plain = about 302 MB measured from the zip central directories (300.7 MB zipped content) plus 1.5 MB DFIN. 3.35 bytes/token measured by ./ofd test on a 302 KB sample = about 92M tokens. Re-checked: 302 MB / 3.35 = about 90M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal (CKAN API and directory listings)",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Directory listings under /dados/FII/ used directly; confirmed by live fetch."
+    },
+    {
+      "name": "Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')",
+      "url": "https://github.com/search?q=dados.cvm.gov.br&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Confirm the directory layout; none needed beyond the official files."
+    }
+  ],
+  "prior_art_searched": "CVM open data portal, GitHub and PyPI searches for CVM/FII scrapers.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = first N lines per table of the newest file in each of the four directories. Full run downloads every listed file as-is (resumable: existing files skipped). Zips hold several semicolon-separated ISO-8859-1 tables joined on CNPJ_FUNDO/CNPJ and the competence date."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ_Fundo",
+      "note": "Registry data for the FII."
+    },
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "complements",
+      "via": "CNPJ_FUNDO",
+      "note": "Daily quota values exist for listed FIIs in Informe Diario."
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "complements",
+      "via": "CNPJ_FUNDO",
+      "note": "Other funds' FII quota holdings."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "joins_on",
+      "via": "FII ticker / ISIN",
+      "note": "Exchange prices for listed FII quotas."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Administrator, manager and property owner entities."
+    },
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "reports_on",
+      "via": "CNPJ",
+      "note": "FII quota offerings."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "date",
+      "note": "Selic and inflation indexers that drive FII yields."
+    },
+    {
+      "to": "brazil-cvm-asset-manager-registry",
+      "type": "joins_on",
+      "via": "CNPJ of administrator/manager",
+      "note": "Registered status of the entities running the fund."
+    },
+    {
+      "to": "brazil-cvm-securitization-cri-cra-reports",
+      "type": "complements",
+      "via": "CNPJ / certificate ISIN",
+      "note": "FIIs are major CRI holders; the CRI report lists the certificates they hold."
+    },
+    {
+      "to": "brazil-cvm-fidc-monthly-reports",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Receivables funds that FIIs also hold."
+    }
+  ],
+  "leads": [
+    {
+      "name": "B3 listed funds (FII, FIAGRO) dividends and events",
+      "url": "https://sistemaswebb3-listados.b3.com.br/fundsPage/",
+      "why": "Distribution history per ticker; JS portal."
+    },
+    {
+      "name": "CVM FII Temp directories",
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/Temp/",
+      "why": "Staging files, check if they hold unpublished layouts."
+    }
+  ]
+}

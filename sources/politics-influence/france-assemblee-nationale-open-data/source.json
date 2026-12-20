@@ -1,0 +1,186 @@
+{
+  "id": "france-assemblee-nationale-open-data",
+  "name": "French National Assembly open data: scrutins (votes), bills, amendments, plenary verbatim and deputies",
+  "vertical": "politics-influence",
+  "publisher": "Assemblée nationale (France)",
+  "jurisdiction": "FR",
+  "homepage": "https://data.assemblee-nationale.fr/",
+  "description": "Official open data of the Assemblée nationale for legislatures XV to XVII (2017 onward): every public vote with each deputy's position, legislative bill files, every tabled amendment with full text and sponsor, the full verbatim of plenary sittings, and the register of deputies, mandates and bodies. The amendment and debate text on finance laws, banking and tax bills shows who shaped French financial legislation.",
+  "data_types": [
+    "roll-call votes",
+    "bills",
+    "amendments",
+    "debate transcripts",
+    "deputies and mandates"
+  ],
+  "formats": [
+    "json",
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "scrutin uid (VTANR5L17V...)",
+    "amendment uid",
+    "dossier législatif uid (DLR5L17N...)",
+    "acteur uid (PA...)",
+    "organe uid (PO...)"
+  ],
+  "update_frequency": "daily to weekly",
+  "coverage": {
+    "start": "2017",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; files are static.",
+    "endpoints": [
+      "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
+      "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/amendements_div_legis/Amendements.json.zip",
+      "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip",
+      "https://data.assemblee-nationale.fr/static/openData/repository/17/vp/syceronbrut/syseron.xml.zip",
+      "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.json.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zips with stable names, no key. Full set is about 1.13 GB compressed. Older legislatures (XIV and before) use different directory names and were not fetched; a few zips (dossiers, amendment) cannot be listed by HTTP Range so sample mode reads the amendment zip through its first local entries."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution to the Assemblée nationale required."
+  },
+  "size": {
+    "records_estimate": 560000,
+    "bytes_estimate": 4300000000,
+    "tokens_estimate": 57000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD sizes of the 12 zips total 1.13 GB; uncompressed about 4.3 GB (scrutins 334 MB, plenary verbatim xml 380+344+899 MB = 1.62 GB, amendment zips about 2.2 GB by the earlier re-check ratio, dossiers about 130 MB, actors 18 MB). The earlier 1.15B counted all JSON/XML bytes. Usable prose only: on 20 plenary sitting XMLs the visible text is 0.35 of the XML bytes (6.45 bytes per word) = about 0.57 GB; on 800 amendments (first entries of the XVII and XVI zips) amendment text (dispositif plus expose sommaire) is 0.16-0.20 of the JSON = about 0.4 GB; votes, deputy positions, actors and dossier metadata are ids and are not counted. About 1.0 GB of French prose at about 3.9 bytes per token = 0.26B tokens whole. General legislative text, so only the finance share counts: plenary points and amendments scored with a French finance lexicon (financ, fiscal, impot, taxe, budget, banque, credit, assurance, dette, douane ...) at 14 hits per 1000 words: plenary 29%, amendments 7-18%, weighted 22% -> 0.26B x 0.22 = 57M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Assemblée nationale open data portal",
+      "url": "https://data.assemblee-nationale.fr/",
+      "license": "Licence Ouverte",
+      "used": "yes",
+      "notes": "File paths read from the portal pages and verified with HEAD requests."
+    },
+    {
+      "name": "regardscitoyens/nosdeputes.fr",
+      "url": "https://github.com/regardscitoyens/nosdeputes.fr",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Civic parser of the same data; not copied."
+    }
+  ],
+  "prior_art_searched": "GitHub (assemblee-nationale open data, nosdeputes), data.gouv.fr.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = members read from each legislature-17 dataset. Full run downloads 12 zips (about 1.13 GB), skipping existing and 404 files. Add legislature XIV and earlier from the portal 'anciennes legislatures' pages if wanted."
+  },
+  "edges": [
+    {
+      "to": "france-hatvp-open-data",
+      "type": "joins_on",
+      "note": "Deputies' declared interests and lobbyist meetings.",
+      "via": "deputy name / HATVP declarant"
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "influences",
+      "note": "Parliamentary amendments change the rules AMF supervises.",
+      "via": "finance law / loi PACTE amendments"
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "note": "Statutes (Légifrance) that these bills become, tested by courts."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Lobbyists active on the same French and EU files.",
+      "via": "organisation name"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "Bills transposing EU directives.",
+      "via": "directive transposition"
+    },
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "note": "Westminster roll-call counterpart."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "US roll-call counterpart."
+    },
+    {
+      "to": "france-legifrance-legi",
+      "type": "influences",
+      "via": "loi / dossier législatif -> consolidated code",
+      "note": "Bills and amendments debated here become the consolidated codes in LEGI."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party",
+      "note": "Party family and cabinet context for French parties."
+    },
+    {
+      "to": "de-bundestag-open-data-plenary-drucksachen",
+      "type": "complements",
+      "via": "plenary verbatim, bills",
+      "note": "German counterpart."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "roll-call vote, debate",
+      "note": "Canadian counterpart."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "complements",
+      "via": "directive transposition",
+      "note": "EU procedures whose directives French bills transpose."
+    },
+    {
+      "to": "france-boamp-procurement",
+      "type": "complements",
+      "note": "Public procurement context beside parliamentary scrutiny.",
+      "via": "topic"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Sénat open data",
+      "url": "https://data.senat.fr/",
+      "why": "Senate votes, amendments and debates; the upper chamber counterpart."
+    },
+    {
+      "name": "Légifrance / JORF dumps (DILA)",
+      "url": "https://www.data.gouv.fr/datasets/legi-codes-lois-et-reglements-consolides",
+      "why": "Consolidated statute text the bills end up in."
+    },
+    {
+      "name": "Assemblée nationale older legislatures",
+      "url": "https://data.assemblee-nationale.fr/",
+      "why": "Legislatures I to XIV in the archive section."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "ssga-spdr-etf-holdings",
+  "name": "State Street SPDR ETF daily holdings workbooks and fund-finder master data",
+  "vertical": "funds",
+  "publisher": "State Street Investment Management (SSGA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ssga.com/us/en/intermediary/etfs",
+  "description": "Per-ETF daily holdings workbooks (name, identifier, SEDOL, weight, sector, shares held) for about 186 US-listed SPDR ETFs including SPY, the Select Sector SPDRs and fixed-income funds, plus the fund-finder JSON with AUM, expense ratio, inception date and document links for 188 ETFs. State Street runs the oldest and largest ETF range, so it is the reference point for index-tracking holdings.",
+  "data_types": [
+    "holdings",
+    "product reference"
+  ],
+  "formats": [
+    "xlsx",
+    "json"
+  ],
+  "identifiers": [
+    "ticker",
+    "CUSIP",
+    "SEDOL",
+    "ISIN"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://www.ssga.com/bin/v1/ssmp/fund/fundfinder?country=us&language=en&role=intermediary&product=etfs&ui=fund-finder",
+      "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-<ticker>.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless direct xlsx downloads, about 190 requests (10.5 MB) per snapshot. Workbooks need an xlsx reader later; only the latest day is served, so history needs a daily run. Two listed tickers returned no workbook."
+  },
+  "license": {
+    "name": "SSGA website terms",
+    "url": "https://www.ssga.com/us/en/intermediary/legal-terms",
+    "redistribution": "no",
+    "notes": "Each workbook carries the notice that the whole or any part of the work may not be reproduced, copied or transmitted or disclosed to third parties without SSGA's express written consent. Holdings are public for information; treat redistribution as not permitted without written consent. The paths used are not in robots.txt Disallow."
+  },
+  "size": {
+    "records_estimate": 112800,
+    "bytes_estimate": 13000000,
+    "tokens_estimate": 3800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Downloaded all 186 workbooks once (10.6 MB zipped, 112,825 sheet rows); extracted text plus numeric cells is 12.95 MB at an assumed 3.4 chars/token (the harness cannot measure xlsx). ONE snapshot; unique_fraction 0.5 for overlap with lagged N-PORT. Re-check: unique_fraction cut to 0.3 and corpus_value to supporting (daily snapshot repeats N-PORT/13F positions).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ssga.com fund finder and holdings links",
+      "url": "https://www.ssga.com/us/en/intermediary/etfs",
+      "license": "SSGA terms",
+      "used": "yes",
+      "notes": "Endpoints read from the live site and verified."
+    },
+    {
+      "name": "GitHub search spdr holdings xlsx scrapers",
+      "url": "https://github.com/search?q=ssga+holdings-daily-us-en&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small scripts confirm the holdings-daily-us-en-<ticker>.xlsx pattern; none maintained as a library."
+    }
+  ],
+  "prior_art_searched": "GitHub code search (holdings-daily-us-en), PyPI, ssga.com.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of ETFs from the fund finder (188). Full run about 190 requests, 10.6 MB, 2 minutes. Fund tickers carry a registered-mark symbol that is stripped. Re-run daily; existing files are skipped, so use a dated output dir per run to keep history."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP / series",
+      "note": "Daily holdings vs quarterly N-PORT for SPDR ETFs."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Fund ticker to series and class ids."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "State Street's own 13F positions."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / SEDOL",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Equity holdings to issuer CIK."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Same constituents appear across issuers' ETFs; aggregate for ETF ownership."
+    },
+    {
+      "to": "sec-fund-prospectuses-485",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Prospectus documents linked from the fund finder."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "complements",
+      "via": "adviser",
+      "note": "State Street votes the shares these ETFs hold."
+    },
+    {
+      "to": "proshares-etf-holdings-nav",
+      "type": "complements",
+      "via": "ticker / CUSIP",
+      "note": "Same daily ETF holdings disclosure from another issuer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SSGA proxy voting and engagement reports",
+      "url": "https://www.ssga.com/us/en/institutional/capabilities/esg/asset-stewardship",
+      "why": "Quarterly vote summaries, guidelines and annual stewardship reports from a top-three index manager."
+    },
+    {
+      "name": "SPDR ETF historical NAV and premium/discount",
+      "url": "https://www.ssga.com/us/en/intermediary/etfs",
+      "why": "Daily NAV history files per fund (xlsx/csv)."
+    }
+  ]
+}

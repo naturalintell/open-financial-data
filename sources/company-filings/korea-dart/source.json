@@ -1,0 +1,191 @@
+{
+  "id": "korea-dart",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "DART_API_KEY"
+    ],
+    "steps": [
+      "1. Open https://opendart.fss.or.kr/ and click the sign-up link (회원가입 / '인증키 신청/관리').",
+      "2. Register with your own email address, verify it, and accept the OpenDART terms yourself (English page available at the top right).",
+      "3. Log in, go to 'OpenAPI 이용현황' / 'Authentication key request', and request a key for personal research use; the key (40 hex characters) appears on the key management page, usually immediately.",
+      "4. In the repo's .env file add the line DART_API_KEY=<the key>.",
+      "5. Verify with: ./ofd test korea-dart"
+    ]
+  },
+  "leads": [
+    {
+      "name": "KRX KIND disclosure system",
+      "url": "https://kind.krx.co.kr/",
+      "why": "Exchange-side disclosures and company data for KOSPI/KOSDAQ; scrape/JS."
+    },
+    {
+      "name": "KRX Data Marketplace",
+      "url": "https://data.krx.co.kr/",
+      "why": "Prices, short selling and investor-type flows."
+    },
+    {
+      "name": "FSS press releases and sanctions",
+      "url": "https://www.fss.or.kr/",
+      "why": "Enforcement against financial firms."
+    },
+    {
+      "name": "Korea Fair Trade Commission corporate group data (OPNI)",
+      "url": "https://www.egroup.go.kr/",
+      "why": "Chaebol ownership structures."
+    },
+    {
+      "name": "Bank of Korea ECOS",
+      "url": "https://ecos.bok.or.kr/",
+      "why": "Macro series, needs free key."
+    }
+  ],
+  "name": "Korea FSS OpenDART: electronic disclosure (DART) filings and financial statements",
+  "publisher": "Financial Supervisory Service (FSS), Republic of Korea",
+  "jurisdiction": "KR",
+  "homepage": "https://opendart.fss.or.kr/",
+  "description": "DART holds every statutory disclosure of Korean listed and externally audited companies since 1999: business, quarterly and half-year reports, audit reports, material events, shareholding changes, securities registration statements. OpenDART exposes the filing index (per day and per company), the original document ZIPs, and extracted XBRL financial statements and ownership/executive/pay tables. Korean-language narrative is dense and structured.",
+  "data_types": [
+    "annual reports",
+    "quarterly reports",
+    "disclosure text",
+    "XBRL financial statements",
+    "ownership",
+    "executive compensation",
+    "entity master"
+  ],
+  "formats": [
+    "json",
+    "xml",
+    "zip",
+    "html"
+  ],
+  "identifiers": [
+    "DART corp_code",
+    "stock_code",
+    "receipt number (rcept_no)",
+    "Korean corporate registration number"
+  ],
+  "update_frequency": "continuous (daily)",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "20,000 requests per day per key (status 020 when exceeded); list queries without corp_code limited to 3-month windows; 100 rows per page.",
+    "endpoints": [
+      "https://opendart.fss.or.kr/api/list.json",
+      "https://opendart.fss.or.kr/api/corpCode.xml",
+      "https://opendart.fss.or.kr/api/document.xml",
+      "https://opendart.fss.or.kr/api/fnlttSinglAcntAll.json",
+      "https://opendart.fss.or.kr/api/majorstock.json",
+      "https://opendart.fss.or.kr/api/hmvAuditAllSttus.json"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free key (needs account creation) and simple paging, but the 20,000 requests/day quota applies to every document.xml call: ~2M+ filings means 100+ days of quota for the full document set (index-only run is ~300 month windows and a few days). Documents are zipped XML/HTML needing parsing. Rated 3 for the full collection."
+  },
+  "license": {
+    "name": "OpenDART terms of use (Korea Open Government License-style, source attribution)",
+    "url": "https://opendart.fss.or.kr/intro/main.do",
+    "redistribution": "conditional",
+    "notes": "Terms page could not be verified without an account; FSS asks for source attribution and bars abusive load. Redistribution marked conditional, unverified."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 120000000000,
+    "tokens_estimate": 25000000000,
+    "kind": "text",
+    "method": "Not measured (no key). DART holds on the order of 3M filings since 1999 (listed and audited firms, ~150k/yr recently); estimate ~2M filings with narrative averaging ~12k tokens of Korean text (~25B tokens incl. the financial-statement XML/HTML); extremely uncertain until the list endpoint's total_count is read with a key.",
+    "confidence": "low",
+    "corpus_value": "core"
+  },
+  "prior_art": [
+    {
+      "name": "FinanceData/OpenDartReader",
+      "url": "https://github.com/FinanceData/OpenDartReader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Most used Python wrapper; endpoint names and parameters checked against it."
+    },
+    {
+      "name": "josw123/dart-fss",
+      "url": "https://github.com/josw123/dart-fss",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Wrapper plus DART website scraping; useful for financial statement extraction."
+    },
+    {
+      "name": "opendart-fss / opendart-client (PyPI)",
+      "url": "https://pypi.org/project/opendart-client/",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Alternative thin clients."
+    },
+    {
+      "name": "OpenDART developer guide",
+      "url": "https://opendart.fss.or.kr/guide/main.do",
+      "license": "FSS terms",
+      "used": "yes",
+      "notes": "Official API definitions the fetcher follows."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample mode: N = list rows from the newest month (100 per page); also fetches 3 document zips. Needs DART_API_KEY. Month windows from 2000-01 (about 300 windows, several pages each) then one document.xml request per filing (millions): multi-week at 20k calls/day. The fetcher stops cleanly on status 020 and resumes next run. Set DART_DOWNLOAD_DOCS=0 for the index only. Could not be exercised live without a key; first run should use --limit 5. Later fix: OpenDART returns errors (e.g. quota 020) as HTTP 200 XML, so the fetcher now verifies each download is a zip and stops cleanly on quota; sample-mode month lists are stored as *.sample.jsonl so they never masquerade as complete months."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "corporate registration number",
+      "note": "LEI records of Korean entities."
+    },
+    {
+      "to": "sec-foreign-private-issuer-filings",
+      "type": "complements",
+      "via": "",
+      "note": "Korean ADR issuers file 20-F."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "complements",
+      "via": "",
+      "note": "Peer Asian statutory filing systems."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "",
+      "note": "Regional disclosure comparison."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "stock code",
+      "note": "Wikidata KRX codes."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "Korea macro context."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Screening of issuers and officers."
+    },
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "note": "Asian statutory disclosure systems."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

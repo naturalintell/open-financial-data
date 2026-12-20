@@ -1,0 +1,150 @@
+{
+  "id": "redpajama-v2-cc-finance",
+  "name": "RedPajama-Data-V2: 84 Common Crawl dumps with quality signals, finance share",
+  "vertical": "research-text",
+  "publisher": "Together AI",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2",
+  "description": "RedPajama-V2 is CCNet-processed Common Crawl text from 84 dumps (2014-2023) in five languages, 30T tokens after exact deduplication, shipped as static json.gz files with 40+ quality signals, duplicate ids and MinHash signatures per document so that any filtering recipe can be applied. English head and middle partitions (the better two thirds by perplexity) are selected here: 840,000 files.",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "business and finance web text"
+  ],
+  "formats": [
+    "json.gz"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl snapshot",
+    "document id"
+  ],
+  "update_frequency": "static snapshot (new versions irregular)",
+  "coverage": {
+    "start": "2014",
+    "end": "2023"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. data.together.xyz static files; the all-language urls/document-urls.txt rejects the default Python User-Agent with 403, so the per-snapshot listings/ files are used (the helper sends an honest open-financial-data UA).",
+    "endpoints": [
+      "https://data.together.xyz/redpajama-data-v2/v1.0.0/listings/en-{snapshot}-head_middle.txt",
+      "https://data.together.xyz/redpajama-data-v2/v1.0.0/documents/{snapshot}/{shard}/en_{head|middle}.json.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static files, no key, simple listings. Volume is large (about 51 TB of English head/middle files) and the finance cut is a filter pass. Difficulty 2 on the same basis as FineWeb."
+  },
+  "license": {
+    "name": "Apache-2.0 for the code and processing; the data carries Common Crawl Terms of Use",
+    "url": "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2",
+    "redistribution": "conditional",
+    "notes": "Together states the data is subject to Common Crawl terms; page text remains third-party."
+  },
+  "size": {
+    "records_estimate": 300000000,
+    "bytes_estimate": 1700000000000,
+    "tokens_estimate": 420000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.03,
+    "overlaps_with": [
+      "fineweb-hf",
+      "dolma3-pool-cc-finance-business",
+      "nemotron-cc-finance",
+      "common-crawl-main-wet"
+    ],
+    "method": "Count: 84 snapshots x per-snapshot English head+middle listing = 840,000 files (420,000 head, 420,000 middle); mean file size 61.3 MB gz from HEAD on 8 randomly drawn files (40-95 MB) = 51.5 TB. Measured on 6 MB prefixes of those files (19,261 documents, 114 MB of text): 2.38 text bytes per compressed byte, 4.07 bytes per token, mean document 5.9 KB. Raw English head+middle = 51.5 TB x 2.38 / 4.07 = 30T tokens, but the card gives English as 37.0T tokens raw and 20.5T after exact deduplication (factor 0.55), so 16.7T tokens deduplicated is used as the base. Finance share: keyword classifier flagged 4.9% of text bytes, strict 1.75%; with 60-70% precision 2.5% is used (range 1.75% to 4.9%) = 4.2e11 tokens. Unique fraction 0.03: this set only has exact-duplicate removal, so the same page recurs across the 84 dumps (Ai2 measured that exact dedup alone removes 67% and MinHash another 23% of what remains), and every page is also reachable through Dolma 3, Nemotron-CC or FineWeb; 3% allows for pages those pipelines dropped.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "togethercomputer/RedPajama-Data",
+      "url": "https://github.com/togethercomputer/RedPajama-Data",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Listing layout and snapshot ids (_CC_SNAPSHOT_IDS) read from the dataset loader script."
+    },
+    {
+      "name": "cc_net",
+      "url": "https://github.com/facebookresearch/cc_net",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Extraction and language-ID pipeline behind the text."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and loader script, GitHub RedPajama-Data and cc_net.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of files taken from snapshots spread over the 84 dumps, each cut to its first 2 MB and decoded with gzip. Full run downloads 840,000 files (about 51 TB), resumable; most of that is redundant against the other CC derivatives, so a collection run should rather pull one snapshot per year or use the duplicates and quality_signals files to pre-select. Records have raw_content, url and language fields."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "note": "CCNet processing of 84 main crawls.",
+      "via": "URL, crawl id"
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "note": "Dolma 3 deduplicates across all dumps; this set only exact-dedups, so it is the larger and redundant one.",
+      "via": "URL"
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "Same crawls, different extraction (CCNet vs trafilatura).",
+      "via": "URL"
+    },
+    {
+      "to": "nemotron-cc-finance",
+      "type": "complements",
+      "note": "Same crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "dclm-baseline-finance",
+      "type": "complements",
+      "note": "Same crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "allenai-c4-en-finance",
+      "type": "complements",
+      "note": "C4 is a single 2019 dump covered by the 2019-18 and 2019-xx snapshots here.",
+      "via": "URL"
+    },
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping finance pages."
+    },
+    {
+      "to": "hplt-v2-cleaned-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping Common Crawl part."
+    }
+  ],
+  "leads": [
+    {
+      "name": "RedPajama-Data-V2 quality_signals and minhash files",
+      "url": "https://data.together.xyz/redpajama-data-v2/v1.0.0/urls/quality_signals-urls.txt",
+      "why": "Per-document signals (ccnet_perplexity, rps_doc_*) allow selecting the best pages before downloading text."
+    },
+    {
+      "name": "RedPajama-Data-1T (v1)",
+      "url": "https://huggingface.co/datasets/togethercomputer/RedPajama-Data-1T",
+      "why": "Older 1T mix with CommonCrawl, C4, GitHub, books, arXiv, Wikipedia, StackExchange; every component exists elsewhere in the directory, so it adds nothing new."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "brazil-camara-dados-abertos",
+  "name": "Brazil Chamber of Deputies open data (bills, votes, per-deputy votes, events)",
+  "vertical": "politics-influence",
+  "publisher": "Câmara dos Deputados (Brazil)",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.camara.leg.br/",
+  "description": "Yearly CSV dumps of every bill and motion filed (summary text, keywords, authors, status), every floor vote and how each deputy voted, which bills each vote concerned, and committee and plenary events with attendance. It documents the legislative process in the largest Latin American economy, including tax, pension and financial-sector bills.",
+  "data_types": [
+    "bills",
+    "roll-call votes",
+    "legislators",
+    "events"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "proposicao id",
+    "votacao id",
+    "deputado id",
+    "orgao id",
+    "siglaTipo/numero/ano"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1934 (bills); 2001 (votes); 2013+ (events)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated.",
+    "endpoints": [
+      "https://dadosabertos.camara.leg.br/arquivos/{family}/csv/{family}-{year}.csv",
+      "https://dadosabertos.camara.leg.br/api/v2/ (REST, JSON)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static yearly CSV files, no key; Portuguese language, semicolon-delimited with BOM."
+  },
+  "license": {
+    "name": "No explicit licence found (Brazilian public open data: Lei de Acesso a Informacao 12.527/2011; Decreto 8.777/2016 open data policy)",
+    "url": "https://dadosabertos.camara.leg.br/",
+    "redistribution": "unknown",
+    "notes": "The Camara's open-data site does not state a licence: the termos.html page cited earlier is a soft-404 ('Pagina nao encontrada'), the GitHub repo CamaraDosDeputados/dados-abertos has no licence, and no CC-BY text was found. Federal legislative records are public under the access-to-information law; ask the Camara or cite the source before redistributing."
+  },
+  "size": {
+    "records_estimate": 8000000,
+    "bytes_estimate": 2670000000,
+    "tokens_estimate": 930000000,
+    "kind": "mixed",
+    "method": "Summed Content-Length of every yearly file over 1934-2026 for 8 families via HEAD (proposicoes 855 MB, votacoesVotos 643, proposicoesAutores 491, eventosPresencaDeputados 411, votacoes 117, votacoesProposicoes 77, proposicoesTemas 40, eventos 40) = 2.67 GB; / 2.87 bytes per token measured by ./ofd test. Records are a rough count at ~330 bytes per row.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Câmara Dados Abertos (official) and CamaraDosDeputados/dados-abertos",
+      "url": "https://github.com/CamaraDosDeputados/dados-abertos",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "Official repository of the open-data service, file naming."
+    },
+    {
+      "name": "dcardosos/speechbr",
+      "url": "https://github.com/dcardosos/speechbr",
+      "license": "other",
+      "used": "consulted",
+      "notes": "Scraper for speeches (discursos) and stenographic notes."
+    },
+    {
+      "name": "vitorbaptista/dados-abertos-camara.gov.br",
+      "url": "https://github.com/vitorbaptista/dados-abertos-camara.gov.br",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Older dumps of the same service."
+    }
+  ],
+  "prior_art_searched": "GitHub (camara dos deputados, dados abertos camara), official API docs.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = KiB read from the start of each family file (newest year that exists within the last 3 years). Full run downloads every year back to 1934 for 8 families plus deputados.csv, treating 404 as 'year not published'. Speeches (discursos) have no bulk file; use the REST API /deputados/{id}/discursos. Probing all years takes ~750 HEAD/GET calls."
+  },
+  "edges": [
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "US roll-call counterpart."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "influences",
+      "note": "Bills and votes on securities, corporate and tax law that CVM then implements.",
+      "via": "bill topic"
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "note": "Deputy expense quotas and federal spending."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Another parliament's debate and vote record."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "complements",
+      "note": "US legislator table counterpart."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "Brazilian macro context."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Cota para o Exercício da Atividade Parlamentar (deputy expenses)",
+      "url": "https://www.camara.leg.br/cota-parlamentar/",
+      "why": "Yearly expense CSVs per deputy."
+    },
+    {
+      "name": "Senado Federal dados abertos",
+      "url": "https://legis.senado.leg.br/dadosabertos/docs/",
+      "why": "Senate votes, bills, senators API (XML/JSON)."
+    },
+    {
+      "name": "TSE dados abertos (candidates, campaign finance)",
+      "url": "https://dadosabertos.tse.jus.br/",
+      "why": "Brazilian electoral candidates and campaign donations."
+    },
+    {
+      "name": "Querido Diário (municipal gazettes)",
+      "url": "https://queridodiario.ok.org.br/api",
+      "why": "Brazilian municipal gazette text API."
+    },
+    {
+      "name": "Chile BCN / Peru / Mexico congress open data",
+      "url": "https://www.bcn.cl/datos-abiertos",
+      "why": "Latin American parliaments' open data."
+    }
+  ]
+}

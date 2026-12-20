@@ -1,0 +1,159 @@
+{
+  "id": "tardis-dev-free-first-day-datasets",
+  "name": "Tardis.dev free first-day-of-month CSV datasets (tick trades, incremental L2 books, quotes, derivative tickers, options chains)",
+  "vertical": "crypto",
+  "publisher": "Tardis.dev",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.tardis.dev/downloadable-csv-files",
+  "description": "Tardis.dev records exchange WebSocket feeds for about 74 crypto exchanges since 2019 and sells them; the first day of every month is downloadable as gzipped CSV without an API key, including grouped files for all spot, futures, perpetual or options instruments (for example binance SPOT trades, deribit OPTIONS trades, tick-level incremental L2 order books, quotes and options chains). It is the best open path to full-depth crypto order books, but the licence forbids use for training models offered to others.",
+  "data_types": [
+    "tick trades",
+    "incremental order book L2",
+    "quotes",
+    "derivative tickers",
+    "liquidations",
+    "options chains",
+    "structured"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "exchange id",
+    "instrument symbol",
+    "exchange timestamp and local timestamp (microseconds)"
+  ],
+  "update_frequency": "monthly (first day of each month free); daily for subscribers",
+  "coverage": {
+    "start": "2019-03",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Not published for the keyless first-day files; downloads redirect to object storage",
+    "endpoints": [
+      "https://api.tardis.dev/v1/exchanges",
+      "https://api.tardis.dev/v1/exchanges/{exchange}",
+      "https://datasets.tardis.dev/v1/{exchange}/{data_type}/{YYYY}/{MM}/01/{symbol|SPOT|FUTURES|PERPETUALS|OPTIONS}.csv.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically trivial (keyless URLs and a metadata API, verified live) but the Licence Agreement, which binds anyone who downloads even sample data, bars redistribution and AI training uses; see blocked_reason."
+  },
+  "license": {
+    "name": "Tardis.dev Licence Agreement (clauses 9.2, 9.5, 23)",
+    "url": "https://docs.tardis.dev/legal/terms-of-service",
+    "redistribution": "no",
+    "notes": "The agreement applies to sample or trial data too. Clause 9.2 bars redistribution or making the data available to anyone but the customer; clause 9.5 allows customers to train models for their own use but bars training, fine-tuning or distilling a foundation model offered to anyone else; Coinbase-sourced data is separately barred from AI use (clause 23)."
+  },
+  "size": {
+    "records_estimate": 0,
+    "bytes_estimate": 3000000000000,
+    "tokens_estimate": 1500000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "binance-public-data",
+      "bybit-public-data",
+      "bitmex-public-data",
+      "okx-public-historical-data",
+      "gate-public-historical-data"
+    ],
+    "method": "ASSUMED. Measured Content-Range sizes of single first-day files on 2024-03-01: binance SPOT trades 894 MB gz, binance-futures PERPETUALS trades 1.80 GB, okex-swap PERPETUALS trades 424 MB, coinbase SPOT trades 100 MB, deribit OPTIONS trades 0.5 MB, deribit BTC-PERPETUAL incremental_book_L2 196 MB and book_snapshot_25 250 MB, deribit options_chain 3.05 GB. Taking about 8 GB gz of grouped trades per first-day across 74 exchanges x about 90 months = 0.7 TB gz, x 4 expansion = 3 TB CSV, at about 2 bytes per token = 1.5e12 trades-only; order-book data would be several times larger and is not counted. Not measured by the harness (no fetcher).",
+    "confidence": "low",
+    "notes": "Excluded from the headline by difficulty 5. Mostly duplicates trades held by the exchange archives, hence unique_fraction 0.1 (the order books are the unique part)."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "tardis-dev/tardis-python",
+      "url": "https://github.com/tardis-dev/tardis-python",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official client; confirms the keyless first-day-of-month rule and the URL scheme."
+    },
+    {
+      "name": "tardis-dev/tardis-node",
+      "url": "https://github.com/tardis-dev/tardis-node",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official Node client."
+    }
+  ],
+  "prior_art_searched": "Tardis docs, GitHub (tardis-dev org)",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher written. Verified live on 2026-12-11: GET https://datasets.tardis.dev/v1/{exchange}/{data_type}/2024/03/01/{symbol}.csv.gz returns 302 to object storage with 200/206; other days return 401. Grouped symbols SPOT, FUTURES, PERPETUALS, OPTIONS return one file per market type.",
+    "declared": "blocked",
+    "blocked_reason": "Anyone who downloads Tardis data, including the free first-day-of-month sample data, accepts a Licence Agreement that forbids redistribution (clause 9.2) and forbids using the data to train, fine-tune or distil any general-purpose model offered to others (clause 9.5), and bars AI use of Coinbase-sourced data outright (clause 23). A public corpus for language-model training cannot be built from it. Human route: buy a subscription and keep derived models private, or ask Tardis for a written research or redistribution licence."
+  },
+  "edges": [
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Tardis adds order-book depth and quotes that Binance's archive lacks."
+    },
+    {
+      "to": "bitmex-public-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Overlapping trade tape with added book data."
+    },
+    {
+      "to": "bybit-public-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Overlapping trade tape with added book data."
+    },
+    {
+      "to": "okx-public-historical-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Overlapping trade tape; Tardis has the full-depth book on first days."
+    },
+    {
+      "to": "gate-public-historical-data",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Another venue archive."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "reports_on",
+      "via": "exchange id, coin id",
+      "note": "Exchange and asset metadata."
+    },
+    {
+      "to": "coinbase-exchange-public-trades-api",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Keyless Coinbase trade tape; Tardis licence clause 23 bars AI use of its Coinbase-sourced data."
+    },
+    {
+      "to": "kraken-public-trades-api",
+      "type": "complements",
+      "via": "symbol, timestamp",
+      "note": "Keyless Kraken trade tape."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tardis exchange metadata API",
+      "url": "https://api.tardis.dev/v1/exchanges",
+      "why": "Keyless catalogue of exchanges, symbols and availability dates; useful as a map even though the data is licence-restricted."
+    },
+    {
+      "name": "CryptoLake / Kaiko / Amberdata free samples",
+      "url": "https://www.cryptodatadownload.com/data/",
+      "why": "Other commercial crypto tick vendors with free samples; terms not reviewed."
+    }
+  ]
+}

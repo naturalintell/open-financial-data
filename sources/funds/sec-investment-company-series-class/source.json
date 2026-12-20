@@ -1,0 +1,147 @@
+{
+  "id": "sec-investment-company-series-class",
+  "name": "SEC Investment Company Series and Class Information",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/open/datasets-investment_company",
+  "description": "The SEC's master list of every registered fund series and share class: registrant CIK and name, series ID (S000...), series name, class ID (C000...), class name and ticker symbol, with yearly snapshots since 2010. Together with company_tickers_mf.json it is the join table that links tickers to the series and class keys used in N-PORT, N-CEN and prospectus data.",
+  "data_types": [
+    "entity master",
+    "fund registry",
+    "ticker map"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID (S000...)",
+    "class ID (C000...)",
+    "ticker"
+  ],
+  "update_frequency": "annual (CSV) / daily (company_tickers_mf.json)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/open/datasets-investment_company",
+      "https://www.sec.gov/files/company_tickers_mf.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "17 small static CSVs (2010-2026, 127 MB) plus company_tickers_mf.json; only a contact email is needed. File paths and names vary by year, so the fetcher scrapes the data set page (fallback list included)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 128000000,
+    "tokens_estimate": 44000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "sec-company-tickers"
+    ],
+    "method": "SEC data set page lists 17 yearly CSVs totalling 127.4 MB (re-verified: 6.8 to 8.2 MB each); plus a few hundred KB for company_tickers_mf.json. 2.9 bytes/token assumed (not measured). Yearly snapshots repeat most rows, so real unique content is lower; counted at 1.0 only because overlaps are within the source. unique_fraction set to 0.5 for the year-over-year repetition.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-investment-company-series-class. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    },
+    {
+      "name": "sec-cik-mapper (PyPI)",
+      "url": "https://sec-cik-mapper.readthedocs.io/",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Reads company_tickers_mf.json and the SEC CIK map."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads all yearly CSVs listed on the page (about 17 files) plus company_tickers_mf.json; resumable. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "series ID"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK"
+    },
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "joins_on",
+      "via": "series ID / class ID / ticker"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "complements",
+      "note": "company_tickers.json covers operating companies; company_tickers_mf.json covers funds."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker"
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "joins_on",
+      "via": "ticker"
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Closed-End Fund Information",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/closed-end-fund-information",
+      "why": "List of closed-end funds registered with the SEC."
+    },
+    {
+      "name": "SEC Money Market Fund Information",
+      "url": "https://www.sec.gov/open/datasets-mmf",
+      "why": "List of money funds with series and class IDs."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "hf-fabhaus-equities-5m-options",
+  "name": "US equity options 5-minute bars with contract fields and macro columns, 2024-2026 (fabhaus, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "fabhaus (Hugging Face user)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/fabhaus/equities_5m_options",
+  "description": "5-minute OHLCV, trade count and VWAP bars for US listed equity options on about 13,300 underlyings from 2024-01 to 2026-03, with strike, expiry and call/put parsed from the OCC symbol and as-of CPI, unemployment and Treasury yield columns on each row. About 77 million rows across 27 monthly JSONL shards; it is the companion of the already catalogued equities 5-minute stock set.",
+  "data_types": [
+    "options bars",
+    "option contract terms",
+    "macro context"
+  ],
+  "formats": [
+    "JSONL"
+  ],
+  "identifiers": [
+    "OCC option symbol",
+    "underlying ticker"
+  ],
+  "update_frequency": "monthly shards",
+  "coverage": {
+    "start": "2024-01",
+    "end": "2026-03"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads are rate limited per IP, helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/fabhaus/equities_5m_options/tree/main",
+      "https://huggingface.co/datasets/fabhaus/equities_5m_options/resolve/main/{path}",
+      "https://datasets-server.huggingface.co/rows?dataset=fabhaus/equities_5m_options"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Anonymous downloads of 27 JSONL shards, 60.6 GB in total; text format needs no Parquet reader."
+  },
+  "license": {
+    "name": "Hugging Face licence tag 'other'",
+    "url": "https://huggingface.co/datasets/fabhaus/equities_5m_options",
+    "redistribution": "unknown",
+    "notes": "The card carries license: other with no terms and does not name its options-data vendor; redistribution rights are unverified."
+  },
+  "size": {
+    "records_estimate": 77400000,
+    "bytes_estimate": 60600000000,
+    "tokens_estimate": 20900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "treasury-yield-curves",
+      "bls-timeseries",
+      "hf-fabhaus-equities-5m-enriched"
+    ],
+    "method": "Summed the 27 shard sizes from the Hub tree API: 60.6 GB for about 77.4M rows (787 bytes per row measured on the 3 MB sample: 3,005,513 bytes for 3,817 rows). Harness measured 2.9 bytes per token: 6.06e10 / 2.9 = 2.09e10 tokens. unique_fraction 0.3: each row repeats seven macro_ fields plus observation dates (CPI, inflation, 10-year and 3-month yields, unemployment) that are already held in the BLS and Treasury sources, so about 250 of 787 bytes per row (the option bar and contract terms) are new.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server and Hub tree API",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Hugging Face terms",
+      "used": "yes",
+      "notes": "Same shard-download approach as hf-fabhaus-equities-5m-enriched."
+    },
+    {
+      "name": "fabhaus/equities_5m_options dataset card",
+      "url": "https://huggingface.co/datasets/fabhaus/equities_5m_options",
+      "license": "see card",
+      "used": "consulted",
+      "notes": "Schema and row counts read from the card and the API."
+    }
+  ],
+  "prior_art_searched": "Hugging Face search for options bars; companion repo fabhaus/equities_5m_stockprices.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = megabytes read from the head of the 2025-01 shard over a Range request. Full run downloads 27 shards (60.6 GB), resumable by skipping existing files; shards grow from 14 MB (2024-01) to over 4 GB per month later."
+  },
+  "edges": [
+    {
+      "to": "hf-fabhaus-equities-5m-enriched",
+      "type": "complements",
+      "via": "underlying ticker, date",
+      "note": "Underlying stock bars, indicators and fundamentals for the same tickers."
+    },
+    {
+      "to": "occ-options-volume",
+      "type": "joins_on",
+      "via": "OCC option root / underlying symbol",
+      "note": "OCC cleared volume and series open interest for the same contracts."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "via": "index and equity options",
+      "note": "Put/call ratios and volatility indices alongside contract-level bars."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "derived_from",
+      "via": "date (macro_treasury_yield_* columns)",
+      "note": "macro_treasury_yield columns repeat Treasury par yields."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "derived_from",
+      "via": "date (macro_cpi, macro_unemployment_rate columns)",
+      "note": "macro_cpi and unemployment columns repeat BLS series."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "underlying ticker -> CIK",
+      "note": "Underlyings map to issuers."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "underlying ticker, date",
+      "note": "Short volume in the underlying against option activity."
+    }
+  ],
+  "leads": [
+    {
+      "name": "fabhaus/equities_5m_stockprices",
+      "url": "https://huggingface.co/datasets/fabhaus/equities_5m_stockprices",
+      "why": "Stock-bar companion; probably already covered by hf-fabhaus-equities-5m-enriched."
+    },
+    {
+      "name": "marilux-data/spy-options-eod-chains-sample",
+      "url": "https://huggingface.co/datasets/marilux-data/spy-options-eod-chains-sample",
+      "why": "SPY end-of-day option chains sample."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "b3-trade-by-trade-files",
+  "name": "B3 Brazil trade-by-trade and order files (arquivos.b3.com.br)",
+  "vertical": "public-markets",
+  "publisher": "B3 S.A. - Brasil, Bolsa, Balcao",
+  "jurisdiction": "BR",
+  "homepage": "https://arquivos.b3.com.br/tabelas",
+  "description": "B3's file service publishes daily consolidated trade information, instrument reference files and trade-level and order-level files for Brazilian equities, derivatives and OTC through a tokenised download endpoint. Responses were seen to work without a key, but B3's terms of use restrict the data to personal consultation and prohibit automated collection.",
+  "data_types": [
+    "tick trades",
+    "consolidated trade information",
+    "reference data",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "B3 ticker",
+    "ISIN",
+    "trade id",
+    "timestamp"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not published",
+    "endpoints": [
+      "https://arquivos.b3.com.br/api/download/requestname?fileName=TradeInformationConsolidatedFile&date=YYYY-MM-DD&recaptchaToken=",
+      "https://arquivos.b3.com.br/tabelas/TradeInformationConsolidatedFile/YYYY-MM-DD"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Terms prohibit automated collection; the download is a two-step tokenised redirect designed for the web page."
+  },
+  "license": {
+    "name": "B3 Terms of Use (personal consultation only)",
+    "url": "https://www.b3.com.br/en_us/terms-of-use-and-data-protection/terms-of-use/",
+    "redistribution": "no",
+    "notes": "The B3 terms, as cited by the sibling source b3-cotahist, bar reproduction, redistribution and database services without written authorisation and prohibit automated collection. The arquivos.b3.com.br site's own terms were not separately verified."
+  },
+  "size": {
+    "records_estimate": 0,
+    "bytes_estimate": 0,
+    "tokens_estimate": 300000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "b3-cotahist"
+    ],
+    "method": "ASSUMED. Not measured. Brazilian cash equities plus derivatives trade millions of times a day; taking about 0.4 GB of trade-level CSV per trading day x 250 days x 12 years = 1.2 TB at about 4 bytes per token = 3e11 tokens. Order-level files, if offered, would add more. Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "low",
+    "notes": "Excluded from the headline by difficulty 5."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "b3-cotahist (sibling source)",
+      "url": "https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/",
+      "license": "B3 terms",
+      "used": "consulted",
+      "notes": "Same publisher; also blocked on terms."
+    }
+  ],
+  "prior_art_searched": "B3 file portal (live probe of the download endpoint), sibling source in this repo",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher. Probe on 2026-12-11: the requestname endpoint returned a JSON redirect token for TradeInformationConsolidatedFile on 2024-01-02, but the follow-up download returned an empty body, so the route was not completed (and was not pursued given the terms).",
+    "declared": "blocked",
+    "blocked_reason": "B3's terms of use limit its data to personal informational consultation and prohibit automated collection and redistribution (see the sibling b3-cotahist source). A human can download individual files in a browser from arquivos.b3.com.br/tabelas, or ask B3 Market Data for a licence for corpus use."
+  },
+  "edges": [
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "via": "B3 ticker, date",
+      "note": "COTAHIST is the daily summary of these trades."
+    },
+    {
+      "to": "brazil-tesouro-direto",
+      "type": "complements",
+      "via": "date",
+      "note": "Brazilian sovereign bond market beside equities."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "complements",
+      "via": "ISIN, ADR ticker",
+      "note": "Brazilian companies with US ADRs."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date",
+      "note": "Macro context (Selic, BRL) for the trade history."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "issuer CNPJ, ticker",
+      "note": "CVM company register and filings for the issuers traded."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "date",
+      "note": "Brazilian macro and FX series for the same days."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM open data portal",
+      "url": "https://dados.cvm.gov.br/",
+      "why": "Brazilian regulator's open data including fund and company filings, which join to B3 tickers."
+    }
+  ]
+}

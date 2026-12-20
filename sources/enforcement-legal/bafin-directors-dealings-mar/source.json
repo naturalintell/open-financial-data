@@ -1,0 +1,139 @@
+{
+  "id": "bafin-directors-dealings-mar",
+  "name": "BaFin managers' transactions database (directors' dealings, Art. 19 MAR)",
+  "vertical": "enforcement-legal",
+  "publisher": "Bundesanstalt fuer Finanzdienstleistungsaufsicht (BaFin)",
+  "jurisdiction": "DE",
+  "homepage": "https://portal.mvp.bafin.de/database/DealingsInfo/",
+  "description": "Notifications of share and debt transactions by managers of German-supervised issuers and persons closely associated with them, published under Article 19 of the Market Abuse Regulation. One record is one transaction: issuer, ISIN, name of the person, role, instrument, buy/sell type, transaction date, trading venue and publication time. It is the German counterpart of US Form 4 insider filings.",
+  "data_types": [
+    "insider transactions",
+    "managers' transactions"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "ISIN",
+    "BaFin issuer id",
+    "person name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "rolling ~12 months (about 2025-12 at test time)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No key. Session-based form (cookie needed); one request per 0.5 s used. Honest open-financial-data User-Agent.",
+    "endpoints": [
+      "https://portal.mvp.bafin.de/database/DealingsInfo/sucheForm.do (POST form, then GET ?d-4000784-p=N)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "HTML form with session cookie, 20 rows per page, 400 rows per result set; a weekly window walk is needed. Only about the last 12 months are online, so the history must be captured continuously by repeated runs. Transaction price and volume are not in the table (they sit in the issuer's own notification). A later check fixed pagination: page links must be sent with the full search parameters (the bare page parameter returned nothing, so only 20 rows per window were collected)."
+  },
+  "license": {
+    "name": "BaFin website Terms and Conditions (reuse with source citation)",
+    "url": "https://www.bafin.de/EN/service/nutzungsbedingungen/nutzungsbedingungen_node_en.html",
+    "redistribution": "conditional",
+    "notes": "Terms of use on bafin.de: content may generally be stored, shared and reproduced with a clear citation of the source ('(c) Federal Financial Supervisory Authority / www.bafin.de'), unless the content states otherwise; official works under s.5(2) UrhG may not be altered. The database portal (portal.mvp.bafin.de) is a separate host with no stated terms of its own, so apply the same terms. Rows name individuals."
+  },
+  "size": {
+    "records_estimate": 2300,
+    "bytes_estimate": 655000,
+    "tokens_estimate": 207000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "A later check queried month windows on the live portal: 2025-12 = 136, 2026-01 = 124, 03 = 244, 05 = 258, 08 = 198, 10 = 154, about 190 a month, so ~2,300 rows for the ~12 months online (an earlier figure of 1,500 was too low). Sample measured 285 B per row at 3.16 bytes per token: 2,300 x 285 B = 655 KB / 3.16 = ~207k tokens. Note: the earlier fetcher read only the first 20-row page of each window, which was fixed during a later check.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub searches 'bafin directors dealings scraper' and 'Eigengeschaefte Fuehrungskraefte'; found none maintained.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = rows. Full run walks weekly windows back from today until 10 empty weeks; a new session cookie per window; page links are sent together with the full form parameters (20 rows per page, up to 400 rows per result set). Only a rolling ~12 months exists on the portal (oldest data seen at test time: December 2025), so schedule it regularly to build history. The CSV export link (d-4000784-e=1) returned HTML without a session search and was not used."
+  },
+  "edges": [
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Transactions are in instruments that appear in FIRDS reference data."
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "US counterpart (Forms 3/4/5)."
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "complements",
+      "via": "ISIN / issuer",
+      "note": "MAR breaches including late managers' notifications appear as sanctions."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "complements",
+      "via": "ISIN",
+      "note": "French equivalent of regulated managers' transaction information."
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "joins_on",
+      "via": "issuer name",
+      "note": "German issuers' financial reports."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "joins_on",
+      "via": "LEI via ISIN mapping",
+      "note": "Issuers' ESEF annual reports for P&L context."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ISIN to LEI mapping",
+      "note": "Entity resolution of issuer."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "CELEX 32014R0596 (MAR) Art. 19",
+      "note": "Publication of managers' transactions is mandated by MAR Art. 19 (target is the act in EUR-Lex)."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN-to-LEI file gives the LEI of each issuer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BaFin short-selling net positions (Bundesanzeiger)",
+      "url": "https://www.bundesanzeiger.de/pub/en/to_nlp_start",
+      "why": "Published net short positions above 0.5% for German issuers."
+    },
+    {
+      "name": "BaFin company database (Unternehmensdatenbank) and sanctions publications",
+      "url": "https://portal.mvp.bafin.de/database/InstInfo/",
+      "why": "Licensed institutions register and BaFin measures."
+    },
+    {
+      "name": "BaFin voting rights and ad hoc notifications (Stimmrechtsmitteilungen)",
+      "url": "https://portal.mvp.bafin.de/database/",
+      "why": "Major holdings notifications."
+    }
+  ]
+}

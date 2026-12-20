@@ -1,0 +1,138 @@
+{
+  "id": "korea-law-go-kr-open-api",
+  "name": "Korea National Law Information Center open API: statutes, decrees and court precedents (Korean)",
+  "vertical": "regulation",
+  "publisher": "Ministry of Government Legislation, Republic of Korea",
+  "jurisdiction": "KR",
+  "homepage": "https://open.law.go.kr/",
+  "description": "Official API of law.go.kr: current and historical Korean statutes, presidential decrees, ministerial rules and local ordinances (including the Financial Investment Services and Capital Markets Act and Banking Act), Constitutional Court and Supreme Court precedents, administrative appeals, and legal interpretations. Korean originals; the same service exposes some English translations (target=elaw).",
+  "data_types": [
+    "statutes",
+    "decrees",
+    "court precedents",
+    "legal interpretations"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "법령ID (law id)",
+    "법령일련번호 (MST)",
+    "판례일련번호 (precedent id)",
+    "case number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1948",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Not published; fetcher throttles 0.2 s",
+    "endpoints": [
+      "http://www.law.go.kr/DRF/lawSearch.do?OC=<OC>&target=law&type=JSON&display=100&page=N",
+      "http://www.law.go.kr/DRF/lawService.do?OC=<OC>&target=law&MST=<id>&type=JSON",
+      "target=prec for precedents"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Registration needed plus per-service approval and server IP registration (verified live: OC=test returns a user verification failure asking for a registered IP/domain); then paged JSON with about 195,000 body requests."
+  },
+  "license": {
+    "name": "Korean Copyright Act art. 7 (statutes and court decisions are not protected works); API use requires registration under the open.law.go.kr terms",
+    "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+    "redistribution": "conditional",
+    "notes": "Previously cited openApiGuide.do URL returned 404 and the KOGL Type 1 claim was not verified. API terms (registration, IP registration) not read in full."
+  },
+  "size": {
+    "records_estimate": 195000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 600000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (no OC key). Assumption: about 5,500 laws x 40 KB + about 190,000 precedents x 12 KB = about 2.5 GB JSON; Korean text at about 4 bytes/token incl. JSON overhead = about 600M tokens. Totals from the public API guide and press figures, unverified.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Open https://open.law.go.kr/ and sign up for a free account with your own email address (the registered user id becomes your OC).",
+      "2. After logging in go to 'OPEN API' > 'OPEN API 신청' (application) and apply for the 'Law' (법령) and 'Precedent' (판례) services; accept the terms yourself. Approval is usually immediate or within a day.",
+      "3. Register the IP address of the machine that will run the fetcher on the same application screen if the form asks for one.",
+      "4. Add the line KOREA_LAW_OC=<your user id, the part before @ in your email> to .env in the open-financial-data repo root.",
+      "5. Verify with: ./ofd test korea-law-go-kr-open-api --limit 3"
+    ],
+    "env": [
+      "KOREA_LAW_OC"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "law.go.kr DRF API guide",
+      "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+      "license": "KOGL",
+      "used": "yes",
+      "notes": "Endpoint and parameter names written from the guide; the keyless probe returns the documented 'required input missing' JSON error confirming the endpoint is live."
+    }
+  ],
+  "prior_art_searched": "law.go.kr open API guide; GitHub search for law.go.kr DRF wrappers (various unofficial MCP/wrapper projects, not evaluated).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = statutes and precedents. Needs KOREA_LAW_OC. Full run: about 195,000 body requests; use display=100 pages for lists. Dates and ids are in Korean field names; keep the raw JSON."
+  },
+  "edges": [
+    {
+      "to": "korea-dart",
+      "type": "governs",
+      "via": "Act on External Audit, Capital Markets Act disclosure provisions",
+      "note": "Laws behind DART disclosure."
+    },
+    {
+      "to": "korea-fsc-press-releases",
+      "type": "implements",
+      "via": "statute names",
+      "note": "FSC announcements implement these laws."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US statutes."
+    },
+    {
+      "to": "japan-egov-laws",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "Japan statutes."
+    },
+    {
+      "to": "taiwan-moj-laws-regulations",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "Taiwan statutes."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US case law equivalent of the precedents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Korea National Assembly open data API (bills, votes, minutes)",
+      "url": "https://open.assembly.go.kr/portal/openapi/main.do",
+      "why": "Legislative process records; key via registration."
+    },
+    {
+      "name": "Korea Bank of Korea ECOS open API",
+      "url": "https://ecos.bok.or.kr/api/",
+      "why": "Already catalogued as korea-ecos-statistics."
+    }
+  ]
+}

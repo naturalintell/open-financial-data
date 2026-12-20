@@ -1,0 +1,150 @@
+{
+  "id": "tx-tdi-insurance-licensees",
+  "name": "Texas Department of Insurance licensed agents and adjusters, agency relationships and carrier appointments",
+  "vertical": "insurance",
+  "publisher": "Texas Department of Insurance",
+  "jurisdiction": "US",
+  "homepage": "https://data.texas.gov/",
+  "description": "Open-data tables from the state insurance regulator: about 976,000 licensed insurance agents, adjusters and other individuals with licence type, qualification, issue and expiry dates and city/state, 132,000 relationships tying agents to the agencies and carriers they own or work for, 4.6 million agent-to-insurer appointments and 637,000 agency appointments, and surplus-lines licensees. Keyed by the National Producer Number (NPN), the nationwide identity of an insurance producer, so the people can be matched to other state registers and to firms.",
+  "data_types": [
+    "professional licences",
+    "people",
+    "appointments",
+    "organisation relationships"
+  ],
+  "formats": [
+    "json",
+    "csv (via SODA)"
+  ],
+  "identifiers": [
+    "NPN (National Producer Number)",
+    "TDI licence number",
+    "EIN of associated licensee",
+    "agency licence number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current licences plus recent history",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous access is throttled per IP; an app token is optional and not used here.",
+    "endpoints": [
+      "https://data.texas.gov/resource/kxv3-diwf.json (agents, adjusters)",
+      "https://data.texas.gov/resource/kvqi-vsrr.json (agent-agency-carrier relationships)",
+      "https://data.texas.gov/resource/avjc-7u2m.json (agency appointments)",
+      "https://data.texas.gov/resource/bupb-23s9.json (agent appointments)",
+      "https://data.texas.gov/resource/7isd-ex6t.json (surplus lines)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging with $limit/$offset. 6.3 million rows in total, about 130 requests at 50,000 rows each."
+  },
+  "license": {
+    "name": "Texas open data portal (public information, no licence statement)",
+    "url": "https://data.texas.gov/",
+    "redistribution": "unknown",
+    "notes": "State regulator licence data published openly on the Socrata portal. The portal sets no explicit licence. Rows hold names, cities and states only (no street addresses or contact details)."
+  },
+  "size": {
+    "records_estimate": 6320000,
+    "bytes_estimate": 1931000000,
+    "tokens_estimate": 631000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "select count(*) per dataset (agents 975,757; relationships 131,659; agency appointments 637,355; agent appointments 4,557,334; surplus lines 19,132) x mean JSON bytes per row from a 200-row sample (275-344 B) = ~1.93 GB; measured 3.06 bytes/token => ~630M tokens. The agencies table (3yqc-fcdt) is deliberately left to tx-tdi-insurance-open-data.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "afeld/sodapy",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Socrata client; the fetcher uses plain SODA calls via the shared http helper instead."
+    },
+    {
+      "name": "Socrata SODA API docs",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "docs",
+      "used": "yes",
+      "notes": "$limit, $offset and $order=:id for stable paging."
+    }
+  ],
+  "prior_art_searched": "Socrata docs, GitHub sodapy, TDI open data pages",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run pages 50,000 rows per request in :id order and skips datasets that have a .done marker; appointments dominate (4.5M rows)."
+  },
+  "edges": [
+    {
+      "to": "tx-tdi-insurance-open-data",
+      "type": "complements",
+      "via": "agency licence number / NPN",
+      "note": "Texas complaints, rate filings and the agency table"
+    },
+    {
+      "to": "naic-data",
+      "type": "joins_on",
+      "via": "NPN / company code",
+      "note": "NAIC publishes the national producer and company identifiers"
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "person / firm name",
+      "note": "Dual-registered advisers who also hold insurance licences"
+    },
+    {
+      "to": "sec-iapd-compilation-feeds",
+      "type": "complements",
+      "via": "person name",
+      "note": "Advisers and reps who also sell insurance (name match only; there is no shared id)"
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "complements",
+      "via": "person name",
+      "note": "Registered reps who hold insurance producer licences"
+    },
+    {
+      "to": "serff-filing-access",
+      "type": "reports_on",
+      "via": "insurer",
+      "note": "Rate and form filings of the carriers appointing these agents"
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "complements",
+      "via": "name",
+      "note": "Texas lobbyists and insurance producers overlap in name matching"
+    }
+  ],
+  "leads": [
+    {
+      "name": "NIPR Producer Database (PDB) and Producer Licensing Search",
+      "url": "https://nipr.com/",
+      "why": "National producer register keyed by NPN; paid data products."
+    },
+    {
+      "name": "Other state insurance producer open data (CT, CO, IA, NY, WA OIC)",
+      "url": "https://data.ct.gov/",
+      "why": "Many state regulators publish licensee lists on Socrata; search for 'insurance producer' on each state's portal."
+    },
+    {
+      "name": "Texas TDI disciplinary actions and enforcement orders",
+      "url": "https://www.tdi.texas.gov/commislet/",
+      "why": "Orders against agents, searchable on the TDI site."
+    }
+  ]
+}

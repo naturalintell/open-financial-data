@@ -1,0 +1,205 @@
+{
+  "id": "climate-policy-radar-navigator",
+  "name": "Climate Policy Radar Navigator: climate laws, policies, UNFCCC submissions, climate fund projects and litigation",
+  "vertical": "esg-climate",
+  "publisher": "Climate Policy Radar",
+  "jurisdiction": "Global",
+  "homepage": "https://app.climatepolicyradar.org/",
+  "description": "About 21,700 'families' of climate-related documents for almost every country: national climate laws and policies (including the Climate Change Laws of the World database from LSE Grantham), UNFCCC and international agreement submissions, multilateral climate fund projects (GEF, GCF, CIF, Adaptation Fund), reports, and climate litigation cases (Sabin Center). Each family carries summary, geography, category, event timeline, collections and the list of source PDFs with URLs. It supplies the policy and legal layer that connects emissions data to regulation and to company risk.",
+  "data_types": [
+    "climate laws and policies",
+    "litigation cases",
+    "UNFCCC submissions",
+    "climate fund projects",
+    "document index"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "family import_id (e.g. CCLW.family.xxxx, Sabin.family.xxxx)",
+    "document import_id",
+    "ISO 3166 alpha-3 geography code",
+    "corpus id"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1947",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published for the public API behind the Navigator app; the fetcher makes about 220 sequential requests of 100 families.",
+    "endpoints": [
+      "https://api.climatepolicyradar.org/families/?page={n}&page_size=100"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless paged JSON, about 220 requests for metadata; the underlying PDFs (tens of thousands) are a separate, larger crawl from the CDN and source URLs, and the API is not formally documented."
+  },
+  "license": {
+    "name": "CC BY 4.0 (third-party terms apply to some corpora)",
+    "url": "https://app.climatepolicyradar.org/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Climate Policy Radar publishes its datasets under CC BY 4.0 with attribution; Sabin Center litigation records and some source documents carry their own terms (the Sabin corpus text asks users to see its terms of use). The dataset card refers readers to the terms of use for terms specific to commercial use; check them before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 21706,
+    "bytes_estimate": 130000000,
+    "tokens_estimate": 5500000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Walked the API: pages 1-217 of 100 families are full, page 218 has 6, page 219 is empty (21,706 families). Page sizes 0.30-1.39 MB (mean about 0.6 MB) => about 130-147 MB of JSON. Audit re-measure: 800 families from 8 pages spread across the walk (1, 30, 60, 90, 120, 150, 180, 210); raw JSON is about 6.8 KB and about 2,040 tokens per family, but most of that is wrappers (concept trees, ids, md5s, CDN URLs, timestamps, the corpus blurb repeated on every family). The trainable prose (title, HTML summary, document titles, collection text) is about 253 tokens per family. 21,706 x 253 = 5.5M tokens. The document PDFs are counted in climate-policy-radar-document-text, not here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ClimatePolicyRadar/navigator-backend",
+      "url": "https://github.com/climatepolicyradar/navigator-backend",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Backend that serves the public API used by the Navigator app."
+    },
+    {
+      "name": "ClimatePolicyRadar/all-document-text-data (Hugging Face)",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data",
+      "license": "CC BY 4.0, gated",
+      "used": "consulted",
+      "notes": "Parsed full text of all documents; access needs a Hugging Face login and acceptance of terms, so it is only a lead."
+    },
+    {
+      "name": "ClimatePolicyRadar/national-climate-targets (Hugging Face)",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/national-climate-targets",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Annotated target statements from national documents."
+    }
+  ],
+  "prior_art_searched": "Climate Policy Radar GitHub organisation and Hugging Face datasets; the public API behind app.climatepolicyradar.org was found by inspecting the app's JSON responses.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = number of families (one request). Full run pages through /families/ until an empty page (about 218 requests, 130 MB). Each document record has source_url and cdn_object links: the PDFs themselves are a later crawl (many thousands of files, text extraction needed). Page sizes above 100 are rejected."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU climate legislation (ETS, CBAM, CSRD, Fit for 55) appears in both; Navigator links national implementations.",
+      "via": "law title, jurisdiction"
+    },
+    {
+      "to": "efrag-esrs-xbrl-taxonomy",
+      "type": "complements",
+      "note": "National sustainability reporting regimes and ESRS context.",
+      "via": "jurisdiction"
+    },
+    {
+      "to": "ifrs-sustainability-disclosure-taxonomy",
+      "type": "complements",
+      "note": "Jurisdictional adoption of ISSB S1/S2 recorded in national policy documents.",
+      "via": "jurisdiction"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "US federal climate rules and executive actions in both.",
+      "via": "US jurisdiction, rule title"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "US regulations codifying climate rules.",
+      "via": "US jurisdiction"
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "US climate litigation (Sabin) cases link to dockets and opinions.",
+      "via": "case name, court"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "reports_on",
+      "note": "The ETS directives and amendments are documents in Navigator; EUTL is the registry they create.",
+      "via": "EU ETS legislation"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "reports_on",
+      "note": "Navigator records US climate regulations that mandate GHGRP reporting.",
+      "via": "40 CFR Part 98, US"
+    },
+    {
+      "to": "sbti-targets",
+      "type": "complements",
+      "note": "National targets (NDCs, net-zero laws) versus corporate science-based targets.",
+      "via": "country"
+    },
+    {
+      "to": "owid-co2-energy-data",
+      "type": "complements",
+      "note": "Emissions trajectories against policy commitments.",
+      "via": "ISO 3166 alpha-3"
+    },
+    {
+      "to": "jrc-edgar-emissions-database",
+      "type": "complements",
+      "note": "Emissions inventory against national targets.",
+      "via": "ISO 3166 alpha-3"
+    },
+    {
+      "to": "world-bank-projects-operations",
+      "type": "complements",
+      "note": "Multilateral climate finance projects of GEF/GCF/CIF listed in Navigator alongside World Bank operations.",
+      "via": "country, project"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "note": "US rulemaking dockets on climate rules.",
+      "via": "US docket"
+    },
+    {
+      "to": "global-energy-monitor",
+      "type": "complements",
+      "note": "Policy commitments to phase out coal versus GEM coal asset trackers.",
+      "via": "country"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ClimatePolicyRadar all-document-text-data (parsed text, gated)",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data",
+      "why": "Passage-level text of every Navigator document (50 parquet files, about 3.7 GB); needs a free Hugging Face account and acceptance of terms."
+    },
+    {
+      "name": "ClimatePolicyRadar national-climate-targets",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/national-climate-targets",
+      "why": "Annotated target statements."
+    },
+    {
+      "name": "Climate Change Laws of the World (LSE Grantham)",
+      "url": "https://climate-laws.org/",
+      "why": "Source of the laws and policies corpus."
+    },
+    {
+      "name": "Sabin Center Climate Case Chart",
+      "url": "https://climatecasechart.com/",
+      "why": "Primary source of the litigation corpus."
+    },
+    {
+      "name": "UNFCCC NDC Registry",
+      "url": "https://unfccc.int/NDCREG",
+      "why": "Official nationally determined contributions as PDFs."
+    }
+  ]
+}

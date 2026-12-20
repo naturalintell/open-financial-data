@@ -1,0 +1,128 @@
+{
+  "id": "ferc-enforcement-actions",
+  "name": "FERC enforcement actions (civil penalties, settlements, market manipulation orders)",
+  "vertical": "enforcement-legal",
+  "publisher": "Federal Energy Regulatory Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.ferc.gov/enforcement-legal/enforcement",
+  "description": "FERC Office of Enforcement orders approving stipulation and consent agreements, orders assessing civil penalties and show-cause orders for manipulation and tariff violations in electricity and natural gas markets (Enron-era cases through Barclays, BP and JP Morgan Ventures), with the settlement agreements attached, indexed per IN docket from the FERC eLibrary. Links energy trading to regulators and to FERC EQR trade data.",
+  "data_types": [
+    "enforcement orders",
+    "civil penalties"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "docket number (IN/OR/EL)",
+    "respondent name",
+    "penalty amount"
+  ],
+  "update_frequency": "as issued",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; undocumented keyless JSON endpoint behind Cloudflare that sometimes returns HTTP 520 (fetcher retries with backoff). ferc.gov itself serves a Cloudflare challenge and is not used.",
+    "endpoints": [
+      "POST https://elibrary.ferc.gov/eLibraryWebAPI/api/Search/AdvancedSearch",
+      "POST https://elibrary.ferc.gov/eLibraryWebAPI/api/File/DownloadP8File"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless eLibrary JSON API (found in a later check) lists every filing in an enforcement (IN) docket and downloads the DOCX/PDF orders; ~220 dockets. Needs discovery by text search because nonexistent docket numbers return HTTP 520, and files are DOCX/PDF."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ferc.gov/",
+    "redistribution": "yes",
+    "notes": "US federal agency work."
+  },
+  "size": {
+    "records_estimate": 370,
+    "bytes_estimate": 150000000,
+    "tokens_estimate": 3500000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Discovery over 2002-2026 found 219 distinct IN dockets. Assume ~1.7 order/agreement documents per docket (~370). 4 sampled DOCX orders held 28k-63k characters (mean ~40k, ~9k tokens at ~4.4 chars/token) so ~370 x 9k = ~3.3M, rounded to 3.5M including staff reports. Bytes assume ~0.4 MB per DOCX/PDF.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "ferc-elibrary-filings (this repo)",
+      "url": "sources/regulation/ferc-elibrary-filings/fetch.py",
+      "license": "repo",
+      "used": "yes",
+      "notes": "Same keyless AdvancedSearch endpoint and body shape."
+    },
+    {
+      "name": "employamericanicholas/ferc-navigator download_docket.py",
+      "url": "https://github.com/employamericanicholas/ferc-navigator/blob/main/scripts/download_docket.py",
+      "license": "unknown (not stated in file)",
+      "used": "consulted",
+      "notes": "Shows File/DownloadP8File body {\"fileidLst\":[fileId]}; logic re-implemented, no code copied."
+    },
+    {
+      "name": "LA Times datadesk/ferc-enforcement-analysis",
+      "url": "https://github.com/datadesk/ferc-enforcement-analysis",
+      "license": "see repo",
+      "used": "no",
+      "notes": "Scrapes the old ferc.gov civil-penalty page (no longer reachable); useful as a cleaned penalty CSV for 2005-2017."
+    }
+  ],
+  "prior_art_searched": "ferc.gov (403 Cloudflare), PUDL docs.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = newest N IN dockets (discovery over the current and previous year only). Full run: 6 text queries x 25 yearly windows (~150 searches) to find IN<yy>-<n> dockets (219 found), one docket search each, then the order/consent-agreement/penalty files (DOCX or PDF, resumable by skipping existing files). Minutes to an hour. IN dockets also hold non-public-penalty matters (closed investigations are not listed)."
+  },
+  "edges": [
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "via": "respondent / utility name",
+      "note": "Respondents file Forms 1, 2, 6."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "via": "respondent name",
+      "note": "Parallel CFTC energy manipulation cases."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "note": "Criminal energy-market cases.",
+      "via": "respondent name"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "note": "Companies enforced by both.",
+      "via": "respondent name (manipulation cases)"
+    },
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "part_of",
+      "via": "docket number (IN<yy>-<n>)",
+      "note": "Subset of the eLibrary index"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "reports_on",
+      "via": "seller name / trade dates"
+    }
+  ],
+  "leads": []
+}

@@ -1,0 +1,166 @@
+{
+  "id": "fema-nfip-claims-policies",
+  "name": "OpenFEMA NFIP redacted claims and policies (v3)",
+  "vertical": "insurance",
+  "publisher": "FEMA Federal Insurance and Mitigation Administration (OpenFEMA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fema.gov/about/reports-and-data/openfema",
+  "description": "Transaction-level National Flood Insurance Program data: one row per redacted claim (2.7M since 1978) and one row per policy record (74.8M since 2009), with flood zone, coverage, premium, deductible, loss payments, census block group and lat/lon rounded to 0.1 degree. It is the largest public record of insured flood loss in the US and the basis for flood pricing (Risk Rating 2.0), catastrophe model validation and climate-risk studies.",
+  "data_types": [
+    "insurance claims",
+    "insurance policies",
+    "flood risk",
+    "geospatial"
+  ],
+  "formats": [
+    "csv",
+    "parquet",
+    "json"
+  ],
+  "identifiers": [
+    "FIPS state/county",
+    "census block group",
+    "ZIP",
+    "community (CID) number",
+    "flood zone",
+    "NFIP claim/policy id"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1978 (claims), 2009 (policies)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. The fema.gov CDN rejected the earlier default User-Agent on the bulk file paths; the project's honest User-Agent is accepted. The paged API allows $top up to 10000 per call.",
+    "endpoints": [
+      "https://www.fema.gov/about/reports-and-data/openfema/v3/NfipClaimsV3.csv",
+      "https://www.fema.gov/about/reports-and-data/openfema/v3/NfipPoliciesV3.csv",
+      "https://www.fema.gov/about/reports-and-data/openfema/v3/NfipClaimsV3.parquet",
+      "https://www.fema.gov/api/open/v3/NfipClaims",
+      "https://www.fema.gov/api/open/v3/NfipPolicies",
+      "https://www.fema.gov/api/open/v1/OpenFemaDataSets"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two open bulk CSVs (1.1 GB and 14.3 GB, content-length measured) and a keyless API. Only wrinkle is the CDN User-Agent filter on the bulk path."
+  },
+  "license": {
+    "name": "OpenFEMA terms of use (US Government data)",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions",
+    "redistribution": "conditional",
+    "notes": "OpenFEMA terms: cite the specific API endpoint/version and access date and include the statement 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.' Do not re-identify individuals or use the data to decide an individual's rights or eligibility; FEMA/DHS logos need written permission; content must not be modified and presented as FEMA's. Redacted public data."
+  },
+  "size": {
+    "records_estimate": 77510005,
+    "bytes_estimate": 15420757500,
+    "tokens_estimate": 7486000000,
+    "kind": "tabular",
+    "method": "Real total from the bulk files' content-length: 1,145,401,677 B claims + 14,275,355,823 B policies = 15.42 GB; OpenFemaDataSets recordCount 2,731,064 claims + 74,778,941 policies. Divided by 2.06 bytes/token measured by ./ofd test on the first 9k rows.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FEMA/openfema-samples",
+      "url": "https://github.com/FEMA/openfema-samples",
+      "license": "see repo (other)",
+      "used": "consulted",
+      "notes": "Official sample code for the paged API and the bulk-file approach."
+    },
+    {
+      "name": "mebauer/nfip-datasets",
+      "url": "https://github.com/mebauer/nfip-datasets",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads NFIP datasets through the OpenFEMA API; the bulk CSV is much cheaper for 75M rows."
+    },
+    {
+      "name": "OpenFEMA metadata API (OpenFemaDataSets)",
+      "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Used to find the v3 file names and record counts."
+    }
+  ],
+  "prior_art_searched": "GitHub (openfema, nfip), OpenFEMA dataset catalogue API, FEMA openfema-samples.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit counts rows per file (the same bulk CSVs read with a byte range and cut at a whole line). Full run downloads two files, 15.4 GB, resumable through .part files. Parquet versions exist (NfipPoliciesV3.parquet) and are smaller; the fetcher keeps CSV so no third-party parser is needed. Policies are a monthly snapshot of redacted records, so re-fetch monthly rather than append."
+  },
+  "edges": [
+    {
+      "to": "fema-national-risk-index",
+      "type": "joins_on",
+      "via": "FIPS county / census tract",
+      "note": "Expected annual flood loss by county can be compared with realised NFIP claims."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "date of loss, county FIPS",
+      "note": "Hurricane and flood events in Storm Events explain claim spikes by date and county."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "ZIP / county",
+      "note": "Insured flood exposure against local house prices."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract",
+      "note": "The federal flood insurance mandate attaches to mortgage lending in special flood hazard areas."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Federal disaster spending sits alongside insured losses."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "42 USC 4001 (National Flood Insurance Act)",
+      "note": "The NFIA and later reform acts set up and fund the programme."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "geography",
+      "note": "Mortgage performance after floods."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "complements",
+      "via": "disaster number, FIPS, NFIP community ID",
+      "note": "Uninsured household assistance and NFIP reference tables for the same disasters."
+    }
+  ],
+  "leads": [
+    {
+      "name": "National Flood Hazard Layer (flood maps)",
+      "url": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+      "why": "Flood zone polygons behind ratedFloodZone."
+    },
+    {
+      "name": "FEMA Risk Rating 2.0 methodology",
+      "url": "https://www.fema.gov/flood-insurance/risk-rating",
+      "why": "Explains the pricing variables in the policy file."
+    },
+    {
+      "name": "Dataset catalogue of other OpenFEMA tables",
+      "url": "https://www.fema.gov/about/openfema/data-sets",
+      "why": "All of 40 OpenFEMA tables; related insurance ones are in fema-disaster-assistance-and-nfip-reference."
+    }
+  ]
+}

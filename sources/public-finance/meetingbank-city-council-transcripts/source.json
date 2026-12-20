@@ -1,0 +1,166 @@
+{
+  "id": "meetingbank-city-council-transcripts",
+  "name": "MeetingBank: city council meeting transcripts and agenda-item summaries (Seattle, Boston, Denver, Long Beach, King County, Alameda)",
+  "vertical": "public-finance",
+  "publisher": "Hu et al., University of Central Florida / Adobe Research (Hugging Face huuuyeah/meetingbank; full release on Zenodo)",
+  "jurisdiction": "US",
+  "homepage": "https://meetingbank.github.io/",
+  "description": "1,366 city council and county board meetings from six US governments, cut into 6,892 agenda-item segments. Each record pairs the transcript of the debate on one item (ordinances, budgets, zoning, contracts, resolutions) with the official one-paragraph item summary from the minutes. The transcripts were produced by Speechmatics ASR from the council videos, so they are cleaner than YouTube captions.",
+  "data_types": [
+    "meeting transcripts",
+    "agenda item summaries",
+    "speech-to-text"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "uid (CityCouncilName_MMDDYYYY_item number, e.g. SeattleCityCouncil_06132016_Res 31669)",
+    "meeting date",
+    "agenda item / bill number"
+  ],
+  "update_frequency": "static (2023 release)",
+  "coverage": {
+    "start": "2015",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Three static files on Hugging Face (about 115 MB). HF rate-limits anonymous IPs after bursts; the fetcher makes three requests.",
+    "endpoints": [
+      "https://huggingface.co/datasets/huuuyeah/meetingbank/resolve/main/train.json",
+      "https://huggingface.co/datasets/huuuyeah/meetingbank/resolve/main/validation.json",
+      "https://huggingface.co/datasets/huuuyeah/meetingbank/resolve/main/test.json",
+      "https://zenodo.org/records/7989108 (MeetingBank.zip, 637 MB compressed, 2.6 GB of per-meeting word-level Speechmatics transcript JSON, video URL lists, metadata; no audio, no PDFs)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static JSON-lines files, no key. The speech to text (Speechmatics) was done by the authors, nothing to build."
+  },
+  "license": {
+    "name": "CC BY-NC-SA 4.0 on Hugging Face (Zenodo record states CC BY 4.0)",
+    "url": "https://huggingface.co/datasets/huuuyeah/meetingbank",
+    "redistribution": "conditional",
+    "notes": "Three conflicting statements: the Hugging Face card says CC BY-NC-SA 4.0, the Zenodo record metadata says CC BY 4.0, and LICENSE.txt inside MeetingBank.zip is CC BY-NC-ND 4.0. Treat as non-commercial and no-derivatives until the authors clarify. The meetings themselves are public records."
+  },
+  "size": {
+    "records_estimate": 6892,
+    "bytes_estimate": 115000000,
+    "tokens_estimate": 1100000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count: the three files are 88,405,243 + 13,172,663 + 13,393,961 = 114,971,867 bytes and the card states 6,892 segment instances. At the 3.97 bytes per token that ./ofd test measured, the whole set is about 29M tokens. A ranged sample of 164 records from train.json averaged 4,249 words of transcript; windows of 100 words with at least 3 hits from a 29-term finance list (budget, tax, bond, revenue, fiscal, appropriation, contract, debt, grant, ...) held 3.9 percent of words, so the financial share is 29M x 3.9 percent = about 1.1M tokens. Confidence low on the share (one sample of 164 segments), medium on the total. Re-check: file sizes and the 6,892 count confirmed against the Hugging Face API; kept at 1.1M. The segment summaries come from the official minutes, so they repeat a little of the Legistar minutes for Seattle, King County, Denver and Boston.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MeetingBank benchmark (Hu et al., ACL 2023) and its dataset card",
+      "url": "https://aclanthology.org/2023.acl-long.906/",
+      "license": "paper CC BY 4.0; data CC BY-NC-SA 4.0",
+      "used": "yes",
+      "notes": "Data section reads: transcripts from Speechmatics, agenda and minutes PDFs from city websites, videos from the councils' own channels; linked by the segment timestamps in the metadata."
+    },
+    {
+      "name": "MeetingBank on Zenodo (full archive, 637 MB)",
+      "url": "https://zenodo.org/records/7989108",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Verified by reading the zip directory over HTTP Range: 1,366 full-meeting transcript JSON files (Audio&Transcripts/<city>/transcripts/*.json, word-level with confidences), per-city video URL lists, Metadata/MeetingBank.json and summaries. It holds no audio and no PDF minutes (the name of the folder is misleading)."
+    },
+    {
+      "name": "MeetingBank-QA / LongBench-style derivatives on HF",
+      "url": "https://huggingface.co/datasets/huuuyeah/meetingbank",
+      "license": "CC BY-NC-SA 4.0",
+      "used": "no",
+      "notes": "Derivatives repeat the same transcripts."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and file tree, ACL paper data section, Zenodo record, ./ofd search meetingbank and meeting.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = records read from the head of validation.json by a ranged GET (about 14 kB a record; cut-off last line dropped). Full run downloads the three JSON-lines files (115 MB, resumable). HF may rate-limit anonymous IPs; retry later."
+  },
+  "edges": [
+    {
+      "to": "localview-public-meeting-transcripts",
+      "type": "complements",
+      "via": "none (shared subject: city councils; Seattle, Denver, Boston overlap in coverage)",
+      "note": "YouTube captions of far more places; MeetingBank has cleaner ASR and item-level segmentation."
+    },
+    {
+      "to": "legistar-municipal-legislation",
+      "type": "joins_on",
+      "via": "bill / file number in uid (Seattle CB, Res, Denver bill numbers)",
+      "note": "Each segment's item is a Legistar matter in Seattle, King County, Boston and Denver."
+    },
+    {
+      "to": "legistar-event-agendas-and-minutes",
+      "type": "joins_on",
+      "via": "meeting date and body",
+      "note": "Official agenda and minutes PDFs of the same meetings."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "influences",
+      "via": "issuer name (bond ordinances voted on)",
+      "note": "Council votes authorise bond issues disclosed on EMMA."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "reports_on",
+      "via": "government name and state",
+      "note": "Budgets debated here appear in Census local finance aggregates."
+    },
+    {
+      "to": "districtview-school-board-meeting-transcripts",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "School board counterpart."
+    },
+    {
+      "to": "archive-org-government-acfr-and-audited-reports",
+      "type": "complements",
+      "via": "government name (Seattle, Boston, Denver, Long Beach, King County, Alameda)",
+      "note": "Annual financial reports of the councils whose budget debates are here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Council Data Project (CDP) instances: Seattle, King County, Portland, Denver, Boston, Oakland, Alameda, San Jose, Charlotte, Atlanta, Louisville, others",
+      "url": "https://councildataproject.org/",
+      "why": "Whisper transcripts with speaker and sentence timing for about 17 councils (MIT licensed code, cdp-data package). The Firestore database now returns 403 to anonymous REST calls and the storage buckets listed in cdp-data (cdp-seattle-21723dcf.appspot.com) no longer exist, so no keyless route was verified in Dec 2026; check the per-city GitHub repos for archived data."
+    },
+    {
+      "name": "Zenodo MeetingBank.zip full-meeting transcripts",
+      "url": "https://zenodo.org/records/7989108",
+      "why": "Word-level transcripts of all 1,366 meetings (3,579 hours of video), not only the agenda-item segments; 637 MB download, no audio."
+    }
+  ],
+  "construction": {
+    "method": "asr",
+    "summary": "Council meeting video audio is turned into text by Speechmatics ASR, split at agenda-item boundaries from the minutes and paired with the item summaries; the recipe here is to fetch the finished segments.",
+    "inputs": [
+      "train.json, validation.json, test.json (JSON lines: summary, uid, id, transcript)",
+      "optional: Zenodo MeetingBank.zip (full-meeting Speechmatics transcript JSON for all 1,366 meetings, video URL lists)"
+    ],
+    "steps": [
+      "./ofd fetch meetingbank-city-council-transcripts (full run) downloads the three files",
+      "each line is json.loads-able; transcript is the ASR text of one agenda item, summary the minutes text",
+      "optional: the full-meeting transcripts (about 28k tokens a meeting on average, so roughly 38M tokens, of which the HF segments are a part) can be read from MeetingBank.zip with http.open_remote_zip; keep segment text only if you want the same unit as this source",
+      "re-transcribing from audio would need the council videos named in the video lists, downloaded from each city's own channel; not part of this recipe"
+    ],
+    "tools": [
+      "Speechmatics (commercial ASR, used upstream, not needed)"
+    ],
+    "compute": "None for the fetch (115 MB)."
+  }
+}

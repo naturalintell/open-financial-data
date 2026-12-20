@@ -1,0 +1,188 @@
+{
+  "id": "brazil-cvm-ipe-documents",
+  "name": "Brazil CVM IPE documents: material facts, notices, meeting minutes, results releases and financial-statement PDFs of listed companies",
+  "vertical": "company-filings",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe",
+  "description": "The documents themselves behind the CVM IPE index: about 750,000 PDFs (Fato Relevante, Comunicado ao Mercado, shareholder-meeting notices and minutes, board minutes, results releases and presentations, debenture indentures, related-party contracts, financial statements as PDF), 2003 to present, in Portuguese. The open yearly index zips give a download link per document on rad.cvm.gov.br; the links return the original files without login.",
+  "data_types": [
+    "issuer filings",
+    "material facts",
+    "meeting minutes",
+    "financial statement PDFs",
+    "corporate announcements"
+  ],
+  "formats": [
+    "pdf",
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ",
+    "CVM code (Codigo_CVM)",
+    "Protocolo_Entrega"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2003",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "dados.cvm.gov.br robots.txt asks Crawl-Delay 10 for the data portal paths; rad.cvm.gov.br has no robots file. The RAD server is slow (5-40 s per document in testing), so budget about 750k requests; run 4-8 parallel workers politely.",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_<YYYY>.zip (index CSV, ;-separated, latin-1, column Link_Download)",
+      "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=..&numProtocolo=..&numSequencia=..&numVersao=.. (the document)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Index and links are keyless and open, but the full collection is about 750,000 individual downloads from a slow server (5-40 s each, so weeks of wall time even with 4-8 workers), plus PDF text extraction with pdftotext (about a fifth of PDFs have no text layer and would need OCR). Rubric: very many requests plus PDF parsing is level 3."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0 (index dataset, as stated on the CVM portal)",
+    "url": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe",
+    "redistribution": "conditional",
+    "notes": "The CVM dataset page lists the licence as ODbL (attribution and share-alike apply to the index database). The PDFs behind the links belong to the issuers; they are public regulatory filings, but the ODbL is stated for the CVM dataset, not explicitly for the RAD document bodies."
+  },
+  "size": {
+    "records_estimate": 753573,
+    "bytes_estimate": 288091295437,
+    "tokens_estimate": 2800000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: 753,573 index rows across the 24 yearly zips 2003-2026 (read directly). Mean text measured with pdftotext on 96 documents sampled 4 per year over every year 2003-2026 (all 96 downloaded): 16,250 chars per document (median 2,900; standard error 4,150 or 26%; 22 of 96 had no text, included as zeros). 753,573 x 16.25k = 12.2 G chars; at 3.5-4 chars per token for Portuguese = 3.1-3.5B; recorded 3.0B (low end). Structured DFP/ITR/FRE data in brazil-cvm-open-data is mixed and not counted as text, so no overlap is deducted. PDF bytes about 288 GB (sample mean 382 KB). Re-check: row count 753,573 re-verified from all 24 index zips. The sample is 4 documents per year (equal weight per year) while recent years hold 4-6 times more rows, so the mean is not row-weighted and has more error than stated. About 8-10 percent of rows from 2015 on are superseded versions (Versao>1; the column is blank before 2015), so the recorded figure was cut from 3.0B to 2.8B for re-submissions. About 19 percent of 2025 rows are the near-empty Art. 11 insider-dealing forms (already inside the measured mean).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal",
+      "url": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe",
+      "license": "open data",
+      "used": "yes",
+      "notes": "Official bulk index; link pattern used as the download route."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for CVM ENET/RAD scrapers: no maintained public downloader found; the Link_Download column in the official IPE CSV makes one unnecessary.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = documents downloaded from the newest full year, spread across its index; 4 is enough because the server is slow. Iterates years newest first, downloads every Link_Download to docs/<year>/<protocolo>_<seq>_<versao>.bin (PDF mostly) and writes index.jsonl with metadata. Resumable by file name. Expect many hours; parallelise by year. Some links are dead and are logged. Convert with pdftotext; keep 'Versao' to drop superseded re-submissions (a minority of rows). Note: the current year's index zip is cached once downloaded; delete it to refresh on a re-run."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "part_of",
+      "via": "Protocolo_Entrega / CNPJ / Codigo_CVM",
+      "note": "The IPE index in that source lists these documents; this source holds the document bodies."
+    },
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Offering prospectuses and notices relate to the same issuers."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "reports_on",
+      "via": "CNPJ",
+      "note": "Material facts and notices precede and follow enforcement cases."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "joins_on",
+      "via": "company name / CVM code to ticker",
+      "note": "Price reaction to material facts."
+    },
+    {
+      "to": "turkey-kap-disclosures",
+      "type": "complements",
+      "via": "issuer material-event disclosures",
+      "note": "Equivalent emerging-market disclosure system."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "8-K counterpart",
+      "note": "Fato Relevante is the Brazilian counterpart of the 8-K."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "CNPJ (GLEIF registration authority number for Brazilian entities)",
+      "note": "Maps issuer CNPJ to LEI."
+    },
+    {
+      "to": "south-africa-jse-sens",
+      "type": "complements",
+      "via": "issuer announcements",
+      "note": "Material-event announcements from another large emerging-market exchange (blocked there)."
+    },
+    {
+      "to": "israel-isa-magna",
+      "type": "complements",
+      "via": "issuer immediate reports",
+      "note": "Equivalent immediate-report system."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM RAD FRE/DFP/ITR PDF and XBRL packages",
+      "url": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx",
+      "why": "Same download service serves the full Formulario de Referencia and annual reports; DFP/ITR PDFs are in this source's index only when filed as IPE."
+    },
+    {
+      "name": "CVM fund documents (regulamentos, lâminas)",
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/",
+      "why": "Fund documents; text-bearing but mostly structured."
+    },
+    {
+      "name": "Banco Central do Brasil normativos API",
+      "url": "https://www.bcb.gov.br/api/search/app/normativos/buscanormativos",
+      "why": "61,223 regulatory acts, JSON search plus exibenormativo full text; measured about 3.6k chars per formal act, so roughly 20M tokens: small."
+    },
+    {
+      "name": "Canadian Securities Exchange company filings",
+      "url": "https://thecse.com/news-events/company-filings/",
+      "why": "Issuer filing PDFs but JavaScript-rendered listing; no open API found."
+    },
+    {
+      "name": "Argaam / Saudi Exchange announcements",
+      "url": "https://www.saudiexchange.sa/wps/portal/tadawulgroup/invester-relations/company-announcements",
+      "why": "Tadawul disclosures; official site is portal-based, third-party APIs are commercial."
+    },
+    {
+      "name": "DFM disclosures (api2.dfm.ae, feeds.dfm.ae)",
+      "url": "https://www.dfm.ae/the-exchange/news-disclosures/disclosures",
+      "why": "Dubai Financial Market disclosures; API endpoints seen in page source but not documented or tested."
+    },
+    {
+      "name": "DIFC Courts judgments via BAILII",
+      "url": "https://www.bailii.org/ae/cases/DIFC/",
+      "why": "Commercial court judgments 2009-2026 as HTML; small (a few thousand)."
+    },
+    {
+      "name": "Peru SMV hechos de importancia open data",
+      "url": "https://www.gob.pe/institucion/smv/noticias/1411157-smv-publica-informacion-en-el-portal-nacional-de-datos-abiertos-como-parte-de-su-participacion-en-el-rida-2026",
+      "why": "SMV says material-event data is on datosabiertos.gob.pe; dataset not yet located or tested."
+    },
+    {
+      "name": "Chile CMF hechos esenciales",
+      "url": "https://www.cmfchile.cl/institucional/hechos/hechos.php",
+      "why": "Search-form interface only; no bulk route found."
+    },
+    {
+      "name": "Israel MAYA / MAGNA, JSE SENS, KAP",
+      "url": "https://www.magna.isa.gov.il/",
+      "why": "Already catalogued (blocked or hard); no easier route found."
+    }
+  ]
+}

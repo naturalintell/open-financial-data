@@ -1,0 +1,147 @@
+{
+  "id": "openfema-hazard-mitigation-assistance",
+  "name": "OpenFEMA Hazard Mitigation Assistance subapplications, financial transactions and plan statuses",
+  "vertical": "insurance",
+  "publisher": "FEMA Hazard Mitigation Assistance program (OpenFEMA)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fema.gov/about/openfema/data-sets",
+  "description": "Subapplication-level records for FEMA mitigation grants (HMGP, BRIC, FMA, PDM): applicant, project type, benefit-cost ratio, federal and non-federal share, status, site inventory of properties (including repetitive-loss NFIP structures), NFIP community (CRS) links, disaster-level grant summaries and the status of state and local hazard mitigation plans. Mitigation spending is the main policy lever for reducing future insured and uninsured disaster losses.",
+  "data_types": [
+    "mitigation grants",
+    "public finance",
+    "flood insurance properties"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "subapplication identifier",
+    "disaster number",
+    "NFIP community id (CID)",
+    "CRS class",
+    "state/county FIPS",
+    "applicant/subapplicant UEI"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1989",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless; $top up to 10000 per call.",
+    "endpoints": [
+      "https://www.fema.gov/api/open/v2/HmaSubapplications",
+      "https://www.fema.gov/api/open/v1/HmaSubapplicationsFinancialTransactions",
+      "https://www.fema.gov/api/open/v1/HmaSubapplicationsProjectSiteInventories",
+      "https://www.fema.gov/api/open/v1/HmaSubapplicationsByNfipCrsCommunities",
+      "https://www.fema.gov/api/open/v3/HazardMitigationGrantProgramDisasterSummaries",
+      "https://www.fema.gov/api/open/v1/HazardMitigationPlanStatuses"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless paged API; about 100 requests for six tables."
+  },
+  "license": {
+    "name": "OpenFEMA terms of use (US Government data)",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions",
+    "redistribution": "conditional",
+    "notes": "Cite the endpoint/version and access date and include 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.' Do not use the data to decide an individual's rights; FEMA logos need permission."
+  },
+  "size": {
+    "records_estimate": 821080,
+    "bytes_estimate": 611100000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real counts from OpenFemaDataSets: 63,651 + 145,993 + 202,364 + 369,677 + 2,173 + 37,222 = 821,080 records. Bytes per record measured per table on 50-row samples (2790, 290, 1133, 345, 3228, 739 B) = 611 MB; bytes_per_token 4.62 measured by ./ofd test (the first rows are sparse, so confidence is lower).",
+    "confidence": "low",
+    "tokens_estimate": 132270000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FEMA/openfema-samples",
+      "url": "https://github.com/FEMA/openfema-samples",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Official examples for the paged OpenFEMA API ($top/$skip, $inlinecount)."
+    },
+    {
+      "name": "OpenFEMA metadata API (OpenFemaDataSets)",
+      "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Entity names, versions and record counts used below."
+    }
+  ],
+  "prior_art_searched": "GitHub (openfema, hazard mitigation), OpenFEMA data page.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit is rows per entity (six entities, one request each). Full run pages by 10,000 rows into JSON-lines files, resumable."
+  },
+  "edges": [
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "reports_on",
+      "via": "NFIP community id (CID), repetitive-loss properties",
+      "note": "Mitigation projects acquire or elevate properties that generate repeated NFIP claims."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "joins_on",
+      "via": "disasterNumber, NFIP community id",
+      "note": "Grants tied to declared disasters; NFIP community status book gives CRS discount classes."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "county FIPS / hazard type",
+      "note": "Where mitigation money flows compared with modelled risk."
+    },
+    {
+      "to": "openfema-public-assistance-projects",
+      "type": "complements",
+      "via": "disasterNumber",
+      "note": "Repair spending (PA) versus resilience spending (HMA) for the same disaster."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "disaster incident",
+      "note": "Hazard events that triggered mitigation funding."
+    },
+    {
+      "to": "cdc-atsdr-social-vulnerability-index",
+      "type": "joins_on",
+      "via": "county / tract FIPS",
+      "note": "Compare mitigation funding with social vulnerability."
+    },
+    {
+      "to": "nhc-hurdat2-hurricane-tracks",
+      "type": "reports_on",
+      "via": "hazard = hurricane, disaster dates",
+      "note": "Hurricane events that trigger HMGP funding."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FEMA Hazard Mitigation Plan documents (state plans, PDF)",
+      "url": "https://www.fema.gov/emergency-managers/risk-management/hazard-mitigation-planning/state-mitigation-plans",
+      "why": "Narrative risk assessments for every state; text corpus."
+    },
+    {
+      "name": "NFIP Community Rating System coordinator's manual",
+      "url": "https://www.fema.gov/floodplain-management/community-rating-system",
+      "why": "Rules text behind premium discounts."
+    }
+  ]
+}

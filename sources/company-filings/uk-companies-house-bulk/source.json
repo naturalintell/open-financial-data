@@ -1,0 +1,146 @@
+{
+  "id": "uk-companies-house-bulk",
+  "name": "Companies House Free Company Data Product (basic company data, all live UK companies)",
+  "vertical": "company-filings",
+  "publisher": "Companies House (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://download.companieshouse.gov.uk/en_output.html",
+  "description": "A CSV snapshot with one row per live company on the UK register (about 5.7 million): name, company number, registered address, status, category, incorporation and dissolution dates, SIC codes, accounts and confirmation-statement due dates, mortgage-charge counts and previous names. It is the entity spine for every other UK corporate dataset and the join key (company number) for accounts, PSC, charges and insolvency data.",
+  "data_types": [
+    "entity register",
+    "company status",
+    "addresses",
+    "SIC industry codes"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Companies House company number",
+    "SIC code",
+    "postcode",
+    "URI"
+  ],
+  "update_frequency": "monthly snapshot (published within the first days of each month)",
+  "coverage": {
+    "start": "current register (dissolved companies drop out after about 6 years)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on S3. Files are only available for the current snapshot.",
+    "endpoints": [
+      "https://download.companieshouse.gov.uk/en_output.html",
+      "https://download.companieshouse.gov.uk/BasicCompanyDataAsOneFile-{yyyy-mm-dd}.zip",
+      "https://download.companieshouse.gov.uk/BasicCompanyData-{yyyy-mm-dd}-part{n}_7.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 470 MB zip (or 7 parts) whose name is read from the listing page."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "Companies House says the data is provided free of charge and without support; attribution to Companies House required under the OGL."
+  },
+  "size": {
+    "records_estimate": 5711779,
+    "bytes_estimate": 2805750947,
+    "tokens_estimate": 1108794861,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directory of the 2026-12-11 snapshot reports 2,805,750,947 bytes uncompressed; divided by 2.53 bytes per token measured by ./ofd test on the first 2,000 rows. Row count from the publisher's own statistic (5,711,779 companies at 1 Nov 2026) as reported by third parties.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Companies House Free Company Data Product docs (official)",
+      "url": "https://resources.companieshouse.gov.uk/legacy/dataProducts.shtml",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Official listing page and file naming; fetcher reads the file name from the listing instead of hard-coding the date."
+    }
+  ],
+  "prior_art_searched": "GitHub search for Companies House bulk/basic company data downloaders; found only application-specific loaders, none worth adapting beyond the official listing.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit counts CSV rows streamed from the remote zip. Full run downloads one 470 MB zip; the page only ever links the latest snapshot so schedule it monthly if history is wanted."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Accounts files are named by company number."
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "The REST API serves per-company profiles, officers, charges and filing history for these numbers."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "PSC statements are keyed by company number."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company number (registration authority id RA000585)",
+      "note": "GLEIF records UK registration numbers for LEI holders."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "company number",
+      "note": "OpenCorporates re-publishes the UK register in a global schema."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "The Companies Act 2006 defines the register and the filing duties behind it."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "FCA register entries carry the Companies House number of authorised firms."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "via": "company name / proprietor",
+      "note": "Corporate property owners can be matched to the register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Companies House bulk product: Officers, Charges, Insolvency via paid/partner files",
+      "url": "https://developer.company-information.service.gov.uk/",
+      "why": "Officer appointments and charge registers are only available per company through the API."
+    },
+    {
+      "name": "UK Gazette company notices",
+      "url": "https://www.thegazette.co.uk/",
+      "why": "Insolvency and strike-off notices for the same company numbers."
+    },
+    {
+      "name": "Companies House historic dissolved companies (OpenCorporates dump)",
+      "url": "https://opencorporates.com/",
+      "why": "Dissolved companies older than 6 years are missing from the snapshot."
+    }
+  ]
+}

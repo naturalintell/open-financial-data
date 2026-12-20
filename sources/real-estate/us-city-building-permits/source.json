@@ -1,0 +1,150 @@
+{
+  "id": "us-city-building-permits",
+  "name": "US city building permit registers (Chicago, Seattle, Los Angeles, San Francisco)",
+  "vertical": "real-estate",
+  "publisher": "City open data portals (Chicago, Seattle, Los Angeles, San Francisco)",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu",
+  "description": "Building permit registers from four big city open data portals (Chicago, Seattle, Los Angeles, San Francisco): permit type, status, description of work, estimated cost, applicant and contractor fields, addresses and issue dates. One row is a permit. They are the local, address-level counterpart to the Census permit totals and show construction pipelines and project costs.",
+  "data_types": [
+    "permits",
+    "construction",
+    "estimated project cost"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "permit number",
+    "address",
+    "APN / PIN / parcel",
+    "latitude, longitude",
+    "contractor names"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1980 (Chicago; LA from 2020)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles by IP without an app token; optional SOCRATA_APP_TOKEN raises it.",
+    "endpoints": [
+      "https://data.cityofchicago.org/resource/ydr8-5enu.json",
+      "https://data.seattle.gov/resource/76t5-zqzr.json",
+      "https://data.lacity.org/resource/pi9x-tg5x.json",
+      "https://data.sf.gov/resource/i98e-djp9.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging on four portals, about 2.8 M rows (roughly 60 requests)."
+  },
+  "license": {
+    "name": "City open data portal terms of use",
+    "url": "https://data.cityofchicago.org/stories/s/Terms-of-Use/d4xu-ewuv",
+    "redistribution": "conditional",
+    "notes": "Each portal publishes under its own open data terms (free reuse, no warranty, attribution requested); the four sets were not individually legal-reviewed. Contractor and applicant names are included. Portal metadata checked: Seattle public domain, SF PDDL, LA Creative Commons Attribution 4.0, Chicago \"see terms of use\". The LA dataset (pi9x-tg5x) covers permits issued 2020 to present only; earlier LA permits are a separate portal dataset (lead)."
+  },
+  "size": {
+    "records_estimate": 2776752,
+    "bytes_estimate": 4028821020,
+    "tokens_estimate": 1291288788,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts via $select=count(*): Chicago 855,161; Seattle 194,768; LA 427,370; SF 1,299,453. Bytes per row from 200-row samples (1,745 / 1,104 / 1,078 / 1,432 B) times count, divided by 3.12 bytes per token. unique_fraction 1.0 (audit): these are the primary permit-level records; the Census series (census-building-permits) is the aggregate and holds only monthly counts per place, not these rows.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API",
+      "url": "https://dev.socrata.com/",
+      "license": "terms of use",
+      "used": "yes",
+      "notes": "Official endpoints."
+    },
+    {
+      "name": "Chicago and Seattle open data permit explorers",
+      "url": "https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu",
+      "license": "terms of use",
+      "used": "consulted",
+      "notes": "Dataset pages with column dictionaries."
+    }
+  ],
+  "prior_art_searched": "GitHub, Socrata docs, city portals",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per city. Full run is ~2.8 M rows, ~3.7 GB JSONL, resumable by page file. Portals can be renamed: data.sf.gov replaced data.sfgov.org."
+  },
+  "edges": [
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "place / county FIPS",
+      "note": "Address-level permits that roll up to the Census BPS totals."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "complements",
+      "via": "permit number / address",
+      "note": "Same data type for New York; extend city coverage."
+    },
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "city / ZIP",
+      "note": "Construction activity vs home value indices."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "via": "city / ZIP",
+      "note": "Permit pipeline vs listings and sales."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "metro area",
+      "note": "Construction employment and cost indices."
+    },
+    {
+      "to": "sf-assessor-secured-roll",
+      "type": "joins_on",
+      "via": "parcel number (APN)",
+      "note": "SF permits link to assessor roll by block and lot."
+    },
+    {
+      "to": "king-county-assessor-data",
+      "type": "complements",
+      "via": "address / parcel",
+      "note": "King County includes a permits table alongside parcel and sales records."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "via": "address / PIN",
+      "note": "Chicago permits against Cook County parcel records."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other city permit portals (Austin, Dallas, Boston, Philadelphia, Washington DC, Denver)",
+      "url": "https://data.austintexas.gov/",
+      "why": "More Socrata and ArcGIS permit registers with costs; same fetcher pattern."
+    },
+    {
+      "name": "LA Building and Safety permits 2010-2019 (separate dataset)",
+      "url": "https://data.lacity.org/browse?q=building%20permits",
+      "why": "The fetched LA dataset starts in 2020; the earlier decade is published separately."
+    }
+  ]
+}

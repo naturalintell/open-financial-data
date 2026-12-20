@@ -1,0 +1,143 @@
+{
+  "id": "uspto-patent-maintenance-fees",
+  "name": "USPTO Patent Maintenance Fee Events (PTMNFEE2)",
+  "vertical": "venture-innovation",
+  "publisher": "US Patent and Trademark Office",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/ptmnfee2",
+  "description": "Weekly cumulative ASCII file of every recorded maintenance fee event for utility patents granted since September 1981: patent number, entity size, payment and expiry codes at the 3.5, 7.5 and 11.5 year windows. Whether owners keep paying is the cleanest revealed-preference measure of patent value and shows when a company abandons a technology.",
+  "data_types": [
+    "maintenance fee events",
+    "patent status"
+  ],
+  "formats": [
+    "txt",
+    "zip"
+  ],
+  "identifiers": [
+    "US patent number",
+    "application number",
+    "entity status",
+    "fee event code"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1981",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "ODP bulk API with X-API-KEY; keys require a USPTO.gov account verified via ID.me.",
+    "endpoints": [
+      "https://api.uspto.gov/api/v1/datasets/products/PTMNFEE2",
+      "https://data.uspto.gov/bulkdata/datasets/ptmnfee2"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Needs an ID.me verified USPTO.gov API key (manual identity step). Once set, one cumulative file per week."
+  },
+  "license": {
+    "name": "Creative Commons public domain mark (USPTO bulk data)",
+    "url": "https://data.uspto.gov/bulkdata/datasets",
+    "redistribution": "yes",
+    "notes": "USPTO bulk data are US Government works; the data.gov catalogue entry lists a public domain mark."
+  },
+  "size": {
+    "records_estimate": 20000000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 400000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (API key missing so the file could not be listed). Assumed about 20M fixed-width event lines of ~60 bytes (roughly 5-6 events for each of ~4M maintained patents) = 1.2 GB at an assumed 3 bytes/token = 0.4B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://data.uspto.gov and choose Sign in, then create a USPTO.gov account at https://account.uspto.gov if you do not have one (email activation code valid 48 hours, and mandatory multi-factor authentication such as Okta Verify).",
+      "In the USPTO.gov account settings open the Open Data Portal section and fill the four required profile fields (Job Title, Organization Name, Organization Type, Intended Use). API keys of accounts missing them were deactivated on 2026-10-08.",
+      "Create or reuse an ID.me account and verify your identity there (government-issued ID; people outside the US verify on a video call), then in the USPTO.gov dashboard choose Verify USPTO account with ID.me. This is a one-time link.",
+      "Open https://data.uspto.gov/apikey (Manage API Key), click the button to request API key access, and copy the key. If it shows Activate API Key, click that.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line USPTO_API_KEY=<your key>.",
+      "Run ./ofd test <this source id>. The key is sent only to api.uspto.gov in the X-API-KEY header. Keys expire if unused for a year."
+    ],
+    "env": [
+      "USPTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pyUSPTO (ODP client)",
+      "url": "https://github.com/DunlapCoddingPC/pyUSPTO",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Same ODP request shape as the patentsview source."
+    },
+    {
+      "name": "Google USPTO bulk downloads: maintenance fees (legacy)",
+      "url": "https://www.google.com/googlebooks/uspto-patents-maintenance-fees.html",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Mirror stopped in 2015."
+    }
+  ],
+  "prior_art_searched": "data.gov catalogue entry, Google legacy mirror, GitHub.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "Not live-tested: the API needs a key that only a person can request. Newest weekly cumulative file only (NEWEST_ONLY=True). Field layout is in the USPTO MaintFeeEventsFileDocumentation document."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Full text of maintained or lapsed patents."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Assignee and inventor tables."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Ownership at time of fee payment."
+    },
+    {
+      "to": "kpss-patent-values",
+      "type": "complements",
+      "via": "US patent number",
+      "note": "Market-based value vs revealed value by renewal."
+    },
+    {
+      "to": "fda-orange-book",
+      "type": "complements",
+      "via": "US patent number",
+      "note": "Renewal status of drug patents."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "assignee name",
+      "note": "Firms' patent portfolios."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USPTO Patent Examination Data System bulk (PEDSJSON)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Prosecution status per application."
+    },
+    {
+      "name": "Indiana University Woeppel maintenance-fee mirror (ten zips split by patent number)",
+      "url": "https://catalog.data.gov/dataset/patent-grant-maintenance-fee-events-september-1-1981-present-7d26f",
+      "why": "Reported as a keyless third-party copy ending February 2024; not verified. Use only if the ODP key route is unavailable."
+    }
+  ]
+}

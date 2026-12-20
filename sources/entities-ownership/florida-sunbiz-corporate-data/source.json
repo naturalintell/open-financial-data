@@ -1,0 +1,128 @@
+{
+  "id": "florida-sunbiz-corporate-data",
+  "name": "Florida Division of Corporations (Sunbiz) quarterly corporate data extracts",
+  "vertical": "entities-ownership",
+  "publisher": "Florida Department of State, Division of Corporations",
+  "jurisdiction": "US-FL",
+  "homepage": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
+  "description": "Quarterly fixed-width extracts of Florida corporations, LLCs, LPs, fictitious names and federal liens (UCC): entity name, document number, FEI/EIN, status, filing date, principal address, registered agent and officers. Florida is one of the few large states that gives away its whole register, and the extracts include UCC lien indices as well, so it covers incorporation and security interests in one place.",
+  "data_types": [
+    "entity register",
+    "officers",
+    "liens"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "Florida document number",
+    "FEI/EIN",
+    "entity name"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "n/a",
+    "endpoints": [
+      "https://dos.fl.gov/sunbiz/other-services/data-downloads/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Checked 2026-12: dos.fl.gov data-downloads page returns a Cloudflare challenge (403) to a declared client."
+  },
+  "license": {
+    "name": "Florida public records (Chapter 119)",
+    "url": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
+    "redistribution": "unknown",
+    "notes": "Public record; the Division states the data files are free to download. Redistribution terms not stated, so unknown."
+  },
+  "size": {
+    "records_estimate": 12000000,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 2000000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed, not measured (source is blocked): About 10M corporate records x 90 tokens + UCC and officer files = about 2B tokens, order of magnitude.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Florida Sunbiz data-download page (official)",
+      "url": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
+      "license": "public record",
+      "used": "consulted",
+      "notes": "Describes the SFTP files and record layouts; blocked from automated reading."
+    }
+  ],
+  "prior_art_searched": "dos.fl.gov, GitHub for sunbiz loaders (searched, only one-off scripts, no maintained client)",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "A human opens the data-downloads page in a browser, reads the posted SFTP host and shared public credentials, and runs an sftp client to pull the quarterly corporate, fictitious-name and lien files (about 2 GB zipped) to disk; the fetcher can then be changed to read local files.",
+    "declared": "blocked",
+    "blocked_reason": "Sunbiz documents bulk files on a public SFTP server using shared credentials posted on the Division's data-download page, and the page is behind a Cloudflare challenge (HTTP 403 'Just a moment') for a declared non-browser client. Standard-library Python has no SFTP client and the guide forbids typing credentials from a page into a client, so this is catalogued as blocked pending a human step."
+  },
+  "edges": [
+    {
+      "to": "us-state-business-registries",
+      "type": "complements",
+      "via": "entity name, FEI/EIN",
+      "note": "Florida is the largest state not in the open-data-portal set."
+    },
+    {
+      "to": "ucc-filings",
+      "type": "complements",
+      "via": "debtor name",
+      "note": "Florida federal-lien and secured-transaction indices complement the CO/CT/OR UCC data."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "entity name, state of incorporation",
+      "note": "Florida-incorporated registrants."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "joins_on",
+      "via": "business name, address",
+      "note": "Florida is a top PPP state; match borrowers to the register."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name",
+      "note": "LEI entities registered in Florida."
+    },
+    {
+      "to": "us-state-entity-filing-events",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Event stream for CO/NY/OR; Florida extracts carry status and last-event dates."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "jurisdiction us_fl",
+      "note": "OpenCorporates imports the Sunbiz files."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Florida Secured Transaction Registry",
+      "url": "https://www.floridaucc.com/",
+      "why": "UCC and federal lien search."
+    }
+  ]
+}

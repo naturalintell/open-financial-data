@@ -1,0 +1,180 @@
+{
+  "id": "dol-h1b-lca-disclosure",
+  "name": "DOL OFLC H-1B / LCA disclosure data (Labor Condition Applications)",
+  "vertical": "households-labor",
+  "publisher": "US Department of Labor, Office of Foreign Labor Certification (OFLC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+  "description": "Quarterly cumulative disclosure files of every Labor Condition Application for H-1B, H-1B1 and E-3 workers: employer name and address, job title, SOC code, worksite, offered wage range and unit, prevailing wage and wage level, case status and decision dates, with companion Appendix A and Worksite files. One row is an LCA case (about 650,000-800,000 a year). It shows which listed and private employers sponsor skilled foreign labour and what they pay, and it carries the same employer names that appear in SEC filings.",
+  "data_types": [
+    "employer filings",
+    "wages",
+    "occupations",
+    "visa sponsorship"
+  ],
+  "formats": [
+    "xlsx",
+    "pdf (record layouts)"
+  ],
+  "identifiers": [
+    "CASE_NUMBER",
+    "employer name and FEIN (hashed/removed)",
+    "SOC code",
+    "NAICS code",
+    "worksite state/county",
+    "employer city/state"
+  ],
+  "update_frequency": "quarterly (cumulative per federal fiscal year)",
+  "coverage": {
+    "start": "FY2008 (disclosure files; layouts change at FY2020)",
+    "end": "FY2026 Q3"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Not applicable: www.dol.gov returns HTTP 403 (Akamai) to the directory's honest User-Agent and to non-browser clients in general.",
+    "endpoints": [
+      "https://www.dol.gov/agencies/eta/foreign-labor/performance (index)",
+      "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY{year}_Q{n}.xlsx (naming per OFLC page)",
+      "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Appendix_A_FY{year}_Q4.xlsx",
+      "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Worksites_FY{year}_Q4.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Public files, but dol.gov blocks scripted clients that identify honestly (403 Access Denied on both the page and the xlsx files), while a request that merely calls itself 'curl' was served; changing the client string to pass a filter is the kind of workaround the guide forbids, so the fetch is declared blocked. A person can download about 18 fiscal years x up to 4 quarterly xlsx files in a browser. Files are xlsx, so a later parser is needed."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.dol.gov/general/aboutdol/copyright",
+    "redistribution": "yes",
+    "notes": "DOL copyright page states material is public domain unless noted. Employer-reported data with typos; PII (FEINs, attorney bar numbers) removed by OFLC."
+  },
+  "size": {
+    "records_estimate": 9000000.0,
+    "bytes_estimate": 6000000000.0,
+    "tokens_estimate": 2000000000.0,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (files cannot be fetched). Assumption: about 650,000-800,000 LCA rows per fiscal year for FY2020-2025 plus 400,000-600,000 for FY2008-2019 gives roughly 9 M rows (quarterly files are cumulative, so only the Q4 file per year counts); about 100 columns, roughly 650 bytes per CSV row equivalent; 2.9 bytes per token (ofd CSV convention) gives about 2 B tokens. Third-party summaries cite 661,885 filings in a recent year (groundworkpay.com).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Open https://www.dol.gov/agencies/eta/foreign-labor/performance in a normal browser.",
+      "Download, for each fiscal year, the LCA Disclosure Data Q4 xlsx (cumulative), LCA Appendix A and LCA Worksites xlsx, plus the record layout PDFs.",
+      "Place them in .cache/dol-h1b-lca-disclosure/ (no env var needed).",
+      "Alternatively email OFLC (TLC.Chicago@dol.gov) about bulk access."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "BloombergGraphics/2024-h1b-immigration-data",
+      "url": "https://github.com/BloombergGraphics/2024-h1b-immigration-data",
+      "license": "apache-2.0",
+      "used": "consulted",
+      "notes": "USCIS H-1B petition data (a different dataset) with processing code; shows how Bloomberg joined employer names."
+    },
+    {
+      "name": "ChetanYarlagadda/h1b-sponsor-explorer",
+      "url": "https://github.com/ChetanYarlagadda/h1b-sponsor-explorer",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Dashboard over about 799K LCA filings; confirms the file layout and volume."
+    },
+    {
+      "name": "OFLC disclosure data page (official)",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "File naming per fiscal year and quarter; read via the search index because the page is bot-blocked."
+    }
+  ],
+  "prior_art_searched": "GitHub (h1b, LCA), OFLC pages through web search.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetch.py. For the collection run: use the Q4 file per FY (cumulative), parse xlsx (needs a third-party reader), join Appendix A on CASE_NUMBER. Historical FY2008-2019 files are also on the OFLC page.",
+    "declared": "blocked",
+    "blocked_reason": "dol.gov (Akamai) returns 403 Access Denied to honest scripted clients. Human route: open https://www.dol.gov/agencies/eta/foreign-labor/performance in a browser, download the LCA Q4 disclosure xlsx, Appendix A and Worksites file for each fiscal year plus the record layout PDFs, and place them in .cache/dol-h1b-lca-disclosure/. Or ask OFLC (TLC.Chicago@dol.gov) about bulk access. Re-checked on 2026-12-11: www.dol.gov returns 403; flag.dol.gov (which does serve scripts) hosts only the wage files (see dol-oflc-prevailing-wage-data), and api.dol.gov needs a registered key; no keyless route found."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "employer name (fuzzy match to company name)",
+      "note": "Link sponsoring employers to listed companies; no shared id in the file (FEIN is withheld)."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "employer name, state",
+      "note": "Entity resolution for private sponsors."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "NAICS, worksite state/county",
+      "note": "Local wage levels for the same occupations/industries."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "SOC occupation, state",
+      "note": "Offered LCA wages vs ACS earnings by occupation."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "complements",
+      "via": "employer name",
+      "note": "Skilled-labour sponsorship vs patenting firms."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "employer name",
+      "note": "Small innovative firms that sponsor foreign workers."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "influences",
+      "via": "H-1B rulemaking dockets",
+      "note": "Public comments on prevailing wage and H-1B rules shape programme rules."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOL OFLC PERM disclosure data",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "why": "Permanent labor certification cases with employer, wage and job; same page and same bot block."
+    },
+    {
+      "name": "DOL OFLC H-2A and H-2B disclosure data",
+      "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+      "why": "Seasonal agricultural and non-agricultural worker programme cases."
+    },
+    {
+      "name": "FLAG prevailing wage data (OEWS-based) downloads",
+      "url": "https://flag.dol.gov/wage-data/wage-data-downloads",
+      "why": "flag.dol.gov is reachable by scripts; prevailing wage tables by SOC and area."
+    },
+    {
+      "name": "USCIS H-1B Employer Data Hub",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+      "why": "Petition approvals and denials by employer, FY2009-present; downloadable CSV."
+    },
+    {
+      "name": "DOL Wage and Hour Division enforcement data (WHISARD)",
+      "url": "https://enforcedata.dol.gov/views/data_catalogs.php",
+      "why": "Back-wage cases by employer; links to company filings."
+    },
+    {
+      "name": "EEOC EEO-1 aggregate and litigation data",
+      "url": "https://www.eeoc.gov/data",
+      "why": "Workforce composition and discrimination suits by employer."
+    }
+  ]
+}

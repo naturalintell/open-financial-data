@@ -1,0 +1,157 @@
+{
+  "id": "polymarket-gamma-markets",
+  "name": "Polymarket prediction markets (Gamma API: markets and events)",
+  "vertical": "politics-influence",
+  "publisher": "Polymarket",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.polymarket.com/",
+  "description": "Metadata for every prediction market on Polymarket: the question, resolution rules, outcome prices, volume, liquidity, dates, tags and CLOB token ids, grouped into events. Markets on elections, Fed decisions, tariffs, recessions and company events give a continuous crowd-implied probability series that reacts to political and regulatory news.",
+  "data_types": [
+    "prediction markets",
+    "outcome prices",
+    "event tags"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "market id",
+    "conditionId",
+    "clobTokenIds",
+    "event id",
+    "slug"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published for read endpoints; page size is capped at 100 and offset pagination is disabled beyond a small depth (use keyset). Older /prices-history and data-api v1 endpoints are retired.",
+    "endpoints": [
+      "https://gamma-api.polymarket.com/markets/keyset?limit=100&after_cursor={cursor}",
+      "https://gamma-api.polymarket.com/events/keyset"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but 100 rows per page and API versions change (v1 data and price-history endpoints were retired in 2026). Tens of thousands of requests for the full set. Price histories and trades have moved to a new data-api v2 whose docs were not machine readable here, so only market/event metadata is covered."
+  },
+  "license": {
+    "name": "Polymarket Terms of Use (no data licence stated)",
+    "url": "https://polymarket.com/tos",
+    "redistribution": "unknown",
+    "notes": "Public read API; terms restrict some uses and US access to trading. No explicit open-data licence; check before redistribution."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 870000000,
+    "tokens_estimate": 260000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Market ids span 559,651 to 7,757,922 but are far from dense: the newest 500 ids are contiguous, yet random probes of 100 ids per call (600 per band) hit 0-1% in 0.56M-7.0M and about 20% in 7.4M-7.76M, giving roughly 100k live markets (+/-50%); 150k used. 150k x 5.8 KB measured per market = 0.87 GB / 3.4 bytes per token (./ofd test) = 260M. Events embed their markets and are not counted separately. The earlier 1.0M-market figure was an unsupported guess.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Polymarket API docs (official)",
+      "url": "https://docs.polymarket.com/",
+      "license": "terms apply",
+      "used": "yes",
+      "notes": "Gamma endpoints and keyset pagination found by probing; docs reference retired endpoints."
+    },
+    {
+      "name": "Polymarket/py-clob-client",
+      "url": "https://github.com/Polymarket/py-clob-client",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CLOB trading client (archived); not needed for read-only metadata."
+    },
+    {
+      "name": "0xJord4n/polymarket-gamma",
+      "url": "https://github.com/0xJord4n/polymarket-gamma",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "TypeScript Gamma client showing query parameters."
+    }
+  ],
+  "prior_art_searched": "GitHub (polymarket gamma), Polymarket docs.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = pages of 100 markets (newest id first) plus one page of 100 events. Full run follows next_cursor until exhausted for both /markets/keyset and /events/keyset, one JSONL per page, cursor.txt allows resume. Add filters (closed=false, tag) to cut volume; fetch price history through the data-api v2 once its docs are confirmed."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Market-implied probabilities of Fed moves and recessions versus macro series."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "note": "Markets on FOMC decisions resolve to FOMC statements.",
+      "via": "meeting date"
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "note": "Markets on bill passage resolve to legislative outcomes."
+    },
+    {
+      "to": "voteview",
+      "type": "reports_on",
+      "note": "Markets on votes resolve to roll calls."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Election markets versus campaign money."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "note": "Crypto and prediction-market prices both crowd-priced."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Kalshi public market data API",
+      "url": "https://docs.kalshi.com/",
+      "why": "CFTC-regulated event contracts; trade-api/v2 markets endpoint is keyless for reads (verified)."
+    },
+    {
+      "name": "Polymarket data-api v2 (trades, prices-history, holders)",
+      "url": "https://docs.polymarket.com/",
+      "why": "Price series per outcome token."
+    },
+    {
+      "name": "Manifold Markets API",
+      "url": "https://docs.manifold.markets/api",
+      "why": "Open play-money prediction markets with a free API."
+    },
+    {
+      "name": "Metaculus API / forecasts",
+      "url": "https://www.metaculus.com/api/",
+      "why": "Question and forecast data (token required)."
+    },
+    {
+      "name": "PredictIt market data",
+      "url": "https://www.predictit.org/api/marketdata/all/",
+      "why": "Single JSON snapshot of all markets, keyless."
+    },
+    {
+      "name": "Good Judgment Open / forecasts",
+      "url": "https://www.gjopen.com/",
+      "why": "Forecast question archive."
+    }
+  ]
+}

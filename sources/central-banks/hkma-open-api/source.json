@@ -1,0 +1,149 @@
+{
+  "id": "hkma-open-api",
+  "name": "Hong Kong Monetary Authority open API: press releases, insight articles, scam alerts and market statistics",
+  "vertical": "central-banks",
+  "publisher": "Hong Kong Monetary Authority",
+  "jurisdiction": "HK",
+  "homepage": "https://apidocs.hkma.gov.hk/",
+  "description": "Keyless JSON API of the HKMA. Fetched here: the full list of English and Chinese press releases (title, URL, date: rate changes, supervisory notices, bank-fraud alerts), insight articles, scam alerts, and daily statistics (interbank liquidity and Aggregate Balance, HIBOR, exchange rates, Exchange Fund Bills yields). Press-release bodies are on the linked HTML pages; this source holds the index plus the numbers. English and Traditional/Simplified Chinese (lang parameter).",
+  "data_types": [
+    "press release index",
+    "statistics time series",
+    "central bank notices"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "date",
+    "press release URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles 0.2 s per request, pages of 1000",
+    "endpoints": [
+      "https://api.hkma.gov.hk/public/press-releases?lang=en&pagesize=1000&offset=0",
+      "https://api.hkma.gov.hk/public/insight-articles?lang=en",
+      "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/er-eeri-daily",
+      "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Documented keyless JSON with offset paging; about 30 requests for everything listed."
+  },
+  "license": {
+    "name": "HKMA Terms and Conditions of Use (HKMA holds copyright; no open licence stated)",
+    "url": "https://www.hkma.gov.hk/eng/other-information/terms-and-conditions-of-use/",
+    "redistribution": "unknown",
+    "notes": "Terms cover API use and say HKMA owns the copyright in the Information and APIs; no reuse or redistribution licence is stated. Treat as research use until clarified."
+  },
+  "size": {
+    "records_estimate": 59366,
+    "bytes_estimate": 27800000,
+    "tokens_estimate": 10100000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full run of the fetcher executed: 59,366 records, 27.8 MB across 9 datasets (interbank liquidity 6,389 rows 10.1 MB; EERI 13,556 rows 10.1 MB; EFBN yields 8,750; interbank rates 7,494; press releases 10,852 EN + 10,849 TC; insight articles 783; scam alerts 328). 2.74 bytes/token measured on the sample = about 10.1M tokens. Press-release bodies are not included (title, link, date only). Macro rate and liquidity series are the bulk, hence core.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HKMA API documentation",
+      "url": "https://apidocs.hkma.gov.hk/documentation/",
+      "license": "HKMA terms",
+      "used": "yes",
+      "notes": "Endpoint paths verified live; many more statistical endpoints exist in the Swagger listing at /apidata/ and are leads."
+    }
+  ],
+  "prior_art_searched": "HKMA API docs; GitHub/PyPI for hkma clients (only tiny wrappers).",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = records per dataset. Full run executed and verified: 9 datasets, about 60 requests, under a minute, 27.8 MB. Add further endpoints from https://apidocs.hkma.gov.hk/apidata/ to DATASETS to widen coverage."
+  },
+  "edges": [
+    {
+      "to": "boj-time-series-flat-files",
+      "type": "complements",
+      "via": "date, rate series",
+      "note": "Japan central bank series next to HK interbank and FX series."
+    },
+    {
+      "to": "rba-statistical-tables",
+      "type": "complements",
+      "via": "date, rate series",
+      "note": "Australian equivalent statistics."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "date, central bank",
+      "note": "HKMA base rate and Exchange Fund series cross-check BIS compiled policy rates."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "Hong Kong market",
+      "note": "HK exchange issuer filings sit beside HKMA liquidity and HIBOR."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "date, series",
+      "note": "FRED holds HKD/USD and HIBOR copies of these series."
+    },
+    {
+      "to": "hkma-svf-licensees-register",
+      "type": "complements",
+      "via": "institution names",
+      "note": "HKMA-regulated entities"
+    },
+    {
+      "to": "hk-sfc-news-circulars",
+      "type": "complements",
+      "via": "Hong Kong regulator announcements",
+      "note": ""
+    },
+    {
+      "to": "hkex-daily-quotations",
+      "type": "complements",
+      "via": "date",
+      "note": "HK market data on rate announcement days"
+    }
+  ],
+  "leads": [
+    {
+      "name": "HKMA statistical bulletin endpoints (banking, money, gov-bond)",
+      "url": "https://apidocs.hkma.gov.hk/apidata/",
+      "why": "Dozens more series than the five wired in here."
+    },
+    {
+      "name": "HKMA register of authorized institutions",
+      "url": "https://www.hkma.gov.hk/eng/key-functions/banking/banking-regulatory-and-supervisory-regime/register-of-authorized-institutions/",
+      "why": "Bank register; join key for HK banks."
+    },
+    {
+      "name": "HKMA enforcement and disciplinary actions",
+      "url": "https://www.hkma.gov.hk/eng/key-functions/banking/enforcement/",
+      "why": "Regulator orders against banks."
+    },
+    {
+      "name": "HKMA Guidelines, circulars and supervisory policy manual",
+      "url": "https://www.hkma.gov.hk/eng/regulatory-resources/regulatory-guides/",
+      "why": "Rules text layer."
+    }
+  ]
+}

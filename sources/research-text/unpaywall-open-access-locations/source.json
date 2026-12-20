@@ -1,0 +1,177 @@
+{
+  "id": "unpaywall-open-access-locations",
+  "name": "Unpaywall: open-access status and free full-text locations per DOI",
+  "vertical": "research-text",
+  "publisher": "OurResearch (Unpaywall)",
+  "jurisdiction": "Global",
+  "homepage": "https://unpaywall.org/",
+  "description": "For about 250 million Crossref DOIs, Unpaywall records whether a free legal copy exists and where: best open location, every repository and publisher copy, PDF URL, licence and version. One record is one DOI. It tells a corpus builder where to fetch the free full text of each finance or economics paper listed in OpenAlex, Crossref, RePEc or SSRN.",
+  "data_types": [
+    "open-access locations",
+    "bibliographic metadata"
+  ],
+  "formats": [
+    "json",
+    "jsonl"
+  ],
+  "identifiers": [
+    "DOI",
+    "repository id",
+    "licence"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1900",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "contact_email",
+    "rate_limit": "100,000 calls per day per email; the API and snapshot both require a contact email",
+    "endpoints": [
+      "https://api.unpaywall.org/v2/search?query={terms}&is_oa=true&email={EMAIL}",
+      "https://api.unpaywall.org/v2/{DOI}?email={EMAIL}",
+      "https://unpaywall.org/products/snapshot",
+      "https://unpaywall.org/products/data-feed"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free but every request carries the user's own contact email (UNPAYWALL_EMAIL); the search endpoint pages 50 hits at a time up to a limited depth, so a complete finance harvest uses the snapshot or per-DOI lookups driven from OpenAlex/Crossref."
+  },
+  "license": {
+    "name": "CC0 for the data feed and snapshot",
+    "url": "https://unpaywall.org/products/data-feed",
+    "redistribution": "yes",
+    "notes": "Unpaywall data is offered under CC0; the linked full texts have their own licences."
+  },
+  "size": {
+    "records_estimate": 2500000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 400000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "openalex",
+      "crossref-works"
+    ],
+    "method": "Assumed: about 250M DOIs overall, of which about 1 percent (2.5M) are economics and finance; a record is about 1.2 KB of JSON (not measured: the keyless test cannot run), at about 3.5 bytes per token that is about 340 tokens, so about 400M tokens with a low-confidence label. OpenAlex already carries open-access locations for its works, so unique_fraction 0.3.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Decide which contact email to give Unpaywall (their terms require a real address on every API call; it is sent only to api.unpaywall.org in the query string).",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line UNPAYWALL_EMAIL=<that address> to .env.",
+      "Run ./ofd test unpaywall-open-access-locations --limit 5 and open .samples/unpaywall-open-access-locations/ to confirm JSON lines with best_oa_location.",
+      "For the whole table, request the annual snapshot at https://unpaywall.org/products/snapshot (a form; the download link arrives by email) and place the file under data/ for the collection run."
+    ],
+    "env": [
+      "UNPAYWALL_EMAIL"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Unpaywall REST API v2 documentation",
+      "url": "https://unpaywall.org/products/api",
+      "license": "CC0 data",
+      "used": "yes",
+      "notes": "Endpoints and the email requirement."
+    },
+    {
+      "name": "unpywall",
+      "url": "https://github.com/unpywall/unpywall",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client; not installable here."
+    },
+    {
+      "name": "Unpaywall data format",
+      "url": "https://unpaywall.org/data-format",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Field definitions."
+    }
+  ],
+  "prior_art_searched": "unpaywall.org product pages, GitHub (unpywall, unpaywall-python), PyPI",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Needs UNPAYWALL_EMAIL. limit = number of search hits for the first query term. Full run pages 100 pages x 50 hits for each of 10 finance query terms (about 50,000 hits) and is resumable per query; the proper bulk route is the snapshot or a per-DOI loop driven by OpenAlex DOIs."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex also stores open-access locations; Unpaywall is the authoritative feed."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Unpaywall is keyed on Crossref DOIs."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Finds free copies of RePEc-listed papers."
+    },
+    {
+      "to": "ssrn",
+      "type": "complements",
+      "via": "DOI 10.2139",
+      "note": "SSRN abstract pages hold no full text; Unpaywall may locate open copies."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI",
+      "note": "CORE is one of the repositories Unpaywall points to."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Alternative route to open full text."
+    },
+    {
+      "to": "opencitations-index",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Join to rank open papers by citations."
+    },
+    {
+      "to": "datacite-econ-metadata",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Locations for DataCite-registered items."
+    },
+    {
+      "to": "retraction-watch-database",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Flag retracted papers when choosing sources."
+    },
+    {
+      "to": "mpra-munich-repec",
+      "type": "complements",
+      "via": "DOI",
+      "note": "MPRA is one of the repositories Unpaywall points to."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CORE Discovery and CORE Recommender datasets",
+      "url": "https://core.ac.uk/documentation/dataset",
+      "why": "Full text locations from the repository side."
+    },
+    {
+      "name": "OpenAlex locations (primary_location, best_oa_location)",
+      "url": "https://docs.openalex.org/api-entities/works/work-object/location-object",
+      "why": "Built-in alternative within the openalex snapshot."
+    }
+  ]
+}

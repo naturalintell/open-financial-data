@@ -1,0 +1,161 @@
+{
+  "id": "freddie-mac-crt-deal-documents",
+  "name": "Freddie Mac credit risk transfer deal documents (STACR notes and ACIS reinsurance): offering memoranda and agreements",
+  "vertical": "credit",
+  "publisher": "Freddie Mac Capital Markets",
+  "jurisdiction": "US",
+  "homepage": "https://capitalmarkets.freddiemac.com/crt/securities/deal-documents",
+  "description": "For each of about 100 STACR (Structured Agency Credit Risk) note deals and about 98 ACIS insurance and reinsurance deals since 2015 (STACR; ACIS from 2016), the legal package: private placement memoranda with reference-pool tables and risk factors, trust, collateral administration and capital contribution agreements, insurance policies, quota-share contracts and term sheets. This is the contract text behind how credit losses on Freddie Mac single-family loans are passed to bond and insurance investors, and names the reference pools that link to loan-level performance data.",
+  "data_types": [
+    "offering documents",
+    "contracts",
+    "legal text"
+  ],
+  "formats": [
+    "zip",
+    "pdf"
+  ],
+  "identifiers": [
+    "deal name (STACR 2025-DNA4)",
+    "reference pool",
+    "CUSIP in PPM",
+    "Freddie Mac loan sequence number (reference pool)"
+  ],
+  "update_frequency": "per deal (several a year)",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None published; robots.txt allows /crt/docs/.",
+    "endpoints": [
+      "https://capitalmarkets.freddiemac.com/crt/securities/deal-documents",
+      "https://capitalmarkets.freddiemac.com/crt/reinsurance/deal-documents",
+      "https://capitalmarkets.freddiemac.com/crt/docs/legal-documents/{stacr|acis}/{deal}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Terms of use prohibit automated collection, so this is rated 5 until written permission exists. Technically it was easy: Two link pages and 198 keyless zips (about 1.1 GB). Text needs PDF extraction; older ACIS policies (2016-2018) are scanned images with no text layer."
+  },
+  "license": {
+    "name": "Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)",
+    "url": "https://www.freddiemac.com/terms",
+    "redistribution": "no",
+    "notes": "Terms limit use of Content and Data to internal business or personal use, prohibit automated collection and redistribution without written authorization. Last updated 2026-09-11."
+  },
+  "size": {
+    "records_estimate": 198,
+    "bytes_estimate": 1127000000,
+    "tokens_estimate": 55000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "freddie-mac-multifamily-k-deal-documents"
+    ],
+    "method": "HEAD requests give 100 STACR zips = 401.7 MB and 98 ACIS zips = 725.3 MB. Four STACR zips (2016-2024) unzipped and run through pdftotext gave 1.66-2.69 MB text per deal (avg 2.2 MB) = 220 MB / 4.2 bytes per token = 52M tokens. ACIS: recent redacted policies have text (about 0.1-0.15 MB per deal), the 2016 scanned ones none; assumed 3M tokens. Total about 55M. Unique fraction 0.5 because red and black PPMs duplicate each other and the PPMs and agreements are heavily templated from deal to deal (STACR notes are 144A and are not filed on EDGAR, so there is no real overlap with sec-424b-debt-prospectuses; the overlap named here is the templated Freddie Mac offering boilerplate shared with the multifamily circulars).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Freddie Mac CRT data and documents hub",
+      "url": "https://capitalmarkets.freddiemac.com/crt",
+      "license": "Freddie Mac terms",
+      "used": "consulted",
+      "notes": "Official page the links are scraped from."
+    }
+  ],
+  "prior_art_searched": "Freddie Mac CRT site, GitHub search for STACR scrapers (only loan-level analysis notebooks for the Clarity data, which needs a login).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "BLOCKED by site terms (see blocked_reason). Technical notes for if written authorization is obtained: limit is the number of newest STACR deals; sample reads members up to 1.5 MB from the remote zip by Range. Full run downloads every STACR and ACIS zip (about 1.1 GB, resumable). Convert PDFs with pdftotext in the processing stage; skip scanned ACIS policies or OCR them.",
+    "declared": "blocked",
+    "blocked_reason": "Freddie Mac's website terms (https://www.freddiemac.com/terms, last updated 2026-09-11, checked 2026-12) bar automated access: 'You may not use any automated means (including bots, scrapers, spiders, crawlers, scripts, or other programmatic tools) to access, extract, copy, monitor, or collect any Content ... except to the extent expressly authorized in writing by Freddie Mac', limit use to internal business or personal use, and forbid redistribution. The links are publicly reachable and robots.txt allows the document paths, but the terms govern. No fetcher is shipped. A human can request written authorization from Freddie Mac, or download the documents by hand for internal use."
+  },
+  "edges": [
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "reports_on",
+      "via": "reference pool / loan sequence number",
+      "note": "STACR reference pools are subsets of the Freddie Mac loans in the loan-level dataset; deal PPMs list pool statistics."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "concept (CAS counterpart)",
+      "note": "Fannie Mae's Connecticut Avenue Securities are the peer programme; Fannie's CRT site returned 403."
+    },
+    {
+      "to": "sec-424b-debt-prospectuses",
+      "type": "complements",
+      "via": "concept (ABS offering document structure; STACR is 144A and not on EDGAR)",
+      "note": "STACR notes are 144A (not on EDGAR), but other agency and ABS offerings appear there."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements",
+      "via": "concept (credit enhancement)",
+      "note": "Government-guaranteed contrast to GSE credit risk transfer."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "acquisition year / loan characteristics",
+      "note": "FHFA conservatorship scorecard drives CRT volume; PUDB describes the acquired loans."
+    },
+    {
+      "to": "freddie-mac-monthly-volume-summaries",
+      "type": "complements",
+      "via": "month",
+      "note": "CRT issuance and mortgage portfolio volumes."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "MSA / state",
+      "note": "HPI scenarios in PPM loss analysis."
+    },
+    {
+      "to": "fhfa-gse-credit-and-mbs-reports",
+      "type": "complements",
+      "via": "STACR deal names / quarter",
+      "note": "FHFA's Credit Risk Transfer Progress Report tallies the deals documented here."
+    },
+    {
+      "to": "freddie-mac-mbs-offering-circulars-and-disclosure-guides",
+      "type": "complements",
+      "via": "Freddie Mac programme",
+      "note": "Same guarantor: PC and UMBS circulars versus credit-risk-transfer notes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Freddie Mac Clarity Data Intelligence (STACR loan-level performance)",
+      "url": "https://claritydownload.fmapps.freddiemac.com/CRT",
+      "why": "Loan-level reference-pool data and deal-level investor reports; requires a free login, so needs_setup."
+    },
+    {
+      "name": "Fannie Mae Connecticut Avenue Securities (CAS) deal documents and Data Dynamics",
+      "url": "https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/connecticut-avenue-securities",
+      "why": "Peer programme; returned 403 to a plain request."
+    },
+    {
+      "name": "Freddie Mac Single-Family Credit Risk Transfer Handbook",
+      "url": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
+      "why": "Programme overview PDF."
+    },
+    {
+      "name": "Freddie Mac MBS disclosure guide and glossaries",
+      "url": "https://capitalmarkets.freddiemac.com/mbs/docs/disclosure_guide.pdf",
+      "why": "Field definitions for pool-level and loan-level MBS disclosure; the data files under /mbs/data/ are disallowed by robots.txt."
+    }
+  ]
+}

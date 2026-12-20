@@ -1,0 +1,164 @@
+{
+  "id": "au-openaustralia-hansard",
+  "name": "Australian federal Hansard (House of Representatives and Senate), OpenAustralia XML, 2006-present",
+  "vertical": "politics-influence",
+  "publisher": "OpenAustralia Foundation (data from the Parliament of Australia ParlInfo Hansard)",
+  "jurisdiction": "AU",
+  "homepage": "https://data.openaustralia.org.au/",
+  "description": "Every sitting day of the Australian House of Representatives and Senate since 2006 as parsed XML: speeches with speaker ids, headings (bill, question time, committee), divisions. Covers appropriation and budget bills, taxation and superannuation legislation, banking and Treasury questions. Counted here is the economic and financial share of the debate, identified from the bill and heading titles.",
+  "data_types": [
+    "parliamentary debates",
+    "speeches",
+    "divisions",
+    "bill references"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "OpenAustralia member id (uk.org.publicwhip/member/N)",
+    "speech id",
+    "bill id (ParlInfo r-number)",
+    "sitting date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2006-02",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static Apache file listing. The open-financial-data HTTP helper spaces requests at 0.2 s per host.",
+    "endpoints": [
+      "https://data.openaustralia.org.au/scrapedxml/representatives_debates/YYYY-MM-DD.xml",
+      "https://data.openaustralia.org.au/scrapedxml/senate_debates/YYYY-MM-DD.xml",
+      "https://data.openaustralia.org.au/members/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain static directory listings and XML files, no key. The stock python-urllib User-Agent gets a 403 from the Cloudflare front; the project's honest User-Agent is accepted."
+  },
+  "license": {
+    "name": "CC BY-NC-ND 3.0 (Copyright Commonwealth of Australia; as stated on the OpenAustralia API page)",
+    "url": "https://www.openaustralia.org.au/api/",
+    "redistribution": "no",
+    "notes": "OpenAustralia's API page states that parliamentary material (debates and Hansard) is Copyright Commonwealth of Australia and provided under a Creative Commons Attribution-NonCommercial-NoDerivs licence; its own member and division data is CC BY-SA 2.5. NC-ND blocks commercial use and derivative works, so treat as non-commercial research only until the Parliament of Australia confirms terms for corpus use. An older OpenAustralia statement says the material was 'considered in the public domain'; the two statements conflict. The pages www.openaustralia.org.au/help and aph.gov.au return 403 to non-browser clients."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 58000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: 1,265 House files (1,042 MB) and 1,053 Senate files (757 MB) = 1.80 GB XML. Sample of 50 random files (25 per chamber, 38.6 MB, 15,135 speeches, 4.62M words): visible speech text is 72% of the XML bytes and 6.0 characters per word incl. spaces, so whole corpus = 1.80 GB x 0.72 / 4.2 chars per token = ~308M tokens and ~0.7M speeches. Financial share: speech words under a major or minor heading containing appropriation, budget, tax, revenue, bank, financ, superannuation, treasur, corporations, econom, customs, excise, GST, insurance, securities, ASIC, APRA, credit, debt, fiscal, inflation, mortgage, wage, etc. = 879,139 of 4,621,010 words = 19.0%. Tokens = 308M x 0.19 = 58M. Heading keywords miss finance talk inside generic items and include some non-financial bills with 'financial' in the name, so the share is approximate.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "openaustralia-parser (OpenAustralia Foundation)",
+      "url": "https://github.com/openaustralia/openaustralia-parser",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Ruby scraper that builds these XML files from ParlInfo; the fetcher reads its published output instead of reimplementing it (AGPL code not copied)."
+    },
+    {
+      "name": "Open Australian Legal Corpus (existing source)",
+      "url": "https://huggingface.co/datasets/isaacus/open-australian-legal-corpus",
+      "license": "mixed",
+      "used": "no",
+      "notes": "Covers legislation and decisions, not Hansard."
+    }
+  ],
+  "prior_art_searched": "GitHub openaustralia/openaustralia-parser, data.openaustralia.org.au tree, aph.gov.au ParlInfo (no bulk), data.gov.au, Hugging Face datasets.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "Full run: ~2,318 files, 1.8 GB, roughly 40 to 60 minutes; resumable (existing files skipped), the newest files change daily. Filter to finance by heading text (major-heading/minor-heading, bills element). Pre-2006 Hansard (1901-2005) is on ParlInfo only (see leads)."
+  },
+  "edges": [
+    {
+      "to": "australia-open-legal-corpus",
+      "type": "complements",
+      "via": "bill title",
+      "note": "Bills debated here are in the legal corpus as text; Hansard adds the debate."
+    },
+    {
+      "to": "australia-federal-register-of-legislation",
+      "type": "reports_on",
+      "via": "bill / Act title",
+      "note": "Debates on Acts and bills recorded in the Federal Register of Legislation."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "topic",
+      "note": "Same Westminster-style Hansard from another jurisdiction (mySociety parlparse XML is the same data model)."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "reports_on",
+      "via": "company / licensee names",
+      "note": "Corporations and financial services debates concern ASIC-regulated entities."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "topic",
+      "note": "Canadian House of Commons Hansard."
+    },
+    {
+      "to": "ireland-oireachtas-api",
+      "type": "complements",
+      "via": "topic",
+      "note": "Irish Dail and Seanad debates."
+    },
+    {
+      "to": "rba-publications",
+      "type": "complements",
+      "via": "topic (monetary policy, Reserve Bank governor appearances)",
+      "note": "Senate and House debates on monetary policy and RBA appearances before parliament."
+    },
+    {
+      "to": "au-banking-royal-commission-exhibits",
+      "type": "reports_on",
+      "via": "Royal Commission recommendations, bill titles",
+      "note": "Parliamentary debate on the Hayne Royal Commission recommendations and resulting financial-services bills."
+    },
+    {
+      "to": "apra-superannuation-statistics",
+      "type": "complements",
+      "via": "topic (superannuation legislation)",
+      "note": "Superannuation bills and APRA-regulated funds debated here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ParlInfo Hansard 1901-2005 (House and Senate)",
+      "url": "https://parlinfo.aph.gov.au/",
+      "why": "Pre-2006 Hansard as XML/PDF; no bulk route, per-sitting-day scrape needed."
+    },
+    {
+      "name": "Parliament of Australia Senate estimates and committee hearings (Hansard)",
+      "url": "https://www.aph.gov.au/Parliamentary_Business/Hansard",
+      "why": "Committee and estimates hearings with Treasury, APRA, ASIC and RBA witnesses; large and finance-heavy but ParlInfo only."
+    },
+    {
+      "name": "OpenAustralia members data",
+      "url": "https://data.openaustralia.org.au/members/",
+      "why": "Member and ministerial office XML for speaker joins."
+    },
+    {
+      "name": "APH Budget papers and Treasury Portfolio Budget Statements",
+      "url": "https://budget.gov.au/",
+      "why": "Budget documents (PDF), related finance text."
+    }
+  ]
+}

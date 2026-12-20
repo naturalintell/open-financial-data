@@ -1,0 +1,157 @@
+{
+  "id": "brazil-cvm-asset-manager-registry",
+  "name": "Brazil CVM register of asset-portfolio administrators/managers and intermediaries (ADM_CART, INTERMED)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/adm_cart-cad",
+  "description": "Registers of every CVM-authorised portfolio manager and administrator (legal entities with category, registration/cancellation dates, status, controlling shareholder type, address, net equity; natural persons; directors; partners; responsible officers) and of securities intermediaries. It identifies who runs Brazil's funds and is the join table between fund CNPJs and the firms and people behind them.",
+  "data_types": [
+    "register",
+    "entities"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ",
+    "CPF-masked person names",
+    "DENOM_SOCIAL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "historic register",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/ADM_CART/CAD/DADOS/cad_adm_cart.zip",
+      "https://dados.cvm.gov.br/dados/INTERMED/CAD/DADOS/cad_intermed.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two small zips, refreshed daily. Contains business contact fields (emails, phones) published by CVM."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "ODbL: attribution and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 34600,
+    "bytes_estimate": 4300000,
+    "tokens_estimate": 1400000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: cad_adm_cart.zip 0.57 MB inflates to 2.6 MB and cad_intermed.zip 0.34 MB to 1.7 MB (4.3 MB; 34.6k data lines across the 7 tables). 3.09 bytes/token measured by ./ofd test = about 1.4M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal (CKAN API and directory listings)",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Directory listings under /dados/ADM_CART/ used directly; confirmed by live fetch."
+    },
+    {
+      "name": "Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')",
+      "url": "https://github.com/search?q=dados.cvm.gov.br&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Confirm the directory layout; none needed beyond the official files."
+    }
+  ],
+  "prior_art_searched": "CVM open data portal, GitHub searches.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Two zips replaced in place daily; full run saves them as-is (existing files are skipped, delete to refresh)."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ of administrator / manager",
+      "note": "Fund registry rows name the administrator and manager CNPJs."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Company-level data for the registered managers."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "complements",
+      "via": "name / CNPJ",
+      "note": "Sanctions against registered managers and officers."
+    },
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "reports_on",
+      "via": "CNPJ_FUNDO via manager",
+      "note": "Funds operated by the registered entities."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "firm type",
+      "note": "US analogue: registered investment advisers."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "firm type",
+      "note": "EU analogue: management company authorisations."
+    },
+    {
+      "to": "france-amf-portfolio-management-companies",
+      "type": "complements",
+      "via": "LEI",
+      "note": "French analogue register."
+    },
+    {
+      "to": "brazil-cvm-fund-profiles-and-documents",
+      "type": "joins_on",
+      "via": "CNPJ of administrator/manager",
+      "note": "Fund profiles name the administrator and manager whose registration status is here."
+    },
+    {
+      "to": "brazil-cvm-fidc-monthly-reports",
+      "type": "joins_on",
+      "via": "CNPJ of manager/administrator",
+      "note": "Managers and administrators of FIDCs."
+    },
+    {
+      "to": "brazil-cvm-fii-reports",
+      "type": "joins_on",
+      "via": "CNPJ of administrator/manager",
+      "note": "Managers and administrators of FIIs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM FI CAD fund registry (cad_fi.csv, class and subclass files)",
+      "url": "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/",
+      "why": "Already covered by brazil-cvm-fund-registry."
+    },
+    {
+      "name": "CVM PRESTADOR_SERV and CIA_ESTRANG registers",
+      "url": "https://dados.cvm.gov.br/dados/CIA_ESTRANG/CAD/",
+      "why": "Foreign issuers and service providers registers."
+    }
+  ]
+}

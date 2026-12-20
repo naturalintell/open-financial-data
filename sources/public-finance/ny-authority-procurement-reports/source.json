@@ -1,0 +1,134 @@
+{
+  "id": "ny-authority-procurement-reports",
+  "name": "New York public authority procurement reports (state authorities)",
+  "vertical": "public-finance",
+  "publisher": "NYS Authorities Budget Office",
+  "jurisdiction": "US-NY",
+  "homepage": "https://data.ny.gov/Transparency/Procurement-Report-for-State-Authorities/ehig-g5x3",
+  "description": "Annual procurement reports filed by New York State public authorities (MTA, Port Authority-type entities, development corporations, power and housing authorities): vendor name and address, procurement description, type, award process, award date, begin and end date, contract amount, fair market value and related-party flags. About 276,000 rows.",
+  "data_types": [
+    "procurement contracts",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "Authority name",
+    "Vendor name",
+    "Fiscal year end"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "FY ending 2017",
+    "end": "FY ending 2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.ny.gov/resource/ehig-g5x3.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 276k rows in 12 pages."
+  },
+  "license": {
+    "name": "OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)",
+    "url": "https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52",
+    "redistribution": "yes",
+    "notes": "The OPEN-NY terms (PDF, 6 pages, March 2013) allow free reuse with no attribution, share-alike or pre-approval, only lawful use. Individual datasets state no separate licence."
+  },
+  "size": {
+    "records_estimate": 275763,
+    "bytes_estimate": 99954987,
+    "tokens_estimate": 35445030,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "us-socrata-payments-contracts-payroll"
+    ],
+    "method": "Row counts from SoQL count(*): state-authorities 275,763. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 99,954,987 bytes; at the measured 2.82 bytes/token that is 35,445,030 tokens. DUPLICATE: the identical Socrata dataset(s) (NY state-authority procurement ehig-g5x3) are also fetched by us-socrata-payments-contracts-payroll (built separately), which is counted instead, so unique_fraction is 0 here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows. Full run is 12 pages of 25,000 rows (about 100 MB)."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "Vendor name",
+      "note": "Federal procurement counterpart."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "Procurement contracts",
+      "note": "OCDS procurement from other governments."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "Vendor name / address",
+      "note": "NY entity register."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "Authority finances",
+      "note": "State and local government finance aggregates."
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "complements",
+      "via": "Vendor / client",
+      "note": "Lobbying by the same vendors."
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "part_of",
+      "via": "Socrata dataset id",
+      "note": "Same dataset is fetched there too; this source is the narrower, single-publisher view."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NY Procurement Report for Local Authorities and Local Development Corporations (8w5p-k45m, d84c-dk28)",
+      "url": "https://data.ny.gov/Transparency/Procurement-Report-for-Local-Authorities/8w5p-k45m",
+      "why": "Sibling datasets from the same Authorities Budget Office filings."
+    },
+    {
+      "name": "NY Authority budgets and financial reports",
+      "url": "https://data.ny.gov/",
+      "why": "Authority-level financials."
+    }
+  ]
+}

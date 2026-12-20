@@ -1,0 +1,179 @@
+{
+  "id": "fed-survey-of-consumer-finances",
+  "name": "Federal Reserve Survey of Consumer Finances (SCF) public data",
+  "vertical": "households-labor",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/econres/scfindex.htm",
+  "description": "The triennial survey of about 4,500-6,000 US families (oversampling the wealthy) covering every asset and liability, income, pensions, credit access, business ownership, employment and demographics, released with five multiple imputations per household. One row is a family-implicate, with a derived summary extract (net worth, debt-to-income, etc.) and the full question-level file. It is the standard source for household balance sheets and wealth distribution.",
+  "data_types": [
+    "household microdata",
+    "balance sheets",
+    "wealth and income",
+    "debt",
+    "survey codebook text"
+  ],
+  "formats": [
+    "csv (summary extract)",
+    "ascii (full file)",
+    "txt (codebook)",
+    "xlsx (tables)"
+  ],
+  "identifiers": [
+    "YY1 (household id)",
+    "Y1 (implicate id)",
+    "Census region",
+    "survey year"
+  ],
+  "update_frequency": "every three years (2025 survey released 2026)",
+  "coverage": {
+    "start": "1989",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on federalreserve.gov",
+    "endpoints": [
+      "https://www.federalreserve.gov/econres/files/scfp{year}excel.zip",
+      "https://www.federalreserve.gov/econres/files/scf{year}ascii.zip",
+      "https://www.federalreserve.gov/econres/files/codebk{year}.txt",
+      "https://www.federalreserve.gov/econres/files/scf{year}_tables_public_nominal_historical.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 30 static files, no key. Pre-2001 full datasets exist only in other formats (Stata/SAS/combined extract), so ASCII is fetched from 2001; the summary extract goes back to 1989. The ASCII file is fixed-width and needs the codebook plus the year's SAS/Stata program to label columns."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/econres/scfindex.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are public domain; public data are modified to protect respondent confidentiality (internal data are not released)."
+  },
+  "size": {
+    "records_estimate": 300000.0,
+    "bytes_estimate": 13000000000.0,
+    "tokens_estimate": 2300000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directories read live: scf{Y}ascii.zip uncompressed sizes for 2001-2025 sum to 12.74 GB (e.g. 2025: 1.16 GB from 36.6 MB). Measured 6.0 bytes per token on 3 MB of the 2025 ascii (heavily space-padded numbers), giving 2.1 B tokens. Summary CSVs (13 years, about 20 MB each) at 2.12 bytes per token measured by ./ofd test add about 0.1 B and codebooks (9 x 2.8 MB, about 4 bytes per token) about 6 M. Pre-2001 full-data years are not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve SCF data and documentation pages (official)",
+      "url": "https://www.federalreserve.gov/econres/scfindex.htm",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names per survey year taken from the live pages and verified by HEAD requests."
+    },
+    {
+      "name": "crafkin/scfses",
+      "url": "https://github.com/crafkin/scfses",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Stata code for SCF point estimates and standard errors; shows how the implicates and replicate weights are used."
+    }
+  ],
+  "prior_art_searched": "GitHub (survey of consumer finances), Federal Reserve SCF pages.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of the newest summary-extract CSV (Range read from the zip) and lines of the newest codebook. Full run: scfp{Y}excel.zip for 1989-2025, scf{Y}ascii.zip and codebk{Y}.txt for 2001-2025 and the historical tables workbook, about 450 MB total; resumable. Replicate-weight (rw1) and Stata/SAS copies are skipped as duplicates."
+  },
+  "edges": [
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "household sector balance sheet",
+      "note": "SCF micro distribution vs Z.1 macro totals."
+    },
+    {
+      "to": "nyfed-household-debt-credit",
+      "type": "complements",
+      "via": "household debt categories",
+      "note": "Survey-reported debt vs credit-bureau balances."
+    },
+    {
+      "to": "wid-world",
+      "type": "influences",
+      "via": "US wealth distribution",
+      "note": "WID wealth shares use SCF as an input."
+    },
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "household finances",
+      "note": "SHED covers attitudes and well-being annually; SCF gives balance sheets triennially."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "household demographics",
+      "note": "ACS income and housing detail."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "via": "consumer credit",
+      "note": "Aggregate consumer credit vs household-level holdings."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "via": "household lending",
+      "note": "Bank-side credit vs household-side debt."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "complements",
+      "via": "retirement plans",
+      "note": "Plan-level filings vs household retirement assets."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "household wealth and balance sheets",
+      "note": "Household balance-sheet developments feed Fed analysis."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed Distributional Financial Accounts (DFA)",
+      "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
+      "why": "Quarterly wealth by percentile, generation and race, built from SCF plus Z.1; small CSV download."
+    },
+    {
+      "name": "Fed SCF Chartbook / SCF Bulletin",
+      "url": "https://www.federalreserve.gov/econres/scf-chartbook.htm",
+      "why": "Interpretive prose and tables."
+    },
+    {
+      "name": "SCF+ and SCF replicate-weight files (scf{Y}rw1ascii)",
+      "url": "https://www.federalreserve.gov/econres/scfindex.htm",
+      "why": "Needed for correct standard errors."
+    },
+    {
+      "name": "SCF historical combined extract (scfcomb)",
+      "url": "https://sda.berkeley.edu/sdaweb/analysis/?dataset=scfcomb2025",
+      "why": "1989-2025 inflation-adjusted combined extract, usable online via Berkeley SDA."
+    },
+    {
+      "name": "Panel Study of Income Dynamics (PSID) wealth supplements",
+      "url": "https://psidonline.isr.umich.edu/",
+      "why": "Longitudinal household wealth; free registration."
+    },
+    {
+      "name": "ECB Household Finance and Consumption Survey (HFCS)",
+      "url": "https://www.ecb.europa.eu/stats/ecb_surveys/hfcs/html/index.en.html",
+      "why": "Euro-area SCF equivalent; microdata on request."
+    }
+  ]
+}

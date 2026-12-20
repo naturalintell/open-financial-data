@@ -1,0 +1,131 @@
+{
+  "id": "ecb-target-and-settlement-statistics",
+  "name": "ECB Payment and Securities Settlement System Statistics (PSS, PSN, PST, SSP, SST, TGB, CCP)",
+  "vertical": "central-banks",
+  "publisher": "European Central Bank (Eurosystem)",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/PSS",
+  "description": "Statistics on euro-area payment systems and securities settlement: volumes and values processed by TARGET (T2), TIPS, retail and large-value systems by country, system participants, structural indicators on payment service providers, securities settlement systems and central counterparties, and monthly TARGET balances (the TARGET2 imbalances). Each row is one time series observation for a system, country and unit. It documents the plumbing under euro-area money markets and the sovereign-stress signals seen in TARGET balances.",
+  "data_types": [
+    "time series",
+    "payment system statistics",
+    "securities settlement statistics",
+    "SDMX"
+  ],
+  "formats": [
+    "csv",
+    "sdmx"
+  ],
+  "identifiers": [
+    "ISO country code (REF_AREA)",
+    "ECB series key",
+    "ECB dataflow id (PSS, SST, TGB...)"
+  ],
+  "update_frequency": "annual, semi-annual and monthly (TARGET balances)",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No fixed limit documented; requests are throttled to one per second by the shared client",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/{FLOW}?format=csvdata&startPeriod=YYYY&endPeriod=YYYY"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API with CSV output; 7 dataflows in 5-year windows; slow server but tiny request count."
+  },
+  "license": {
+    "name": "ECB reuse policy (attribution)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reuse allowed with source acknowledgement."
+  },
+  "size": {
+    "records_estimate": 1406046,
+    "bytes_estimate": 515020066,
+    "tokens_estimate": 192891410,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "ecb-data-portal",
+      "bis-payments-statistics"
+    ],
+    "method": "Downloaded each of the 7 dataflows in full and counted rows and bytes (1406046 rows, 515 MB). Divided by 2.67 bytes/token measured on the payments sample CSV (same file format and title columns). ecb-data-portal's default full run already fetches these same dataflows (PAY, PSS etc. are not in its SKIP list), so this source's tokens are counted there: unique_fraction 0.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB reuse policy",
+      "used": "yes",
+      "notes": "SDMX REST syntax."
+    }
+  ],
+  "prior_art_searched": "ECB Data Portal developer pages, PyPI (ecbdata, sdmx1).",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit=N keeps the newest 5-year window of each flow, truncated to N*20 kB. Full run: 7 flows x 7 windows, about 0.5 GB uncompressed; resumable by window file. Sample mode takes the newest non-empty window per flow (PSS has no 2023+ data; its newest data is 2018-2022). Note PSS alone is about 330 MB uncompressed."
+  },
+  "edges": [
+    {
+      "to": "ecb-payments-statistics",
+      "type": "complements",
+      "via": "REF_AREA, year",
+      "note": "Instrument-level counts versus system-level settlement."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "euro-area money markets",
+      "note": "TARGET balances and liquidity conditions reflect operations and money-market rates."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country, system",
+      "note": "CPMI Red Book carries systemic payment-system and CSD statistics for all CPMI members."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "ECB dataflow id",
+      "note": "Subset of the ECB Data Portal."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "influences",
+      "via": "TARGET balances",
+      "note": "Policy decisions (APP, PEPP) shaped TARGET imbalances."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "euro area",
+      "note": "Central bank balance sheet context."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "CSD and CCP identifiers",
+      "note": "ESMA registers list the CSDs and CCPs counted in SST and CCP flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB TARGET Annual Report",
+      "url": "https://www.ecb.europa.eu/paym/target/html/index.en.html",
+      "why": "Narrative reports on T2/T2S/TIPS operation and incidents."
+    }
+  ]
+}

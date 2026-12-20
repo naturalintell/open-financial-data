@@ -1,0 +1,148 @@
+{
+  "id": "brazil-senado-dados-abertos",
+  "name": "Brazil Federal Senate open data: bills, nominal votes, senators and CEAPS expenses",
+  "vertical": "politics-influence",
+  "publisher": "Senado Federal do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://legis.senado.leg.br/dadosabertos/",
+  "description": "Every proposition (processo: bills, constitutional amendments, motions) registered in the Senate with type, number, ementa (summary) and author since 1900, the nominal floor votes with each senator's vote, senators per legislature with party and state, and the CEAPS parliamentary-quota expense reimbursements per senator (supplier, document, value). Portuguese. Complements the Chamber of Deputies data to cover the whole Brazilian legislature that writes financial and tax law.",
+  "data_types": [
+    "bills",
+    "roll-call votes",
+    "member rosters",
+    "expense records"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Codigo (materia code)",
+    "codSenador / CodigoParlamentar",
+    "Sigla+Numero+Ano (e.g. PL 1/2024)",
+    "CNPJ/CPF of expense supplier (CEAPS)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1900 (bills), 1999 (nominal votes), 2008 (CEAPS)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; service is slow on large years (a 2.7 MB year takes a few seconds)",
+    "endpoints": [
+      "https://legis.senado.leg.br/dadosabertos/processo?ano=YYYY",
+      "https://legis.senado.leg.br/dadosabertos/votacao?dataInicio=YYYY-01-01&dataFim=YYYY-12-31",
+      "https://legis.senado.leg.br/dadosabertos/senador/lista/legislatura/N.json",
+      "https://adm.senado.gov.br/adm-dadosabertos/api/v1/senadores/despesas_ceaps/YYYY"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON, about 250 requests for the full run (yearly files up to 12 MB). Send Accept: application/json (default is XML). The older /materia/pesquisa and /plenario/lista/votacao routes are flagged deprecated and the vote route silently truncates windows over about 30 days, so the fetcher uses the successor /processo and /votacao routes. Large responses are occasionally cut short; the fetcher retries."
+  },
+  "license": {
+    "name": "Brazilian open-data policy (no explicit licence text found on the portal)",
+    "url": "https://legis.senado.leg.br/dadosabertos/",
+    "redistribution": "unknown",
+    "notes": "Public legislative data published under Brazil's Access to Information Law and open-data decree; the API pages carry no licence statement. Treat as attribution-required until confirmed."
+  },
+  "size": {
+    "records_estimate": 2800000,
+    "bytes_estimate": 430000000,
+    "tokens_estimate": 133000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured with the current routes: /processo 1950 = 0.37 MB, 1980 = 0.79 MB, 2010 = 2.4 MB, 2024 = 4.1 MB (about 140 MB over 1900-2026 by interpolation); /votacao yearly 1999 = 2.2 MB, 2005 = 3.0 MB, 2015 = 3.6 MB, 2020 = 3.8 MB (about 90 MB for 1999-2026, per-senator votes included); legislature 56 = 264 KB (about 14 MB for 57); CEAPS 2016 = 12.4 MB, 2020 = 6.2 MB, 2024 = 9.1 MB (about 185 MB for 2008-2026). Total about 430 MB / 3.23 bytes per token (./ofd test) = 133M tokens. Roughly 40% is tabular CEAPS rows and per-senator vote rows, hence mixed.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Senado Federal Dados Abertos (official docs and Swagger)",
+      "url": "https://legis.senado.leg.br/dadosabertos/docs/",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "Endpoint paths."
+    },
+    {
+      "name": "senadores / senado (R and Python wrappers on GitHub)",
+      "url": "https://github.com/search?q=dadosabertos.senado&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Thin wrappers over the same REST routes."
+    }
+  ],
+  "prior_art_searched": "Official API docs, GitHub search for Senate open-data clients.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit is ignored beyond choosing sample mode: sample writes one file per family (processo 2000, votacao 2013, legislature 56, CEAPS 2012; 18 MB). Full run writes about 127 processo-year files, 28 vote-year files, 57 legislature files and 19 CEAPS years; resumable (existing files skipped, current year always refreshed). Per-bill detail (/processo/{id}), texts and tramitacao are further calls left to a later pass."
+  },
+  "edges": [
+    {
+      "to": "brazil-camara-dados-abertos",
+      "type": "complements",
+      "via": "bill identifier (Sigla Numero/Ano) and subject",
+      "note": "Bills pass through both houses; the Chamber holds the other half of each tramitacao."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "influences",
+      "via": "bill subject (securities, corporate, tax law)",
+      "note": "Securities and corporate-law bills voted here change what listed companies must file with CVM."
+    },
+    {
+      "to": "brazil-tse-campaign-finance",
+      "type": "complements",
+      "via": "senator name, party and state (no shared id)",
+      "note": "Campaign donors of the senators whose votes are recorded here."
+    },
+    {
+      "to": "brazil-tse-candidates-assets-donations",
+      "type": "complements",
+      "via": "senator name, party and UF",
+      "note": "Candidate registrations, declared assets and 2018+ campaign receipts for the same people."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "legislator and bill",
+      "note": "US counterpart: lobbying disclosures tied to Senate bills."
+    },
+    {
+      "to": "canada-legisinfo-bills",
+      "type": "complements",
+      "via": "bill and vote",
+      "note": "Canadian counterpart in the same legislative-process layer."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ of CEAPS expense supplier",
+      "note": "Identifies who the Senate reimburses; links expenses to company registry records."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Senado bill detail and tramitacao (/dadosabertos/materia/{codigo}, /movimentacoes, /textos)",
+      "url": "https://legis.senado.leg.br/dadosabertos/docs/",
+      "why": "Full legislative history and texts per bill; one request per bill (hundreds of thousands)."
+    },
+    {
+      "name": "Senado committees and attendance (/comissao)",
+      "url": "https://legis.senado.leg.br/dadosabertos/docs/",
+      "why": "Committee votes on finance and tax bills."
+    },
+    {
+      "name": "Senado auxilio-moradia and payroll (adm.senado.gov.br adm-dadosabertos)",
+      "url": "https://adm.senado.gov.br/adm-dadosabertos/swagger-ui/index.html",
+      "why": "Public-spending angle on the legislature; contracts and payroll by year."
+    }
+  ]
+}

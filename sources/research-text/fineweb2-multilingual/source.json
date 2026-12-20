@@ -1,0 +1,129 @@
+{
+  "id": "fineweb2-multilingual",
+  "name": "FineWeb-2 (HF): cleaned multilingual Common Crawl text, finance share",
+  "vertical": "research-text",
+  "publisher": "Hugging Face (HuggingFaceFW)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+  "description": "Deduplicated, language-identified web text from Common Crawl in more than 1,000 language-script configs (deu_Latn, fra_Latn, jpn_Jpan, cmn_Hani, ...), as Parquet with URL, date and language scores. The finance share is the non-English market commentary, central-bank and ministry pages, and local business press that English-only sources miss.",
+  "data_types": [
+    "web page text"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl id",
+    "language-script code"
+  ],
+  "update_frequency": "irregular",
+  "coverage": {
+    "start": "2013",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless; same Hugging Face limits as FineWeb.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2/tree/main/data/{config}",
+      "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/main/data/{config}/train/{shard}.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=HuggingFaceFW/fineweb-2&config={config}&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open keyless parquet, but the full collection is tens of TB (needs pyarrow to read, and a finance filter pass while streaming): Open Parquet per language; the German config alone is 772 GB of parquet and 496M rows (datasets-server), so the volume, not the access, is the cost."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "redistribution": "conditional",
+    "notes": "Attribution; underlying pages remain third-party copyright."
+  },
+  "size": {
+    "records_estimate": 20000000,
+    "bytes_estimate": 200000000000,
+    "tokens_estimate": 90000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "common-crawl-main-wet"
+    ],
+    "method": "Finance share only. Total: datasets-server /size for HuggingFaceFW/fineweb-2 sums to 5.02B rows and 25.8 TB of UTF-8 text over 1,320 configs (rus_Cyrl 6.3 TB, cmn_Hani 2.6, jpn_Jpan 1.7, deu_Latn 1.6, spa_Latn 1.5, fra_Latn 1.3); at about 4 bytes per token (Latin scripts about 4.2, Cyrillic and CJK lower) that is about 6T tokens, not the 5T first assumed. Share: audit measurement with a language-specific term list of the same shape as the English classifier (at least 2 strong terms, at least 12 finance terms per 1,000 words) on 600 random documents each of deu_Latn, fra_Latn and spa_Latn: 1.5, 1.1 and 3.9 percent of words (0.8, 1.0 and 1.7 percent of documents). Russian, Chinese and Japanese (about 45 percent of the text) were not measured. Taking 1.5 percent overall (below the measured 2.2 percent mean, to allow for false positives and unmeasured scripts) x 6T = 9e10. bytes_per_token 3.71 measured by ./ofd test on 300 rows over three languages. Unique 0.1 because the text is also reachable raw through common-crawl-main-wet. Replaces the earlier unmeasured 1 percent x 5T = 5e10.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "HuggingFace datatrove",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline code; not needed to download."
+    },
+    {
+      "name": "HF datasets-server API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Rows and size endpoints for sampling."
+    }
+  ],
+  "prior_art_searched": "HuggingFace dataset card and GitHub huggingface/datatrove.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows in total across the first three configs (deu_Latn, fra_Latn, spa_Latn), 100 rows per request. Full run downloads every parquet shard of CONFIGS (8 languages by default, extend as needed); needs pyarrow. Finance filtering in other languages needs per-language term lists or a multilingual classifier (see hf-multilingual-financial-sets for labelled data)."
+  },
+  "edges": [
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "English counterpart from the same pipeline."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "via": "URL, crawl id",
+      "note": "Built from the same snapshots."
+    },
+    {
+      "to": "hf-multilingual-financial-sets",
+      "type": "complements",
+      "note": "Labelled multilingual finance sentiment sets for training a language-specific finance filter."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "EU issuer annual reports in local languages; web commentary around them."
+    },
+    {
+      "to": "wikipedia-multilingual-dumps",
+      "type": "complements",
+      "note": "Encyclopedic text in the same languages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FineWeb-2 HQ",
+      "url": "https://huggingface.co/datasets/epfml/FineWeb2-HQ",
+      "why": "Quality-filtered multilingual subset."
+    },
+    {
+      "name": "CulturaX",
+      "url": "https://huggingface.co/datasets/uonlp/CulturaX",
+      "why": "6.3T-token mC4+OSCAR multilingual; derived and overlapping."
+    },
+    {
+      "name": "HPLT v2",
+      "url": "https://hplt-project.org/datasets/v2.0",
+      "why": "Open multilingual web text from Internet Archive and Common Crawl, CC0 licence for the compilation."
+    }
+  ]
+}

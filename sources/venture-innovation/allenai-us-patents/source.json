@@ -1,0 +1,146 @@
+{
+  "id": "allenai-us-patents",
+  "name": "Ai2 US Patents (cleaned grants and applications text, Parquet)",
+  "vertical": "venture-innovation",
+  "publisher": "Allen Institute for AI (Ai2), from USPTO data via PatentsView",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/allenai/us-patents",
+  "description": "About 7.9 million US patent grants and published applications from 1976 to September 2025, one row per document with filing date, patent type and the concatenated title, abstract and specification, deduplicated and filtered for language-model pretraining. It is the easiest route to the bulk of US patent prose, which describes what companies are building, and it stands in for the gated USPTO bulk XML for text purposes (claims, citations and assignees are not included).",
+  "data_types": [
+    "patent text",
+    "specifications",
+    "abstracts"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "filing date",
+    "patent type"
+  ],
+  "update_frequency": "static snapshot (train to 2025-01-13, valid to 2025-09-19)",
+  "coverage": {
+    "start": "1976",
+    "end": "2025-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/allenai/us-patents/tree/main?recursive=true",
+      "https://huggingface.co/datasets/allenai/us-patents/resolve/main/train/part_NNNN.parquet",
+      "https://datasets-server.huggingface.co/size?dataset=allenai/us-patents"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "114 static Parquet files on a public CDN, keyless; the work is 124 GB of bandwidth and disk, not requests. Parquet needs pyarrow or DuckDB at parse time. Documents are already deduplicated and filtered (legal boilerplate, non-English, design patents removed), so it is not a faithful archive: claims, citations, assignees and design patents are absent."
+  },
+  "license": {
+    "name": "ODC-By 1.0",
+    "url": "https://huggingface.co/datasets/allenai/us-patents",
+    "redistribution": "conditional",
+    "notes": "Attribution required (Ai2, and PatentsView per the dataset card); the card asks for research and educational use in line with Ai2's Responsible Use Guidelines. The underlying USPTO text is a US government work."
+  },
+  "size": {
+    "records_estimate": 7899341,
+    "bytes_estimate": 326000000000,
+    "tokens_estimate": 76000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "uspto-patent-grants-fulltext",
+      "uspto-patent-applications-fulltext",
+      "harvard-hupd-patent-applications"
+    ],
+    "method": "datasets-server /size reports 7,899,341 rows and 326 GB in-memory (about the raw text size) for 124 GB of Parquet; divided by 4.28 bytes/token (measured by ./ofd test on HUPD patent text in this repo, same genre) = 76B tokens. Not measured on this dataset itself because Parquet cannot be read with the standard library. Audit 2026-12: Audit: 7.9M documents against about 8.5M US utility grants 1976-2025 (patent numbers 3.93M to about 12.4M) means this holds close to every grant and few unissued applications; 326 GB Arrow memory is about the UTF-8 text plus 8-byte keys and offsets, so no markup to remove. Kept at 76B and as the single counted holder of US patent text. Patents are mostly not financial: counted in full because patents are in scope; the finance share is not measured.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "allenai/us-patents (Hugging Face)",
+      "url": "https://huggingface.co/datasets/allenai/us-patents",
+      "license": "ODC-By",
+      "used": "yes",
+      "notes": "Maintained Parquet release; file layout read from the HF tree API."
+    },
+    {
+      "name": "labofsahil/patents-publications-dataset (Hugging Face)",
+      "url": "https://huggingface.co/datasets/labofsahil/patents-publications-dataset",
+      "license": "none stated",
+      "used": "no",
+      "notes": "About 1 TB of worldwide patent publication Parquet with no dataset card or licence; left as a lead."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for uspto/patent, USPTO ODP docs (bulkdata.uspto.gov no longer resolves), GitHub.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "No limit: 112 train + 2 valid Parquet files (about 124 GB), resumable by file. sample_limit = MB of the truncated head of the smallest file, because each file is at least 460 MB. Row stats are on datasets-server /size."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "derived_from",
+      "via": "patent text",
+      "note": "Cleaned subset of grant text; the gated XML adds claims, citations and assignees."
+    },
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "derived_from",
+      "via": "application text",
+      "note": "Applications are included, deduplicated against their grants."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "complements",
+      "note": "HUPD adds claims and structure for 2004-2018 applications; this adds grants 1976-2025."
+    },
+    {
+      "to": "patentsview",
+      "type": "complements",
+      "via": "filing date / patent type",
+      "note": "Source of the grant metadata; no patent number is kept here, so join by text or date only."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "note": "Patent text of the kind SBIR-funded firms file."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "complements",
+      "note": "Who owns patents of this kind."
+    },
+    {
+      "to": "epo-publication-server",
+      "type": "complements",
+      "note": "European counterpart patent text."
+    },
+    {
+      "to": "cipo-canada-patents",
+      "type": "complements",
+      "via": "priority / family",
+      "note": "Canadian family members of many US patents repeat the same English specification."
+    },
+    {
+      "to": "google-patents-public-data",
+      "type": "complements",
+      "via": "patent text",
+      "note": "Google Patents holds the same US full text plus worldwide records."
+    }
+  ],
+  "leads": [
+    {
+      "name": "labofsahil/patents-publications-dataset",
+      "url": "https://huggingface.co/datasets/labofsahil/patents-publications-dataset",
+      "why": "About 1 TB Parquet of worldwide patent publications (looks like a Google Patents export); no card, so check provenance and licence."
+    }
+  ]
+}

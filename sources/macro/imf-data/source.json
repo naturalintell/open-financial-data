@@ -1,0 +1,194 @@
+{
+  "id": "imf-data",
+  "name": "IMF Data (SDMX 2.1 API: IFS successors, BOP, IIP, IMTS/DOTS, GFS, CPI, COFER, FSI, WEO and regional outlooks)",
+  "vertical": "macro",
+  "publisher": "International Monetary Fund",
+  "jurisdiction": "Global",
+  "homepage": "https://data.imf.org",
+  "description": "The IMF's public SDMX 2.1 service (api.imf.org) exposes about 106 current datasets plus dated monthly vintages: balance of payments, international investment position, bilateral trade (IMTS, the successor of DOTS), government finance statistics, consumer and producer prices, monetary and financial soundness indicators, exchange rates, reserve currency composition (COFER), commodity prices, national accounts and the World Economic Outlook. One record is one observation of one series keyed by country, indicator and frequency. It is the core cross-country macro source for sovereign, FX and balance-of-payments work.",
+  "data_types": [
+    "time series",
+    "macroeconomic statistics",
+    "balance of payments",
+    "government finance",
+    "prices"
+  ],
+  "formats": [
+    "xml",
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "ISO 3166 alpha-3 country code",
+    "IMF dataflow id",
+    "IMF indicator code",
+    "SDMX series key"
+  ],
+  "update_frequency": "daily to quarterly depending on dataflow (monthly vintages kept for IFS-successor flows)",
+  "coverage": {
+    "start": "1948 (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. api.imf.org enforces fair-use throttling; the shared client spaces calls at 0.2 s and retries 429/5xx. Large flows (IMTS 5.3 GB) take minutes to stream.",
+    "endpoints": [
+      "https://api.imf.org/external/sdmx/2.1/dataflow/all/all/latest",
+      "https://api.imf.org/external/sdmx/2.1/data/{agency},{flow}/all",
+      "https://api.imf.org/external/sdmx/2.1/data/{agency},{flow}/{key}?startPeriod=&lastNObservations="
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX; one request per dataflow returns the whole flow. Difficulty 2 rather than 1 because the old dataservices.imf.org JSON service is gone (host no longer resolves) so older client code fails, large flows are multi-GB single responses (measured IMTS 5.3 GB, GFS_BS 2.3 GB, BOP 1.9 GB) and XML parsing is needed downstream."
+  },
+  "license": {
+    "name": "IMF terms of use (free for non-commercial and attributed use; commercial reuse needs permission)",
+    "url": "https://www.imf.org/en/about/copyright-and-terms",
+    "redistribution": "conditional",
+    "notes": "IMF terms: general content may only be downloaded for personal non-commercial use, but published statistical data have special terms permitting copying, derivatives and distribution with attribution (resellers must say the data are free from the IMF); commercial reuse of IMF data needs permission (copyright@imf.org). The page returns 403 to scripts, so verified via search summaries: re-check in a browser before redistributing at scale. The API rows carry a LICENSE field."
+  },
+  "size": {
+    "records_estimate": 150000000,
+    "bytes_estimate": 16000000000,
+    "tokens_estimate": 4650000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "un-comtrade",
+      "dbnomics"
+    ],
+    "method": "Measured full-flow download sizes (XML): IMTS 5.33 GB, GFS_BS 2.30 GB, BOP 1.91 GB, IIP 0.50 GB, QNEA 0.08 GB, CPI 0.042 GB, WEO 0.003 GB; the other ~99 non-vintage flows assumed 60 MB each on average = about 6 GB, total about 16 GB. Divided by 3.44 bytes/token measured on the sample XML (./ofd test sample covers 4 flows with lastNObservations=1). Dated *_VINTAGE snapshots (128 flows) are excluded. IMTS partly overlaps UN Comtrade. Re-check: IMTS (5.3 GB of 16 GB) is the IMF trade-by-partner dataset, largely the same flows as UN Comtrade, so unique_fraction lowered from 0.9 to 0.7.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IMF SDMX API (official)",
+      "url": "https://data.imf.org/",
+      "license": "IMF terms",
+      "used": "yes",
+      "notes": "Endpoints and dataflow discovery taken from the official page; verified live."
+    },
+    {
+      "name": "sdmx1 (khaeru/sdmx)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with IMF source definitions; not used because the stdlib-only contract forbids it."
+    },
+    {
+      "name": "pandaSDMX",
+      "url": "https://github.com/dr-leo/pandaSDMX",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Older Python SDMX client, unmaintained since 2023; IMF endpoints it targets (dataservices.imf.org) are retired."
+    }
+  ],
+  "prior_art_searched": "IMF API resource page, GitHub (khaeru/sdmx, dr-leo/pandaSDMX), DBnomics IMF provider",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts dataflows; sample uses lastNObservations=1. Full run: about 106 data files, roughly 16 GB, resumable (existing files skipped). Set INCLUDE_VINTAGES=1 to also pull the 128 dated *_VINTAGE snapshots (large duplication). The stream is slow for the biggest flows (IMTS took 6 min); run unattended."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "note": "Same country-year macro indicators from the other Bretton Woods institution.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD members' national accounts and prices overlap with IMF series.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "BIS cross-border banking and debt data against IMF BOP/IIP.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the IMF provider in its uniform model.",
+      "via": "series code"
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "note": "IMTS bilateral trade vs Comtrade customs data.",
+      "via": "ISO3 country code, reporter/partner"
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "note": "US cross-border portfolio positions underlie US IIP and COFER.",
+      "via": "country"
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "FRED republishes IMF IFS series.",
+      "via": "series"
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "reports_on",
+      "note": "IMF working papers analyse these datasets.",
+      "via": "country"
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "note": "External debt from the IMF side (BOP/IIP) vs WB IDS.",
+      "via": "country"
+    },
+    {
+      "to": "imf-primary-commodity-prices",
+      "type": "part_of",
+      "via": "flow PCPS",
+      "note": "PCPS dataflow is the commodity price series"
+    },
+    {
+      "to": "imf-financial-access-survey",
+      "type": "part_of",
+      "via": "flow FAS",
+      "note": "Financial Access Survey flow"
+    }
+  ],
+  "leads": [
+    {
+      "name": "IMF Data Mapper API (WEO/GDD/fiscal monitor indicators)",
+      "url": "https://www.imf.org/external/datamapper/api/v1/indicators",
+      "why": "Keyless JSON of WEO and Fiscal Monitor indicators with forecasts; small, easy."
+    },
+    {
+      "name": "IMF eLibrary full text (books, country reports, article IVs)",
+      "url": "https://www.elibrary.imf.org",
+      "why": "Country reports and Article IV consultations are the largest IMF text corpus; partly paywalled, see imf-elibrary-working-papers."
+    },
+    {
+      "name": "IMF Primary Commodity Prices (PCPS) Excel and API",
+      "url": "https://www.imf.org/en/Research/commodity-prices",
+      "why": "Monthly commodity price series back to 1980, also in the SDMX flow IMF.RES:PCPS."
+    },
+    {
+      "name": "IMF Public Sector Balance Sheet / Global Debt Database",
+      "url": "https://www.imf.org/en/Topics/Global-Debt-Database",
+      "why": "Historical debt of governments and private sector for 190 countries, joins to WEO."
+    },
+    {
+      "name": "IMF Article IV and program documents (country reports PDF)",
+      "url": "https://www.imf.org/en/Publications/CR",
+      "why": "Large text set with ISO country and date metadata."
+    }
+  ]
+}

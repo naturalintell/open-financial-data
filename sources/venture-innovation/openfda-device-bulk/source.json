@@ -1,0 +1,135 @@
+{
+  "id": "openfda-device-bulk",
+  "name": "openFDA medical device bulk datasets (510(k), PMA, classification, recalls, registrations)",
+  "vertical": "venture-innovation",
+  "publisher": "US Food and Drug Administration (openFDA)",
+  "jurisdiction": "US",
+  "homepage": "https://open.fda.gov/data/downloads/",
+  "description": "JSON exports of device regulation: 177,000 510(k) premarket notifications, 57,600 PMA approvals and supplements, 7,100 product classifications, 60,000 recall records, 40,700 device enforcement reports and 340,000 establishment registrations/listings. They show which medtech firms get clearance for what, and when products are recalled.",
+  "data_types": [
+    "device clearances",
+    "device approvals",
+    "recalls",
+    "registration listings"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "510(k) number (K number)",
+    "PMA number",
+    "product code",
+    "FEI / registration number",
+    "applicant name"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1976",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "download.open.fda.gov returns HTTP 429 after bursts; shared backoff applies.",
+    "endpoints": [
+      "https://api.fda.gov/download.json",
+      "https://download.open.fda.gov/device/{dataset}/device-{dataset}-NNNN-of-MMMM.json.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless zip files listed by one index JSON. Largest zip about 290 MB."
+  },
+  "license": {
+    "name": "CC0 1.0 (openFDA)",
+    "url": "https://open.fda.gov/license/",
+    "redistribution": "yes",
+    "notes": "openFDA data is CC0; the disclaimer says it is unvalidated."
+  },
+  "size": {
+    "records_estimate": 683000,
+    "bytes_estimate": 4540000000,
+    "tokens_estimate": 810000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directories read by Range: 510k 1,629 MB, recall 1,510 MB, registrationlisting 788 MB, enforcement 431 MB, pma 156 MB, classification 20 MB = 4.54 GB; 3.37 bytes/token measured by ./ofd test on 480 KB heads gives 1.35B tokens raw. Each record embeds a repeated harmonised 'openfda' block (assumed ~40% of tokens, estimated from the sample, not measured), so only the distinct 60% = 0.81B is counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "openFDA download page and download.json index",
+      "url": "https://open.fda.gov/data/downloads/",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Same index file."
+    }
+  ],
+  "prior_art_searched": "openFDA docs and GitHub clients.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit N reads the first N*8 KB of the first partition of each of 6 datasets by HTTP Range. Full run downloads about 0.72 GB of zips (index: 510k 238 MB, recall 278, enforcement 92, registrationlisting 83, pma 21, classification 3); resumable. The device UDI (1.9 GB zipped) and adverse-event (19 GB) datasets are deliberately left out."
+  },
+  "edges": [
+    {
+      "to": "openfda-drug-bulk",
+      "type": "complements",
+      "via": "manufacturer name",
+      "note": "Companion drug datasets."
+    },
+    {
+      "to": "cms-open-payments-general",
+      "type": "joins_on",
+      "via": "manufacturer name / device",
+      "note": "Industry payments by device makers."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "510(k) clearances, PMA approvals and recalls are material events."
+    },
+    {
+      "to": "clinicaltrials-gov",
+      "type": "complements",
+      "via": "device name / sponsor",
+      "note": "Device trials registered on ClinicalTrials.gov."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "Device makers' patents."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "SBIR-funded medtech startups appear as 510(k) applicants."
+    }
+  ],
+  "leads": [
+    {
+      "name": "openFDA device UDI (GUDID)",
+      "url": "https://open.fda.gov/apis/device/udi/",
+      "why": "5.2M device identifier records (1.9 GB zipped), product-level."
+    },
+    {
+      "name": "openFDA device adverse events (MAUDE)",
+      "url": "https://open.fda.gov/apis/device/event/",
+      "why": "27M reports, 19 GB zipped; safety signal."
+    },
+    {
+      "name": "EU EUDAMED / MDR device registry",
+      "url": "https://ec.europa.eu/tools/eudamed",
+      "why": "European counterpart, public access restricted."
+    }
+  ]
+}

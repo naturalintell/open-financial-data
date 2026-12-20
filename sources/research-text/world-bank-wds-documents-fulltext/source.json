@@ -1,0 +1,130 @@
+{
+  "id": "world-bank-wds-documents-fulltext",
+  "name": "World Bank Documents & Reports (WDS): ~549k documents with full plain text",
+  "vertical": "research-text",
+  "publisher": "World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://documents.worldbank.org/",
+  "description": "One record per World Bank document (financing and loan agreements, project appraisal documents, implementation status reports, procurement plans, audited financial statements, country economic memoranda, policy research papers, IEG evaluations) with metadata and a ready-made plain-text rendition. A very large corpus of development-finance prose and legal text, 1950s to present, in many languages.",
+  "data_types": [
+    "documents",
+    "plain text",
+    "metadata"
+  ],
+  "formats": [
+    "json",
+    "txt"
+  ],
+  "identifiers": [
+    "WDS document id",
+    "report number (repnb)",
+    "project id (P-number)",
+    "country"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1950s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; the API refuses skip > 100,000 so listing is partitioned by year",
+    "endpoints": [
+      "https://search.worldbank.org/api/v2/wds?format=json&rows=1000&os=<n>&strdate=<date>&enddate=<date>",
+      "http://documents.worldbank.org/curated/en/<id>/text/<file>.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless but ~549k individual text downloads (~44 GB, days at a polite rate); listing partitioned by year because of the 100k skip cap."
+  },
+  "license": {
+    "name": "World Bank terms and conditions: non-commercial use unless otherwise stated; many publications CC BY 4.0",
+    "url": "https://www.worldbank.org/en/about/legal/terms-and-conditions",
+    "redistribution": "conditional",
+    "notes": "The World Bank terms page allows non-commercial use of site materials and bars commercial use and derivatives without written consent unless a document says otherwise. Publications from the OKR repository are often CC BY 4.0 per document; project documents are disclosed under the Access to Information policy without an open licence. Check each document rights statement and take advice before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 549185,
+    "bytes_estimate": 44000000000,
+    "tokens_estimate": 7154471544,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "world-bank-open-knowledge"
+    ],
+    "method": "API total = 549,185 documents (sum of 38 year windows, each under the 99,000 skip cap). A random sample of 200 documents weighted by year all had a txturl. Gzip sizes from HEAD (3.4-7.3x smaller than the text) gave a mean around 57 KB for 176 documents, and the 24 documents with no Content-Length (large reports of 230-360 KB) pull the mean to about 80 KB, so ~44 GB. Tokens = 44 GB / 6.15 bytes per token as measured by ./ofd test on 25 documents (plain text with ~43 percent whitespace padding). unique_fraction 0.8: working papers and flagship reports (roughly 10 percent of documents but the longest) also sit in world-bank-open-knowledge.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "World Bank Documents & Reports API",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/api",
+      "license": "public",
+      "used": "yes",
+      "notes": "Parameters rows, os, strdate, enddate, fl, srt documented there; skip cap observed."
+    }
+  ],
+  "prior_art_searched": "GitHub for World Bank documents scrapers (only unmaintained one-offs found) and the World Bank Documents & Reports API page.",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "Run with no limit: lists 38 year windows (1000 rows per request) and downloads every txturl into txt/<id>.txt, skipping files that exist (resumable, 5 MB cap per document). 549k documents all expose a text rendition; about 44 GB and 550k text requests, so budget days at the default throttle. Download failures are skipped and counted in the notes; rerun to retry them."
+  },
+  "edges": [
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "complements",
+      "via": "report number",
+      "note": "OKR holds publications also present in WDS."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "reports_on",
+      "via": "country, project id",
+      "note": "Loan agreements behind IDS series."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "reports_on",
+      "via": "country",
+      "note": "Country economic memoranda explain WDI series."
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "complements",
+      "via": "indicator id",
+      "note": "Indicator definitions cited in documents."
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "complements",
+      "via": "country",
+      "note": "IMF counterpart document corpus."
+    },
+    {
+      "to": "world-bank-projects-operations",
+      "type": "reports_on",
+      "via": "project id (P-number)",
+      "note": "Each project's documents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IMF country reports (Article IV, programme documents)",
+      "url": "https://www.imf.org/en/Publications/CR",
+      "why": "Counterpart text corpus for sovereign finance."
+    },
+    {
+      "name": "IFC and MIGA disclosure portals",
+      "url": "https://disclosures.ifc.org/",
+      "why": "Private-sector project documents outside WDS."
+    }
+  ]
+}

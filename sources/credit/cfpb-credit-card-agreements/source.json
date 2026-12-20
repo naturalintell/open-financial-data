@@ -1,0 +1,146 @@
+{
+  "id": "cfpb-credit-card-agreements",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "CFPB Credit Card Agreement Database (quarterly archives)",
+  "publisher": "Consumer Financial Protection Bureau",
+  "homepage": "https://www.consumerfinance.gov/credit-cards/agreements/",
+  "description": "Quarterly archive of the credit card agreements, pricing addenda and disclosures that card issuers must submit to the CFPB: about 5,000 PDFs per quarter from several hundred banks and credit unions, grouped by issuer. Covers 2013 to date (no 2015 Q1-Q3) and is the only large corpus of the actual contract text, fees, penalty rates and arbitration clauses that govern US card credit.",
+  "data_types": [
+    "contracts",
+    "documents"
+  ],
+  "formats": [
+    "pdf",
+    "zip"
+  ],
+  "identifiers": [
+    "issuer name (folder)",
+    "quarter"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2013-Q1",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. Each quarterly zip is 0.4-2.3 GB.",
+    "endpoints": [
+      "https://files.consumerfinance.gov/a/assets/bulk_agreements/{yyyy}_Q{n}.zip",
+      "https://www.consumerfinance.gov/credit-cards/agreements/archive/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One stable-URL zip per quarter and no key, but about 52 GB of zips (about 270,000 PDFs) that need text extraction (pdftotext works; some agreements are scans or short disclosures), and the same agreement recurs across quarters."
+  },
+  "license": {
+    "name": "Published by a US agency; underlying agreements are issuer documents",
+    "url": "https://www.consumerfinance.gov/about-us/privacy/website-privacy-policy/",
+    "redistribution": "unknown",
+    "notes": "The agreements are public contracts that issuers are required to post, but copyright of the text rests with issuers; the CFPB states no restriction on use. Treat redistribution as unconfirmed."
+  },
+  "size": {
+    "records_estimate": 200000,
+    "bytes_estimate": 56000000000,
+    "tokens_estimate": 400000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Quarterly zip sizes read by Content-Length for all 51 published quarters (2013 Q1 to 2026 Q2; no 2015 Q1-Q3): total 51.9 GB zipped, about 57 GB of PDF. Audit re-measurement: pdftotext on 25 random PDFs under 3 MB from each of 2013 Q1, 2016 Q2, 2021 Q2 and 2024 Q2 gave text of 11%, 5%, 11% and 11% of PDF bytes (mean about 9%; whitespace-collapsed characters), so 57 GB x 9% = 5.1 GB / 3.9 bytes per token = about 1.3B raw tokens. Duplication measured from the zip central directories (CRC32 + size) of 9 quarters spread over 2013-2026: only 62% of PDF bytes are unique across those 9 quarters, and the newest quarter (2026 Q2) is only 46% new against the other 8; across all 51 quarters exact-duplicate removal is therefore expected to leave about 35% of bytes, before near-duplicates that differ only by date or APR. 1.3B x about 0.3 = about 0.4B tokens deduplicated. Dedup share extrapolated from 9 of 51 quarters; sample PDFs over 3 MB (likely scans) excluded from the yield measurement.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CFPB credit card agreement archive page",
+      "url": "https://www.consumerfinance.gov/credit-cards/agreements/archive/",
+      "license": "US agency publication",
+      "used": "yes",
+      "notes": "File URL pattern taken from the archive page."
+    }
+  ],
+  "prior_art_searched": "CFPB archive page, GitHub search 'cfpb credit card agreements bulk_agreements'.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = PDFs extracted from the newest quarter's zip via Range requests (spread across issuers). Full run downloads 51 quarterly zips (about 52 GB), resumable; extract text with pdftotext afterwards. The archive page itself is behind a User-Agent filter, so quarters are enumerated by URL pattern instead."
+  },
+  "edges": [
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Complaints about the same card issuers."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "note": "Revolving credit totals and card rates that these contracts price."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Enforcement actions about card terms and fees."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "issuer name",
+      "note": "Issuers are mostly FDIC-insured banks (name matching)."
+    },
+    {
+      "to": "ncua-call-reports",
+      "type": "joins_on",
+      "via": "issuer name",
+      "note": "Credit-union issuers."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "12 CFR 1026",
+      "note": "Regulation Z (Truth in Lending) governs card terms and the submission duty."
+    },
+    {
+      "to": "cfpb-credit-card-market-data",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Card terms in the agreements vs the TCCP survey and trends"
+    },
+    {
+      "to": "cfpb-prepaid-account-agreements",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Same CFPB agreements programme for prepaid products"
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFPB Terms of Credit Card Plans (TCCP) survey",
+      "url": "https://www.consumerfinance.gov/data-research/credit-card-data/terms-credit-card-plans-survey/",
+      "why": "Semi-annual xlsx of APRs and fees at 150+ issuers; structured companion to the agreements."
+    },
+    {
+      "name": "CFPB Prepaid Account Agreements",
+      "url": "https://www.consumerfinance.gov/data-research/prepaid-accounts/",
+      "why": "Same idea for prepaid cards."
+    },
+    {
+      "name": "CFPB College Credit Card Agreements",
+      "url": "https://www.consumerfinance.gov/credit-cards/college-agreements/",
+      "why": "University marketing agreements with card issuers."
+    },
+    {
+      "name": "CFPB Consumer Credit Card Market report data",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report-figure-data_2025.xlsm",
+      "why": "Biennial market report figure data."
+    }
+  ]
+}

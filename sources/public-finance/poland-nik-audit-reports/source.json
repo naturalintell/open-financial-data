@@ -1,0 +1,197 @@
+{
+  "id": "poland-nik-audit-reports",
+  "name": "Poland NIK (Supreme Audit Office) published audit reports and post-audit findings, full text",
+  "vertical": "public-finance",
+  "publisher": "Najwyzsza Izba Kontroli (NIK), Poland",
+  "jurisdiction": "PL",
+  "homepage": "https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/",
+  "description": "One record per audit published on nik.gov.pl: the audit report PDF (Informacja o wynikach kontroli) and any attachments linked from the audit page, with registry number, publication date and thematic area. Per-unit post-audit findings (wystapienia pokontrolne) sit on separate unit pages that are not collected. Topics include budget execution, public finance, state-treasury assets, EU funds, health, local government. Polish audit prose on public money is thin in the directory.",
+  "data_types": [
+    "audit reports",
+    "public finance",
+    "metadata"
+  ],
+  "formats": [
+    "pdf",
+    "html",
+    "txt"
+  ],
+  "identifiers": [
+    "NIK registry number (e.g. P/11/049)",
+    "audit page id"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2000s",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No documented limit; sitemap.xml is absent. Fetcher uses the 0.2 s per-host throttle.",
+    "endpoints": [
+      "https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/kontrole,{id}.html",
+      "https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/pobierz,{token}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Static HTML, no login and no JavaScript, but the full collection is about 26,700 page requests plus roughly 45,000 PDFs (about 1.7 per audit, mean 1 to 10 MB each, tens of GB in total) that must be converted with the external poppler pdftotext binary (PDF parsing, rubric level 3). About 8% of PDFs are image scans with almost no text layer (e.g. audit id 7788) and would need OCR. Sample of 45 more ids: 44 existed, 1 without any PDF."
+  },
+  "license": {
+    "name": "NIK website copyright notice (use without permission, attribution requested)",
+    "url": "https://www.nik.gov.pl/zasady/prawa-autorskie.html",
+    "redistribution": "yes",
+    "notes": "Page states that use of materials published on NIK sites needs no NIK consent, except separately reserved third-party elements (photos, texts first published elsewhere); citing 'Najwyzsza Izba Kontroli (nik.gov.pl)' is requested but not a condition. robots.txt of nik.gov.pl does not disallow /kontrole/."
+  },
+  "size": {
+    "records_estimate": 26000,
+    "bytes_estimate": 3900000000,
+    "tokens_estimate": 250000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count: ids 1..26,562 on the newest listing page; 66 of 69 (original) and 44 of 45 (re-check) random ids existed, about 26,000 audits. Text: pdftotext on all PDFs of 69 random audits gave mean 136,500 characters, the re-check sample of 44 gave 154,600; pooled about 145,000 characters x 26,000 = 3.8 G characters, about 4.1 GB UTF-8, at the measured 4.0 bytes per token = about 1.0B tokens for the whole archive. NIK audits all of government, so only the public-finance share counts: thematic areas finanse publiczne, budzet, Skarb Panstwa and gospodarka held 31% of characters in the original sample but 20% in the re-check sample (health 29%, internal affairs 12%, environment 8%, ... dominate); 0.25 is applied = about 250M. High variance: heavy-tailed document sizes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Polish DynaWord (SlayerLab / kacperwikiel)",
+      "url": "https://huggingface.co/datasets/SlayerLab/polish-dynaword",
+      "license": "see dataset card",
+      "used": "consulted",
+      "notes": "Open Polish corpus with Sejm/Senat records and Dziennik Ustaw; its source table has no NIK audit reports."
+    },
+    {
+      "name": "PLLuM Polish corpus (arXiv 2511.03823)",
+      "url": "https://arxiv.org/abs/2511.03823",
+      "license": "n/a (paper)",
+      "used": "consulted",
+      "notes": "140B-token Polish corpus including public-administration text; NIK inclusion not stated."
+    },
+    {
+      "name": "Sunlight Foundation inspectors-general scrapers",
+      "url": "https://github.com/unitedstates/inspectors-general",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Pattern of one scraper per audit body (list page, report page, PDF link); the NIK crawl follows it."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for nik.gov.pl scrapers or NIK corpora; none found. Polish pretraining corpora (Bielik, PLLuM, DynaWord) checked for NIK in their data sections.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts audit pages spread evenly over the id range. Full run is about 26,700 page requests and about 45,000 PDF downloads (tens of GB); PDFs are converted with pdftotext (external, poppler) and deleted. Resumable via pages/<id>.json. If pdftotext is missing the PDFs are kept. MAX_ID (26,700) is hard-coded: raise it when the newest listing id grows. The finance share is selected afterwards from the 'topic' field in pages/<id>.json."
+  },
+  "edges": [
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "topic (audit of public spending)",
+      "note": "Another supreme audit institution's findings."
+    },
+    {
+      "to": "uk-nao-reports",
+      "type": "complements",
+      "via": "topic (value-for-money audit)",
+      "note": "UK equivalent."
+    },
+    {
+      "to": "poland-sejm-eli-legal-acts",
+      "type": "reports_on",
+      "via": "legal act (Dz.U. citation)",
+      "note": "Audits assess compliance with the Polish budget and public-finance acts."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "joins_on",
+      "via": "KRS number",
+      "note": "Audited companies and state entities carry KRS numbers."
+    },
+    {
+      "to": "nbp-poland-api",
+      "type": "complements",
+      "via": "country",
+      "note": "Polish central-bank data for the same economy."
+    },
+    {
+      "to": "poland-gpw-espi-ebi-reports",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "State-treasury shareholdings audited by NIK appear as listed issuers."
+    },
+    {
+      "to": "poland-saos-court-judgments",
+      "type": "complements",
+      "via": "case topic",
+      "note": "Court rulings on the entities audited."
+    },
+    {
+      "to": "france-cour-des-comptes-and-crc-reports",
+      "type": "complements",
+      "via": "topic (public audit)",
+      "note": "French supreme audit institution's reports."
+    },
+    {
+      "to": "uk-audit-scotland-reports",
+      "type": "complements",
+      "via": "topic (public audit)",
+      "note": "Another national audit body's reports on public money."
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "via": "topic (audit of federal spending)",
+      "note": "US supreme audit institution."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Czech NKU audit conclusions (kontrolni zavery)",
+      "url": "https://www.nku.cz",
+      "why": "Czech supreme audit office; publishes audit conclusions on nku.cz (sitemap.xml available), not built."
+    },
+    {
+      "name": "Portugal Tribunal de Contas reports",
+      "url": "https://www.tcontas.pt",
+      "why": "Portuguese court of audit; thousands of PDF audit reports; listing structure not mapped."
+    },
+    {
+      "name": "Israel State Comptroller reports",
+      "url": "https://www.mevaker.gov.il",
+      "why": "Hebrew annual audit reports; site reachable, structure not mapped."
+    },
+    {
+      "name": "Mexico ASF audit reports (asf.gob.mx)",
+      "url": "https://www.asf.gob.mx",
+      "why": "Thousands of federal audit report PDFs per Cuenta Publica; unreachable (connection timeout) from the build machine."
+    },
+    {
+      "name": "Turkey Sayistay audit reports",
+      "url": "https://www.sayistay.gov.tr",
+      "why": "Thousands of annual audit reports per public body; listing URLs not found."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Audit pages are enumerated by id and their linked report PDFs are converted to text.",
+    "inputs": [
+      "kontrole,<id>.html pages",
+      "pobierz,...pdf attachments"
+    ],
+    "steps": [
+      "./ofd fetch poland-nik-audit-reports  # pages/<id>.json + text/<id>_<k>.txt",
+      "pdftotext -q -enc UTF-8 file.pdf file.txt  # poppler, external binary, run inside fetch.py when present",
+      "filter pages/<id>.json topic in {finanse publiczne, budżet, gospodarka, Skarb Państwa} for the finance share; text files under 2,000 characters are image scans that need OCR"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, external, optional)"
+    ],
+    "compute": "about 57,000 requests, roughly 6-8 hours at the polite throttle."
+  }
+}

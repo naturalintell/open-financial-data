@@ -1,0 +1,149 @@
+{
+  "id": "zenodo-econ-finance-records",
+  "name": "Zenodo records tagged economics, finance, accounting, business and law (papers, reports, theses, datasets of papers)",
+  "vertical": "research-text",
+  "publisher": "CERN / OpenAIRE (Zenodo)",
+  "jurisdiction": "Global",
+  "homepage": "https://zenodo.org",
+  "description": "Zenodo holds several million records. A subject-keyword selection of publication-type records (economics, finance, accounting, banking, econometrics, business administration, plus specific law phrases such as financial, company, tax and banking law, corporate governance) gives about 45,000 papers, reports, theses and preprints with PDFs, DOIs and licences. Includes grey literature that no other aggregator holds; quality is uneven (open deposit, no peer review).",
+  "data_types": [
+    "papers",
+    "reports",
+    "theses",
+    "metadata"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "Zenodo id",
+    "DOI",
+    "concept DOI",
+    "ORCID",
+    "ROR",
+    "grant id"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "60 requests/minute and 25 records per page anonymous; search results capped at 10,000 per query (so the fetcher partitions by year).",
+    "endpoints": [
+      "https://zenodo.org/api/records?q=...&type=publication&size=25&page=n",
+      "https://zenodo.org/api/records/{id}/files/{name}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless API but slow (25 per page), 10k cap needs year partitioning, and the text is PDF."
+  },
+  "license": {
+    "name": "Per record (CC BY 4.0 most common; others incl. restricted-access records)",
+    "url": "https://about.zenodo.org/terms/",
+    "redistribution": "conditional",
+    "notes": "Only open-access records have downloadable files; check metadata.license per record (49 of 50 sampled were CC BY 4.0)."
+  },
+  "size": {
+    "records_estimate": 45351,
+    "bytes_estimate": 2500000000,
+    "tokens_estimate": 300000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "openalex",
+      "crossref-works",
+      "core-open-access",
+      "ssrn"
+    ],
+    "method": "Live API total for the fetcher's exact query (type=publication, subject keywords): 45,351 records (a looser 'law OR legal' query gave 88,811 but matched physics 'laws' and was dropped). 48 of 50 sampled recent records have a PDF (mean 560 KB); older years assumed lower, so ~60% with PDF at an assumed ~10k tokens (PDF text not measurable by the harness) plus ~400 tokens of description: 45k x (0.6 x 10k + 0.4k) = ~0.29 B. Content is open deposits of mixed quality.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "zenodo_get",
+      "url": "https://github.com/dvolgyes/zenodo_get",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL: logic referenced only (files links in the record JSON)."
+    },
+    {
+      "name": "Zenodo REST API docs",
+      "url": "https://developers.zenodo.org",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Query, paging and file links."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit meaning: records; 50 = two pages of 25 from the newest date partition, plus 3 PDFs. Search is capped at 10,000 hits per query, so the fetcher splits date ranges by halving (2025 and 2026 each exceed the cap) and writes one records/<start>_<end>.jsonl per range, skipping finished ranges on rerun. ~1,900 search pages (about 40 min at the anonymous 60 req/min limit), then PDFs at 1 per 1.1 s, skipping files already present."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Zenodo DOIs are indexed in OpenAlex."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "DataCite DOIs; Crossref where publisher DOI is reused."
+    },
+    {
+      "to": "ssrn",
+      "type": "complements",
+      "via": "DOI / title",
+      "note": "Alternative preprint server in the same subjects."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Preprints deposited in both."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI",
+      "note": "CORE harvests Zenodo."
+    },
+    {
+      "to": "harvard-dataverse-econ-replication",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Replication data lives in both Zenodo and Dataverse."
+    },
+    {
+      "to": "datacite-econ-metadata",
+      "type": "complements",
+      "via": "DOI (10.5281)",
+      "note": "DataCite also registers Zenodo DOIs; its subject-filtered metadata overlaps part of this source, which adds full-text PDFs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Zenodo OAI-PMH (oai2d)",
+      "url": "https://zenodo.org/oai2d",
+      "why": "Alternative harvesting with set specs per community"
+    },
+    {
+      "name": "Zenodo data dump on Zenodo",
+      "url": "https://zenodo.org/records/",
+      "why": "Check for periodic metadata dumps"
+    }
+  ]
+}

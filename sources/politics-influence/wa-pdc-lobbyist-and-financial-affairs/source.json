@@ -1,0 +1,150 @@
+{
+  "id": "wa-pdc-lobbyist-and-financial-affairs",
+  "name": "Washington Public Disclosure Commission: lobbyist reports, lobbyist compensation and officials' financial affairs disclosures",
+  "vertical": "politics-influence",
+  "publisher": "Washington State Public Disclosure Commission (via data.wa.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://www.pdc.wa.gov/",
+  "description": "Three open-data tables from the Washington state ethics and campaign disclosure regulator: about 207,000 lobbyist reporting records (contracts between lobbyist firms and clients, with the agents named), 343,000 lobbyist compensation and expense reports by funding source (compensation, entertainment, contributions, advertising, direct and indirect expenses) and 136,000 F-1 financial affairs statements of elected officials and candidates (income, holdings, debts and business interests, as embedded JSON). One of the few state systems where lobbying spend and officials' personal finances are both open data.",
+  "data_types": [
+    "lobbying filings",
+    "lobbyist compensation",
+    "official financial disclosures",
+    "people"
+  ],
+  "formats": [
+    "json",
+    "csv (via SODA)"
+  ],
+  "identifiers": [
+    "PDC filer id",
+    "lobbyist firm id",
+    "client id",
+    "entity id",
+    "person id",
+    "report number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2005 (lobbyist) / 2010s (financial affairs)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttle.",
+    "endpoints": [
+      "https://data.wa.gov/resource/nuwx-ay5h.json (lobbyist reporting history)",
+      "https://data.wa.gov/resource/9nnw-c693.json (lobbyist compensation and expenses by source)",
+      "https://data.wa.gov/resource/ehbc-shxw.json (financial affairs disclosures)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging; 686,000 rows in total (about 14 requests at 50,000 rows)."
+  },
+  "license": {
+    "name": "Washington state open data (public records; commercial-use limits on lists of individuals)",
+    "url": "https://data.wa.gov/",
+    "redistribution": "conditional",
+    "notes": "Washington's public records act restricts use of lists of individuals for commercial purposes (RCW 42.56.070(9)). No separate licence is stated on the portal."
+  },
+  "size": {
+    "records_estimate": 686499,
+    "bytes_estimate": 1970000000,
+    "tokens_estimate": 730000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "select count(*): reporting history 207,237 x 7,444 B + compensation 343,293 x 974 B + financial affairs 135,969 x 739 B (200-row samples, the first holds embedded report JSON) = ~1.97 GB; measured 2.7 bytes/token => ~730M tokens. Contributions and expenditures (kv7h-kjye, tijg-9zyp) belong to wa-pdc-campaign-contributions.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "afeld/sodapy",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Socrata client; the fetcher uses the plain SODA endpoints."
+    },
+    {
+      "name": "PDC open data catalogue",
+      "url": "https://www.pdc.wa.gov/political-disclosure-reporting-data/open-data",
+      "license": "WA PDC",
+      "used": "yes",
+      "notes": "Dataset ids and descriptions."
+    }
+  ],
+  "prior_art_searched": "PDC open data page, Socrata catalogue, GitHub",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset (3 datasets). Full run: 50,000 rows per page, resumable per dataset (.done markers). The financial affairs and lobbyist history rows embed a JSON string (json / report_data) that is the real payload; parse it in the cleaning stage."
+  },
+  "edges": [
+    {
+      "to": "wa-pdc-campaign-contributions",
+      "type": "joins_on",
+      "via": "filer id / contributor name",
+      "note": "Washington contributions and expenditures from the same regulator; lobbyist contributions appear there"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "client / firm name",
+      "note": "US federal lobbying disclosures"
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "complements",
+      "via": "lobbyist / client",
+      "note": "Texas lobby registrations"
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "complements",
+      "via": "lobbyist / client",
+      "note": "New York state lobbying"
+    },
+    {
+      "to": "openstates-people",
+      "type": "joins_on",
+      "via": "legislator name",
+      "note": "Washington legislators whose F-1 statements are in this table"
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "via": "filer",
+      "note": "Federal-level officials' financial disclosure"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "company name -> CIK",
+      "note": "Companies named as holdings or lobbying clients"
+    }
+  ],
+  "leads": [
+    {
+      "name": "New Jersey State Ethics Commission financial disclosure statement archive (30,877 filings, PDF links)",
+      "url": "https://data.nj.gov/resource/u7sw-fvgt.json",
+      "why": "Index of state officials' financial disclosures as PDFs on Socrata."
+    },
+    {
+      "name": "Chicago Board of Ethics lobbyist registry",
+      "url": "https://data.cityofchicago.org/resource/2ft4-4uik.json",
+      "why": "City lobbyist registry including compensation, one of the largest on Socrata."
+    },
+    {
+      "name": "Los Angeles City Ethics Commission lobbyist data",
+      "url": "https://data.lacity.org/resource/j4zm-9kqu.json",
+      "why": "Registered city lobbyists."
+    }
+  ]
+}

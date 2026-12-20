@@ -1,0 +1,159 @@
+{
+  "id": "nbp-poland-api",
+  "name": "NBP (National Bank of Poland) API: official PLN exchange-rate tables A, B, C and gold price",
+  "vertical": "central-banks",
+  "publisher": "Narodowy Bank Polski",
+  "jurisdiction": "PL",
+  "homepage": "https://api.nbp.pl/en.html",
+  "description": "The Polish central bank's public JSON API publishing the official zloty exchange-rate tables: Table A (daily mid rates, ~35 major currencies), Table B (weekly mid rates, ~115 other currencies), Table C (daily bid/ask rates for ~13 currencies) since 2002, and the NBP gold price since 2013. One record is a published table (all currencies for a day) or a gold price day. These are the legally used reference rates for Polish accounting and tax.",
+  "data_types": [
+    "exchange rates",
+    "gold prices",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ISO currency code",
+    "table number (e.g. 241/A/NBP/2026)",
+    "date"
+  ],
+  "update_frequency": "daily (Table B weekly)",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; queries limited to 93 days per call (367 for single-currency series). Fetcher uses 90-day windows.",
+    "endpoints": [
+      "https://api.nbp.pl/api/exchangerates/tables/{A|B|C}/{start}/{end}/?format=json",
+      "https://api.nbp.pl/api/cenyzlota/{start}/{end}/?format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON, deterministic date windows, about 100 requests per series for the full history."
+  },
+  "license": {
+    "name": "NBP website terms (reuse permitted with source)",
+    "url": "https://nbp.pl/en/legal-notice/",
+    "redistribution": "unknown",
+    "notes": "The NBP legal notice page returned no readable content, so terms are UNVERIFIED; attribution assumed. Confirm before redistributing."
+  },
+  "size": {
+    "records_estimate": 22000,
+    "bytes_estimate": 30000000,
+    "tokens_estimate": 10600000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "Fetched the 2 newest 90-day windows of all four series: 628 KB, 2.83 bytes/token; ~300 KB per window of A+B+C, about 101 windows since 2002 = 30 MB, 10.6M tokens. Majors such as EUR/PLN also appear in ECB reference rates, so unique_fraction 0.6.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NBP Web API documentation",
+      "url": "https://api.nbp.pl/en.html",
+      "license": "NBP terms",
+      "used": "yes",
+      "notes": "Official API docs; 93-day window limit."
+    },
+    {
+      "name": "nbp-api / pynbp community wrappers",
+      "url": "https://github.com/search?q=api.nbp.pl",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Thin wrappers; none needed."
+    }
+  ],
+  "prior_art_searched": "api.nbp.pl docs, GitHub search for api.nbp.pl clients.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of 90-day windows per series (newest first). Full run: about 100 windows x 3 tables plus ~35 gold windows, 400 requests, minutes; resumable (closed windows are skipped)."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "ISO currency, date",
+      "note": "EUR/PLN and other majors also in ECB reference rates."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "complements",
+      "via": "country=PL",
+      "note": "Polish company register; NBP rates are used to convert Polish company accounts."
+    },
+    {
+      "to": "poland-sejm-eli-legal-acts",
+      "type": "governs",
+      "via": "NBP legal basis",
+      "note": "Polish law fixes NBP's role and the exchange-rate publication."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "central bank=PL",
+      "note": "Polish policy rate sits alongside."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=PL",
+      "note": "Same country statistics."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "currency pair",
+      "note": "FRED carries a few PLN series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "provider",
+      "note": "DBnomics redistributes NBP data."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "PLN pairs, date",
+      "note": "Market FX prices to compare with fixings."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "central bank rates/FX",
+      "note": "Peer central-bank database"
+    },
+    {
+      "to": "turkey-tcmb-exchange-rates",
+      "type": "complements",
+      "via": "FX fixings, date",
+      "note": "Emerging-market central-bank FX fixings"
+    }
+  ],
+  "leads": [
+    {
+      "name": "NBP interest rates, reference rate and open-market operations",
+      "url": "https://nbp.pl/en/monetary-policy/",
+      "why": "Policy rate history and MPC minutes, HTML/PDF only."
+    },
+    {
+      "name": "NBP statistics (SDMX-like Excel releases)",
+      "url": "https://nbp.pl/en/statistic-and-financial-reporting/",
+      "why": "Monetary and balance-of-payments statistics."
+    }
+  ]
+}

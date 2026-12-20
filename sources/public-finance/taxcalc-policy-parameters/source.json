@@ -1,0 +1,170 @@
+{
+  "id": "taxcalc-policy-parameters",
+  "name": "Tax-Calculator policy parameters: US federal income and payroll tax law as year-by-year numbers (2013-2035)",
+  "vertical": "public-finance",
+  "publisher": "PSLmodels / Open Source Policy Center (Tax-Calculator project)",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/PSLmodels/Tax-Calculator",
+  "description": "A maintained, machine-readable encoding of US federal tax law: about 240 parameters (brackets, rates, standard deduction, exemptions, AMT, credits, phase-outs, payroll tax caps, capital gains thresholds), each with a value for every year 2013-2035, its indexing rule, and a description. Also reform files for the TCJA, ARPA, CARES and others, growth factors and a parameter guide. It turns the Internal Revenue Code and annual Revenue Procedure inflation adjustments into numbers a model can join to returns.",
+  "data_types": [
+    "tax law parameters",
+    "reform definitions",
+    "documentation"
+  ],
+  "formats": [
+    "json",
+    "csv",
+    "markdown"
+  ],
+  "identifiers": [
+    "parameter name (e.g. II_em, STD)",
+    "tax year",
+    "filing status (MARS)",
+    "IRC section in descriptions"
+  ],
+  "update_frequency": "several releases a year (adds new-year parameters and new legislation)",
+  "coverage": {
+    "start": "2013",
+    "end": "2035 (projected indexing)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub raw and tree API (60 unauthenticated tree calls per hour per IP); the fetcher makes one tree call.",
+    "endpoints": [
+      "https://api.github.com/repos/PSLmodels/Tax-Calculator/git/trees/master?recursive=1",
+      "https://raw.githubusercontent.com/PSLmodels/Tax-Calculator/master/taxcalc/policy_current_law.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 140 small static files from a public GitHub repo; one tree listing request."
+  },
+  "license": {
+    "name": "CC0 1.0 / public domain",
+    "url": "https://github.com/PSLmodels/Tax-Calculator/blob/master/docs/about/LICENSE.md",
+    "redistribution": "yes",
+    "notes": "The project states it is in the US public domain and waives rights worldwide under CC0 1.0."
+  },
+  "size": {
+    "records_estimate": 240,
+    "bytes_estimate": 1278270,
+    "tokens_estimate": 244000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Tree API lists 139 matching files totalling 1,278,270 bytes; ./ofd test measured 5.24 bytes per token on a 12-file sample, so 1.28 MB / 5.24 = about 244k tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PSLmodels/Tax-Calculator",
+      "url": "https://github.com/PSLmodels/Tax-Calculator",
+      "license": "CC0 / public domain",
+      "used": "yes",
+      "notes": "The dataset itself; fetcher reads its repo tree. The Python package can compute taxes from these parameters if a later stage needs it."
+    },
+    {
+      "name": "PolicyEngine US",
+      "url": "https://github.com/PolicyEngine/policyengine-us",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "Broader benefit and tax rules model; AGPL so not adapted."
+    }
+  ],
+  "prior_art_searched": "GitHub (PSLmodels, PolicyEngine, OpenFisca); IRS Rev. Procs. are the underlying source and are in irs-written-determinations.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts files, policy_current_law.json first. Full run is about 139 files, 1.3 MB, a few seconds. Each parameter in policy_current_law.json has a 'value' list of {year, value} plus title, description and indexing flags; the descriptions cite IRC sections."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "derived_from",
+      "via": "IRC section",
+      "note": "Parameters encode Title 26 dollar amounts and rates."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "derived_from",
+      "via": "annual inflation-adjustment Revenue Procedures",
+      "note": "Indexed values for each year come from the Rev. Proc. published in the Internal Revenue Bulletin."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "tax year, filing status",
+      "note": "SOI tables give realised returns; parameters give the law applied to them."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "tax year",
+      "note": "Form instructions state the same numbers (standard deduction, brackets) in prose."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "via": "public law (TCJA P.L. 115-97, ARPA, CARES)",
+      "note": "Reform files encode the changes made by these laws."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "via": "tax year, CPI growth factors",
+      "note": "Growth factors in the repo are derived from CBO projections."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "derived_from",
+      "via": "chained CPI-U",
+      "note": "Indexing of brackets and deductions uses chained CPI."
+    },
+    {
+      "to": "treasury-tax-policy-documents",
+      "type": "complements",
+      "via": "tax year, IRC section (Greenbook proposals and tax expenditure tables)",
+      "note": "Treasury proposals and tax expenditure tables describe the same parameters Tax-Calculator encodes."
+    },
+    {
+      "to": "jct-committee-prints",
+      "type": "complements",
+      "via": "public law, IRC section (TCJA, ARPA explanations)",
+      "note": "JCT Blue Books explain the enacted changes that the reform files encode."
+    },
+    {
+      "to": "ecfr",
+      "type": "derived_from",
+      "via": "26 CFR sections and indexing Revenue Procedures",
+      "note": "Parameter values follow the annual inflation adjustments published as rules and revenue procedures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NBER TAXSIM tax calculator",
+      "url": "https://taxsim.nber.org/",
+      "why": "Historic federal and state tax rules back to 1960 as a web calculator (not bulk)."
+    },
+    {
+      "name": "Tax Policy Center historical tax tables",
+      "url": "https://taxpolicycenter.org/statistics",
+      "why": "Historical brackets and rates back to 1913; check licence before use."
+    },
+    {
+      "name": "PSLmodels Tax-Brain and TaxData",
+      "url": "https://github.com/PSLmodels/taxdata",
+      "why": "Public CPS-based tax microdata build scripts; the output files are not public."
+    },
+    {
+      "name": "Tax Foundation state tax data",
+      "url": "https://taxfoundation.org/data/",
+      "why": "State tax rates and collections; licence needs review."
+    }
+  ]
+}

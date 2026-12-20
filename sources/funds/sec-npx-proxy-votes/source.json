@@ -1,0 +1,198 @@
+{
+  "id": "sec-npx-proxy-votes",
+  "name": "SEC Form N-PX: Fund and Manager Proxy Voting Records",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Annual Form N-PX reports in which every registered fund family (and since 2024 every institutional manager for Say-on-Pay votes) discloses how it voted on each proxy: issuer, CUSIP/ISIN, meeting date, matter voted, whether management or a shareholder proposed it, and the vote cast. Pre-2024 reports are free-form HTML or text; from 2024 they are structured XML. It shows how funds exercise stewardship, linking funds to the proxy statements they voted on.",
+  "data_types": [
+    "proxy votes",
+    "stewardship",
+    "text",
+    "structured XML (2024+)"
+  ],
+  "formats": [
+    "txt (complete submission text: HTML/XML/PDF documents inside)",
+    "tsv index"
+  ],
+  "identifiers": [
+    "CIK",
+    "CUSIP",
+    "ISIN",
+    "series ID",
+    "accession number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2003-08",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No SEC bulk data set exists for N-PX. Collection means reading the EDGAR quarterly form index and downloading roughly 95,000 individual filings (several MB each for large complexes) at 6 requests/second; free-form pre-2024 HTML needs heavy parsing later."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 95186,
+    "bytes_estimate": 27000000000,
+    "tokens_estimate": 7500000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Filing counts measured from SEC's filings_type_year CSV (re-check): N-PX 92,724 + N-PX/A 2,462 = 95,186 (about 58,000 pre-2024 fund-family filings with large vote tables, ~37,000 since 2024 including many small say-on-pay manager reports). Assumed mean ~400 KB for pre-2024 filings and ~100 KB since 2024 = ~27 GB, 3.6 bytes/token. Mean sizes not measured. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-npx-proxy-votes. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "secedgar",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Bulk and per-filing EDGAR downloader that works from the quarterly full-index files, same approach as the EDGAR-index fetchers here."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://pypi.org/project/sec-edgar-downloader/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-company filing downloader; confirmed the Archives/edgar/data/<CIK>/<accession>.txt pattern."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, SEC developer docs (EDGAR full-index)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Full run reads about 95 quarterly indexes then downloads ~95,000 submission files (~27 GB), resumable per file; at the 6 requests/second throttle that is under 4 hours of requests. Post-2024 filings contain the structured XML (votes table) inside the submission text. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-proxy-statements",
+      "type": "reports_on",
+      "note": "Votes cast on the matters in DEF 14A proxy statements."
+    },
+    {
+      "to": "nbim-proxy-votes",
+      "type": "complements",
+      "note": "Norway's wealth fund publishes its votes similarly."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK",
+      "note": "Holdings of the voting funds."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "note": "Say-on-Pay voting by 13F managers (Form N-PX since 2024)."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "influences",
+      "note": "SEC's 2022 Say-on-Pay vote reporting rule (Release 33-11131) and its comment letters."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "complements"
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "note": "The rule release that created the structured N-PX."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "CIK / file number",
+      "note": "Managers voting on behalf of clients."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Reporting form and filing rules sit in 17 CFR (Parts 249, 274)."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of"
+    },
+    {
+      "to": "gpif-stewardship-reports",
+      "type": "complements"
+    },
+    {
+      "to": "nyc-comptroller-pension-holdings",
+      "type": "complements"
+    },
+    {
+      "to": "uk-ia-public-register-votes",
+      "type": "complements"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Glass Lewis / ISS voting policy documents",
+      "url": "https://www.issgovernance.com/policy-gateway/",
+      "why": "Proxy advisor policy text that explains fund voting patterns; PDFs are public."
+    },
+    {
+      "name": "ProxyInsight / Proxy Monitor shareholder proposal datasets",
+      "url": "https://www.proxymonitor.org/",
+      "why": "Aggregated shareholder-proposal outcomes by issuer."
+    },
+    {
+      "name": "SEC Rule 14a-8 no-action letters",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/no-action-letters/14a-8",
+      "why": "Staff decisions that determine which shareholder proposals reach ballots."
+    },
+    {
+      "name": "Form N-PX filings by institutional managers (Say-on-Pay)",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Since 2024 13F managers must file N-PX for Say-on-Pay votes."
+    }
+  ]
+}

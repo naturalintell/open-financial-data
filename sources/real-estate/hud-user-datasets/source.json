@@ -1,0 +1,204 @@
+{
+  "id": "hud-user-datasets",
+  "name": "HUD USER and HUD Open Data datasets (via HUD Open Data hub)",
+  "vertical": "real-estate",
+  "publisher": "US Department of Housing and Urban Development",
+  "jurisdiction": "US",
+  "homepage": "https://hudgis-hud.opendata.arcgis.com/",
+  "description": "About 100 HUD datasets as keyless feature services: public housing buildings, developments and authorities, assisted and insured multifamily properties, LIHTC properties, Housing Choice Vouchers by tract, Fair Market Rents and Small Area FMRs, CHAS and ACS estimates by tract/place/county, Opportunity Zones, FHA insurance in force by tract, REO properties, Location Affordability Index and grant activity (HOME, CDBG, NSP). One row is a property, tract or area. This is the practical bulk route to HUD USER data because huduser.gov is behind a bot challenge.",
+  "data_types": [
+    "subsidised housing",
+    "property registry",
+    "demographic estimates",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FIPS tract / county",
+    "HUD property id",
+    "PHA code",
+    "CBSA",
+    "ZIP5"
+  ],
+  "update_frequency": "varies by layer (monthly to annual)",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "ArcGIS FeatureServer max 2,000 rows per request; no key",
+    "endpoints": [
+      "https://hudgis-hud.opendata.arcgis.com/api/search/v1/collections/dataset/items",
+      "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/{service}/FeatureServer/{layer}/query"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless ArcGIS REST, 2,000 rows per page, about 4 million rows / ~2,000+ requests across 103 layers. huduser.gov itself is behind an AWS WAF challenge and its API needs a token (see lead), so this route was chosen instead; geometry is dropped."
+  },
+  "license": {
+    "name": "US Government work (public domain); hub licence field is a custom no-warranty disclaimer",
+    "url": "https://hudgis-hud.opendata.arcgis.com/",
+    "redistribution": "yes",
+    "notes": "The HUD Open Data hub items carry licence 'custom' (disclaimer only, no warranty). HUD data is a US federal work. Some layers contain property manager names and phone numbers of HUD staff or owners; handle accordingly."
+  },
+  "size": {
+    "records_estimate": 3976000,
+    "bytes_estimate": 7581000000,
+    "tokens_estimate": 2760000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "census-acs-pums"
+    ],
+    "method": "returnCountOnly for each of the 103 layers gives 3.98 M rows; mean JSON size per row measured on 20 rows of each layer sums to 7.58 GB; divided by 2.75 bytes per token measured by ./ofd test. Wide CHAS/ACS tract layers dominate, and repeat ACS content (overlap with ACS sources), hence 0.8 and supporting.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HUD Open Data hub search API (official)",
+      "url": "https://hudgis-hud.opendata.arcgis.com/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Hub item listing plus ArcGIS REST query; standard pattern."
+    },
+    {
+      "name": "HUD USER API documentation",
+      "url": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official FMR/IL/CHAS/USPS crosswalk API needing a free token; see hud-user-api lead."
+    },
+    {
+      "name": "arcgis-rest query pattern (esri docs)",
+      "url": "https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "Paging parameters resultOffset/resultRecordCount."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = rows of layer 0 for the first 6 datasets. Full run pages every layer of every dataset at 2,000 rows; resumable per layer file. Expect ~8 GB JSONL."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "FIPS tract",
+      "note": "Tract-level lending vs HUD tract housing programmes."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "joins_on",
+      "via": "FIPS tract",
+      "note": "GSE mortgage purchases by tract."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "joins_on",
+      "via": "FIPS tract / county",
+      "note": "Tract HPI vs HUD affordability data."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements",
+      "note": "FHA/VA/USDA loans securitised in Ginnie Mae pools."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "HUD CHAS is built on ACS tabulations."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "Housing supply for the same geographies."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "HUD grants and rental assistance also appear as federal awards."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "note": "Federal credit programmes for the same communities."
+    },
+    {
+      "to": "ffiec-census-flat-file",
+      "type": "joins_on",
+      "via": "FIPS tract",
+      "note": "Tract income and demographic flat file for HUD tract layers."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "via": "FIPS",
+      "note": "Geography codes."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "FIPS tract / county",
+      "note": "CHAS and ACS tract layers repeat ACS tables."
+    },
+    {
+      "to": "hud-user-fmr-income-limits-api",
+      "type": "complements",
+      "via": "FIPS county / CBSA",
+      "note": "API route to Fair Market Rents and income limits."
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "joins_on",
+      "via": "ZIP code",
+      "note": "Crosswalk between ZIP and census geography used with HUD layers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HUD USER API (FMR, Income Limits, CHAS, USPS ZIP crosswalks)",
+      "url": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+      "why": "Official API; needs a free token (registration) so it is a needs_setup source for a later addition. The USPS ZIP-tract crosswalk is a key identifier bridge."
+    },
+    {
+      "name": "HUD Picture of Subsidized Households",
+      "url": "https://www.huduser.gov/portal/datasets/assthsg.html",
+      "why": "Tenant and programme statistics by project, tract and PHA."
+    },
+    {
+      "name": "HUD Housing Counseling agency data",
+      "url": "https://data.hud.gov/housing_counseling.html",
+      "why": "data.hud.gov open APIs for housing counselors."
+    },
+    {
+      "name": "HUD Annual Homeless Assessment Report PIT/HIC counts",
+      "url": "https://www.huduser.gov/portal/datasets/ahar/2024-ahar-part-1-pit-estimates-of-homelessness-in-the-us.html",
+      "why": "Homelessness counts by CoC."
+    },
+    {
+      "name": "HUD FHA Single Family Data (Neighborhood Watch / loan data)",
+      "url": "https://www.hud.gov/program_offices/housing/rmra/oe/rpts/sfsnap/sfsnap",
+      "why": "FHA single-family loan snapshots and production reports."
+    },
+    {
+      "name": "HUD eGIS Open Data (ArcGIS Hub) additional pages",
+      "url": "https://hudgis-hud.opendata.arcgis.com/",
+      "why": "Datasets published beyond the first 103 feature services (maps, tables)."
+    }
+  ]
+}

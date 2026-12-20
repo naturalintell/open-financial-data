@@ -1,0 +1,151 @@
+{
+  "id": "brazil-stj-integras-decisoes",
+  "name": "Brazil STJ: full-text decisions and acordaos from the Diario da Justica (2008 to date)",
+  "vertical": "enforcement-legal",
+  "publisher": "Superior Tribunal de Justica (STJ), Brazil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.web.stj.jus.br/dataset/integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica",
+  "description": "Full texts and metadata of decisions and acordaos of Brazil's Superior Court of Justice published in the Diario da Justica: one .txt per decision plus a per-day metadata JSON (process class and number, minister, date, outcome, CNJ subject codes). STJ is the final court for federal non-constitutional law, so its docket is dominated by banking contracts, consumer credit, insurance, tax, bankruptcy and judicial recovery, corporate and securities disputes. Portuguese, openly licensed (CC-BY) on the STJ CKAN portal.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "metadata"
+  ],
+  "formats": [
+    "zip of txt",
+    "json"
+  ],
+  "identifiers": [
+    "process number (CNJ class + number)",
+    "numeroRegistro",
+    "SeqDocumento",
+    "CNJ TPU subject codes",
+    "minister name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published. The CKAN download host is slow at times; one request per second is plenty.",
+    "endpoints": [
+      "https://dadosabertos.web.stj.jus.br/api/3/action/package_show?id=integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica",
+      "https://dadosabertos.web.stj.jus.br/api/3/action/package_show?id=integras-de-decisoes-terminativas-e-acordaos-2008-2020"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Official open bulk files, no key. About 6,900 resources (one zip and one JSON per publication day, two CKAN datasets), 20 GB of zips: a simple loop over package_show, but many files and a slow host."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (CC-BY), per the CKAN dataset record",
+    "url": "https://dadosabertos.web.stj.jus.br/dataset/integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica",
+    "redistribution": "yes",
+    "notes": "Attribution to STJ. Texts are pseudonymised by STJ (placeholders such as #{nome_da_parte})."
+  },
+  "size": {
+    "records_estimate": 6000000,
+    "bytes_estimate": 51000000000,
+    "tokens_estimate": 2700000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION of the financial share (whole corpus figures kept from the first pass: CKAN lists 6,947 day-zips, 20.2 GB zipped, ~51 GB of text, ~6M decisions, ~13.5B tokens at 3.8 bytes/token). 16,344 decisions from 14 random day-zips (2008-2026, both datasets) averaged 7.9K characters. Stricter finance vocabulary than the first pass (banco/bancario, financiamento, emprestimo, credito, falencia/recuperacao judicial, mercado de capitais, tributario/imposto/ICMS/IPI/PIS/COFINS/IRPJ, execucao fiscal, cheque/duplicata/cedula/debenture, seguro, juros/mora, alienacao fiduciaria, arrendamento mercantil, CDC; >= 10 hits per 10k chars): 21.8% of characters (18.8% of decisions), per zip 18-22%; 20% taken (an earlier 25% used a looser two-hit rule that matches boilerplate). tokens_estimate = 20% x 13.5B = ~2.7B. Portuguese tokenisation rate (3.8 bytes/token) not re-checked. AUDIT: the key arithmetic was rechecked (CKAN zip totals 11.67+8.49 GB; sample day zips unzip 2.5x; a 100-decision sample screened with broader keywords hit 46%, so the 25% used is conservative). Text carries <br> markers (negligible). The per-day metadata JSON (3.4 GB) is not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "STJ Dados Abertos portal (official CKAN)",
+      "url": "https://dadosabertos.web.stj.jus.br/",
+      "license": "CC-BY",
+      "used": "yes",
+      "notes": "CKAN package_show lists every per-day resource; fetcher loops it."
+    }
+  ],
+  "prior_art_searched": "STJ open data portal, CKAN API; no third-party scraper needed.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts day-zips (newest first, near-empty days skipped), each with its metadata JSON. Full run downloads every zip and JSON of both datasets (about 22 GB), resumable by skipping existing files. Texts contain <br> line markers. A companion CKAN set, espelhos-de-acordaos-*, carries the ementas of the same acordaos as JSON and is not counted separately."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "Apex-court opinions: Brazil's STJ versus US federal and state courts."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "reports_on",
+      "via": "company / defendant name",
+      "note": "Securities and capital-markets disputes reach STJ after CVM sanctioning."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ in party names (mostly pseudonymised)",
+      "note": "Corporate parties can be tied to the CNPJ register where not redacted."
+    },
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "Apex court of another large emerging market."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "National case-law corpora."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "reports_on",
+      "via": "credit contracts",
+      "note": "Bank credit disputes litigated at STJ versus the central bank's credit register."
+    },
+    {
+      "to": "brazil-repojus-court-decisions-hf",
+      "type": "complements",
+      "via": "process number (processo / numeroRegistro)",
+      "note": "RepoJus carries 13.5M lower-court, STF, TRF and CARF decisions; its STJ partition is excluded here to avoid double counting."
+    },
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "process number / party name",
+      "note": "Federal audit court decisions versus the superior court of civil and tax law."
+    }
+  ],
+  "leads": [
+    {
+      "name": "STJ espelhos de acordaos (ementas JSON)",
+      "url": "https://dadosabertos.web.stj.jus.br/dataset/espelhos-de-acordaos-terceira-turma",
+      "why": "Structured ementas, cited legislation and precedents per acordao, by court panel."
+    },
+    {
+      "name": "STJ precedentes qualificados",
+      "url": "https://dadosabertos.web.stj.jus.br/dataset/precedentes-qualificados",
+      "why": "Binding repetitive-appeal themes on banking and tax."
+    },
+    {
+      "name": "CNJ Datajud public API",
+      "url": "https://datajud-wiki.cnj.jus.br/api-publica/",
+      "why": "Docket metadata of all Brazilian courts (no judgment text); public key published on the wiki."
+    },
+    {
+      "name": "STF open data (jurisprudence)",
+      "url": "https://portal.stf.jus.br/hotsites/corte-aberta/",
+      "why": "Supreme Federal Court decisions and statistics."
+    }
+  ]
+}

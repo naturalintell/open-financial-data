@@ -1,0 +1,166 @@
+{
+  "id": "internet-archive-sim-finance-periodicals",
+  "name": "Internet Archive Serials in Microfilm (SIM): finance, banking, insurance, economics and business periodicals, 1794-1963 (OCR text)",
+  "vertical": "research-text",
+  "publisher": "Internet Archive (Serials in Microfilm collection)",
+  "jurisdiction": "Global",
+  "homepage": "https://archive.org/details/sim_microfilm",
+  "description": "One record is one issue of a periodical, with its OCR text (about 7 KB per scanned page). The query selects about 56,000 issues of 180 periodicals whose titles are finance, banking, insurance, economics, commerce or business: Bankers' Magazine, The Economist (1843-1963), Financial Post, Business Week, Financial World, Magazine of Wall Street, Banking Law Journal, American Bankers Association Journal, Annalist, Bank and Quotation Record, Best's Review, Citibank Monthly Economic Letter, Survey of Current Business and others. It is the contemporaneous trade and market press that the books and annual-report sources do not hold.",
+  "data_types": [
+    "periodical issue OCR text",
+    "market commentary",
+    "bank and insurance trade press",
+    "economics journals"
+  ],
+  "formats": [
+    "txt",
+    "jsonl"
+  ],
+  "identifiers": [
+    "Internet Archive item id sim_<publication>_<date>_<vol>_<issue>",
+    "sim_pubid",
+    "publication title",
+    "issue date"
+  ],
+  "update_frequency": "static (microfilm scans, no new issues)",
+  "coverage": {
+    "start": "1794",
+    "end": "1963"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Internet Archive asks for about 1 request per second per client; the fetcher sets 1.0 s per host",
+    "endpoints": [
+      "https://archive.org/services/search/v1/scrape?q=<query>&fields=identifier,title,date,imagecount,item_size&count=<n>&cursor=<cursor>",
+      "https://archive.org/download/<identifier>/<identifier>_djvu.txt",
+      "https://archive.org/metadata/<identifier>/files"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless scrape API (11 pages of about 5,750 rows) then one OCR text file per issue; about 56,000 downloads at 1 request per second is roughly 16 hours. About 3 percent of listed issues have no djvu text (404) and are skipped. The scrape API has a front-end cache keyed on the count parameter, handled by giving the query its own count."
+  },
+  "license": {
+    "name": "Internet Archive terms of use; items carry no licence field",
+    "url": "https://archive.org/about/terms.php",
+    "redistribution": "unknown",
+    "notes": "Copyright status is not asserted per item: 1794-1928 issues are public domain in the US, and the 1929-1963 issues are hosted openly by the Internet Archive but renewal status of each periodical was not checked. About 38 percent of the pages (1.11M of 2.94M) are dated 1928 or earlier. Check the Archive's terms before redistributing text."
+  },
+  "size": {
+    "records_estimate": 56145,
+    "bytes_estimate": 20500000000,
+    "tokens_estimate": 6000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: the scrape API lists 62,336 issues for the title query (Commercial and Financial Chronicle excluded); after dropping non-financial 'economics' titles (medical economics, economic geology, entomology, home economics, school business and similar: EXCLUDE pattern in fetch.py) 56,145 issues remain, with imagecount summing to 2,937,493 scanned pages (1,113,718 pages / 20,977 issues dated 1928 or earlier). Mean measured on 68 random issues of the kept set by Content-Range of the djvu text: 22.41 MB over 3,123 pages = 7,176 bytes per page (ratio estimator), 2 of the 70 drawn were 404. 2,937,493 pages x 7,176 B x 0.97 = 20.5 GB. Bytes per token 3.4 (./ofd test measured 3.23 on 6 issues with heavy tables; OCR text with numbers). 20.5 GB / 3.4 = 6.0B tokens. Includes the market-quotation tables of Bank and Quotation Record and similar, so a minority is tabular; periodicals selected by title are taken as wholly finance, economics and business. Re-check: titles re-listed in full (182 publications): about 95 percent are finance, banking, insurance, economics, accounting or business; economic-botany, economic-geography, a legal journal and a few regional titles (about 3 percent of pages) are not finance, so the figure is slightly generous; The Economist, Business Week and Financial Post make up about 22 percent of pages.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "internetarchive (ia) Python library and CLI",
+      "url": "https://github.com/jjjake/internetarchive",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Official client; AGPL so not copied. The fetcher uses the documented scrape API and download URLs directly."
+    },
+    {
+      "name": "archive-org-commercial-financial-chronicle in this directory",
+      "url": "https://archive.org/details/pub_commercial-and-financial-chronicle",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Same download pattern (OCR text from <id>_djvu.txt) and same scrape-API cache workaround as internet-archive-econ-books."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for Internet Archive SIM harvesters (only the general ia client found); archive.org advancedsearch counts per collection (sim_microfilm 1.97M issues).",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "Sample lists the first two scrape pages (about 11,000 issues) and downloads 6 issues spread across them. Full run lists all pages then downloads every OCR text (about 20 GB, resumable by file presence); OFD_SKIP_FULLTEXT=1 lists only. Issues are plain text of the whole issue, one file each."
+  },
+  "edges": [
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "date, market events",
+      "note": "Same genre (weekly market press) from the same Internet Archive collection family; the Chronicle is excluded here to avoid double counting."
+    },
+    {
+      "to": "internet-archive-econ-books",
+      "type": "complements",
+      "via": "date, subject",
+      "note": "Books and reports on the same subjects; SIM items carry no subject metadata so the sets do not overlap."
+    },
+    {
+      "to": "archive-org-financial-manuals",
+      "type": "complements",
+      "via": "company names",
+      "note": "Moody's and Poor's manuals give the securities these periodicals discuss."
+    },
+    {
+      "to": "archive-org-us-treasury-and-regulator-annual-reports",
+      "type": "complements",
+      "via": "date",
+      "note": "Official annual reports on the same banking and fiscal events."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "via": "date, publication title",
+      "note": "FRASER holds some of the same periodicals (Survey of Current Business, Federal Reserve Bulletin) as PDFs."
+    },
+    {
+      "to": "chronicling-america-ocr",
+      "type": "complements",
+      "via": "date",
+      "note": "General newspapers of the same period."
+    },
+    {
+      "to": "jst-macrohistory-database",
+      "type": "reports_on",
+      "via": "country, year",
+      "note": "Periodicals report the banking crises and market events recorded in the macrohistory series."
+    },
+    {
+      "to": "census-statistical-abstract-historical",
+      "type": "complements",
+      "via": "year",
+      "note": "Historical statistics that the periodicals comment on."
+    },
+    {
+      "to": "boe-millennium-macro-data",
+      "type": "complements",
+      "via": "year",
+      "note": "UK macro series for the period of The Economist and the Bankers' Magazine."
+    },
+    {
+      "to": "americanstories-hf",
+      "type": "complements",
+      "via": "date",
+      "note": "Newspaper OCR of the same era; this source is periodicals and journals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SIM trade and industry press (railway, mining, iron, textile, advertising titles)",
+      "url": "https://archive.org/details/sim_microfilm",
+      "why": "About 82,000 further issues of the same collection (1794-1963) with business content but non-financial titles; need a curated publication list."
+    },
+    {
+      "name": "SIM issues after 1963",
+      "url": "https://archive.org/details/sim_microfilm",
+      "why": "343,000 issues dated 1964 and later; mostly in copyright, text open on archive.org for many; Forbes, Fortune, Business Week etc. need rights review."
+    },
+    {
+      "name": "pub_commercial-and-financial-chronicle",
+      "url": "https://archive.org/details/pub_commercial-and-financial-chronicle",
+      "why": "Already catalogued as archive-org-commercial-financial-chronicle."
+    }
+  ]
+}

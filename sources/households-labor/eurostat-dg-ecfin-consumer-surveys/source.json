@@ -1,0 +1,138 @@
+{
+  "id": "eurostat-dg-ecfin-consumer-surveys",
+  "name": "European Commission DG ECFIN Business and Consumer Surveys (consumer confidence, economic sentiment)",
+  "vertical": "households-labor",
+  "publisher": "European Commission, Directorate-General for Economic and Financial Affairs",
+  "jurisdiction": "EU",
+  "homepage": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en",
+  "description": "Harmonised monthly surveys of consumers and of firms in industry, services, retail and construction across the EU, euro area and each member state: balances of opinion on the financial situation, unemployment and price expectations, major purchases, savings, plus the Economic Sentiment Indicator, uncertainty and labour-hoarding indicators. One row is a month x series (series codes such as CONS.EU.TOT.COF.BS.M). It is the main euro-area soft-data input for the ECB and for European macro nowcasting.",
+  "data_types": [
+    "consumer confidence",
+    "economic sentiment",
+    "inflation expectations",
+    "firm confidence and capacity",
+    "uncertainty"
+  ],
+  "formats": [
+    "zip of xlsx"
+  ],
+  "identifiers": [
+    "country code (EU, EA, ISO2)",
+    "series code COUNTRY.SECTOR.QUESTION.ANSWER.FREQ",
+    "month (Excel serial in sheets)"
+  ],
+  "update_frequency": "monthly (end of month)",
+  "coverage": {
+    "start": "1985 (country dependent)",
+    "end": "2026-11"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en",
+      "https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_{yymm}/{dataset}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "22 zips of one xlsx each, no key, but the folder name carries the release month (nace2_ecfin_2611), so the fetcher parses the download page for current links; xlsx must be parsed (the fetcher does it with zipfile + ElementTree)."
+  },
+  "license": {
+    "name": "European Commission reuse policy (CC BY 4.0 per Decision 2011/833/EU)",
+    "url": "https://commission.europa.eu/legal-notice_en#copyright-notice",
+    "redistribution": "conditional",
+    "notes": "Reuse allowed with acknowledgement of the source; check the survey page terms."
+  },
+  "size": {
+    "records_estimate": 35200,
+    "bytes_estimate": 30300000,
+    "tokens_estimate": 11400000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "eurostat"
+    ],
+    "method": "Measured: full fetch of 22 zips, all worksheets converted to TSV = 30.3 MB, 35,193 rows; tokens.estimate_text = 11.4 M. unique_fraction 0.6 because the sa and nsa workbooks and all_surveys files repeat many series, and Eurostat republishes the headline indicators.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DG ECFIN survey data download page (official)",
+      "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Zip links parsed from the page."
+    },
+    {
+      "name": "Eurostat ei_bsco_m / teibs010",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m",
+      "license": "CC BY 4.0",
+      "used": "no",
+      "notes": "Headline indicators via the Eurostat API."
+    }
+  ],
+  "prior_art_searched": "DG ECFIN pages, Eurostat, GitHub (ecfin surveys). The zips are the official bulk route.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = rows per worksheet of consumer_total_sa_nace2 (4 sheets). Full run: all 22 zips linked on the page (archive and potentially_redundant files skipped), TSV per workbook with the sheet name as first column. The xlsx date column is an Excel serial day number."
+  },
+  "edges": [
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "euro area, country code",
+      "note": "Demand for credit versus consumer and business confidence."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "country code",
+      "note": "Eurostat republishes headline indicators."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "complements",
+      "via": "euro area inflation expectations",
+      "note": "Consumer and business sentiment and inflation expectations alongside ECB communication."
+    },
+    {
+      "to": "umich-surveys-of-consumers",
+      "type": "complements",
+      "via": "consumer sentiment",
+      "note": "US counterpart of the EU consumer survey."
+    },
+    {
+      "to": "nyfed-survey-of-consumer-expectations",
+      "type": "complements",
+      "via": "inflation expectations",
+      "note": "US household expectations."
+    },
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "country code, unemployment expectations",
+      "note": "Labour-market outcomes versus expectations."
+    },
+    {
+      "to": "eurobarometer-open-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Eurobarometer economic opinion surveys of EU households."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB Consumer Expectations Survey",
+      "url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/index.en.html",
+      "why": "Monthly microdata on household expectations."
+    }
+  ]
+}

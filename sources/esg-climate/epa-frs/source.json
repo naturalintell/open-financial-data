@@ -1,0 +1,144 @@
+{
+  "id": "epa-frs",
+  "name": "EPA Facility Registry Service (FRS) national facility and program-link tables",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.epa.gov/frs",
+  "description": "The identifier crosswalk of US environmental regulation: every facility EPA tracks (about 4 million sites) with name, address, coordinates, NAICS and SIC codes, and the program system ids (TRI, GHGRP, NPDES, RCRA, ICIS-Air, SEMS and more) that point at the same site. Joining on REGISTRY_ID is how TRI, GHGRP, ECHO and DMR records are tied together.",
+  "data_types": [
+    "facility registry",
+    "identifier crosswalk"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "FRS REGISTRY_ID",
+    "program system ids (TRIFD, NPDES, RCRA handler, GHGRP, ICIS-Air)",
+    "NAICS",
+    "SIC",
+    "latitude/longitude"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zip.",
+    "endpoints": [
+      "https://echo.epa.gov/files/echodownloads/frs_downloads.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static 376 MB zip (4 CSV members), Range supported."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/web-policies-and-notices",
+    "redistribution": "yes",
+    "notes": "EPA publishes these data without restriction; facility and company names are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 11000000,
+    "bytes_estimate": 1198000000,
+    "tokens_estimate": 455500000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directory: FRS_FACILITIES 402.7 MB + FRS_PROGRAM_LINKS 640.7 MB + FRS_SIC_CODES 48.1 MB + FRS_NAICS_CODES 106.3 MB = 1.198 GB; / 2.63 bytes per token measured by ./ofd test. Record count estimated at about 110 B per row.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA FRS national combined files (official)",
+      "url": "https://www.epa.gov/frs/frs-data-resources",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "ECHO hosts the same FRS combined files; zip layout read from its central directory."
+    },
+    {
+      "name": "EPA FRS REST services (official)",
+      "url": "https://www.epa.gov/frs/frs-rest-services",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Per-facility lookup API; not used for bulk."
+    }
+  ],
+  "prior_art_searched": "EPA FRS pages; GitHub search for FRS crosswalk tools (none better than the official bulk file).",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = data rows per CSV member (all 4 members sampled via Range). Full run downloads the 376 MB zip, resumable."
+  },
+  "edges": [
+    {
+      "to": "epa-tri",
+      "type": "joins_on",
+      "note": "Each TRI facility carries its FRS id.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "joins_on",
+      "note": "GHGRP facilities map to FRS ids.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "epa-echo",
+      "type": "joins_on",
+      "note": "ECHO tables are keyed by REGISTRY_ID.",
+      "via": "REGISTRY_ID"
+    },
+    {
+      "to": "epa-echo-npdes-dmr",
+      "type": "joins_on",
+      "note": "NPDES permits link to FRS facilities.",
+      "via": "NPDES id -> REGISTRY_ID"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "note": "Power plants cross-walk to EIA plant codes through FRS and the GHGRP/ORIS crosswalk.",
+      "via": "ORIS code"
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "note": "Facility coordinates and NAICS allow employment-context joins by census block.",
+      "via": "lat/lon, NAICS"
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "note": "Facility coordinates allow hazard-exposure overlays by census tract.",
+      "via": "lat/lon -> FIPS"
+    }
+  ],
+  "leads": [
+    {
+      "name": "EPA FRS facility interest and organisation (company) data",
+      "url": "https://www.epa.gov/frs/frs-data-resources",
+      "why": "The organisation and contact tables name owners and operators; larger national combined files exist beyond ECHO's extract."
+    },
+    {
+      "name": "EPA EJScreen / EJSCREEN archive",
+      "url": "https://www.epa.gov/ejscreen",
+      "why": "Environmental justice indicators by block group."
+    },
+    {
+      "name": "EPA Envirofacts Multisystem facility search",
+      "url": "https://enviro.epa.gov/envirofacts/multisystem/search",
+      "why": "Lookup tool over the same crosswalk."
+    }
+  ]
+}

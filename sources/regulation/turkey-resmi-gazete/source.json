@@ -1,0 +1,154 @@
+{
+  "id": "turkey-resmi-gazete",
+  "name": "Turkey Resmi Gazete (Official Gazette): daily issues, whole-issue text PDF plus court, tender and company notices",
+  "vertical": "regulation",
+  "publisher": "T.C. Cumhurbaskanligi Hukuk ve Mevzuat Genel Mudurlugu (Presidency Legislation Directorate)",
+  "jurisdiction": "TR",
+  "homepage": "https://www.resmigazete.gov.tr/",
+  "description": "One record is one daily issue (Turkish). The executive part holds presidential decrees, regulations and communiques of BDDK, SPK (Capital Markets Board), Central Bank, tax and customs bodies, plus appointments; the judicial part holds court decisions; the notices part holds bankruptcy, liquidation, company-registry and public tender notices. Heavy in finance-relevant regulation and corporate notices.",
+  "data_types": [
+    "decrees",
+    "regulations",
+    "communiques",
+    "court notices",
+    "tender and company notices"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "issue number (Sayi)",
+    "date",
+    "decree or regulation number"
+  ],
+  "update_frequency": "daily (plus extra mukerrer issues)",
+  "coverage": {
+    "start": "2011 (HTML notices); whole-issue PDFs from about 2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none documented; 0.2 s throttle used",
+    "endpoints": [
+      "https://www.resmigazete.gov.tr/eskiler/{YYYY}/{MM}/{YYYYMMDD}.pdf",
+      "https://www.resmigazete.gov.tr/eskiler/{YYYY}/{MM}/{YYYYMMDD}.htm",
+      "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/{YYYY}/{MM}/{YYYYMMDD}-{N}.htm"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Static files at predictable date URLs, no login, but the text is in whole-issue PDFs (6-40 MB each, about 60-100 GB in all) that need pdftotext (PDF parsing is rubric level 3), and the pre-2019 notices are Word-exported windows-1254 HTML. The stock python-urllib User-Agent made the server hang; the project's honest User-Agent works. Mukerrer (extra) issues are not enumerated."
+  },
+  "license": {
+    "name": "Government publication; site carries a 'Gizlilik, Kullanim ve Telif Haklari' notice that could not be read",
+    "url": "https://www.resmigazete.gov.tr/",
+    "redistribution": "unknown",
+    "notes": "The footer says services are provided under the privacy, use and copyright notice; that page was not retrievable (it redirected to the home page), so reuse terms are unconfirmed. robots.txt only lists Noindex paths for Googlebot and does not disallow other clients. Check the notice before bulk training use."
+  },
+  "size": {
+    "records_estimate": 6000,
+    "bytes_estimate": 2000000000,
+    "tokens_estimate": 28000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "An earlier pass measured pdftotext of whole-issue PDFs at about 165K characters per day (97K-277K) over about 4,700 days with a PDF (2014-2026) = 0.78G characters. A later check found the notice HTML pages (ilan-*.htm) are about 80% duplicated inside the same day's PDF (200-snippet test on 2014-03-12 and 2017-03-15: 161, 175, 164 and 122 of 200 matches for the big pages), so HTML counts only for the roughly 1,100 days of 2011-2013 that have no PDF: about 0.1G characters. Total about 0.89G characters, at 3.2 characters per token (Turkish) about 0.28B tokens whole-corpus (the earlier 0.34B counted the HTML twice). Financial share re-measured later with a strict Turkish list (banka, SPK, BDDK, Merkez Bankasi, vergi, gumruk, sigorta, faiz, kredi, borsa, tahvil, iflas, konkordato, doviz, bilanco ...): 2,000-character chunks of the 2014 and 2017 PDFs with at least 5 terms were 5% (1% at 8 terms); the earlier 46% came from a list including generic company, tender and court words. A later check used 10% (generous: it adds central bank decisions and court notices on debts): 0.28B x 10% = 28M recorded. test.json sample_tokens/bytes_per_token (67) is meaningless: it counted HTML markup and PDF bytes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "resmigazete.gov.tr date URL pattern",
+      "url": "https://www.resmigazete.gov.tr/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "URL patterns observed on the site itself."
+    },
+    {
+      "name": "mevzuat.gov.tr (consolidated legislation)",
+      "url": "https://www.mevzuat.gov.tr/",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Consolidated laws; separate source."
+    }
+  ],
+  "prior_art_searched": "GitHub and the publisher site; no maintained open scraper checked in depth.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes N fixed sample days (2014, 2017, 2012, 2018): about 18 MB for 3 days, 21 s. Full run: every day since 2011-01-01 (about 5,700 days), index page, whole-issue PDF (where it exists) and notice pages, roughly 60-100 GB, a few hours throttled. Run pdftotext and windows-1254 HTML decoding downstream."
+  },
+  "edges": [
+    {
+      "to": "turkey-kap-disclosures",
+      "type": "complements",
+      "via": "company name; SPK communique",
+      "note": "Capital-markets regulation and company notices in the gazette govern what issuers disclose on KAP."
+    },
+    {
+      "to": "turkey-tcmb-evds",
+      "type": "complements",
+      "via": "Central Bank communique",
+      "note": "TCMB communiques and decisions are published here; EVDS holds the resulting series."
+    },
+    {
+      "to": "turkey-tcmb-exchange-rates",
+      "type": "complements",
+      "via": "date",
+      "note": "Daily TCMB exchange-rate and government-bond values are published in the notices part."
+    },
+    {
+      "to": "canada-gazette-regulations",
+      "type": "complements",
+      "via": "gazette regulations",
+      "note": "Same document type in another jurisdiction."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "insolvency and company notices",
+      "note": "Counterpart notices of bankruptcy and liquidation."
+    },
+    {
+      "to": "spain-borme",
+      "type": "complements",
+      "via": "company notices",
+      "note": "Counterpart commercial-register gazette."
+    },
+    {
+      "to": "spain-boe-daily-gazette",
+      "type": "complements",
+      "via": "gazette notices",
+      "note": "Same document type in another jurisdiction."
+    },
+    {
+      "to": "thailand-royal-gazette-ratchakitcha",
+      "type": "complements",
+      "via": "gazette notices",
+      "note": "Same document type in another jurisdiction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Turkish Trade Registry Gazette (TTSG)",
+      "url": "https://www.ticaretsicil.gov.tr/",
+      "why": "Company incorporation, capital and merger notices; a separate gazette."
+    },
+    {
+      "name": "mevzuat.gov.tr consolidated Turkish legislation",
+      "url": "https://www.mevzuat.gov.tr/",
+      "why": "Consolidated law texts."
+    },
+    {
+      "name": "Resmi Gazete pre-2011 archive (arsiv/NNNN.pdf, 1920-)",
+      "url": "https://www.resmigazete.gov.tr/",
+      "why": "Historic issues back to 1920 as PDFs; scan quality varies."
+    }
+  ]
+}

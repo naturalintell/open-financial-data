@@ -1,0 +1,134 @@
+{
+  "id": "metaculus-forecasts",
+  "name": "Metaculus forecasting questions and community predictions",
+  "vertical": "politics-influence",
+  "publisher": "Metaculus",
+  "jurisdiction": "Global",
+  "homepage": "https://www.metaculus.com/api/",
+  "description": "One record is a Metaculus post: a forecasting question with its text, resolution criteria, open/close/resolve times, status, resolution and aggregate community-prediction summaries; about 16,000 posts on economics, central banks, elections, regulation, AI and geopolitics. It gives calibrated probabilities for the events that move markets, with resolved outcomes for backtesting.",
+  "data_types": [
+    "forecast questions",
+    "community prediction aggregates",
+    "resolutions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "post id",
+    "question id",
+    "project / tag ids"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Anonymous read is allowed; Metaculus throttles heavy callers (HTTP 429, handled by backoff).",
+    "endpoints": [
+      "https://www.metaculus.com/api/posts/?limit=100&offset=0&order_by=-published_at",
+      "https://www.metaculus.com/api/posts/{id}/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless offset pagination, about 140 requests for the question list. Detailed forecast histories per question need extra per-question calls and may require an API token."
+  },
+  "license": {
+    "name": "Metaculus Terms of Use",
+    "url": "https://www.metaculus.com/terms-of-use/",
+    "redistribution": "unknown",
+    "notes": "Content is user generated; the terms govern API and data use. Check the current terms before redistributing and consider requesting the official dataset."
+  },
+  "size": {
+    "records_estimate": 15950,
+    "bytes_estimate": 120000000,
+    "tokens_estimate": 34000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Offset bisection: the list ends at offset 15,953 (offset 15,900 returns 53 rows, 16,000 none), so about 15,950 posts. Mean JSON size per post: the newest page is 44 KB per post, but 11 pages sampled at offsets 1,000-15,000 averaged about 7.3 KB; 15,950 x 7.3 KB + 3.6 MB = 120 MB. ./ofd test measured 3.55 bytes per token, so about 34M tokens. A later check re-measured: the earlier 73M extrapolated the newest page of the sample (18.6 KB per post) over the whole set.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Metaculus API docs (swagger)",
+      "url": "https://www.metaculus.com/api/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Posts endpoint, limit/offset and order_by verified live."
+    },
+    {
+      "name": "metaculus public datasets / forecast-data repos",
+      "url": "https://github.com/Metaculus",
+      "license": "varies",
+      "used": "consulted",
+      "notes": "Official org repos; no maintained bulk export found."
+    }
+  ],
+  "prior_art_searched": "GitHub Metaculus org, PyPI forecasting-tools, Metaculus API docs.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = pages of 100 posts. Full run is about 140 requests, resumable per page. Answer is the question and aggregate summary; per-question forecast time series require extra calls (include_cp_history=true) and were not fetched."
+  },
+  "edges": [
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "complements",
+      "note": "Prediction-market probabilities for the same events.",
+      "via": "question text"
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "complements",
+      "note": "Regulated market counterpart.",
+      "via": "question text"
+    },
+    {
+      "to": "predictit-market-data",
+      "type": "complements",
+      "note": "Political event prices.",
+      "via": "question text"
+    },
+    {
+      "to": "fred",
+      "type": "reports_on",
+      "note": "Many questions resolve on FRED series (CPI, rates, unemployment).",
+      "via": "series named in question"
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "note": "Rate-decision questions resolve on FOMC outcomes.",
+      "via": "Fed meeting date"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "note": "Corporate event questions resolve from filings.",
+      "via": "company"
+    },
+    {
+      "to": "manifold-markets",
+      "type": "complements",
+      "via": "question text",
+      "note": "Play-money markets on overlapping questions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Metaculus per-question forecast histories",
+      "url": "https://www.metaculus.com/api/",
+      "why": "include_cp_history gives prediction time series; needs per-question calls."
+    }
+  ]
+}

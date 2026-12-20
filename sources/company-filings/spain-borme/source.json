@@ -1,0 +1,161 @@
+{
+  "id": "spain-borme",
+  "name": "Spain BORME: Boletin Oficial del Registro Mercantil (commercial register gazette, XML)",
+  "vertical": "company-filings",
+  "publisher": "Agencia Estatal Boletin Oficial del Estado (BOE) for the Registro Mercantil",
+  "jurisdiction": "ES",
+  "homepage": "https://www.boe.es/datosabiertos/api/api.php",
+  "description": "The daily gazette of the Spanish Commercial Register: every incorporation, appointment and removal of directors and auditors, capital increase or reduction, merger, dissolution and insolvency act filed with the provincial mercantile registries (section A), other company announcements (B) and notices of meetings, mergers and capital operations (C). Structured XML per province and day since 2009, available through the keyless BOE open-data API.",
+  "data_types": [
+    "company register acts",
+    "officer appointments",
+    "corporate actions",
+    "insolvency notices"
+  ],
+  "formats": [
+    "json (daily summary)",
+    "xml",
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "BORME item identifier",
+    "company name",
+    "registry entry number",
+    "province"
+  ],
+  "update_frequency": "daily (Monday to Friday)",
+  "coverage": {
+    "start": "2009 (XML); PDFs from 1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; BOE asks for reasonable use. About 70 items per day at the shared 5 req/s throttle.",
+    "endpoints": [
+      "https://www.boe.es/datosabiertos/api/borme/sumario/{yyyymmdd}",
+      "https://www.boe.es/diario_borme/xml.php?id={BORME-A-yyyy-nnn-pp}",
+      "https://www.boe.es/borme/dias/{yyyy}/{mm}/{dd}/pdfs/{id}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless official API with a daily summary and one XML per item; about 300,000 item downloads for the full 2009-present history. Company data inside the text is semi-structured prose that needs parsing later. Audit re-rating from 2: the full run is one summary request per weekday (about 4,500) plus one XML request per item, about 450k requests in total (about 100 items a day), which is per-item crawling scale."
+  },
+  "license": {
+    "name": "BOE re-use conditions (Spanish open data, free re-use with attribution)",
+    "url": "https://www.boe.es/informacion/aviso_legal/index.php#reutilizacion",
+    "redistribution": "conditional",
+    "notes": "BOE content may be reused freely subject to citing the source and not altering meaning; the BORME contains personal data of directors."
+  },
+  "size": {
+    "records_estimate": 300000,
+    "bytes_estimate": 7000000000,
+    "tokens_estimate": 1800000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit re-measurement: downloaded every item XML of six publication days (2010-03-15, 2013-06-18, 2016-02-24, 2019-09-10, 2023-03-21, 2026-12-10): 45-126 items and 0.99-1.76 MB per day (mean 1.55 MB), 260k-464k tokens per day with the repo estimator on the raw XML (mean about 410k, about 3.8 bytes per token; ./ofd test measured 3.52). About 4,480 publication days (weekdays since 2009-01-02, less holidays) x 410k = about 1.8B tokens, about 7 GB. Section A is prose-like registry acts (appointments, capital changes), not tables.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BOE open data API (official)",
+      "url": "https://www.boe.es/datosabiertos/documentos/APIsumarioBORME.pdf",
+      "license": "BOE re-use conditions",
+      "used": "yes",
+      "notes": "Summary endpoint and url_xml fields."
+    },
+    {
+      "name": "funeslab/yabormeparser",
+      "url": "https://github.com/funeslab/yabormeparser",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Parser for BORME PDFs and XML; GPL, so not copied."
+    },
+    {
+      "name": "PabloCastellano/bormeparser",
+      "url": "https://github.com/PabloCastellano/bormeparser",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Original BORME parser; GPL, not copied."
+    }
+  ],
+  "prior_art_searched": "GitHub (borme parser) and the BOE open-data documentation.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts XML items (newest bulletin first). Full run walks every weekday since 2009-01-02, writes the daily summary JSON and each item XML under borme/YYYY/MM/, skips existing files; public holidays return 404 and are skipped."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "company name / NIF",
+      "note": "Spanish registrants map to LEIs through the registry."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "company name",
+      "note": "Global aggregation of the Spanish register."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "notice type",
+      "note": "French equivalent gazette."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "notice type",
+      "note": "UK equivalent for insolvency and company notices."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU company-law directives are transposed in the Spanish Capital Companies Act that mandates these publications."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "company name / NIF",
+      "note": "Spanish suppliers in public tenders."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Listed Spanish issuers' annual reports."
+    },
+    {
+      "to": "germany-offeneregister",
+      "type": "complements",
+      "note": "Official company registry announcements, Spain and Germany."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CNMV registered regulated information (Spain's OAM)",
+      "url": "https://www.cnmv.es/portal/Consultas/Busqueda.aspx",
+      "why": "Spain's securities regulator holds issuers' annual reports, inside information and major holdings."
+    },
+    {
+      "name": "Registro Mercantil Central annual accounts (Cuentas anuales)",
+      "url": "https://www.registradores.org/",
+      "why": "Annual accounts of Spanish companies, sold per company."
+    },
+    {
+      "name": "BOE consolidated legislation open data",
+      "url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada",
+      "why": "The Spanish laws behind the register."
+    }
+  ]
+}

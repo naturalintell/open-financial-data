@@ -1,0 +1,168 @@
+{
+  "id": "hacker-news-archive",
+  "name": "Hacker News complete archive (all items since 2006)",
+  "vertical": "venture-innovation",
+  "publisher": "Y Combinator (Hacker News); Parquet mirror by open-index on Hugging Face",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/open-index/hacker-news",
+  "description": "Every Hacker News story, comment, Ask HN, Show HN, job posting and poll since October 2006 (about 49 million items) with author, timestamp, parent links, score, URL, title and HTML text. It is the main public discussion venue of startup founders, engineers and venture investors: product launches, funding and acquisition news, and technical debate, which gives timestamped sentiment around companies and technologies.",
+  "data_types": [
+    "forum posts",
+    "comments",
+    "startup and tech discourse"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "HN item ID",
+    "username",
+    "story URL / domain",
+    "timestamp"
+  ],
+  "update_frequency": "monthly files rebuilt nightly; 5-minute live files for the current day",
+  "coverage": {
+    "start": "2006-10",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN (anonymous downloads); the official Firebase API at hacker-news.firebaseio.com/v0 is keyless and documents no limit",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/open-index/hacker-news/tree/main/data?recursive=true",
+      "https://huggingface.co/datasets/open-index/hacker-news/resolve/main/data/{yyyy}/{yyyy}-{mm}.parquet",
+      "https://hacker-news.firebaseio.com/v0/item/{id}.json (source API)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 240 monthly Parquet files on a public CDN, keyless, 12.4 GB in total. Parquet needs pyarrow or DuckDB at parse time. Doing it from the official Firebase API instead would take about 50 million single-item requests (difficulty 3)."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (mirror); underlying posts are user-contributed",
+    "url": "https://huggingface.co/datasets/open-index/hacker-news",
+    "redistribution": "conditional",
+    "notes": "The mirror is ODC-By (attribution). Individual comments remain the authors' content under Hacker News's terms; the official API is public. Contains usernames. Check the HN terms before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 49324111,
+    "bytes_estimate": 24000000000,
+    "tokens_estimate": 500000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "stats.csv in the dataset sums to 49,324,111 items in 12.42 GB of Parquet (which also stores a pre-tokenised words column, so text is smaller than file size suggests); estimated 0.48 KB of text per item on average (comments dominate, deleted items empty) = about 24 GB raw text, divided by 4.4 bytes/token (prose); equals about 110 tokens per item. Not measured by ./ofd test because Parquet cannot be read with the standard library. Audit 2026-12: Re-derived as the finance, business and startup share only, because HN is general technology discussion. Whole archive: 49.3M items; on 1,000 comments from each of 18 sampled two-day windows 2008-2025 (HN Algolia API) a comment averages about 90 tokens of visible text (range 78-115) and a story about 22 tokens, with comments about 13 times as many as stories, giving about 4.2B tokens (the old 5.4B assumed 110 per item including deleted items). Finance share: story titles matching a finance, funding, startup, business or economics keyword list were 6.8% of 17,419 stories sampled (3 days in each year 2008-2025), 12% in 2008-2011 falling to 5% since 2022; 12% is used for the share of whole threads (roughly double the keyword rate for titles that are about business without a keyword): 4.2B x 0.12 = 0.5B. The share is an estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "open-index/hacker-news (Hugging Face dataset)",
+      "url": "https://huggingface.co/datasets/open-index/hacker-news",
+      "license": "ODC-By",
+      "used": "yes",
+      "notes": "Maintained Parquet mirror; file layout and stats.csv used by the fetcher."
+    },
+    {
+      "name": "HackerNews/API (official Firebase API docs)",
+      "url": "https://github.com/HackerNews/API",
+      "license": "MIT (docs)",
+      "used": "consulted",
+      "notes": "Source API (v0/item/{id}.json, maxitem.json); live maxitem checked at about 50.9M."
+    },
+    {
+      "name": "HN BigQuery public dataset (bigquery-public-data.hacker_news)",
+      "url": "https://console.cloud.google.com/marketplace/product/y-combinator/hacker-news",
+      "license": "CC BY",
+      "used": "no",
+      "notes": "Requires a GCP account."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search, GitHub (HackerNews/API, hn-scraper projects), BigQuery public datasets.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "No limit: about 240 monthly files, 12.4 GB, resumable. Skip the today/ live blocks. Most of the text is in the text and title columns; HTML-escaped."
+  },
+  "edges": [
+    {
+      "to": "yc-oss-companies",
+      "type": "complements",
+      "via": "company name / URL domain",
+      "note": "Discussion of YC companies and their launches."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "company name",
+      "note": "Funding news posts versus Form D filings."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "company name / URL",
+      "note": "Company announcements discussed on HN."
+    },
+    {
+      "to": "stackexchange-dumps",
+      "type": "complements",
+      "note": "Another community Q&A text corpus."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "URL",
+      "note": "HN story URLs point to news articles."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "URL / timestamp",
+      "note": "Global news events versus tech community reaction."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "note": "Deep-tech startup discussion."
+    },
+    {
+      "to": "crunchbase-2015-open-export",
+      "type": "complements",
+      "via": "company name",
+      "note": "Funding rounds and acquisitions discussed in HN threads."
+    },
+    {
+      "to": "sec-form-c-crowdfunding",
+      "type": "complements",
+      "via": "company name",
+      "note": "Crowdfunding offers announced and debated on HN."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Reddit r/startups, r/venturecapital archives",
+      "url": "https://academictorrents.com/",
+      "why": "Pushshift Reddit dumps hold startup and finance subreddits; large, licensing-sensitive."
+    },
+    {
+      "name": "GitHub Archive (gharchive.org)",
+      "url": "https://www.gharchive.org/",
+      "why": "Hourly open-source activity events since 2011, an innovation and startup-traction proxy; huge."
+    },
+    {
+      "name": "Product Hunt posts",
+      "url": "https://api.producthunt.com/v2/docs",
+      "why": "Product launches by startups; needs a developer token."
+    },
+    {
+      "name": "Indie Hackers / Lobsters archives",
+      "url": "https://lobste.rs/",
+      "why": "Smaller founder and tech communities."
+    }
+  ]
+}

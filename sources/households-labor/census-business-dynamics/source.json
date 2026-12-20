@@ -1,0 +1,195 @@
+{
+  "id": "census-business-dynamics",
+  "name": "Census Business Dynamics Statistics, County Business Patterns and Business Formation Statistics",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/bds.html",
+  "description": "Three Census series on the US business population: BDS (establishment and firm births, deaths, job creation and destruction by firm age, size, sector, state and metro, 1978-), CBP (establishments, employment, payroll and size classes by NAICS industry and county or ZIP, 1986-) and BFS (monthly new business applications and high-propensity applications by state and sector). One row is a cut of the business universe by year and category. Together they measure small-business formation, survival and local industry structure.",
+  "data_types": [
+    "business demography",
+    "establishment counts",
+    "employment",
+    "payroll",
+    "business applications"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "txt"
+  ],
+  "identifiers": [
+    "NAICS",
+    "state FIPS",
+    "county FIPS",
+    "CBSA/MSA",
+    "ZIP (ZBP)",
+    "firm age and size class"
+  ],
+  "update_frequency": "BDS annual; CBP annual; BFS monthly",
+  "coverage": {
+    "start": "1978 (BDS), 1986 (CBP), 2004 (BFS)",
+    "end": "2023 (BDS, CBP); 2026 (BFS)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/bds/tables/time-series/{vintage}/bds{vintage}*.csv",
+      "https://www2.census.gov/programs-surveys/cbp/datasets/{year}/cbp{yy}co.zip",
+      "https://www2.census.gov/programs-surveys/cbp/datasets/{year}/zbp{yy}detail.zip",
+      "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv",
+      "https://api.census.gov/data/timeseries/bds (key)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 400 static files, no key. BDS 2023 vintage is 190 CSVs (3.3 GB); CBP 1986-2023 is about 1.4 GB zipped. Early CBP years use older layouts (SIC pre-1997) and a few years ship fixed-width text."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Cells are noise-infused or suppressed for disclosure (the 'G', 'N' flags in CBP)."
+  },
+  "size": {
+    "records_estimate": 220000000.0,
+    "bytes_estimate": 16000000000.0,
+    "tokens_estimate": 9100000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: BDS 2023 vintage 190 csvs = 3.33 GB; CBP 1986-2023 zips = 1.42 GB, which expand 8.3x (cbp23co 12.9 MB to 107.7 MB) to 18x (zbp23detail 15.7 MB to 291 MB), taken as about 9x = 12.8 GB. Divided by 1.78 bytes per token measured by ./ofd test on the three sample files. BFS adds under 1 MB. Earlier BDS vintages and SUSB/nonemployer are not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census BDS documentation and tables (official)",
+      "url": "https://www.census.gov/programs-surveys/bds/data/tables.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Table naming and vintage directories."
+    },
+    {
+      "name": "Census CBP datasets directory (official)",
+      "url": "https://www.census.gov/programs-surveys/cbp/data/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming per year."
+    },
+    {
+      "name": "Census Business Formation Statistics (official CSV)",
+      "url": "https://www.census.gov/econ/bfs/index.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Monthly CSV endpoint."
+    },
+    {
+      "name": "eloualiche/entrydatar",
+      "url": "https://github.com/eloualiche/entrydatar",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "R package that packages BDS, CBP and QCEW firm-entry data."
+    }
+  ],
+  "prior_art_searched": "GitHub (business dynamics, CBP), Census documentation.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows per file for bds{latest}.csv, newest cbp{yy}co.zip (Range read) and bfs_monthly.csv. Full run downloads the latest BDS vintage (190 csvs) and every CBP file for 1986-latest (zip and txt), about 5 GB, plus BFS; resumable. BFS is re-downloaded each run. Not included: SUSB, Nonemployer Statistics (leads)."
+  },
+  "edges": [
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "county FIPS, NAICS",
+      "note": "Establishment and payroll counts from UI records vs Census Business Register."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "county FIPS, NAICS, firm age/size",
+      "note": "Same establishments with worker-side detail."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "NAICS, state/county FIPS",
+      "note": "Small-business lending against local business formation."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "complements",
+      "via": "NAICS, ZIP, county",
+      "note": "PPP loans against the CBP universe of employer establishments."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "state, NAICS-like industry",
+      "note": "Exempt capital raising vs overall business formation."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series ids BABATOTALSAUS",
+      "note": "FRED carries BFS business applications series."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "state",
+      "note": "Startup-oriented funding vs formation."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Local construction and business activity."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "County employment and income accounts alongside firm dynamics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Statistics of US Businesses (SUSB)",
+      "url": "https://www.census.gov/programs-surveys/susb.html",
+      "why": "Firm counts by enterprise size and NAICS to 6-digit with receipts; 2.5 GB of files at www2.census.gov/programs-surveys/susb/datasets/."
+    },
+    {
+      "name": "Nonemployer Statistics",
+      "url": "https://www.census.gov/programs-surveys/nonemployer-statistics.html",
+      "why": "The 27 million sole proprietors with no payroll; county x NAICS."
+    },
+    {
+      "name": "Annual Business Survey (ABS) / Annual Survey of Entrepreneurs",
+      "url": "https://www.census.gov/programs-surveys/abs.html",
+      "why": "Owner demographics, innovation and financing of employer firms."
+    },
+    {
+      "name": "Census Business Trends and Outlook Survey (BTOS)",
+      "url": "https://www.census.gov/hfp/btos/",
+      "why": "Biweekly small-business conditions, AI adoption and credit access."
+    },
+    {
+      "name": "Annual Capital Expenditures Survey",
+      "url": "https://www.census.gov/programs-surveys/aces.html",
+      "why": "Capex by industry."
+    },
+    {
+      "name": "Economic Census",
+      "url": "https://www.census.gov/programs-surveys/economic-census.html",
+      "why": "Five-yearly establishment receipts, payroll and employment detail."
+    }
+  ]
+}

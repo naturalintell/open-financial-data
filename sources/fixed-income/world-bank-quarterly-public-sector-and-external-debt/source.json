@@ -1,0 +1,172 @@
+{
+  "id": "world-bank-quarterly-public-sector-and-external-debt",
+  "name": "World Bank Quarterly Public Sector Debt (QPSD) and Quarterly External Debt Statistics (QEDS SDDS)",
+  "vertical": "fixed-income",
+  "publisher": "World Bank (with IMF)",
+  "jurisdiction": "Global",
+  "homepage": "https://datatopics.worldbank.org/debt/qpsd/",
+  "description": "Two quarterly sovereign-debt databases published as bulk CSV: QPSD gives gross and net public sector debt by sub-sector (central government, general government, public corporations), maturity, instrument, creditor residence and currency for about 100 economies since 1995; QEDS-SDDS gives external debt by sector, instrument and maturity for SDDS-subscribing countries since 1998. One row is a country-indicator series with a column per quarter; it is the quarterly, advanced-and-emerging-economy counterpart of the annual IDS developing-country debt tables.",
+  "data_types": [
+    "debt time series",
+    "sovereign debt composition",
+    "external debt"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "ISO3 country code",
+    "World Bank indicator code (e.g. DP.DOD.DECD.CR.PS.CD)",
+    "quarter"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://databankfiles.worldbank.org/public/ddpext_download/QPSD_CSV.zip",
+      "https://databankfiles.worldbank.org/public/ddpext_download/SDDS_CSV.zip",
+      "https://api.worldbank.org/v2/country/all/indicator/{code}?source=20&format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless zips (40 MB and 81 MB); the zips are stored uncompressed and support Range reads."
+  },
+  "license": {
+    "name": "CC BY 4.0 (World Bank Open Data)",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "yes",
+    "notes": "World Bank datasets default to CC BY 4.0 with attribution; individual indicators sourced from national authorities may carry their own notes in the footnote file."
+  },
+  "size": {
+    "records_estimate": 120000,
+    "bytes_estimate": 121140000,
+    "tokens_estimate": 40600000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "world-bank-international-debt-statistics"
+    ],
+    "method": "Remote zip directories list QPSD members 36.09 MB (data) + 3.32 MB (country-series) + 0.37 MB (footnotes) + 0.05 MB and SDDS 81.31 MB: 121.14 MB uncompressed. ./ofd test measured 2.98 bytes/token on the first 100 KB of each member: 121.14 MB / 2.98 = 40.6M tokens. Wide format with many empty cells inflates tokens per observation. unique_fraction 0.85 because QEDS external debt partly overlaps IDS for developing countries.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "World Bank Data360/DataBank QPSD page",
+      "url": "https://datatopics.worldbank.org/debt/qpsd/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Bulk download links come from the DataBank download service."
+    },
+    {
+      "name": "wbgapi / wbdata",
+      "url": "https://github.com/tgherzog/wbgapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python clients for the WB API (source=20 queries); the bulk zip route is cheaper."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for world bank QPSD clients (wbgapi, wbdata) and the WB DataBank download service.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit=N reads the first N KB of each zip member via Range. Full run downloads two zips (121 MB). Re-run quarterly. Another QEDS flavour (GDDS) and the Joint External Debt Hub have no bulk zip at the same path."
+  },
+  "edges": [
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country, debt instrument",
+      "note": "Annual IDS for developing countries against quarterly QPSD/QEDS."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Debt securities outstanding by issuer country against national public debt data."
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "complements",
+      "via": "country, quarter",
+      "note": "Government sector credit in the BIS total credit series."
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Foreign holdings of US Treasuries versus external debt of the US."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "US debt stock",
+      "note": "US federal debt to the penny and MSPD."
+    },
+    {
+      "to": "brazil-tesouro-transparente-public-debt",
+      "type": "complements",
+      "via": "country BR",
+      "note": "National data behind the Brazil QPSD figures."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "country, year",
+      "note": "GDP and fiscal denominators."
+    },
+    {
+      "to": "imf-article-iv-country-reports-dsa",
+      "type": "complements",
+      "via": "country",
+      "note": "IMF debt sustainability analyses explain the debt paths in QPSD."
+    },
+    {
+      "to": "paris-club-debt-treatments",
+      "type": "reports_on",
+      "via": "country",
+      "note": "Restructured bilateral debt reflected in external debt series."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "country, date",
+      "note": "Rating actions against public debt ratios."
+    },
+    {
+      "to": "sec-18k-sovereign-filings",
+      "type": "reports_on",
+      "via": "country",
+      "note": "Sovereign issuer filings with debt tables."
+    },
+    {
+      "to": "uk-dmo-gilt-market-data",
+      "type": "complements",
+      "via": "country GB",
+      "note": "UK gilt market detail behind UK public debt."
+    }
+  ],
+  "leads": [
+    {
+      "name": "World Bank Joint External Debt Hub (JEDH)",
+      "url": "https://www.worldbank.org/en/programs/debt-statistics/jedh",
+      "why": "External debt of 190 economies from creditor and debtor data; source 54 in the WB API."
+    },
+    {
+      "name": "IMF Global Debt Database",
+      "url": "https://www.imf.org/en/Topics/fiscal-policies/Global-Debt-Database",
+      "why": "Long-run public and private debt for 190 countries; IMF site blocks non-browser clients."
+    }
+  ]
+}

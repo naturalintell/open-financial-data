@@ -1,0 +1,153 @@
+{
+  "id": "nl-openbesluitvorming-council-documents",
+  "name": "OpenBesluitvorming.nl: Dutch council documents (municipalities, provinces, water boards), extracted text",
+  "vertical": "public-finance",
+  "publisher": "OpenBesluitvorming (Ontola; successor to Open State Foundation's Open Raadsinformatie)",
+  "jurisdiction": "NL",
+  "homepage": "https://openbesluitvorming.nl/docs/api",
+  "description": "Extracted markdown text of council papers from about 390 Dutch local governments: budgets (programmabegroting, kadernota, jaarstukken), tax and levy ordinances, council decisions, motions and amendments, audit-office (rekenkamer) reports, procurement and subsidy decisions, with the meeting each belongs to. It is the Dutch counterpart of US Legistar and iBabs/NotuBiz portals, collected daily from the meeting-software vendors.",
+  "data_types": [
+    "council documents",
+    "budgets and annual accounts",
+    "motions and amendments",
+    "audit reports"
+  ],
+  "formats": [
+    "ndjson",
+    "json",
+    "markdown",
+    "pdf"
+  ],
+  "identifiers": [
+    "entity_id",
+    "meeting_id",
+    "organisation key",
+    "municipality name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "about 2010 (varies by municipality)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "60 units per minute token bucket; an entity costs 1 unit, a snapshot page of 1000 about 1 unit. Original files: at most 2 per second, ask the maintainers before bulk (over 500 files or 1 GB a day).",
+    "endpoints": [
+      "https://openbesluitvorming.nl/api/sources",
+      "https://openbesluitvorming.nl/api/export/snapshot?source={key}&limit=1000",
+      "https://openbesluitvorming.nl/api/entities/{entity_id}",
+      "https://openbesluitvorming.nl/api/stats"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "Keyless API and NDJSON snapshot export, but the extracted text is only served by one /api/entities call per document at 60 units per minute: 6.58M documents is about 76 days of uninterrupted calls from one client (a later check confirmed documentCount 6,580,902 on 2026-12-12). That is a strict rate limit over a very long crawl, so level 4 for the full collection; with an arrangement from the maintainers (open an issue on github.com/ontola/openbesluitvorming) for bulk text it could drop to 2. About a third of sampled documents have empty text (scans without OCR); 4 of 12 in the re-check sample."
+  },
+  "license": {
+    "name": "CC0 1.0 (dataset entry on data.overheid.nl); underlying documents are Dutch government records",
+    "url": "https://data.overheid.nl/en/dataset/openbesluitvorming-nl",
+    "redistribution": "yes",
+    "notes": "Catalogued as CC0 on data.overheid.nl. The API page sets usage rules (rate limits, no mirroring of original files without arrangement), which this fetcher obeys. Documents can contain personal data of residents; build filters should keep finance and policy papers. The CC0 label is on the older Open State Foundation entry (updated 2022) of data.overheid.nl; the current API (github.com/ontola/openbesluitvorming API.md) has usage rules but no separate data licence. Council papers include residents' objection letters (zienswijzen) and similar: a build must keep only finance and policy papers."
+  },
+  "size": {
+    "records_estimate": 6580807,
+    "bytes_estimate": 88000000000,
+    "tokens_estimate": 3200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: /api/stats reports documentCount 6,580,807 (327 organisations at the time of the count; /api/sources lists 394 keys). Measured on 32 random documents from the first snapshot page of 8 randomly chosen organisations: mean 3,300 tokens of markdownText per document (median 1,150; cf estimate_text), so the whole index holds about 21.7B tokens. Finance share: 1,500-character chunks with 3 or more distinct finance terms (begroting, jaarrekening, kadernota, belasting, heffing, subsidie, krediet, lening, tarief, OZB, aanbesteding, rekenkamer, euro sign...) held 14.6% of tokens. 21.7B x 0.146 = about 3.2B. Small sample, first-page bias (oldest or arbitrary documents): confidence low; range 1.5B to 6B. Note: difficulty 4 means this source does not count toward the headline whatever its tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ontola/openbesluitvorming",
+      "url": "https://github.com/ontola/openbesluitvorming",
+      "license": "unknown (no licence field on GitHub)",
+      "used": "yes",
+      "notes": "API.md documents the export, entity and rate-limit rules; fetch.py follows them."
+    },
+    {
+      "name": "openstate/open-raadsinformatie",
+      "url": "https://github.com/openstate/open-raadsinformatie/",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Predecessor project with per-vendor importers (Notubiz, iBabs, GemeenteOplossingen); API at api.openraadsinformatie.nl no longer answers."
+    },
+    {
+      "name": "ontola/ori-search",
+      "url": "https://github.com/ontola/ori-search",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Elasticsearch front end for the old ORI index."
+    }
+  ],
+  "prior_art_searched": "GitHub (ontola, openstate), data.overheid.nl dataset page, the project's API.md.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts documents. Full run: for each of about 394 source keys page the snapshot (cursor in X-Next-Cursor) and fetch each Document entity; resumable through state.json. Pace is about 1 entity per second, so 6.6M documents need months from one client: ask the maintainers for the markdown objects in bulk (markdown_key in each export record) before running at scale. Some keys return 400 for the snapshot (e.g. alphen_aan_den_rijn) and are skipped."
+  },
+  "edges": [
+    {
+      "to": "netherlands-officiele-bekendmakingen",
+      "type": "complements",
+      "via": "municipality",
+      "note": "National and water-board gazettes; council papers are the local decision record behind local ordinances."
+    },
+    {
+      "to": "statistics-netherlands-cbs",
+      "type": "complements",
+      "via": "municipality code (gemeentecode)",
+      "note": "CBS open data per municipality; budgets and decisions here."
+    },
+    {
+      "to": "legistar-municipal-legislation",
+      "type": "complements",
+      "via": "concept",
+      "note": "US council legislation; same role in another country."
+    },
+    {
+      "to": "legistar-event-agendas-and-minutes",
+      "type": "complements",
+      "via": "concept",
+      "note": "US council agendas and minutes."
+    },
+    {
+      "to": "nl-tweede-kamer-verslagen",
+      "type": "complements",
+      "via": "concept",
+      "note": "National parliament debates; this is the local layer."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "reports_on",
+      "via": "municipality / contract",
+      "note": "Council decisions authorise procurements later published in TED."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "concept",
+      "note": "Dutch court decisions (including administrative law on municipal levies and procurement); this is the council decision layer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Gemeenteblad / Provinciaal blad on officielebekendmakingen.nl",
+      "url": "https://zoek.officielebekendmakingen.nl/",
+      "why": "Local ordinances (belastingverordeningen, subsidieregelingen) as official gazette XML; check whether netherlands-officiele-bekendmakingen covers the local blads."
+    },
+    {
+      "name": "Iv3 / Gemeentefinancien (CBS, Rijksoverheid)",
+      "url": "https://www.cbs.nl/nl-nl/onze-diensten/open-data",
+      "why": "Tabular municipal accounts to join with the begroting text."
+    }
+  ]
+}

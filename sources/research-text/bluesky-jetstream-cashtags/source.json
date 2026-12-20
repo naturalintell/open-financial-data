@@ -1,0 +1,141 @@
+{
+  "id": "bluesky-jetstream-cashtags",
+  "name": "Bluesky Jetstream: finance posts (cashtags and market keywords)",
+  "vertical": "research-text",
+  "publisher": "Bluesky Social PBC (open AT Protocol firehose)",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/bluesky-social/jetstream",
+  "description": "Live public Bluesky posts filtered for cashtags ($AAPL, $BTC) and finance keywords, delivered as JSON over the open Jetstream WebSocket with author DID, timestamp, language, reply flag and text. An open, keyless replacement for the closed Twitter/StockTwits firehoses for retail market sentiment, usable for event studies against price data.",
+  "data_types": [
+    "social media posts",
+    "retail sentiment"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "cashtag ticker",
+    "author DID",
+    "time_us cursor"
+  ],
+  "update_frequency": "real time (collect continuously; cursor replay is limited to about 72 hours)",
+  "coverage": {
+    "start": "2024 (collection starts when run)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Public Jetstream instances (jetstream1/2.us-east/us-west.bsky.network), no key; one WebSocket connection with wantedCollections=app.bsky.feed.post is about 10-50 Mbit of compressed-free JSON, so connect from a stable host.",
+    "endpoints": [
+      "wss://jetstream2.us-east.bsky.network/subscribe?wantedCollections=app.bsky.feed.post",
+      "wss://jetstream1.us-west.bsky.network/subscribe?cursor={time_us}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key, but history is not retrievable (cursor replay about 72 h), so a long-running collector is needed; the fetcher includes a stdlib WebSocket client. The public search API (public.api.bsky.app searchPosts) answers 403 from scripts, so the firehose is the route."
+  },
+  "license": {
+    "name": "User-generated content, public AT Protocol; Bluesky Terms of Service and each author's copyright",
+    "url": "https://bsky.social/about/support/tos",
+    "redistribution": "conditional",
+    "notes": "The stream is public and open by design, but posts remain the authors' copyright and contain personal data (DIDs, handles in text). Do not republish raw posts; keep for research and aggregate."
+  },
+  "size": {
+    "records_estimate": 2600000,
+    "bytes_estimate": 400000000,
+    "tokens_estimate": 130000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "One year of continuous collection. Measured over 35 s: 1,418 posts seen (about 40/s at that hour) and 3 kept (0.2%) by the cashtag/keyword filter, tiny sample. Assume about 7,000 matching posts per day (3.5M posts/day x 0.2%) = 2.6M per year x about 50 tokens (3.08 bytes per token measured on 3 posts) = 1.3e8 tokens per year of collection. Platform volume has been growing, so this is conservative; low confidence on the hit rate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "bluesky-social/jetstream",
+      "url": "https://github.com/bluesky-social/jetstream",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Event format, endpoints and cursor semantics."
+    },
+    {
+      "name": "Bluesky firehose research datasets on Hugging Face (e.g. alpindale/two-million-bluesky-posts, CC0)",
+      "url": "https://huggingface.co/datasets/alpindale/two-million-bluesky-posts",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Static samples of the same stream; too small and undated for finance use."
+    }
+  ],
+  "prior_art_searched": "GitHub (bluesky-social/jetstream, atproto firehose clients), HuggingFace Bluesky datasets.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = stop after N matching posts or 75 s. Full run listens for OFD_BSKY_SECONDS (default 3600) per invocation, appending hourly jsonl files and storing the last time_us in cursor.txt so the next run resumes; schedule it repeatedly (or run it as a daemon). Hosts may drop idle connections; the loop exits cleanly and the cursor is kept."
+  },
+  "edges": [
+    {
+      "to": "reddit-finance-arctic-shift",
+      "type": "complements",
+      "via": "cashtag / ticker",
+      "note": "Same retail-discussion role, different platform and era."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "cashtag ticker",
+      "note": "Cashtags resolve to ticker then CIK."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "joins_on",
+      "via": "ticker, time",
+      "note": "Sentiment versus returns."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "joins_on",
+      "via": "crypto ticker ($BTC, $ETH)",
+      "note": "Crypto discussion versus price."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Short-squeeze chatter versus reported short interest."
+    },
+    {
+      "to": "hacker-news-archive",
+      "type": "complements",
+      "note": "Technology-sector discussion archive."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bluesky firehose archives (Internet Archive / HF 'bluesky-post-archive')",
+      "url": "https://huggingface.co/datasets?search=bluesky",
+      "why": "Historical post dumps for back-fill; check licence per set."
+    },
+    {
+      "name": "Mastodon public timelines (mastodon.social streaming API)",
+      "url": "https://docs.joinmastodon.org/methods/streaming/",
+      "why": "Open streaming API with hashtag timelines (#stocks, #crypto); instance terms vary."
+    },
+    {
+      "name": "StockTwits public API",
+      "url": "https://api.stocktwits.com/api/2/streams/symbol/AAPL.json",
+      "why": "Cashtag-native stream; terms forbid bulk reuse and API is bot-protected (blocked)."
+    },
+    {
+      "name": "X/Twitter finance cashtag archives",
+      "url": "https://developer.x.com/",
+      "why": "Paid API only; blocked for open corpus."
+    }
+  ]
+}

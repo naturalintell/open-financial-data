@@ -1,0 +1,137 @@
+{
+  "id": "bis-export-enforcement-orders",
+  "name": "BIS export-enforcement orders (settlements, denial orders, temporary denial orders, charging letters)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Department of Commerce, Bureau of Industry and Security",
+  "jurisdiction": "US",
+  "homepage": "https://www.bis.gov/enforcement/export-violations",
+  "description": "About 1,130 administrative orders under the Export Administration Regulations, 2007 to present: case ID (E####), respondent, order date and the PDF order (settlement and civil penalty, denial of export privileges, temporary denial orders against airlines and traders), plus a small charging-letter list. Records export-control and sanctions-evasion penalties on companies.",
+  "data_types": [
+    "enforcement orders",
+    "export control penalties"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "case ID (E####)",
+    "respondent name",
+    "order date"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2007",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://www.bis.gov/enforcement/export-violations",
+      "https://www.bis.gov/enforcement/charging-letters",
+      "https://www.bis.gov/media/documents/{file}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Fetching is trivial, but about half of the sampled order PDFs are scans with no text layer, so OCR is needed to get usable text."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bis.gov/",
+    "redistribution": "yes",
+    "notes": "US federal agency orders."
+  },
+  "size": {
+    "records_estimate": 1133,
+    "bytes_estimate": 1500000000,
+    "tokens_estimate": 4000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Table has 1,133 rows with 1,020 PDF links. Of 10 sampled PDFs, 5 had no text layer (<40 characters) and the others 18k-69k characters. Assume half have text at ~7k tokens: 1,100 x 0.5 x 7k = ~4M (scans would add if OCRed). Live recount 2026-12: 1,132 rows (1,113 links) plus 6 charging letters, 1,119 distinct PDFs; 6 of the 10 sampled PDFs (mostly recent TDO renewals) had no text layer.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BIS enforcement pages",
+      "url": "https://www.bis.gov/enforcement",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Tables parsed directly."
+    }
+  ],
+  "prior_art_searched": "bis.gov, GitHub; consolidated screening list code exists but not for orders.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = newest N export-violation rows with PDFs. Full run ~1,100 PDFs (~1.5 GB); many are scanned images needing OCR."
+  },
+  "edges": [
+    {
+      "to": "bis-entity-list",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Entity List designations versus penalties."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Sanctioned parties in temporary denial orders."
+    },
+    {
+      "to": "ofac-civil-penalties-enforcement",
+      "type": "complements",
+      "via": "respondent name",
+      "note": "Joint BIS/OFAC settlements."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Denied persons aggregated there."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "respondent name",
+      "note": "Criminal export prosecutions."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "note": "Sanctions regimes whose evasion is penalised."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "reports_on",
+      "via": "HS / ECCN items",
+      "note": "Controlled goods in orders."
+    },
+    {
+      "to": "dhs-uflpa-entity-list",
+      "type": "complements",
+      "via": "entity name"
+    },
+    {
+      "to": "ofac-recent-actions",
+      "type": "complements",
+      "via": "entity name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS Consolidated Screening List API",
+      "url": "https://www.trade.gov/consolidated-screening-list",
+      "why": "Merged US restricted-party lists (needs a free key)."
+    }
+  ]
+}

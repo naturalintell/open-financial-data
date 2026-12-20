@@ -1,0 +1,129 @@
+{
+  "id": "czech-obchodni-rejstrik-open-data",
+  "name": "Czech Commercial Register (Obchodni rejstrik) open data: full entity histories",
+  "vertical": "company-filings",
+  "publisher": "Ministry of Justice of the Czech Republic (dataor.justice.cz)",
+  "jurisdiction": "CZ",
+  "homepage": "https://dataor.justice.cz/",
+  "description": "Complete extracts of the Czech commercial register by legal form, court and year: one row per entity with every register entry and its validity dates (name, seat, statutory body members, shareholders and stakes, share capital, scope of business, liquidation, bankruptcy and merger entries, references to deposited accounts). It is the authoritative Czech corporate registry for governance and ownership events behind company financials.",
+  "data_types": [
+    "registry",
+    "structured",
+    "governance"
+  ],
+  "formats": [
+    "csv.gz",
+    "xml.gz"
+  ],
+  "identifiers": [
+    "ICO (Czech company id)",
+    "court file number (spisova znacka)"
+  ],
+  "update_frequency": "yearly snapshots plus monthly refresh of the current-year files",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; fetcher throttles per host",
+    "endpoints": [
+      "https://dataor.justice.cz/api/3/action/package_list",
+      "https://dataor.justice.cz/api/file/{form}-{full|actual}-{court}-{year}.csv.gz",
+      "https://dataor.justice.cz/api/file/{form}-{full|actual}-{court}-{year}.xml.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 230 files per kind for the current year, each a static gzip download. The server ignores Range requests, so each file must be downloaded whole; the udaje column is a nested non-JSON string (key=value) that needs a custom parser."
+  },
+  "license": {
+    "name": "Czech Ministry of Justice open data terms of use",
+    "url": "http://dataor.justice.cz/files/ISVR_OpenData_Podminky_uziti.pdf",
+    "redistribution": "conditional",
+    "notes": "ISVR terms v1.0 (4 Mar 2019, checked): data may be copied, distributed, used and cited; the datasets are declared not a copyright-protected database and not covered by the database sui generis right. The extracts contain personal data (statutory body members, partners) under GDPR: the recipient becomes the data controller and must meet GDPR duties, so redistribution is conditional. The terms list non-commercial use among permitted uses; no explicit attribution clause found."
+  },
+  "size": {
+    "records_estimate": 2000000,
+    "bytes_estimate": 7900000000,
+    "tokens_estimate": 2500000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "czech-ares-register"
+    ],
+    "method": "Summed Content-Length of the 231 full csv.gz files for 2026 = 0.714 GB gzip; measured expansion about 11x on three truncated samples (about 7.9 GB); 3.16 bytes per token measured by ./ofd test. Older yearly files repeat most entities and are excluded. unique_fraction discounts overlap of entity master data with ARES. Audit: kind changed from text to mixed (register rows with nested key=value entries: names, ids, addresses, dates, plus some free-text scope-of-business entries); not prose, so it leaves the text headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "dataor.justice.cz CSV metadata (CSVW)",
+      "url": "https://dataor.justice.cz/files/opendata-csv-metadata.json",
+      "license": "Czech open data terms",
+      "used": "yes",
+      "notes": "Column schema; CKAN package_list enumerates datasets."
+    }
+  ],
+  "prior_art_searched": "GitHub search 'dataor.justice.cz'; found small ad hoc scripts only. CKAN API is the official route.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of datasets, each truncated to 400 KB. Full run: the 231 'full' csv.gz files of the newest year, about 0.7 GB; set KIND/YEARS in fetch.py for 'actual' or history. Resumable by file."
+  },
+  "edges": [
+    {
+      "to": "czech-ares-register",
+      "type": "complements",
+      "via": "ICO",
+      "note": "ARES aggregates the registers; this is the court register with full entry history."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ICO as registration id",
+      "note": "Czech LEI records cite the ICO."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "joins_on",
+      "via": "LEI via ICO/name",
+      "note": "Czech ESEF issuers match register entities."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "ICO / entity name",
+      "note": "Beneficial-ownership view of the same companies."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Czech public contractors carry ICO in TED notices."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "company name",
+      "note": "Equivalent national registry for cross-border groups."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Czech Sbirka listin (deposited accounts) at or.justice.cz",
+      "url": "https://or.justice.cz/ias/ui/rejstrik",
+      "why": "Annual accounts PDFs deposited by companies; web portal only, no bulk."
+    },
+    {
+      "name": "Czech Insolvency Register (ISIR) open data",
+      "url": "https://isir.justice.cz/isir/common/stat.do",
+      "why": "Insolvency proceedings keyed by ICO."
+    }
+  ]
+}

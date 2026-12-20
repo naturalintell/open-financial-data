@@ -1,0 +1,140 @@
+{
+  "id": "kl3m-fdlp-government-publications",
+  "name": "KL3M FDLP (Federal Depository Library Program publications, pre-tokenized)",
+  "vertical": "regulation",
+  "publisher": "ALEA Institute (KL3M Data Project)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/alea-institute/kl3m-data-fdlp",
+  "description": "279,088 documents from the US Government Publishing Office's Federal Depository Library Program catalogue (GPO and 'lps' collections: agency reports, hearings, statistical abstracts, bulletins and web archives of agency sites), as parquet token ids in the KL3M corpus, mostly PDFs converted to text. Only a few percent is finance (Treasury, SEC, Federal Reserve, GAO, CBO, hearings on banking and taxation), but it is a ready-made bulk route to PDF-era government text the directory otherwise reaches one publisher at a time.",
+  "data_types": [
+    "agency reports",
+    "hearings",
+    "bulletins",
+    "web archive pages"
+  ],
+  "formats": [
+    "parquet (kl3m-004-128k-cased token ids)"
+  ],
+  "identifiers": [
+    "GPO FDLP catalogue id (gpoNNNNN / lpsNNNNN in identifier)"
+  ],
+  "update_frequency": "static snapshot (v1.1, 2025-2026)",
+  "coverage": {
+    "start": "1900s",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/alea-institute/kl3m-data-fdlp/tree/main/data",
+      "https://huggingface.co/datasets/alea-institute/kl3m-data-fdlp/resolve/main/data/train-{nnnnn}-of-00060.parquet",
+      "https://huggingface.co/alea-institute/kl3m-004-128k-cased/resolve/main/tokenizer.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "60 public parquet files (9.7 GB), no key; the pages are ZSTD-compressed parquet and the text is token ids, so the collection run needs pyarrow and tokenizers. Finance filtering is a downstream step."
+  },
+  "license": {
+    "name": "CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material",
+    "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-snapshot-20250324",
+    "redistribution": "yes",
+    "notes": "Dataset card says CC-BY-4.0 and that every source was screened as public domain, US government work or permissively licensed; the KL3M paper (arXiv 2504.07854) documents the legal basis."
+  },
+  "size": {
+    "records_estimate": 279088,
+    "bytes_estimate": 30000000000,
+    "tokens_estimate": 275000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "gao-reports",
+      "crs-reports",
+      "congressional-hearings",
+      "govinfo-congressional-serial-set",
+      "cbo-publications"
+    ],
+    "method": "Exact row and token counts from the 60 parquet footers: 279,088 rows, 7.43B kl3m tokens (3.88 bytes per token measured by ./ofd test). General government text, so only the finance share is counted: a keyword classifier on the first 400 tokens of 2,400 rows from 12 random files (documents with at least 3 and at least 12 per 1,000 words of securities, bank, financ-, monetary, treasury, tax, credit, insurance, loan, mortgage, fiscal, inflation, pension, accounting, audit, economic terms) flags 5.0% of documents holding 4.1% of tokens. 7.43B x 4.1% x 0.9 (a few documents appear in both plain and markdown extractions) = about 0.28B. unique_fraction 0.5: FDLP includes hearings, GAO and CBO documents that gao-reports, congressional-hearings and cbo-publications already carry. Low confidence (head-only classifier, 10 random files).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "alea-institute/kl3m-data (acquisition pipeline)",
+      "url": "https://github.com/alea-institute/kl3m-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Source code that produced the corpus; the S3 originals (s3://data.kl3m.ai) are requester-pays, so the Hugging Face parquet is the easy route."
+    },
+    {
+      "name": "alea-institute/kl3m-004-128k-cased tokenizer",
+      "url": "https://huggingface.co/alea-institute/kl3m-004-128k-cased",
+      "license": "CC-BY-4.0 (model card)",
+      "used": "yes",
+      "notes": "tokenizer.json is a byte-level BPE; fetch.py contains a stdlib decoder that turns token ids back into text."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card (v1.1 re-extraction notes), GitHub alea-institute/kl3m-data, GPO FDLP catalogue.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "Sample mode: limit=N rows decoded from random row groups of random parquet files (needs the zstd command, otherwise the rows API). 60 parquet files, 9.7 GB, resumable by file. Finance filtering by keyword or agency in the identifier is downstream. The card flags 20 right-to-left rows in flags/train_exclude.parquet."
+  },
+  "edges": [
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "via": "GPO publication / report number",
+      "note": "GAO reports are part of the FDLP catalogue."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "GPO publication",
+      "note": ""
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "CHRG package id (appears in identifiers)",
+      "note": "Hearing PDFs from govinfo are among the files."
+    },
+    {
+      "to": "cbo-publications",
+      "type": "complements",
+      "via": "GPO publication",
+      "note": ""
+    },
+    {
+      "to": "govinfo-congressional-serial-set",
+      "type": "complements",
+      "via": "GPO publication",
+      "note": ""
+    },
+    {
+      "to": "kl3m-dotgov-federal-websites",
+      "type": "complements",
+      "via": "same KL3M corpus",
+      "note": "Agency website text vs depository publications."
+    },
+    {
+      "to": "fed-board-annual-reports",
+      "type": "complements",
+      "via": "GPO publication",
+      "note": "Depository copies of Federal Reserve reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KL3M govinfo-* repos (govpub, econi, cdoc, gaoreports, chrg, crpt, budget, statute ...)",
+      "url": "https://huggingface.co/alea-institute",
+      "why": "Per-collection tokenized GovInfo text; econi (Economic Indicators) and budget are finance relevant; mostly overlap govinfo-* sources already in the directory."
+    }
+  ]
+}

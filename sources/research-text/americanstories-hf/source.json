@@ -1,0 +1,151 @@
+{
+  "id": "americanstories-hf",
+  "name": "AmericanStories: article-level OCR of US historical newspapers, 1774-1963 (Chronicling America, Hugging Face)",
+  "vertical": "research-text",
+  "publisher": "Dell Research Lab, Harvard (derived from Library of Congress Chronicling America)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/dell-research-harvard/AmericanStories",
+  "description": "Layout-aware article text extracted from about 20 million public-domain US newspaper page scans in the Library of Congress Chronicling America collection: one JSON per page with headline, article text, byline and bounding boxes. A general-interest newspaper corpus; the finance content (market reports, bank failures, panics, bond and stock news, advertisements of securities) is a small share that would need filtering, but it records how the public and press reacted to crises and policy across 190 years.",
+  "data_types": [
+    "newspaper article text",
+    "page layout"
+  ],
+  "formats": [
+    "tar.gz of json"
+  ],
+  "identifiers": [
+    "LCCN (newspaper)",
+    "page scan id",
+    "date"
+  ],
+  "update_frequency": "static (updated March 2025)",
+  "coverage": {
+    "start": "1774",
+    "end": "1963"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; no token needed for public datasets",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/dell-research-harvard/AmericanStories/tree/main",
+      "https://huggingface.co/datasets/dell-research-harvard/AmericanStories/resolve/main/faro_<year>.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTTP downloads, no key, but 180 files and about 340 GB; per-year files for 1900-1920 are 6 GB each. The original loc.gov and chroniclingamerica.loc.gov sites returned a Cloudflare challenge to automated clients, so this mirror is the route."
+  },
+  "license": {
+    "name": "CC BY 4.0 (underlying scans public domain)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribution to Dell et al. (arXiv:2308.12477)."
+  },
+  "size": {
+    "records_estimate": 20000000,
+    "bytes_estimate": 480000000000,
+    "tokens_estimate": 100000000000,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "chronicling-america-ocr"
+    ],
+    "method": "HF tree API: 180 year archives, 340 GB gzipped. Measured on faro_1791: 16 page JSONs, 549 KB raw, 164 KB of article text, 116 KB gzipped, so text is about 1.4x the gzipped size: 340 GB x 1.42 = 480 GB of text / 4.2 bytes per token = about 110B tokens, recorded as 100B. Extrapolated from one tiny early year, so low confidence. Marked marginal: general-interest news, not selected for finance. Same Chronicling America OCR as the catalogued chronicling-america-ocr (this is Dell et al.'s article-segmented re-extraction), so unique_fraction is 0: chronicling-america-ocr keeps the headline count; this version has cleaner article-level text and better layout metadata.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AmericanStories GitHub (dell-research-harvard)",
+      "url": "https://github.com/dell-research-harvard/AmericanStories",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Pipeline and loading code; the fetcher reads the tar.gz files directly."
+    },
+    {
+      "name": "biglam/AmericanStories-parquet",
+      "url": "https://huggingface.co/datasets/biglam/AmericanStories-parquet",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Parquet re-encoding with article text only."
+    }
+  ],
+  "prior_art_searched": "Hugging Face, GitHub, arXiv paper; LoC Chronicling America API probed and found behind a Cloudflare challenge.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit=N takes the N smallest year archives (1770s-1790s, under 200 KB each). Full run is 180 files, 340 GB; 1900-1920 files are about 6 GB each. For a finance-only slice, filter articles by keyword (bank, panic, stock exchange, Treasury) after download."
+  },
+  "edges": [
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "date",
+      "note": "Specialist financial weekly versus general newspapers of the same dates."
+    },
+    {
+      "to": "jst-macrohistory-database",
+      "type": "reports_on",
+      "via": "year / crisis",
+      "note": "Press reaction to the crises dated in JST."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "date / bank name",
+      "note": "Local newspaper reporting of bank failures and runs."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "via": "date",
+      "note": "Primary Federal Reserve documents versus contemporary press."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "via": "date",
+      "note": "Press coverage of legislative debates."
+    },
+    {
+      "to": "shiller-us-market-data",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Market narrative behind the price series."
+    },
+    {
+      "to": "chronicling-america-ocr",
+      "type": "derived_from",
+      "via": "LCCN / issue date / page",
+      "note": "Article-level re-extraction of the same Library of Congress page scans and OCR."
+    },
+    {
+      "to": "trove-newspaper-articles",
+      "type": "complements",
+      "via": "date",
+      "note": "Australian counterpart newspaper text."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Chronicling America bulk OCR (loc.gov)",
+      "url": "https://www.loc.gov/collections/chronicling-america/",
+      "why": "Official source with page-level OCR and API; blocked to automated clients by Cloudflare at test time."
+    },
+    {
+      "name": "Trove (Australia) newspaper articles API",
+      "url": "https://trove.nla.gov.au/about/create-something/using-api",
+      "why": "Free key; Australian press 1803-1954, strong financial columns."
+    },
+    {
+      "name": "Papers Past (NZ) via DigitalNZ API",
+      "url": "https://digitalnz.org/developers",
+      "why": "NZ newspapers, free API key."
+    }
+  ]
+}

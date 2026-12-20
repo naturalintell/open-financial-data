@@ -1,0 +1,173 @@
+{
+  "id": "nih-reporter",
+  "name": "NIH RePORTER ExPORTER bulk data",
+  "vertical": "venture-innovation",
+  "publisher": "National Institutes of Health",
+  "jurisdiction": "US",
+  "homepage": "https://reporter.nih.gov/exporter",
+  "description": "Per-fiscal-year bulk files covering every NIH-funded project since FY1985: project metadata (institution, PI, IC, activity code, funding, dates, NAICS-like organisation fields), full abstract text, linked publications (PMIDs), plus cumulative tables of patents and clinical studies resulting from NIH support. It is the main public record of biomedical R&D funding, including SBIR/STTR awards to biotech startups, and links grants to patents and to later company outcomes.",
+  "data_types": [
+    "grant records",
+    "research abstracts",
+    "publication links",
+    "patent links",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "APPLICATION_ID",
+    "CORE_PROJECT_NUM / project number",
+    "ORG_DUNS / UEI",
+    "PMID",
+    "patent number",
+    "NCT id (clinical studies)",
+    "CFDA/ALN"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1985",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No documented limit; files are 20-230 MB each, served via a signed redirect with no Range support",
+    "endpoints": [
+      "https://reporter.nih.gov/exporter/projects/download/{FY}",
+      "https://reporter.nih.gov/exporter/abstracts/download/{FY}",
+      "https://reporter.nih.gov/exporter/publications/download/{FY}",
+      "https://reporter.nih.gov/exporter/linktables/download/{FY}",
+      "https://reporter.nih.gov/exporter/patents/download",
+      "https://reporter.nih.gov/exporter/clinicalstudies/download",
+      "https://api.reporter.nih.gov/v2/projects/search (POST, keyless, 500 per page, 15,000 offset cap)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 165 plain GETs of static zips, no key. Files are 30-230 MB each and the redirect target has no Range support, so sampling reads the head of the stream instead. The v2 JSON API is an alternative but caps offsets at 15,000 per query."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://reporter.nih.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "NIH RePORTER data is open federal data; abstracts are written by applicants and published by NIH. Contact PI names are included."
+  },
+  "size": {
+    "records_estimate": 2600000,
+    "bytes_estimate": 12700000000,
+    "tokens_estimate": 2830000000,
+    "kind": "mixed",
+    "method": "Uncompressed CSV sizes measured from zips for FY1990/2000/2010/2018/2023 (projects 30/54/158/129/212 MB, abstracts 60/148/229/211/229 MB, publications 14/21/44/56/59 MB) and interpolated across FY1985-2025: about 4.3 GB projects + 6.9 GB abstracts + 1.35 GB publications + 0.17 GB link tables + 17 MB patents/clinical = 12.7 GB; divided by 4.48 bytes/token measured by ./ofd test on the FY2025 sample. About 60-80k project rows per year over 41 years.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NIH RePORTER ExPORTER (official)",
+      "url": "https://reporter.nih.gov/exporter",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Download URL pattern /exporter/<kind>/download/<FY> confirmed from the site's own JS routes and live requests."
+    },
+    {
+      "name": "NIH RePORTER API v2 (official)",
+      "url": "https://api.reporter.nih.gov/",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Keyless POST JSON search used to verify field names and counts; not used in the fetcher because bulk files are simpler."
+    },
+    {
+      "name": "nihexporter (R package) / community loaders",
+      "url": "https://github.com/jayhesselberth/nihexporter",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shows the table layout of ExPORTER files; not needed for download."
+    }
+  ],
+  "prior_art_searched": "reporter.nih.gov exporter page and JS bundle, api.reporter.nih.gov docs, GitHub search for ExPORTER loaders.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Run with no limit: 4 kinds x ~41 fiscal years of zips (about 12.7 GB uncompressed, 3 GB compressed) plus Patents.csv and ClinicalStudies.csv; resumable by skipping existing files. The newest FY returns 404 until published. Parsing: abstracts join to projects on APPLICATION_ID."
+  },
+  "edges": [
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "project number",
+      "note": "HHS SBIR/STTR awards (activity codes R41-R44, U43-U44) are in both."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "complements",
+      "note": "Sister federal research funder."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "NIH patents table keyed on US patent numbers."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "patent number",
+      "note": "Full text of NIH-linked patents."
+    },
+    {
+      "to": "clinicaltrials-gov",
+      "type": "joins_on",
+      "via": "NCT id",
+      "note": "Clinical studies table links projects to registered trials."
+    },
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "award ID / UEI",
+      "note": "NIH grants as federal assistance awards."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "PMID",
+      "note": "Publications cited as funded by each project."
+    },
+    {
+      "to": "grants-gov-opportunities",
+      "type": "influences",
+      "via": "opportunity number",
+      "note": "NIH funding opportunity announcements precede awards."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NIH iCite citation metrics",
+      "url": "https://icite.od.nih.gov/api",
+      "why": "Citation counts and relative citation ratios for PubMed papers, linkable through PMIDs in publication tables."
+    },
+    {
+      "name": "NIH RePORTER API v2 (JSON, includes terms and spending categories)",
+      "url": "https://api.reporter.nih.gov/",
+      "why": "Adds RCDC spending categories and project terms not in bulk CSVs."
+    },
+    {
+      "name": "NIH Data Book (budget and success rates)",
+      "url": "https://report.nih.gov/nihdatabook/",
+      "why": "Aggregated funding and award statistics."
+    },
+    {
+      "name": "Bayh-Dole iEdison invention reports (summary stats)",
+      "url": "https://www.iedison.gov/",
+      "why": "Federally funded invention disclosures and licensing; only aggregate public reports."
+    }
+  ]
+}

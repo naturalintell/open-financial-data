@@ -1,0 +1,143 @@
+{
+  "id": "openalex-content-fulltext",
+  "name": "OpenAlex content API: Grobid TEI full text of open-access economics and business works (4.8 M works, paid beyond 100 files a day)",
+  "vertical": "research-text",
+  "publisher": "OpenAlex (OurResearch)",
+  "jurisdiction": "Global",
+  "homepage": "https://help.openalex.org/access/fulltext/",
+  "description": "OpenAlex keeps its own copy of the full text of about 73 M open-access works as PDF and about 69 M as machine-readable TEI XML parsed by Grobid. Filtering the works API by field (Economics, Econometrics and Finance, Business, Management and Accounting) and has_content.grobid_xml selects 4.8 M works whose body text can be downloaded one file per request. It is the cleanest per-field route to scholarly full text, but every file costs a cent.",
+  "data_types": [
+    "academic full text (TEI XML)",
+    "PDF"
+  ],
+  "formats": [
+    "xml",
+    "pdf"
+  ],
+  "identifiers": [
+    "OpenAlex work id",
+    "DOI",
+    "topic id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free key: 1 USD per day = about 100 content files (0.01 USD each). Pay-as-you-go prepaid usage in 1 USD steps; Member plans 20-100 USD per day; bucket sync only with the Member+ plan and a sales contract.",
+    "endpoints": [
+      "https://api.openalex.org/works?filter=primary_topic.field.id:20|14,has_content.grobid_xml:true",
+      "https://content.openalex.org/works/{work_id}.grobid-xml?api_key=KEY",
+      "https://content.openalex.org/works/{work_id}.pdf?api_key=KEY"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Paywalled at scale: the content API charges 0.01 USD per file (10 USD per 1,000 downloads, https://help.openalex.org/access/example-costs/) and a free key gets 1 USD a day, about 100 files. The 4.8 M economics and business works would cost about 48,000 USD through the API or CLI, or need a Member+ plan (10,000 USD a year) plus the PDF sync add-on by contract. A free-key sample is possible, so it is catalogued as needs_setup, not blocked. Free-tier counting: it does not count toward the headline (difficulty above 2)."
+  },
+  "license": {
+    "name": "OpenAlex data CC0; the documents keep their open-access licences",
+    "url": "https://help.openalex.org/access/pricing/",
+    "redistribution": "conditional",
+    "notes": "Metadata is CC0. Each full text is an open-access work with its own licence (see best_oa_location.license in the works record); filter on cc-by for the cleanest reuse."
+  },
+  "size": {
+    "records_estimate": 4802271,
+    "bytes_estimate": 0,
+    "tokens_estimate": 29000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "semantic-scholar-s2orc",
+      "pes2o-hf",
+      "dolma35-s2orcforolmo-econ-business-law",
+      "core-open-access",
+      "econstor-repository"
+    ],
+    "method": "Live API counts (no key): has_content.grobid_xml:true = 69,031,721 works; with primary_topic.field.id 20 or 14 = 4,802,271 works (7.0 percent). Tokens per work not measured (no key): assumed 6,000 tokens of body text, the figure measured for peS2o full-text papers (4,150 words, 5.6 k tokens) used in semantic-scholar-s2orc: 4.8 M x 6 k = 29 B. Unique fraction 0.3: the same open-access papers are in S2ORC and the Dolma 3.5 academic pool. Total TEI corpus per OpenAlex docs: about 71 M files and 1.5 TB gzip, i.e. about 21 KB per file gzip; the 6,000 tokens per work stays an assumption.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://openalex.org/settings/api in a browser and sign in or create a free OpenAlex account with your own email address.",
+      "Copy the API key shown on that page (free plan: 1 USD of usage per day).",
+      "In the repo root create or edit the git-ignored file .env and add the line OPENALEX_API_KEY=<your key>.",
+      "Verify: ./ofd fetch openalex-content-fulltext --limit 3 ; it should save 3 .tei.xml files, and ./ofd test openalex-content-fulltext should then report passed.",
+      "For more than about 100 files a day add prepaid usage on https://openalex.org/pricing (0.01 USD per file) or ask sales for the Member+ bucket sync."
+    ],
+    "env": [
+      "OPENALEX_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OpenAlex fulltext documentation",
+      "url": "https://help.openalex.org/access/fulltext/",
+      "license": "CC0 docs",
+      "used": "yes",
+      "notes": "Endpoints, costs and the has_content filter."
+    },
+    {
+      "name": "openalex-official CLI (pip openalex-official)",
+      "url": "https://help.openalex.org/access/cli/",
+      "license": "see PyPI",
+      "used": "consulted",
+      "notes": "Parallel resumable downloader; cannot be installed here, logic re-implemented with the shared helper."
+    }
+  ],
+  "prior_art_searched": "help.openalex.org, GitHub, PyPI.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "UNTESTED live: needs OPENALEX_API_KEY (status needs_setup). limit = number of works downloaded as TEI XML. Full run is a paid job (see difficulty). Cursor paging over the works API is cheap (about 0.10 USD per 1,000 list calls). TEI is stored gzip-compressed; the fetcher writes it through http.get and gunzips when the body still starts with the gzip magic bytes."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "derived_from",
+      "via": "OpenAlex work id",
+      "note": "Full-text layer attached to the OpenAlex works records."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Same open-access papers parsed by a different pipeline."
+    },
+    {
+      "to": "dolma35-s2orcforolmo-econ-business-law",
+      "type": "complements",
+      "via": "DOI / title",
+      "note": "Free file-tree route to a comparable set of economics, business and law full texts."
+    },
+    {
+      "to": "unpaywall-open-access-locations",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Unpaywall gives the publisher-side open-access URL for the same works."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI",
+      "note": "CORE is the other large full-text aggregator."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Crossref metadata for the same works joins on the DOI in the OpenAlex work record."
+    },
+    {
+      "to": "doaj-articles-econ",
+      "type": "complements",
+      "via": "DOI / ISSN",
+      "note": "DOAJ lists the open-access economics journals whose articles carry the cached full text."
+    }
+  ],
+  "leads": []
+}

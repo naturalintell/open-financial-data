@@ -1,0 +1,144 @@
+{
+  "id": "sourcify-verified-contracts-export",
+  "name": "Sourcify verified smart-contract source code (Parquet export)",
+  "vertical": "crypto",
+  "publisher": "Sourcify (Ethereum Foundation-backed Argot Collective)",
+  "jurisdiction": "Global",
+  "homepage": "https://sourcify.dev/",
+  "description": "Sourcify's public bucket export of its whole verification database in Parquet: the deduplicated Solidity, Vyper and Yul source files (over 6 million), the mapping from compilations to source files, and function/event/error signatures, for contracts verified across hundreds of EVM chains. It is the largest open collection of the code that actually runs DeFi, stablecoins and token contracts.",
+  "data_types": [
+    "smart-contract source code",
+    "signatures",
+    "compilation metadata"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "source_hash (keccak)",
+    "chainId",
+    "contract address",
+    "compilation id",
+    "function selector"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "public GCS-style bucket, no stated limit",
+    "endpoints": [
+      "https://export.sourcify.dev/?list-type=2&prefix=v2/",
+      "https://export.sourcify.dev/v2/sources/sources_{from}_{to}.parquet",
+      "https://export.sourcify.dev/v2/stats.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No auth, but about 21 GB of Parquet in 700 files; a Parquet reader is needed in the processing stage."
+  },
+  "license": {
+    "name": "Source files keep their authors' licences (SPDX headers); Sourcify data export is offered as public data",
+    "url": "https://docs.sourcify.dev/docs/repository/",
+    "redistribution": "conditional",
+    "notes": "Verified sources carry their own SPDX identifiers (MIT, GPL, BUSL, UNLICENSED...). Check Sourcify's terms before redistribution; use for model training is a separate licence question."
+  },
+  "size": {
+    "records_estimate": 6750000,
+    "bytes_estimate": 56000000000,
+    "tokens_estimate": 15000000000,
+    "kind": "mixed",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.25,
+    "overlaps_with": [
+      "ethereum-blockchain",
+      "google-bigquery-public-blockchain-datasets"
+    ],
+    "method": "Bucket listing (2,249 objects) and stats.json give 18.67 GB for v2/sources (675 Parquet files of ~10,000 ids each, so ~6.75M source files, deduplicated by hash), 2.09 GB compiled_contracts_sources and 0.59 GB signatures. Assumed 3x Parquet compression of Solidity text: ~56 GB raw; at the 3.87 bytes/token measured on the DeFiHackLabs Solidity (defi-hack-incident-archives) that is ~14.5B tokens plus ~0.6B for signatures. Not measured end to end because no Parquet reader is available (standard library only). Only 25% counted as unique: forks and near-duplicate token and library contracts dominate. Reclassified marginal and mixed by a later check: Solidity source code is not financial prose, and forks and clones dominate; counts zero toward the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Sourcify public Parquet export bucket (listing and v2/stats.json)",
+      "url": "https://export.sourcify.dev/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Bucket layout (v2/<table>/<table>_<from>_<to>.parquet) is taken from this page and stats.json."
+    },
+    {
+      "name": "argotorg/sourcify",
+      "url": "https://github.com/argotorg/sourcify",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Server code and schema."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = files per table (only files under 12 MB are sampled). Full run downloads v2/sources, v2/compiled_contracts_sources and v2/signatures: ~21 GB, resumable by size check, a few hours. Other tables (code = bytecode 41 GB, compiled_contracts 41 GB, contract_deployments, verified_contracts) are listed in listing.jsonl and left out."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "joins_on",
+      "note": "Contract addresses and chain ids join verified source to deployed bytecode and transactions.",
+      "via": "chainId, contract address"
+    },
+    {
+      "to": "ethereum-lists-chains-and-tokens",
+      "type": "joins_on",
+      "note": "chainId resolves the chain.",
+      "via": "chainId"
+    },
+    {
+      "to": "code4rena-audit-reports",
+      "type": "complements",
+      "note": "Audited protocol code versus its verified deployment.",
+      "via": "contract address"
+    },
+    {
+      "to": "defi-hack-incident-archives",
+      "type": "complements",
+      "note": "Exploited contracts' verified source.",
+      "via": "contract address"
+    },
+    {
+      "to": "google-bigquery-public-blockchain-datasets",
+      "type": "complements",
+      "note": "BigQuery holds raw bytecode and traces; Sourcify supplies source and ABI.",
+      "via": "contract address"
+    },
+    {
+      "to": "flashbots-mempool-dumpster",
+      "type": "complements",
+      "note": "Decode mempool calldata using verified ABIs and signatures.",
+      "via": "function selector"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Sourcify v2 verified_contracts and contract_deployments tables",
+      "url": "https://export.sourcify.dev/?list-type=2&prefix=v2/verified_contracts/",
+      "why": "Links each verified contract to chain, address, creation transaction and block (12 GB), needed to join source to chain data."
+    },
+    {
+      "name": "Etherscan and Blockscout verified contract APIs",
+      "url": "https://docs.blockscout.com/",
+      "why": "Other verified-source registries; Etherscan needs an API key and restricts bulk use."
+    },
+    {
+      "name": "OpenZeppelin audits and Quantstamp/ConsenSys Diligence public audit reports",
+      "url": "https://www.openzeppelin.com/security-audits",
+      "why": "More audit PDFs and HTML reports."
+    }
+  ]
+}

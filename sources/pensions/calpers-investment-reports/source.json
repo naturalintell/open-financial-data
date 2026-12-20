@@ -1,0 +1,161 @@
+{
+  "id": "calpers-investment-reports",
+  "name": "CalPERS annual investment reports, ACFRs and private equity fund performance",
+  "vertical": "pensions",
+  "publisher": "California Public Employees' Retirement System (CalPERS)",
+  "jurisdiction": "US",
+  "homepage": "https://www.calpers.ca.gov/investments/about-investment-office/investment-financial-reports",
+  "description": "CalPERS, the largest US public pension (about USD 635 billion of investments), publishes a fund-by-fund private equity performance table (about 480 funds with vintage, commitments, cash flows, net IRR and multiple), annual investment reports listing every PERF security held, annual comprehensive financial reports, program reviews and divestment reports. It is the reference example of public-pension transparency and the best public view of an LP's private-fund commitments.",
+  "data_types": [
+    "holdings",
+    "performance",
+    "financial statements",
+    "reports",
+    "text"
+  ],
+  "formats": [
+    "html",
+    "pdf",
+    "csv"
+  ],
+  "identifiers": [
+    "fund name",
+    "vintage year",
+    "CUSIP / ISIN (holdings lists in annual investment report)",
+    "issuer name"
+  ],
+  "update_frequency": "quarterly (PE table); annual (reports)",
+  "coverage": {
+    "start": "2021",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.calpers.ca.gov/a/investments/about-investment-office/investment-organization/pep-fund-performance-print",
+      "https://www.calpers.ca.gov/investments/about-investment-office/investment-financial-reports",
+      "https://www.calpers.ca.gov/documents/{slug}/download"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTML table and direct PDF links, no JS. PDFs need text extraction later; the holdings lists are hundreds of pages of dense tables."
+  },
+  "license": {
+    "name": "CalPERS Conditions of Use (all rights reserved)",
+    "url": "https://www.calpers.ca.gov/page/conditions-of-use",
+    "redistribution": "no",
+    "notes": "Copyright and Trademark notice: material may be downloaded and copied only for personal non-commercial home use or educational purposes; no copying, republishing or distribution for profit-making activities; other uses need written permission (newsroom@calpers.ca.gov). The underlying figures are public records, but the published documents are not openly licensed."
+  },
+  "size": {
+    "records_estimate": 480,
+    "bytes_estimate": 193000000,
+    "tokens_estimate": 14000000,
+    "kind": "mixed",
+    "method": "Index page lists 26 documents plus 3 older slugs probed (29 PDFs): Content-Length sums to 193 MB; extracted text at tokens.BYTES_PER_TOKEN['pdf']=14 bytes/token = 13.8M tokens (holdings pages are dense so true count may be higher). PE table: 485 rows, 52 KB CSV. Not measured by ./ofd test (PDFs).",
+    "confidence": "low",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "parseforge/public-pension-pe-returns-scraper (Apify)",
+      "url": "https://parseforge.co/a/public-pension-pe-returns-scraper/",
+      "license": "proprietary, paid platform",
+      "used": "no",
+      "notes": "Scrapes the same CalPERS PE/PD tables; paid and closed, so own parser written against the print-friendly HTML page."
+    },
+    {
+      "name": "furp.org pension commitments",
+      "url": "https://furp.org/boards/pension-commitments",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Aggregates CalPERS and CalSTRS PE reports and matches funds to Form D; confirms the page is stable and parseable."
+    }
+  ],
+  "prior_art_searched": "GitHub, Apify store, CalPERS site.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of PDFs (over 4 MB cut at 1 MB in sample mode); the PE fund table is always fetched in full. Full run: 29 PDFs, 193 MB. The index shows only the latest three annual cycles; older annual reports are at /documents/<slug>/download by guessing slugs (only fy-2022 and acfr-2021/2022 resolved). Private debt performance table path not found; see leads."
+  },
+  "edges": [
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "via": "plan name",
+      "note": "CalPERS is one of the plans in the Public Plans Database; its ACFR figures feed PPD."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "fund name + vintage",
+      "note": "PE funds filed Form D when raising capital."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "manager name",
+      "note": "PE managers registered as advisers."
+    },
+    {
+      "to": "sec-private-fund-statistics",
+      "type": "complements",
+      "note": "Private fund industry totals versus an LP's portfolio."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "via": "system name",
+      "note": "Census ASPP covers CalPERS as a reporting unit."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "note": "Comparable disclosure by another very large asset owner."
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "note": "CalPERS divestment reports and political-governance context."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "CalPERS files 13F for US-listed public equity positions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CalPERS board and committee agenda packets",
+      "url": "https://www.calpers.ca.gov/about/board/board-meetings",
+      "why": "Investment committee agenda items and consultant memos (Meketa, Wilshire) with attachments; large text corpus, slugs like 202611-invest-agenda-item07a-01-a."
+    },
+    {
+      "name": "CalPERS Private Debt Program fund performance",
+      "url": "https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/pdp-fund-performance",
+      "why": "Same table for private debt (64 funds); print URL not confirmed."
+    },
+    {
+      "name": "CalPERS Annual Investment Reports FY2010-FY2021",
+      "url": "https://www.calpers.ca.gov/investments/about-investment-office/investment-financial-reports",
+      "why": "Older holdings lists, via archive pages or Wayback."
+    },
+    {
+      "name": "CalSTRS Private Equity Portfolio Performance",
+      "url": "https://www.calstrs.com/private-equity-portfolio-performance",
+      "why": "Same fund-by-fund disclosure for the second California pension."
+    },
+    {
+      "name": "CalPERS Investment Policies and Proxy Voting records",
+      "url": "https://www.calpers.ca.gov/investments/about-investment-office/investment-organization/proxy-voting",
+      "why": "Proxy votes by company."
+    }
+  ]
+}

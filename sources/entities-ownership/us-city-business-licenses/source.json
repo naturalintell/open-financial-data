@@ -1,0 +1,143 @@
+{
+  "id": "us-city-business-licenses",
+  "name": "Municipal and state business licences (Chicago, NYC, Delaware)",
+  "vertical": "entities-ownership",
+  "publisher": "City of Chicago, City of New York, State of Delaware (via Socrata)",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr",
+  "description": "Licences and permits issued to businesses: Chicago business licences (1.2M rows with legal name, DBA, activity, dates) plus 332k named owners/shareholders, NYC consumer-affairs issued licences and the Doing Business entity list for city contractors, and Delaware business licences (current 75k, historical snapshots 1.0M). Licensing is the first regulatory footprint of an operating company after incorporation and the only public ownership names for many small firms.",
+  "data_types": [
+    "licences",
+    "permits",
+    "business owners",
+    "addresses"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "licence number",
+    "account number",
+    "legal name",
+    "DBA name",
+    "address"
+  ],
+  "update_frequency": "daily to weekly",
+  "coverage": {
+    "start": "2002 (Chicago), 2013 (Delaware snapshots)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; 50,000 rows per request",
+    "endpoints": [
+      "https://data.cityofchicago.org/resource/r5kz-chrr.csv",
+      "https://data.cityofchicago.org/resource/ezma-pppn.csv",
+      "https://data.cityofnewyork.us/resource/w7w3-xahh.csv",
+      "https://data.cityofnewyork.us/resource/72mk-a8z7.csv",
+      "https://data.delaware.gov/resource/5zy2-grhr.csv",
+      "https://data.delaware.gov/resource/khpy-2pnr.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SODA CSV, about 2.7M rows in 6 datasets (about 60 requests)."
+  },
+  "license": {
+    "name": "Open data (municipal and state portals)",
+    "url": "https://data.cityofchicago.org/",
+    "redistribution": "conditional",
+    "notes": "Chicago, NYC and Delaware open-data terms; owner names are personal data."
+  },
+  "size": {
+    "records_estimate": 2716445,
+    "bytes_estimate": 1003797201,
+    "tokens_estimate": 390582568,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from count(*) per dataset (Chicago licences 1,213,814; Delaware historical 1,009,630; owners 332,145; others <80k) x bytes per row from the first 200 rows (70-542 bytes) = 1.0 GB; / 2.57 bytes per token measured.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "$limit/$offset/$order=:id paging, same pattern as the sibling us-state-business-registries source."
+    }
+  ],
+  "prior_art_searched": "Socrata discovery API across city and state portals for business licence datasets; GitHub for Chicago business-licence loaders.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run about 60 paged requests, resumable. Delaware historical dataset is a stack of yearly snapshots with repeats. Fix applied in a later check: row counts now read from the .json endpoint (the .csv endpoint broke every full run)."
+  },
+  "edges": [
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "legal name",
+      "note": "Licensed operating businesses against their state registrations."
+    },
+    {
+      "to": "ucc-filings",
+      "type": "complements",
+      "via": "legal name",
+      "note": "Licensed firms and the liens filed against them."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "joins_on",
+      "via": "business name, address",
+      "note": "PPP borrowers matched to licensed operating businesses."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "business name",
+      "note": "NYC Doing Business entities and federal awardees."
+    },
+    {
+      "to": "epa-frs",
+      "type": "complements",
+      "via": "facility address",
+      "note": "Permits and facility registrations at the same sites."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "business name, address",
+      "note": "Loan recipients against licence status."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC DCWP legally operating businesses",
+      "url": "https://data.cityofnewyork.us/Business/Legally-Operating-Businesses/w7w3-xahh",
+      "why": "Current licence status."
+    },
+    {
+      "name": "San Francisco registered business locations",
+      "url": "https://data.sfgov.org/Economy-and-Community/Registered-Business-Locations-San-Francisco/g8m3-pdis",
+      "why": "Registration and closure dates per business."
+    },
+    {
+      "name": "FMCSA company census (carriers)",
+      "url": "https://datahub.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2",
+      "why": "4.5M interstate carriers, DOT number, officers; operating-authority licence."
+    },
+    {
+      "name": "NMLS Consumer Access (financial licences)",
+      "url": "https://www.nmlsconsumeraccess.org/",
+      "why": "State mortgage, lender and money-transmitter licences; scrape-only."
+    }
+  ]
+}

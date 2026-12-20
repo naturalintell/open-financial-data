@@ -1,0 +1,150 @@
+{
+  "id": "estonia-ariregister-open-data",
+  "name": "Estonia e-Business Register open data (companies, shareholders, beneficial owners, annual reports)",
+  "vertical": "entities-ownership",
+  "publisher": "Centre of Registers and Information Systems (RIK), Estonia",
+  "jurisdiction": "EE",
+  "homepage": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+  "description": "Daily bulk extracts of the Estonian commercial register: general company data, register-card history, board members and procurators, shareholders of private limited companies, beneficial owners with control type and dates, commercial pledges, business restrictions, and annual-report data (general data, EMTAK sales splits, geographic sales and the report line items 2019 onwards). Since Nov 2024 personal identification numbers are removed. One of the few national registers that publishes shareholders and beneficial owners as open bulk data.",
+  "data_types": [
+    "company register",
+    "shareholders",
+    "beneficial ownership",
+    "annual reports"
+  ],
+  "formats": [
+    "json",
+    "xml",
+    "csv",
+    "parquet"
+  ],
+  "identifiers": [
+    "ariregistri_kood (registry code)",
+    "person hash",
+    "EMTAK industry code",
+    "LEI (via registry code)"
+  ],
+  "update_frequency": "daily (financial files monthly)",
+  "coverage": {
+    "start": "1990s (current register entries)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "registration",
+    "rate_limit": "None documented; plain static zip links. The publisher requires acceptance of its licence terms before download.",
+    "endpoints": [
+      "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+      "https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__{dataset}.json.zip",
+      "https://avaandmed.ariregister.rik.ee/sites/default/files/{n}.{yyyy}_aruannete_elemendid_kuni_{ddmmyyyy}_0.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain zip links, no key; counted level 2 because the terms must be accepted by a human and the annual-report file names carry a date stamp that changes monthly (re-read the page)."
+  },
+  "license": {
+    "name": "CC BY 4.0 (linked as 'License information' on the RIK open data page); GDPR applies to personal data",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "redistribution": "conditional",
+    "notes": "The RIK open data page links CC BY 4.0 as its licence information (attribution required), states that downloading requires accepting the licence terms, and its Terms of use page (https://avaandmed.ariregister.rik.ee/en/terms-service) reminds re-users that GDPR applies to names of board members, shareholders and beneficial owners. Personal ID numbers have been removed since Nov 2024."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 2222222222,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip directories of the four largest JSON files give 4.60 GB (yldandmed), 1.03 GB (kaardile_kantud_isikud), 0.77 GB (osanikud), 0.35 GB (kasusaajad); the other four (registrikaardid, kandevalised_isikud, kommertspandid, maarused) estimated at 17x their zip size = 2.3 GB; annual-report CSV zips (about 150 MB) about 0.9 GB: total 10 GB. 4.5 bytes/token assumed for indented JSON (not measured, because the fetcher is gated on a human accepting the terms). About 350k active entities.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://avaandmed.ariregister.rik.ee/en/downloading-open-data in a browser.",
+      "Read the 'License information' link at the page footer (CC BY 4.0), the Terms of use at https://avaandmed.ariregister.rik.ee/en/terms-service and the data protection conditions.",
+      "If you accept the terms, create .env in the repo root if it does not exist (cp .env.example .env) and add the line ARIREGISTER_TERMS_ACCEPTED=yes.",
+      "Verify with: ./ofd test estonia-ariregister-open-data (expect about 8 sample files and a pass).",
+      "Then run the full fetch: the zip links on the page are plain static files, no login."
+    ],
+    "env": [
+      "ARIREGISTER_TERMS_ACCEPTED"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "RIK open data page (official)",
+      "url": "https://avaandmed.ariregister.rik.ee/en/downloading-open-data",
+      "license": "RIK terms",
+      "used": "yes",
+      "notes": "Zip links are scraped from this page because the annual-report file names change monthly."
+    },
+    {
+      "name": "Estonian Business Register XML (X-road) queries",
+      "url": "https://ariregister.rik.ee/est/xml_queries",
+      "license": "paid/registered",
+      "used": "no",
+      "notes": "Per-company paid web service; the open data files cover the bulk."
+    }
+  ],
+  "prior_art_searched": "RIK open data page and API docs; GitHub searches for ariregister open-data loaders found only database loaders, no fetch logic worth adapting.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = lines per JSON dataset streamed from the remote zip. Full run downloads 8 JSON zips (about 480 MB) plus 10 annual-report zips (about 150 MB); about 10 GB unzipped. Files hold only entities currently in the register (status entered, in liquidation, in bankruptcy), so take dated snapshots to capture history. Fetcher is gated on ARIREGISTER_TERMS_ACCEPTED; untested until a human accepts the terms."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "registry code (RA000181)",
+      "note": "Estonian LEI records carry the registry code."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "company registry code",
+      "note": "Estonian beneficial owners not yet in the BODS conversions."
+    },
+    {
+      "to": "latvia-ur-open-data",
+      "type": "complements",
+      "note": "Baltic neighbour with comparable open register data."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "note": "Same disclosure type (beneficial owners) in another jurisdiction."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "registry code / name",
+      "note": "Screening of Estonian owners."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "company name / registry code",
+      "note": "Suppliers in EU tenders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Estonian annual reports (e-Äriregister, full filings as PDF/XBRL)",
+      "url": "https://www.rik.ee/en/e-business-register",
+      "why": "Per-company annual reports; paid API but open financial line items are in this source."
+    },
+    {
+      "name": "Estonia Tax and Customs Board open data (taxes paid, employees per company)",
+      "url": "https://www.emta.ee/en/business-client/registration-business/open-data",
+      "why": "Quarterly tax payments, turnover and headcount per registry code."
+    },
+    {
+      "name": "Estonia public procurement register open data",
+      "url": "https://riigihanked.riik.ee/",
+      "why": "Contracts by registry code."
+    }
+  ]
+}

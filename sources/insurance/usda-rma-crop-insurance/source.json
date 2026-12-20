@@ -1,0 +1,177 @@
+{
+  "id": "usda-rma-crop-insurance",
+  "name": "USDA RMA Summary of Business and Cause of Loss (federal crop insurance)",
+  "vertical": "insurance",
+  "publisher": "USDA Risk Management Agency (Federal Crop Insurance Corporation)",
+  "jurisdiction": "US",
+  "homepage": "https://www.rma.usda.gov/tools-reports/summary-of-business",
+  "description": "Annual pipe-delimited files covering the US federal crop insurance programme: policies earning premium, acres insured, liability, total premium, farmer-paid premium, subsidy and indemnity by state, county, crop, insurance plan and coverage level (1989-), by policy type/practice/unit structure (1999-), and indemnities, acres lost and claim counts by cause of loss and month (1989-). It is the main public ledger of agricultural risk transfer, about 100 billion dollars of liability a year, and links weather causes to dollar losses at county level.",
+  "data_types": [
+    "insurance premium and indemnity",
+    "cause of loss",
+    "agriculture",
+    "county statistics"
+  ],
+  "formats": [
+    "zip (pipe-delimited text)",
+    "pdf layout docs"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "commodity code",
+    "insurance plan code",
+    "coverage level",
+    "cause of loss code",
+    "crop year"
+  ],
+  "update_frequency": "monthly during the crop year, final after year end",
+  "coverage": {
+    "start": "1989 (1948 for older state-county summaries)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key and no documented limit; directory index pages are plain HTML listings.",
+    "endpoints": [
+      "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/state_county_crop/sobcov_{year}.zip",
+      "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/state_county_crop/sobtpu_{year}.zip",
+      "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/cause_of_loss/colsom_{year}.zip",
+      "https://www.rma.usda.gov/tools-reports/summary-of-business"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "106 static zips behind open directory listings, 417 MB compressed in total (content-length measured). No parsing needed to collect."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.rma.usda.gov/tools-reports/summary-of-business",
+    "redistribution": "yes",
+    "notes": "USDA federal work, public domain (17 USC 105); no separate licence terms found on the RMA Summary of Business pages. Individual policyholders are not identified."
+  },
+  "size": {
+    "records_estimate": 23000000,
+    "bytes_estimate": 6550000000,
+    "tokens_estimate": 1980000000,
+    "kind": "tabular",
+    "method": "Summed content-length of every zip in the three directory listings: sobcov 84.6 MB (39 files), sobtpu 169.4 MB (29), colsom 163.2 MB (38). Expansion measured on the newest sample of each family (21.8x, 20.2x, 7.9x) gives 1.84 + 3.42 + 1.29 = 6.55 GB raw. Bytes per token measured with the repo estimator on 400 KB of each (4.12, 3.15, 2.88), giving 447M + 1,086M + 448M tokens. Older years expand less than the newest, so treat as about +/-30%.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "RMA Summary of Business directory and layout PDFs (official)",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "The fetcher parses these directory indexes; the layout PDFs describe the pipe-delimited columns."
+    },
+    {
+      "name": "RMA Information Management data warehouse (official reports)",
+      "url": "https://public-rma.fpac.usda.gov/apps/SummaryOfBusiness/ReportGenerator",
+      "license": "US Gov",
+      "used": "no",
+      "notes": "Interactive report generator; bulk files are simpler."
+    }
+  ],
+  "prior_art_searched": "GitHub searches for RMA summary of business / cause of loss scrapers (none found), RMA site and its pubfs directory.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts years per family, newest first (3 zips for limit=1; the newest year is a partial current crop year). Full run is 106 zips plus layout PDFs, 417 MB compressed, resumable by skipping existing files. Text is latin-1/ASCII, pipe-delimited without header; layouts are in the PDFs. RMA refreshes the most recent five crop years every Monday and older years are frozen, so existing files for the recent years are stale on re-runs: delete them before refreshing."
+  },
+  "edges": [
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "state/county FIPS, month",
+      "note": "Drought, hail, freeze and flood indemnities match weather events by county and month."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "joins_on",
+      "via": "state/county FIPS, commodity",
+      "note": "Insured acres and yields against NASS planted acres, production and yields."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "influences",
+      "via": "commodity, crop year",
+      "note": "Projected and harvest prices, which set revenue-protection liability, track the same commodity price outlook."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Futures markets set the RMA projected and harvest prices."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "7 USC 1501 (Federal Crop Insurance Act)",
+      "note": "The Act sets premium subsidies and programme rules."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "programme / FIPS",
+      "note": "Federal premium subsidies and farm payments by county."
+    },
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "The two federally backed insurance programmes (flood and crop) side by side."
+    },
+    {
+      "to": "usda-rma-actuarial-data-master",
+      "type": "complements",
+      "via": "crop code, county FIPS",
+      "note": "Summary of business (premiums, indemnities) versus the rates and coverage options that produce them."
+    }
+  ],
+  "leads": [
+    {
+      "name": "RMA Actuarial Data Master (ADM) and rate files",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/",
+      "why": "Premium rates, yields and price data by county and crop used to set crop insurance prices."
+    },
+    {
+      "name": "RMA Price Discovery (projected and harvest prices)",
+      "url": "https://www.rma.usda.gov/tools-reports/price-discovery",
+      "why": "Commodity prices that determine revenue-protection liability."
+    },
+    {
+      "name": "RMA Livestock and Dairy participation",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/livestock_and_dairy_participation/",
+      "why": "LRP, LGM and Dairy Revenue Protection policies."
+    },
+    {
+      "name": "RMA Puerto Rico summary of business",
+      "url": "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/Puerto_Rico_summary_of_business/",
+      "why": "Territory coverage not in the state files."
+    },
+    {
+      "name": "RMA Standard Reinsurance Agreement and approved insurance providers",
+      "url": "https://www.rma.usda.gov/policy-procedure/financial-management/standard-reinsurance-agreement",
+      "why": "The private carriers that deliver the programme; links to NAIC company codes."
+    },
+    {
+      "name": "USDA Farm Service Agency disaster program data",
+      "url": "https://www.fsa.usda.gov/resources/disaster-assistance-program",
+      "why": "Non-insured crop disaster payments next to insured losses."
+    },
+    {
+      "name": "farmdoc daily crop insurance analysis",
+      "url": "https://farmdocdaily.illinois.edu/",
+      "why": "University commentary text on the programme."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "brazil-bcb-interest-rates-by-institution",
+  "name": "Banco Central do Brasil interest rates by institution and credit product (taxaJuros)",
+  "vertical": "credit",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://www.bcb.gov.br/estatisticas/reporttxjuros",
+  "description": "Average interest rates charged by each Brazilian financial institution in every credit modality (29 modalities: personal and payroll loans, overdraft, revolving and instalment card credit, vehicle and mortgage finance, working capital, discounted receivables, FX advances), ranked per period. Daily-type modalities are published for rolling 5-business-day windows (one window per day since 2012), monthly-type modalities per month. One record is institution x modality x window, with monthly and annual rate, rank and CNPJ8; it is the only public institution-level price data for Brazilian credit.",
+  "data_types": [
+    "interest rates",
+    "institution-level pricing"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "cnpj8",
+    "codigoModalidade",
+    "codigoSegmento"
+  ],
+  "update_frequency": "daily (weekly windows rolled daily)",
+  "coverage": {
+    "start": "2012-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; the fetcher issues one request per window (about 3,800).",
+    "endpoints": [
+      "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/ConsultaUnificada",
+      "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/ConsultaDatas",
+      "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/ParametrosConsulta",
+      "https://www.bcb.gov.br/estatisticas/reporttxjuros"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless OData with $filter by period, but about 3,800 requests of about 280 KB each for the full history (about 1 GB). Filter values must be percent-encoded by hand (the helper's '+' encoding of spaces is rejected with HTTP 400)."
+  },
+  "license": {
+    "name": "ODC Open Database License (ODbL), as declared on the BCB open data portal",
+    "url": "https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito",
+    "redistribution": "conditional",
+    "notes": "The BCB open data (CKAN) record 'taxas-de-juros-de-operacoes-de-credito' declares license_id odc-odbl (attribution to Banco Central do Brasil, share-alike for derived databases). The earlier note claiming CC BY was wrong."
+  },
+  "size": {
+    "records_estimate": 3100000,
+    "bytes_estimate": 1050000000,
+    "tokens_estimate": 292000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "bcb-sgs"
+    ],
+    "method": "Sample of the 6 newest windows measured 273-279 KB each (about 810 rows each) at 3.59 bytes per token (./ofd test). ConsultaDatas lists 3,737 daily-type windows plus 178 monthly files = 3,813 distinct start dates; 3,813 x 275 KB = 1.05 GB / 3.59 = 292M tokens. Consecutive daily windows overlap by 4 of 5 business days, so only about half the information is new: unique_fraction 0.5 (an assumption). overlaps_with names bcb-sgs (the SGS source), which carries the aggregate monthly average rates derived from the same institution reports; the larger share of the 0.5 discount is the internal 4-of-5-day window overlap.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "python-bcb (wilsonfreitas)",
+      "url": "https://github.com/wilsonfreitas/python-bcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Client for the BCB Olinda services; confirms the OData layout."
+    },
+    {
+      "name": "BCB Taxas de juros service documentation",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao",
+      "license": "public",
+      "used": "yes",
+      "notes": "Entity sets and parameters."
+    }
+  ],
+  "prior_art_searched": "BCB Olinda documentation, GitHub python-bcb, dadosabertos.bcb.gov.br.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = newest N windows. Full run: one request per window from ConsultaDatas (3,813), JSON lines per window, resumable; about 1 GB. Re-run weekly to pick up new windows."
+  },
+  "edges": [
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "modality",
+      "note": "Credit volumes and delinquency by modality; this source adds the price by lender."
+    },
+    {
+      "to": "brazil-bcb-ifdata",
+      "type": "joins_on",
+      "via": "cnpj8",
+      "note": "Lender financial statements (IF.data) keyed by the same CNPJ root."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "modality",
+      "note": "Same aggregate-rate series in the SGS bulk source."
+    },
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "influences",
+      "via": "Selic",
+      "note": "Policy rate decisions pass through to these lending rates."
+    },
+    {
+      "to": "brazil-bcb-focus-expectations",
+      "type": "complements",
+      "via": "Selic expectations",
+      "note": "Expected policy path versus the lending rates charged."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Listed Brazilian banks (Itau, Bradesco, Banco do Brasil, Santander Brasil) appear in both by CNPJ."
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "complements",
+      "via": "Brazil",
+      "note": "Brazil credit-to-GDP and debt service context."
+    },
+    {
+      "to": "bcb-payment-means-and-spi-statistics",
+      "type": "complements",
+      "via": "card credit",
+      "note": "Card interchange and merchant discount rates from the same central bank versus institution lending rates on card credit."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Estban (bank balance sheet by municipality)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/estban",
+      "why": "Monthly deposits and loans by bank and municipality."
+    },
+    {
+      "name": "BCB Relatorio de Economia Bancaria and Credit Report",
+      "url": "https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria",
+      "why": "Annual and quarterly narrative on credit markets."
+    }
+  ]
+}

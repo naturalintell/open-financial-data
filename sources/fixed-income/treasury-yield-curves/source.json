@@ -1,0 +1,139 @@
+{
+  "id": "treasury-yield-curves",
+  "vertical": "fixed-income",
+  "name": "Treasury Daily Par Yield Curve Rates (and bill, real, long-term rates)",
+  "publisher": "US Department of the Treasury, Office of Debt Management",
+  "jurisdiction": "US",
+  "homepage": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics",
+  "description": "Daily Treasury par yield curve (CMT 1 month to 30 years, 1990-), bill rates (bank discount and coupon-equivalent, 2002-), real par yield curve for TIPS (2003-), long-term rate and extrapolation factors and real long-term average rate (2000-). One record is one business day. The reference risk-free curve for pricing everything else in fixed income.",
+  "data_types": [
+    "time series",
+    "yield curve",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "date",
+    "tenor"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990-01-02",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are small",
+    "endpoints": [
+      "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type={daily_treasury_yield_curve|daily_treasury_bill_rates|daily_treasury_long_term_rate|daily_treasury_real_yield_curve|daily_treasury_real_long_term}&field_tdr_date_value={year}&page&_format=csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CSV per year and rate type, about 140 small files for everything."
+  },
+  "license": {
+    "name": "US Government work (17 USC 105)",
+    "url": "https://home.treasury.gov/",
+    "redistribution": "yes",
+    "notes": "No explicit licence page was found on home.treasury.gov for these CSVs; they are works of the US Treasury, which carry no US copyright (17 USC 105). Credit the Treasury as source."
+  },
+  "size": {
+    "records_estimate": 34000,
+    "bytes_estimate": 1700000,
+    "tokens_estimate": 780000,
+    "kind": "tabular",
+    "method": "Measured 2025 and 2026 year-files (about 20 KB par curve, 20 KB bills, 9 KB real, 5 KB long-term, 4 KB real long-term per year) extrapolated over the years each series exists: about 1.7 MB in about 140 files at the 2.18 bytes/token ./ofd test measured.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "ZhaoxingWang/treasury yield scrapers / FRED DGS series",
+      "url": "https://fred.stlouisfed.org/categories/115",
+      "license": "public",
+      "used": "consulted",
+      "notes": "FRED mirrors the same CMT rates; the Treasury CSV URL pattern is the official bulk route, so no scraper was needed."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for 'treasury yield curve csv'; only wrappers around the same CSV URL pattern exist.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = number of year-files, newest year first, cycling through the five types. Full run is about 140 requests and 1.7 MB. The current-year file is always re-downloaded."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "tenor (DGS1MO..DGS30)",
+      "note": "FRED republishes the same CMT series."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "via": "maturity",
+      "note": "Auction yields against the secondary-market par curve."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "Debt issuance and interest cost that the curve prices."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "date",
+      "note": "Policy-rate and repo reference rates alongside the curve."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "note": "FOMC decisions move the front end of the curve."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "UK gilt curve counterpart."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "via": "tenor",
+      "note": "Euro-area government curve counterpart."
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "via": "tenor",
+      "note": "Japanese government curve counterpart."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "note": "Real-time macro data that the curve reacts to."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury Par Real Yield Curve XML feeds",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
+      "why": "Same data as XML/OData, useful for the latest day."
+    },
+    {
+      "name": "Treasury Yield Curve Methodology (monotone convex spline) notes",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology",
+      "why": "Text explaining the construction; documentation corpus."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

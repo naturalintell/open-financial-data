@@ -1,0 +1,161 @@
+{
+  "id": "boe-mpc-documents",
+  "name": "Bank of England MPC Summaries, Minutes, Monetary Policy Reports and Agents' Summaries",
+  "vertical": "central-banks",
+  "publisher": "Bank of England",
+  "jurisdiction": "GB",
+  "homepage": "https://www.bankofengland.co.uk/monetary-policy/monetary-policy-committee",
+  "description": "Bank of England Monetary Policy Committee decision summaries and minutes (1997-present), quarterly Monetary Policy Reports and their predecessor Inflation Reports (1993-), Agents summaries of business conditions, Financial Policy Committee records, plus the 805 pages under /minutes/ which are minutes of other BoE committees (Court, market participants groups, RTGS and CHAPS forums, banknote and SONIA advisory groups). About 1,400 HTML pages, many with a full-text PDF.",
+  "data_types": [
+    "policy summaries",
+    "minutes",
+    "forecast reports",
+    "business conditions narrative",
+    "pdf documents"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "meeting month",
+    "report month",
+    "URL slug"
+  ],
+  "update_frequency": "monthly to quarterly (8 MPC rounds a year)",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles 0.2 s per request; the stock python-urllib User-Agent gets HTTP 403",
+    "endpoints": [
+      "https://www.bankofengland.co.uk/_api/sitemap/getsitemap",
+      "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/<YYYY>/<month-YYYY>",
+      "https://www.bankofengland.co.uk/minutes/<YYYY>/<slug>",
+      "https://www.bankofengland.co.uk/monetary-policy-report/<YYYY>/<month-YYYY>",
+      "https://www.bankofengland.co.uk/inflation-report/<YYYY>/<month-YYYY>",
+      "https://www.bankofengland.co.uk/agents-summary/<YYYY>/<month-YYYY>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Sitemap gives every URL; pages are server-rendered HTML with direct PDF links. About 1,400 pages plus roughly 1,000 PDFs (about 1.3 GB, 1-2 hours at the throttle). The CDN rejects the stock python-urllib User-Agent; the project's honest User-Agent is accepted (no browser spoofing)."
+  },
+  "license": {
+    "name": "Bank of England website terms (copyright retained by the Bank)",
+    "url": "https://www.bankofengland.co.uk/legal",
+    "redistribution": "no",
+    "notes": "Re-checked legal page: unless stated, copyright in website text and data is owned by the Bank; you may download, display or print for personal or internal non-commercial use. Re-use or redistribution needs the Bank's permission (a request form exists; the Bank typically grants non-commercial re-use). Only the Bank of England Database/statistics are under the Open Government Licence, which does not cover these documents. The old /copyright URL returns 404."
+  },
+  "size": {
+    "records_estimate": 1396,
+    "bytes_estimate": 1300000000,
+    "tokens_estimate": 11500000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sitemap counts 1,396 pages: 805 /minutes/, 230 Agents summaries, 151 Inflation Report pages, 107 MPC summary pages, 61 FPC records, 42 MPR pages. Audit sample of 33 pages with pdftotext: the first linked PDF of Inflation Report and MPC summary pages is often the whole-report PDF shared by many pages (May 2018 report = 32,708 words on 3 different pages), so unique text is about 110 Inflation Reports (~1993-2019) + ~30 MPRs x 31k words = 4.3M, MPC summaries/minutes ~0.9M, /minutes/ pages (MPC minutes ~6k words, other committees ~1.5k) 2.2M, Agents summaries 230 x 2.5k = 0.6M, FPC records 61 x 8k = 0.5M. About 8.5M words x 1.35 = 11.5M tokens. No speeches are in these sections, so the former BIS overlap does not apply.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bank of England XML sitemap",
+      "url": "https://www.bankofengland.co.uk/_api/sitemap/getsitemap",
+      "license": "Bank of England copyright and terms",
+      "used": "yes",
+      "notes": "Listed in robots.txt; used as the crawl frontier instead of paging the dynamic search lists."
+    },
+    {
+      "name": "BoE Statistical Interactive Database (IADB)",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "license": "Bank of England terms",
+      "used": "no",
+      "notes": "robots.txt disallows /boeapps/iadb, so it is not crawled; only listed as a lead."
+    }
+  ],
+  "prior_art_searched": "BoE robots.txt, sitemap and developer pages; GitHub search for Bank of England MPC scrapers (none maintained found).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of pages, newest first by sitemap lastmod. Full run: about 1,400 HTML pages and about 1,000 PDFs (about 1.3 GB); resumable; allow 1-2 hours. Pages are saved raw; stripping navigation text is a later stage. Audit: many Inflation Report/MPC pages link the same whole-report PDF; the fetcher saves it once per page, so raw bytes are several times the unique size."
+  },
+  "edges": [
+    {
+      "to": "boe-publications-corpus",
+      "type": "complements",
+      "note": "Same site: speeches, working papers, Financial Stability Reports."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "influences",
+      "note": "Bank Rate and QT decisions move the gilt curve."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "reports_on",
+      "note": "Bank Rate decisions appear as policy-rate observations."
+    },
+    {
+      "to": "uk-ons",
+      "type": "reports_on",
+      "note": "CPI, GDP and labour data underpin the MPC forecasts."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "note": "FPC records relate to prudential policy (PRA/FCA)."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "note": "Counterpart US decisions and minutes."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "note": "MPC member speeches also in BIS archive."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "reports_on",
+      "via": "series code",
+      "note": "MPC reports chart IADB series."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "complements",
+      "via": "date",
+      "note": "Peer central-bank policy record."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BoE Bank Rate history and statistics (IADB)",
+      "url": "https://www.bankofengland.co.uk/boeapps/database/",
+      "why": "Primary UK monetary time series; robots.txt disallows crawling so use BIS/ONS mirrors or request terms."
+    },
+    {
+      "name": "BoE Decision Maker Panel and surveys (Inflation Attitudes, Credit Conditions)",
+      "url": "https://www.bankofengland.co.uk/decision-maker-panel",
+      "why": "Survey microdata and reports."
+    },
+    {
+      "name": "BoE Bankstats and Money and Credit statistics",
+      "url": "https://www.bankofengland.co.uk/statistics/money-and-credit",
+      "why": "Monthly bank lending and deposit data (Excel)."
+    },
+    {
+      "name": "MPC voting records and forecasts (fan chart data)",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-report/",
+      "why": "Excel files attached to each Monetary Policy Report."
+    }
+  ]
+}

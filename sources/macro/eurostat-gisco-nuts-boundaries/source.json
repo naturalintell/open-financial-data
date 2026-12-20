@@ -1,0 +1,162 @@
+{
+  "id": "eurostat-gisco-nuts-boundaries",
+  "name": "Eurostat GISCO NUTS and LAU reference data, boundaries and TERCET postcode-to-NUTS tables",
+  "vertical": "macro",
+  "publisher": "Eurostat (GISCO, Geographic Information System of the Commission)",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+  "description": "The EU's regional statistical geography: the NUTS classification (country, NUTS1-3 regions) with names and mountain/urban/coastal typology for every vintage 2003 to 2024, NUTS region boundaries as GeoJSON, about 100,000 Local Administrative Units per year with population and area (2011-2024), and the TERCET correspondence tables mapping national postcodes to NUTS3 regions for about 30 countries. NUTS codes key Eurostat regional statistics, TED procurement notices, ECB and EBA regional data and EU funding records, so this is the join table for every EU place-keyed dataset.",
+  "data_types": [
+    "regional classification",
+    "boundaries",
+    "postcode crosswalk",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "geojson",
+    "zip"
+  ],
+  "identifiers": [
+    "NUTS code (NUTS1/2/3)",
+    "LAU code (GISCO_ID)",
+    "postal code",
+    "country code"
+  ],
+  "update_frequency": "NUTS every 3 years (2021, 2024); LAU annual; TERCET with each NUTS release",
+  "coverage": {
+    "start": "2003",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
+      "https://gisco-services.ec.europa.eu/distribution/v2/lau/",
+      "https://gisco-services.ec.europa.eu/tercet/NUTS-2021/pc2020_<CC>_NUTS-2021_v1.0.zip",
+      "https://gisco-services.ec.europa.eu/tercet/NUTS-2024/pc2025_<CC>_NUTS-2024_v1.0.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static files, keyless; TERCET zips for countries without redistributable postcode data (DE, FR, NL, UK and a few others) return an HTML page instead and are skipped."
+  },
+  "license": {
+    "name": "Eurostat/GISCO reuse policy (free with attribution; boundaries (c) EuroGeographics)",
+    "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units",
+    "redistribution": "conditional",
+    "notes": "Free reuse with attribution 'Administrative boundaries: (c) EuroGeographics, (c) UN-FAO, (c) Turkstat'; commercial use is allowed. TERCET tables carry the national postal operators' attribution."
+  },
+  "size": {
+    "records_estimate": 1800000,
+    "bytes_estimate": 174500000,
+    "tokens_estimate": 12000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed Content-Length/unzipped sizes of the full set: NUTS_RG_20M geojson 53.9 MB (7 vintages) + LAU csv 102.4 MB (14 years) + TERCET 57 tables 17.5 MB unzipped + NUTS_AT csv 0.65 MB = 174.5 MB. Text at about 3.0 bytes/token and geojson at 2.3 bytes/token (./ofd test measured 2.56 on a mixed sample). Re-check: the raw count above (63M tokens) is inflated: about 23M tokens are polygon coordinate arrays and the 14 yearly LAU files repeat the same units. Distinct usable text is TERCET 17.5 MB (5.8M tokens) + one LAU edition 5.6 MB and its changes (about 3M) + NUTS code lists and geojson properties (about 3M) = about 12M tokens, which is what tokens_estimate now states.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GISCO distribution service file index",
+      "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2024-files.json",
+      "license": "Eurostat reuse policy",
+      "used": "yes",
+      "notes": "JSON manifests list every file name and format; used to build URLs."
+    },
+    {
+      "name": "eurostat (R) / giscoR",
+      "url": "https://github.com/ropengov/giscoR",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms URL layout of the GISCO distribution API."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "No limit: downloads NUTS_AT csv and NUTS_RG_20M geojson for 7 vintages, LAU csv for 14 years and every available TERCET table for NUTS-2021 and NUTS-2024; about 175 MB. Higher-resolution boundaries (01M, 03M, 10M, shp, gpkg, parquet) are listed in nuts-<year>-files.json."
+  },
+  "edges": [
+    {
+      "to": "eurostat",
+      "type": "joins_on",
+      "via": "NUTS code",
+      "note": "Eurostat regional tables (nama_10r_*, demo_r_*) are keyed by NUTS 2/3 codes."
+    },
+    {
+      "to": "eurostat-housing-statistics",
+      "type": "joins_on",
+      "via": "NUTS code",
+      "note": "Regional housing indicators."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "NUTS code",
+      "note": "TED notices carry the NUTS code of the place of performance and the buyer."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "joins_on",
+      "via": "NUTS code / postcode",
+      "note": "Participant postcodes to NUTS3 via TERCET."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "complements",
+      "via": "ITL / NUTS code",
+      "note": "ITL regions are the UK's post-Brexit equivalent of NUTS."
+    },
+    {
+      "to": "geonames-postal-codes",
+      "type": "complements",
+      "via": "postal code",
+      "note": "Worldwide postcode coordinates; TERCET gives the official NUTS3 assignment."
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "country / region",
+      "note": "Trade by member state; regional trade needs NUTS."
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "joins_on",
+      "via": "installation location / NUTS",
+      "note": "EU ETS installations placed in regions."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "postal code + country",
+      "note": "LEI addresses to NUTS3 through TERCET."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Eurostat regional database (reg_) and NUTS correspondence tables",
+      "url": "https://ec.europa.eu/eurostat/web/nuts/correspondence-tables",
+      "why": "Official tables for NUTS version changes (2016 to 2021, etc.) needed to chain regional time series."
+    },
+    {
+      "name": "GISCO countries, urban audit (FUA, cities) and grid datasets",
+      "url": "https://ec.europa.eu/eurostat/web/gisco/geodata",
+      "why": "Functional urban areas and 1 km population grids."
+    },
+    {
+      "name": "EU-27 LAU to NUTS correspondence (xlsx)",
+      "url": "https://ec.europa.eu/eurostat/web/nuts/local-administrative-units",
+      "why": "LAU to NUTS3 with population."
+    }
+  ]
+}

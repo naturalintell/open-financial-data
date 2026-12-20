@@ -1,0 +1,147 @@
+{
+  "id": "hf-neigezhu-china-a-share-1min",
+  "name": "China A-share 1-minute OHLCV bars, 2010-2026 (neigezhu, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "neigezhu (Hugging Face user)",
+  "jurisdiction": "CN",
+  "homepage": "https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv",
+  "description": "3.48 billion one-minute OHLCV bars (volume in shares, turnover in CNY, unadjusted) for 5,795 equities on the Shanghai, Shenzhen and Beijing exchanges from January 2010 to August 2026, one Parquet file per instrument, with coverage, missing-interval and calendar audit tables. The only open minute-level history of the Chinese equity market found.",
+  "data_types": [
+    "intraday bars",
+    "prices",
+    "structured"
+  ],
+  "formats": [
+    "parquet",
+    "csv"
+  ],
+  "identifiers": [
+    "A-share stock code (6 digits)",
+    "exchange (SH, SZ, BJ)",
+    "timestamp (Asia/Singapore UTC+8)"
+  ],
+  "update_frequency": "irregular snapshots",
+  "coverage": {
+    "start": "2010-01",
+    "end": "2026-08"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub CDN; no key for public datasets",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/neigezhu/china-a-share-1min-ohlcv/tree/main?recursive=true",
+      "https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv/resolve/main/data/stock_1m/{SH|SZ|BJ}/{code}.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=neigezhu/china-a-share-1min-ohlcv&config=bars_sample&split=train&offset=0&length=100"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTTPS, no key, but 5,800 separate Parquet files (43 GB) and a Parquet reader is needed for any parsing; the fetcher saves raw files."
+  },
+  "license": {
+    "name": "Apache-2.0 (as declared by the uploader)",
+    "url": "https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv",
+    "redistribution": "conditional",
+    "notes": "The card declares Apache-2.0 and lists the source as 'original', without naming the upstream vendor or exchange. Chinese exchange market data is normally licensed, so the uploader's right to relicense is not established. Attribution is needed under Apache-2.0; confirm upstream rights before redistributing."
+  },
+  "size": {
+    "records_estimate": 3475824481,
+    "bytes_estimate": 226000000000,
+    "tokens_estimate": 74000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The dataset card states 3,475,824,481 rows in 43.14 GB of Parquet (5,795 instruments). A 200-row sample rendered as CSV measured 65 bytes per row, so 3.476e9 x 65 = 2.26e11 bytes; harness measured 3.06 bytes per token: 2.26e11 / 3.06 = 7.4e10 tokens. Sample rows are the first bars of each instrument (thin early trading) so real rows may be slightly longer.",
+    "confidence": "medium",
+    "notes": "Many rows are flat bars of a single price with zero volume; an ETF companion dataset exists separately."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "akshare",
+      "url": "https://github.com/akfamily/akshare",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Python client for live Chinese market data, the usual way to build such bars; not needed because the bars are already published here."
+    },
+    {
+      "name": "Hugging Face datasets-server /rows API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "n/a (documentation)",
+      "used": "yes",
+      "notes": "The fetcher reads sample rows as JSON through this keyless endpoint, because the stdlib cannot read Parquet."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (ohlcv, china a-share), GitHub for akshare/tushare",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of 100-row pages (spread through bars_sample) written as bars_sample.csv; also saves the README, two small audit/calendar Parquet files and one raw per-instrument Parquet. Full run downloads every Parquet file in the repo (about 43 GB, 5,812 files), resumable; parsing needs pyarrow or DuckDB in the later stage."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "joins_on",
+      "via": "A-share stock code",
+      "note": "Company announcements and reports behind the price moves."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "joins_on",
+      "via": "A-share stock code",
+      "note": "Shenzhen exchange disclosures keyed by the same codes."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "company name / dual-listing code",
+      "note": "H-share and A-share dual listings."
+    },
+    {
+      "to": "hf-defeatbeta-yahoo-finance-data",
+      "type": "complements",
+      "via": "date",
+      "note": "US and HK daily prices for cross-market comparison."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "date, index",
+      "note": "Daily index and equity history from another source."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "date",
+      "note": "Chinese macro series beside minute-level market reaction."
+    },
+    {
+      "to": "csindex-constituents-weights",
+      "type": "joins_on",
+      "via": "A-share stock code",
+      "note": "Index membership and weights for the instruments in the bars."
+    }
+  ],
+  "leads": [
+    {
+      "name": "neigezhu/china-etf-1min-ohlcv",
+      "url": "https://huggingface.co/datasets/neigezhu/china-etf-1min-ohlcv",
+      "why": "Companion minute bars for Chinese ETFs, same schema (Apache-2.0)."
+    },
+    {
+      "name": "vessel888/china-a-share-1min-ohlcv",
+      "url": "https://huggingface.co/datasets/vessel888/china-a-share-1min-ohlcv",
+      "why": "Likely mirror of this dataset; would be overlap."
+    },
+    {
+      "name": "vishnun0027/indian-market-historical-ohlcv",
+      "url": "https://huggingface.co/datasets/vishnun0027/indian-market-historical-ohlcv",
+      "why": "MIT-labelled Indian market OHLCV; a possible substitute for the blocked NSE/BSE bhavcopy sources if provenance is clean."
+    }
+  ]
+}

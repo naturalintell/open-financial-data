@@ -1,0 +1,183 @@
+{
+  "id": "sec-tender-offers-and-merger-filings",
+  "name": "SEC tender-offer, going-private and merger-communication filings (SC TO-T/I/C, SC 14D9, SC 13E3, Rule 425)",
+  "vertical": "company-filings",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+  "description": "The takeover paper trail: third-party and issuer tender offers (Schedule TO), the target board's recommendation (Schedule 14D-9), going-private transaction statements (Schedule 13E-3 with fairness opinions and projections) and Rule 425 pre-closing communications such as press releases, employee FAQs and investor decks. Long narrative text on price, premium, financing, background of the deal and conditions. Merger proxies (DEFM14A) are in sec-proxy-statements.",
+  "data_types": [
+    "takeover documents",
+    "fairness opinions",
+    "deal communications"
+  ],
+  "formats": [
+    "txt",
+    "sgml",
+    "html"
+  ],
+  "identifiers": [
+    "CIK (subject company and bidder)",
+    "accession number",
+    "SEC file number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "One request per filing, about 250,000 filings (dominated by Rule 425 communications), about 12 hours at 6 requests/s; large 13E-3 exhibits. The index parser and form filters were also checked offline against a synthetic form.idx only."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "EDGAR content is public; SEC fair-access policy applies (10 requests/second, declared User-Agent)."
+  },
+  "size": {
+    "records_estimate": 250000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 2200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Assumed counts and lengths: SC TO-T about 12k x 25k tokens, SC TO-I about 15k x 20k, SC 14D9 about 20k x 15k, SC 13E-3 about 3k x 40k, Rule 425 about 200k x 6k = about 2.2B tokens. Bytes assumed at 2.7 per token (submission text with SGML and exhibits). Not sampled. Re-check: unique_fraction set to 0 because sec-edgar-filings' long-tail token count already lists tender offers; Rule 425 volume (200k filings) is the least certain input and is unverified.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-tender-offers-and-merger-filings. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Expected result: status passed and a handful of .txt submissions under .samples/sec-tender-offers-and-merger-filings/<year>/QTR<q>/. If it still says needs_setup, check that .env is in the repo root and the line has no quotes."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-proxy-statements fetcher (this repo)",
+      "url": "sources/company-filings/sec-proxy-statements/fetch.py",
+      "license": "repo-internal",
+      "used": "yes",
+      "notes": "Same EDGAR full-index form.idx walk and per-filing .txt download, with different form-type filters."
+    },
+    {
+      "name": "SEC EDGAR full-index (official)",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Quarterly form.gz / form.idx lists every filing with form type, CIK, date and path."
+    },
+    {
+      "name": "sec-api / edgartools / sec-edgar-downloader",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community clients that implement the same index-then-download pattern."
+    }
+  ],
+  "prior_art_searched": "SEC EDGAR full-index docs, edgartools, sec-edgar-downloader, and the sibling fetcher sec-proxy-statements in this repo.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "One request per filing from the quarterly form.idx, resumable; about 250,000 files. Form filter: SC TO-*, SC 14D9, SC 13E3, SC 13E4, SC 14D1, 425. Rule 425 is the bulk: drop it for a lean pass.",
+    "sample_limit_meaning": "N = filings downloaded from the newest quarter's form.idx (each cut at 400 KB)."
+  },
+  "edges": [
+    {
+      "to": "sec-proxy-statements",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Merger proxy (DEFM14A) for one-step mergers; tender documents for two-step deals."
+    },
+    {
+      "to": "sec-13d-13g",
+      "type": "complements",
+      "via": "CIK of target",
+      "note": "Bidder stakes are disclosed before and during the offer."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "CIK, Item 1.01/8.01",
+      "note": "Announcement 8-K and merger agreement exhibit."
+    },
+    {
+      "to": "maud-merger-agreements",
+      "type": "complements",
+      "via": "target/acquirer name",
+      "note": "Annotated agreements for the same type of deal."
+    },
+    {
+      "to": "sec-form-25-delistings",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Closing is followed by delisting."
+    },
+    {
+      "to": "sec-form-15-deregistrations",
+      "type": "complements",
+      "via": "CIK",
+      "note": "and deregistration."
+    },
+    {
+      "to": "ftc-hsr-early-termination",
+      "type": "complements",
+      "via": "target name",
+      "note": "Hart-Scott-Rodino waiting period runs alongside the offer period."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Exchange offers are registered on S-4/F-4."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "company name",
+      "note": "Earlier private raising of the acquired startup."
+    },
+    {
+      "to": "doj-antitrust-merger-filings",
+      "type": "complements",
+      "via": "target and acquirer names",
+      "note": "Antitrust review of the same transactions."
+    },
+    {
+      "to": "delaware-chancery-opinions",
+      "type": "complements",
+      "via": "target name",
+      "note": "Fiduciary and appraisal litigation over the same deals."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "SEC accession number",
+      "note": "Subset or derivative of the whole EDGAR archive node."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Schedule 13E-3 going-private transaction list",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=SC+13E3",
+      "why": "Handful of deals per year with full fairness-opinion text."
+    }
+  ]
+}

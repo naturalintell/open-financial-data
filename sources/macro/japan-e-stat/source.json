@@ -1,0 +1,162 @@
+{
+  "id": "japan-e-stat",
+  "name": "e-Stat: Japan's official statistics portal (API 3.0)",
+  "vertical": "macro",
+  "publisher": "Statistics Bureau of Japan / Ministry of Internal Affairs and Communications",
+  "jurisdiction": "JP",
+  "homepage": "https://www.e-stat.go.jp/en",
+  "description": "Portal for Japan's government statistics: national accounts, CPI, labour force, household surveys, Census, establishment and enterprise censuses, industrial production, trade, from ~150 statistical surveys. One record is a cell value with its classification codes and time.",
+  "data_types": [
+    "time series",
+    "statistical tables",
+    "national accounts",
+    "census"
+  ],
+  "formats": [
+    "json",
+    "xml",
+    "csv"
+  ],
+  "identifiers": [
+    "statsDataId",
+    "survey code",
+    "JSIC industry",
+    "JIS municipality code"
+  ],
+  "update_frequency": "continuous per survey",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "not published; 100,000 rows per data request",
+    "endpoints": [
+      "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsList",
+      "https://api.e-stat.go.jp/rest/3.0/app/json/getStatsData",
+      "https://api.e-stat.go.jp/rest/3.0/app/json/getMetaInfo"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free application ID needed; then simple paged JSON, but hundreds of thousands of tables in the catalogue."
+  },
+  "license": {
+    "name": "Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 compatible)",
+    "url": "https://www.e-stat.go.jp/en/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Attribution; some tables carry third-party restrictions."
+  },
+  "size": {
+    "records_estimate": 1000000000,
+    "bytes_estimate": 50000000000,
+    "tokens_estimate": 16666666666,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Unsupported placeholder, not measured: needs an appId and none was available, so the table count could not be checked. 5e10 bytes (~50 GB, 1M tables x ~50 KB) is an order-of-magnitude guess and must not be relied on.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "ESTAT_APP_ID"
+    ],
+    "steps": [
+      "Open https://www.e-stat.go.jp/en/api (or the Japanese page https://www.e-stat.go.jp/api/) and choose 'User registration' to create a free account with an e-mail address; confirm the activation mail.",
+      "Log in, open 'My page' and choose 'API function (Application ID issuance)'; enter a name and the URL/purpose (research) and submit; the appId (a 40-character string) is shown at once.",
+      "Add to the .env file in the repo root: ESTAT_APP_ID=<appId>",
+      "Verify: ./ofd test japan-e-stat (expect status passed)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "e-Stat API guide",
+      "url": "https://www.e-stat.go.jp/api/en/api-info/api-guide",
+      "license": "Government of Japan Standard Terms of Use v2.0",
+      "used": "yes",
+      "notes": "Official API specification (v3.0)."
+    }
+  ],
+  "prior_art_searched": "GitHub e-stat clients, e-Stat API manual.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of tables (default 5), first 1,000 observations each. FULL RUN: Page getStatsList (10,000 per page, NEXT_KEY), then getMetaInfo and getStatsData (100,000 rows per page) per table. Huge: scope by survey first."
+  },
+  "edges": [
+    {
+      "to": "boj-time-series-flat-files",
+      "type": "complements",
+      "via": "period",
+      "note": "BoJ monetary series versus government statistics."
+    },
+    {
+      "to": "boj-documents",
+      "type": "complements",
+      "via": "period",
+      "note": "BoJ outlook text versus the data."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "complements",
+      "via": "JSIC industry code",
+      "note": "Listed issuer filings versus industry statistics."
+    },
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "complements",
+      "via": "period",
+      "note": "Disclosures versus macro releases."
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "via": "period",
+      "note": "Yields versus inflation and GDP."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "series ids",
+      "note": "Some e-Stat series appear in DBnomics."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "IMF IFS/WEO harmonised cross-country counterparts."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "korea-ecos-statistics",
+      "type": "complements",
+      "via": "period",
+      "note": "East Asian national statistics next to BoK ECOS"
+    },
+    {
+      "to": "china-nbs-data",
+      "type": "complements",
+      "via": "period",
+      "note": "Regional macro data"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Statistics Dashboard API (Japan)",
+      "url": "https://dashboard.e-stat.go.jp/static/api",
+      "why": "Keyless indicator API from the Statistics Bureau for a curated macro subset."
+    },
+    {
+      "name": "Cabinet Office national accounts (ESRI)",
+      "url": "https://www.esri.cao.go.jp/en/sna/menu.html",
+      "why": "Japan GDP releases and revisions."
+    }
+  ]
+}

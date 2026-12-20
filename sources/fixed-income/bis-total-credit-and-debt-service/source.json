@@ -1,0 +1,157 @@
+{
+  "id": "bis-total-credit-and-debt-service",
+  "name": "BIS Total Credit, Debt Service Ratios, Credit-to-GDP Gaps and Global Liquidity (bulk)",
+  "vertical": "fixed-income",
+  "publisher": "Bank for International Settlements",
+  "jurisdiction": "Global",
+  "homepage": "https://data.bis.org/bulkdownload",
+  "description": "Four BIS bulk datasets on how much debt economies carry: total credit to households, non-financial corporations and government by lender type (WS_TC, ~45 economies, quarterly from the 1940s), private-sector debt service ratios (WS_DSR), credit-to-GDP ratios with trends and gaps used for the countercyclical capital buffer (WS_CREDIT_GAP), and global liquidity indicators on cross-border and foreign-currency credit (WS_GLI). Each row is one series observation; the debt aggregates give the macro backdrop to sovereign, corporate and household bond markets.",
+  "data_types": [
+    "time series",
+    "credit aggregates",
+    "debt ratios"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "BIS series key",
+    "ISO country code",
+    "sector code",
+    "date"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1940",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://data.bis.org/static/bulk/WS_TC_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_DSR_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_CREDIT_GAP_csv_flat.zip",
+      "https://data.bis.org/static/bulk/WS_GLI_csv_flat.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four keyless zips totalling 2.4 MB."
+  },
+  "license": {
+    "name": "BIS Data Portal terms of permitted use of BIS statistics",
+    "url": "https://data.bis.org/help/legal",
+    "redistribution": "conditional",
+    "notes": "Use of BIS Data Portal statistics is unrestricted provided BIS is cited as source, translations are flagged unofficial, use does not imply BIS endorsement, and inclusion in a commercial product causes no additional charge to its users. Some series rely on national sources. The general bis.org terms (non-commercial redistribution) point to these separate statistics terms."
+  },
+  "size": {
+    "records_estimate": 900000,
+    "bytes_estimate": 92200000,
+    "tokens_estimate": 30200000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "bis-debt-securities-statistics",
+      "bis-statistics"
+    ],
+    "method": "Remote zip directories list CSV members of 74,916,212 (WS_TC), 1,511,406 (WS_DSR), 6,576,955 (WS_CREDIT_GAP) and 9,128,446 (WS_GLI) bytes = 92.2 MB. ./ofd test measured 3.05 bytes/token on the head of each member: 92.2 MB / 3.05 = 30.2M tokens. unique_fraction 0.9 because WS_TC includes a debt-securities component also visible in bis-debt-securities-statistics. Also a strict subset of the 27-dataset bulk source bis-statistics, which already deducts this source (its unique_fraction is 0.07 with this id in overlaps_with), so this source keeps its own tokens without double counting.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BIS Data Portal bulk download page",
+      "url": "https://data.bis.org/bulkdownload",
+      "license": "BIS terms",
+      "used": "yes",
+      "notes": "Official flat CSV zips; same URL pattern as the existing BIS debt securities fetcher."
+    },
+    {
+      "name": "BIS SDMX API (stats.bis.org/api)",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "license": "BIS terms",
+      "used": "consulted",
+      "notes": "Per-series alternative to the bulk zips."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for 'BIS total credit' (pandasdmx, sdmx1 BIS source) and the BIS developer docs.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit=N reads the first N KB of each CSV member by HTTP Range on the zip. Full run downloads four zips (2.4 MB) and leaves extraction to processing. Re-run quarterly."
+  },
+  "edges": [
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Debt-securities component of the same non-financial debt aggregates."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Bank claims behind the lender-type breakdown of credit."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country, date",
+      "note": "Policy rates against credit and debt service."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "External debt of developing countries versus total credit of advanced and emerging economies."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "US sector",
+      "note": "US sector debt in flow-of-funds detail."
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "governs",
+      "via": "countercyclical buffer",
+      "note": "Basel III countercyclical capital buffer guidance defines the credit-to-GDP gap."
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "complements",
+      "via": "country, date",
+      "note": "Property prices alongside household credit."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "part_of",
+      "via": "BIS dataflow id (WS_TC, WS_DSR, WS_CREDIT_GAP, WS_GLI)",
+      "note": "These four dataflows are four of the 27 zips in the umbrella bulk-download node."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series id",
+      "note": "FRED mirrors BIS credit series"
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS Long series on credit to the non-financial sector (WS_TC detail via API)",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "why": "Per-series metadata and long history beyond the flat CSV."
+    },
+    {
+      "name": "BIS Quarterly Review",
+      "url": "https://www.bis.org/publ/qtrpdf/",
+      "why": "Prose commentary on credit, bond and funding markets."
+    }
+  ]
+}

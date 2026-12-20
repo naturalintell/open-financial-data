@@ -1,0 +1,164 @@
+{
+  "id": "brazil-cvm-fidc-monthly-reports",
+  "name": "Brazil CVM FIDC monthly reports (receivables and credit-rights funds, Tabs I-X)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/fidc-doc-inf_mensal",
+  "description": "Monthly reports of every Brazilian FIDC (Fundo de Investimento em Direitos Creditorios), the main vehicle for securitising receivables and credit: ten tables per month cover assets, receivables by maturity bucket and delinquency, liabilities, quota classes and yields, derivatives, originators and counterparties. It is the closest thing to loan-pool performance disclosure for Brazil's non-bank credit market.",
+  "data_types": [
+    "fund_reports",
+    "credit",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_FUNDO / CNPJ_FUNDO_CLASSE",
+    "DENOM_SOCIAL",
+    "competence date"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FIDC/DOC/INF_MENSAL/DADOS/inf_mensal_fidc_{YYYYMM}.zip (2025-01 onward)",
+      "https://dados.cvm.gov.br/dados/FIDC/DOC/INF_MENSAL/DADOS/HIST/inf_mensal_fidc_{YYYY}.zip (2013-2024, one zip per year)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open directory listings, no key. 23 monthly zips (2025-01 onward, 71 MB zipped) plus 12 yearly zips under DADOS/HIST/ (2013-2024, 120 MB zipped), about 1.9 GB uncompressed in total, so a full run is a ~190 MB download; plain GETs, resumable, no rate limits that matter."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "ODbL: attribution and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 12400000,
+    "bytes_estimate": 1861000000,
+    "tokens_estimate": 694000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directories read by Range request: 23 monthly zips (2025-2026) inflate to 714 MB (71 MB zipped) and the 12 yearly HIST zips (2013-2024) to 1,147 MB (120 MB zipped), 1,861 MB in all. 2.68 bytes/token measured by ./ofd test (234 sample tables, 1.18 MB) gives about 694M tokens. Records scaled at about 150 bytes per row. Not covered by the CVM FI (daily NAV/CDA) sources, which are plain investment funds.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal (CKAN API and directory listings)",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Directory listings under /dados/FIDC/ used directly; confirmed by live fetch."
+    },
+    {
+      "name": "Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')",
+      "url": "https://github.com/search?q=dados.cvm.gov.br&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Confirm the directory layout; none needed beyond the official files."
+    }
+  ],
+  "prior_art_searched": "CVM open data portal, GitHub and PyPI searches for CVM/FIDC scrapers.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = first N lines per table of the newest zip in each directory (current monthly dir and HIST/), read via HTTP Range (zip not downloaded). Full run downloads every listed zip as-is, including the 12 yearly zips in HIST/ (resumable: existing files skipped). Zips hold several semicolon-separated ISO-8859-1 tables joined on CNPJ_FUNDO/CNPJ and the competence date; HIST zips hold one set of tables per month inside the year zip. 35 files, about 190 MB compressed."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO",
+      "note": "Fund registry (type, administrator, manager) for the FIDC CNPJ."
+    },
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "complements",
+      "via": "CNPJ_FUNDO",
+      "note": "Daily quota/NAV for ordinary funds; FIDC quota series are in Tab X."
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "complements",
+      "via": "CNPJ_FUNDO",
+      "note": "Funds that hold FIDC quotas show them in CDA."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Resolve administrator, manager and originator to company records."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "credit segment",
+      "note": "Bank credit-register aggregates vs credit sold into FIDCs."
+    },
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "reports_on",
+      "via": "CNPJ, offering number",
+      "note": "FIDC quota offerings registered under Resolution 160."
+    },
+    {
+      "to": "brazil-cvm-asset-manager-registry",
+      "type": "joins_on",
+      "via": "CNPJ of manager/administrator",
+      "note": "Regulatory status of the entities running the fund."
+    },
+    {
+      "to": "brazil-cvm-sanctioning-processes",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Enforcement against FIDC managers and administrators."
+    },
+    {
+      "to": "brazil-cvm-securitization-cri-cra-reports",
+      "type": "complements",
+      "via": "CNPJ, originator/debtor",
+      "note": "CRI/CRA are the other main Brazilian securitisation vehicle; FIDCs and CRI funds buy each other's paper."
+    },
+    {
+      "to": "brazil-cvm-fii-reports",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "FIIs hold FIDC quotas and receivables-backed paper."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "date",
+      "note": "Selic/CDI series that FIDC yields and receivable pricing track."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM FIDC registry and quota/other FIDC datasets",
+      "url": "https://dados.cvm.gov.br/dataset/",
+      "why": "Check for FIDC-specific CAD and older-layout monthly files."
+    },
+    {
+      "name": "ANBIMA FIDC data",
+      "url": "https://data.anbima.com.br/",
+      "why": "Market classification and quotas; registration likely required."
+    }
+  ]
+}

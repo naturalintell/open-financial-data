@@ -1,0 +1,154 @@
+{
+  "id": "invesco-etf-holdings",
+  "name": "Invesco US ETF daily holdings and product master (dng-api)",
+  "vertical": "funds",
+  "publisher": "Invesco Ltd.",
+  "jurisdiction": "US",
+  "homepage": "https://www.invesco.com/us/financial-products/etfs",
+  "description": "Full constituent list of every Invesco US-listed ETF (about 250 funds including QQQ, RSP and the BulletShares ladders) with security ticker, issuer, CUSIP, units, weight, sector, coupon, maturity and rating for bonds, plus a product master giving ETF ticker, CUSIP, ISIN and LEI. Served by the JSON API that powers invesco.com, updated each business day, so it is a daily and un-lagged complement to N-PORT.",
+  "data_types": [
+    "holdings",
+    "product reference",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CUSIP",
+    "ISIN",
+    "LEI",
+    "ticker"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dng-api.invesco.com/product/search?q=*&fq=accountType:ETF&fq=country:US",
+      "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/<CUSIP>/holdings/fund?idType=cusip&productType=ETF"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON, about 250 holdings requests per snapshot. Endpoints are undocumented site-internal APIs and could change; only the latest business day is served, so history needs a daily run."
+  },
+  "license": {
+    "name": "Invesco website terms",
+    "url": "https://www.invesco.com/us/legal",
+    "redistribution": "unknown",
+    "notes": "Holdings are published for public transparency, but the terms were not found to grant a redistribution licence and robots.txt disallows some parameterised URLs (asOfDate, startDate). The API paths used are not disallowed. Confirm terms before republishing."
+  },
+  "size": {
+    "records_estimate": 78000,
+    "bytes_estimate": 32300000,
+    "tokens_estimate": 8500000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Fetched all 251 ETF holdings files once (32.3 MB, 78,324 rows); 3.79 bytes/token measured by ./ofd test on five files. Estimate is ONE daily snapshot; later days are mostly duplicates. unique_fraction 0.5 as N-PORT reports the same funds quarterly with a lag. Re-check: unique_fraction cut to 0.3 and corpus_value to supporting because one daily snapshot repeats the positions N-PORT and 13F already cover.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "invesco.com product pages (solrApiUrl and cachingLayerApiUrl config)",
+      "url": "https://www.invesco.com/us/financial-products/etfs",
+      "license": "Invesco terms",
+      "used": "yes",
+      "notes": "Endpoint names read from the page's embedded config, then verified live."
+    },
+    {
+      "name": "PyPI/GitHub search for invesco holdings scrapers",
+      "url": "https://github.com/search?q=invesco+etf+holdings+dng-api&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "No maintained client found."
+    }
+  ],
+  "prior_art_searched": "GitHub code search, PyPI, invesco.com page config.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of ETFs (251 listed). Full run: 1 list request (3 pages) plus 251 holdings requests, 32 MB, about 2 minutes. Files are named TICKER_effectiveDate.json and skipped if present; run daily for history."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP / series",
+      "note": "Daily holdings of ETFs that also report N-PORT quarterly."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Fund ticker to series and class ids."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Product master carries the fund LEI."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ETF ISIN to LEI."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ticker",
+      "note": "Resolve underlying securities."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Equity holdings to issuer CIK."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Invesco's 13F positions vs fund-level holdings."
+    },
+    {
+      "to": "sec-fund-prospectuses-485",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Prospectus describes the index each ETF tracks."
+    },
+    {
+      "to": "proshares-etf-holdings-nav",
+      "type": "complements",
+      "via": "ticker / CUSIP",
+      "note": "Same daily ETF holdings disclosure from another issuer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Invesco ETF fact sheets and prospectus PDFs",
+      "url": "https://www.invesco.com/us/financial-products/etfs",
+      "why": "factsheet field in the product master links PDFs per fund."
+    },
+    {
+      "name": "Invesco global (EU/APAC) fund holdings",
+      "url": "https://dng-api.invesco.com/product/search",
+      "why": "Same API lists non-US ETFs and UCITS products with ISIN and LEI."
+    }
+  ]
+}

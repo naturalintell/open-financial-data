@@ -1,0 +1,170 @@
+{
+  "id": "ec-commission-proposals-cellar",
+  "name": "European Commission legislative proposals and impact assessments (Cellar COM/SWD)",
+  "vertical": "regulation",
+  "publisher": "European Commission / Publications Office",
+  "jurisdiction": "EU",
+  "homepage": "https://eur-lex.europa.eu/",
+  "description": "Commission proposals for legal acts (COM final, CELEX 5YYYYPC####) and Commission staff working documents (SWD, CELEX 5YYYYSC####) from the Cellar repository, which include impact assessments, evaluations and fitness checks. This is the pre-legislative record: the proposal text, its explanatory memorandum and the impact assessment that justifies it, joinable to the Parliament procedure reference (e.g. 2021/0170(COD)) and to the final act's CELEX number.",
+  "data_types": [
+    "legislative proposals",
+    "impact assessments",
+    "staff working documents",
+    "legal text"
+  ],
+  "formats": [
+    "xhtml",
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "CELEX number",
+    "COM number",
+    "SWD number",
+    "procedure reference (YYYY/NNNN(COD))",
+    "ELI"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Shared helper throttle (0.2 s per request). SPARQL monthly windows stay under the 10,000 row cap.",
+    "endpoints": [
+      "https://publications.europa.eu/webapi/rdf/sparql",
+      "http://publications.europa.eu/resource/celex/{CELEX} (Accept: application/xhtml+xml | text/html | application/pdf; Accept-Language: eng)",
+      "http://publications.europa.eu/resource/cellar/{manifestation}/DOC_1 (when the CELEX URL answers HTTP 300)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official repository. About 34,000 documents, 1 to 4 requests each. Multi-part documents answer HTTP 300 and the fetcher follows the first item (annexes are not fetched). Around half of the CELEX numbers have no English text in any format. Multi-day crawl."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)",
+    "url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+    "redistribution": "yes",
+    "notes": "Same reuse terms as EUR-Lex; acknowledge the source. Only the Official Journal version of a legal act is authentic."
+  },
+  "size": {
+    "records_estimate": 16900,
+    "bytes_estimate": 4300000000,
+    "tokens_estimate": 30000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "eur-lex"
+    ],
+    "method": "SPARQL counts re-run later: PC 25,361 + SC 8,512 = 33,873 CELEX documents; about half have English text = about 16,900 retrievable. Visible text of 12 sampled HTML files averaged 76.6k characters; 50k characters kept as the mean: 16,900 x 50k / 4.2 = about 200M tokens of whole-collection text (already visible text, no tag correction). Proposals and staff working documents cover every EU policy area, so tokens_estimate is the financial share: 0.15 proxy (Japan 14%, UK about 15%, US Code 20% measured in this audit; not measured on this collection) = about 30M. unique_fraction 0.9 because adopted acts in eur-lex repeat proposal text.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EUR-Lex / Cellar official documentation",
+      "url": "https://op.europa.eu/en/web/cellar/home",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "SPARQL listing and content negotiation as in the eur-lex source; added HTTP 300 multi-part handling."
+    },
+    {
+      "name": "michalovadek/eurlex (R)",
+      "url": "https://github.com/michalovadek/eurlex",
+      "license": "GPL-3 (do not copy code)",
+      "used": "consulted",
+      "notes": "Documents Cellar properties for COM documents."
+    }
+  ],
+  "prior_art_searched": "GitHub searches eurlex, cellar sparql, impact assessment scraper; Cellar documentation.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts saved documents. Full run walks every month back to 1950, one file per CELEX in {year}/, resumable. For multi-part documents only the main text (DOC_1) is saved, so annexes and the second part of long impact assessments are missed; a later pass could iterate DOC_n. Expect about 5 GB and several days at the polite rate. The procedure reference inside the proposal text (YYYY/NNNN(COD)) joins to europarl-legislative-procedures."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "influences",
+      "via": "CELEX number / procedure reference",
+      "note": "A proposal becomes the adopted regulation or directive in EUR-Lex; the final CELEX is cross-referenced in the procedure file."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "joins_on",
+      "via": "procedure reference (YYYY/NNNN(COD))",
+      "note": "Each proposal opens a Parliament procedure file with the same reference."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "reports_on",
+      "via": "organisation name",
+      "note": "Impact assessments list consulted organisations, often with their transparency register number."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "complements",
+      "via": "CELEX number / procedure reference",
+      "note": "The ECB opines on Commission proposals touching financial stability."
+    },
+    {
+      "to": "esma-consultation-responses",
+      "type": "complements",
+      "via": "COM / procedure reference in consultation documents",
+      "note": "Supervisory authorities consult in parallel to the Commission's own consultation."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CELEX number",
+      "note": "Court rulings interpret the acts proposed here."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Comparative: UK equivalents of EU legislative drafting."
+    },
+    {
+      "to": "ec-have-your-say-feedback",
+      "type": "complements",
+      "via": "initiative reference / Ares number",
+      "note": "Impact assessments (SWD) summarise the consultation feedback collected on the portal; consultations precede the proposal."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "complements",
+      "via": "initiative reference / Ares number",
+      "note": "Finance-topic variant of the consultation record with attachments."
+    },
+    {
+      "to": "eba-single-rulebook-qa",
+      "type": "complements",
+      "via": "CELEX of the act proposed",
+      "note": "Q&A on acts that began as these proposals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Regulatory Scrutiny Board opinions",
+      "url": "https://commission.europa.eu/law/law-making-process/regulatory-scrutiny-board_en",
+      "why": "Quality opinions on every impact assessment; not isolated as a dataset here."
+    },
+    {
+      "name": "EU Inter-institutional register of legislative acts (Legislative Observatory)",
+      "url": "https://oeil.secure.europarl.europa.eu/",
+      "why": "Procedure-level timeline joining COM, EP and Council stages."
+    },
+    {
+      "name": "Council of the EU public register of documents",
+      "url": "https://www.consilium.europa.eu/en/documents-publications/public-register/",
+      "why": "Council working-party and negotiating texts between proposal and adoption."
+    }
+  ]
+}

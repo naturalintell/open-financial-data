@@ -1,0 +1,157 @@
+{
+  "id": "philadelphia-property-records",
+  "name": "Philadelphia property records: deeds and mortgages (RTT), OPA assessments and properties, L&I violations",
+  "vertical": "real-estate",
+  "publisher": "City of Philadelphia (Department of Records, Office of Property Assessment, L&I)",
+  "jurisdiction": "US",
+  "homepage": "https://opendataphilly.org/datasets/?q=property",
+  "description": "City of Philadelphia property data: every recorded deed, mortgage and other document with grantors, grantees, consideration and transfer tax (rtt_summary); the current Office of Property Assessment parcel file with characteristics, last sale and market value; annual assessed values per parcel; and Licenses and Inspections code violations. One row is a document, a parcel, a parcel-year assessment or a violation. It links ownership, price, mortgage lending and building condition for a major US city.",
+  "data_types": [
+    "recorded documents",
+    "deeds and mortgages",
+    "assessments",
+    "violations",
+    "parcel characteristics"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "OPA account number (parcel)",
+    "address",
+    "ZIP",
+    "document id",
+    "tax year"
+  ],
+  "update_frequency": "daily to monthly",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; CARTO SQL API with a 50,000-row page works within the timeout.",
+    "endpoints": [
+      "https://phl.carto.com/api/v2/sql?q=select * from rtt_summary",
+      "https://phl.carto.com/api/v2/sql?q=select * from opa_properties_public",
+      "https://phl.carto.com/api/v2/sql?q=select * from assessments",
+      "https://phl.carto.com/api/v2/sql?q=select * from li_violations"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SQL API, about 14.7 M rows in four tables (roughly 300 requests); keyset paging on cartodb_id."
+  },
+  "license": {
+    "name": "City of Philadelphia open data terms (OpenDataPhilly)",
+    "url": "https://opendataphilly.org/about/",
+    "redistribution": "yes",
+    "notes": "City data is released for free public use; individual datasets may carry their own terms. Grantor and grantee names of record are included."
+  },
+  "size": {
+    "records_estimate": 14705956,
+    "bytes_estimate": 11135339238,
+    "tokens_estimate": 3557616369,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts by SQL count(*): rtt_summary 5,196,699; assessments 7,473,940; li_violations 1,451,562; opa_properties_public 583,755. Bytes per row measured on 200-row samples (1,412 / 195 / 795 / 2,032 B), divided by 3.13 bytes per token.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CARTO SQL API (OpenDataPhilly)",
+      "url": "https://cityofphiladelphia.github.io/carto-api-explorer/",
+      "license": "open",
+      "used": "yes",
+      "notes": "Official explorer documenting the tables and columns."
+    },
+    {
+      "name": "CityOfPhiladelphia GitHub organisation",
+      "url": "https://github.com/CityOfPhiladelphia",
+      "license": "MIT (various)",
+      "used": "consulted",
+      "notes": "Table names and field meanings."
+    }
+  ],
+  "prior_art_searched": "GitHub CityOfPhiladelphia, OpenDataPhilly, CARTO docs",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per table. Full run is ~14.7 M rows (~11 GB JSONL). Pages by cartodb_id keyset and is resumable by page file; geometry columns dropped."
+  },
+  "edges": [
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Market value index vs recorded prices and assessments."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Market stats vs recorded transfers."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Philadelphia county HPI vs recorded sales."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract / ZIP",
+      "note": "Mortgage applications vs recorded mortgages."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "census tract",
+      "note": "GSE loan acquisitions vs recorded mortgages."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "complements",
+      "via": "document records",
+      "note": "Same data type for New York (deeds and mortgages with parties)."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "complements",
+      "via": "violations",
+      "note": "Code enforcement on the same type of building stock."
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "complements",
+      "via": "address",
+      "note": "Permits for the same city market (Philadelphia permits are a lead)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Philadelphia L&I permits, certifications and complaints",
+      "url": "https://opendataphilly.org/datasets/licenses-and-inspections-building-permits/",
+      "why": "Building permits and complaints; ArcGIS/CARTO tables with costs."
+    },
+    {
+      "name": "Philadelphia Sheriff sale and foreclosure data",
+      "url": "https://www.opendataphilly.org/dataset/sheriff-sales",
+      "why": "Foreclosure auctions, distress signal."
+    },
+    {
+      "name": "Philadelphia Real Estate Tax Balances",
+      "url": "https://opendataphilly.org/datasets/real-estate-tax-balances/",
+      "why": "Tax delinquency by parcel."
+    }
+  ]
+}

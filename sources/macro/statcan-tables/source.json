@@ -1,0 +1,192 @@
+{
+  "id": "statcan-tables",
+  "name": "Statistics Canada full-table downloads (about 8,300 data tables)",
+  "vertical": "macro",
+  "publisher": "Statistics Canada",
+  "jurisdiction": "CA",
+  "homepage": "https://www150.statcan.gc.ca/n1/en/type/data",
+  "description": "Statistics Canada's Web Data Service publishes about 8,300 data tables as full-table zips of CSV in long format with labelled coordinates: GDP and national accounts, CPI, labour force survey, trade, financial and wealth accounts, housing, business counts and demography, plus archived tables (3,200 archived, 5,100 current). One record is one cell of a table (reference date, geography, member labels, value, status). It is the most voluminous open national statistical series catalogue by far.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "labour",
+    "regional statistics",
+    "demographics"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Statistics Canada productId (8-digit table id)",
+    "DGUID geography code",
+    "vector id (v-number)",
+    "coordinate",
+    "NAICS/NOC codes"
+  ],
+  "update_frequency": "daily (tables release on a published calendar)",
+  "coverage": {
+    "start": "1900s (table dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. No limit hit on static zip downloads in testing (the fetcher uses 0.2 s spacing); the WDS API pages state their own per-server rate limits.",
+    "endpoints": [
+      "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite",
+      "https://www150.statcan.gc.ca/n1/tbl/csv/{productId}-eng.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, one static zip per table (8,277 requests), simple. Difficulty 2 (not 1) because the full set is 187 GB zipped / about 3 TB unzipped and the largest zips are 2-7 GB (measured: 6.9, 3.3, 3.0, 2.3 GB...), so downloads need resume and disk planning; some catalogue entries have no CSV."
+  },
+  "license": {
+    "name": "Statistics Canada Open Licence",
+    "url": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "redistribution": "yes",
+    "notes": "Open licence permits copying, modifying, publishing, translating, adapting, distributing and commercial use with attribution."
+  },
+  "size": {
+    "records_estimate": 50000000000,
+    "bytes_estimate": 3060000000000,
+    "tokens_estimate": 413000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "dbnomics",
+      "statcan-international-merchandise-trade",
+      "statcan-pension-statistics"
+    ],
+    "method": "Later census: HEAD on all 8,277 zip URLs gave 187.2 GB zipped (8,272 resolve; 5 have no CSV). Uncompressed size from remote zip directories of the 60 largest tables (85.9 GB zipped, ratio 16.2x) and 100 random others (ratio 16.4x, applied to the remaining 101.3 GB) = about 3.06 TB. Divided by 2.6 bytes/token measured on sample CSVs = 1.18 trillion tokens. Replaces the earlier 1.59 T figure that rested on a 220-table HEAD sample (207 GB, 20x). Long-format CSVs repeat geography and member labels on every row, so information per token is low but the tokens are real. AUDIT: counted on information-bearing content only. On 5 sample tables (10100001, 10100145, 12100011, 33100036, 36100104) dropping the ten code/housekeeping columns that repeat on every row (DGUID, UOM_ID, SCALAR_FACTOR, SCALAR_ID, VECTOR, COORDINATE, STATUS, SYMBOL, TERMINATED, DECIMALS) leaves 30-41% of tokens (cf estimator); 35% applied to 1.18 T = 413 B. The 3.06 TB / 187 GB census is unchanged. Trade (12-10-0011 etc.) and pension tables are inside this parent, so the children in other verticals should carry unique_fraction 0.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Statistics Canada Web Data Service (official)",
+      "url": "https://www.statcan.gc.ca/en/developers/wds",
+      "license": "Statistics Canada Open Licence",
+      "used": "yes",
+      "notes": "getAllCubesListLite and the full-table CSV zip URL pattern."
+    },
+    {
+      "name": "stats_can",
+      "url": "https://github.com/ianepreston/stats_can",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Python client for the WDS; GPL so not copied."
+    },
+    {
+      "name": "cansim (mountainMath)",
+      "url": "https://github.com/mountainMath/cansim",
+      "license": "GitHub shows NOASSERTION",
+      "used": "consulted",
+      "notes": "R package for the same tables."
+    }
+  ],
+  "prior_art_searched": "StatCan developer pages and GitHub (ianepreston/stats_can, mountainMath/cansim)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts tables (headline macro tables first, then any zip <=5 MB). Full run: 8,277 zips, 187 GB (measured by HEAD), resumable (existing zips skipped, partial downloads resume from .part); the heaviest tables take many minutes each. Prioritise current (non-archived) tables first if disk is limited."
+  },
+  "edges": [
+    {
+      "to": "statcan-pension-statistics",
+      "type": "part_of",
+      "note": "Pension tables are a subject area of the catalogue.",
+      "via": "productId"
+    },
+    {
+      "to": "canada-sedar-plus",
+      "type": "complements",
+      "note": "Issuer filings vs Canadian macro and business statistics."
+    },
+    {
+      "to": "canada-federal-corporations",
+      "type": "complements",
+      "note": "Business counts and dynamics vs corporate register.",
+      "via": "NAICS"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD harmonised Canadian series.",
+      "via": "CA"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF Canadian series and BOP.",
+      "via": "CA"
+    },
+    {
+      "to": "bank-of-canada-valet-yields",
+      "type": "complements",
+      "note": "Rates and yields for the same economy.",
+      "via": "date"
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "complements",
+      "note": "Policy context for industry statistics."
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors a small part of StatCan.",
+      "via": "table id"
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "note": "US counterpart indicators.",
+      "via": "country"
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "part_of",
+      "via": "productId",
+      "note": "trade cubes 12-10-0011 etc. are tables in this set"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Statistics Canada Web Data Service API (series-level, getDataFromVectorsAndLatestNPeriods)",
+      "url": "https://www.statcan.gc.ca/en/developers/wds/user-guide",
+      "why": "Vector-level access to time series without downloading whole tables."
+    },
+    {
+      "name": "Statistics Canada Census of Population 2021 profile and PUMF",
+      "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/index-eng.cfm",
+      "why": "Census profiles by geography; PUMF microdata via licence."
+    },
+    {
+      "name": "Bank of Canada Valet API (all series and groups)",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "why": "Keyless time series for rates, FX and monetary aggregates; see bank-of-canada-valet-yields."
+    },
+    {
+      "name": "Canada Revenue Agency tax statistics and Department of Finance Fiscal Reference Tables",
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables.html",
+      "why": "Federal, provincial fiscal data."
+    },
+    {
+      "name": "Statistics Canada Daily releases (HTML) and research papers",
+      "url": "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm",
+      "why": "Text commentary for each release, easy crawl."
+    },
+    {
+      "name": "CMHC Housing Market Information Portal",
+      "url": "https://www03.cmhc-schl.gc.ca/hmip-pimh/en",
+      "why": "Canadian housing starts, rents, prices."
+    }
+  ]
+}

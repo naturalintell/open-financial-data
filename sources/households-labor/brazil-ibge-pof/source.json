@@ -1,0 +1,132 @@
+{
+  "id": "brazil-ibge-pof",
+  "name": "IBGE POF household budget survey microdata (1995-96 to 2024-25)",
+  "vertical": "households-labor",
+  "publisher": "Instituto Brasileiro de Geografia e Estatistica (IBGE)",
+  "jurisdiction": "BR",
+  "homepage": "https://ftp.ibge.gov.br/Orcamentos_Familiares/",
+  "description": "Brazil's household budget survey: for sampled households, itemised expenditure (individual, collective, notebook purchases, estimated rent, inventory of durables), income by source, food consumption, living conditions and household members, with survey weights and replicate weights. One row is a household, person or expenditure item. It is the Brazilian equivalent of the US Consumer Expenditure Survey and the basis for the CPI basket weights.",
+  "data_types": [
+    "household expenditure",
+    "income by source",
+    "food consumption",
+    "consumer baskets",
+    "living conditions"
+  ],
+  "formats": [
+    "zip of fixed-width txt",
+    "xls",
+    "pdf"
+  ],
+  "identifiers": [
+    "state/UF code",
+    "household and unit codes (UF, ESTRATO_POF, TIPO_SITUACAO_REG, COD_UPA, NUM_DOM)",
+    "product code",
+    "survey edition"
+  ],
+  "update_frequency": "every 5-9 years (latest 2024-25 released November 2026)",
+  "coverage": {
+    "start": "1995",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on ftp.ibge.gov.br (HTTPS)",
+    "endpoints": [
+      "https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_{YYYY_YYYY}/Microdados/Dados.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five editions, 5-7 small zips each, no key. Tables are fixed-width; layouts come in the Documentacao zips (Excel). Names carry dated suffixes, handled by the fetcher."
+  },
+  "license": {
+    "name": "IBGE open data (licence not verified: ibge.gov.br blocks automated access)",
+    "url": "https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2024_2025/Microdados/Leiame_%20Microdados_POF2024_2025.pdf",
+    "redistribution": "unknown",
+    "notes": "Microdados are published openly on the IBGE FTP, but no licence text was found that applies to them (the IBGE web pages returned 403 to scripted clients; the portal footer cites Creative Commons Attribution-NoDerivs 3.0 for site content, not data). Cite IBGE as source; confirm terms before redistributing."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 3510000000,
+    "tokens_estimate": 1180000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "open_remote_zip member sizes of the Dados zips: 1995-96 115 MB, 2002-03 457 MB, 2008-09 913 MB, 2017-18 1,266 MB, 2024-25 758 MB = 3.51 GB. ./ofd test measured 2.97 bytes/token on a 5,000-row head of MORADOR.txt, so 3.51 GB / 2.97 = 1.18 B tokens. The 2024-25 Dados zip includes a 233 MB replicate-weights table.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IBGE POF microdata pages (official)",
+      "url": "https://ftp.ibge.gov.br/Orcamentos_Familiares/",
+      "license": "open",
+      "used": "yes",
+      "notes": "Directory layout and file naming."
+    },
+    {
+      "name": "Microdados POF R/Stata readers (e.g. SAScii, readr fwf with the IBGE layout xls)",
+      "url": "https://github.com/topics/pof",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Fixed-width parsing recipes; not used by the fetcher."
+    }
+  ],
+  "prior_art_searched": "IBGE FTP, GitHub (pof ibge microdados). Official zips are the source.",
+  "fetch": {
+    "sample_limit": 5000,
+    "full_fetch_notes": "limit = lines of MORADOR.txt (or the first member) from the newest Dados zip, read by Range. Full run: Dados, Documentacao, Tradutores, Memoria_de_Calculo and Programas_de_Leitura zips for every edition (dated duplicates skipped), about 0.6 GB compressed."
+  },
+  "edges": [
+    {
+      "to": "bls-consumer-expenditure-pumd",
+      "type": "complements",
+      "via": "household expenditure",
+      "note": "US counterpart (blocked from scripts) of the budget survey."
+    },
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "complements",
+      "via": "household, UF",
+      "note": "Labour force survey on the same population."
+    },
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "complements",
+      "via": "household survey",
+      "note": "Mexican labour-force survey; ENIGH is the Mexican budget analogue."
+    },
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "country",
+      "note": "Labour statistics."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "income distribution",
+      "note": "Brazilian income distribution in WID."
+    },
+    {
+      "to": "world-bank-pip",
+      "type": "complements",
+      "via": "country, income",
+      "note": "PIP uses POF/PNAD to compute Brazilian poverty."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IBGE POF first results and published tables (SIDRA)",
+      "url": "https://sidra.ibge.gov.br/pesquisa/pof/",
+      "why": "Aggregate expenditure tables by item and income class."
+    }
+  ]
+}

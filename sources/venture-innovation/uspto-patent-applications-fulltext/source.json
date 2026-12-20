@@ -1,0 +1,184 @@
+{
+  "id": "uspto-patent-applications-fulltext",
+  "name": "USPTO Patent Application Publications Full-Text (bulk: APPXML)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Patent and Trademark Office",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/appxml",
+  "description": "Weekly bulk XML of every non-provisional utility and plant patent application published by the USPTO since March 2001 (18 months after filing): abstract, claims, full description, classifications, applicants and inventors. It shows technology being filed years before grants and includes applications that never grant, so it is the leading indicator for patenting by startups and incumbents.",
+  "data_types": [
+    "patent application full text",
+    "bibliographic"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "publication number",
+    "application number",
+    "CPC/IPC class",
+    "applicant and inventor names",
+    "PCT number",
+    "priority numbers"
+  ],
+  "update_frequency": "weekly (Thursdays)",
+  "coverage": {
+    "start": "2001-03",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "ODP per-key fair-use thresholds; bulk files are large single downloads, not many small calls",
+    "endpoints": [
+      "https://api.uspto.gov/api/v1/datasets/products/{productIdentifier}?includeFiles=true",
+      "https://api.uspto.gov/api/v1/datasets/products/files/{productIdentifier}/{fileName}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Level 3: the key needs a USPTO.gov account with MFA plus ID.me identity verification (approval-gated registration); after that it is a plain keyed API with one download per file. Not live-tested: without a key api.uspto.gov answers 401/403, so the request shape follows the official docs and pyUSPTO. About 1,350 weekly zips; same concatenated-XML structure as the grant product."
+  },
+  "license": {
+    "name": "US Government work (public domain mark)",
+    "url": "https://www.uspto.gov/terms-use-uspto-websites",
+    "redistribution": "yes",
+    "notes": "USPTO bulk data products carry a public-domain mark; ODP account terms of use govern API access."
+  },
+  "size": {
+    "records_estimate": 8500000,
+    "bytes_estimate": 800000000000,
+    "tokens_estimate": 120000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "allenai-us-patents",
+      "harvard-hupd-patent-applications",
+      "uspto-patent-grants-fulltext"
+    ],
+    "method": "Not measured (no key). About 8.5M publications from March 2001 to 2026 (about 360k a year from 2005) x about 95 KB XML = about 800 GB; at about 4.7 bytes per token using the 19.6k tokens per application measured by ./ofd test on the HUPD sample (76 KB JSON each) and some markup overhead gives about 170B tokens. Heavy overlap: HUPD (4.5M of these, 2004-2018) and about 60% of the grants repeat this text. Overlap: allenai-us-patents (easy, keyless) already holds the cleaned title/abstract/specification text of most of these documents, so only claims, citations, bibliographic data and markup are counted as unique here. Audit 2026-12: Audit: token count now of text only, not XML markup: HUPD applications average about 65 KB of text (abstract, claims, description) on a 617-application sample, so about 8.5M x 60 KB / 4.28 = about 120B (was 170B counting markup). Unique fraction: 2004-2018 applications (4.5M, 53%) are held in harvard-hupd-patent-applications, so only the other 47% (2001-03 and 2019-2026) count here, and of those about 42% is not already in allenai-us-patents (never-issued applications and claims): 0.47 x 0.42 = about 0.2. Not measured (no key).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://data.uspto.gov and choose Sign in, then create a USPTO.gov account at https://account.uspto.gov if you do not have one (email activation code valid 48 hours, and mandatory multi-factor authentication such as Okta Verify).",
+      "In the USPTO.gov account settings open the Open Data Portal section and fill the four required profile fields (Job Title, Organization Name, Organization Type, Intended Use). API keys of accounts missing them were deactivated on 2026-10-08.",
+      "Create or reuse an ID.me account and verify your identity there (government-issued ID; people outside the US verify on a video call), then in the USPTO.gov dashboard choose Verify USPTO account with ID.me. This is a one-time link.",
+      "Open https://data.uspto.gov/apikey (Manage API Key), click the button to request API key access, and copy the key. If it shows Activate API Key, click that.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line USPTO_API_KEY=<your key>.",
+      "Run ./ofd test <this source id>. The key is sent only to api.uspto.gov in the X-API-KEY header. Keys expire if unused for a year."
+    ],
+    "env": [
+      "USPTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pyUSPTO (DunlapCoddingPC)",
+      "url": "https://github.com/DunlapCoddingPC/pyUSPTO",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Bulk Data client: endpoints api/v1/datasets/products/{id}, includeFiles/offset/limit/latest parameters, X-API-KEY header and download path; re-implemented with the shared http helper."
+    },
+    {
+      "name": "USPTO ODP Bulk Data API documentation",
+      "url": "https://data.uspto.gov/apis/bulk-data/product",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Product metadata schema (productFileBag.fileDataBag, fileDownloadURI)."
+    },
+    {
+      "name": "BDSS to ODP mapping (USPTO)",
+      "url": "https://data.uspto.gov/documents/documents/BDSS-to-ODP-API-Mapping.pdf",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Maps retired bulkdata.uspto.gov (BDSS) product names to ODP product IDs. The BDSS host no longer answers."
+    }
+  ],
+  "prior_art_searched": "USPTO ODP docs and Swagger, GitHub (pyUSPTO and other ODP clients), PyPI, archive.org and Hugging Face for keyless mirrors (none current; the old BDSS host bulkdata.uspto.gov and the PatentsView S3 buckets no longer serve files).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "After USPTO_API_KEY is set: APPXML lists about 1,350 weekly files; about 100 GB compressed. Resumable by file."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Granted applications appear in the grant product."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "derived_from",
+      "via": "application number",
+      "note": "HUPD is a cleaned 2004-2018 subset."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "publication number",
+      "note": "PatentsView pre-grant disambiguated tables."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Assignments are recorded against applications first."
+    },
+    {
+      "to": "uspto-office-actions",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Office actions issued on these applications."
+    },
+    {
+      "to": "epo-publication-server",
+      "type": "complements",
+      "via": "priority numbers",
+      "note": "EP A-documents of the same inventions."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "Startups that file applications and raise exempt rounds."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "Applications by SBIR firms."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "35 U.S.C. 122",
+      "note": "The 18-month publication requirement."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USPTO Patent Application Bibliographic Data (APPBLXML)",
+      "url": "https://data.uspto.gov/bulkdata/datasets/appblxml",
+      "why": "Front-page-only subset."
+    },
+    {
+      "name": "USPTO Patent Application Full Text with embedded images (APPDT)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Tables, math and sequence data in original form."
+    },
+    {
+      "name": "USPTO Patent and Patent Application Claims Research Dataset (PTAPPCLM)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Claims-level data for 2001-2014 with dependency structure."
+    },
+    {
+      "name": "CPC Master Classification for applications (CPCMCAPP)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Monthly CPC for all published applications."
+    }
+  ]
+}

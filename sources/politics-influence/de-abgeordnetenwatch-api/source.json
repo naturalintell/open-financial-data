@@ -1,0 +1,174 @@
+{
+  "id": "de-abgeordnetenwatch-api",
+  "name": "abgeordnetenwatch.de API (German politicians, mandates, paid side jobs, committee seats and roll-call votes)",
+  "vertical": "politics-influence",
+  "publisher": "abgeordnetenwatch.de (Parlamentwatch e.V.)",
+  "jurisdiction": "DE",
+  "homepage": "https://www.abgeordnetenwatch.de/api",
+  "description": "Open JSON API for the German political class: about 36,600 politicians and candidates, their parliamentary mandates (Bundestag, European Parliament and Landtage), about 19,500 declared side jobs with the paying organisation and income band, 27,600 committee memberships, 1,990 recorded votes (polls) and 645,000 individual votes. The side-job and organisation records tie politicians to companies, banks and associations that also appear in lobbying and company registers.",
+  "data_types": [
+    "politicians",
+    "mandates",
+    "side jobs and income",
+    "roll-call votes",
+    "committee memberships"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "abgeordnetenwatch politician id",
+    "mandate id",
+    "sidejob organisation id",
+    "poll id",
+    "parliament-period id",
+    "external administration id (Bundestag member id where present)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "30 requests per minute per IP; at most 1 per second; mass dumps should run once, outside 22:00-06:00 CET, with pauses (documented on the API page). HTTP 429 means back off ~60 s.",
+    "endpoints": [
+      "https://www.abgeordnetenwatch.de/api/v2/{entity}?page=0&pager_limit=1000",
+      "entities: politicians, candidacies-mandates, sidejobs, sidejob-organizations, committees, committee-memberships, polls, votes, parliaments, parliament-periods, parties, fractions, topics"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless and well documented, but the 30 requests/minute limit means the 645,000 votes alone take about 650 requests (roughly 25 minutes at the safe pace). A polite full run should be scheduled overnight."
+  },
+  "license": {
+    "name": "CC0 1.0 (stated on the API documentation page)",
+    "url": "https://www.abgeordnetenwatch.de/api",
+    "redistribution": "yes",
+    "notes": "The API page states the data are provided under CC0 1.0 and asks for fair use of the rate limit."
+  },
+  "size": {
+    "records_estimate": 742306,
+    "bytes_estimate": 648000000,
+    "tokens_estimate": 190000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "meta.result.total per entity (politicians 36,577; votes 645,567; sidejobs 19,462; committee-memberships 27,652; others small) x mean bytes per row measured on a 25-row sample of each entity (713 B for politicians, 863 B for votes, 1,335 B for sidejobs...) = ~648 MB; measured 3.41 bytes/token => ~190M tokens. Mostly roll-call vote rows with little free text.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bluemi/abgeordnetenwatch-python",
+      "url": "https://github.com/Bluemi/abgeordnetenwatch-python",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Python utilities for the API; GPL so not copied. Endpoint list and paging parameters were taken from the official docs."
+    },
+    {
+      "name": "okfde/fds-abgeordnetenwatch_polls_scraper",
+      "url": "https://github.com/okfde/fds-abgeordnetenwatch_polls_scraper",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Scraper for the polls endpoint."
+    },
+    {
+      "name": "abgeordnetenwatch API documentation",
+      "url": "https://www.abgeordnetenwatch.de/api",
+      "license": "CC0 data",
+      "used": "yes",
+      "notes": "Paging (page, pager_limit up to 1000), filters and rate limit follow the official page."
+    }
+  ],
+  "prior_art_searched": "abgeordnetenwatch API page, GitHub search (abgeordnetenwatch api)",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit = rows per entity (13 entities, one request each, ~45 s). Full run pages every entity at 1000 rows with a 2.1 s pause, writes <entity>.jsonl and a .done marker, and is resumable per entity. Votes take ~650 requests. Run overnight CET to respect the fair-use request."
+  },
+  "edges": [
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "complements",
+      "via": "politician / organisation name",
+      "note": "Lobbying organisations that employ or pay the politicians listed here"
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "official / organisation name",
+      "note": "Declarations of interests of French officials; same idea one country over"
+    },
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "complements",
+      "via": "member name",
+      "note": "UK register of MPs' financial interests"
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "joins_on",
+      "via": "MEP name / EP person id",
+      "note": "German MEPs' votes in the European Parliament sit in both datasets"
+    },
+    {
+      "to": "eu-parliament-open-data-meps",
+      "type": "joins_on",
+      "via": "MEP name",
+      "note": "EP person records for German members of the European Parliament"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "politician name, birth year",
+      "note": "Politically exposed persons list"
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "influences",
+      "via": "poll / bill title",
+      "note": "Polls record votes on the bills that become federal law"
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "Wikidata Q-id via name and birth year",
+      "note": "Politicians usually have a Wikidata item with party and portfolio history"
+    },
+    {
+      "to": "de-bundestag-open-data-plenary-drucksachen",
+      "type": "complements",
+      "via": "MdB name / Wahlperiode",
+      "note": "Roll-call votes and mandates complement Bundestag plenary protocols and member master data"
+    },
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "joins_on",
+      "via": "organisation name (sidejob organisation vs lobby entity)",
+      "note": "Side-job organisations of MPs can be matched to registered lobbyists"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bundestag Abgeordnete open data (XML of members, 1949-present)",
+      "url": "https://www.bundestag.de/services/opendata",
+      "why": "Official biographical XML for every Bundestag member; the stable id for joining side-job data."
+    },
+    {
+      "name": "abgeordnetenwatch party donations (Parteispenden)",
+      "url": "https://www.abgeordnetenwatch.de/recherchen/parteispenden",
+      "why": "Donations over 10,000 EUR to German parties, published by the Bundestag administration; links corporate donors to parties."
+    },
+    {
+      "name": "Bundestag Parteienfinanzierung: Rechenschaftsberichte (party accounts)",
+      "url": "https://www.bundestag.de/parlament/praesidium/parteienfinanzierung",
+      "why": "Party annual accounts including donations by company; PDF."
+    }
+  ]
+}

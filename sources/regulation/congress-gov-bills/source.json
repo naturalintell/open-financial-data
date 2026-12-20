@@ -1,0 +1,204 @@
+{
+  "id": "congress-gov-bills",
+  "name": "Congress.gov bills: BILLS text versions and BILLSTATUS (govinfo bulk XML)",
+  "vertical": "regulation",
+  "publisher": "US GPO (GovInfo) with Library of Congress / Congress.gov data",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/bulkdata/BILLSTATUS",
+  "description": "Every bill and resolution introduced in Congress. BILLS holds each text version (introduced, reported, engrossed, enrolled) as USLM XML from the 113th Congress; BILLSTATUS holds one XML per bill with sponsors, cosponsors, committees, full action history, CBO cost estimates, subjects and related bills from the 108th Congress. It links proposed financial legislation (Dodd-Frank, tax bills, appropriations) to its legislators, committees and eventual public law.",
+  "data_types": [
+    "legislation",
+    "bill text",
+    "legislative actions",
+    "metadata"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "Bill number (type+number+congress)",
+    "Bioguide ID",
+    "Public Law number",
+    "Committee system code",
+    "CBO estimate URL",
+    "US Code citation"
+  ],
+  "update_frequency": "daily while Congress is in session",
+  "coverage": {
+    "start": "2003 (BILLSTATUS, 108th Congress); 2013 (BILLS text, 113th Congress)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key and no documented limit. The congress.gov API (api.data.gov key) is not needed.",
+    "endpoints": [
+      "https://www.govinfo.gov/bulkdata/BILLS/{congress}/{session}/{type}/BILLS-{congress}-{session}-{type}.zip",
+      "https://www.govinfo.gov/bulkdata/BILLSTATUS/{congress}/{type}/BILLSTATUS-{congress}-{type}.zip",
+      "https://www.govinfo.gov/bulkdata/json/BILLSTATUS/{congress}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zips per congress, session and bill type listed by an open JSON directory API; 208 zips, 1.6 GB compressed."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "GPO bulk data is free of restrictions; congress.gov data via GovInfo is public domain."
+  },
+  "size": {
+    "records_estimate": 460000,
+    "bytes_estimate": 6800000000,
+    "tokens_estimate": 180000000,
+    "kind": "mixed",
+    "method": "HEAD on all 208 zips: BILLS 1.056 GB compressed (112 zips), BILLSTATUS 0.579 GB (96 zips); zip directories of BILLS-118-1-hr (3.67x) and BILLSTATUS-118-hr (5.0x) give about 3.9 GB and 2.9 GB uncompressed. The earlier 1.8B counted tags (3.3 and 4.6 bytes per token). Bill XML is tag-heavy: tag-stripped text of the USLM statute volumes measured in this audit runs about 9 raw bytes per token, so BILLS is about 430M tokens and BILLSTATUS (metadata, actions, embedded CRS summaries) is taken at about 6 bytes per token = 480M; whole-corpus text is about 0.9B. These are measured on Statutes at Large volumes and assumed for bill XML, not measured on the bills themselves. Bills cover every subject, so tokens_estimate is the financial share, 0.20 (US Code 20%, CFR 22% measured in this audit) = about 180M. BILLS repeats every bill version, so unique_fraction stays 0.6.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "govinfo-statutes-public-laws"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo Bulk Data Repository (official)",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory layout and JSON listing API; the BILLSTATUS zip per type is not mentioned in the docs but exists at the path used."
+    },
+    {
+      "name": "usgpo/bill-status",
+      "url": "https://github.com/usgpo/bill-status",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official BILLSTATUS XML schema, user guide and sample code."
+    },
+    {
+      "name": "usgpo/bulk-data",
+      "url": "https://github.com/usgpo/bulk-data",
+      "license": "no licence asserted (US Government work)",
+      "used": "consulted",
+      "notes": "BILLS collection description and USLM XML guidance."
+    },
+    {
+      "name": "unitedstates/congress",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Long-running community scraper of bill status and text (CC0, actively maintained); superseded by the BILLSTATUS bulk files, but its bill-type and congress conventions were followed."
+    },
+    {
+      "name": "Congress.gov API",
+      "url": "https://github.com/LibraryOfCongress/api.congress.gov",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs a free api.data.gov key; the bulk files hold the same status data without one."
+    }
+  ],
+  "prior_art_searched": "GitHub unitedstates org listing and search 'govinfo'; usgpo repos (2026-12). unitedstates/congress is the long-standing community scraper; the GovInfo bulk zips supersede it.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts zips, newest congress first and smallest bill types first. Full run is 208 zips (about 1.6 GB compressed, 6.8 GB XML), resumable by skipping existing files. 404s (for example no concurrent resolutions in a session) are skipped. The current Congress zips are rewritten daily, so a refresh needs deleting them first."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "derived_from",
+      "note": "Enacted bills become public laws that are classified into the Code.",
+      "via": "Public Law number"
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "joins_on",
+      "note": "Enrolled bills become public laws and Statutes at Large pages.",
+      "via": "Public Law number"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Sponsors and cosponsors are identified by Bioguide ID.",
+      "via": "Bioguide ID"
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "Roll-call votes on bills and amendments.",
+      "via": "bill number / congress"
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Committee hearings that precede markup of a bill."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "Lobbying disclosures list the bills lobbyists worked on.",
+      "via": "bill number"
+    },
+    {
+      "to": "crs-reports",
+      "type": "reports_on",
+      "note": "CRS explains and summarises bills and their legal effects.",
+      "via": "bill number"
+    },
+    {
+      "to": "federal-register",
+      "type": "influences",
+      "note": "Statutes enacted from bills are implemented by rules published here."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "note": "Floor debate on the bills.",
+      "via": "bill number"
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "influences",
+      "note": "Enacted bills lead to the rules codified in the CFR.",
+      "via": "public law citation"
+    }
+  ],
+  "leads": [
+    {
+      "name": "congress.gov API (bills, amendments, committee reports, nominations, treaties)",
+      "url": "https://api.congress.gov/",
+      "why": "Richer endpoints (summaries, text, related bills) with a free api.data.gov key; use to enrich bill IDs."
+    },
+    {
+      "name": "GovInfo CRPT congressional committee reports",
+      "url": "https://www.govinfo.gov/app/collection/crpt",
+      "why": "House and Senate reports that explain bills; large legislative text corpus."
+    },
+    {
+      "name": "GovInfo BILLSUM bill summaries",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSUM",
+      "why": "CRS-written bill summaries as XML; concise training text and good for linking."
+    },
+    {
+      "name": "GovInfo CHRG hearings",
+      "url": "https://www.govinfo.gov/app/collection/chrg",
+      "why": "Committee hearing transcripts, a text-heavy neighbour of bills."
+    },
+    {
+      "name": "GovInfo CBO estimates",
+      "url": "https://www.cbo.gov/about/products/bulk-data",
+      "why": "Cost estimates linked from BILLSTATUS records."
+    },
+    {
+      "name": "Bills before the 108th Congress via GovInfo",
+      "url": "https://www.govinfo.gov/app/collection/bills",
+      "why": "Text versions back to the 103rd Congress (1993) as PDF and HTML; older than the XML set."
+    }
+  ]
+}

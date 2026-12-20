@@ -1,0 +1,195 @@
+{
+  "id": "sec-litigation-releases",
+  "name": "SEC litigation releases, accounting and auditing enforcement releases (AAERs) and administrative proceedings",
+  "vertical": "enforcement-legal",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+  "description": "The SEC's own announcements of enforcement: about 12,000 litigation releases (civil actions in federal court, since 1995), about 3,350 AAERs (accounting and auditing fraud, since 1968) and the administrative proceedings docket (orders instituting proceedings, settled orders, ALJ decisions). Each names respondents, the rules violated, penalties and links to complaints and judgments, and ties issuers (via name/CIK) to the fraud and accounting-restatement record.",
+  "data_types": [
+    "enforcement actions",
+    "legal text"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "LR number (LR-26715)",
+    "AAER number",
+    "Exchange Act release number (34-107076)",
+    "file number (3-xxxxx)",
+    "respondent names; CIK in text"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1968 (AAER); 1995 (litigation releases)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email (OFD_CONTACT).",
+    "endpoints": [
+      "https://www.sec.gov/enforcement-litigation/litigation-releases?page={n}",
+      "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-{number}",
+      "https://www.sec.gov/enforcement-litigation/accounting-auditing-enforcement-releases?page={n}",
+      "https://www.sec.gov/files/litigation/admin/{yyyy}/{release}.pdf",
+      "https://www.sec.gov/enforcement-litigation/administrative-proceedings?page={n}",
+      "https://www.sec.gov/enforcement-litigation/litigation-releases/rss"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain paged HTML lists (100 rows per page, 121 + 34 + AP pages) and static release pages/PDFs; only needs the SEC contact User-Agent."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#copyright",
+    "redistribution": "yes",
+    "notes": "SEC website content is public domain unless marked."
+  },
+  "size": {
+    "records_estimate": 34178,
+    "bytes_estimate": 900000000,
+    "tokens_estimate": 120000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later re-count from live list pages: 12,041 litigation releases, 3,352 AAERs and 18,785 administrative proceedings (188 pages x 100). Token figures are ASSUMED, not measured: ~1.5K tokens per litigation release page (18M), ~8K per AAER PDF (27M), ~4K per AP document (75M) = ~120M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-litigation-releases. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires.",
+      "Open the first lines of .samples/sec-litigation-releases/litigation-releases.jsonl and check rows hold dates, text and links; if SEC changed its markup, adjust DOC_RE/parse_list in fetch.py.",
+      "After the sample passes, run ./ofd fetch sec-litigation-releases --limit 5 only covers the litigation-release list; spot-check one AAER row and one administrative-proceeding row by hand in a browser against parse_list/DOC_RE, since sample mode does not exercise those two lists."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC litigation releases RSS feed",
+      "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Latest releases only; the paged list is complete."
+    },
+    {
+      "name": "SEC AAER RSS (friactions.xml)",
+      "url": "https://www.sec.gov/rss/divisions/enforce/friactions.xml",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Latest AAERs only."
+    },
+    {
+      "name": "USC Marshall / Berkeley AAER dataset (Dechow et al.)",
+      "url": "https://sites.google.com/usc.edu/aaerdataset/home",
+      "license": "academic, terms vary",
+      "used": "no",
+      "notes": "Curated AAER-to-firm mapping with restatement flags; listed as a lead."
+    }
+  ],
+  "prior_art_searched": "SEC site structure, RSS feeds, GitHub and academic AAER datasets",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts rows of the litigation-release list (page 0 first, newest first); all three lists in full mode. ~15K list rows x 100/page = ~220 list pages plus ~30K documents; keep to SEC's 10 req/s limit (the shared helper throttles to ~6/s). Resumable by skipping existing files. Selectors were written from the public page structure."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "issuer name / CIK",
+      "note": "Enforcement against issuers is tied to their filings (restatements, 8-Ks)."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "defendant",
+      "note": "Parallel criminal cases."
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "via": "docket number",
+      "note": "SEC civil actions are litigated in federal district courts."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Sister commodities regulator."
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "complements",
+      "note": "Self-regulatory enforcement on the same broker-dealers."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Find filings that disclosed the investigation."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "reports_on",
+      "via": "auditor",
+      "note": "AAERs sanction auditors who appear in Form AP."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "note": "SEC rules the actions enforce are published here."
+    },
+    {
+      "to": "sec-trading-suspensions",
+      "type": "complements",
+      "via": "issuer / CIK",
+      "note": "Trading suspensions often accompany the litigated fraud cases."
+    },
+    {
+      "to": "sec-whistleblower-final-orders",
+      "type": "complements",
+      "via": "case number",
+      "note": "Whistleblower awards are paid out of actions that appear as litigation releases."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Administrative proceedings (ALJ decisions, 12(j) orders)",
+      "url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings",
+      "why": "Included in this fetcher, but could be split into its own node."
+    },
+    {
+      "name": "SEC trading suspensions",
+      "url": "https://www.sec.gov/enforcement-litigation/trading-suspensions",
+      "why": "Short list with issuer names and tickers."
+    },
+    {
+      "name": "SEC Whistleblower final orders",
+      "url": "https://www.sec.gov/enforcement-litigation/whistleblower-program/final-orders",
+      "why": "Award orders."
+    },
+    {
+      "name": "SEC Division of Enforcement annual reports",
+      "url": "https://www.sec.gov/files/enforcement-annual-report-2024.pdf",
+      "why": "Aggregate statistics by year."
+    },
+    {
+      "name": "Stanford Securities Class Action Clearinghouse",
+      "url": "https://securities.stanford.edu/",
+      "why": "Private securities litigation (terms limit scraping)."
+    },
+    {
+      "name": "Dechow et al. AAER dataset",
+      "url": "https://sites.google.com/usc.edu/aaerdataset/home",
+      "why": "Academic misstatement dataset linked to AAERs and GVKEY."
+    }
+  ]
+}

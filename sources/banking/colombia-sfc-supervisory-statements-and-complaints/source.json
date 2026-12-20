@@ -1,0 +1,153 @@
+{
+  "id": "colombia-sfc-supervisory-statements-and-complaints",
+  "name": "Colombia SFC supervisory financial statements (CUIF), complaints and pension funds (datos.gov.co)",
+  "vertical": "banking",
+  "publisher": "Superintendencia Financiera de Colombia (via datos.gov.co)",
+  "jurisdiction": "CO",
+  "homepage": "https://www.datos.gov.co/",
+  "description": "Socrata datasets published by the Colombian financial supervisor: CUIF supervisory financial statements of every supervised entity by account and currency (4.2M rows), consumer complaints against supervised entities (5M rows across two datasets), voluntary and mandatory pension and severance-fund records (1.8M rows), balances of public entities, the official TRM exchange rate, reserve requirements, mandatory investments and the register of supervised entities. Spanish. Credit interest-rate and portfolio datasets are covered by other sources.",
+  "data_types": [
+    "bank financial statements",
+    "consumer complaints",
+    "pension funds",
+    "exchange rate"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "codigo_entidad",
+    "tipo_entidad",
+    "cuenta (PUC account)",
+    "fecha_corte"
+  ],
+  "update_frequency": "monthly to daily by dataset",
+  "coverage": {
+    "start": "2017 (CUIF); varies",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Anonymous Socrata throttling applies (use the full export or page 50,000 rows)",
+    "endpoints": [
+      "https://www.datos.gov.co/resource/{id}.csv?$limit=N&$offset=K&$order=:id",
+      "https://www.datos.gov.co/api/views/{id}/rows.csv?accessType=DOWNLOAD",
+      "https://www.datos.gov.co/api/views/{id}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata; full CSV exports per dataset (11 datasets, about 2.2 GB)."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 (Socrata licence field of the SFC datasets)",
+    "url": "http://creativecommons.org/licenses/by-sa/4.0/legalcode",
+    "redistribution": "conditional",
+    "notes": "Attribution and share-alike. Licence read from api/views/{id}.json of mxk5-ce6w and hjqv-fp48."
+  },
+  "size": {
+    "records_estimate": 12300000,
+    "bytes_estimate": 2200000000,
+    "tokens_estimate": 800000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from $select=count(*): mxk5-ce6w 4.21M, y8u7-q37x 3.75M, gpzw-wmxd 1.74M, hjqv-fp48 1.27M, r3d5-pipz 0.94M, others about 0.3M = 12.3M rows. Bytes per CSV row measured on 300-row samples (170, 119, 335, 204, 162 B) give 2.2 GB. ./ofd test measured 2.75 bytes/token for the mix: 800M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API docs",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "Socrata",
+      "used": "yes",
+      "notes": "Resource and views export endpoints."
+    },
+    {
+      "name": "sodapy (Python Socrata client)",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Client for the same API; plain urllib is enough here."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub sodapy, datos.gov.co catalogue search (Socrata catalog API).",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit=N takes the first N rows (CSV by :id) of eight datasets plus metadata (same code path as the full run for all 11). Full run streams each dataset's rows.csv export with http.download; resumable by file. The loan-level interest-rate datasets (w9zh-vetq 107M rows, qzsc-9esp) are deliberately left to colombia-sfc-credit-interest-rates."
+  },
+  "edges": [
+    {
+      "to": "colombia-sfc-credit-interest-rates",
+      "type": "complements",
+      "via": "codigo_entidad, fecha_corte",
+      "note": "Same regulator and entities; rates and disbursements against these statements."
+    },
+    {
+      "to": "colombia-sfc-credit-portfolio-and-inclusion",
+      "type": "complements",
+      "via": "codigo_entidad",
+      "note": "Portfolio and inclusion tables for the same supervised entities."
+    },
+    {
+      "to": "colombia-supersociedades-financials",
+      "type": "complements",
+      "via": "company NIT",
+      "note": "Financials of non-financial companies from the other Colombian supervisor."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "bank financial statement",
+      "note": "US counterpart: supervisory bank statements."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "via": "bank supervisory data",
+      "note": "EU counterpart: bank-level supervisory disclosures."
+    },
+    {
+      "to": "brazil-bcb-ifdata",
+      "type": "complements",
+      "via": "bank financial statement",
+      "note": "Brazilian counterpart by institution."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country CO",
+      "note": "Cross-border claims on Colombian banks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SFC loan-level interest-rate dataset w9zh-vetq (106.9M rows) and qzsc-9esp",
+      "url": "https://www.datos.gov.co/resource/w9zh-vetq.json",
+      "why": "Owned by colombia-sfc-credit-interest-rates; huge (about 37 GB CSV)."
+    },
+    {
+      "name": "Colombia Bolsa de Valores (BVC) and SFC issuer filings (RNVE)",
+      "url": "https://www.superfinanciera.gov.co/",
+      "why": "Issuer disclosure (informacion relevante); portal, no API verified."
+    },
+    {
+      "name": "Banco de la Republica statistics (SUAMECA)",
+      "url": "https://suameca.banrep.gov.co/",
+      "why": "Central bank series; the TRM and rates in time-series form."
+    },
+    {
+      "name": "datos.gov.co other finance datasets via Socrata catalog API",
+      "url": "https://api.us.socrata.com/api/catalog/v1?domains=www.datos.gov.co&q=superintendencia",
+      "why": "Catalogue of hundreds more public-entity datasets."
+    }
+  ]
+}

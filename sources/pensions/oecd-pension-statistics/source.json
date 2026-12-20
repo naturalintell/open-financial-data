@@ -1,0 +1,168 @@
+{
+  "id": "oecd-pension-statistics",
+  "name": "OECD Global Pension Statistics and Pensions at a Glance",
+  "vertical": "pensions",
+  "publisher": "OECD",
+  "jurisdiction": "Global",
+  "homepage": "https://www.oecd.org/en/topics/sub-issues/pension-funds.html",
+  "description": "Country-by-country statistics for 90+ jurisdictions on asset-backed pension arrangements: total assets by plan and vehicle type, asset allocation (equities, bonds, real estate, alternatives), contributions and benefit payments, membership, operating costs, plus Pensions at a Glance indicators (replacement rates, pension wealth, system design). It is the only harmonised cross-country view of pension fund assets and investment mix.",
+  "data_types": [
+    "statistics",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "ISO3 country (REF_AREA)",
+    "OECD measure code",
+    "plan type",
+    "vehicle type"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1970",
+    "end": "2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "About 60 data queries per hour per IP (OECD public API); the fetcher issues 11 requests",
+    "endpoints": [
+      "https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_FP@DF_FPS/all",
+      "https://sdmx.oecd.org/public/rest/data/OECD.DAF.CM,DSD_FP@DF_WI/all",
+      "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SPD,DSD_PAG@DF_PAG/all",
+      "https://sdmx.oecd.org/public/rest/dataflow/all/all/latest"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST, CSV via Accept header, 11 dataflow requests return everything; just respect the hourly query limit."
+  },
+  "license": {
+    "name": "OECD Terms and Conditions (CC BY 4.0 for most data)",
+    "url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "redistribution": "conditional",
+    "notes": "OECD data are generally CC BY 4.0 with attribution; check per-dataflow terms and any third-party-rights flags."
+  },
+  "size": {
+    "records_estimate": 3300000,
+    "bytes_estimate": 262000000,
+    "tokens_estimate": 136000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "oecd-data"
+    ],
+    "method": "Requested every dataflow with key 'all' once: FPS 166.1 MB, WI 70.0 MB, BC 16.8 MB, MB 3.6 MB, others under 1.5 MB = 262 MB; divided by 1.92 bytes/token measured by ./ofd test on the USA slice of all 11 flows (SDMX CSV repeats long dimension codes on each row). AUDIT: the pension dataflows (FPS, WI, BC, MB, PAG) are among the ~1,557 flows that the more complete oecd-data source downloads in full, so unique_fraction set to 0 (was 1.0; 136M tokens moved to oecd-data).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OECD data explorer API docs",
+      "url": "https://data.oecd.org/api/sdmx-json-documentation/",
+      "license": "OECD terms",
+      "used": "yes",
+      "notes": "SDMX REST pattern, Accept header for CSV, dimensionAtObservation=AllDimensions."
+    },
+    {
+      "name": "sdmx1 / pandaSDMX",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client supporting the OECD source; not needed since the raw CSV endpoint is one GET."
+    }
+  ],
+  "prior_art_searched": "OECD API docs, PyPI sdmx1, GitHub.",
+  "fetch": {
+    "sample_limit": 11,
+    "full_fetch_notes": "limit = number of dataflows (each restricted to USA). Full run: 11 requests, 262 MB uncompressed, about 5 minutes; resumable. The dataflow catalogue (1,557 flows) also holds other pension-relevant flows (social insurance pensions in national accounts DSD_NAPENS@DF_TABLE29) as leads."
+  },
+  "edges": [
+    {
+      "to": "oecd-data",
+      "type": "part_of",
+      "note": "Pension flows inside the OECD data warehouse."
+    },
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "EIOPA covers European IORP pension funds and insurers."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "US pension fund assets in the flow of funds versus OECD totals."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "joins_on",
+      "via": "ISO3 country",
+      "note": "Macro denominators (GDP) for assets-to-GDP ratios."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "Institutional investor holdings of securities."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "IMF pension fund liabilities and fiscal data."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "note": "Largest single national fund within the sample."
+    },
+    {
+      "to": "public-plans-database",
+      "type": "complements",
+      "note": "US public plans detail behind OECD US totals."
+    },
+    {
+      "to": "oecd-pension-entitlements-table29",
+      "type": "complements",
+      "via": "country + period",
+      "note": "National-accounts view of pension entitlements next to pension fund statistics."
+    },
+    {
+      "to": "ecb-pension-fund-statistics",
+      "type": "complements",
+      "via": "country + period",
+      "note": "Euro-area pension fund balance sheets alongside OECD pension fund assets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD Pension Markets in Focus (PDF)",
+      "url": "https://www.oecd.org/en/publications/serials/oecd-pension-markets-in-focus_g1gh4f3f.html",
+      "why": "Annual report text accompanying the statistics."
+    },
+    {
+      "name": "OECD Pensions at a Glance reports",
+      "url": "https://www.oecd.org/en/publications/serials/pensions-at-a-glance_19991363.html",
+      "why": "Biennial full-text publications."
+    },
+    {
+      "name": "OECD Social insurance pensions (national accounts table 29)",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.SDD.NAD/DSD_NAPENS@DF_TABLE29/latest",
+      "why": "Pension entitlements of households by country."
+    },
+    {
+      "name": "IMF Fiscal Monitor pension data",
+      "url": "https://www.imf.org/en/Publications/FM",
+      "why": "Public pension spending projections."
+    }
+  ]
+}

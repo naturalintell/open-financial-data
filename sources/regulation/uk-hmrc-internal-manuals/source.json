@@ -1,0 +1,159 @@
+{
+  "id": "uk-hmrc-internal-manuals",
+  "name": "HMRC internal manuals (about 250 manuals, 85,000 sections of UK tax guidance and enforcement practice)",
+  "vertical": "regulation",
+  "publisher": "HM Revenue and Customs via GOV.UK",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/collections/hmrc-manuals",
+  "description": "The text of HMRC's internal guidance manuals: Capital Gains, Corporation Tax (Company Taxation), International, Inheritance Tax, VAT, PAYE, Enquiry, Compliance, Cryptoassets, Multinational Top-up Tax and many more. One record is a manual section with its title, section id, dates and HTML body. It is the UK equivalent of the Internal Revenue Manual and the operative reading of UK tax statutes (cites ICTA, CTA, TCGA, VATA sections).",
+  "data_types": [
+    "tax guidance",
+    "legal text",
+    "enforcement manuals"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "manual slug",
+    "section id (e.g. IHTM12197)",
+    "GOV.UK base_path",
+    "statute citations in text (TCGA92/S..., CTA09/S...)"
+  ],
+  "update_frequency": "continuous (sections updated daily; change notes per section)",
+  "coverage": {
+    "start": "2000s (current text with first_published_at per section)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "GOV.UK Search API is keyless; GOV.UK asks for reasonable use (the shared helper throttles to 5 req/s). The Search API cannot page past start=10000, so sections are listed per manual (the largest, Capital Gains, has 5,433).",
+    "endpoints": [
+      "https://www.gov.uk/api/search.json?filter_document_type=hmrc_manual&count=1000",
+      "https://www.gov.uk/api/search.json?filter_manual=/hmrc-internal-manuals/{manual}&filter_format=hmrc_manual_section&count=1000&start={n}&fields=link,title,indexable_content,public_timestamp,updated_at,hmrc_manual_section_id,description&order=title",
+      "https://www.gov.uk/api/content/hmrc-internal-manuals/{manual}/{section} (optional: HTML body and links, one request per section, not used by the fetcher)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API. The Search API returns the full plain text of each section in indexable_content (1,000 sections per request, verified equal to the Content API body without tags), so the whole set is about 350 requests (254 manuals, 86 pages of 1,000), a few minutes. Per-manual paging is the only wrinkle. HTML bodies and links would need the Content API, one request per section (about 85k)."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "GOV.UK content is OGL v3.0 unless stated; attribution required. HMRC logos and third-party material excluded."
+  },
+  "size": {
+    "records_estimate": 85745,
+    "bytes_estimate": 173000000,
+    "tokens_estimate": 29000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured over the whole set with the fetcher's own Search API query: 85,598 of 85,745 sections paged (the rest missed through ordering drift in the re-check script), 125.8M characters of indexable_content (6,223 sections are empty contents pages), 172.8 MB as JSON lines. tokens.estimate_text on every 20th section averaged 342 tokens per section; 85,745 x 342 = about 29M.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "mt568/hmrc-manual-tracker",
+      "url": "https://github.com/mt568/hmrc-manual-tracker",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Tracks wording changes in selected manuals; same GOV.UK Content API source. Confirms API route."
+    },
+    {
+      "name": "GOV.UK Search API (official)",
+      "url": "https://docs.publishing.service.gov.uk/repos/search-api.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Keyless; filter_manual paging with indexable_content as the body adapted. Content API (content-store) is the HTML alternative."
+    }
+  ],
+  "prior_art_searched": "GitHub search for hmrc manuals; GOV.UK developer docs (content-store, search-api).",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit counts sections (manual list order; a cut-off manual is written as <manual>.sample.jsonl). Full run: 254 manuals, 85.7k sections, about 350 requests, a few minutes, about 170 MB of JSON lines in manuals/<slug>.jsonl (text field is plain text from indexable_content, not HTML). Resumable per manual: a finished <slug>.jsonl is skipped. Sections are listed ordered by title and de-duplicated by link so republishing during the run does not drop sections. For HTML bodies use the Content API per section (not implemented, about 85k requests)."
+  },
+  "edges": [
+    {
+      "to": "uk-legislation",
+      "type": "implements",
+      "via": "statute section citations (TCGA92/S.., CTA10/S.., FA2004/S..)",
+      "note": "Manuals explain HMRC's reading of Acts held in legislation.gov.uk."
+    },
+    {
+      "to": "uk-hmrc-venture-capital-schemes-statistics",
+      "type": "governs",
+      "via": "EIS/SEIS/VCT scheme rules",
+      "note": "Venture Capital Schemes Manual governs the schemes whose statistics are published."
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "topic",
+      "note": "UK vs US administrative tax guidance."
+    },
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "via": "topic",
+      "note": "Administrative guidance vs apex tax court reasoning."
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "via": "case citations in manuals (tax tribunal and court cases)",
+      "note": "Manuals cite FTT, UT and appellate tax cases; the case-law source is the judgment text."
+    },
+    {
+      "to": "uk-trade-tariff-api",
+      "type": "complements",
+      "via": "commodity codes, customs and excise duties",
+      "note": "Customs, excise and imports manuals govern duty on tariff-coded goods."
+    },
+    {
+      "to": "uk-upper-tribunal-tax-chancery-decisions",
+      "type": "complements",
+      "via": "case citations in manuals (tax tribunal decisions)",
+      "note": "Manuals cite Upper Tribunal and First-tier tax decisions."
+    },
+    {
+      "to": "uk-hmrc-govuk-publications",
+      "type": "complements",
+      "via": "HMRC guidance and policy papers on GOV.UK",
+      "note": "Same publisher: the non-manual publications (statistics, guidance, spotlights) that the manuals sit alongside."
+    },
+    {
+      "to": "oecd-tax-beps-publications",
+      "type": "implements",
+      "via": "OECD Transfer Pricing Guidelines, Pillar Two GloBE rules",
+      "note": "The International Manual and the Multinational Top-up Tax manual apply OECD standards in UK law."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMRC statistics releases (tax receipts, Corporation Tax statistics, tax gap, R&D credits, Patent Box)",
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs/about/statistics",
+      "why": "Official numbers behind the guidance; ODS/CSV files via GOV.UK Content API."
+    },
+    {
+      "name": "HMRC Spotlights and tax avoidance schemes lists",
+      "url": "https://www.gov.uk/government/collections/tax-avoidance-schemes-currently-in-the-spotlight",
+      "why": "Enforcement notices naming avoidance schemes."
+    },
+    {
+      "name": "UK First-tier Tribunal (Tax) decisions",
+      "url": "https://caselaw.nationalarchives.gov.uk/",
+      "why": "Tax tribunal decisions; the main source is blocked by licence terms (see uk-find-case-law)."
+    }
+  ]
+}

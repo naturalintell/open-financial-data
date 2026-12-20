@@ -1,0 +1,153 @@
+{
+  "id": "usda-esmis-publications",
+  "name": "USDA ESMIS report library: Crop Production, Grain Stocks, Hogs and Pigs, Cattle and more (text editions)",
+  "vertical": "derivatives-commodities",
+  "publisher": "USDA NASS, ERS and Agricultural Marketing Service via the National Agricultural Library ESMIS",
+  "jurisdiction": "US",
+  "homepage": "https://esmis.nal.usda.gov/",
+  "description": "Plain-text releases of the market-moving USDA statistical reports: Crop Production, Crop Progress, Grain Stocks, Acreage, Prospective Plantings, Hogs and Pigs, Cattle, Cattle on Feed, Livestock Slaughter, Milk Production, Cold Storage, Agricultural Prices, Cotton Ginnings, Rice Stocks and 14 others. One file is one report release (WASDE is a separate source).",
+  "data_types": [
+    "agricultural reports",
+    "crop forecasts",
+    "livestock",
+    "stocks"
+  ],
+  "formats": [
+    "txt"
+  ],
+  "identifiers": [
+    "report slug",
+    "release date",
+    "commodity",
+    "state"
+  ],
+  "update_frequency": "weekly to annual",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; 5 requests/s",
+    "endpoints": [
+      "https://esmis.nal.usda.gov/publication/<slug>?date=YYYY-MM",
+      "https://esmis.nal.usda.gov/sites/default/release-files/<id>/<file>.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "HTML month menus per publication, then static text files; about 10,000 releases. PDF-only releases are skipped."
+  },
+  "license": {
+    "name": "US government work, public domain",
+    "url": "https://www.usda.gov/policies-and-links",
+    "redistribution": "yes",
+    "notes": "USDA publications are public."
+  },
+  "size": {
+    "records_estimate": 9000,
+    "bytes_estimate": 360000000,
+    "tokens_estimate": 73000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "usda-nass-quickstats"
+    ],
+    "method": "Sampled 3 random months per slug across 27 slugs and measured Content-Length of the txt files: about 9,700 releases and 513 MB; reduced by 30% for months whose release is PDF-only; 4.91 bytes/token measured by ./ofd test. The statistics also sit in Quick Stats, so unique fraction 0.6. Later re-sample 2026-12-11 (4 random months per slug, Content-Length of the txt files): about 9,900 releases and 400 MB across the 27 slugs, consistent with the estimate; many pre-2000 months are PDF-only or empty. Audit 2026-12-11: kind changed from text to mixed. In the 15 sample releases (acreage, crop production, crop progress, grain stocks) only about 16 to 34 percent of the bytes (24 percent overall) are narrative sentences; the rest is fixed-width statistical tables, contents lists and notes. Prose is not overwhelming, so the source no longer counts toward the text headline. Estimate and 0.6 unique fraction unchanged.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ESMIS API (Cornell)",
+      "url": "https://usda.library.cornell.edu/",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Old API returns 410; keyed."
+    }
+  ],
+  "prior_art_searched": "GitHub, ESMIS site, and the in-repo usda-wasde fetcher (sources/derivatives-commodities/usda-wasde/fetch.py), whose ESMIS page-structure parsing was adapted.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N newest N months of the first 4 publications. Full run: 27 publications, about 10,000 requests for month pages plus about 9,000 downloads, resumable."
+  },
+  "edges": [
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "note": "Monthly balance sheets that cite the same crop estimates.",
+      "via": "commodity / month"
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "note": "The statistics in these reports are loaded into Quick Stats.",
+      "via": "commodity / state / year"
+    },
+    {
+      "to": "usda-fas-psd",
+      "type": "complements",
+      "note": "Global production and stocks.",
+      "via": "commodity"
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "influences",
+      "note": "Report releases move CBOT and CME agricultural futures.",
+      "via": "commodity"
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "influences",
+      "note": "Report surprises drive positioning.",
+      "via": "commodity"
+    },
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "complements",
+      "note": "Yield outcomes and insured losses.",
+      "via": "commodity / county"
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Monthly prices.",
+      "via": "commodity"
+    },
+    {
+      "to": "fao-food-price-index",
+      "type": "complements",
+      "via": "commodity (cereals, oils, dairy, meat)",
+      "note": "Global price index context for the US supply reports."
+    },
+    {
+      "to": "ice-futures-europe-cot",
+      "type": "influences",
+      "via": "commodity (wheat, sugar, coffee, cocoa)",
+      "note": "US crop and stocks reports move the same softs and grains futures traded in London."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USDA ERS outlook reports",
+      "url": "https://www.ers.usda.gov/publications/",
+      "why": "Feed, wheat and oil crops outlook text."
+    },
+    {
+      "name": "USDA FAS Export Sales Reporting",
+      "url": "https://apps.fas.usda.gov/export-sales/esrd1.html",
+      "why": "Weekly export sales; page returned 404, API needs key."
+    },
+    {
+      "name": "USDA AMS Market News",
+      "url": "https://mymarketnews.ams.usda.gov/",
+      "why": "Daily cash price reports."
+    }
+  ]
+}

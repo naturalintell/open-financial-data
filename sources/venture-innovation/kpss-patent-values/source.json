@@ -1,0 +1,149 @@
+{
+  "id": "kpss-patent-values",
+  "name": "KPSS patent values and CRSP firm matches (Kogan, Papanikolaou, Seru, Stoffman), extended to 2025",
+  "vertical": "venture-innovation",
+  "publisher": "Kogan, Papanikolaou, Seru and Stoffman (academic authors, GitHub)",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data",
+  "description": "Patent-level panel (about 3.8 million US patents granted 1926-2025 that could be matched to a listed firm) with the stock-market-implied dollar value of each patent (xi, nominal and real), forward citations, the matched CRSP permno/permco of the assignee firm, and CPC classes. It is the standard bridge from patents to listed-company stock returns and the best free measure of how much market value an innovation created.",
+  "data_types": [
+    "patent values",
+    "patent-to-firm match",
+    "CPC classes"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "US patent number",
+    "CRSP permno",
+    "CRSP permco",
+    "CPC class"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1926",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub raw file hosting; the contents API allows 60 unauthenticated requests per hour (the fetcher falls back to fixed names).",
+    "endpoints": [
+      "https://raw.githubusercontent.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data/master/KPSS_2025.zip",
+      "https://raw.githubusercontent.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data/master/Match_patent_permco_permno_2025.zip",
+      "https://raw.githubusercontent.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data/master/Match_patent_cpc_2025.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three zips in a public GitHub repo, no key or pagination."
+  },
+  "license": {
+    "name": "No licence file; academic data release, citation requested",
+    "url": "https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data",
+    "redistribution": "unknown",
+    "notes": "The README asks users to cite Kogan et al. (2017, QJE) and states no licence. Treat as research use; confirm with the authors before redistributing. Values are built with CRSP data, which is licensed separately: only the derived xi values and matches are published here."
+  },
+  "size": {
+    "records_estimate": 19500000,
+    "bytes_estimate": 625500000,
+    "tokens_estimate": 272000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "patentsview"
+    ],
+    "method": "Zip directories read by Range: KPSS_2025.csv 273,907,435 + Match_patent_cpc 275,346,947 + Match_patent_permco_permno 76,246,798 = 625.5 MB; 2.3 bytes/token measured by ./ofd test on 1,500 rows = 272M tokens. The CPC file duplicates PatentsView classes (about 44% of bytes), so 0.7 is unique. Re-check: rows estimated from bytes per row in the sample (KPSS 72 B/row => 3.8M patents; CPC 23 B/row => 11.9M rows; permco match 20 B/row => 3.8M rows) = 19.5M rows; the earlier 9M figure was unsupported.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "KPSS2017 Extended Data repository",
+      "url": "https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "The data release itself; the fetcher reads its zips directly."
+    },
+    {
+      "name": "Stoffman patent data page",
+      "url": "https://github.com/KPSS2017",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "Original 1926-2010 release."
+    }
+  ],
+  "prior_art_searched": "GitHub KPSS2017, author pages, NBER patent data page.",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "Full run downloads three zips totalling about 160 MB from raw.githubusercontent.com (files over 50 MB are served through Git LFS-free raw links). Sample reads the head of each zipped CSV by Range."
+  },
+  "edges": [
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Assignee, inventors, citations for each valued patent."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Full text of the valued patents."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Ownership changes of valued patents."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "complements",
+      "via": "filing date / application",
+      "note": "Applications behind granted patents."
+    },
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "via": "CRSP permno / firm return factors",
+      "note": "Same CRSP universe; patent-value-sorted portfolios are built against these factors (CRSP itself is licensed)."
+    },
+    {
+      "to": "open-source-asset-pricing",
+      "type": "complements",
+      "via": "permno",
+      "note": "Innovation-based return predictors use the same permno key."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "complements",
+      "via": "firm name via CRSP/Compustat link",
+      "note": "Patent-rich issuers' filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DISCERN firm-patent crosswalk (Arora, Belenzon, Sheer)",
+      "url": "https://www.nber.org/research/data/discern",
+      "why": "Patent-to-Compustat gvkey match including subsidiaries."
+    },
+    {
+      "name": "Reliance on Science (patent-paper links)",
+      "url": "https://zenodo.org/records/7335621",
+      "why": "Links patents to the papers they cite."
+    },
+    {
+      "name": "Autor-Dorn-Katz-Patterson-Van Reenen patent-firm links",
+      "url": "https://www.ddorn.net/data.htm",
+      "why": "Another patent-to-firm match."
+    }
+  ]
+}

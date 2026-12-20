@@ -1,0 +1,179 @@
+{
+  "id": "tx-tdi-insurance-open-data",
+  "name": "Texas Department of Insurance open data: complaints, complaint indexes, property and casualty rate filings, agencies, title appointments",
+  "vertical": "insurance",
+  "publisher": "Texas Department of Insurance (TDI) via data.texas.gov",
+  "jurisdiction": "US",
+  "homepage": "https://data.texas.gov/",
+  "description": "State insurance regulator records from one of the largest US insurance markets: about 312,000 complaints with respondent, reason, disposition and coverage type since 2012 (and a one-row-per-complaint version), annual complaint indexes and policy counts by company and line, 97,000 property and casualty rate filings with the percent rate change and SERFF tracking number, licensed agency lists and title agent appointments. Company-level complaint and rate data join insurers by NAIC id, and the SERFF numbers link to the closed SERFF Filing Access portal.",
+  "data_types": [
+    "insurance complaints",
+    "rate filings",
+    "regulatory licensing"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "NAIC company id",
+    "SERFF tracking number",
+    "complaint number",
+    "agency license number",
+    "NPN"
+  ],
+  "update_frequency": "daily to monthly depending on dataset",
+  "coverage": {
+    "start": "2012 (complaints), earlier for filings",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA 2.1 keyless: shared throttling for unauthenticated clients; an app token (not created here) raises limits. $limit up to 50,000 per page used.",
+    "endpoints": [
+      "https://data.texas.gov/resource/ubdr-4uff.csv",
+      "https://data.texas.gov/resource/jjc8-mxkg.csv",
+      "https://data.texas.gov/resource/pa9u-9s9w.csv",
+      "https://data.texas.gov/resource/ittv-5xew.csv",
+      "https://data.texas.gov/resource/3yqc-fcdt.csv",
+      "https://data.texas.gov/resource/y9ze-ft94.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata endpoints with stable paging by :id."
+  },
+  "license": {
+    "name": "Texas open data portal terms (public information); no explicit open licence",
+    "url": "https://www.texas.gov/about/site-policies",
+    "redistribution": "conditional",
+    "notes": "Texas Open Data Portal data is public information; the portal terms ask for attribution and disclaim accuracy. Licensed-agency tables name businesses only; individual-licensee, appointment and employer-coverage datasets on the same portal carry EINs or personal details and were deliberately left out. (re-check) Socrata view metadata for these datasets states no licence; the former terms-of-use URL returned 404."
+  },
+  "size": {
+    "records_estimate": 792195,
+    "bytes_estimate": 199778000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real row counts from Socrata count(*): 311,987 + 295,643 + 5,967 + 97,304 + 57,623 + 23,671 = 792,195. Bytes per row measured per table on 300-row samples (317, 231, 98, 205, 168, 99 B) = 199.8 MB; bytes_per_token 2.96 measured by ./ofd test. complaints_all and complaints_one_per_record describe the same complaints from two angles (about half the fields differ). Re-check: complaints_one_per_record restates most fields of complaints_all for about 95% of the same complaints, so about 24% of bytes are internal duplicates and unique_fraction is 0.8 (estimate, not measured). The validator needs overlaps_with when unique_fraction<1, so the internal redundancy is applied to tokens_estimate itself: raw about 67,492,000 tokens x 0.8 = 53,993,600, unique_fraction 1.0 (no other catalogued source holds this content).",
+    "confidence": "medium",
+    "tokens_estimate": 53993600
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python Socrata client; the fetcher uses the plain CSV endpoint with $limit/$offset/$order instead."
+    },
+    {
+      "name": "Socrata SODA API docs",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "Socrata terms",
+      "used": "yes",
+      "notes": "Paging syntax."
+    }
+  ],
+  "prior_art_searched": "GitHub (texas department of insurance complaints; found only small analyses), Socrata docs, data.texas.gov catalogue.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit is rows per dataset. Full run: 792k rows in 50,000-row CSV pages, about 25 requests. Other TDI datasets on the portal (network adequacy waivers, medical billing services SV1/SV2/SV4 detail files, workers' compensation coverage, individual agent licences, agent appointments with EINs) were left out for privacy or off-topic content; add them from the leads."
+  },
+  "edges": [
+    {
+      "to": "naic-data",
+      "type": "joins_on",
+      "via": "NAIC company id",
+      "note": "Company-level complaint and rate data identified by NAIC codes; naic-data is the national blocked equivalent."
+    },
+    {
+      "to": "serff-filing-access",
+      "type": "complements",
+      "via": "SERFF tracking number",
+      "note": "pc_rate_filings carry the SERFF id of the full filing documents held in the SERFF portal."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company name",
+      "note": "Consumer complaints against insurers' banking and lending affiliates and similar complaint taxonomies."
+    },
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "via": "complaint reason and outcome",
+      "note": "Equivalent consumer-complaint data from the UK."
+    },
+    {
+      "to": "ny-dfs-insurance-premiums-and-complaints",
+      "type": "complements",
+      "via": "NAIC company id",
+      "note": "New York insurer complaint rankings and premiums for the same companies."
+    },
+    {
+      "to": "cms-medical-loss-ratio",
+      "type": "joins_on",
+      "via": "company name / NAIC id",
+      "note": "Health insurer loss ratios and the complaint and rate-filing record of the same carriers."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Texas agencies and underwriters in the Texas business registry."
+    },
+    {
+      "to": "tx-tdi-insurance-licensees",
+      "type": "joins_on",
+      "via": "NPN, agency license number",
+      "note": "Same regulator: agent and appointment tables behind the agencies table."
+    },
+    {
+      "to": "us-state-consumer-complaint-datasets",
+      "type": "complements",
+      "via": "NAIC code, company",
+      "note": "Other state insurance complaint tables (NY, CT)."
+    },
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "complements",
+      "via": "state/county",
+      "note": "Texas flood and wind residual markets next to NFIP claims."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TDI workers' compensation coverage subscriber information (2.1M employer-policy rows)",
+      "url": "https://data.texas.gov/dataset/Workers-compensation-insurance-coverage-subscriber-i/c4xz-httr",
+      "why": "Which carrier covers which Texas employer, an insurer market-share map; left out for employer-address privacy."
+    },
+    {
+      "name": "TDI Active insurance company appointments (agencies and agents)",
+      "url": "https://data.texas.gov/dataset/avjc-7u2m",
+      "why": "4.5 million appointment rows linking carriers to agents; contains personal and EIN fields."
+    },
+    {
+      "name": "TDI medical billing services SV1/SV2/SV4 header and detail files",
+      "url": "https://data.texas.gov/dataset/pvi6-huub",
+      "why": "Large claim-level out-of-network billing data for the surprise-billing programme."
+    },
+    {
+      "name": "TDI network adequacy waiver requests",
+      "url": "https://data.texas.gov/dataset/yfeb-xw4b",
+      "why": "Health plan network waiver text and counts."
+    },
+    {
+      "name": "Texas Windstorm Insurance Association and FAIR plan reports",
+      "url": "https://www.twia.org/",
+      "why": "Residual market for coastal wind; financial statements and exposure."
+    }
+  ]
+}

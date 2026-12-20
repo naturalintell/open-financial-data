@@ -1,0 +1,188 @@
+{
+  "id": "sec-form-c-crowdfunding",
+  "name": "SEC Regulation Crowdfunding (Form C) Offerings Data Sets",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets",
+  "description": "Quarterly flattened extracts of every Form C submission (offering statements, amendments, progress updates, annual reports and terminations) filed under Regulation Crowdfunding since May 2016: issuer, intermediary (funding portal), target and maximum raise, security type, price, revenue, net income, assets, employees and jurisdictions. It is the structured record of retail startup fundraising on portals such as Wefunder, StartEngine and Republic.",
+  "data_types": [
+    "offering filings",
+    "issuer financials (as filed)",
+    "structured"
+  ],
+  "formats": [
+    "tsv",
+    "zip"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number",
+    "SEC file number (020-)",
+    "intermediary CIK / CRD",
+    "state/country of incorporation"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2016-05",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/crowdfunding-offerings-data-sets/{yyyy}q{q}_cf.zip (also served from dcm.sec.gov)",
+      "https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 42 small static zips (100-600 KB each). Only requirement is a contact email in the User-Agent (OFD_CONTACT). The download URL host pattern comes from the SEC dataset record on data.gov, and the fetcher tries both sec.gov and dcm.sec.gov."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filing data may be freely redistributed; values are as filed and unaudited."
+  },
+  "size": {
+    "records_estimate": 60000,
+    "bytes_estimate": 65000000,
+    "tokens_estimate": 22000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip sizes on the SEC listing page sum to about 13 MB for 2016Q2 to 2026Q3 (about 330 KB per quarter); tab-delimited text inflates roughly 5x = 65 MB; divided by 2.9 bytes/token (tokens.BYTES_PER_TOKEN csv convention, not measured). About 60k submission rows across seven tables.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-form-c-crowdfunding. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires.",
+      "If the test reports HTTP 403/404 on every quarter, open https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets in a browser, copy the real zip link of the newest quarter and fix the URLS pattern at the top of fetch.py."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC Crowdfunding Offerings Data Sets documentation (PDF)",
+      "url": "https://www.sec.gov/dera/data/crowdfund.pdf",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Table names and field definitions; fetcher mirrors the form-d reference fetcher."
+    },
+    {
+      "name": "data.gov catalogue record with the zip URLs",
+      "url": "https://catalog.data.gov/dataset/crowdfunding-offerings-data-sets",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Source of the dcm.sec.gov/files/dera/data/crowdfunding-offerings-data-sets/{yyyy}q{q}_cf.zip pattern."
+    },
+    {
+      "name": "EDGAR Form C XML technical specification",
+      "url": "https://www.sec.gov/edgar/filer-information/current-edgar-technical-specifications",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Schema of the underlying XML if the flattened tables are insufficient."
+    }
+  ],
+  "prior_art_searched": "SEC dataset page and PDF, data.gov record, GitHub search for Regulation Crowdfunding scrapers (several academic scripts parse EDGAR Form C XML directly).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "No limit: about 42 quarterly zips saved as-is, resumable. Tables join on ACCESSION_NUMBER. Attachments (offering memoranda, financial statements PDFs) are not in the data sets: they live in the EDGAR filing folders https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/ and are the real text prize."
+  },
+  "edges": [
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "issuer name / CIK",
+      "note": "Same issuers often file Form D for parallel exempt raises."
+    },
+    {
+      "to": "sec-reg-a-data-sets",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Reg A and Reg CF are sister exempt offering regimes."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "Form C filings and their PDF/HTML exhibits are EDGAR filings."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Filing history for each issuer."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Issuers that later become reporting companies."
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "via": "Regulation Crowdfunding (17 CFR 227)",
+      "note": "Reg CF rules adopted under the JOBS Act, amended 2021."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "17 CFR Part 227",
+      "note": "Regulation Crowdfunding text."
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "intermediary CRD",
+      "note": "Funding portals are FINRA members."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "note": "Alternative early-stage funding."
+    },
+    {
+      "to": "kickstarter-webrobots",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "Reward-based crowdfunding counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Form C filing documents on EDGAR (offering memoranda, financial statements)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=C&dateb=&owner=include&count=40",
+      "why": "The narrative risk factors and financial statements are not in the data sets."
+    },
+    {
+      "name": "FINRA funding portal list",
+      "url": "https://www.finra.org/about/funding-portals",
+      "why": "Registered intermediaries for Reg CF."
+    },
+    {
+      "name": "SEC Staff Report on Regulation Crowdfunding",
+      "url": "https://www.sec.gov/files/dera/",
+      "why": "DERA analyses of crowdfunding outcomes."
+    },
+    {
+      "name": "UK FCA / EU ECSPR crowdfunding register",
+      "url": "https://www.esma.europa.eu/",
+      "why": "EU Regulation 2020/1503 crowdfunding service providers register, non-US coverage."
+    },
+    {
+      "name": "Kickstarter datasets (Web Robots monthly crawls)",
+      "url": "https://webrobots.io/kickstarter-datasets/",
+      "why": "Rewards-based crowdfunding project data, monthly."
+    }
+  ]
+}

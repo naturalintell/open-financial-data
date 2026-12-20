@@ -1,0 +1,184 @@
+{
+  "id": "congressional-record",
+  "name": "Congressional Record (daily edition, govinfo CREC)",
+  "vertical": "politics-influence",
+  "publisher": "US Government Publishing Office (GPO)",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/app/collection/crec",
+  "description": "The verbatim daily record of floor proceedings, debates, extensions of remarks and daily digest of the US House and Senate, 1994 to present. Each issue is split into articles (one htm per speech or section) with a MODS metadata file naming speakers, bills and page ranges. It holds members' statements on banking, markets, taxes and regulation and the text of what was said before each vote.",
+  "data_types": [
+    "legislative debate transcripts",
+    "speeches",
+    "metadata"
+  ],
+  "formats": [
+    "html",
+    "xml"
+  ],
+  "identifiers": [
+    "CREC package id (CREC-yyyy-mm-dd)",
+    "page id",
+    "speaker bioguide id (in MODS)",
+    "bill number"
+  ],
+  "update_frequency": "daily when Congress sits",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; govinfo asks bulk users to be polite. Keyless sitemaps list every issue day.",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/CREC_sitemap_index.xml",
+      "https://www.govinfo.gov/content/pkg/CREC-{yyyy-mm-dd}.zip (read by HTTP Range: html/*.htm, mods.xml, dip.xml)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless static zips. Each issue zip is 6-55 MB but 90% is PDF; HTTP Range reads of only the html/xml members cost ~13 requests and ~2.4 MB per issue day. About 6,013 issue days."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "GPO publications are public domain; govinfo asks for citation of source."
+  },
+  "size": {
+    "records_estimate": 6056,
+    "bytes_estimate": 9200000000,
+    "tokens_estimate": 565000000,
+    "kind": "text",
+    "method": "Whole record: 6,013 issue days 1994-2026 from the sitemaps; 66 random days (2 per year, 33 years) read from the zips: 16.1M words, mean 244k words/day, scaled by days per year = 1.39B words x 1.35 tokens/word = 1.88B tokens (the earlier 2.1B used html bytes, which carry about 7 bytes per word of layout whitespace and markup; 2016 on is much shorter per day). Counted figure is the finance/economics/tax/trade/budget share only, because the record is general floor debate: each article (speech/section file) was scored by density of a 40-term finance lexicon (bank, credit, tax, budget, deficit, trade, securities, Federal Reserve ...) and weighted by words; share is 0.23 at a strict cut (15 hits per 1000 words), 0.36 at 10 and 0.46 at 8; 0.30 taken. 1.88B x 0.30 = 565M tokens. Day to day and article-type variance is large (bill text and Daily Digest lists inflate the loose cut).",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "govinfo sitemaps + package zips (official)",
+      "url": "https://www.govinfo.gov/sitemap/CREC_sitemap_index.xml",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Used for discovery without an API key (the govinfo collections API needs an api.data.gov key)."
+    },
+    {
+      "name": "unitedstates/congressional-record",
+      "url": "https://github.com/unitedstates/congressional-record",
+      "license": "other",
+      "used": "consulted",
+      "notes": "Parser that attributes speeches to bioguide ids; apply downstream."
+    },
+    {
+      "name": "judgelord/congressionalrecord",
+      "url": "https://github.com/judgelord/congressionalrecord",
+      "license": "other",
+      "used": "consulted",
+      "notes": "R scraper/parser for the Record from govinfo."
+    },
+    {
+      "name": "propublica/Capitol-Words",
+      "url": "https://github.com/propublica/Capitol-Words",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Older scraper of Record text."
+    }
+  ],
+  "prior_art_searched": "GitHub (congressional-record), govinfo bulk data and API docs, Stanford Congressional Record bound edition pages.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = newest N issue days. Full run: every day in the CREC sitemaps (1994-present), newest first; finished days are marked by a .done file so the run resumes. Does not keep the PDFs. Bound edition (1873-1993) is only PDF/scans on govinfo and is not included."
+  },
+  "edges": [
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "note": "Debate on specific bills; the MODS file cites bill numbers.",
+      "via": "bill number"
+    },
+    {
+      "to": "voteview",
+      "type": "reports_on",
+      "note": "Floor debate preceding each recorded vote.",
+      "via": "date, chamber"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Speakers resolve to members.",
+      "via": "bioguide"
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Floor speeches versus committee testimony on the same legislation."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "Statutes debated here later drive rulemaking."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "note": "Members' statements on Fed policy versus FOMC records."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "Lobbying targets the bills debated here.",
+      "via": "bill number"
+    },
+    {
+      "to": "congress-gov-api",
+      "type": "complements",
+      "note": "Bill metadata, sponsors and actions for the measures debated in the record.",
+      "via": "congress number, bill number"
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "note": "Fed chair testimony and the floor reaction to it.",
+      "via": "date, speaker"
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "influences",
+      "note": "Floor debate precedes the enacted public law.",
+      "via": "bill number"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Congressional Record bound edition 1873-1993",
+      "url": "https://www.govinfo.gov/app/collection/crecb",
+      "why": "Scanned PDFs with OCR text, historic debates on banking and tariffs."
+    },
+    {
+      "name": "Stanford Congressional Record text corpus (Gentzkow, Shapiro, Taddy)",
+      "url": "https://data.stanford.edu/congress_text",
+      "why": "Cleaned speech corpus 1873-2016 with speaker links."
+    },
+    {
+      "name": "Congress.gov API: member speeches",
+      "url": "https://api.congress.gov/",
+      "why": "Needs free api.data.gov key; structured access to the Record and bill text."
+    },
+    {
+      "name": "House and Senate committee prints and reports (govinfo CPRT, CRPT)",
+      "url": "https://www.govinfo.gov/app/collection/crpt",
+      "why": "Committee reports on bills, a large text corpus."
+    },
+    {
+      "name": "Presidential documents: Public Papers (PPP), Weekly Compilation (CPD)",
+      "url": "https://www.govinfo.gov/app/collection/ppp",
+      "why": "Presidential speeches and statements."
+    }
+  ]
+}

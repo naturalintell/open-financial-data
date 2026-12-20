@@ -1,0 +1,160 @@
+{
+  "id": "ofac-sanctioned-crypto-addresses",
+  "name": "OFAC-sanctioned digital-currency addresses (nightly extract of the SDN list)",
+  "vertical": "crypto",
+  "publisher": "0xB10C (extract); source data from US Treasury OFAC",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses",
+  "description": "Per-currency text and JSON lists of every digital-currency address (about 1,075 addresses across XBT, ETH, ETC, USDT, USDC, TRX, XMR, LTC, SOL, XRP, BSC, ARB and others) that OFAC has put on the Specially Designated Nationals list, regenerated nightly from the official SDN XML. It lets chain data be screened for sanctioned counterparties (Tornado Cash, Lazarus Group, Garantex and others).",
+  "data_types": [
+    "sanctioned address lists"
+  ],
+  "formats": [
+    "text",
+    "json"
+  ],
+  "identifiers": [
+    "blockchain address",
+    "currency code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "codeload.github.com tarballs are not part of the 60/hour REST API limit; the fetcher makes one tarball request per repository",
+    "endpoints": [
+      "https://codeload.github.com/0xB10C/ofac-sanctioned-digital-currency-addresses/tar.gz/refs/heads/lists",
+      "https://raw.githubusercontent.com/0xB10C/ofac-sanctioned-digital-currency-addresses/lists/sanctioned_addresses_{CUR}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One tiny tarball (the 'lists' branch)."
+  },
+  "license": {
+    "name": "MIT (extraction tool and repository); underlying OFAC SDN data is a US federal government work",
+    "url": "https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses/blob/master/LICENSE",
+    "redistribution": "yes",
+    "notes": "Repository LICENSE is MIT (not CC0). The addresses come from the public OFAC SDN list, a US government work."
+  },
+  "size": {
+    "records_estimate": 1075,
+    "bytes_estimate": 87537,
+    "tokens_estimate": 28031,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "ofac-sdn"
+    ],
+    "method": "Full fetch measured: 37 files, 88 KB; tokens from estimate_text. About 1,075 addresses. The same addresses are inside the OFAC SDN XML, so only 20% is counted as unique (the extraction and per-currency split).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "0xB10C/ofac-sanctioned-digital-currency-addresses repository",
+      "url": "https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "The data itself, regenerated from the SDN XML every night; the fetcher reads the 'lists' branch tarball."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = files; the full run is one 20 KB tarball."
+  },
+  "edges": [
+    {
+      "to": "ofac-sdn",
+      "type": "derived_from",
+      "note": "Every address comes from the digital-currency identifier fields of SDN entries.",
+      "via": "SDN uid"
+    },
+    {
+      "to": "ofac-recent-actions",
+      "type": "reports_on",
+      "note": "Designations that added these addresses (Tornado Cash, Blender, Garantex) are announced there.",
+      "via": "designation date"
+    },
+    {
+      "to": "bitcoin-blockchain",
+      "type": "joins_on",
+      "note": "Screen Bitcoin transactions against sanctioned XBT addresses.",
+      "via": "blockchain address"
+    },
+    {
+      "to": "ethereum-blockchain",
+      "type": "joins_on",
+      "note": "Screen Ethereum transactions and Tornado Cash contract interactions.",
+      "via": "blockchain address"
+    },
+    {
+      "to": "flashbots-mempool-dumpster",
+      "type": "joins_on",
+      "note": "OFAC-compliant relays censor transactions touching these addresses.",
+      "via": "blockchain address"
+    },
+    {
+      "to": "fincen-msb-registrants",
+      "type": "complements",
+      "note": "Compliance side: registered MSBs must screen against this list."
+    },
+    {
+      "to": "defi-hack-incident-archives",
+      "type": "complements",
+      "note": "Exploiters later sanctioned.",
+      "via": "blockchain address"
+    },
+    {
+      "to": "ofac-civil-penalties-enforcement",
+      "type": "complements",
+      "via": "blockchain address, SDN entity",
+      "note": "Enforcement actions against crypto businesses for dealing with listed addresses"
+    },
+    {
+      "to": "fincen-advisories-guidance",
+      "type": "complements",
+      "via": null,
+      "note": "FinCEN guidance on convertible virtual currency and sanctions evasion"
+    },
+    {
+      "to": "google-bigquery-public-blockchain-datasets",
+      "type": "joins_on",
+      "via": "address",
+      "note": "Screen BigQuery transactions against sanctioned addresses."
+    },
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "joins_on",
+      "via": "address",
+      "note": "Screen BNB, Arbitrum and Base transactions against sanctioned addresses."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenSanctions crypto wallet entities and EU/UK consolidated sanctions crypto addresses",
+      "url": "https://www.opensanctions.org/datasets/crypto_wallets/",
+      "why": "Wallet addresses from non-US sanctions programmes and law enforcement."
+    },
+    {
+      "name": "Chainalysis / TRM / Elliptic public crypto-crime reports",
+      "url": "https://www.chainalysis.com/blog/",
+      "why": "Annual crypto crime reports with illicit-flow statistics (PDF/HTML)."
+    },
+    {
+      "name": "Elliptic Bitcoin transaction dataset (labelled licit/illicit)",
+      "url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "why": "Labelled illicit transaction graph; Kaggle account required."
+    }
+  ]
+}

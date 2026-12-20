@@ -1,0 +1,146 @@
+{
+  "id": "csb-chemical-safety-board-investigations",
+  "name": "US Chemical Safety Board (CSB) investigation pages and reports (about 135 industrial accident investigations, 1998-present)",
+  "vertical": "esg-climate",
+  "publisher": "US Chemical Safety and Hazard Investigation Board",
+  "jurisdiction": "US",
+  "homepage": "https://www.csb.gov/investigations/",
+  "description": "Narrative root-cause investigations of major chemical and industrial accidents: explosions, fires and toxic releases at named refineries, chemical plants, warehouses and mills. Each investigation has a summary page and the final report, appendices and updates as PDFs, with findings and recommendations addressed to the company, regulators and standard bodies. It is the richest open prose on process-safety failures behind big ESG incidents (BP Texas City, Bio-Lab Conyers, US Steel Clairton) and their legal and financial consequences.",
+  "data_types": [
+    "accident investigation reports",
+    "root-cause findings",
+    "safety recommendations"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "company / facility name",
+    "investigation slug",
+    "incident date",
+    "location"
+  ],
+  "update_frequency": "as investigations are completed (several per year)",
+  "coverage": {
+    "start": "1998",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None stated; crawl politely (about 140 pages and 300 PDFs).",
+    "endpoints": [
+      "https://www.csb.gov/investigations/completed-investigations/?pg={n}",
+      "https://www.csb.gov/{investigation-slug}/",
+      "https://www.csb.gov/assets/1/{n}/{file}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTML list pages and direct PDF links, no key; the PDFs need text extraction and the list markup could change. Audit: PDFs carry far less text than the byte count suggests (about 99 PDF bytes per token measured)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.csb.gov/disclaimers/legal-affairs-foia/",
+    "redistribution": "yes",
+    "notes": "CSB reports are federal publications; some appendices reproduce third-party photographs or consultant reports."
+  },
+  "size": {
+    "records_estimate": 135,
+    "bytes_estimate": 1040000000,
+    "tokens_estimate": 10700000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "List walk found 135 investigations over 21 pages; report PDFs average 7.7 MB per investigation on 12 sampled investigations => about 1.04 GB of PDFs. Audit re-measure: 11 PDFs downloaded in full (30.1 MB; reports from 2008-2025 plus a hearing transcript) and run through pdftotext; counted with tokens.estimate_text they hold 304k tokens, i.e. about 99 PDF bytes per token overall (range 67 for the image-heavy Bio-Lab report to 290 for the Allied Terminals report), not the 14 bytes per token assumed for text PDFs. 1.04 GB / 99 = 10.5M tokens, plus about 1.5k tokens of visible page text on each of 135 investigation pages (measured on 4 pages, about 0.2M) = about 10.7M. Scanned or image-only PDFs would yield less.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CSB investigations RSS feeds and media resources",
+      "url": "https://www.csb.gov/media-room/rss-feeds/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Feeds list new investigations; page walk used instead for the full back catalogue."
+    }
+  ],
+  "prior_art_searched": "GitHub search for csb.gov scrapers; CSB site and RSS feeds.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of investigations (4 gives the 4 newest with PDFs cut at 1 MB). Full run walks 21 list pages, saves about 135 investigation HTML pages and every /assets/1/ PDF (about 1 GB). Skips the recommendation status-change PDFs under /assets/recommendation/ (see leads)."
+  },
+  "edges": [
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "OSHA inspections and penalties at the same accident sites.",
+      "via": "company / facility name"
+    },
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "EPA enforcement and release records for investigated plants (Risk Management Program).",
+      "via": "facility name, state"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "Toxic release history of the facilities investigated.",
+      "via": "facility name"
+    },
+    {
+      "to": "phmsa-pipeline-incidents",
+      "type": "complements",
+      "note": "Pipeline accidents that CSB and PHMSA both study.",
+      "via": "operator name"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "note": "Legal proceedings, environmental matters and risk-factor disclosures citing CSB findings.",
+      "via": "parent company name"
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "note": "Wrongful-death and class-action dockets after investigated accidents.",
+      "via": "company, incident"
+    },
+    {
+      "to": "ecfr",
+      "type": "influences",
+      "note": "CSB recommendations to OSHA and EPA shape 29 CFR 1910.119 (process safety) and 40 CFR Part 68 (RMP).",
+      "via": "29 CFR 1910.119, 40 CFR Part 68"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "via": "facility name, address (no shared id)",
+      "note": "Locate the accident facility in the national facility registry."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CSB recommendations database and status updates",
+      "url": "https://www.csb.gov/recommendations/",
+      "why": "Each recommendation with recipient, status and response; structured, joins investigations to regulators."
+    },
+    {
+      "name": "CSB videos and safety digests",
+      "url": "https://www.csb.gov/videos/",
+      "why": "Narrated animations and transcripts."
+    },
+    {
+      "name": "CSB current investigations",
+      "url": "https://www.csb.gov/investigations/current-investigations/?Type=1",
+      "why": "Open cases with updates; not in the completed list."
+    }
+  ]
+}

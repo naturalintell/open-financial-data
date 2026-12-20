@@ -1,0 +1,143 @@
+{
+  "id": "census-school-district-finances",
+  "name": "Census Annual Survey of School System Finances (F-33): district-level revenue, expenditure and debt",
+  "vertical": "public-finance",
+  "publisher": "US Census Bureau (Annual Survey of School System Finances)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/school-finances.html",
+  "description": "One row per US public school district per year (about 13,000 districts, 1992 onward): revenue by federal, state and local source, current and capital expenditure by function, salaries and benefits, debt outstanding, assets, and enrolment, with NCES and FIPS identifiers; plus the Census API time series of state, county and district summary measures from 2012. School districts are among the largest municipal bond issuers, so this is the budget side of muni credit.",
+  "data_types": [
+    "school district finance",
+    "government finance",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "txt (pipe-delimited)",
+    "zip"
+  ],
+  "identifiers": [
+    "NCES district ID",
+    "Census PID6 / government ID",
+    "FIPS state and county",
+    "GEO_ID"
+  ],
+  "update_frequency": "annual (final data about 18 months after fiscal year end)",
+  "coverage": {
+    "start": "1992",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; static files on www2.census.gov.",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/school-finances/tables/<yyyy>/secondary-education-finance/elsec<yy>.txt",
+      "https://www2.census.gov/programs-surveys/school-finances/data/api_dataset/GOVSSCHFINTIMESERIES.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain directory listings and flat files; 88 text files plus one 82 MB zip (2.5 GB unzipped)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau data; cite the survey."
+  },
+  "size": {
+    "records_estimate": 6000000,
+    "bytes_estimate": 3090000000,
+    "tokens_estimate": 1690000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "census-state-local-finance"
+    ],
+    "method": "HEAD sizes of all 88 elsec *.txt files sum to 607.5 MB (base elsecYY 256 MB, flags-only elsecYYf 198 MB, elsecYYt 154 MB); the time-series zip expands to 2.48 GB (zip central directory) = 3.09 GB total; 1.83 bytes per token measured by ./ofd test on 7.3 MB. Unique content is far smaller than the total: the *t files repeat the base file's numbers under descriptive column names (checked: identical NCESID, TOTALREV, TFEDREV values), the *f files hold only imputation flags, and the 2012+ time series is a labelled re-cut of the same district data plus aggregates. Only the base files (about 256 MB, about 140M tokens) are unique, and the Census state-local finance unit files also carry school-district units, so unique_fraction is 0.1.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census school finance data page (official)",
+      "url": "https://www.census.gov/programs-surveys/school-finances/data/tables.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory layout and file names."
+    },
+    {
+      "name": "Urban Institute Education Data Portal (F-33 endpoint)",
+      "url": "https://educationdata.urban.org/documentation/school-districts.html",
+      "license": "ODC-By",
+      "used": "consulted",
+      "notes": "Cleaned API on the same F-33 data."
+    }
+  ],
+  "prior_art_searched": "Census FTP listing, GitHub (census f33, elsec), Urban Institute.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of newest year folders (their *.txt files, first 1 MB each) plus 1 MB of the time-series member read via Range. Full run walks every year folder from 1992 (one directory listing per year), downloads all txt files (608 MB) and the 82 MB time-series zip; resumable. File naming and columns vary by year (elsec, elsecf, elsect), see the technical-documentation folder."
+  },
+  "edges": [
+    {
+      "to": "census-state-local-finance",
+      "type": "part_of",
+      "via": "Census government ID",
+      "note": "School systems are a government type in the Census of Governments finance programme."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "reports_on",
+      "via": "issuer name / state",
+      "note": "District budgets behind municipal bonds disclosed on EMMA."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "district name / UEI",
+      "note": "Districts spending federal awards are audited."
+    },
+    {
+      "to": "census-public-pensions-survey",
+      "type": "complements",
+      "via": "state",
+      "note": "Teacher pension systems financed by these districts."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "NCES district / recipient",
+      "note": "Federal funds to districts (Title I, IDEA)."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "complements",
+      "via": "FIPS / school district geography",
+      "note": "Child poverty and income by school district."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NCES Common Core of Data finance and enrolment files",
+      "url": "https://nces.ed.gov/ccd/files.asp",
+      "why": "Enrolment, staff and district directory to pair with finance."
+    },
+    {
+      "name": "Census Annual Survey of Public Pensions / Quarterly Survey",
+      "url": "https://www.census.gov/programs-surveys/qspp.html",
+      "why": "Quarterly public pension holdings."
+    },
+    {
+      "name": "Census Quarterly Summary of State and Local Tax Revenue (qtax)",
+      "url": "https://www2.census.gov/programs-surveys/qtax/tables/",
+      "why": "Quarterly tax tables back to 1962; mostly xls/xlsx and PDFs."
+    }
+  ]
+}

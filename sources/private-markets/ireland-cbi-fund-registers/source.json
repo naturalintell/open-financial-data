@@ -1,0 +1,141 @@
+{
+  "id": "ireland-cbi-fund-registers",
+  "name": "Central Bank of Ireland registers of AIFs, AIF managers and UCITS",
+  "vertical": "private-markets",
+  "publisher": "Central Bank of Ireland",
+  "jurisdiction": "IE",
+  "homepage": "https://registers.centralbank.ie/DownloadsPage.aspx",
+  "description": "Official registers, republished with an 'as at' date, of every Irish-authorised alternative investment fund vehicle (ICAVs and designated investment companies, investment limited partnerships, common contractual funds), authorised and registered AIF managers (including branch and cross-border AIFMs operating in Ireland) and authorised UCITS. Ireland is Europe's largest domicile for hedge, private credit and PE feeder funds, so these registers map the non-US end of private markets.",
+  "data_types": [
+    "registers",
+    "documents"
+  ],
+  "formats": [
+    "pdf"
+  ],
+  "identifiers": [
+    "Central Bank reference number (C-number)",
+    "fund name",
+    "AIFM name"
+  ],
+  "update_frequency": "weekly to monthly (each register carries its own as-at date)",
+  "coverage": {
+    "start": "current snapshot",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "none published; fetcher waits 0.2 s per request",
+    "endpoints": [
+      "https://registers.centralbank.ie/DownloadsPage.aspx (ASP.NET postback per register)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "The downloads page is an ASP.NET WebForms page. Each register is a javascript:__doPostBack link; the fetcher replays the form (__VIEWSTATE and the other hidden fields) with __EVENTTARGET set and receives the register as a PDF. No login or cookie needed (verified). Output is PDF tables that need layout-aware text extraction. Control ids can change, so links are parsed by title."
+  },
+  "license": {
+    "name": "Central Bank of Ireland PSI re-use licence (FTR 1.3)",
+    "url": "https://www.centralbank.ie/fns/re-use-of-public-sector-information",
+    "redistribution": "conditional",
+    "notes": "The Bank's re-use page says information may be re-used without prior permission under the conditions of its 'FTR 1.3 Licence' PDF (attribution and commercial-use terms not read in review; verify before redistribution). Copyright remains with the Central Bank of Ireland."
+  },
+  "size": {
+    "records_estimate": 25000,
+    "bytes_estimate": 1900000,
+    "tokens_estimate": 350000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "MEASURED on six registers: pdftotext -layout of the 6 PDFs gives 1.9 MB and 130,854 words, about 350k tokens for the AIF/AIFM/UCITS set (UCITS PDF alone about 0.78 MB). Each run is a snapshot, so history requires repeated runs.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "Web search for scrapers of registers.centralbank.ie (none found; third-party law-firm copies of old PDFs only).",
+  "fetch": {
+    "sample_limit": 6,
+    "sample_limit_meaning": "N = registers downloaded (first N AIF/AIFM/UCITS links on the page); sample value 6 gets the 6 fund registers.",
+    "full_fetch_notes": "Same code downloads every fund-related register (about 6 PDFs, 2 MB total). The same page also holds credit institution, insurer, MiFID firm and crowdfunding registers: extend KEEP in fetch.py to fetch them. Run on a schedule to build a history, since only the latest 'as at' file is published."
+  },
+  "edges": [
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "AIFM name, LEI",
+      "note": "ESMA aggregates EU fund and manager registers; Ireland is a major domicile."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI / fund name",
+      "note": "Irish funds and managers hold LEIs."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "manager name",
+      "note": "Irish AIFMs often sub-advised by US advisers."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "fund name",
+      "note": "Cayman/Irish feeders raise US capital under Reg D."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Directive 2011/61/EU (AIFMD) and Directive 2009/65/EC (UCITS), implemented by S.I. 257/2013."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "manager name",
+      "note": "UK-parented groups with Irish AIFMs."
+    },
+    {
+      "to": "cima-registered-funds",
+      "type": "complements",
+      "via": "fund name",
+      "note": "Related private-markets source (audit)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Central Bank of Ireland Register of Investment Firms (MiFID) and Section 10 register",
+      "url": "https://registers.centralbank.ie/DownloadsPage.aspx",
+      "why": "Other registers on the same page, fetched by extending KEEP."
+    },
+    {
+      "name": "Central Bank of Ireland funds statistics (monthly)",
+      "url": "https://www.centralbank.ie/statistics/data-and-analysis/investment-funds-statistics",
+      "why": "Aggregate assets of Irish funds by type."
+    },
+    {
+      "name": "Luxembourg CSSF registers of AIFMs and SIFs/RAIFs",
+      "url": "https://www.cssf.lu/en/supervision/investment-funds/",
+      "why": "Largest European private-fund domicile; list files published as Excel."
+    },
+    {
+      "name": "Cayman Islands Monetary Authority registered funds list",
+      "url": "https://www.cima.ky/investment-funds",
+      "why": "Largest hedge fund domicile; public register search."
+    },
+    {
+      "name": "Jersey Financial Services Commission and Guernsey GFSC registers",
+      "url": "https://www.jerseyfsc.org/",
+      "why": "Channel Islands fund registers."
+    },
+    {
+      "name": "ESMA AIFMD aggregated statistics",
+      "url": "https://www.esma.europa.eu/",
+      "why": "EU-wide AIF market statistics reports."
+    }
+  ]
+}

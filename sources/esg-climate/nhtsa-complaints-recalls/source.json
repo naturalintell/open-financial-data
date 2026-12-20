@@ -1,0 +1,171 @@
+{
+  "id": "nhtsa-complaints-recalls",
+  "name": "NHTSA consumer complaints, safety recalls and defect investigations (flat files)",
+  "vertical": "esg-climate",
+  "publisher": "US National Highway Traffic Safety Administration (Office of Defects Investigation)",
+  "jurisdiction": "US",
+  "homepage": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+  "description": "All vehicle safety complaints received by NHTSA since 1995 (manufacturer, make, model, component, crash/fire/injury flags and a free-text narrative), recall campaigns and equipment recalls (Part 573 defect and remedy text, units affected, manufacturer), and defect investigations. A product-safety and manufacturer-liability text corpus keyed to automakers and suppliers.",
+  "data_types": [
+    "consumer complaints",
+    "recalls",
+    "defect investigations",
+    "free text"
+  ],
+  "formats": [
+    "tsv (zipped)"
+  ],
+  "identifiers": [
+    "ODI number",
+    "NHTSA campaign number",
+    "manufacturer name",
+    "make / model / year",
+    "VIN prefix",
+    "component code"
+  ],
+  "update_frequency": "daily (complaints), weekly (recalls)",
+  "coverage": {
+    "start": "1995 (complaints) / 1966 (recalls)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; the server does not support Range requests.",
+    "endpoints": [
+      "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
+      "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+      "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_PRE_2010.zip",
+      "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four static zips plus layout text files; tab-delimited without headers (field list in CMPL.txt, RCL.txt, INV.txt)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.nhtsa.gov/about-nhtsa/privacy-policy",
+    "redistribution": "yes",
+    "notes": "Complaint narratives are redacted of personal data by NHTSA, but residual details can remain."
+  },
+  "size": {
+    "records_estimate": 2300000,
+    "bytes_estimate": 1780000000,
+    "tokens_estimate": 462000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "FLAT_CMPL.zip downloaded in full during cataloguing: 379 MB compressed, 1,632,929,989 bytes uncompressed (about 2M complaints); recalls (14 MB zip), pre-2010 recalls and investigations estimated at 0.15 GB, total 1.78 GB. Audit re-measure: first 8 MB of the COMPLAINTS_RECEIVED 5-year chunks for 1995-99, 2005-09, 2015-19, 2020-24 and 2025-26 inflated and counted with tokens.estimate_text: 3.83-3.97 bytes per token in every era (3.85 mean), not the 4.26 taken from the 1995 rows alone. Narrative text is 35% of bytes in 1995-99 rows (about 110 B of 308 B) and 69-77% in 2005 onward (about 520-650 B of 750-840 B), so the file is mostly prose and kind stays text. 1.78 GB / 3.85 = 462M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NHTSA datasets and APIs (official)",
+      "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Flat file locations and layouts from the official ODI download page."
+    },
+    {
+      "name": "NHTSA recalls and complaints APIs (official)",
+      "url": "https://api.nhtsa.gov/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Per-vehicle lookup APIs; flat files are better for bulk."
+    }
+  ],
+  "prior_art_searched": "NHTSA developer pages; GitHub search found only analysis repos on top of the flat files.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = lines of the first member of each zip; the first 3 MB of each zip is downloaded and the first member inflated as a stream (no Range support, so zipfile cannot be used on a truncated file). Full run downloads 4 zips (about 420 MB) and 3 layout files. FLAT_TSBS.zip and COMPLAINTS_RECEIVED_YYYY-YYYY.zip 5-year chunks also exist (the latter duplicate FLAT_CMPL)."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "note": "Recall and defect litigation, class actions against manufacturers.",
+      "via": "manufacturer / model"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "governs",
+      "note": "Defect petitions and rulemaking dockets (NHTSA-xxxx).",
+      "via": "docket id"
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "note": "Part 573 / FMVSS rules; recall notices.",
+      "via": "49 CFR"
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "reports_on",
+      "note": "Automaker 10-K recall provisions and warranty liabilities cite campaigns.",
+      "via": "manufacturer name"
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "note": "Material recall costs are disclosed in 8-Ks.",
+      "via": "manufacturer name"
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "note": "Parallel public complaint database for financial products.",
+      "via": "complaint text"
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "note": "Criminal and civil penalties against manufacturers (e.g. consent orders) follow ODI investigations.",
+      "via": "manufacturer"
+    },
+    {
+      "to": "cpsc-saferproducts-recalls",
+      "type": "complements",
+      "via": "manufacturer name, product recall",
+      "note": "Consumer-product recalls from CPSC, the non-vehicle counterpart of NHTSA recalls."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CPSC SaferProducts.gov recalls and incident reports API",
+      "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json",
+      "why": "Keyless JSON API (1.7 MB for 2026 recalls) for consumer product recalls by firm."
+    },
+    {
+      "name": "FDA enforcement reports and recalls (openFDA)",
+      "url": "https://open.fda.gov/apis/",
+      "why": "Drug, device and food recalls by firm; keyless API with optional key."
+    },
+    {
+      "name": "NHTSA Technical Service Bulletins and manufacturer communications",
+      "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+      "why": "TSB flat file path returned 404 during cataloguing; look for current location."
+    },
+    {
+      "name": "NTSB accident database and investigations",
+      "url": "https://www.ntsb.gov/investigations/Pages/DataSets.aspx",
+      "why": "Transportation accident narratives by operator."
+    },
+    {
+      "name": "PHMSA pipeline incident and flagged-incident files",
+      "url": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files",
+      "why": "Pipeline operator incident reports; phmsa.dot.gov returned 403 to scripted clients."
+    },
+    {
+      "name": "FRA railroad accident data",
+      "url": "https://railroads.dot.gov/safety-data",
+      "why": "Rail incidents by carrier."
+    }
+  ]
+}

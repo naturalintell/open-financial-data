@@ -1,0 +1,152 @@
+{
+  "id": "census-saipe",
+  "name": "Census SAIPE: Small Area Income and Poverty Estimates (state, county, school district)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau, Small Area Estimates Branch",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/saipe.html",
+  "description": "Annual model-based estimates of poverty counts and rates (all ages, under 18, 5-17 in families) and median household income for every state, county and school district, with 90% confidence bounds. One row is a geography-year. It is the standard small-area poverty yardstick used to allocate federal Title I and other formula funds, and a county-level household-stress covariate for credit and regional analysis.",
+  "data_types": [
+    "poverty rates",
+    "median household income",
+    "school-district poverty",
+    "model-based small-area estimates"
+  ],
+  "formats": [
+    "fixed-width txt",
+    "dat",
+    "csv"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "school district LEA id",
+    "year"
+  ],
+  "update_frequency": "annual (December)",
+  "coverage": {
+    "start": "1989",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/saipe/datasets/{year}/{year}-state-and-county/est{yy}-{st}.txt",
+      "https://www2.census.gov/programs-surveys/saipe/datasets/{year}/{year}-school-districts/sd{yy}-{st}.txt",
+      "https://www2.census.gov/programs-surveys/saipe/datasets/time-series/model-tables/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 2,360 small static text files (largest 120 KB), no key. Fixed-width layout described in the readme; parsing is a later stage."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 2500000,
+    "bytes_estimate": 155000000,
+    "tokens_estimate": 27000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "census-acs-summary-file"
+    ],
+    "method": "Recursive directory listing of saipe/datasets: txt 113.9 MB + dat 37.2 MB + csv 4.2 MB = 155 MB (xls/pdf excluded as duplicates). ./ofd test measured 5.67 bytes/token on fixed-width files (lots of padding), so 155 MB / 5.67 = 27 M tokens. unique_fraction 0.5 because the poverty and income inputs are partly the ACS summary tables.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census SAIPE data files and readme (official)",
+      "url": "https://www.census.gov/programs-surveys/saipe/data/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming and directory layout from the live www2 listing."
+    },
+    {
+      "name": "Census Data API timeseries/poverty/saipe",
+      "url": "https://api.census.gov/data/timeseries/poverty/saipe.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Keyed JSON API over the same estimates."
+    }
+  ],
+  "prior_art_searched": "Census SAIPE page, api.census.gov, GitHub (saipe). Official static files are enough; no downloader needed.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = state files per product from the newest year (3 -> 6 files, 100 KB). Full run: every year folder plus time-series/model-tables, txt/dat/csv only, about 2,360 files and 155 MB, resumable (skips existing)."
+  },
+  "edges": [
+    {
+      "to": "census-acs-summary-file",
+      "type": "derived_from",
+      "via": "state/county FIPS",
+      "note": "SAIPE models combine ACS income and poverty tables with tax and SNAP administrative data."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "derived_from",
+      "via": "county FIPS",
+      "note": "Model inputs include IRS tax filing data by county."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "LAUS county unemployment is a companion small-area labour indicator."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Household-survey poverty and income context."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "County poverty and income against mortgage lending outcomes."
+    },
+    {
+      "to": "census-lehd-qwi",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "County earnings and employment dynamics against poverty."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "FRED republishes SAIPE poverty and income series."
+    },
+    {
+      "to": "census-cps-asec",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "ASEC is the household-survey income and poverty benchmark; SAIPE gives model-based county and school-district detail."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAIPE time-series model tables",
+      "url": "https://www2.census.gov/programs-surveys/saipe/datasets/time-series/model-tables/",
+      "why": "Included, but check inputs and variance files."
+    },
+    {
+      "name": "Census Data API SAIPE",
+      "url": "https://api.census.gov/data/timeseries/poverty/saipe.html",
+      "why": "Needs free key; same numbers."
+    }
+  ]
+}

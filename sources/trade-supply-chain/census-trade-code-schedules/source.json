@@ -1,0 +1,167 @@
+{
+  "id": "census-trade-code-schedules",
+  "name": "US Census Foreign Trade classification schedules (Schedule B, C and D, HTS concordances)",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Census Bureau, Foreign Trade Division",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/foreign-trade/schedules/",
+  "description": "The code books behind US trade statistics: the current Schedule B export concordance (about 8,000 10-digit export commodity codes, with descriptions, units, SITC, NAICS, end-use and HS correspondences), the import concordance of 10-digit HTS codes with SIC, NAICS, SITC and end-use, Schedule C (country codes with ISO) and Schedule D (customs districts and ports of entry), plus archived 1990-2011 editions of Schedule B as PDF. They let trade values at HS10 be joined to industries, countries and ports.",
+  "data_types": [
+    "classification",
+    "concordance",
+    "reference data"
+  ],
+  "formats": [
+    "txt",
+    "zip",
+    "pdf"
+  ],
+  "identifiers": [
+    "Schedule B code",
+    "HTS10",
+    "SITC",
+    "NAICS",
+    "SIC",
+    "end-use code",
+    "Census country code",
+    "ISO 3166-1 alpha-2",
+    "customs district and port code"
+  ],
+  "update_frequency": "annual (Schedule B each January, concordances updated through the year)",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://www.census.gov/foreign-trade/schedules/b/index.html",
+      "https://www.census.gov/foreign-trade/schedules/c/country.txt",
+      "https://www.census.gov/foreign-trade/schedules/d/dist.txt",
+      "https://www.census.gov/foreign-trade/schedules/b/Pre2012/<years>_SCHEDULEB.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static text and zip files; the year folder in the Schedule B zip URL changes annually so the link is scraped from the index page."
+  },
+  "license": {
+    "name": "US federal government work",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau products are public domain; cite the Census Bureau."
+  },
+  "size": {
+    "records_estimate": 20000,
+    "bytes_estimate": 640000000,
+    "tokens_estimate": 46000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "usitc-hts-schedule",
+      "un-hs-classification"
+    ],
+    "method": "Measured: current text files total 8.46 MB and 1.37M tokens by the repo estimator (iconcord 5.69 MB, econcord 2.73 MB). Archived Schedule B PDFs: four zips of 203+145+139+144 = 631 MB, at about 14 bytes per token for text PDFs gives about 45M tokens (not measured; scanned pages would hold none). Unique fraction 0.4 because HS descriptions repeat the HTS schedule and UN HS tables and editions repeat each other.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census Schedule B search and download pages",
+      "url": "https://www.census.gov/foreign-trade/schedules/b/index.html",
+      "license": "US federal",
+      "used": "yes",
+      "notes": "Official concordance zip and archived editions."
+    }
+  ],
+  "prior_art_searched": "GitHub search for Schedule B concordance and census foreign trade code loaders, Census foreign-trade schedules pages (B, C, D, K).",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit>0 skips the four archived Schedule B history zips (631 MB of PDFs). Full run: current concordance zip (8 MB unpacked), Schedule C and D, and the four archive zips. Schedule K (foreign port codes) is not fetched: its index page lists no downloadable file."
+  },
+  "edges": [
+    {
+      "to": "census-foreign-trade",
+      "type": "part_of",
+      "via": "HS10 / Schedule B / country and district codes",
+      "note": "The code lists that census-foreign-trade values are keyed by."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "joins_on",
+      "via": "HTS10",
+      "note": "Import concordance rows are HTS10 codes that join to tariff lines."
+    },
+    {
+      "to": "usitc-dataweb",
+      "type": "joins_on",
+      "via": "HTS10 / district code",
+      "note": "DataWeb import and export queries use these codes."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "complements",
+      "via": "HS6",
+      "note": "International HS tables versus US 10-digit extensions."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "port of entry / location",
+      "note": "Schedule D ports map to UN/LOCODE places."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "HS6",
+      "note": "HS6 prefix of Schedule B codes joins BACI products."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "HS6",
+      "note": "NCM codes share the HS6 prefix."
+    },
+    {
+      "to": "harvard-atlas-economic-complexity",
+      "type": "complements",
+      "via": "HS6",
+      "note": "Atlas HS product ids map to HS codes."
+    },
+    {
+      "to": "cbp-cross-rulings",
+      "type": "complements",
+      "via": "HTS10",
+      "note": "CBP rulings classify goods into these HTS lines."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Schedule K (foreign port codes)",
+      "url": "https://www.census.gov/foreign-trade/schedules/k/index.html",
+      "why": "Foreign port identifiers used in AES and import statistics; no downloadable file found, page only."
+    },
+    {
+      "name": "Census trade by NAICS and by end-use (annual and monthly tables)",
+      "url": "https://www.census.gov/foreign-trade/statistics/product/naics/index.html",
+      "why": "Industry and end-use views of the same trade."
+    },
+    {
+      "name": "Census Foreign Trade Regulations (15 CFR 30)",
+      "url": "https://www.census.gov/foreign-trade/regulations/index.html",
+      "why": "Rules that govern AES filing; also in eCFR."
+    },
+    {
+      "name": "Customs Tariff Schedule concordances (HS to ISIC, BEC, CPC) at UNSD",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/",
+      "why": "Standard correspondence tables."
+    }
+  ]
+}

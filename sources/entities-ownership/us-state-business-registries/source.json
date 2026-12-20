@@ -1,0 +1,170 @@
+{
+  "id": "us-state-business-registries",
+  "name": "US state business-entity registers on open-data portals (NY, CO, CT, OR, TX)",
+  "vertical": "entities-ownership",
+  "publisher": "State Secretaries of State / Comptrollers (NY DOS, CO SOS, CT SOTS, OR SOS, TX Comptroller)",
+  "jurisdiction": "US",
+  "homepage": "https://data.ny.gov/Economic-Development/Active-Corporations-Beginning-1800/n9v6-gdp6",
+  "description": "Bulk company-register data from the handful of US states that publish it on Socrata: about 4.3M active NY corporations (with chairman, registered agent and process address), NY name and status histories, 3.2M Colorado entities, Connecticut business master, principals (officers and directors) and 10M filing-history rows, 1.6M Oregon active businesses with associated names, and 3.6M Texas franchise-tax permit holders. Entity-level ground truth for US private companies, which the SEC does not cover.",
+  "data_types": [
+    "company register",
+    "principals",
+    "filing history"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "state entity id (DOS ID, entityid, registry number, business id, taxpayer number)",
+    "SOS file number",
+    "entity name",
+    "registered agent"
+  ],
+  "update_frequency": "daily to weekly",
+  "coverage": {
+    "start": "1800s (NY), varies",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA without app token: throttled per IP but fine at one request per 0.2 s (50,000 rows/page). An optional app token raises limits.",
+    "endpoints": [
+      "https://data.ny.gov/resource/n9v6-gdp6.csv",
+      "https://data.colorado.gov/resource/4ykn-tg5h.csv",
+      "https://data.ct.gov/resource/n7gp-d28j.csv",
+      "https://data.oregon.gov/resource/tckn-sxa6.csv",
+      "https://data.texas.gov/resource/9cir-efmm.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Paged SODA API, 9 datasets, about 55M rows (about 1,100 requests of 50,000 rows). No key needed; simple pagination."
+  },
+  "license": {
+    "name": "Public records published as open data (state open-data terms; no uniform licence)",
+    "url": "https://data.ny.gov/",
+    "redistribution": "unknown",
+    "notes": "Each portal publishes under its own open-data terms (NY: public domain/open data policy; CO, CT, OR, TX similar). Contains personal names and addresses of registered agents and principals. Check each state portal terms before redistribution."
+  },
+  "size": {
+    "records_estimate": 54655877,
+    "bytes_estimate": 8031054274,
+    "tokens_estimate": 3030586518,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from SODA select count(*) per dataset (total 54.6M rows). Mean row bytes re-measured on 5 random-offset pages of 300 rows per dataset (45 requests, offsets spread over the whole dataset, replacing the earlier first-300-rows sample): NY active 249 B, NY name history 86, NY status history 67, CO 269, CT registry 476, CT principals 274, CT filing history 164, OR 341, TX 201; x row counts = 8.03 GB. 2.65 bytes/token measured by ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "public",
+      "used": "yes",
+      "notes": "$limit/$offset/$order paging."
+    },
+    {
+      "name": "sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python client; the same endpoint calls are made with the stdlib helper."
+    },
+    {
+      "name": "OpenCorporates state scrapers (retired)",
+      "url": "https://github.com/openc",
+      "license": "varies",
+      "used": "no",
+      "notes": "Per-state scrapers for states without open data."
+    }
+  ],
+  "prior_art_searched": "Socrata SODA docs, sodapy, openc GitHub org (retired per-state scrapers); datasets located via each state open-data portal catalogue.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows per dataset. Full run pages 50,000 rows per request into page-NNNNNNNN.csv files (resumable by page). About 1,100 requests, 7.8 GB. Datasets can change while paging; $order=:id keeps offsets stable enough, but re-run for a fresh snapshot rather than appending."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "complements",
+      "via": "company name / state of incorporation",
+      "note": "SEC registrants are a small subset of state-registered entities."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "issuer name / state",
+      "note": "Private issuers of exempt offerings appear in state registers."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "note": "OpenCorporates aggregates the same state registers; this is the primary open-data route for the states that publish."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "entity name / state registry id",
+      "note": "LEI holders carry US state registry numbers."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "complements",
+      "via": "EIN / name",
+      "note": "Nonprofits in both."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "complements",
+      "via": "business name",
+      "note": "PPP borrowers matched to state entities."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "complements",
+      "via": "entity name / UEI",
+      "note": "Federal contractors match state registers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Florida Sunbiz corporate data (SFTP quarterly)",
+      "url": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
+      "why": "Bulk corporate, fictitious-name and UCC files for Florida (~10M entities); public SFTP credentials."
+    },
+    {
+      "name": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/",
+      "why": "Most US public companies are Delaware entities; no bulk data, per-entity lookup only."
+    },
+    {
+      "name": "Washington Secretary of State corporations data",
+      "url": "https://data.wa.gov/",
+      "why": "Business entity datasets on Socrata (check for current ids)."
+    },
+    {
+      "name": "Iowa Secretary of State active business entities",
+      "url": "https://data.iowa.gov/",
+      "why": "Socrata dataset of Iowa business entities."
+    },
+    {
+      "name": "Texas Comptroller franchise tax officers/directors (public information reports)",
+      "url": "https://comptroller.texas.gov/taxes/franchise/",
+      "why": "Officer and director lists of Texas-registered entities."
+    },
+    {
+      "name": "Massachusetts and Michigan corporate databases",
+      "url": "https://corp.sec.state.ma.us/",
+      "why": "Per-entity search only; bulk by purchase."
+    }
+  ]
+}

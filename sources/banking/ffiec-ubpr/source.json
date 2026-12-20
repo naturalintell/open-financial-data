@@ -1,0 +1,147 @@
+{
+  "id": "ffiec-ubpr",
+  "name": "FFIEC Uniform Bank Performance Reports (UBPR, XBRL bulk)",
+  "vertical": "banking",
+  "publisher": "Federal Financial Institutions Examination Council (Central Data Repository)",
+  "jurisdiction": "US",
+  "homepage": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx",
+  "description": "Quarterly UBPR for every US commercial bank: several hundred computed ratios (yields, margins, efficiency, loan mix, past-due, capital, liquidity, growth) with peer-group comparison, delivered as one XBRL instance document per institution inside a quarterly zip. It standardises the Call Report into analyst-ready ratios and is what supervisors use for peer comparison.",
+  "data_types": [
+    "performance ratios",
+    "peer comparison",
+    "xbrl"
+  ],
+  "formats": [
+    "xml (xbrl in zip)"
+  ],
+  "identifiers": [
+    "RSSD ID",
+    "FDIC CERT"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2002-12-31",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "No published limit. Fetcher waits 2 s between requests; zips are 110-230 MB.",
+    "endpoints": [
+      "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (ListBox1=PerformanceReportingSeriesSinglePeriod, FormatType=XBRLRadiobutton; TSV is disabled for UBPR)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Same cookie/viewstate postback flow as ffiec-call-reports; very large downloads (96 zips of 110-230 MB, ~16 GB) taking hours at a 2 s pause, but no limits found. XBRL instances need parsing before use."
+  },
+  "license": {
+    "name": "US federal interagency data; no explicit licence stated",
+    "url": "https://cdr.ffiec.gov/public/",
+    "redistribution": "unknown",
+    "notes": "No reuse terms on the distribution page; see ffiec-call-reports."
+  },
+  "size": {
+    "records_estimate": 390000,
+    "bytes_estimate": 190000000000,
+    "tokens_estimate": 9400000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "ffiec-call-reports",
+      "fdic-bankfind-financials"
+    ],
+    "method": "96 quarterly zips (HEAD sizes fall from 232 MB in 2002 to 112 MB in 2026, mean ~170 MB, ~16.3 GB total); the newest zip is 1,318 MB of XBRL XML uncompressed (11.8x), ~190 GB in all, but measured on a sample instance (301,278 bytes, 3,043 facts) only ~6% of the bytes are values: the rest is repeated contextRef/unitRef/decimals attributes and namespace boilerplate, so raw-XML tokens (66.7B at 2.85 B/token) would be mostly markup. Counted instead as ~3,000 facts per institution-quarter x ~8 tokens per concept-code/value pair x ~390,000 institution-quarters = ~9.4B tokens. unique_fraction 0.1: every ratio is computed from Call Report items (ffiec-call-reports) and most are repeated in SDI (fdic-bankfind-financials); the unique part is the peer-group and percentile context.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "call-report/data-collector (ffiec-data-collector on PyPI)",
+      "url": "https://github.com/call-report/data-collector",
+      "license": "MPL-2.0",
+      "used": "yes",
+      "notes": "Documents the ASP.NET postback sequence (GET page, POST product, POST period, POST format, POST download). Protocol re-implemented in this fetcher with stdlib urllib and an honest User-Agent; no code copied."
+    },
+    {
+      "name": "fagan2888/ffiec_cdr_call_reports_downloader",
+      "url": "https://github.com/fagan2888/ffiec_cdr_call_reports_downloader",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Selenium/Chrome automation; unnecessary now that plain HTTP works."
+    },
+    {
+      "name": "chosak/fdic-call-reports",
+      "url": "https://github.com/chosak/fdic-call-reports",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Selenium downloader plus loader; not needed."
+    },
+    {
+      "name": "pipeworx-io/mcp-ffiec-call-reports",
+      "url": "https://github.com/pipeworx-io/mcp-ffiec-call-reports",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Notes that the period dropdown is empty until the series is selected by postback and that www.ffiec.gov/npw returns 403 to scripts."
+    }
+  ],
+  "prior_art_searched": "GitHub (ffiec cdr download, call report bulk), PyPI (ffiec-data-collector), FFIEC CDR bulk download page.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of quarters. Sample mode reads only the first ~6 MB of the newest ~110 MB zip and keeps the complete XBRL members in it (local file header walk); full mode saves the whole zip per quarter (96 zips, ~16 GB, hours). Parsing XBRL instances is a later stage. The page also offers UBPR Four Periods, Rank and Stats products."
+  },
+  "edges": [
+    {
+      "to": "ffiec-call-reports",
+      "type": "derived_from",
+      "via": "RSSD ID",
+      "note": "Ratios computed from Call Report items."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "complements",
+      "via": "RSSD ID / CERT",
+      "note": "SDI carries many of the same ratios."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID"
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Peer groups and holding structure."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "BHCPR is the holding-company equivalent."
+    },
+    {
+      "to": "fed-mdrm-data-dictionary",
+      "type": "joins_on",
+      "via": "item codes",
+      "note": "UBPR ratios are built from MDRM call-report items."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UBPR User's Guide and peer-group definitions",
+      "url": "https://www.ffiec.gov/UBPR.htm",
+      "why": "Defines each ratio and peer group (ffiec.gov may be CAPTCHA-protected)."
+    },
+    {
+      "name": "Bank Holding Company Performance Reports (BHCPR)",
+      "url": "https://www.ffiec.gov/npw/FinancialReport/ReportSearchForm",
+      "why": "Holding-company equivalent of the UBPR; on the blocked NPW host."
+    }
+  ]
+}

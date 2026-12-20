@@ -1,0 +1,148 @@
+{
+  "id": "sec-mutual-fund-prospectus-data",
+  "name": "SEC Mutual Fund Prospectus Risk/Return Summary Data Sets",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/mutual-fund-prospectus-riskreturn-summary-data-sets",
+  "description": "Structured data extracted from the XBRL risk/return summaries in mutual fund and ETF prospectuses (Form N-1A): fee tables, expense ratios, expense examples, annual and quarterly returns, average annual returns by class, plus the text of objective, strategy and risk sections tagged by element. December 2010 onward.",
+  "data_types": [
+    "fund fees",
+    "fund returns",
+    "prospectus text",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID",
+    "class ID",
+    "ticker",
+    "accession number"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2010-12",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/{yyyy}_rr1.zip",
+      "https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/{yyyy}q{q}_rr1.zip",
+      "https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/{yyyy}-{mm}_rr1.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "24 static zips (yearly 2011-2024, quarterly 2025-2026 plus 2010 Q4, two monthly 2026 files), 1.27 GB; the only requirement is a contact email in the User-Agent."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 7642140000,
+    "tokens_estimate": 2183468571,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "sec-fund-prospectuses-485",
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes read from the SEC download page: 1274 MB compressed in total. Page-listed sizes sum to about 1.2 GB (24 files: yearly 2011-2024, quarterly 2025-2026 and 2010 Q4, monthly 2026-10 and 2026-11; total 1,273.7 MB verified). Assumed 6x expansion (unmeasured).  Divided by 3.5 bytes/token (assumed typical TSV; not measured on a sample). Expansion ratio is an assumption, so this stays low confidence and counts as assumed. AUDIT 2026-12-11: unique_fraction 0.6 -> 0.2: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-mutual-fund-prospectus-data. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every zip listed on the SEC data set page (about 1.3 GB compressed) and keeps them zipped; resumable. In sample mode the newest zip is read through HTTP Range requests. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "series ID / class ID"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID"
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "series ID / class ID / ticker"
+    },
+    {
+      "to": "sec-fund-prospectuses-485",
+      "type": "derived_from",
+      "note": "Extracted from the XBRL attached to 485BPOS/497 filings."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "note": "Same XBRL machinery, operating companies."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of"
+    },
+    {
+      "to": "brazil-cvm-fund-profiles-and-documents",
+      "type": "complements",
+      "note": "Brazil's key-information sheet (lamina) with costs and returns."
+    },
+    {
+      "to": "cfpb-credit-card-agreements",
+      "type": "complements",
+      "note": "Another fee-disclosure dataset (different vertical)."
+    },
+    {
+      "to": "sec-edgar-reporting-taxonomies",
+      "type": "complements",
+      "note": "Fund taxonomies (risk/return) used for the XBRL in these filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form N-1A prospectus filings: 497 and 497K summary prospectuses",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "497/497K carry the same prospectus text for share-class supplements; not in 485 set."
+    },
+    {
+      "name": "SEC Risk/Return Summary readme",
+      "url": "https://www.sec.gov/files/rr1.pdf",
+      "why": "Table definitions."
+    }
+  ]
+}

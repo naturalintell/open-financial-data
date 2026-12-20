@@ -1,0 +1,209 @@
+{
+  "id": "bis-entity-list",
+  "name": "BIS Entity List, export-control lists and Consolidated Screening List",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Department of Commerce (Bureau of Industry and Security; International Trade Administration)",
+  "jurisdiction": "US",
+  "homepage": "https://www.bis.gov/entities",
+  "description": "The US government's trade-restriction lists in one file: the BIS Entity List (about 3,400 foreign parties subject to licence requirements for items under the EAR), Denied Persons, Unverified and Military End User lists, plus State Department ITAR debarments and Treasury sanctions lists in the Consolidated Screening List, with addresses, aliases, licence policy and the Federal Register notice that added each party. Alongside it, the Federal Register rules that add or remove entries and set semiconductor and other export controls. It names the companies whose trade is cut off, which makes it a direct input to supply-chain and equity-risk analysis.",
+  "data_types": [
+    "entity lists",
+    "regulatory text",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "html"
+  ],
+  "identifiers": [
+    "Federal Register citation",
+    "entity name and address",
+    "ECCN",
+    "country ISO2"
+  ],
+  "update_frequency": "CSL daily; Entity List changes by rule (several per month)",
+  "coverage": {
+    "start": "1997",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for the CSL file; Federal Register API is generous",
+    "endpoints": [
+      "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.csv",
+      "https://data.trade.gov/downloadable_consolidated_screening_list/v1/consolidated.json",
+      "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=industry-and-security-bureau"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 17 MB CSV and a keyless Federal Register query returning ~360 rules."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.trade.gov/consolidated-screening-list",
+    "redistribution": "yes",
+    "notes": "Federal government data; the CSL page asks users to check the official lists for legal effect."
+  },
+  "size": {
+    "records_estimate": 26700,
+    "bytes_estimate": 30600000,
+    "tokens_estimate": 8000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "ofac-sdn",
+      "federal-register",
+      "opensanctions"
+    ],
+    "method": "CSL csv is 17,015,350 bytes / 26,342 rows (counted from the file); 359 Entity List rules x ~38 KB average (10 sampled rules) = 13.6 MB; 30.6 MB at ~3.9 bytes/token (./ofd test) ~ 8M tokens. SDN rows duplicate ofac-sdn and the rule texts duplicate federal-register, so about 30% is unique.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Trade.gov Consolidated Screening List API and downloads",
+      "url": "https://www.trade.gov/consolidated-screening-list",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official download file; the data.trade.gov search API now needs a key, the static file does not."
+    },
+    {
+      "name": "OpenSanctions us_trade_csl dataset",
+      "url": "https://www.opensanctions.org/datasets/us_trade_csl/",
+      "license": "CC BY-NC 4.0 data, MIT code",
+      "used": "consulted",
+      "notes": "Normalised version of the same CSL; confirms the file URL."
+    },
+    {
+      "name": "Federal Register API (official)",
+      "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Used for the rule metadata and text."
+    }
+  ],
+  "prior_art_searched": "trade.gov CSL page, OpenSanctions, GitHub search for consolidated screening list scripts, Federal Register API docs",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = approximate CSL rows (byte-range cut at a row boundary) and number of newest rules. Full run: one 17 MB download plus ~360 rule-text requests, ~5 minutes. Keep dated copies of the CSL: it is a snapshot (removed entries vanish)."
+  },
+  "edges": [
+    {
+      "to": "federal-register",
+      "type": "derived_from",
+      "via": "Federal Register citation",
+      "note": "Each Entity List change is a Federal Register rule."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "15 CFR 744 Supp. 4",
+      "note": "The Entity List is Supplement No. 4 to 15 CFR part 744 (EAR)."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "via": "name, address",
+      "note": "CSL also carries the Treasury SDN list."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "name",
+      "note": "Normalised form of the same lists."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "via": "name",
+      "note": "Parallel EU, UN and UK lists."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "influences",
+      "via": "HS/ECCN items",
+      "note": "Controls constrain flows recorded in customs statistics."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "influences",
+      "via": "company name",
+      "note": "Entity List additions surface in issuers' 8-K and 10-K risk-factor text; link by name only, no shared identifier."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "influences",
+      "via": "docket",
+      "note": "BIS rulemakings carry public comments in Regulations.gov."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "complements",
+      "via": "HS/ECCN",
+      "note": "Tariff and control classification of the same goods."
+    },
+    {
+      "to": "bis-export-enforcement-orders",
+      "type": "complements",
+      "via": "party name",
+      "note": "BIS enforcement orders against listed or denied parties."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "Schedule B / ECCN",
+      "note": "Export classification context."
+    },
+    {
+      "to": "ofac-recent-actions",
+      "type": "complements",
+      "via": "party name",
+      "note": "OFAC actions overlap the SDN rows of the CSL."
+    },
+    {
+      "to": "dhs-uflpa-entity-list",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Both are US trade-restriction entity lists with overlapping Chinese entities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BIS Commerce Control List (CCL) and Country Chart (15 CFR 738/774)",
+      "url": "https://www.bis.gov/regulations/ear",
+      "why": "ECCN controls by product and country, joinable to HS through ECCN-HS crosswalks."
+    },
+    {
+      "name": "BIS Denied Persons List and Orders (individual order texts)",
+      "url": "https://www.bis.gov/licensing/guidance-on-end-user-and-end-use-controls-and-us-person-controls",
+      "why": "Enforcement orders with company names."
+    },
+    {
+      "name": "BIS enforcement settlements and penalty data",
+      "url": "https://www.bis.gov/enforcement",
+      "why": "Export-violation penalties against named companies."
+    },
+    {
+      "name": "DDTC ITAR debarred parties and Federal Register AECA actions",
+      "url": "https://www.pmddtc.state.gov/ddtc_public/ddtc_public?id=ddtc_kb_article_page&sys_id=3d6d96b5dbb3f8d0e1ab44301d96197f",
+      "why": "Arms export controls counterpart."
+    },
+    {
+      "name": "UK OFSI consolidated list and UK export control licensing data",
+      "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "why": "UK counterpart with company entries."
+    },
+    {
+      "name": "Japan METI end-user list and EU dual-use regulation Annex I",
+      "url": "https://www.meti.go.jp/policy/anpo/englishpage.html",
+      "why": "Asia and EU export-control references."
+    }
+  ]
+}

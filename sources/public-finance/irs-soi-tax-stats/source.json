@@ -1,0 +1,181 @@
+{
+  "id": "irs-soi-tax-stats",
+  "name": "IRS Statistics of Income (SOI) tax statistics: tables, ZIP-code and county data, extracts",
+  "vertical": "public-finance",
+  "publisher": "US Internal Revenue Service, Statistics of Income Division",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/statistics",
+  "description": "Aggregate statistics from US tax returns since the 1910s: individual income by AGI, state, county and ZIP code; corporation, partnership, S-corp, estate and gift, trust, international and exempt-organisation tables; migration flows; the IRS Data Book; historical tables; and research extracts such as the annual Form 990 financial extracts and private foundation data. Tens of thousands of XLS/CSV/PDF files that are the standard source for who earns and pays what, and how tax law changes show up in returns.",
+  "data_types": [
+    "tax statistics",
+    "aggregates",
+    "tabular",
+    "publications"
+  ],
+  "formats": [
+    "xls",
+    "xlsx",
+    "csv",
+    "zip",
+    "pdf",
+    "txt"
+  ],
+  "identifiers": [
+    "Tax year",
+    "State / county FIPS",
+    "ZIP code",
+    "AGI size class",
+    "NAICS (business tables)",
+    "EIN (exempt-organisation extracts)"
+  ],
+  "update_frequency": "annual, with some quarterly and weekly series",
+  "coverage": {
+    "start": "1916 (historical tables); detailed files from 1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None published; /pub/irs-soi/ directory listing is blocked (403), files are static.",
+    "endpoints": [
+      "https://www.irs.gov/statistics",
+      "https://www.irs.gov/statistics/soi-tax-stats-*",
+      "https://www.irs.gov/pub/irs-soi/{file}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No bulk archive or listing: the fetcher crawls up to 1,500 English SOI pages (breadth first) to collect about 20,000 file links, then downloads them (about 15-20 GB). Mostly .xls, which needs a spreadsheet parser later. Audit re-rating 2 to 3: a breadth-first crawl of up to 1,500 pages and about 20,000 file downloads (15-20 GB) with spreadsheet parsing afterwards, the same scale that rates irs-forms-instructions-publications at 3."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.irs.gov/statistics/soi-tax-stats-about-soi",
+    "redistribution": "yes",
+    "notes": "Aggregated and disclosure-limited statistics; no taxpayer-level data except public exempt-organisation extracts."
+  },
+  "size": {
+    "records_estimate": 20000,
+    "bytes_estimate": 18000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "method": "Crawl of the first 600 pages found 19,667 file links (13,478 xls, 3,497 xlsx, 2,038 pdf, 266 zip, 160 csv, 148 txt). Mean size from a random 400 of them: xls 149 KB, xlsx 494 KB, pdf 3.0 MB, zip 17.8 MB, so about 14.6 GB for the first 600 pages, about 18 GB with the rest of the crawl. Six zips inspected unpack 1x-12x (7.5 MB zip -> 29 MB of xls; 89 MB -> 1 GB XML; 57 MB -> 247 MB CSV). Tokens: assuming about half of the unzipped volume (about 20 GB) is CSV/XML/TXT at about 3.5 bytes/token and spreadsheets/PDFs at about 10 bytes/token gives about 3B. The harness cannot measure xls/pdf, so this is a rough bound: low confidence. Extracts of 990 data overlap irs-form-990.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "irs-form-990",
+      "irs-eo-business-master-file"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IRS SOI Tax Stats pages (official)",
+      "url": "https://www.irs.gov/statistics",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Page hierarchy crawled for /pub/irs-soi file links."
+    },
+    {
+      "name": "NBER IRS SOI data mirror and Tax Foundation SOI notes",
+      "url": "https://www.nber.org/research/data/irs-individual-income-tax-statistics-zip-code-data",
+      "license": "see site",
+      "used": "consulted",
+      "notes": "Cleaned ZIP-code file mirrors; shows file naming over time."
+    },
+    {
+      "name": "Urban Institute NCCS (exempt organisation SOI extracts)",
+      "url": "https://nccs.urban.org/",
+      "license": "see site",
+      "used": "no",
+      "notes": "Processed SOI EO extracts."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts files (alphabetical first N after a short crawl, mostly old xls/pdf). Full run: breadth-first crawl of up to 1,500 SOI pages (several minutes), then about 20,000 downloads (15-20 GB, hours), resumable by skipping existing files; manifest.json maps each file to its source page. Retired links 404 and are skipped."
+  },
+  "edges": [
+    {
+      "to": "irs-form-990",
+      "type": "derived_from",
+      "note": "SOI exempt-organisation statistics and extracts are sampled from Form 990 returns."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "complements",
+      "via": "EIN",
+      "note": "Extracts keyed by EIN."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "state / county FIPS",
+      "note": "State and local tax revenue versus income tax base."
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "state / county FIPS",
+      "note": "Personal income in the national accounts vs AGI."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Macro series on tax receipts."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "ZIP / county",
+      "note": "Household incomes from survey versus tax data."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "note": "Rulings versus returns data."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "note": "CBO distributional analysis uses SOI data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS Data Book (annual) and IRS enforcement statistics",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-irs-data-book",
+      "why": "Annual operating statistics: collections, audits, refunds."
+    },
+    {
+      "name": "IRS SOI Tax Stats Migration and County Data",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-county-data",
+      "why": "County income and migration; joined by FIPS."
+    },
+    {
+      "name": "IRS SOI Public-Use Individual Tax Model files (via NBER / Tax Policy Center)",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-public-use-microdata-files",
+      "why": "Anonymised individual return microdata samples."
+    },
+    {
+      "name": "Treasury Office of Tax Analysis tax expenditure reports",
+      "url": "https://home.treasury.gov/policy-issues/tax-policy/tax-expenditures",
+      "why": "Estimates of tax expenditures by provision."
+    },
+    {
+      "name": "Joint Committee on Taxation reports (JCX/JCS)",
+      "url": "https://www.jct.gov/publications/",
+      "why": "Revenue estimates and descriptions of tax law; PDF text corpus."
+    },
+    {
+      "name": "OECD Revenue Statistics",
+      "url": "https://www.oecd.org/tax/tax-policy/revenue-statistics.htm",
+      "why": "Cross-country tax revenue series."
+    }
+  ]
+}

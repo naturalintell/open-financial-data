@@ -1,0 +1,192 @@
+{
+  "id": "parlamint-parliamentary-debates",
+  "name": "ParlaMint 5.0: plenary debates of 29 European parliaments (CLARIN.SI, finance and economics share)",
+  "vertical": "politics-influence",
+  "publisher": "CLARIN ERIC / CLARIN.SI (ParlaMint consortium)",
+  "jurisdiction": "EU",
+  "homepage": "http://hdl.handle.net/11356/2004",
+  "description": "Comparable corpora of full parliamentary transcripts from 29 European parliaments and regions (Austria, Belgium, Bosnia, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Greece, Hungary, Iceland, Italy, Latvia, Netherlands, Norway, Poland, Portugal, Serbia, Slovenia, Spain and its regions, Sweden, Turkey, Ukraine, UK), mostly 2015 to mid-2022. Each speech has speaker, role, party metadata and a Comparative Agendas Project topic label, so the macroeconomics, domestic commerce (banking, finance) and foreign trade speeches can be selected directly. Counted here is that financial and economic share only.",
+  "data_types": [
+    "parliamentary debates",
+    "speeches",
+    "TEI XML transcripts",
+    "speaker and party metadata"
+  ],
+  "formats": [
+    "tgz",
+    "xml"
+  ],
+  "identifiers": [
+    "ParlaMint speaker id",
+    "utterance id",
+    "CAP topic",
+    "sitting date",
+    "party id"
+  ],
+  "update_frequency": "irregular (release 5.0 of June 2025)",
+  "coverage": {
+    "start": "1996",
+    "end": "2022-10"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static file downloads from the CLARIN.SI repository.",
+    "endpoints": [
+      "https://www.clarin.si/repository/xmlui/handle/11356/2004",
+      "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/2004/ParlaMint-{CC}.tgz?sequence=N&isAllowed=y",
+      "https://github.com/clarin-eric/ParlaMint"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static tgz per parliament, no key, no login. The fetcher scrapes the item page for the bitstream links because the sequence numbers differ per file. Each tgz is 10 to 300 MB."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribution to the ParlaMint consortium (Erjavec et al.) required. Underlying parliamentary records are public."
+  },
+  "size": {
+    "records_estimate": 8132022,
+    "bytes_estimate": 700000000,
+    "tokens_estimate": 240000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "uk-parliament-hansard-parlparse",
+      "france-assemblee-nationale-open-data",
+      "europarl-plenary-speeches",
+      "nl-tweede-kamer-verslagen",
+      "no-stortinget-open-data-referat",
+      "se-riksdag-open-data-documents",
+      "fi-eduskunta-vaski-documents"
+    ],
+    "method": "The CLARIN.SI item page (re-read later) reports 8,073,406 utterances and 1,231,072,171 words for the 29 corpora (release 5.0). At ~1.5 LLM tokens per word across the languages (English 1.3, Slavic and Finno-Ugric 1.8-2) that is ~1.85B tokens for the whole set. Financial share measured on three downloaded corpora (Latvia 9.3M words, Iceland 31.3M, UK 124.7M; 165M words, 13% of the whole) by summing words of utterances labelled with CAP topic macro, domes or trade: LV 16.3%, IS 22.3%, GB 10.4%; word-weighted mean 13.1%. Financial tokens = 1.85B x 0.13 = ~240M. Unique fraction 0.7 (re-check: lowered from 0.8): by archive size (tgz Content-Length, 6.3 GB in total) GB is 8.6%, NO 6.8%, NL 5.1%, FR 3.8%, SE 2.4% and FI 1.9%, i.e. 28.6% of the corpus duplicates sources already in the directory (Hansard, Assemblee nationale and the national Nordic and Dutch sources). bytes_estimate is the finance-share text only (~240M tokens x 3 bytes). CAP topics are machine-assigned by a classifier, so the share is an approximation (Domestic Commerce also contains consumer and small-business policy).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ParlaMint GitHub (clarin-eric/ParlaMint)",
+      "url": "https://github.com/clarin-eric/ParlaMint",
+      "license": "CC BY 4.0 / MIT scripts",
+      "used": "consulted",
+      "notes": "Build scripts, schemas and per-corpus statistics (Build/Metadata/*.tsv) used to cross-check the word counts."
+    },
+    {
+      "name": "ParlaMint on Hugging Face and NoSketch Engine concordancers",
+      "url": "https://www.clarin.si/ske/",
+      "license": "CC BY 4.0",
+      "used": "no",
+      "notes": "Query interfaces over the same data; the bulk tgz is simpler for training use."
+    }
+  ],
+  "prior_art_searched": "CLARIN.SI repository, Zenodo (only talks and slides found), GitHub clarin-eric/ParlaMint, Hugging Face datasets search for ParlaMint.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "Full run downloads 29 tgz files (about 6.3 GB compressed (sum of the 29 Content-Length values, re-measured) for the text version 11356/2004; the annotated 11356/2005 is larger and not needed) and writes speeches/ParlaMint-XX.jsonl with the CAP topic per speech. To keep only the financial share filter topic in {macro, domes, trade}. Sample mode downloads the first 8 MB of the Latvian archive, which gzip lets a client read as a prefix. The machine-translated English version is at handle 11356/2006 (not fetched: duplicates the text in translation)."
+  },
+  "edges": [
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "ParlaMint-GB covers the same Commons and Lords debates 2015-2022; overlap is excluded via unique_fraction."
+    },
+    {
+      "to": "france-assemblee-nationale-open-data",
+      "type": "complements",
+      "via": "sitting date, deputy",
+      "note": "ParlaMint-FR is the Assemblee nationale verbatim, 2015-2022."
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "complements",
+      "via": "topic",
+      "note": "EU-level debates alongside national ones."
+    },
+    {
+      "to": "comparative-agendas-project-us",
+      "type": "derived_from",
+      "via": "CAP major topic codebook",
+      "note": "Speech topics use the Comparative Agendas Project major-topic scheme."
+    },
+    {
+      "to": "parlgov",
+      "type": "joins_on",
+      "via": "party name / ParlGov party id",
+      "note": "Party metadata in ParlaMint lists coalition status and left-right orientation comparable to ParlGov."
+    },
+    {
+      "to": "ireland-oireachtas-api",
+      "type": "complements",
+      "via": "topic",
+      "note": "Other European national debates."
+    },
+    {
+      "to": "de-bundestag-open-data-plenary-drucksachen",
+      "type": "complements",
+      "via": "topic",
+      "note": "Germany is absent from ParlaMint; Austrian corpus is the German-language counterpart."
+    },
+    {
+      "to": "nl-tweede-kamer-verslagen",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "Same Dutch plenary debates 2015-2022; the primary Tweede Kamer reports are catalogued there."
+    },
+    {
+      "to": "no-stortinget-open-data-referat",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "Same Storting plenary debates 2015-2022; primary reports there."
+    },
+    {
+      "to": "se-riksdag-open-data-documents",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "Chamber minutes 2014-2022 plus bills, motions and committee reports there."
+    },
+    {
+      "to": "fi-eduskunta-vaski-documents",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "Same Eduskunta plenary minutes 2015-2022; Vaski also holds bills and committee reports."
+    },
+    {
+      "to": "uk-devolved-parliaments-parlscot-parlcymru",
+      "type": "complements",
+      "via": "party, topic",
+      "note": "ParlaMint-GB is Westminster only; Scottish and Welsh debates are in the devolved node."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ParlaMint-en.ana 5.0 (machine translated to English)",
+      "url": "http://hdl.handle.net/11356/2006",
+      "why": "English translation of all 29 corpora; no new content, useful if English-only training is wanted."
+    },
+    {
+      "name": "ParlaMint.ana 5.0 with CoNLL-U and sentiment",
+      "url": "http://hdl.handle.net/11356/2005",
+      "why": "Same text with linguistic annotation."
+    },
+    {
+      "name": "ParlaMint 5.0 TSV metadata and topics (CROSSDA)",
+      "url": "https://doi.org/10.23669/1ZTELP",
+      "why": "Topic and sentiment annotations as TSV, without the XML."
+    },
+    {
+      "name": "ParlaMint-ES-PV, ES-CT, ES-GA regional parliaments",
+      "url": "http://hdl.handle.net/11356/2004",
+      "why": "Included in the bulk, regional Spanish parliaments."
+    }
+  ]
+}

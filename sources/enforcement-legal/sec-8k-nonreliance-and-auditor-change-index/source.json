@@ -1,0 +1,173 @@
+{
+  "id": "sec-8k-nonreliance-and-auditor-change-index",
+  "name": "SEC 8-K Item 4.02 non-reliance (restatement) and Item 4.01 auditor-change filings index",
+  "vertical": "enforcement-legal",
+  "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "An index of every Form 8-K and 8-K/A that carries Item 4.02 (the company concluded past financial statements should no longer be relied on, i.e. a restatement or error correction) or Item 4.01 (change in certifying accountant), 2004 to present, with accession, CIK, company, filing date and file name. These two items are the earliest public signal of accounting trouble and of auditor turnover.",
+  "data_types": [
+    "restatement notices",
+    "auditor change notices",
+    "filing index"
+  ],
+  "formats": [
+    "jsonl"
+  ],
+  "identifiers": [
+    "CIK",
+    "accession number",
+    "SEC file number",
+    "Item 4.01 / 4.02"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2004-08",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email; efts.sec.gov is undocumented and may change",
+    "endpoints": [
+      "https://efts.sec.gov/LATEST/search-index?q={phrase}&dateRange=custom&startdt={date}&enddt={date}&forms=8-K,8-K/A&from={offset}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One search per item per month, paged at 100 hits; no key, but a contact email is required and the endpoint is undocumented. Full text of each 8-K is a second step through sec-8k-current-reports."
+  },
+  "license": {
+    "name": "US Government work (EDGAR public records)",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public; the filing text may contain third-party content. The search index metadata is SEC data."
+  },
+  "size": {
+    "records_estimate": 35000,
+    "bytes_estimate": 21000000,
+    "tokens_estimate": 6000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "sec-edgar-company-submissions",
+      "sec-8k-current-reports"
+    ],
+    "method": "Assumed, not measured: about 500 Item 4.02 and 1,000 Item 4.01 8-Ks a year over 22 years = 33k hits x about 600 bytes of jsonl = 20 MB at 3.4 bytes/token = 6M tokens. Half the information (accession, company, date, items) is also in the submissions bulk file.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-8k-nonreliance-and-auditor-change-index. The address is sent only to sec.gov, inside the User-Agent header.",
+      "If the first run returns zero hits, check the response shape against sec-edgar-full-text-search (same endpoint) and adjust PHRASES."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-edgar-full-text-search (sibling source in this repo)",
+      "url": "https://www.sec.gov/edgar/search/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Request shape and paging copied from it; unverified."
+    },
+    {
+      "name": "sec-api.io Item 4.02 / 4.01 extractors",
+      "url": "https://sec-api.io/docs/sec-filings-item-extraction-api",
+      "license": "commercial",
+      "used": "no",
+      "notes": "Paid API."
+    },
+    {
+      "name": "GAO restatement database reports",
+      "url": "https://www.gao.gov/products/gao-03-138",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Restatement counts 1997-2006 for context."
+    }
+  ],
+  "prior_art_searched": "GitHub (edgartools, sec-edgar-downloader), SEC full-text search docs; no open Item 4.02 dataset found (Audit Analytics Restatements is paid).",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit = hits for the newest month. Full run: 2 phrases x about 270 months = 540 queries, paged; resumable by month file. UNVERIFIED: efts response fields (items may or may not be present per hit; if absent, filter later on the 8-K text). Phrase search may also match 8-Ks that merely cite the item heading. Month files are written as .part and renamed when complete, so an interrupted run never leaves a short month that looks finished; the current month is also frozen once written, so delete it to refresh."
+  },
+  "edges": [
+    {
+      "to": "sec-8k-current-reports",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "Item 4.01/4.02 filings are a subset of 8-Ks; follow accession to the document."
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "derived_from",
+      "via": "accession number",
+      "note": "Built on the EDGAR full-text search backend."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Submissions lists the same 8-Ks with an items field."
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Auditor changes (4.01) show up as new auditor firm IDs in Form AP."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "influences",
+      "via": "CIK",
+      "note": "Non-reliance announcements often precede AAERs and accounting fraud actions."
+    },
+    {
+      "to": "sec-comment-letters",
+      "type": "influences",
+      "via": "CIK",
+      "note": "SEC staff comment letters on errors and restatements follow or precede 4.02 filings."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "CIK, fiscal period",
+      "note": "Restated values appear as later-filed facts for earlier periods."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "complements",
+      "via": "CIK, adsh",
+      "note": "Amended 10-K/A financials follow the non-reliance notice."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "via": "CIK",
+      "note": "10-K/A restatements and Item 9A control conclusions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Audit Analytics restatements and auditor-change databases",
+      "url": "https://www.auditanalytics.com/",
+      "why": "The commercial standard; paid, catalogue as blocked reference."
+    },
+    {
+      "name": "SEC Item 9A / ICFR adverse opinions",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Full-text search of 10-K Item 9A for 'material weakness' (needs per-filing parsing)."
+    },
+    {
+      "name": "Stanford Securities Class Action Clearinghouse",
+      "url": "https://securities.stanford.edu/",
+      "why": "Class actions that follow restatements."
+    }
+  ]
+}

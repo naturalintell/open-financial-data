@@ -1,0 +1,150 @@
+{
+  "id": "brazil-cvm-securitization-cri-cra-reports",
+  "name": "Brazil CVM securitisation reports: CRI (real-estate) and CRA (agribusiness) certificates, other securitisation vehicles",
+  "vertical": "fixed-income",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/securit-doc-inf_mensal_cri",
+  "description": "Monthly reports of Brazilian securitisation companies on each CRI and CRA issue (the retail-held real-estate and agribusiness receivable certificates) and on other securitisation vehicles: issue terms, trustee and custodian, series, collateral and credit portfolio, originator/debtor concentration, cash flows, derivatives, disbursements, ratings, plus annual financial statements. One of the few bulk views of a securitised-credit market below the bank level.",
+  "data_types": [
+    "securitisation",
+    "credit",
+    "fixed_income",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_Emissora",
+    "Codigo_Identificacao_Certificado (ISIN-like)",
+    "CNPJ agente fiduciario"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/SECURIT/DOC/INF_MENSAL_CRI/DADOS/",
+      "https://dados.cvm.gov.br/dados/SECURIT/DOC/INF_MENSAL_CRA/DADOS/",
+      "https://dados.cvm.gov.br/dados/SECURIT/DOC/INF_MENSAL_OTS/DADOS/",
+      "https://dados.cvm.gov.br/dados/SECURIT/DOC/DFIN_CRI/DADOS/",
+      "https://dados.cvm.gov.br/dados/SECURIT/DOC/DFIN_CRA/DADOS/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open directory listings, one file per year per series type, about 43 MB compressed (429 MB uncompressed)."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "ODbL: attribution and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 3300000,
+    "bytes_estimate": 429000000,
+    "tokens_estimate": 166000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Zip central directories read by Range request: CRI 331.8 MB (30.7 MB zipped), CRA 76.7 MB (6.1 MB), OTS 16.4 MB (1.4 MB); DFIN CRI 3.1 MB and CRA 0.9 MB plain = about 429 MB (earlier 385 MB was low). 2.58 bytes/token measured by ./ofd test gives about 166M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal (CKAN API and directory listings)",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Directory listings under /dados/SECURIT/ used directly; confirmed by live fetch."
+    },
+    {
+      "name": "Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')",
+      "url": "https://github.com/search?q=dados.cvm.gov.br&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Confirm the directory layout; none needed beyond the official files."
+    }
+  ],
+  "prior_art_searched": "CVM open data portal, GitHub searches.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = first N lines per table of the newest file in each of five directories. Full run downloads every listed file as-is (resumable: existing files skipped). Zips hold several semicolon-separated ISO-8859-1 tables joined on CNPJ_FUNDO/CNPJ and the competence date."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "reports_on",
+      "via": "CNPJ_Emissora, issue number",
+      "note": "CRI/CRA offerings registered under Resolution 160/400/476."
+    },
+    {
+      "to": "brazil-cvm-fidc-monthly-reports",
+      "type": "complements",
+      "via": "segment",
+      "note": "Parallel securitisation vehicle for receivables."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Securitiser, trustee, custodian and debtor entities."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "CNPJ_Emissora",
+      "note": "Securitisation companies are also CVM-registered issuers."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "credit segment",
+      "note": "Credit register aggregates for real-estate and agribusiness credit."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "indexer (IPCA, CDI)",
+      "note": "Indexers that reprice CRI/CRA."
+    },
+    {
+      "to": "brazil-cvm-fii-reports",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "FIIs are major CRI holders."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "complements",
+      "via": "ISIN of certificate",
+      "note": "Listed CRI/CRA trade on B3 where listed."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ANBIMA CRI/CRA secondary market prices",
+      "url": "https://data.anbima.com.br/",
+      "why": "Pricing of certificates; registration likely required."
+    },
+    {
+      "name": "B3 CRI/CRA listings and events",
+      "url": "https://www.b3.com.br/",
+      "why": "Registration and event data for certificates."
+    }
+  ]
+}

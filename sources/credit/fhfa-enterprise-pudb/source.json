@@ -1,0 +1,138 @@
+{
+  "id": "fhfa-enterprise-pudb",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "FHFA Public Use Databases: Fannie Mae and Freddie Mac acquisitions",
+  "publisher": "Federal Housing Finance Agency",
+  "homepage": "https://www.fhfa.gov/data/pudb",
+  "description": "Annual anonymised loan-level files of every single-family mortgage and multifamily loan acquired by Fannie Mae and Freddie Mac (2008 onward), at national and census-tract level: income, borrower race and ethnicity, loan amount, rate, LTV, credit-risk features, property type and location, plus unit-level multifamily data. Mandated by the Housing and Community Development Act, so it is the public record of GSE mortgage purchases.",
+  "data_types": [
+    "loan-level",
+    "structured",
+    "fair lending"
+  ],
+  "formats": [
+    "txt",
+    "csv",
+    "zip",
+    "pdf"
+  ],
+  "identifiers": [
+    "census tract FIPS",
+    "state/county FIPS",
+    "MSA (CBSA)",
+    "enterprise code"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2008",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. 17 annual zips of 0.14-0.63 GB.",
+    "endpoints": [
+      "https://www.fhfa.gov/data/pudb",
+      "https://www.fhfa.gov/document/d/pud/{yyyy}_enterprise_pudb.zip",
+      "https://www.fhfa.gov/document/d/pud/2025_pudb_sf_ctf.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Direct zips on one page; fixed-width or CSV files with PDF layouts; no key. File naming changes by year, so links are scraped from the page."
+  },
+  "license": {
+    "name": "US Government work (public domain) (FHFA)",
+    "url": "https://www.fhfa.gov/about/fhfa-policies",
+    "redistribution": "yes",
+    "notes": "Federal agency publication, anonymised by FHFA."
+  },
+  "size": {
+    "records_estimate": 90000000,
+    "bytes_estimate": 22200000000,
+    "tokens_estimate": 5660000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "fannie-mae-single-family-loan-performance",
+      "freddie-mac-single-family-loan-level",
+      "hmda-loan-application-register"
+    ],
+    "method": "Central directories of the 25 zips on the page (read via Range) total 22.2 GB uncompressed (annual enterprise zips 0.64-2.9 GB uncompressed each, 4.2 GB compressed in total, plus the 2025 tract and multifamily files); the separate CSV/XLSX export duplicates are not counted. Sample of 500 fixed-width rows measured 3.92 bytes/token and 241 bytes/row, so 22.2 GB / 3.92 = 5.7B tokens and about 90M rows. Audit: unique_fraction lowered from 0.8 to 0.6. The acquisitions of 2008+ are a subset of loans also in the GSE performance files (anonymised, different fields), and every GSE acquisition from 2018 onward is also a HMDA LAR row carrying the same loan amount, purpose, property type, location (tract), borrower race/ethnicity/income and, from 2018, rate and LTV; the share is an estimate, not measured.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FHFA PUDB page and data dictionaries",
+      "url": "https://www.fhfa.gov/data/pudb",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "File links and layouts."
+    }
+  ],
+  "prior_art_searched": "FHFA site, GitHub search 'fhfa pudb' (only analysis notebooks, no downloaders).",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit = rows of Fannie's single-family tract file inside the newest enterprise zip (Range read) plus the MSA lookup. Full run: all 79 links under /document/d/pud/ (about 5.5 GB incl. xlsx duplicates), resumable."
+  },
+  "edges": [
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "enterprise loans",
+      "note": "Same acquisitions; GSE file adds monthly performance."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "enterprise loans"
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract",
+      "note": "HMDA applications vs GSE purchases by tract."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "MSA / state",
+      "note": "House price index from the same agency."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "12 CFR 1281",
+      "note": "Housing goals regulation that requires the data."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FHFA National Mortgage Database (NMDB) aggregates",
+      "url": "https://www.fhfa.gov/data/national-mortgage-database-aggregate-data",
+      "why": "Credit-file based mortgage statistics."
+    },
+    {
+      "name": "FHFA conforming loan limits",
+      "url": "https://www.fhfa.gov/data/conforming-loan-limit",
+      "why": "Annual county loan limits."
+    },
+    {
+      "name": "FHFA Foreclosure Prevention reports",
+      "url": "https://www.fhfa.gov/data/foreclosure-prevention-report",
+      "why": "Quarterly GSE loss mitigation statistics."
+    }
+  ]
+}

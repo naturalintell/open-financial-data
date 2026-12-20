@@ -1,0 +1,172 @@
+{
+  "id": "climate-policy-radar-document-text",
+  "name": "Climate Policy Radar all-document-text-data (parsed full text of climate laws, policies, UNFCCC submissions, fund projects and litigation; Hugging Face, gated)",
+  "vertical": "esg-climate",
+  "publisher": "Climate Policy Radar",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data",
+  "description": "Passage-level parsed text of every document in the Climate Policy Radar Navigator: national climate laws and policies (including the LSE Grantham Climate Change Laws of the World), UNFCCC and international submissions, GEF/GCF/CIF/Adaptation Fund project documents, climate litigation filings and reports, in 50 parquet shards (3.6 GB). It is the prose layer of the global climate-policy corpus and the full-text counterpart of the Navigator metadata node.",
+  "data_types": [
+    "legal and policy text",
+    "document passages",
+    "climate fund project documents"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "document import_id",
+    "family import_id",
+    "ISO 3166 alpha-3 geography",
+    "corpus id",
+    "language"
+  ],
+  "update_frequency": "periodic (last modified October 2025)",
+  "coverage": {
+    "start": "1947",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "registration",
+    "rate_limit": "Hugging Face CDN; standard HF download limits per token.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/ClimatePolicyRadar/all-document-text-data",
+      "https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data/resolve/main/train_{n}.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free Hugging Face account and one click to accept access conditions (auto-approved), then a token; 48 parquet shards, 3.6 GB. Parquet needs a reader in the later parsing stage."
+  },
+  "license": {
+    "name": "CC BY 4.0 (dataset card); some source documents carry third-party terms",
+    "url": "https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data",
+    "redistribution": "conditional",
+    "notes": "Dataset card states CC BY 4.0 with attribution to Climate Policy Radar; the terms of use cover commercial use and the Sabin litigation material has its own terms."
+  },
+  "size": {
+    "records_estimate": 50000000,
+    "bytes_estimate": 10800000000,
+    "tokens_estimate": 2000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Hugging Face API listing: 48 parquet shards totalling 3,589,781,558 bytes; card says 10M-100M rows. Assumed 3x decompression of compressed parquet to about 10.8 GB and roughly 70% of that being passage text at 4.2 bytes per token (tokens.BYTES_PER_TOKEN prose) = about 2.0B tokens. Not measured because the dataset is gated. Audit cross-check (not a measurement): the Navigator API lists 21,706 families with about 2.05 documents per family (800 families from 8 spread pages) = about 44k documents, so 2.0B tokens implies about 45k tokens per document; plausible for a mix of laws, multilateral fund project documents and UNFCCC submissions, but the row count (card says 10M-100M) and the text share remain assumptions, and the dataset stays gated, so the figure can be off by a factor of two either way. Overlap with catalogued sources is small: US litigation (about 35% of families, mostly short filings) is in CourtListener; no US or EU national laws appeared in the sampled Laws and Policies families.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create or sign in to a free account at https://huggingface.co/join (a person must do this; it cannot be automated).",
+      "Open https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data and accept the access conditions (access is granted automatically).",
+      "Go to https://huggingface.co/settings/tokens, create a token of type Read and copy it.",
+      "In the repo root create or edit the git-ignored file .env and add the line HF_TOKEN=hf_your_token_here.",
+      "Run ./ofd test climate-policy-radar-document-text --limit 1 to verify."
+    ],
+    "env": [
+      "HF_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Climate Policy Radar Hugging Face datasets",
+      "url": "https://huggingface.co/ClimatePolicyRadar",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Official parquet release; fetch follows the same pattern as the other gated HF sources."
+    },
+    {
+      "name": "climatepolicyradar GitHub organisation",
+      "url": "https://github.com/climatepolicyradar",
+      "license": "Apache-2.0 (code)",
+      "used": "consulted",
+      "notes": "Pipeline code that produces the passages."
+    }
+  ],
+  "prior_art_searched": "Hugging Face org page and GitHub org of Climate Policy Radar.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of parquet shards, each cut at 8 MB (proves access only; a truncated parquet is unreadable). Full run downloads 48 shards (3.6 GB), resumable. Join to climate-policy-radar-navigator via document import_id. Untested with a real token: huggingface.co redirects /resolve/ to a signed CDN URL and urllib forwards the Authorization header on redirect; if downloads fail with HTTP 400/403 from the CDN host, fetch the redirect Location without the header."
+  },
+  "edges": [
+    {
+      "to": "climate-policy-radar-navigator",
+      "type": "derived_from",
+      "note": "Text of the documents whose metadata and PDF links are in the Navigator API node.",
+      "via": "document import_id / family import_id"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU legislation also in EUR-Lex official text.",
+      "via": "law title"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "US federal climate rules in text.",
+      "via": "US rule title"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Codified US climate regulations.",
+      "via": "US regulation"
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "Litigation filings also in CourtListener.",
+      "via": "case name"
+    },
+    {
+      "to": "efrag-esrs-xbrl-taxonomy",
+      "type": "complements",
+      "note": "ESRS legal context for corporate disclosure.",
+      "via": "jurisdiction"
+    },
+    {
+      "to": "ifrs-sustainability-disclosure-taxonomy",
+      "type": "complements",
+      "note": "Jurisdiction adoption of ISSB standards.",
+      "via": "jurisdiction"
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "note": "World Bank project documents overlap with multilateral fund documents.",
+      "via": "country, project"
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "SEC climate-related disclosure rule and comment letters versus global policy text.",
+      "via": "climate disclosure rule"
+    },
+    {
+      "to": "australia-open-legal-corpus",
+      "type": "complements",
+      "via": "jurisdiction, law title",
+      "note": "Australian climate legislation also appears in the open legal corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ClimatePolicyRadar national-climate-targets",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/national-climate-targets",
+      "why": "Annotated national target statements (ungated check needed)."
+    },
+    {
+      "name": "ClimatePolicyRadar global-stocktake-documents",
+      "url": "https://huggingface.co/datasets/ClimatePolicyRadar/global-stocktake-documents",
+      "why": "UNFCCC Global Stocktake submissions and documents."
+    },
+    {
+      "name": "Navigator CDN PDFs (keyless route to the same documents)",
+      "url": "https://cdn.climatepolicyradar.org/",
+      "why": "Each Navigator family record lists cdn_object / source_url PDFs that download without a login; a PDF-saving fetcher over climate-policy-radar-navigator records would give the raw documents without the gated parquet (text extraction needs a PDF parser)."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "hf-pleias-sec-10k",
+  "name": "PleIAs/SEC: 245k Form 10-K annual reports 1993-2024 (full text, CC0, Hugging Face)",
+  "vertical": "research-text",
+  "publisher": "PleIAs (Hugging Face)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/PleIAs/SEC",
+  "description": "One record per Form 10-K filing (filename, accession-style id, year, CIK, full text with Items, word and character counts) for 245,211 annual reports from 1993 to 2024, compiled by Pleias with EDGAR-Crawler. It is the largest public full-text 10-K corpus on the Hub and the closest open analogue of the 'filings' slice of BloombergGPT's FinPile, but it is a repackaging of EDGAR, so it adds no new documents to the directory.",
+  "data_types": [
+    "text",
+    "filings"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "CIK",
+    "filing year",
+    "filename (CIK_year.txt)"
+  ],
+  "update_frequency": "static (no scheduled updates)",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hub and datasets-server are keyless; datasets-server returns HTTP 429 if hit hard, so the fetcher spaces requests (about 5 per second maximum).",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/{repo}",
+      "https://datasets-server.huggingface.co/size?dataset={repo}",
+      "https://datasets-server.huggingface.co/rows?dataset={repo}&config={config}&split={split}&offset=0&length=100",
+      "https://huggingface.co/datasets/{repo}/resolve/main/{path}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One parquet shard per year, direct HTTPS download, no key. Row text is large (about 100 KB to 250 KB each)."
+  },
+  "license": {
+    "name": "CC0 1.0 (dataset card); underlying filings are US public records",
+    "url": "https://huggingface.co/datasets/PleIAs/SEC",
+    "redistribution": "yes",
+    "notes": "Card says cc0-1.0. The text is SEC public filings."
+  },
+  "size": {
+    "records_estimate": 245211,
+    "bytes_estimate": 47700000000,
+    "tokens_estimate": 11000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-10k-annual-reports",
+      "sec-edgar-filings",
+      "edgar-corpus-hf"
+    ],
+    "method": "Card: 245,211 filings, 7,245,966,226 words. Measured on 20 rows (./ofd test): 6.59 characters/word, 4.35 bytes/token, so 7.25B words x 6.59 = 47.7 GB of text / 4.35 = 11.0B tokens (3.94 bytes/token on an earlier 3-row sample would give 12B). Cross-check: 21.18 GB parquet in the repo x 2.3 (datasets-server memory/parquet ratio 5.09/2.22 GB) = 48.7 GB. Medium confidence. unique_fraction 0 (audit): every document is a 10-K that sec-edgar-filings holds in primary form; the cleaning adds no new tokens. Earlier 0.05.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server API (official)",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "/size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample."
+    },
+    {
+      "name": "huggingface_hub / datasets Python libraries",
+      "url": "https://github.com/huggingface/huggingface_hub",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "hf_hub_download and load_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly."
+    }
+  ],
+  "prior_art_searched": "Hugging Face docs, huggingface_hub and datasets libraries; no finance-specific scraper is needed because each dataset is a plain Hub repo.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads the 32 yearly parquet files (21.2 GB) from resolve/main, resumable (existing files skipped). Parquet needs pyarrow or DuckDB to read: the fetcher saves raw files only. limit = rows per config/split read through datasets-server (sample 20). datasets-server only indexes 48,543 of the rows (partial), so read the parquet files for the full set. datasets-server answers HTTP 429 when hit repeatedly: rerun after a minute."
+  },
+  "edges": [
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "derived_from",
+      "via": "CIK, filing year",
+      "note": "Text extracted from EDGAR 10-K filings."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "via": "CIK",
+      "note": "The raw EDGAR archive holds every filing this set re-packages."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "via": "CIK, year",
+      "note": "Same idea (10-K text) with different parsing: EDGAR-CORPUS splits Items, Pleias keeps the whole filing and extends to 2024."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "hf-edgar-corpus-derivatives",
+      "type": "complements",
+      "via": "CIK, year",
+      "note": "Derived summarisation sets use EDGAR-CORPUS rather than this repack."
+    },
+    {
+      "to": "bloomberggpt-finpile",
+      "type": "complements",
+      "note": "Open counterpart to FinPile's filings portion (14B tokens in BloombergGPT)."
+    },
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "reports_on",
+      "note": "Listed in the Hub catalogue."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "joins_on",
+      "via": "CIK, fiscal year",
+      "note": "Join the 10-K text to its reported XBRL facts."
+    },
+    {
+      "to": "finbert-yang-communication-corpus",
+      "type": "complements",
+      "note": "Open rebuild of the 10-K slice of the closed FinBERT communication corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EDGAR-CRAWLER",
+      "url": "https://github.com/nlpaueb/edgar-crawler",
+      "why": "Crawler used to build the set; produces similar JSON from EDGAR with Item splitting (Apache-2.0)."
+    },
+    {
+      "name": "Pleias Common Corpus",
+      "url": "https://huggingface.co/datasets/PleIAs/common_corpus",
+      "why": "Large open multilingual corpus by the same publisher."
+    }
+  ]
+}

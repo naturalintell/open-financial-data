@@ -1,0 +1,177 @@
+{
+  "id": "tarp-transaction-reports",
+  "name": "Treasury TARP transaction reports (investments, housing, daily/monthly updates, retrospectives)",
+  "vertical": "public-finance",
+  "publisher": "U.S. Department of the Treasury, Office of Financial Stability",
+  "jurisdiction": "US",
+  "homepage": "https://home.treasury.gov/data/troubled-assets-relief-program/reports",
+  "description": "The complete Troubled Asset Relief Program reporting archive: dated snapshots of every TARP investment transaction (CPP, CDCI, SSFI/AIG, TIP, AGP, AIFP, PPIP, SBA 7a purchases) with institution, city, state, investment amount, repayments, dividends and warrant dispositions, the housing programme (HAMP and others) transaction reports, daily and monthly TARP updates, Citizens Reports and retrospectives. This is the primary record of the 2008-2010 US bank bailout and the join point to the banks that received it.",
+  "data_types": [
+    "investment transactions",
+    "repayments and warrants",
+    "housing programme payments",
+    "narrative reports"
+  ],
+  "formats": [
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "Treasury UST id (e.g. UST0139)",
+    "institution name",
+    "city/state",
+    "programme name",
+    "CUSIP (some)"
+  ],
+  "update_frequency": "periodic; investment snapshots through 2023, programme winding down",
+  "coverage": {
+    "start": "2008-10",
+    "end": "2023"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://home.treasury.gov/data/troubled-assets-relief-program/reports/tarp-investment-program-transaction-reports",
+      "https://home.treasury.gov/data/troubled-assets-relief-program/reports/tarp-housing-transaction-reports",
+      "https://home.treasury.gov/data/troubled-assets-relief-program/reports/daily-tarp-reports",
+      "https://home.treasury.gov/system/files/256/<report>.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Listing pages are plain HTML with every link on one page; files are static. About 2,466 files; XLSX and PDF need parsing later."
+  },
+  "license": {
+    "name": "US federal government work (public domain)",
+    "url": "https://home.treasury.gov/about/general-information/privacy-policy",
+    "redistribution": "yes",
+    "notes": "Treasury publications are public domain."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 4000000000,
+    "tokens_estimate": 150000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "fraser"
+    ],
+    "method": "Listing pages count 2,466 files (419 investment xlsx, 259 housing xlsx, 659 snapshot PDFs, 1,117 daily/monthly update PDFs, 12 retrospectives/citizens reports; re-counted from the fetcher's link list). Sampled Content-Length of 6 random files per group gives xlsx about 0.6-1.1 MB, daily PDFs about 0.16 MB, investment PDFs about 1-12 MB, housing PDFs 0.7-50 MB: total roughly 4 GB. Sample xlsx has about 316k characters of cell text including XML markup (about 0.1M tokens per snapshot); assumed 0.1M tokens per xlsx and 20k per PDF without measuring PDFs. Snapshots are cumulative and near duplicates, and the PDFs print the same tables, so only about 10 percent is unique.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.gov: Latest TARP Reports - TARP Investment Program Transaction Reports",
+      "url": "https://catalog.data.gov/dataset/latest-tarp-reports-tarp-investment-program-transaction-reports",
+      "license": "US government work",
+      "used": "consulted",
+      "notes": "Catalog entry for the same files."
+    },
+    {
+      "name": "FRASER Transactions Report (Troubled Asset Relief Program)",
+      "url": "https://fraser.stlouisfed.org/title/transactions-report-troubled-asset-relief-program-5165",
+      "license": "St. Louis Fed terms",
+      "used": "consulted",
+      "notes": "Archived copies of the xlsx snapshots."
+    }
+  ],
+  "prior_art_searched": "data.gov catalog, GitHub, FRASER; found no maintained scraper for the Treasury pages.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes the first N spreadsheet links (investment snapshots), each capped at 3 MB. Full run downloads all 2,466 linked xlsx/pdf files (roughly 4 GB by sampled Content-Length, with some housing PDFs of 50 MB; resumable, existing files skipped). For analysis only the latest xlsx per programme plus the first of each year is needed; snapshots are cumulative."
+  },
+  "edges": [
+    {
+      "to": "sigtarp-reports",
+      "type": "reports_on",
+      "via": "UST id / institution",
+      "note": "SIGTARP audits and quarterly reports analyse these transactions."
+    },
+    {
+      "to": "fed-crisis-facility-transactions",
+      "type": "complements",
+      "via": "institution name",
+      "note": "Fed liquidity and Treasury capital to the same firms."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "joins_on",
+      "via": "institution name / city / state",
+      "note": "Some TARP recipients later failed; write-offs tie to FDIC failure records."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "institution name / city / state",
+      "note": "Match recipients to FDIC certificates."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "joins_on",
+      "via": "institution name",
+      "note": "Holding-company financials for TARP recipients."
+    },
+    {
+      "to": "fcic-final-report",
+      "type": "reports_on",
+      "via": "institution",
+      "note": "FCIC analysis of the bailout."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "institution name",
+      "note": "TARP recipients' 10-K and 8-K disclosures (CIK by name match)."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "date",
+      "note": "Federal budget and debt impact of TARP outlays."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "derived_from",
+      "via": "EESA 2008 (Public Law 110-343)",
+      "note": "Emergency Economic Stabilization Act created TARP."
+    },
+    {
+      "to": "fcic-resource-library",
+      "type": "complements",
+      "via": "institution name",
+      "note": "FCIC documents on bailout decisions."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "bank name",
+      "note": "2009 SCAP and later stress tests conditioned TARP repayment."
+    },
+    {
+      "to": "fhfa-gse-credit-and-mbs-reports",
+      "type": "complements",
+      "via": "date",
+      "note": "GSE conservatorship support ran alongside TARP."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ProPublica Bailout Tracker",
+      "url": "https://projects.propublica.org/bailout/",
+      "why": "Linked and cleaned TARP recipient data."
+    },
+    {
+      "name": "SIGTARP quarterly reports to Congress",
+      "url": "https://www.sigtarp.gov/",
+      "why": "Oversight text (site was unreachable from the test machine)."
+    }
+  ]
+}

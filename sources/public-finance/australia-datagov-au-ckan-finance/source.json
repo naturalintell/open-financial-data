@@ -1,0 +1,145 @@
+{
+  "id": "australia-datagov-au-ckan-finance",
+  "name": "data.gov.au catalogue: finance, tax, budget and economic datasets",
+  "vertical": "public-finance",
+  "publisher": "Department of Finance (Australia), data.gov.au",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/",
+  "description": "One record per dataset in the Australian open-data catalogue (CKAN, ~143k datasets from federal, state and local government) matching a finance term. Includes RBA, APRA, ATO, ASIC, ABS and Treasury releases plus state budget papers and council financial statements, each with resource formats and URLs.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CKAN dataset id",
+    "publisher organisation",
+    "resource URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API."
+  },
+  "license": {
+    "name": "Per-dataset licences (mostly Creative Commons Attribution 4.0)",
+    "url": "https://data.gov.au/",
+    "redistribution": "conditional",
+    "notes": "license_id is carried per dataset; the catalogue metadata itself was not tied to one licence on the portal."
+  },
+  "size": {
+    "records_estimate": 22120,
+    "bytes_estimate": 59320564,
+    "tokens_estimate": 18196492,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch once: 22,120 unique datasets from the 30 terms, 59,320,564 bytes of JSONL in 246 s; tokens = bytes / 3.26 bytes per token from ./ofd test. Marked marginal: only about 16 percent of titles contain a finance keyword (marine and geoscience surveys match 'bank', 'economic' and 'fund'); the finance datasets can be selected by organisation after the crawl.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ckanapi (PyPI)",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CKAN client; confirmed package_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency."
+    },
+    {
+      "name": "CKAN Action API documentation",
+      "url": "https://docs.ckan.org/en/latest/api/index.html",
+      "license": "CC-BY-SA",
+      "used": "yes",
+      "notes": "package_search endpoint, 1,000-row page cap and 10,000-row start+rows window."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for CKAN clients; data.gov.au developer documentation (CKAN API).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: for each of 30 terms pages 500 rows at a time up to the CKAN 10,000-row window, de-duplicates by dataset id and writes one JSONL file. Measured: about 4 min, ~59 MB of JSONL, 22,120 datasets. Relevance is loose (marine geoscience surveys match 'bank'); filter by organisation or tags when selecting finance files."
+  },
+  "edges": [
+    {
+      "to": "australia-asic-registers",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "ASIC registers are catalogue entries."
+    },
+    {
+      "to": "australia-austender",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "AusTender contract notices are catalogue entries."
+    },
+    {
+      "to": "apra-adi-statistics",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "APRA statistics are published via this catalogue."
+    },
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "reports_on",
+      "via": "ABN",
+      "note": "ABN bulk extract is a catalogue entry."
+    },
+    {
+      "to": "au-ato-corporate-tax-transparency",
+      "type": "reports_on",
+      "via": "ABN",
+      "note": "ATO tax transparency data is a catalogue entry."
+    },
+    {
+      "to": "canada-open-government-ckan-finance",
+      "type": "complements",
+      "via": "CKAN schema",
+      "note": "Same API shape, another jurisdiction."
+    },
+    {
+      "to": "rba-statistical-tables",
+      "type": "reports_on",
+      "via": "dataset title (RBA banks assets and liabilities tables)",
+      "note": "RBA statistical tables are catalogue entries."
+    },
+    {
+      "to": "abs-data-api",
+      "type": "complements",
+      "via": "publisher (ABS)",
+      "note": "Several hundred ABS datasets are listed here; the ABS Data API serves the series."
+    },
+    {
+      "to": "ato-smsf-statistics",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "ATO taxation and SMSF statistics are catalogue entries."
+    }
+  ],
+  "leads": [
+    {
+      "name": "State government budget papers on data.vic.gov.au, data.nsw.gov.au and data.qld.gov.au",
+      "url": "https://discover.data.vic.gov.au/",
+      "why": "State CKAN portals not yet crawled; same fetcher pattern."
+    }
+  ]
+}

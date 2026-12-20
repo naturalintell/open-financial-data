@@ -1,0 +1,161 @@
+{
+  "name": "CORE open access aggregator (metadata and full texts)",
+  "publisher": "CORE (The Open University / Jisc)",
+  "jurisdiction": "Global",
+  "homepage": "https://core.ac.uk/",
+  "description": "The world's largest aggregator of open-access research: metadata for 300M+ works from ~10,000 repositories and journals, with tens of millions of extracted full texts. For finance it supplies the long tail the publisher-led graphs miss: university and central-bank repository working papers, theses and conference papers in economics, accounting and law, with the full body text and DOI/OAI ids.",
+  "data_types": [
+    "research papers",
+    "full text",
+    "abstracts",
+    "metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CORE id",
+    "DOI",
+    "OAI id",
+    "ISSN",
+    "ORCID"
+  ],
+  "update_frequency": "continuous (dataset dumps every 1-2 years)",
+  "coverage": {
+    "start": "1800s (mostly 1990s-)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Free API key: limited by CORE's fair-use policy (about 1,000 requests/day, 10 batch requests/minute for unregistered, higher for registered; confirm on key page). Bulk dataset credentials are emailed after a request form.",
+    "endpoints": [
+      "https://api.core.ac.uk/v3/search/works (POST, Bearer key, scroll)",
+      "https://core.ac.uk/services/dataset (749 GB, form + emailed credentials)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free API key (level 2 on its own) but the key caps throughput so a crawl of millions of works is impractical; the full dataset needs an approved registration plus a 749 GB (2.7 TB extracted) download. Rated 3 for the approval step and volume."
+  },
+  "license": {
+    "name": "CORE terms and conditions; each record keeps its repository licence",
+    "url": "https://core.ac.uk/terms",
+    "redistribution": "conditional",
+    "notes": "Metadata is open; full texts carry the original repository licences (many CC BY, some all-rights-reserved). The API and dataset terms restrict commercial and bulk redistribution; read https://core.ac.uk/terms before use."
+  },
+  "size": {
+    "records_estimate": 300000000,
+    "bytes_estimate": 2700000000000,
+    "tokens_estimate": 640000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "openalex",
+      "arxiv-qfin-econ",
+      "repec",
+      "semantic-scholar-s2orc"
+    ],
+    "method": "CORE's dataset page: 2024-07-12 dump = 749 GB compressed, ~2.7 TB extracted JSON (metadata + full text). 2.7e12 bytes / 4.2 bytes per prose token = 0.64T tokens. Not measured (no credentials); about 4-5% is economics/finance. Heavy overlap with open-access copies already catalogued.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "CORE_API_KEY"
+    ],
+    "steps": [
+      "Open https://core.ac.uk/services/api in a browser and use the 'Register for an API key' box: enter your own email address and submit (free).",
+      "Open the email from CORE and copy the API key it contains (a login with the same email can also show it).",
+      "In the repo root create or edit the file .env (git-ignored) and add the line CORE_API_KEY=<your key>.",
+      "Verify: ./ofd fetch core-open-access --limit 20 --out /tmp/core-test ; it should print a JSON summary with about 20 records, and ./ofd test core-open-access should then report passed.",
+      "For the whole corpus instead of the API: submit the form at https://core.ac.uk/services/dataset, wait for the emailed link and credentials, then download the dump batches with curl -C - as the page describes (749 GB compressed, 2024-07-12 dump)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "CORE API v3 documentation (official)",
+      "url": "https://api.core.ac.uk/docs/v3",
+      "license": "CORE terms",
+      "used": "yes",
+      "notes": "Search/works endpoint, Bearer auth and scroll paging used as documented."
+    },
+    {
+      "name": "CORE dataset page (official)",
+      "url": "https://core.ac.uk/documentation/dataset",
+      "license": "CORE terms",
+      "used": "consulted",
+      "notes": "Bulk dump sizes, structure and download method (credentials by email)."
+    },
+    {
+      "name": "oacore GitHub organisation",
+      "url": "https://github.com/oacore",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Official clients and tools; no maintained Python bulk client found, so a small direct client was written."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "UNTESTED live because it needs CORE_API_KEY (status needs_setup). Written against the documented v3 API: POST /v3/search/works with {q, limit, scroll:true, scrollId}. QUERY restricts to economics/finance/business full texts; set QUERY = '_exists_:fullText' for everything. Verify the field name fieldsOfStudy and the scroll flow with the first real call; adjust if the API answers 422. The API fetcher is written against the documented v3 search/scroll API but could not be run without a key (re-check: untested live)."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI / CORE id",
+      "note": "Same works; OpenAlex adds citations and topics."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "note": "Both aggregate repository working papers in economics."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "complements",
+      "note": "CORE holds arXiv copies plus many non-arXiv preprints."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "DOI metadata registry."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "note": "Competing open full-text corpus."
+    },
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "complements",
+      "note": "Institutional repositories like OKR are harvested by CORE."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CORE-MAG mapping and deduplication datasets",
+      "url": "https://core.ac.uk/documentation/dataset",
+      "why": "Small open datasets (ODC-By) for linking and de-duplicating records."
+    },
+    {
+      "name": "BASE (Bielefeld Academic Search Engine) OAI-PMH harvesting",
+      "url": "https://www.base-search.net/about/en/",
+      "why": "Another aggregator of repository metadata; open-access full-text links."
+    },
+    {
+      "name": "OpenDOAR repository directory",
+      "url": "https://v2.sherpa.ac.uk/opendoar/",
+      "why": "Registry of the repositories whose papers CORE harvests; allows targeting finance-heavy repositories directly via OAI-PMH."
+    },
+    {
+      "name": "Zenodo economics and finance communities (OAI-PMH)",
+      "url": "https://zenodo.org/oai2d",
+      "why": "Open data and preprints deposits."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "core-open-access"
+}

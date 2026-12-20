@@ -1,0 +1,153 @@
+{
+  "id": "arxiv-financial-corpus-papers",
+  "name": "arXiv papers introducing financial corpora, datasets and financial LLMs",
+  "vertical": "research-text",
+  "publisher": "arXiv.org (Cornell University); papers by their authors",
+  "jurisdiction": "Global",
+  "homepage": "https://arxiv.org/search/?query=financial+corpus&searchtype=all",
+  "description": "One record per arXiv paper returned by 10 keyless API queries on financial corpora, pre-training, benchmarks, earnings calls, SEC filings, news and sentiment: title, abstract, authors, categories, dates. The abstracts and full texts state the corpus sizes (tokens, GB, documents) of the largest known financial corpora, so this is the paper-side evidence for the size benchmark (BloombergGPT 363B, BBT-FinCorpus, FinBERT 4.9B, Open-FinLLMs 52B).",
+  "data_types": [
+    "catalogue",
+    "abstracts"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "arXiv id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2017",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "arXiv API terms: one request every 3 seconds, single connection; fetcher sleeps 3.1 s.",
+    "endpoints": [
+      "http://export.arxiv.org/api/query?search_query={query}&start={n}&max_results=100"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Atom API; 10 queries, about 25 calls (total result count is 1,623), about 1.5 minutes."
+  },
+  "license": {
+    "name": "arXiv metadata CC0; abstracts are the authors' work",
+    "url": "https://info.arxiv.org/help/license/index.html",
+    "redistribution": "conditional",
+    "notes": "arXiv states metadata (titles, abstracts) is CC0 for reuse. Full-text PDFs carry per-paper licences; this source stores abstracts only."
+  },
+  "size": {
+    "records_estimate": 1200,
+    "bytes_estimate": 3500000,
+    "tokens_estimate": 700000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "arxiv-qfin-econ"
+    ],
+    "method": "arXiv API totalResults for the 10 queries (checked live): 198+136+529+33+18+69+558+45+2+35 = 1,623, each under the 1,000-result paging cap, so at most 1,623 papers before de-duplication across queries; about 1,200 unique assumed. ./ofd test: 48 papers, 2.3 KB of title+abstract+metadata each (papers.jsonl) = about 560 tokens at 4.09 bytes/token; raw Atom pages add about 2x bytes. 1,200 x 560 = 0.7M tokens. unique_fraction 0.8: 9 of 48 sampled papers are q-fin/econ, which arxiv-qfin-econ already holds. An earlier estimate of 4,000 papers exceeded the API's own result counts.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "arXiv API user manual",
+      "url": "https://info.arxiv.org/help/api/user-manual.html",
+      "license": "n/a (documentation)",
+      "used": "yes",
+      "notes": "search_query syntax, paging and the 3-second rule."
+    },
+    {
+      "name": "arxiv.py",
+      "url": "https://github.com/lukasschwab/arxiv.py",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python wrapper for the same API; not needed (stdlib only)."
+    }
+  ],
+  "prior_art_searched": "arXiv API manual, PyPI arxiv wrapper.",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit = results for the first 2 queries (one page each). Full run: 10 queries, up to 10 pages of 100 (the real result counts are 2 to 558 per query, 1,623 in all), 3.1 s apart, about 25 calls; raw Atom pages kept plus papers.jsonl. Date-sorted re-runs can pick up new papers."
+  },
+  "edges": [
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "complements",
+      "via": "arXiv id",
+      "note": "Same API family; q-fin and econ categories rather than corpus papers."
+    },
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "complements",
+      "via": "dataset name in paper",
+      "note": "Each corpus paper corresponds to Hub datasets."
+    },
+    {
+      "to": "github-financial-dataset-repos",
+      "type": "complements",
+      "via": "paper title / repo"
+    },
+    {
+      "to": "bloomberggpt-finpile",
+      "type": "reports_on",
+      "via": "arXiv 2303.17564",
+      "note": "Source paper of FinPile sizes."
+    },
+    {
+      "to": "bbt-fincorpus",
+      "type": "reports_on",
+      "via": "arXiv 2302.09432",
+      "note": "Source paper."
+    },
+    {
+      "to": "finbert-yang-communication-corpus",
+      "type": "reports_on",
+      "via": "arXiv 2006.08097",
+      "note": "Source paper."
+    },
+    {
+      "to": "open-finllms-finllama-corpus",
+      "type": "reports_on",
+      "via": "arXiv 2408.11878",
+      "note": "Source paper."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "reports_on",
+      "via": "arXiv 2109.14394",
+      "note": "EDGAR-CORPUS paper."
+    },
+    {
+      "to": "hf-duxiaoman-fincorpus",
+      "type": "reports_on",
+      "note": "Papers describing open Chinese financial corpora."
+    },
+    {
+      "to": "hf-fingpt-instruction-datasets",
+      "type": "reports_on",
+      "note": "FinGPT, FinGPT-forecaster and related papers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Semantic Scholar API",
+      "url": "https://api.semanticscholar.org/api-docs/",
+      "why": "Adds citation counts and field-of-study filters for the same papers (key recommended)."
+    },
+    {
+      "name": "ACL Anthology FinNLP workshop proceedings",
+      "url": "https://aclanthology.org/venues/finnlp/",
+      "why": "Workshop papers on financial NLP datasets not always on arXiv."
+    }
+  ]
+}

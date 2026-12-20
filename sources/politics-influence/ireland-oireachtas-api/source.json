@@ -1,0 +1,165 @@
+{
+  "id": "ireland-oireachtas-api",
+  "name": "Oireachtas open data API: bills, debates, divisions, committees, members",
+  "vertical": "politics-influence",
+  "publisher": "Houses of the Oireachtas (Ireland)",
+  "jurisdiction": "US",
+  "homepage": "https://api.oireachtas.ie/",
+  "description": "The Irish parliament's open data API: every bill since 1922 with sponsors, stages, acts and amendments, every member, every recorded division with member-by-member votes, parliamentary questions, and full Akoma Ntoso XML transcripts of Dail, Seanad and committee debates. Ireland hosts a large share of EU fund, insurance and aircraft-leasing structures, so its Finance Acts, Central Bank legislation and committee hearings (e.g. Public Accounts, Finance) are primary law-making records.",
+  "data_types": [
+    "bills",
+    "acts",
+    "members",
+    "divisions",
+    "parliamentary questions",
+    "debate transcripts"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "billNo + billYear",
+    "memberCode (e.g. Name.D.2020-02-08)",
+    "debate uri / date + chamber",
+    "division voteId",
+    "act number"
+  ],
+  "update_frequency": "daily on sitting days",
+  "coverage": {
+    "start": "1919",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; per-request cap about 10,000 results in head counts, so windows by year/month are used.",
+    "endpoints": [
+      "https://api.oireachtas.ie/v1/legislation",
+      "https://api.oireachtas.ie/v1/members",
+      "https://api.oireachtas.ie/v1/debates?date_start=&date_end=",
+      "https://api.oireachtas.ie/v1/divisions",
+      "https://api.oireachtas.ie/v1/questions",
+      "https://data.oireachtas.ie/akn/ie/debateRecord/{chamber}/{date}/debate/mul@/main.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API with simple skip/limit paging; one XML request per debate (about 40,000) and year/month windows to stay under the result cap."
+  },
+  "license": {
+    "name": "Oireachtas Open Data licence (CC-BY 4.0 / PSI)",
+    "url": "https://www.oireachtas.ie/en/open-data/",
+    "redistribution": "conditional",
+    "notes": "Attribution required under the Oireachtas (Open Data) PSI Licence. A separate Broadcast Proceedings PSI licence governs re-use of video/audio of proceedings; this fetcher takes only data and Akoma Ntoso text."
+  },
+  "size": {
+    "records_estimate": 850000,
+    "bytes_estimate": 11500000000,
+    "tokens_estimate": 223000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Per-year API counts summed 1919-2026: 26,696 debate records (Dail, Seanad, committees). Debate text is the Akoma Ntoso XML: 70 debate XMLs drawn at random with probability proportional to debates per year (1919-2026) have mean 327 KB raw, of which 0.68 is visible text (221 KB, 5.86 bytes per word, about 4.5 bytes per token) -> 26,696 x 327 KB = 8.7 GB XML, 5.9 GB text = 1.31B tokens whole. Not counted: the debate listing JSON (about 2 GB of section/speaker links, no text), divisions (names of voters, tabular), bills and members metadata, and questions (about 1.4 KB JSON each, capped at 10,000 per year, about 0.4 GB; the question text is also inside the debate XML question sections). Parliamentary debate covers all subjects, so only the finance share counts: debate sections scored with a 40-term finance lexicon, 17% of text bytes -> 1.31B x 0.17 = 223M tokens. The earlier 2.0B added JSON metadata and assumed 150 KB per XML.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Oireachtas API docs",
+      "url": "https://api.oireachtas.ie/",
+      "license": "CC-BY 4.0 (PSI)",
+      "used": "yes",
+      "notes": "Swagger documentation for endpoints and params."
+    }
+  ],
+  "prior_art_searched": "api.oireachtas.ie docs; no maintained community client needed for the keyless API",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = rows per endpoint (and up to 5 debate XML files). Full run pages 200 at a time by year windows from 1919, questions by month, and downloads each debate XML; resumable per file; ~40,000 XML requests."
+  },
+  "edges": [
+    {
+      "to": "ireland-lobbying-register",
+      "type": "influences",
+      "via": "bill / policy area; DPO names to member names",
+      "note": "Lobbying returns name the designated public officials and the policy being lobbied; Oireachtas bills and members are the targets."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "concept",
+      "note": "Comparable parliamentary record for the UK."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "concept",
+      "note": "EU-level lobbying register."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "complements",
+      "via": "EU directive transposition",
+      "note": "Irish bills transpose EU directives adopted by the Parliament."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "directive/regulation number in bill titles",
+      "note": "Irish Acts and SIs transpose EU law."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "concept",
+      "note": "Neighbouring common-law legislative corpus."
+    },
+    {
+      "to": "uk-parliament-bills-api",
+      "type": "complements",
+      "via": "bill title / subject",
+      "note": "UK counterpart of the bill record."
+    },
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "via": "concept (division records)",
+      "note": "UK division records with named votes."
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "note": "Comparable floor debate from the US Congress.",
+      "via": "topic, date"
+    },
+    {
+      "to": "irish-cro-company-register",
+      "type": "joins_on",
+      "note": "Companies named in debates and questions.",
+      "via": "company name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Irish Statute Book (irishstatutebook.ie)",
+      "url": "https://www.irishstatutebook.ie/",
+      "why": "Consolidated Acts and statutory instruments, the enacted text."
+    },
+    {
+      "name": "Central Bank of Ireland consultation papers",
+      "url": "https://www.centralbank.ie/publication/consultation-papers",
+      "why": "Rule consultations feeding Irish financial regulation."
+    },
+    {
+      "name": "Oireachtas committee submissions and witness lists",
+      "url": "https://www.oireachtas.ie/en/committees/",
+      "why": "Submissions on finance bills."
+    }
+  ]
+}

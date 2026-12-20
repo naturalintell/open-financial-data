@@ -1,0 +1,195 @@
+{
+  "id": "oecd-dac-crs-bulk",
+  "name": "OECD DAC Creditor Reporting System (CRS) activity-level aid and DAC1/DAC2 bulk files",
+  "vertical": "public-finance",
+  "publisher": "OECD Development Assistance Committee",
+  "jurisdiction": "Global",
+  "homepage": "https://www.oecd.org/en/data/datasets/creditor-reporting-system.html",
+  "description": "Activity-level reporting of official development finance by donors and multilaterals: ~every aid and loan activity since 1973 with donor, recipient, DAC sector, channel, modality, commitments and disbursements in USD, plus short and long project descriptions; also DAC1/DAC2a/2b/Multisystem tables. The official denominator for aid and concessional lending flows.",
+  "data_types": [
+    "aid activities",
+    "commitments",
+    "disbursements",
+    "loan terms",
+    "project descriptions"
+  ],
+  "formats": [
+    "parquet",
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "donor code",
+    "recipient code",
+    "DAC sector code",
+    "CRS project number"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2000",
+    "end": "2022 (Zenodo copy); 2018-2019 (official CRS-IATI XML)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; fetcher paces 0.2 s/request. The official CRS.parquet bulk (webfs-dcd.oecd.org) and the SDMX data API (sdmx.oecd.org/public/rest/data) are behind a Cloudflare challenge (HTTP 403/429) and are not used.",
+    "endpoints": [
+      "https://webfs.oecd.org/crs-iati-xml/Donors/{donor}.zip (OECD CRS-to-IATI conversion, 2018-19 flows, 90 zips, 69 MB)",
+      "https://webfs.oecd.org/oda/DataCollection/Resources/DAC-CRS-CODES.xlsx (code lists)",
+      "https://zenodo.org/api/records/18498599/files/crs_en.parquet/content (CC BY 4.0 community copy of CRS 2000-2022, 3.26 GB parquet)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "The official bulk parquet, yearly zips and SDMX data API stay blocked by a Cloudflare challenge (re-probed 2026-12-11: webfs-dcd.oecd.org 403, sdmx.oecd.org data 429), so this source is built on open routes: OECD's own CRS-IATI XML for 2018-19 (webfs.oecd.org, keyless) and a third-party Zenodo copy of the 2000-2022 CRS as one 3.3 GB parquet, which needs a parquet reader (pyarrow or DuckDB) at the parsing stage. Coverage is therefore 2000-2022, not the full 1973-2025 CRS."
+  },
+  "license": {
+    "name": "OECD Terms and Conditions (official files); CC BY 4.0 (Zenodo copy)",
+    "url": "https://www.oecd.org/en/about/terms-conditions.html",
+    "redistribution": "conditional",
+    "notes": "OECD data are free to use with attribution under the OECD terms (the 2018-19 XML and code lists); the Zenodo record 18498599 states CC BY 4.0 and credits its own cleaning and translation work, but is derived from OECD data, so attribute both. OECD terms page not re-read in detail (checked only that the URL resolves)."
+  },
+  "size": {
+    "records_estimate": 5015826,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 1750000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "iati-registry-activity-files"
+    ],
+    "method": "Zenodo record states 5,015,826 projects for 2000-2022 (3.26 GB parquet; many short text fields plus numeric columns). Assumed ~350 tokens per row = ~1.75B tokens (not measured: the parquet cannot be read with the standard library). The 2018-19 CRS-IATI XML (69 MB zipped, about 15-25x expansion, roughly 1.2 GB, ~370M tokens measured at 3.7 bytes/token on a sample) is a subset of the same flows and is not added. Some DAC donors also report to IATI, hence 0.8. Audit: unique_fraction raised from 0.8 to 1.0 because iati-registry-activity-files already discounts its overlap with CRS (0.5); the more primary CRS keeps 1.0.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "oda-reader (ONE Campaign)",
+      "url": "https://github.com/ONEcampaign/oda_reader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Resolves the official bulk file URLs from the SDMX dataflow annotation; those hosts are behind the Cloudflare challenge when checked."
+    },
+    {
+      "name": "Zenodo: OECD CRS flows 2000-2022 merged, cleaned, English project descriptions",
+      "url": "https://zenodo.org/records/18498599",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "3.26 GB crs_en.parquet, 5.0M projects; downloaded in full mode, probed (PAR1 magic) in sample mode. Third-party derivative with machine-translated text."
+    },
+    {
+      "name": "OECD CRS-IATI XML conversion",
+      "url": "https://webfs.oecd.org/crs-iati-xml/Donors/",
+      "license": "OECD terms",
+      "used": "yes",
+      "notes": "Official keyless per-donor zips of 2018-19 flows."
+    }
+  ],
+  "prior_art_searched": "GitHub (oda_reader), Zenodo, OECD webfs directory listings, SDMX dataflow annotation; probed official hosts 2026-12-11.",
+  "fetch": {
+    "sample_limit": 4,
+    "sample_limit_meaning": "N = donor zips closest to 300 KB (4 is about 1.2 MB), plus code lists and a 4-byte probe of the Zenodo parquet",
+    "full_fetch_notes": "Full run: 90 donor zips (69 MB), three code-list files, and the 3.26 GB Zenodo crs_en.parquet (resumable via .part file). Parquet needs pyarrow or DuckDB at the parsing stage. The official CRS.parquet (1.18 GB), CRS-reduced.parquet and yearly zips on webfs-dcd.oecd.org would cover 1973-2025 but return a Cloudflare challenge; if a human can fetch them in a browser they supersede the Zenodo copy. Recipients/*.zip on webfs.oecd.org is the same 2018-19 data by recipient and is skipped."
+  },
+  "edges": [
+    {
+      "to": "iati-registry-activity-files",
+      "type": "complements",
+      "via": "donor / recipient / sector codes",
+      "note": "CRS-IATI conversions of the same activities."
+    },
+    {
+      "to": "oecd-data",
+      "type": "part_of",
+      "via": "dataflow DSD_CRS@DF_CRS",
+      "note": "CRS is a dataflow of the OECD Data Explorer."
+    },
+    {
+      "to": "world-bank-projects-operations",
+      "type": "complements",
+      "via": "recipient country, sector",
+      "note": "MDB loans reported to the CRS."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "donor US",
+      "note": "US activities as reported to the DAC."
+    },
+    {
+      "to": "aiddata-chinese-lending-datasets",
+      "type": "complements",
+      "via": "recipient country",
+      "note": "Non-DAC lending absent from the CRS."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "ODA loans in debtor external debt stock."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Recipient macro context."
+    },
+    {
+      "to": "adb-projects-and-documents",
+      "type": "complements",
+      "via": "donor ADB, recipient country",
+      "note": "CRS has ADB as a reporting donor (loan terms, commitments)."
+    },
+    {
+      "to": "afdb-project-portal",
+      "type": "complements",
+      "via": "donor AfDB / AfDF",
+      "note": "CRS has AfDB and AfDF as reporting donors."
+    },
+    {
+      "to": "us-foreignassistance-gov",
+      "type": "complements",
+      "via": "donor USA, CRS purpose code",
+      "note": "US activity-level aid reported to the DAC."
+    },
+    {
+      "to": "paris-club-debt-treatments",
+      "type": "complements",
+      "via": "recipient country",
+      "note": "ODA claims of the same creditors."
+    },
+    {
+      "to": "bu-gdp-chinese-overseas-lending",
+      "type": "complements",
+      "via": "recipient country",
+      "note": "Non-DAC (Chinese) lending vs DAC flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OECD DAC2a / DAC1 tables via oecd-data SDMX",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.DCD.FSD/all",
+      "why": "Aggregates can be pulled through the existing oecd-data source within the hourly rate limit."
+    },
+    {
+      "name": "Development Finance Observatory",
+      "url": "https://developmentfinance.org/",
+      "why": "ONE Campaign-hosted layer over CRS with an API and keys."
+    },
+    {
+      "name": "CRS-IATI XML 2018-2019",
+      "url": "https://webfs.oecd.org/crs-iati-xml/Donors/",
+      "why": "Older per-donor IATI conversions; directory listing was reachable."
+    },
+    {
+      "name": "OECD ODA Single Table and long-term ODA workbooks",
+      "url": "https://webfs.oecd.org/oda/DataCollection/Resources/",
+      "why": "Keyless xlsx of DAC donor totals (OECD-ODA-Single-Table-2026-for-2025-flows.xlsx, Long-term-ODA.xlsx, ODA-projections) on webfs.oecd.org."
+    }
+  ]
+}

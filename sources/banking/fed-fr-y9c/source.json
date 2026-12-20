@@ -1,0 +1,153 @@
+{
+  "id": "fed-fr-y9c",
+  "name": "FR Y-9C Consolidated Financial Statements for Holding Companies",
+  "vertical": "banking",
+  "publisher": "Board of Governors of the Federal Reserve System / FFIEC",
+  "jurisdiction": "US",
+  "homepage": "https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload",
+  "description": "Quarterly consolidated balance sheets, income statements and regulatory-capital schedules for US bank holding companies (FR Y-9C, 550 to ~2,500 MDRM items per file) from 1986Q3, plus the parent-only FR Y-9LP and Y-9SP items, one wide CSV per quarter. It is the holding-company equivalent of the bank Call Report and the basis for BHC performance reports and stress tests. The open mirror collected here ends at 2021Q1; later quarters sit behind a CAPTCHA on www.ffiec.gov/npw.",
+  "data_types": [
+    "structured",
+    "regulatory filings"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "RSSD ID (RSSD9001)",
+    "RSSD of regulator",
+    "LEI (since 2012 in some files)"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1986-Q3",
+    "end": "2021-Q1 (open mirror; later quarters blocked)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No published limit; default helper throttle (0.2 s) is enough for 139 files.",
+    "endpoints": [
+      "https://www.chicagofed.org/banking/financial-institution-reports/bhc-data",
+      "https://www.chicagofed.org/~/media/others/banking/financial-institution-reports/bhc-data/bhcfYYMM.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The collectable part (1986Q3-2021Q1, 139 CSVs of 2-18 MB from the Chicago Fed) is plain downloads, but it is a historical mirror: quarters from 2021Q2 on exist only on www.ffiec.gov/npw (CAPTCHA 403 for scripts, verified with curl and the shared helper), so the full 1986-present series cannot be collected automatically."
+  },
+  "license": {
+    "name": "Federal Reserve Bank of Chicago website legal notices (no data licence stated)",
+    "url": "https://www.chicagofed.org/utilities/legal-notices",
+    "redistribution": "unknown",
+    "notes": "Underlying FR Y-9C data are public regulatory filings, but the Chicago Fed legal notice reserves rights in material on its site and states no reuse licence for the data files. Confirm with the Fed before republishing."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 1840000000,
+    "tokens_estimate": 953000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Chicago Fed file sizes were measured by downloading nine files across 1986-2021 (6.8 MB in 1986Q4, 10.3 in 1991, 12.4 in 1996, 13.5 in 2001 and 2006, 17.6 in 2011, 16.5 in 2016, 13.2 in 2020, 2.4 MB for the 416-row 2021Q1 file); linear interpolation over the 139 quarterly files gives ~1.84 GB. Divided by 1.93 bytes/token measured with tokens.estimate_text on those nine files (wide sparse CSV, many '--------' missing-value cells). Quarters after 2021Q1 are not included.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve Bank of Chicago BHC data page",
+      "url": "https://www.chicagofed.org/banking/financial-institution-reports/bhc-data",
+      "license": "Chicago Fed legal notices",
+      "used": "yes",
+      "notes": "Serves every quarterly BHCF CSV 1986Q3-2021Q1 as a direct link; the fetcher scrapes the page."
+    },
+    {
+      "name": "pipeworx-io/mcp-ffiec-call-reports",
+      "url": "https://github.com/pipeworx-io/mcp-ffiec-call-reports",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Confirms www.ffiec.gov/npw returns 403 to scripted clients."
+    }
+  ],
+  "prior_art_searched": "GitHub for NIC / FR Y-9C bulk download scripts (only browser automation or WRDS mirrors), the Chicago Fed BHC data page (found the open CSVs), and the FFIEC NPW host (CAPTCHA).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = quarterly files (newest first, each cut at 2 MB in sample mode). Full run downloads the 139 BHCF CSVs linked on the Chicago Fed page (1986Q3-2021Q1, ~1.8 GB), resumable. The page mixes single- and double-quoted hrefs. The first data row of each file is a dashed separator line. Post-2021Q1 files are only on www.ffiec.gov/npw behind a CAPTCHA (human download route: open https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload in a browser, solve the CAPTCHA, download the BHCF zips)."
+  },
+  "edges": [
+    {
+      "to": "ffiec-call-reports",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Bank-level report."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Structure."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "name/LEI",
+      "note": "SEC financial statements of public BHCs."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "complements",
+      "via": "RSSDHCR",
+      "note": "Subsidiary bank view."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "note": "US contributions to consolidated statistics."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Stress tests start from Y-9C/Y-14 data; this is the public Y-9C series."
+    },
+    {
+      "to": "fed-sr-letters",
+      "type": "complements",
+      "via": null,
+      "note": "Reporting and capital guidance for holding companies."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID / FED_RSSD, RSSDHCR",
+      "note": "Bank subsidiaries of each holding company."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC NPW Financial Data Download (FR Y-9C 2021Q2 onward)",
+      "url": "https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload",
+      "why": "Newest quarters of the same files; CAPTCHA-protected, human download only."
+    },
+    {
+      "name": "FR Y-9C reporting form and instructions",
+      "url": "https://www.federalreserve.gov/apps/reportingforms/",
+      "why": "Item definitions (PDF text)."
+    },
+    {
+      "name": "Fed FR Y-14 / FR Y-15 public summary tables",
+      "url": "https://www.federalreserve.gov/data/large-bank-capital-requirements.htm",
+      "why": "Public tables on large banks' capital and systemic indicators."
+    },
+    {
+      "name": "Federal Reserve MDRM data dictionary",
+      "url": "https://www.federalreserve.gov/apps/mdrm/",
+      "why": "Decodes the RSSD/BHCK item codes in the headers."
+    }
+  ]
+}

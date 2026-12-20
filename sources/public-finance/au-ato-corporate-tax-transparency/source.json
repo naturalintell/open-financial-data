@@ -1,0 +1,175 @@
+{
+  "id": "au-ato-corporate-tax-transparency",
+  "name": "Australia ATO corporate tax transparency, public country-by-country reports and Voluntary Tax Transparency Code",
+  "vertical": "public-finance",
+  "publisher": "Australian Taxation Office (data.gov.au)",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/data/dataset/corporate-transparency",
+  "description": "Entity-level tax data for large companies, named: total income, taxable income and tax payable for every corporate entity with income of A$100m or more (A$200m for Australian-owned private companies in some years) from 2013-14 to 2024-25, keyed by ABN. Adds the ATO's 2025 public country-by-country (CbC) report, with per-jurisdiction revenue, profit, tax paid and headcount plus 'approach to tax' statements for large multinationals, and the list of Voluntary Tax Transparency Code reports. One of very few official sources where a government publishes per-company tax paid.",
+  "data_types": [
+    "corporate tax payments",
+    "country-by-country reports",
+    "tax transparency"
+  ],
+  "formats": [
+    "xlsx"
+  ],
+  "identifiers": [
+    "ABN",
+    "entity name",
+    "tax jurisdiction code",
+    "income year",
+    "global parent entity"
+  ],
+  "update_frequency": "annual (corporate transparency report each autumn; public CbC annual from 2025)",
+  "coverage": {
+    "start": "2013-14",
+    "end": "2024-25 (public CbC: 2025)"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; CKAN package_show on data.gov.au is keyless. Files 0.15 to 2.4 MB.",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_show?id=corporate-transparency",
+      "https://data.gov.au/data/api/3/action/package_show?id=public-country-by-country-reporting",
+      "https://data.gov.au/data/api/3/action/package_show?id=voluntary-tax-transparency-code"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Fourteen XLSX files via the keyless CKAN API. Parsing XLSX needs a spreadsheet library later; raw files are saved."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (3.0 AU for corporate-transparency; 2.5 AU for public CbC)",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "redistribution": "yes",
+    "notes": "cc-by as declared in the data.gov.au metadata of each dataset; attribute the Australian Taxation Office."
+  },
+  "size": {
+    "records_estimate": 87000,
+    "bytes_estimate": 40000000,
+    "tokens_estimate": 2700000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "All 14 workbooks converted to CSV-equivalent text in a later check (cells joined by commas, shared strings resolved): 12 corporate-transparency years 4,445 to 1,974 rows each (about 2.2 MB in total), the 2025 public CbC workbook 51,520 rows (5.2 MB) and the VTTC list 1,427 rows (0.24 MB) = 8.0 MB; at about 3.0 bytes per token (numeric rows, names) = about 2.7M tokens. The earlier 5.5M overstated the CbC sheet (49,448 rows of 5 short cells, not 12 MB of CSV).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "charlievo/ato-corporate-tax-analysis",
+      "url": "https://github.com/charlievo/ato-corporate-tax-analysis",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "Analysis of the 2023-24 file; confirms the column layout (Name, ABN, Total income, Taxable income, Tax payable)."
+    },
+    {
+      "name": "data.gov.au CKAN API (official)",
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=corporate-transparency",
+      "license": "CC-BY",
+      "used": "yes",
+      "notes": "Resource list read from package_show so new years are picked up automatically."
+    }
+  ],
+  "prior_art_searched": "GitHub (ato corporate tax transparency analysis repos), data.gov.au dataset pages.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts resource files in API order (2024-25 report first). Full run: 14 XLSX files, about 5 MB, under a minute. New income years appear as new resources on the same datasets; resources.json lists them. The public CbC XLSX holds four sheets (cover, statements, entity list, per-jurisdiction rows)."
+  },
+  "edges": [
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Every transparency row is keyed by ABN; the ABR extract gives entity type, state and status."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "entity name / ACN (inside ABN)",
+      "note": "Company register for the same entities."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "corporate income tax aggregates",
+      "note": "US aggregate corporate returns incl. country-by-country report statistics."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "BEPS Action 13 CbC reporting",
+      "note": "OECD anonymised and aggregated CbC statistics cover the same reporting regime."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "company names, effective tax rate (IncomeTaxExpenseBenefit)",
+      "note": "US-listed parents' reported tax expense vs tax disclosed to the ATO for their Australian subsidiaries."
+    },
+    {
+      "to": "uk-hmrc-internal-manuals",
+      "type": "complements",
+      "via": "transfer pricing, diverted profits guidance",
+      "note": "Parallel rules in the UK."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "reports_on",
+      "via": "listed entity name",
+      "note": "Listed Australian companies' tax paid also appears in annual-report disclosures."
+    },
+    {
+      "to": "australia-datagov-au-ckan-finance",
+      "type": "part_of",
+      "via": "CKAN package id (corporate-transparency, public-country-by-country-reporting)",
+      "note": "The data.gov.au finance catalogue lists these datasets as metadata records; this source holds the files."
+    },
+    {
+      "to": "oecd-tax-beps-publications",
+      "type": "implements",
+      "via": "BEPS Action 13 (country-by-country reporting)",
+      "note": "Public CbC publication and entity tax transparency follow the OECD BEPS framework."
+    },
+    {
+      "to": "australia-federal-register-of-legislation",
+      "type": "implements",
+      "via": "Taxation Administration Act 1953 (publication of entity tax information)",
+      "note": "The ATO publishes these reports under the Taxation Administration Act 1953."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ATO Taxation Statistics (individuals, companies, partnerships, trusts, super)",
+      "url": "https://data.gov.au/data/dataset/taxation-statistics-2022-23",
+      "why": "Aggregate and sample-file tax return statistics by industry and size; CC-BY."
+    },
+    {
+      "name": "ATO R&D tax incentive transparency report",
+      "url": "https://data.gov.au/data/dataset/research-and-development-tax-incentive-transparency-report",
+      "why": "Entity-level R&D claims by ABN and year."
+    },
+    {
+      "name": "ATO Legal Database (rulings, determinations)",
+      "url": "https://www.ato.gov.au/law/",
+      "why": "Australia's tax rulings; JavaScript app, likely a difficulty-4 scrape."
+    },
+    {
+      "name": "EU public country-by-country reports (Directive 2021/2101)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2021/2101/oj",
+      "why": "Large EU groups publish CbC reports on their own sites from 2025."
+    },
+    {
+      "name": "Voluntary Tax Transparency Code reports (company PDFs)",
+      "url": "https://data.gov.au/data/dataset/voluntary-tax-transparency-code",
+      "why": "Links to each signatory's tax report; text-rich."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "uk-land-registry-price-paid",
+  "name": "HM Land Registry Price Paid Data",
+  "vertical": "real-estate",
+  "publisher": "HM Land Registry",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+  "description": "Every residential property sale in England and Wales registered since 1995: price, date, full postcode, property type, new-build flag, tenure, street address and county, with a unique transaction id and record status (add, change, delete). Around 31 million rows. The primary open record of UK house prices and the basis for most UK regional price indices.",
+  "data_types": [
+    "property transactions",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "transaction unique identifier (GUID)",
+    "postcode",
+    "PAON/SAON address",
+    "local authority district"
+  ],
+  "update_frequency": "monthly (monthly update file, full file refreshed monthly)",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on S3",
+    "endpoints": [
+      "http://prod1.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-complete.csv",
+      "http://prod1.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-2024.csv",
+      "https://landregistry.data.gov.uk/app/ppd"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 5.6 GB headerless CSV (plus per-year files) with HTTP Range support; no auth. The https prod host redirects to the S3 website endpoint, which is http only."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (contains HM Land Registry data; Royal Mail address data caveat)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "OGL v3.0 requires the attribution 'Contains HM Land Registry data (c) Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.' The address fields (postcode, PAON, SAON, street, locality, town, district, county) are processed against Ordnance Survey AddressBase / Royal Mail PAF; Royal Mail permits use only for personal or non-commercial use or for displaying residential property price information services, other uses need Royal Mail's permission (address.management@royalmail.com). Source: https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads"
+  },
+  "size": {
+    "records_estimate": 31600000,
+    "bytes_estimate": 5557070694,
+    "tokens_estimate": 2550000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Range total of pp-complete.csv = 5,557,070,694 bytes. Divided by 2.18 bytes per token measured by ./ofd test on 3 MB of pp-2024.csv (17,077 rows, GUID-heavy). Rows estimated at 176 B each.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HM Land Registry Price Paid Data downloads (official)",
+      "url": "https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Official bulk files; fetcher uses the same S3 endpoint the page links to."
+    },
+    {
+      "name": "dalepotter/uk_property_price_data",
+      "url": "https://github.com/dalepotter/uk_property_price_data",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Documents column order of the headerless CSV."
+    },
+    {
+      "name": "vladignatyev/uk-land-registry-price-paid",
+      "url": "https://github.com/vladignatyev/uk-land-registry-price-paid",
+      "license": "unknown",
+      "used": "no",
+      "notes": "Export tool; redundant with the official bulk file."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = megabytes of pp-2024.csv. Full run downloads pp-complete.csv (5.6 GB, resumable via .part and Range) and the monthly update file. Columns are headerless: id, price, date, postcode, type, new, tenure, PAON, SAON, street, locality, town, district, county, ppd_category, record_status."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company name / address",
+      "note": "Corporate buyers and sellers; see also the overseas companies ownership dataset."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "note": "Ownership of companies that hold property."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "note": "US counterpart for mortgage and property transactions."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "note": "French transaction register."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "complements",
+      "note": "New York transaction register."
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "influences",
+      "note": "Price Paid transactions underpin the UK HPI that BIS reports."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "ONS UK House Price Index is computed from Land Registry data."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "note": "Gilt yields feed mortgage rates and sale prices."
+    },
+    {
+      "to": "uk-house-price-index",
+      "type": "influences",
+      "via": null,
+      "note": "UK HPI is computed from these transaction records."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "joins_on",
+      "via": "postcode",
+      "note": "Maps postcodes to ONS geographies."
+    },
+    {
+      "to": "nsw-property-sales-information",
+      "type": "complements",
+      "via": null,
+      "note": "Australian (New South Wales) transaction register."
+    },
+    {
+      "to": "uk-epc-register",
+      "type": "joins_on",
+      "via": "address / UPRN",
+      "note": "Floor area and energy rating of each property sold."
+    },
+    {
+      "to": "uk-hmlr-ccod-ocod-title-ownership",
+      "type": "joins_on",
+      "via": "title / address",
+      "note": "Company and overseas owners of the properties sold."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK House Price Index (HM Land Registry)",
+      "url": "https://www.gov.uk/government/collections/uk-house-price-index-reports",
+      "why": "Official monthly index built from this data; downloadable CSV with regional series."
+    },
+    {
+      "name": "HM Land Registry Overseas Companies Ownership data",
+      "url": "https://use-land-property-data.service.gov.uk/datasets/ocod",
+      "why": "Property owned by overseas companies; needs free registration."
+    },
+    {
+      "name": "HM Land Registry UK Companies that own property (CCOD)",
+      "url": "https://use-land-property-data.service.gov.uk/datasets/ccod",
+      "why": "Titles owned by UK companies; registration and licence required."
+    },
+    {
+      "name": "INSPIRE Index Polygons",
+      "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+      "why": "Freehold land parcel polygons for England and Wales."
+    },
+    {
+      "name": "EPC register (domestic energy performance certificates)",
+      "url": "https://epc.opendatacommunities.org/",
+      "why": "Per-dwelling floor area and energy rating, join on address/postcode; needs free registration."
+    }
+  ]
+}

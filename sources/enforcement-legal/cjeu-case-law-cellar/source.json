@@ -1,0 +1,180 @@
+{
+  "id": "cjeu-case-law-cellar",
+  "name": "CJEU case law (judgments, AG opinions, orders) via Cellar",
+  "vertical": "enforcement-legal",
+  "publisher": "Publications Office / Court of Justice of the EU",
+  "jurisdiction": "EU",
+  "homepage": "https://eur-lex.europa.eu/",
+  "description": "Full text of Court of Justice of the EU case law from the Cellar repository: Court of Justice and General Court judgments, Advocate General opinions, orders and Civil Service Tribunal judgments, one document per CELEX number (sector 6, e.g. 62021CJ0001). These decisions interpret MiFID, CRR, the competition rules, state aid, sanctions and consumer-finance directives, so they are the judicial layer on top of EU legislation.",
+  "data_types": [
+    "court judgments",
+    "advocate general opinions",
+    "court orders",
+    "legal text"
+  ],
+  "formats": [
+    "xhtml",
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "CELEX number",
+    "ECLI",
+    "case number",
+    "ELI"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1954",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Throttled by the shared helper (0.2 s per request). SPARQL row cap 10,000 and query time limit; monthly windows stay far below.",
+    "endpoints": [
+      "https://publications.europa.eu/webapi/rdf/sparql",
+      "http://publications.europa.eu/resource/celex/{CELEX} (Accept: application/xhtml+xml | text/html | application/pdf; Accept-Language: eng)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official repository, SPARQL for listing and content negotiation for text. About 43,000 documents, one request each (2 or 3 when the xhtml expression is missing); roughly a third have no English text, mostly pre-1990 and some orders. Multi-day crawl at the polite rate."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)",
+    "url": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+    "redistribution": "yes",
+    "notes": "Same reuse terms as EUR-Lex; only the version published on curia.europa.eu / EUR-Lex is authentic."
+  },
+  "size": {
+    "records_estimate": 26000,
+    "bytes_estimate": 2300000000,
+    "tokens_estimate": 64000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). SPARQL counts of CELEX sector 6 (CJ, CC, TJ, CO, TO, FJ) re-run per year: 43,368 documents. 80 random documents fetched (xhtml/html, English): 15 (19%) have no English text, mean visible text of the 65 others 34.8K characters, so ~35.1k documents x 34.8K / 4.2 = ~290M tokens for the whole set. CJEU docket is general EU law (also staff cases, customs, agriculture, immigration, intellectual property), so only the economic share counts: vocabulary density (tax/VAT, bank/credit institution, securities, insurance, insolvency, competition Art 101/102, state aid, monetary, capital movements, merger control, anti-dumping >= 12 per 10k chars) = 25% of characters, 20% at >= 16; 22% taken. tokens_estimate = 22% x 290M = ~64M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EUR-Lex / Cellar official documentation",
+      "url": "https://op.europa.eu/en/web/cellar/home",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Endpoint, content negotiation and CDM ontology properties, same approach as the eur-lex node."
+    },
+    {
+      "name": "coastalcph/eu-court-cases and LexGLUE ECtHR/ECJ datasets",
+      "url": "https://huggingface.co/datasets/coastalcph/eu_court_cases",
+      "license": "CC BY 4.0",
+      "used": "no",
+      "notes": "Static research snapshot; the fetcher builds the full and current corpus from Cellar."
+    },
+    {
+      "name": "michalovadek/eurlex (R)",
+      "url": "https://github.com/michalovadek/eurlex",
+      "license": "GPL-3 (do not copy code)",
+      "used": "consulted",
+      "notes": "Confirms Cellar SPARQL properties for case law."
+    }
+  ],
+  "prior_art_searched": "GitHub searches eurlex, cellar sparql, curia scraper; Hugging Face datasets for CJEU; Publications Office Cellar docs.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit counts documents with English text. Full run walks every month from the current one back to 1954, saves one file per CELEX under {year}/ and skips existing files. Expect about 2 GB and a multi-day crawl at one request per 0.2 s. Parse HTML/XHTML to text later; pre-1990 documents may be PDF only. Metadata (ECLI, parties, subject matter) is available via further SPARQL properties not fetched here."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "CELEX number",
+      "note": "Each judgment cites and interprets the EU acts held in EUR-Lex; references are CELEX numbers inside the text."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "via": "CELEX number",
+      "note": "Court rulings sit downstream of the proposals and impact assessments that created the rules."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "complements",
+      "via": "CELEX number",
+      "note": "Both are Cellar sector documents that cite the same financial legislation."
+    },
+    {
+      "to": "ec-competition-cases",
+      "type": "reports_on",
+      "via": "case number / CELEX",
+      "note": "Court appeals review Commission antitrust, merger and state-aid decisions."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "reports_on",
+      "via": "entity name",
+      "note": "General Court annulment actions concern EU sanctions listings."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "reports_on",
+      "via": "CELEX number / procedure reference",
+      "note": "Rulings on acts that came out of the legislative procedures."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Same subject (case law) for the US."
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "UK courts, post-Brexit divergence from CJEU case law."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "National courts applying CJEU preliminary rulings."
+    },
+    {
+      "to": "germany-open-legal-data-cases",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "National courts applying CJEU preliminary rulings (German case law)."
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "reports_on",
+      "via": "CELEX of MiFID/MAR/UCITS acts cited",
+      "note": "Court rulings on national sanctions imposed under the EU financial directives."
+    },
+    {
+      "to": "eba-single-rulebook-qa",
+      "type": "complements",
+      "via": "CELEX of CRR/CRD acts cited",
+      "note": "Court interpretation of the same banking rules that EBA Q&A explains."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CURIA case-law search with ECLI metadata and subject matter",
+      "url": "https://curia.europa.eu/juris/recherche.jsf",
+      "why": "Curated headnotes, parties and keywords beyond Cellar text."
+    },
+    {
+      "name": "EU case-law via EUR-Lex SPARQL: citations (cites/interpretes) graph",
+      "url": "https://op.europa.eu/en/web/cellar/cellar-data/metadata/ontology",
+      "why": "Explicit judgment-to-legislation citation edges for the graph."
+    }
+  ]
+}

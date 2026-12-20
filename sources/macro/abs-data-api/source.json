@@ -1,0 +1,166 @@
+{
+  "id": "abs-data-api",
+  "name": "Australian Bureau of Statistics Data API (SDMX 2.1, ~1,230 dataflows)",
+  "vertical": "macro",
+  "publisher": "Australian Bureau of Statistics",
+  "jurisdiction": "AU",
+  "homepage": "https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide",
+  "description": "The ABS Data API serves about 1,230 dataflows as SDMX: monthly and quarterly CPI, national accounts (ANA), labour force, wage price index, retail and trade, building approvals, lending indicators, balance of payments, estimated resident population, plus detailed Census 2011/2016/2021 tables by LGA and SA1-SA4. One record is one observation keyed by coded dimensions. It is the main open source for Australian economic and population statistics.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "labour",
+    "census tables",
+    "regional statistics"
+  ],
+  "formats": [
+    "csv",
+    "sdmx-xml",
+    "json"
+  ],
+  "identifiers": [
+    "ABS dataflow id",
+    "ASGS region codes (SA1-SA4, LGA, GCCSA)",
+    "ANZSIC codes",
+    "SDMX series key"
+  ],
+  "update_frequency": "monthly to quinquennial per dataflow",
+  "coverage": {
+    "start": "1948 (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; no hard limit stated in the user guide pages read; one HTTP/2 stream error occurred in 16 test downloads (retry succeeded). The shared client retries.",
+    "endpoints": [
+      "https://data.api.abs.gov.au/rest/dataflow/all?detail=allcompletestubs",
+      "https://data.api.abs.gov.au/rest/data/{flow}/all?format=csv",
+      "https://data.api.abs.gov.au/rest/data/{flow}/{key}?startPeriod=&lastNObservations="
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless; one request per dataflow. Difficulty 2 because large Census flows (up to ~80 MB gz or hundreds of MB raw) can time out, so requests may need splitting by region or period; *_REMOTE aliases must be skipped."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "redistribution": "yes",
+    "notes": "ABS publishes under CC BY 4.0 with attribution to the Commonwealth of Australia (ABS)."
+  },
+  "size": {
+    "records_estimate": 300000000,
+    "bytes_estimate": 24000000000,
+    "tokens_estimate": 10400000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Random sample of 16 of 1,226 non-REMOTE dataflows, full CSV download measured uncompressed: mean 19.6 MB (range 0.04 to 80.7 MB, Census flows dominate) x 1,226 = about 24 GB. Divided by 2.3 bytes/token (codes, short numbers; ./ofd test sample measured 2.1 on lastNObservations=1 rows). Heavy-tailed, +/-50%.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ABS Data API user guide (official)",
+      "url": "https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "SDMX endpoints and csv formats."
+    },
+    {
+      "name": "readabs (R)",
+      "url": "https://github.com/MattCowgill/readabs",
+      "license": "GitHub shows NOASSERTION",
+      "used": "consulted",
+      "notes": "R package for ABS time series (older catalogue-number route)."
+    },
+    {
+      "name": "sdmx1",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "SDMX client that can address the ABS service."
+    }
+  ],
+  "prior_art_searched": "ABS user guide and GitHub (MattCowgill/readabs, khaeru/sdmx)",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts dataflows (CPI, ANA_AGG, LF, WPI first); sample uses lastNObservations=1. Full run: ~1,226 gzip CSV files, about 24 GB uncompressed, resumable; failures go to data/_failed.txt."
+  },
+  "edges": [
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "note": "Company counts and register data vs ABS business statistics.",
+      "via": "ANZSIC"
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "complements",
+      "note": "Listed-company news vs macro context."
+    },
+    {
+      "to": "apra-adi-statistics",
+      "type": "complements",
+      "note": "Bank statistics vs ABS lending indicators.",
+      "via": "AU"
+    },
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "complements",
+      "note": "Business register for business-count joins.",
+      "via": "ABN, ANZSIC"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD harmonised Australian rows.",
+      "via": "AU"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF series for Australia.",
+      "via": "AU"
+    },
+    {
+      "to": "australia-austender",
+      "type": "complements",
+      "note": "Government procurement vs sector spending."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Reserve Bank of Australia statistical tables",
+      "url": "https://www.rba.gov.au/statistics/tables/",
+      "why": "Interest rates, exchange rates, money and credit; CSV per table. DBnomics has an RBA provider."
+    },
+    {
+      "name": "ABS time series directory (legacy catalogue numbers)",
+      "url": "https://www.abs.gov.au/statistics/understanding-statistics/statistical-terms-and-concepts/time-series",
+      "why": "Excel time series pre-dating the API."
+    },
+    {
+      "name": "ABS Census DataPacks",
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks",
+      "why": "Bulk Census 2021 CSV packs."
+    },
+    {
+      "name": "data.gov.au dataset catalogue (CKAN API)",
+      "url": "https://data.gov.au/api/3/action/package_search",
+      "why": "Australian government open data hub, incl. ASIC and APRA datasets."
+    },
+    {
+      "name": "Treasury of Australia Budget papers and MYEFO",
+      "url": "https://budget.gov.au",
+      "why": "Fiscal text and tables."
+    }
+  ]
+}

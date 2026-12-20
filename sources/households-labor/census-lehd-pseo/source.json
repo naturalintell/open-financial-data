@@ -1,0 +1,146 @@
+{
+  "id": "census-lehd-pseo",
+  "name": "Census LEHD Post-Secondary Employment Outcomes (PSEO)",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau, LEHD programme",
+  "jurisdiction": "US",
+  "homepage": "https://lehd.ces.census.gov/data/#pseo",
+  "description": "Earnings percentiles (p25/p50/p75 at 1, 5 and 10 years after graduation) and industry and state of employment for graduates, by institution, degree level and CIP field of study, built by linking university transcripts to UI wage records for partner states and systems. One row is an institution x degree x field x cohort x geography/industry cell. It is the open data behind returns-to-education and student-debt affordability analysis.",
+  "data_types": [
+    "graduate earnings",
+    "industry of employment",
+    "migration of graduates",
+    "education to labour outcomes"
+  ],
+  "formats": [
+    "csv.gz",
+    "csv",
+    "txt"
+  ],
+  "identifiers": [
+    "IPEDS institution id",
+    "CIP code",
+    "degree level",
+    "state FIPS",
+    "NAICS sector",
+    "graduation cohort"
+  ],
+  "update_frequency": "annual (releases R{year}Q{n})",
+  "coverage": {
+    "start": "2001",
+    "end": "2021 graduating cohorts, release R2026Q2"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on lehd.ces.census.gov",
+    "endpoints": [
+      "https://lehd.ces.census.gov/data/pseo/latest_release/all/{pseoe_all,pseof_all}.csv.gz",
+      "https://lehd.ces.census.gov/data/pseo/latest_release/all/pseo_all_institutions.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five static files in latest_release/all, no key. Per-state folders are subsets of all."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 21000000,
+    "bytes_estimate": 3450000000,
+    "tokens_estimate": 1740000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "gzip ISIZE trailer read via Range: pseof_all.csv.gz = 3,384,449,371 bytes and pseoe_all.csv.gz = 68,414,370 bytes uncompressed (3.45 GB). Tokens measured separately at a later check: pseoe 2.21 bytes/token (./ofd test, 3,000 rows), pseof 1.98 bytes/token (tokens.estimate_text over the first 3.9 MB of the gz, Range read). 68.4 MB / 2.21 + 3,384 MB / 1.98 = 1.74 B tokens. Many cells are status codes or blanks, but they are counted as the tokenizer sees them.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census LEHD PSEO page and schema (official)",
+      "url": "https://lehd.ces.census.gov/data/#pseo",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names from the live listing."
+    },
+    {
+      "name": "PSEO Explorer",
+      "url": "https://lehd.ces.census.gov/applications/pseo/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Interactive viewer."
+    }
+  ],
+  "prior_art_searched": "Census LEHD docs and GitHub (pseo). Official bulk files are enough.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of pseoe_all.csv.gz from a 400 KB Range read of the gzip head, plus institutions and version files. Full run: the five files in latest_release/all (about 200 MB gzip)."
+  },
+  "edges": [
+    {
+      "to": "census-lehd-j2j",
+      "type": "complements",
+      "via": "state FIPS, NAICS",
+      "note": "PSEO follows graduates into jobs; J2J follows later job changes."
+    },
+    {
+      "to": "census-lehd-qwi",
+      "type": "complements",
+      "via": "state FIPS, NAICS",
+      "note": "Same UI wage-record infrastructure."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Where graduates work vs where workers live."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "degree field, earnings",
+      "note": "Self-reported education and earnings."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "NAICS",
+      "note": "Occupation and industry wage context."
+    },
+    {
+      "to": "fed-shed-household-survey",
+      "type": "complements",
+      "via": "education debt",
+      "note": "Student debt burden versus earnings outcomes."
+    },
+    {
+      "to": "college-scorecard",
+      "type": "complements",
+      "via": "institution (IPEDS UNITID/OPEID)",
+      "note": "Graduate earnings by programme against Scorecard debt and repayment by institution."
+    },
+    {
+      "to": "fsa-student-aid-data",
+      "type": "complements",
+      "via": "institution (OPEID)",
+      "note": "Federal student loan portfolio against graduate earnings outcomes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "College Scorecard",
+      "url": "https://collegescorecard.ed.gov/data/",
+      "why": "Institution-level earnings, debt and repayment; Dept of Education open data."
+    }
+  ]
+}

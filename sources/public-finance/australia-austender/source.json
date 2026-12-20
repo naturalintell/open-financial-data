@@ -1,0 +1,156 @@
+{
+  "id": "australia-austender",
+  "name": "AusTender contract notices (OCDS)",
+  "vertical": "public-finance",
+  "publisher": "Australian Government Department of Finance (AusTender)",
+  "jurisdiction": "AU",
+  "homepage": "https://www.tenders.gov.au/",
+  "description": "Every Australian Government contract notice above AUD 10,000 (AUD 400,000 for some construction) as an OCDS release: procuring agency, supplier with ABN, contract value and amendments, UNSPSC category, procurement method and exemptions, start and end dates, and description. The record of what the federal government buys and from whom, keyed by ABN to the business register.",
+  "data_types": [
+    "contract awards",
+    "structured"
+  ],
+  "formats": [
+    "json (OCDS)"
+  ],
+  "identifiers": [
+    "Contract notice ID (CN)",
+    "ABN (supplier)",
+    "Agency",
+    "UNSPSC",
+    "OCID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2007",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher spaces requests at 0.2 s.",
+    "endpoints": [
+      "https://api.tenders.gov.au/ocds/findByDates/contractPublished/{start}T00:00:00Z/{end}T00:00:00Z",
+      "https://api.tenders.gov.au/ocds/findById/{cn}",
+      "https://api.tenders.gov.au/ocds/findByAgency/{agency}/{start}/{end}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless cursor-paginated JSON API, 100 releases per page, windowed by dates. About 650,000 notices means about 6,500 page calls."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 3.0 Australia",
+    "url": "https://www.tenders.gov.au/Help/Open-Data",
+    "redistribution": "conditional",
+    "notes": "Every API response carries license https://creativecommons.org/licenses/by/3.0/au/ (verified). Attribute the Department of Finance / AusTender; Approach-to-Market documents and the Coat of Arms are excluded by the AusTender terms (not fetched here). Releases include supplier contact persons' emails and phone numbers."
+  },
+  "size": {
+    "records_estimate": 650000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 440000000,
+    "kind": "mixed",
+    "method": "Sample days: 260 (Nov 2026), 214 (2023), 36 (2018), 47 (2012), 14 (2008) releases per day at about 1.9 KB each; approximately 650k notices since 2007 x 1.85 KB = 1.2 GB / 2.74 bytes per token measured by ./ofd test on 150 releases. Point sampling, so low confidence.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "open-contracting-data-registry"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "austender/austender-ocds-api",
+      "url": "https://github.com/austender/austender-ocds-api",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Official API documentation repository (findByDates, findById, findByAgency)."
+    },
+    {
+      "name": "AusTender OCDS API (official)",
+      "url": "https://api.tenders.gov.au/",
+      "license": "CC BY 3.0 AU",
+      "used": "yes",
+      "notes": "Endpoints and cursor paging."
+    },
+    {
+      "name": "open-contracting/kingfisher-collect (Australia spiders)",
+      "url": "https://github.com/open-contracting/kingfisher-collect",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Collector patterns for the same API."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 150,
+    "full_fetch_notes": "limit counts releases (newest week). Full run walks weekly windows from 2007-07-01 to today, one JSONL per week, resumable; roughly 6,500 requests. Sparse pre-2012 data."
+  },
+  "edges": [
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "ABN / ACN",
+      "note": "Suppliers resolve to ASIC and ABR entities."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "complements",
+      "via": "supplier name",
+      "note": "Listed suppliers' contract-win announcements."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "US counterpart."
+    },
+    {
+      "to": "canada-proactive-disclosure-contracts-grants",
+      "type": "complements",
+      "note": "Canadian counterpart."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "note": "OCDS standard publishers."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Entity resolution."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Australian Government grants (GrantConnect) published awards",
+      "url": "https://www.grants.gov.au/Go/List",
+      "why": "Grant awards and opportunities; export and web only."
+    },
+    {
+      "name": "Australian Government Budget papers and PBS",
+      "url": "https://budget.gov.au/",
+      "why": "Budget papers, portfolio budget statements; PDFs with large text volume."
+    },
+    {
+      "name": "ABN Lookup bulk extract (ABR public data)",
+      "url": "https://data.gov.au/data/dataset/abn-bulk-extract",
+      "why": "Weekly XML of all ABNs; the join key for AusTender suppliers."
+    },
+    {
+      "name": "ANAO audit reports",
+      "url": "https://www.anao.gov.au/pubs",
+      "why": "Auditor-General performance audits of government spending; PDFs."
+    },
+    {
+      "name": "State procurement: NSW eTendering and Victoria Buying for Victoria",
+      "url": "https://buy.nsw.gov.au/",
+      "why": "Subnational contract disclosure."
+    }
+  ]
+}

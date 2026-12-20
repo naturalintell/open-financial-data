@@ -1,0 +1,165 @@
+{
+  "id": "eu-ted-notice-prose",
+  "name": "EU TED procurement notice text: contract descriptions, award criteria and conditions (extracted from daily packages)",
+  "vertical": "public-finance",
+  "publisher": "Publications Office of the European Union (TED)",
+  "jurisdiction": "EU",
+  "homepage": "https://ted.europa.eu/en/simap/xml-bulk-download",
+  "description": "The free-text fields of every EU public procurement notice since 2011: title, short description of the contract, lots, award criteria, conditions for participation, justification of negotiated procedures and award statements, in all 24 official languages. Records are per notice, joinable to the structured TED notice by notice number.",
+  "data_types": [
+    "procurement narrative",
+    "contract descriptions",
+    "multilingual text"
+  ],
+  "formats": [
+    "tar.gz",
+    "xml",
+    "jsonl"
+  ],
+  "identifiers": [
+    "TED notice number",
+    "CPV code",
+    "Buyer name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2011",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static daily packages; keep to a request every second or so.",
+    "endpoints": [
+      "https://ted.europa.eu/packages/daily/{yyyy}{nnnnn}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Same keyless daily packages as eu-ted-procurement; the extraction is a stdlib XML pass already in fetch.py."
+  },
+  "license": {
+    "name": "EU reuse policy (Commission Decision 2011/833/EU): free reuse, commercial or not, with attribution",
+    "url": "https://ted.europa.eu/en/legal-notice",
+    "redistribution": "conditional",
+    "notes": "Copyright notice on the legal-notice page: unless otherwise noted, procurement notices published in the Supplement to the Official Journal can be freely reused for commercial or non-commercial purposes; the site's editorial content is CC BY 4.0 and its metadata CC0. Attribution to the European Union. Rights may need clearing for content depicting identifiable private individuals or third-party works; notices carry buyer and tenderer contact details, and the extractor drops address and contact tags and keeps only long prose leaves."
+  },
+  "size": {
+    "records_estimate": 7150000,
+    "bytes_estimate": 30000000000,
+    "tokens_estimate": 700000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "eu-ted-procurement"
+    ],
+    "method": "Count: Search API totalNoticeCount since 2010 is 7,148,394 (from eu-ted-procurement). Mean prose measured by re-running the fetch.py filter over whole daily packages (leaf of at least 8 words and 50 chars, address and language-list tags dropped, repeated strings dropped): 2012 7.5k chars per notice (1,298 notices), 2016 3.0k (1,917), 2020 3.9k (4,803), 2023 2.6k (150), 2025 5.9k (3,677); mean of the means 4.2k chars = about 1.1k tokens at 3.8 chars per token (multilingual) = 7.9B raw (30G chars). Business share: procurement text is mostly construction, supplies and services. Measured on the 2016 and 2020 packages by main CPV code, divisions 65 (utilities), 66 (financial and insurance), 70 (real estate), 75 (administration, social security) and 79 (business services: legal, accounting, consulting) carry 11.3 and 6.2 percent of the prose characters (66 alone 2.7 and 1.3 percent): use 0.09, so 7.9B x 0.09 = 0.7B. unique_fraction 0.7: in TED-XML (2011-2023) 2 to 21 percent of notices carry 24 language versions of the form (checked on 2012, 2016, 2020 packages), which hold 60, 32 and 19 percent of the prose characters respectively and none in the 2025 eForms, weighted about 0.8 retained; award notices also copy the contract notice, hence 0.7. Low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PleIAs/TEDEUTenders (Hugging Face)",
+      "url": "https://huggingface.co/datasets/PleIAs/TEDEUTenders",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "224,049 notices 2015-2024 as parquet text (about 2.3 GB in memory), built from the same TED XML: a ready-made 3 percent subset and proof of the route. Not mirrored here because the full packages give all 7M notices."
+    },
+    {
+      "name": "fd-TED parallel corpus (Ahmia, Bechet, Marteau)",
+      "url": "https://aclweb.org/anthology/L18-1583.pdf",
+      "license": "see paper",
+      "used": "consulted",
+      "notes": "4M sentences in 23 languages from TED notices; shows the translation duplication to expect."
+    },
+    {
+      "name": "EU procurement outcome prediction from descriptions (Cambridge NLE, 2023)",
+      "url": "https://doi.org/10.1017/S135132492300030X",
+      "license": "see paper",
+      "used": "consulted",
+      "notes": "Releases code extracting description text from TED."
+    }
+  ],
+  "prior_art_searched": "Hugging Face datasets, ACL Anthology, TED developer docs",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = notices (the first ones of each package, which are the bulkiest, so the sample over-represents the multi-language notices), split over packages 2015-100, 2020-100 and the newest year's issue 100. About 4,000 packages (2011-today, issue numbers contiguous from 1, 250 to 255 a year; none above 21 MB, so max_bytes 80 MB is safe); jsonl output about 30 GB. Resumable per package. Requests are throttled by the http helper."
+  },
+  "edges": [
+    {
+      "to": "eu-ted-procurement",
+      "type": "derived_from",
+      "via": "TED notice number",
+      "note": "Prose slice of the same packages; the parent carries structured fields (mixed)."
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "note": "UK notices that left TED after 2020.",
+      "via": "buyer name / CPV code"
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "via": "OCDS ocid",
+      "note": "Other national procurement publishers."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "Directive 2014/24/EU (CELEX 32014L0024)",
+      "note": "Directives governing the notices."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "supplier name (no shared id)",
+      "note": "Winning suppliers."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI where given",
+      "note": "Buyer and supplier entity resolution."
+    },
+    {
+      "to": "ocds-registry-tender-prose",
+      "type": "complements",
+      "via": "OCDS ocid",
+      "note": "National publishers' tender prose; OpenTender and Diavgis TED copies are excluded there."
+    },
+    {
+      "to": "france-boamp-procurement",
+      "type": "complements",
+      "via": "buyer SIREN / CPV code",
+      "note": "French notices that are also forwarded to TED."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TED notices in national language only",
+      "url": "https://ted.europa.eu/en/simap/xml-bulk-download",
+      "why": "Keep the original language per notice to cut translation duplicates."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Keep the prose leaves of TED-XML and eForms notices from the daily packages.",
+    "inputs": [
+      "daily TED tar.gz packages (about 250 a year, 7 to 16 MB each)"
+    ],
+    "steps": [
+      "./ofd fetch eu-ted-notice-prose (full run): downloads each package, writes <year>/<package>.jsonl",
+      "optional: for dedup keep one language per notice (TED-XML repeats title and descriptions in each language) and drop notices whose text is identical to the previous notice of the same buyer"
+    ],
+    "tools": [
+      "python3 stdlib tarfile and xml.etree"
+    ],
+    "compute": "About 40 GB download (4,000 packages of 6 to 20 MB), 2 to 4 CPU-hours."
+  }
+}

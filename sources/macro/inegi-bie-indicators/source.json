@@ -1,0 +1,149 @@
+{
+  "id": "inegi-bie-indicators",
+  "name": "INEGI Indicators Bank (BIE / BISE) API",
+  "vertical": "macro",
+  "publisher": "Instituto Nacional de Estadistica y Geografia (INEGI), Mexico",
+  "jurisdiction": "MX",
+  "homepage": "https://www.inegi.org.mx/servicios/api_indicadores.html",
+  "description": "Mexico's national statistics indicator banks: INPC inflation, quarterly GDP, IGAE activity index, ENOE labour indicators, industrial production, trade, monetary and financial series, state-level indicators. One record is a dated value of an indicator, nationally or by state.",
+  "data_types": [
+    "time series",
+    "national accounts",
+    "prices",
+    "labour"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "INEGI indicator id",
+    "state code (INEGI)",
+    "SCIAN"
+  ],
+  "update_frequency": "monthly to annual per indicator",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "not published",
+    "endpoints": [
+      "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/{id}/es/00/false/BIE/2.0/{token}?type=json",
+      "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/CL_INDICATOR/0/es/BIE/2.0/{token}?type=json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free token (e-mail only); one request per indicator."
+  },
+  "license": {
+    "name": "INEGI terms of free use",
+    "url": "https://www.inegi.org.mx/inegi/terminos.html",
+    "redistribution": "conditional",
+    "notes": "Free use with citation of INEGI as source."
+  },
+  "size": {
+    "records_estimate": 30000000,
+    "bytes_estimate": 4000000000,
+    "tokens_estimate": 1333333333,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed: ~100,000 indicators x ~40 KB of JSON history; not measured (token required, endpoint reached with a dummy token only).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "INEGI_API_TOKEN"
+    ],
+    "steps": [
+      "Open https://www.inegi.org.mx/app/desarrolladores/generaToken/Usuarios/token_Verify (the same token works for the indicators and DENUE APIs).",
+      "Enter your e-mail address in the form and submit; the token is shown on the page (and mailed).",
+      "Add to the .env file in the repo root: INEGI_API_TOKEN=<token>",
+      "Verify: ./ofd test inegi-bie-indicators (expect status passed)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "inegiR",
+      "url": "https://github.com/diegovalle/inegiR",
+      "license": "not stated on GitHub",
+      "used": "consulted",
+      "notes": "R client for the same indicators API; licence not verified."
+    },
+    {
+      "name": "INEGI indicators API",
+      "url": "https://www.inegi.org.mx/servicios/api_indicadores.html",
+      "license": "INEGI terms of free use",
+      "used": "yes",
+      "notes": "Official documentation."
+    }
+  ],
+  "prior_art_searched": "GitHub (inegiR, inegi api), INEGI docs.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of indicators (default 8) from a priority list. FULL RUN: CL_INDICATOR catalogue for the BIE and BISE banks, then one request per indicator against the bank it was listed in (nation-wide, full history); resumable by file. Untested without a token; indicator ids in the priority list are unverified."
+  },
+  "edges": [
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "derived_from",
+      "via": "ENOE survey",
+      "note": "Labour indicators aggregate the ENOE microdata."
+    },
+    {
+      "to": "mexico-inegi-enigh",
+      "type": "derived_from",
+      "via": "ENIGH survey",
+      "note": "Household income and expenditure indicators."
+    },
+    {
+      "to": "mexico-banxico-sie",
+      "type": "complements",
+      "via": "period",
+      "note": "Banxico monetary series versus INEGI activity and prices."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "period",
+      "note": "IMF Mexico series."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "country, indicator, period",
+      "note": "OECD harmonised counterparts."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country, period",
+      "note": "BIS credit, property price and exchange-rate statistics."
+    },
+    {
+      "to": "ibge-sidra",
+      "type": "complements",
+      "via": "period",
+      "note": "Latin American national statistics office (Brazil)"
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "period",
+      "note": "Peer macro series"
+    }
+  ],
+  "leads": [
+    {
+      "name": "INEGI DENUE business directory API",
+      "url": "https://www.inegi.org.mx/servicios/api_denue.html",
+      "why": "Establishment-level business register."
+    }
+  ]
+}

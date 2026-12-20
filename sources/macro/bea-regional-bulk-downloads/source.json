@@ -1,0 +1,154 @@
+{
+  "id": "bea-regional-bulk-downloads",
+  "name": "BEA Regional Economic Accounts: bulk CSV downloads (GDP, personal income, employment by state, county, metro)",
+  "vertical": "macro",
+  "publisher": "US Bureau of Economic Analysis",
+  "jurisdiction": "US",
+  "homepage": "https://apps.bea.gov/regional/downloadzip.htm",
+  "description": "Zipped CSV tables of the Regional Economic Accounts: GDP by state, county and metro, personal income and its components, employment by industry, regional price parities, consumer spending by state, and arts and outdoor-recreation satellite accounts, from 1929 (income) and 1997 (GDP). One record is a geography x line code x year value. This is the keyless bulk route to the same data as the BEA Regional API.",
+  "data_types": [
+    "time series",
+    "regional accounts",
+    "national accounts"
+  ],
+  "formats": [
+    "csv",
+    "xml"
+  ],
+  "identifiers": [
+    "GeoFIPS",
+    "LineCode",
+    "TableName",
+    "NAICS/SIC industry code",
+    "CBSA code"
+  ],
+  "update_frequency": "quarterly and annual",
+  "coverage": {
+    "start": "1929",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://apps.bea.gov/regionalcore/data/regional/DownloadZip?csvType={1-4}",
+      "https://apps.bea.gov/regional/zip/{Zip}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "31 static zips from a keyless host, about 380 MB compressed in total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bea.gov/about/policies-and-information",
+    "redistribution": "yes",
+    "notes": "BEA data are federal government works; BEA requests citation."
+  },
+  "size": {
+    "records_estimate": 14000000,
+    "bytes_estimate": 665000000,
+    "tokens_estimate": 229000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "bea-api"
+    ],
+    "method": "Re-check: read the zip directories of all 31 zips by Range request: 380 MB compressed, 1,397 MB uncompressed, of which the ALL_AREAS csv files total 665 MB (the rest are per-state copies). 665 MB / 2.9 bytes per token (tokens.BYTES_PER_TOKEN csv) = about 229M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BEA Regional bulk download page",
+      "url": "https://apps.bea.gov/regional/downloadzip.htm",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Page is filled from the JSON list at /regionalcore/data/regional/DownloadZip?csvType=N; fetcher reads that list."
+    },
+    {
+      "name": "beaapi (R/PyPI beaapi)",
+      "url": "https://github.com/us-bea/beaapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official BEA API client; needs key, so bulk zips used here instead."
+    }
+  ],
+  "prior_art_searched": "BEA developer pages, GitHub us-bea, PyPI",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of tables. Full run: about 31 zips, 380 MB compressed, resumable. The catalogue list omits CAEMP25N/S, CAINC35, CAINC45, so the fetcher adds them. Each zip duplicates ALL_AREAS rows in per-state files; keep only the ALL_AREAS csv when parsing."
+  },
+  "edges": [
+    {
+      "to": "bea-api",
+      "type": "part_of",
+      "via": "TableName",
+      "note": "Same Regional tables are served by the BEA API (GETDATA Regional)."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "national totals",
+      "note": "Regional GDP and income sum to NIPA national aggregates."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "via": "state and county",
+      "note": "Census indicators give timely monthly activity; BEA gives annual state accounts."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "joins_on",
+      "via": "FIPS, NAICS",
+      "note": "County employment and wages by industry from BLS QCEW feed BEA county estimates."
+    },
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series id",
+      "note": "FRED republishes state GDP and personal income series."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "derived_from",
+      "via": "county income",
+      "note": "BEA county personal income uses IRS data."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "county, industry",
+      "note": "Business dynamics by county and sector."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BEA GDP by Industry and Input-Output (apps.bea.gov/industry)",
+      "url": "https://apps.bea.gov/industry/",
+      "why": "Annual and quarterly industry accounts and input-output use tables; a candidate for its own node."
+    },
+    {
+      "name": "BEA International Transactions and IIP (apps.bea.gov/international)",
+      "url": "https://apps.bea.gov/international/",
+      "why": "Balance of payments, FDI and international investment position."
+    },
+    {
+      "name": "BEA Fixed Assets and Capital Stock",
+      "url": "https://apps.bea.gov/national/FA2004/",
+      "why": "Detailed fixed assets by industry; links to Z.1."
+    },
+    {
+      "name": "BEA news releases and Survey of Current Business archive",
+      "url": "https://apps.bea.gov/scb/",
+      "why": "Text commentary on each release."
+    }
+  ]
+}

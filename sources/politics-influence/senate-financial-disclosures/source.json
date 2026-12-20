@@ -1,0 +1,136 @@
+{
+  "id": "senate-financial-disclosures",
+  "name": "US Senate financial disclosures and periodic transaction reports (eFD), via public mirrors",
+  "vertical": "politics-influence",
+  "publisher": "Secretary of the Senate, Office of Public Records",
+  "jurisdiction": "US",
+  "homepage": "https://efdsearch.senate.gov/search/home/",
+  "description": "Annual financial disclosure reports and STOCK Act periodic transaction reports of US senators, candidates and Senate staff, searchable as electronic forms with asset, income and transaction tables. It records which securities senators and their families trade.",
+  "data_types": [
+    "financial disclosures",
+    "stock trades"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "report uuid",
+    "filer name",
+    "state"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Primary efdsearch.senate.gov: terms click-through, session cookie and CSRF token, Akamai 403 to plain clients, so it is not scraped. Mirrors are static files on raw.githubusercontent.com with no stated limit.",
+    "endpoints": [
+      "https://raw.githubusercontent.com/timothycarambat/senate-stock-watcher-data/master/aggregate/all_transactions_for_senators.json",
+      "https://raw.githubusercontent.com/LuxAlgo/market-trackers-data/main/congress/trades/snapshot.json.gz",
+      "https://efdsearch.senate.gov/search/home/ (primary, blocked)"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "Rated for the full collection. A partial keyless route now works: two public mirrors give about 8,400 Senate PTR trades (2012 to early 2021, archived scrape) plus the post-Aug-2026 trades (CC0 daily dumps). Everything in between (Mar 2021 to mid 2026) and all annual reports exist only on efdsearch.senate.gov, which needs a terms click-through, a session and CSRF token, and blocks plain clients; that part cannot be automated here."
+  },
+  "license": {
+    "name": "Public record with use restrictions (Ethics in Government Act, 5 U.S.C. 13107); mirrors: none stated / CC0-1.0",
+    "url": "https://efdsearch.senate.gov/search/home/",
+    "redistribution": "conditional",
+    "notes": "The eFD site states the reports may not be used for commercial purposes, credit rating or solicitation. senate-stock-watcher-data (archived, 2021) states no licence; LuxAlgo/market-trackers-data is CC0-1.0 (GitHub API). Treat redistribution as conditional on the statutory restriction."
+  },
+  "size": {
+    "records_estimate": 8500,
+    "bytes_estimate": 3200000,
+    "tokens_estimate": 1200000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Mirror totals only: all_transactions_for_senators.json is 3,151,310 bytes (68 senator groups, about 8,350 trades 2012-2021, per the sibling all_transactions.json) plus about 100 Senate trades in the CC0 snapshot, about 3.2 MB / 2.65 bytes per token (./ofd test) = 1.2M tokens. The earlier 60M estimate for the complete eFD (annual reports, PDFs) was unmeasured and is not collectable here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "timothycarambat/senate-stock-watcher-data",
+      "url": "https://github.com/timothycarambat/senate-stock-watcher-data",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "Archived JSON of Senate PTR trades scraped from eFD (last push 2021-03); the aggregate file is fetched directly."
+    },
+    {
+      "name": "LuxAlgo/market-trackers-data",
+      "url": "https://github.com/LuxAlgo/market-trackers-data",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "Daily CC0 dumps; congress/trades snapshot filtered to chamber=senate. Starts Aug 2026."
+    },
+    {
+      "name": "DMulajkar/Quantgress",
+      "url": "https://github.com/DMulajkar/Quantgress",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scrapes Senate and House PTRs through the eFD click-through."
+    }
+  ],
+  "prior_art_searched": "GitHub (efdsearch, senate stock watcher, congress trading scrapers), the eFD site.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = PTR filings (and trades) kept from each mirror. Full run downloads both files (3 MB). Coverage gap: Mar 2021 to Jul 2026 and all annual reports; the primary eFD needs a human to accept the use agreement in a browser. Re-run LuxAlgo's snapshot periodically for new trades; pull its per-year snapshots if the gap should be filled from it as it grows."
+  },
+  "edges": [
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "note": "House counterpart; same STOCK Act rules."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Filers are senators.",
+      "via": "name + state"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "note": "Traded securities map to issuers.",
+      "via": "ticker/issuer"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Senators' assets versus donors."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "note": "Committee work versus holdings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Senate Stock Watcher (archive)",
+      "url": "https://senatestockwatcher.com/",
+      "why": "Third-party parsed Senate trades (check terms)."
+    },
+    {
+      "name": "Senate Office of Public Records lobbying and gift disclosure",
+      "url": "https://www.senate.gov/legislative/Public_Disclosure/",
+      "why": "Senate lobbying/gift filings, bulk legacy."
+    },
+    {
+      "name": "OGE public financial disclosure",
+      "url": "https://www.oge.gov/",
+      "why": "Executive-branch officials."
+    }
+  ]
+}

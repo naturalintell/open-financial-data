@@ -1,0 +1,165 @@
+{
+  "id": "treasury-quarterly-refunding-and-tbac-documents",
+  "name": "US Treasury Quarterly Refunding and TBAC Documents (policy statements, minutes, reports, charts, financing tables)",
+  "vertical": "fixed-income",
+  "publisher": "US Department of the Treasury (Office of Debt Management) and the Treasury Borrowing Advisory Committee",
+  "jurisdiction": "US",
+  "homepage": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding",
+  "description": "The quarterly refunding archive: Treasury's financing estimates and policy statements, TBAC minutes, TBAC reports to the Secretary and discussion charts, recommended financing tables, primary dealer meeting agendas and auction-size surveys, back to the 1980s, plus the current quarter's tentative auction and buyback schedules. These documents explain why Treasury changes coupon auction sizes, bill share and buybacks, and so explain the series in the auction and yield curve datasets.",
+  "data_types": [
+    "policy statements",
+    "committee minutes",
+    "presentations",
+    "financing tables"
+  ],
+  "formats": [
+    "pdf",
+    "xml"
+  ],
+  "identifiers": [
+    "refunding quarter",
+    "document type"
+  ],
+  "update_frequency": "quarterly (Feb, May, Aug, Nov)",
+  "coverage": {
+    "start": "1982",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none documented; throttled by the shared client",
+    "endpoints": [
+      "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/quarterly-refunding-archives/{category}",
+      "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/most-recent-quarterly-refunding-documents",
+      "https://home.treasury.gov/system/files/221/{file}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Plain HTML index pages with direct PDF links (about 600 files), but the content is PDF: text extraction is needed and some 1990s remarks are scanned images with no text layer."
+  },
+  "license": {
+    "name": "US Government work (17 USC 105)",
+    "url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "redistribution": "yes",
+    "notes": "Treasury publications are works of the US government; TBAC committee papers are posted by Treasury. The earlier URL home.treasury.gov/utility/privacy returns 404."
+  },
+  "size": {
+    "records_estimate": 600,
+    "bytes_estimate": 500000000,
+    "tokens_estimate": 1900000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Index pages list about 590 files: minutes 43, reports 58, discussion charts 97, official remarks 40, financing estimates 24, recommended financing tables 190, dealer agendas 98, auction-size surveys 26, economic policy statements 2. pdftotext on 30 sampled files gave about 3k tokens per minutes/report PDF, 0.26k per financing table, 2k per dealer agenda, 1k per survey, 25k per modern charts deck (older decks less, some remarks are scanned with no text): 43x4k + 58x4k + 97x12k + 40x1k + 24x0.4k + 190x0.26k + 98x2k + 26x1k = about 1.9M tokens. Bytes: sample files average 0.9 MB (charts 4-6 MB, minutes 40 KB). Later recount of the live index pages: 570 linked files (minutes 40, reports 56, charts 95, remarks 38, financing estimates 22, recommended tables 189, dealer agendas 96, auction surveys 24, current-quarter 10; the economic-policy-statements page had no parseable links). Official-remarks PDFs sampled (rr1485, rr1661) are scanned images with no text layer, so they need OCR and contribute roughly zero tokens until OCR'd.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Treasury quarterly refunding pages",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/quarterly-refunding-archives",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Index pages parsed for /system/files links."
+    },
+    {
+      "name": "US Treasury TBAC archive scrapers on GitHub",
+      "url": "https://github.com/search?q=TBAC+treasury+minutes&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Only ad hoc notebooks found; none maintained."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the Treasury site for TBAC/refunding scrapers; none maintained.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit=N takes N documents round-robin across the ten index pages (newest first), about 0.9 MB each. Full run is about 600 files and 400 MB; PDFs saved raw, pdftotext afterwards. The XML tentative auction schedule is only on the current-quarter page. Re-run quarterly."
+  },
+  "edges": [
+    {
+      "to": "treasurydirect-auctions",
+      "type": "influences",
+      "via": "auction size, security type",
+      "note": "Refunding statements set the coupon and bill auction sizes that appear in the auction results."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "Curve reactions around refunding announcements."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "borrowing, debt",
+      "note": "Financing estimates against debt and deficit tables."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "via": "primary dealers",
+      "note": "Primary dealer statistics and SOMA reinvestments that interact with Treasury issuance."
+    },
+    {
+      "to": "nyfed-survey-of-market-expectations",
+      "type": "complements",
+      "via": "primary dealers",
+      "note": "Dealer survey views on auction sizes and policy."
+    },
+    {
+      "to": "treasury-tic-data",
+      "type": "complements",
+      "via": "foreign holdings",
+      "note": "Foreign demand discussed in the TBAC charts."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "via": "deficit projections",
+      "note": "CBO budget baselines versus Treasury financing estimates."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "via": "date",
+      "note": "Fed balance sheet policy discussed in the same weeks as refunding."
+    },
+    {
+      "to": "uk-dmo-gilt-market-data",
+      "type": "complements",
+      "via": "debt management",
+      "note": "UK counterpart: gilt remit and auction calendar."
+    },
+    {
+      "to": "fed-h41-weekly-release-archive",
+      "type": "complements",
+      "via": "date",
+      "note": "Treasury financing decisions against the Fed's weekly Treasury holdings and reserve balances."
+    },
+    {
+      "to": "finra-trace-fact-book",
+      "type": "complements",
+      "via": "date",
+      "note": "Treasury market volume and structure context for refunding discussion."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury Buybacks results and tentative buyback schedule",
+      "url": "https://home.treasury.gov/policy-issues/financing-the-government/buybacks",
+      "why": "Operation-level buyback results since 2024; the page path has moved so locate it from the refunding page."
+    },
+    {
+      "name": "Treasury Debt Management Overview",
+      "url": "https://home.treasury.gov/system/files/276/Debt-Management-Overview.pdf",
+      "why": "Reference document on Treasury borrowing strategy."
+    }
+  ]
+}

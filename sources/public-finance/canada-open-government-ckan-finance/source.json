@@ -1,0 +1,139 @@
+{
+  "id": "canada-open-government-ckan-finance",
+  "name": "Open Government Canada catalogue: finance, tax, budget and corporate datasets",
+  "vertical": "public-finance",
+  "publisher": "Treasury Board of Canada Secretariat (open.canada.ca)",
+  "jurisdiction": "CA",
+  "homepage": "https://open.canada.ca/en/open-data",
+  "description": "One record per dataset in the Government of Canada open-data catalogue (CKAN, ~48k datasets, English and French) matching a finance term: bank, tax, budget, spending, grants, insurance, pensions, corporations. Entries list every resource with format and URL, including Statistics Canada tables, OSFI, Bank of Canada, CRA and proactive-disclosure files.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CKAN dataset id",
+    "publisher organisation",
+    "resource URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host",
+    "endpoints": [
+      "https://open.canada.ca/data/api/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API."
+  },
+  "license": {
+    "name": "Open Government Licence - Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "redistribution": "conditional",
+    "notes": "Datasets are mostly OGL-Canada (attribution); some have other licences named in license_id."
+  },
+  "size": {
+    "records_estimate": 16363,
+    "bytes_estimate": 38259478,
+    "tokens_estimate": 12585354,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch once: 16,363 unique datasets from the 30 terms (the broad term 'economic' alone returns 13,065), 38,259,478 bytes of JSONL in 98 s; tokens = bytes / 3.04 bytes per token from ./ofd test. Relevance check on the full run: about 30 percent of titles contain a finance keyword; the rest are keyword noise, kept because the crawl cannot tell them apart.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ckanapi (PyPI)",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CKAN client; confirmed package_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency."
+    },
+    {
+      "name": "CKAN Action API documentation",
+      "url": "https://docs.ckan.org/en/latest/api/index.html",
+      "license": "CC-BY-SA",
+      "used": "yes",
+      "notes": "package_search endpoint, 1,000-row page cap and 10,000-row start+rows window."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for CKAN clients; open.canada.ca API documentation (standard CKAN API).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: for each of 30 terms pages 500 rows at a time up to the CKAN 10,000-row window, de-duplicates by dataset id and writes one JSONL file. Measured: about 100 s, ~38 MB of JSONL, 16,363 datasets. 'economic' reports 13,065 hits and is truncated at the 10,000-row window, so a later pass with fq=organization filters would reach the rest. Many hits are Statistics Canada tables and geospatial layers, not only finance."
+  },
+  "edges": [
+    {
+      "to": "canada-proactive-disclosure-contracts-grants",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "Proactive disclosure contract and grant files are catalogue entries."
+    },
+    {
+      "to": "statcan-tables",
+      "type": "reports_on",
+      "via": "StatCan table id (productId)",
+      "note": "Statistics Canada tables are published through this catalogue."
+    },
+    {
+      "to": "canada-federal-corporations",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "Corporations Canada open data is a catalogue entry."
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "Lobbyist registry datasets are catalogue entries."
+    },
+    {
+      "to": "uk-datagov-ckan-finance",
+      "type": "complements",
+      "via": "CKAN schema",
+      "note": "Same API shape, another jurisdiction."
+    },
+    {
+      "to": "datagov-catalog-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "US federal equivalent catalogue."
+    },
+    {
+      "to": "canada-gc-infobase-public-accounts",
+      "type": "reports_on",
+      "via": "dataset id (Public Accounts volumes)",
+      "note": "Public Accounts of Canada volumes are catalogue entries."
+    },
+    {
+      "to": "osfi-open-government-financial-data",
+      "type": "reports_on",
+      "via": "dataset id (OSFI bank and insurer financial data)",
+      "note": "About 40 OSFI datasets (banks, foreign bank branches, insurers) are catalogue entries."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Open Government Canada registry of the 'Open Maps' and PSPC contract history",
+      "url": "https://open.canada.ca/data/en/dataset?q=contract+history",
+      "why": "Large contract history files reachable from this catalogue."
+    }
+  ]
+}

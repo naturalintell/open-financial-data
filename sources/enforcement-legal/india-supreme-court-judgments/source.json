@@ -1,0 +1,139 @@
+{
+  "id": "india-supreme-court-judgments",
+  "name": "Supreme Court of India judgments (AWS Open Data, 1950-present)",
+  "vertical": "enforcement-legal",
+  "publisher": "Supreme Court of India (compiled by Dattaraj Rao / OpenJustice India on AWS Open Data)",
+  "jurisdiction": "IN",
+  "homepage": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+  "description": "Reported judgments of the Supreme Court of India from 1950 to the present as PDFs (English and regional-language editions, Supreme Court Reports volumes split by case) with per-judgment JSON and parquet metadata (bench, parties, dates, citations). Includes arbitration, insolvency (IBC), securities (SEBI appeals), banking (SARFAESI) and tax rulings.",
+  "data_types": [
+    "court opinions",
+    "legal text"
+  ],
+  "formats": [
+    "pdf",
+    "json",
+    "parquet",
+    "tar"
+  ],
+  "identifiers": [
+    "SCR citation (year/volume/pages)",
+    "case number",
+    "CNR number",
+    "bench / judges"
+  ],
+  "update_frequency": "periodic (new tar parts as judgments are added)",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Public S3 bucket; no limit documented.",
+    "endpoints": [
+      "https://indian-supreme-court-judgments.s3.amazonaws.com/?prefix=data/tar/",
+      "https://indian-supreme-court-judgments.s3.amazonaws.com/data/tar/year={yyyy}/english/english.tar",
+      "https://indian-supreme-court-judgments.s3.amazonaws.com/metadata/json/year={yyyy}/{id}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No key; plain S3 downloads of yearly tars (~74 GB). Text must be extracted from PDFs (text layer is good in the 2020 sample: 544 KB PDF -> 155K characters); regional-language PDFs may need Indic-capable OCR/extraction."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (compilation); judgments are public records",
+    "url": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+    "redistribution": "conditional",
+    "notes": "Attribution to the dataset compilers required; Indian court judgments are generally reusable but pseudonymisation rules apply in some case types."
+  },
+  "size": {
+    "records_estimate": 43590,
+    "bytes_estimate": 22700000000,
+    "tokens_estimate": 49000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION (financial share only). 43,590 English PDFs (english.index.json). pdftotext on 256 PDFs read from the head of the english.tar of ten years between 1955 and 2023: mean 44.6K characters (~10.6K tokens at 4.2 chars/token), so whole English corpus ~0.46B tokens (earlier 1.6B divided PDF bytes by 14 and overstated this by about 3.5x). Supreme Court docket is general (constitutional, criminal, service, property), so only finance share counts: vocabulary density (tax/assessee/excise/customs/GST, bank/loan/SARFAESI/Companies Act/insolvency/cheque, securities >= 8 per 10k chars) = 10.6% of characters. tokens_estimate = 10.6% x 0.46B = ~49M. Regional-language PDFs not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AWS Open Data Registry entry",
+      "url": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+      "license": "CC-BY-4.0 (dataset); judgments public",
+      "used": "yes",
+      "notes": "Bucket layout and metadata schema; fetcher lists the bucket and reads tars by Range."
+    },
+    {
+      "name": "vanga/indian-court-judgments (dataset builder)",
+      "url": "https://github.com/vanga/indian-supreme-court-judgments",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The scraper that produces the bucket from eCourts / SC site; not needed since bucket is public."
+    }
+  ],
+  "prior_art_searched": "AWS Open Data registry, GitHub (vanga/indian-supreme-court-judgments)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts PDFs (+ metadata JSON) read from the head of data/tar/year=2020/english/english.tar by Range. Full run lists data/tar/ and metadata/tar/ and downloads every object (~75 GB), resumable. PDF text extraction (pdftotext/OCR) is a later stage. Full run downloads English and regional tars (74 GB); only the 22.7 GB English share is counted in size.tokens_estimate."
+  },
+  "edges": [
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "CNR / court",
+      "note": "Appeals flow from High Courts to the Supreme Court."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Rulings on listed-company disputes, SEBI Act, Companies Act."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "note": "Common-law counterpart (US)."
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "Common-law counterpart (UK); Indian courts cite English precedent."
+    },
+    {
+      "to": "sebi-orders",
+      "type": "reports_on",
+      "via": "SEBI order / appeal no.",
+      "note": "Supreme Court hears appeals from SAT on SEBI orders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Indian Kanoon",
+      "url": "https://indiankanoon.org/",
+      "why": "Largest Indian case-law search (API paid, scraping restricted)."
+    },
+    {
+      "name": "NJDG (National Judicial Data Grid)",
+      "url": "https://njdg.ecourts.gov.in/",
+      "why": "Case pendency statistics across Indian courts."
+    },
+    {
+      "name": "NCLT / NCLAT orders (IBC insolvency)",
+      "url": "https://nclt.gov.in/",
+      "why": "Insolvency resolution orders for Indian companies (portal scrape)."
+    },
+    {
+      "name": "Insolvency and Bankruptcy Board of India data",
+      "url": "https://ibbi.gov.in/",
+      "why": "CIRP statistics and orders."
+    }
+  ]
+}

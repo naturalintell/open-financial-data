@@ -1,0 +1,149 @@
+{
+  "id": "hal-open-archive-econ",
+  "name": "HAL open archive: economics, law, management and quantitative finance records and PDFs",
+  "vertical": "research-text",
+  "publisher": "CCSD (CNRS) - Hyper Articles en Ligne",
+  "jurisdiction": "FR",
+  "homepage": "https://hal.science",
+  "description": "French national open archive (4.8M records). Selecting the HAL domains shs.eco, shs.droit, shs.gestion and q-fin gives ~440,700 records, ~95,600 of them with a deposited PDF, including ~10,000 economics, law and management doctoral theses. One record has multilingual title and abstract, authors, docType, DOI, keywords and the main PDF URL.",
+  "data_types": [
+    "article full text",
+    "theses",
+    "working papers",
+    "metadata",
+    "abstracts"
+  ],
+  "formats": [
+    "json (Solr)",
+    "pdf"
+  ],
+  "identifiers": [
+    "HAL id",
+    "DOI",
+    "arXiv id",
+    "NNT thesis id",
+    "domain code"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; documented advice is to keep rows <=10,000 and to use cursorMark for deep paging.",
+    "endpoints": [
+      "https://api.hal.science/search/?q=*:*&fq=domain_s:*shs.eco*&rows=1000&cursorMark=*",
+      "https://hal.science/{halId}/document"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless Solr API is easy; full text is ~95k PDFs in French and English that need PDF extraction."
+  },
+  "license": {
+    "name": "Per deposit: CC BY, CC BY-NC, or HAL default licence for open access (licence_s field)",
+    "url": "https://about.hal.science/hal-authorisation-v1/",
+    "redistribution": "conditional",
+    "notes": "Check licence_s per record (a URL such as the HAL authorisation v1 text or a CC licence); in a 50-record sample only 3 carried licence_s, the rest fall under HAL default terms (read and download only, no redistribution)."
+  },
+  "size": {
+    "records_estimate": 440688,
+    "bytes_estimate": 8500000000,
+    "tokens_estimate": 2000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "openalex",
+      "core-open-access",
+      "repec",
+      "arxiv-qfin-econ"
+    ],
+    "method": "API numFound: domain union 440,688; with deposited file 95,609; theses with file 9,965. Estimated tokens: 9,965 theses x ~80 k + 85,644 other PDFs x ~12 k = 1.8 B, plus 345 k records x ~250 token abstracts = 0.09 B => ~2.0 B (PDF lengths assumed, not measured).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HAL API documentation",
+      "url": "https://api.archives-ouvertes.fr/docs",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Solr query syntax and cursorMark paging used directly."
+    },
+    {
+      "name": "hal-api python wrappers",
+      "url": "https://github.com/topics/hal-api",
+      "license": "various",
+      "used": "no",
+      "notes": "Not needed: single endpoint."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit meaning: records; 50 = one Solr page, plus 3 PDFs. ~440 pages of 1,000 records (~2 GB JSON lines), resumable via cursor.txt (cursorMark) with records.jsonl appended; then ~95.6k PDFs (submitType_s:file), skipping files already present. Run twice: once with OFD_SKIP_FULLTEXT=1."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Citations for HAL records."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "joins_on",
+      "via": "arXiv id",
+      "note": "HAL mirrors many q-fin and econ preprints."
+    },
+    {
+      "to": "repec",
+      "type": "joins_on",
+      "via": "DOI / title",
+      "note": "French economics working papers appear in both."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "HAL id / DOI",
+      "note": "CORE harvests HAL."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "DOI metadata."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "via": "topic (law)",
+      "note": "French legal scholarship (shs.droit) on the same case law as the DILA dumps."
+    },
+    {
+      "to": "mpra-munich-repec",
+      "type": "complements",
+      "via": "title / DOI",
+      "note": "Economics working papers in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "theses.fr",
+      "url": "https://theses.fr",
+      "why": "All French doctoral theses with ~1M metadata records and a public API"
+    },
+    {
+      "name": "HAL OAI-PMH",
+      "url": "https://api.archives-ouvertes.fr/oai/hal/",
+      "why": "Alternative harvesting route"
+    }
+  ]
+}

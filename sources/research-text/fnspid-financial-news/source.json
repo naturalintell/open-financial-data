@@ -1,0 +1,140 @@
+{
+  "id": "fnspid-financial-news",
+  "name": "FNSPID: financial news with stock prices (15.7M records, 1999-2023)",
+  "vertical": "research-text",
+  "publisher": "Dong, Fan and Peng (FNSPID authors), hosted on Hugging Face",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/Zihan1004/FNSPID",
+  "description": "15.7 million time-stamped news records for about 4,775 S&P 500 companies from 1999 to 2023 (Nasdaq.com articles and Benzinga headlines), with ticker, URL, publisher, full article text where scraped, and four machine summaries, aligned to a 2.7M-row daily price history. It is the largest openly downloadable ticker-tagged financial news set and ties text to market performance through the ticker.",
+  "data_types": [
+    "financial news",
+    "ticker-tagged articles",
+    "summaries",
+    "daily prices"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "URL",
+    "date"
+  ],
+  "update_frequency": "static (one release, 2024)",
+  "coverage": {
+    "start": "1999",
+    "end": "2023"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless Hugging Face downloads.",
+    "endpoints": [
+      "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/nasdaq_exteral_data.csv",
+      "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv",
+      "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_price/full_history.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three open files, 29.5 GB in total (23.2 GB + 5.7 GB + 0.6 GB)."
+  },
+  "license": {
+    "name": "CC BY-NC 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "redistribution": "conditional",
+    "notes": "Non-commercial only; commercial use needs the authors' permission. The article text is third-party copyright (Nasdaq.com / Benzinga), so the CC label covers only the compilers' contribution."
+  },
+  "size": {
+    "records_estimate": 15700000,
+    "bytes_estimate": 28960000000,
+    "tokens_estimate": 3200000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD sizes: nasdaq_exteral_data.csv 23,232,979,597 B + All_external.csv 5,731,397,037 B = 28.96 GB; 15.7M records is the dataset card figure. Audit re-measurement: 12 random 800 KB Range slices per file, parsed with csv (10,686 and 19,548 complete rows). Only the Article column is counted, not the four summary columns that repeat it nor metadata: Article is 57.7 percent of bytes in nasdaq_exteral_data.csv (summaries a further 24.7 percent) and 62.8 percent in All_external.csv (no summaries); only about 12 percent of rows carry an article body (the rest are headlines). Both files also hold lenta.ru Russian general news, which is not finance: 13.7 percent of article bytes in the Nasdaq file and 50.2 percent in All_external.csv, and is excluded. Latin-script article bytes = 23.23 GB x 57.7% x 86.3% + 5.73 GB x 62.8% x 49.8% = 11.6 + 1.8 = 13.4 GB at 4.25 bytes per token (tokens.estimate_text on the Latin articles; 94 percent of Nasdaq-file and 51 percent of All_external articles also pass the finance classifier) = about 3.2B tokens. The earlier 5.9B counted 65 percent of all bytes including lenta.ru text.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Zdong104/FNSPID_Financial_News_Dataset",
+      "url": "https://github.com/Zdong104/FNSPID_Financial_News_Dataset",
+      "license": "CC BY-NC 4.0 (stated)",
+      "used": "consulted",
+      "notes": "Authors' scraper and processing code; the published files are used directly."
+    },
+    {
+      "name": "FNSPID paper (arXiv 2402.06698)",
+      "url": "https://arxiv.org/abs/2402.06698",
+      "license": "CC BY",
+      "used": "consulted",
+      "notes": "Describes construction and Nasdaq/Benzinga sources."
+    }
+  ],
+  "prior_art_searched": "HuggingFace card, GitHub Zdong104/FNSPID_Financial_News_Dataset, arXiv.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = MB (min 8) fetched from the head of each news CSV by Range request. Full run downloads the three files (29.5 GB). Rows are quoted CSV with multi-line articles: parse with csv.reader and a raised field_size_limit. All_external.csv rows are mostly headline-only (Article empty). Audit: both news CSVs contain lenta.ru (Russian general news) rows, about 14 percent of article bytes in nasdaq_exteral_data.csv and about half in All_external.csv; drop rows whose Url host is lenta.ru in the scraping stage."
+  },
+  "edges": [
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Ticker to CIK to every filing."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "joins_on",
+      "via": "ticker, date",
+      "note": "Price reaction to each news item."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "ticker, date",
+      "note": "News coverage of events also filed on 8-K."
+    },
+    {
+      "to": "nasdaq-earnings-dividend-split-calendars",
+      "type": "joins_on",
+      "via": "ticker, date",
+      "note": "Earnings dates for event-study windows."
+    },
+    {
+      "to": "financial-news-multisource-hf",
+      "type": "part_of",
+      "note": "Re-hosted as the fnspid_news subset (59 shards) of the multi-source compilation."
+    },
+    {
+      "to": "hf-financial-sentiment-sets",
+      "type": "complements",
+      "note": "Labelled sentiment sets for training on this text."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Short interest around news events."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Benzinga news (Kaggle benzinga-6000-stocks)",
+      "url": "https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests",
+      "why": "Headline set that FNSPID partly rebuilds; needs Kaggle login ."
+    },
+    {
+      "name": "Daily Financial News for 6000+ Stocks",
+      "url": "https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests",
+      "why": "Benzinga headlines 2009-2020."
+    }
+  ]
+}

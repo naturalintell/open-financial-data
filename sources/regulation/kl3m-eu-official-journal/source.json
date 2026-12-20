@@ -1,0 +1,170 @@
+{
+  "id": "kl3m-eu-official-journal",
+  "name": "KL3M EU Official Journal (pre-tokenized, all EU languages)",
+  "vertical": "regulation",
+  "publisher": "ALEA Institute (KL3M Data Project)",
+  "jurisdiction": "EU",
+  "homepage": "https://huggingface.co/datasets/alea-institute/kl3m-data-eu-oj",
+  "description": "692,087 parquet rows of the EU Official Journal from the KL3M corpus: whole OJ issues (L legislation and C information series, 2008-2020s) as markdown prose in 22 EU languages (no English), plus about 3B tokens of CDM RDF metadata records keyed by CELEX number. Finance matters because the OJ publishes every EU financial-services regulation, directive, ECB and ESMA/EBA notice, state-aid decision and competition notice; this is a ready-made, already-extracted route to those texts in the non-English languages.",
+  "data_types": [
+    "official journal issues",
+    "legislation",
+    "notices",
+    "metadata records"
+  ],
+  "formats": [
+    "parquet (kl3m-004-128k-cased token ids)"
+  ],
+  "identifiers": [
+    "CELEX",
+    "OJ issue (JOL/JOC year number language)"
+  ],
+  "update_frequency": "static snapshot (kl3m-data 2025)",
+  "coverage": {
+    "start": "2008",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key; the rows API is rate limited per IP",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/alea-institute/kl3m-data-eu-oj/tree/main/data",
+      "https://huggingface.co/datasets/alea-institute/kl3m-data-eu-oj/resolve/main/data/train-{nnnnn}-of-00223.parquet",
+      "https://huggingface.co/alea-institute/kl3m-004-128k-cased/resolve/main/tokenizer.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "223 public parquet files (26.7 GB), no key. Text is stored as token ids, so the collection run needs pyarrow plus the tokenizers package (or fetch.py's Decoder) to turn it back into text; that is why this is 2 and not 1."
+  },
+  "license": {
+    "name": "CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material",
+    "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-snapshot-20250324",
+    "redistribution": "yes",
+    "notes": "Dataset card says CC-BY-4.0 and that every source was screened as public domain, US government work or permissively licensed; the KL3M paper (arXiv 2504.07854) documents the legal basis."
+  },
+  "size": {
+    "records_estimate": 692087,
+    "bytes_estimate": 100000000000,
+    "tokens_estimate": 2460000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "eurlex-resources-multilingual",
+      "eurlex-consolidated-legislation-all-languages",
+      "eur-lex",
+      "eu-official-journal-formex-all-languages"
+    ],
+    "method": "Exact row and token counts from the parquet footers of all 223 files (column chunk num_values of tokens): 692,087 rows, 27.76B kl3m tokens; fetch.py test measures 3.66 bytes per token. Sample of 7,312 rows from 10 random files (1 row group each): 75% of tokens are OJ issues (resource/oj/JO{L,C}_year_no_R.LANG, all 24 languages, about 62k tokens each) and 25% are RDF metadata records (resource/celex, xmlns:rdf ..., not prose; counted as 0). Footer id ranges put the RDF block at about 3.1B tokens, so OJ prose is about 24.6B tokens. Whole OJ issues cover every subject; the finance share is taken as 10% (banking, securities, insurance, payments, accounting, competition and state aid), anchored on the eur-lex audit (14% pooled, range 8.5-25.6% of tokens by heading vocabulary); this source's own share was not measured because the sample decodes only the first 6,000 tokens of each issue (mostly table of contents). 24.6B x 10% = 2.46B. unique_fraction 0.5: the content is the same legal acts that eur-lex (English, Cellar) and eu-official-journal-formex-all-languages hold, here as ready-made translations, and 22 translations of one act are not 22 times the content. Low confidence. Correction: unique_fraction lowered from 0.5 to 0.15 because eurlex-resources-multilingual (difficulty 1, already counted at 3.0B tokens, all 24 languages of the same OJ L legislation, proposals and C-series case notices) holds most of the same acts; what is left is mainly OJ C-series notices and information items and the issue structure.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "alea-institute/kl3m-data (acquisition pipeline)",
+      "url": "https://github.com/alea-institute/kl3m-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Source code that produced the corpus; the S3 originals (s3://data.kl3m.ai) are requester-pays, so the Hugging Face parquet is the easy route."
+    },
+    {
+      "name": "alea-institute/kl3m-004-128k-cased tokenizer",
+      "url": "https://huggingface.co/alea-institute/kl3m-004-128k-cased",
+      "license": "CC-BY-4.0 (model card)",
+      "used": "yes",
+      "notes": "tokenizer.json is a byte-level BPE; fetch.py contains a stdlib decoder that turns token ids back into text."
+    },
+    {
+      "name": "EUR-Lex / Cellar (publications.europa.eu)",
+      "url": "https://eur-lex.europa.eu/",
+      "license": "CC BY 4.0 (EU reuse policy)",
+      "used": "consulted",
+      "notes": "The original publisher; the directory's eur-lex source fetches English acts from Cellar at difficulty 2."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and tree, GitHub alea-institute/kl3m-data, arXiv 2504.07854, directory (./ofd search eur-lex, official journal, cellar).",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "Sample mode: limit=N rows decoded to text from a few random parquet files (OJ issue rows only). 223 parquet files, 26.7 GB, plus tokenizer.json 11.7 MB; resumable by file. Keep rows whose identifier contains /resource/oj/ (prose) and drop /resource/celex/ (RDF metadata); detect language from the .LANG suffix. Decoding needs pyarrow and tokenizers, or the Decoder class in fetch.py. Paragraph and table structure is kept as markdown."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "CELEX number / OJ reference",
+      "note": "English act text from Cellar; this source adds the other 22 languages as whole OJ issues."
+    },
+    {
+      "to": "eu-official-journal-formex-all-languages",
+      "type": "complements",
+      "via": "OJ issue / CELEX",
+      "note": "Same OJ content fetched directly from Cellar in Formex; here pre-extracted."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "reports_on",
+      "via": "CELEX / OJ C series",
+      "note": "ECB opinions are published in the OJ C series."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Commission proposals and the acts they become."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CELEX / ECLI",
+      "note": "Judgments are announced in the OJ C series."
+    },
+    {
+      "to": "eu-publications-office-finance-publications",
+      "type": "complements",
+      "via": "Publications Office / Cellar",
+      "note": "Same publisher, finance publications."
+    },
+    {
+      "to": "esma-registers",
+      "type": "governs",
+      "via": "EU regulations in OJ L",
+      "note": "MiFID, MAR, Prospectus and other regulations published in the OJ set what ESMA registers hold."
+    },
+    {
+      "to": "eba-single-rulebook-qa",
+      "type": "governs",
+      "via": "CRR/CRD in OJ L",
+      "note": "Single Rulebook legal acts are published in the OJ."
+    },
+    {
+      "to": "eurlex-resources-multilingual",
+      "type": "complements",
+      "via": "CELEX / OJ reference",
+      "note": "Same acts in 24 languages as individual records; the main overlap of this source."
+    },
+    {
+      "to": "eurlex-consolidated-legislation-all-languages",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "In-force consolidated versions of acts that first appear in OJ L issues."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PleIAs Common Corpus / open_government EUR-Lex (65B tokens) and Eurovoc (31.6B tokens, 39 languages)",
+      "url": "https://huggingface.co/datasets/AgentPublic/open_government",
+      "why": "Larger multilingual EU legal text with Eurovoc subject labels that would let finance be filtered precisely (eurlex/ and eurovoc/ directories, 163 GB parquet)."
+    },
+    {
+      "name": "MultiLegalPile eurlex_resources",
+      "url": "https://huggingface.co/datasets/joelniklaus/eurlex_resources",
+      "why": "EUR-Lex in 24 languages with CELEX ids as plain text parquet."
+    }
+  ]
+}

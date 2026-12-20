@@ -1,0 +1,141 @@
+{
+  "id": "bank-of-canada-valet-all-series",
+  "name": "Bank of Canada Valet API: every series (FX, rates, banking, commodity indices, surveys)",
+  "vertical": "central-banks",
+  "publisher": "Bank of Canada",
+  "jurisdiction": "CA",
+  "homepage": "https://www.bankofcanada.ca/valet/docs",
+  "description": "The full set of about 16,500 Valet series, one JSON per series with its complete observation history: daily and monthly exchange rates, policy and market interest rates, chartered-bank lending balances (A4_* tables), balance-sheet items, BCPI commodity price indices, CPI and core inflation, and the Business Outlook Survey, Senior Loan Officer Survey and Canadian Survey of Consumer Expectations data. Supplements the yields source, which holds 66 bond and auction groups.",
+  "data_types": [
+    "time series",
+    "exchange rates",
+    "survey statistics"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Valet series name (e.g. FXUSDCAD, V39079)",
+    "group name",
+    "date"
+  ],
+  "update_frequency": "daily to quarterly depending on series",
+  "coverage": {
+    "start": "1950s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented (BoC asks users not to circumvent frequency limits)",
+    "endpoints": [
+      "https://www.bankofcanada.ca/valet/lists/series/json",
+      "https://www.bankofcanada.ca/valet/observations/{series}/json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but very many requests: about 16,500 small ones (throttled to 5/s: roughly 1 hour, resumable). Full set also available per group; per-series is simplest and resumable."
+  },
+  "license": {
+    "name": "Bank of Canada terms of use",
+    "url": "https://www.bankofcanada.ca/terms/",
+    "redistribution": "conditional",
+    "notes": "Same as bank-of-canada-valet-yields: credit the Bank, say if modified, no implied endorsement, do not circumvent Valet request limits; third-party content excluded."
+  },
+  "size": {
+    "records_estimate": 3200000,
+    "bytes_estimate": 400000000,
+    "tokens_estimate": 133000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "bank-of-canada-valet-yields"
+    ],
+    "method": "Catalogue lists 16,492 series. Series size is heavy-tailed (largest 650 KB, median a few KB): a random sample of 400 series averaged 22.7 KB of JSON (standard error 3.1 KB; an earlier random 120 gave 34 KB, and a systematic 40 gave only 4.9 KB, which an earlier version of this estimate used), so 16,492 x about 24 KB = about 400 MB including a 3 MB catalogue; observations average about 170-260 per series, 2.8-4.3M in total (3.2M used). ./ofd test measured 3.01 bytes/token: 400 MB / 3.01 = 133M tokens. About 5% of series (the 66 yield/auction groups) are also held by bank-of-canada-valet-yields.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bank of Canada Valet API docs",
+      "url": "https://www.bankofcanada.ca/valet/docs",
+      "license": "BoC terms",
+      "used": "yes",
+      "notes": "lists/series and observations/{series} endpoints."
+    },
+    {
+      "name": "valet (PyPI) / bank-of-canada community clients",
+      "url": "https://pypi.org/search/?q=bank+of+canada+valet",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Thin wrappers."
+    }
+  ],
+  "prior_art_searched": "Valet docs, PyPI, GitHub.",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "limit=N takes N series spread evenly across the sorted catalogue. Full run: catalogue then one request per series, sharded into 100 sub-directories; resumable by file; 16,492 requests at the default 0.2 s host throttle is about an hour and about 400 MB."
+  },
+  "edges": [
+    {
+      "to": "bank-of-canada-valet-yields",
+      "type": "part_of",
+      "via": "series name",
+      "note": "The 66 yield and auction groups catalogued first are a subset of these series."
+    },
+    {
+      "to": "bank-of-canada-valet-groups",
+      "type": "derived_from",
+      "via": "group and series name",
+      "note": "The group catalogue lists the groups whose member series are fetched here."
+    },
+    {
+      "to": "statcan-tables",
+      "type": "complements",
+      "via": "date, series (CPI, banking aggregates)",
+      "note": "Statistics Canada tables behind several BoC series."
+    },
+    {
+      "to": "osfi-open-government-financial-data",
+      "type": "complements",
+      "via": "chartered bank",
+      "note": "Institution-level returns beneath the aggregate A4 lending series."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country CA",
+      "note": "IMF-harmonised series."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "USD/CAD and rates",
+      "note": "US series that CAD and Canadian rates track."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country CA, policy rate",
+      "note": "Cross-country policy-rate comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bank of Canada publications: Monetary Policy Reports, staff working papers, speeches, press releases",
+      "url": "https://www.bankofcanada.ca/publications/",
+      "why": "Text corpus for the central-bank chain; check ./ofd search before building."
+    },
+    {
+      "name": "Bank of Canada Business Outlook Survey microdata summaries",
+      "url": "https://www.bankofcanada.ca/publications/bos/",
+      "why": "Firm-sentiment survey results."
+    }
+  ]
+}

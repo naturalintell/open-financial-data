@@ -1,0 +1,181 @@
+{
+  "id": "sec-form-10-d-abs-distribution-reports",
+  "name": "SEC EDGAR Form 10-D: ABS issuer distribution reports (servicer and trustee statements), 2006 to present",
+  "vertical": "fixed-income",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=10-D",
+  "description": "Distribution reports filed by every SEC-registered asset-backed issuer (auto, credit card, student loan, RMBS, CMBS, equipment, utility-tariff trusts) each reporting period: payments to noteholders, pool balances, delinquency, charge-off and recovery tables, servicer compliance, repurchase and modification activity, and Item 1117 legal proceedings. For loan-level files see ABS-EE; the 10-D is the narrative and summary performance record of the securitised pool and the post-issuance leg of the chain from prospectus to performance.",
+  "data_types": [
+    "ABS distribution reports",
+    "servicer statements",
+    "filing text"
+  ],
+  "formats": [
+    "txt (SGML submission with HTML and XML exhibits)"
+  ],
+  "identifiers": [
+    "CIK of issuing entity / depositor",
+    "accession number",
+    "trust name",
+    "CUSIP (in exhibits)",
+    "ABS asset class",
+    "file number 333-/333-...-NN"
+  ],
+  "update_frequency": "daily (monthly per trust)",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but needs a contact email in the User-Agent. About 138,000 filings, one request each after one index per quarter, so roughly 4 hours at SEC's 10 requests/second but about 58 GB on disk. Quirk handled in the fetcher: SEC's quarterly form.gz for 2012 Q2 to Q4 is header-only, so those quarters fall back to the daily-index files. Parsing exhibits (HTML, XML, sometimes PDF) is a later stage."
+  },
+  "license": {
+    "name": "US Government public records (SEC EDGAR)",
+    "url": "https://www.sec.gov/os/webmaster-faq#developers",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public; SEC requests fair-access compliance. Third-party content inside exhibits may carry its own notices."
+  },
+  "size": {
+    "records_estimate": 138000,
+    "bytes_estimate": 58000000000,
+    "tokens_estimate": 7000000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Counts measured 2026-12 from EDGAR quarterly form.idx files read in a browser session (not by the scripted fetcher): 10-D rows in the Q2 index were 1,169 (2006), 1,306 (2007), 318 (2008), 170 (2009), 191 (2010), 406 (2011), 1,079 (2013), 1,476 (2014), 1,708 (2015), 1,902 (2016), 1,960 (2018), 2,363 (2021), 2,452 (2023), 2,630 (2025), 2,765 (2026 Q3). Summing every year at four quarters plus about 3 percent 10-D/A gives about 138,000 filings (the earlier 700k assumption was five times too high). Size: 20 sampled full submission .txt files (2011-2016, 10-D from CMBS, auto and card trusts) were 96 KB to 1.07 MB, mean about 425 KB, so about 58 GB. Most of that is HTML exhibit markup, so assume about 40 percent is visible text and tables: 23 GB / 3.3 bytes per token = about 7B tokens. Unique fraction 0.3 because sec-edgar-filings already counts 10-D in its long-tail estimate. AUDIT: unique_fraction set from 0.3 to 0.0. The source is part_of sec-edgar-filings, whose 400B-token estimate covers every form type including 10-D, so the tokens here sit on the parent (parent/child rule); the source stays as a per-form slice. kind stays mixed (servicer statements are tables plus prose).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com, using an email address SEC can reach you at. SEC's fair access policy requires it in the User-Agent; no account, key or signup is needed.",
+      "Run: ./ofd test sec-form-10-d-abs-distribution-reports --limit 5",
+      "Open .samples/sec-form-10-d-abs-distribution-reports/ and check the .txt files hold an SGML header (<SEC-HEADER>) and 10-D text.",
+      "Then replace the sampled per-filing size in size.method with what you measure."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://github.com/jadchaar/sec-edgar-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-ticker downloader; the quarterly form.gz index approach used here scales better for a form-type sweep."
+    },
+    {
+      "name": "EDGAR full-index documentation",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Index file layout and paths."
+    }
+  ],
+  "prior_art_searched": "GitHub (sec-edgar-downloader, edgartools, python-edgar), SEC developer docs. Sibling sources in this repo (sec-424b-debt-prospectuses) use the same pattern.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit is the number of newest 10-D filings. Full run: every 10-D and 10-D/A from 2006 Q1 (about 138,000 filings, about 58 GB); matching index rows per quarter are cached under index/rows_YYYYQn.txt, then one complete submission .txt per filing; resumable. 2012 Q2-Q4 use daily-index files because the quarterly indexes are empty. Restrict by CIK list (from ABS-EE filers) to subset. Index line format and URL patterns were checked against live EDGAR in a browser session."
+  },
+  "edges": [
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "via": "CIK of issuing entity / accession / pool",
+      "note": "10-D carries the summary distribution report; ABS-EE carries the loan-level asset data for the same trust and period."
+    },
+    {
+      "to": "sec-abs-15g-repurchase-requests",
+      "type": "complements",
+      "via": "CIK of issuing entity / securitizer",
+      "note": "10-D Item 1121/1117 reports repurchase activity; ABS-15G lists the underlying demands."
+    },
+    {
+      "to": "sec-424b-debt-prospectuses",
+      "type": "reports_on",
+      "via": "CIK / trust name",
+      "note": "The 424B5 prospectus supplement defines the deal whose performance the 10-D reports."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "via": "accession number",
+      "note": "Subset of the EDGAR full archive."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Filing history per issuing entity and depositor."
+    },
+    {
+      "to": "nrsro-rating-histories",
+      "type": "complements",
+      "via": "CIK / obligor name",
+      "note": "Rating actions on the tranches whose performance the 10-D reports."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "asset class (RMBS)",
+      "note": "Agency RMBS performance versus private-label trust reports."
+    },
+    {
+      "to": "ecb-fvc-securitisation-statistics",
+      "type": "complements",
+      "via": "concept (securitisation SPV balance sheets, euro area counterpart)",
+      "note": "ECB FVC stocks and transactions give the euro-area aggregate view of what 10-D reports show trust by trust in the US."
+    },
+    {
+      "to": "freddie-mac-crt-deal-documents",
+      "type": "complements",
+      "via": "concept (credit-risk-transfer deal performance)",
+      "note": "STACR deals are 144A and file no 10-D; their performance is reported in Freddie Mac's own deal documents and investor reporting."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "pool/deal id",
+      "note": "Agency loan-level data vs private-label trust reports"
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements",
+      "via": "pool id",
+      "note": "Agency MBS disclosure"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form 10-K for asset-backed issuers (servicer compliance, assessments)",
+      "url": "https://www.sec.gov/divisions/corpfin/guidance/regabfaq.htm",
+      "why": "Annual servicer compliance statements and assessments of ABS trusts, filed as 10-K."
+    },
+    {
+      "name": "Trustee investor reporting sites (US Bank, Wells Fargo CTS, Citibank, BNY Mellon)",
+      "url": "https://pivot.usbank.com/",
+      "why": "Full waterfall and tape reports; mostly behind registration, so not catalogued as keyless."
+    },
+    {
+      "name": "EDGAR full-text search over ABS filings",
+      "url": "https://efts.sec.gov/LATEST/search-index",
+      "why": "Faster targeting of specific trusts."
+    }
+  ]
+}

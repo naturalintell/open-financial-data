@@ -1,0 +1,158 @@
+{
+  "id": "uk-ia-public-register-votes",
+  "name": "Investment Association Public Register: UK AGM resolutions with 20%+ dissent or withdrawal",
+  "vertical": "funds",
+  "publisher": "The Investment Association",
+  "jurisdiction": "GB",
+  "homepage": "https://www.theia.org/public-register",
+  "description": "A register of every UK-listed (FTSE All-Share-led) company resolution that drew at least 20% of votes against, or was withdrawn before a vote, with meeting date, resolution wording, percent for, against and withheld, share capital voted, and whether the company published a response statement. Tables are grouped by type: remuneration policy and report, share schemes, director re-election, allotment and pre-emption, buy-backs, political donations, climate and requisitioned resolutions. It is the outcome side of the say-on-pay and governance votes that investors cast. The IA announced in October 2025, at the government's request, that the Register would no longer be updated, so it is now a closed historical dataset (2017-2025).",
+  "data_types": [
+    "vote results",
+    "governance"
+  ],
+  "formats": [
+    "html",
+    "jsonl"
+  ],
+  "identifiers": [
+    "company name",
+    "meeting date"
+  ],
+  "update_frequency": "discontinued: no new resolutions added after October 2025 (only company update statements on existing rows)",
+  "coverage": {
+    "start": "2017",
+    "end": "2025"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; robots.txt disallows /search/ only",
+    "endpoints": [
+      "https://www.theia.org/public-register?year=YYYY&table=all"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One server-rendered page per year (about 600 KB), no login; full run is 9 requests. Rows have company names only (no ISIN or company number), so entity matching is by name. Years 2014 to 2016 and 2026 return no rows: the Register is discontinued, a banner on the page says no further resolutions will be added, so the data may vanish from the site at any time and should be collected early."
+  },
+  "license": {
+    "name": "The Investment Association website terms of use (copyright reserved)",
+    "url": "https://www.theia.org/terms-use",
+    "redistribution": "conditional",
+    "notes": "Terms (updated 26 Aug 2025): copyright material may be reproduced free for research and private study with source attribution, extracts up to 300 words are re-usable, and clause 4.4 forbids supplying, reselling or re-utilising the Data for commercial purposes without a licence. Treat as research-only; a licence is needed for commercial use. The previous URL in this record (terms-conditions) returned 404."
+  },
+  "size": {
+    "records_estimate": 2200,
+    "bytes_estimate": 1000000,
+    "tokens_estimate": 300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Parsed 2024 (132 rows) and 2025 (205 rows) from live pages; ./ofd test on 2024-2025 JSONL measured 153 KB for 337 rows, ~450 bytes/row; the full 2017-2025 run holds about 2,250 rows (252, 294, 300, 314, 250, 212, 230, 132, 205) = ~1.0 MB at 3.4 bytes/token. The raw yearly HTML (about 6 MB) is structural, not counted. Later re-run of all years confirmed 252, 294, 300, 314, 250, 212, 230, 132, 205 rows (2,189 total); 2014-2016 and 2026 are empty.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "theia.org Public Register methodology",
+      "url": "https://www.theia.org/public-register/public-register-methodology",
+      "license": "IA terms",
+      "used": "consulted",
+      "notes": "Defines the 20% threshold, the FTSE All-Share scope and the column meanings."
+    },
+    {
+      "name": "GitHub search theia.org public-register scraper",
+      "url": "https://github.com/search?q=theia.org+public-register&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "None found."
+    }
+  ],
+  "prior_art_searched": "GitHub code search, PyPI, theia.org site.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of most recent years (the empty current year counts as one, so the sample of 3 yields 2024-2025 rows). Full run: 9 data-bearing page requests (2017-2025) plus the empty current year, under a minute. The Register is discontinued, so one run captures everything; keep the raw HTML."
+  },
+  "edges": [
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "complements",
+      "via": "company name / meeting",
+      "note": "US counterpart: fund-level votes vs UK aggregate dissent results."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Resolve company names to company numbers."
+    },
+    {
+      "to": "uk-fca-national-storage-mechanism",
+      "type": "complements",
+      "via": "company name",
+      "note": "RNS vote-result announcements and annual reports for the same issuers."
+    },
+    {
+      "to": "uk-frc-library",
+      "type": "complements",
+      "via": "UK Corporate Governance and Stewardship Codes",
+      "note": "Codes against which dissent and company responses are judged."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name -> LEI",
+      "note": "Entity resolution."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Annual reports containing remuneration reports voted on."
+    },
+    {
+      "to": "harvard-corpgov-forum",
+      "type": "complements",
+      "via": "company name",
+      "note": "Commentary on UK and US proxy seasons."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "Companies Act remuneration rules",
+      "note": "Binding say-on-pay regime for UK quoted companies."
+    },
+    {
+      "to": "sec-8k-item-507-vote-results",
+      "type": "complements",
+      "via": "company / meeting date",
+      "note": "US counterpart: company-reported vote tallies (Item 5.07) for every proposal, not only those with 20%+ dissent."
+    },
+    {
+      "to": "gpif-stewardship-reports",
+      "type": "complements"
+    }
+  ],
+  "leads": [
+    {
+      "name": "IA Stewardship and Corporate Governance guidelines (Principles of Remuneration)",
+      "url": "https://www.theia.org/stewardship-and-corporate-governance",
+      "why": "Investor expectations that explain dissent."
+    },
+    {
+      "name": "UK Stewardship Code signatory reports (FRC)",
+      "url": "https://www.frc.org.uk/investors/uk-stewardship-code/",
+      "why": "Annual stewardship reports from managers and owners."
+    },
+    {
+      "name": "IA Public Register of other markets (EU SRD II vote disclosures)",
+      "url": "https://www.theia.org/public-register",
+      "why": "Template for equivalent registers by country."
+    }
+  ]
+}

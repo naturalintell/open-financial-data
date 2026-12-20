@@ -1,0 +1,175 @@
+{
+  "id": "uk-parliament-register-of-interests",
+  "name": "UK Parliament Register of Members' Financial Interests (Commons, official Interests API)",
+  "vertical": "politics-influence",
+  "publisher": "UK Parliament (Parliamentary Commissioner for Standards, House of Commons)",
+  "jurisdiction": "GB",
+  "homepage": "https://interests-api.parliament.uk/",
+  "description": "One record is a declared interest of a member of the House of Commons: paid employment, donations and support for activities as an MP, gifts, overseas visits, land and property, shareholdings and family members employed, with donor names, amounts, dates and category. Fortnightly register snapshots are available as csv zips. It is the UK primary source on who funds and pays MPs, joinable to companies and donors.",
+  "data_types": [
+    "declarations of interests",
+    "donations",
+    "shareholdings",
+    "gifts and hospitality"
+  ],
+  "formats": [
+    "json",
+    "csv (zip)"
+  ],
+  "identifiers": [
+    "interest id",
+    "member id (MNIS / Members API id)",
+    "category id",
+    "donor name (company names for Companies House matching)"
+  ],
+  "update_frequency": "fortnightly register; API updates when published",
+  "coverage": {
+    "start": "2024",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; pages are capped at 20 items.",
+    "endpoints": [
+      "https://interests-api.parliament.uk/api/v1/Interests?skip=0&take=20",
+      "https://interests-api.parliament.uk/api/v1/Registers?take=100",
+      "https://interests-api.parliament.uk/api/v1/Interests/csv?registerId={id}",
+      "https://interests-api.parliament.uk/api/v1/Categories"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless. 4,085 interests at 20 per page is about 205 requests; 56 register snapshot zips of about 300 KB each. Coverage of the API starts with the 2024 register; earlier registers are in the parlparse regmem XML."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "yes",
+    "notes": "Attribution required; includes Crown and Parliament copyright material."
+  },
+  "size": {
+    "records_estimate": 4085,
+    "bytes_estimate": 105000000,
+    "tokens_estimate": 30000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "uk-parliament-hansard-parlparse"
+    ],
+    "method": "4,085 current interests at 2.8 KB json each is 11.4 MB (3.3M tokens at the measured 3.48 bytes per token). The 56 fortnightly snapshot zips each unpack to about 1.7 MB (measured on the newest), 93 MB in all, about 27M tokens, but successive snapshots repeat most rows; the parlparse regmem scrape also holds Commons registers. Unique share set to 0.3.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Interests API (official swagger)",
+      "url": "https://interests-api.parliament.uk/index.html",
+      "license": "OGL v3",
+      "used": "yes",
+      "notes": "Interests, Registers and csv export endpoints verified live."
+    },
+    {
+      "name": "mySociety parlparse regmem",
+      "url": "https://github.com/mysociety/parlparse",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Historic registers as scraped XML; already referenced by the Hansard source."
+    }
+  ],
+  "prior_art_searched": "developer.parliament.uk and GitHub for Interests API clients.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = pages of 20 interests plus the newest register snapshot zip. Full run: about 205 interest pages and 56 snapshot zips."
+  },
+  "edges": [
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "note": "Interests against voting behaviour.",
+      "via": "member id"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Historic register scrape and debates.",
+      "via": "member"
+    },
+    {
+      "to": "uk-electoral-commission-donations",
+      "type": "complements",
+      "note": "Donations to MPs reported both to the Commission and in the register.",
+      "via": "donor name"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Corporate donors and shareholdings resolve to registered companies.",
+      "via": "donor / company name -> company number"
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "note": "Persons with significant control for companies MPs hold or receive money from.",
+      "via": "name"
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "Financial firms that employ or donate to MPs.",
+      "via": "firm name"
+    },
+    {
+      "to": "uk-lords-votes",
+      "type": "complements",
+      "note": "Lords votes (peers' interests are outside this API)."
+    },
+    {
+      "to": "uk-register-of-consultant-lobbyists",
+      "type": "complements",
+      "via": "firm name",
+      "note": "Consultant lobbyists and MPs' declared paid roles."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "declaration of interests",
+      "note": "French counterpart declarations of interests."
+    },
+    {
+      "to": "de-abgeordnetenwatch-api",
+      "type": "complements",
+      "via": "paid side jobs",
+      "note": "German counterpart: declared paid side jobs of members."
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "joins_on",
+      "via": "member id",
+      "note": "Questions by the members whose interests are declared."
+    },
+    {
+      "to": "uk-ministerial-meetings-gifts-hospitality",
+      "type": "complements",
+      "note": "Gifts and hospitality declared by ministers against MPs' registered interests.",
+      "via": "minister name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "UK Parliament Members API",
+      "url": "https://members-api.parliament.uk/",
+      "why": "5,263 member records with constituencies, party history and biographies; joins on member id."
+    },
+    {
+      "name": "Register of Lords' Interests",
+      "url": "https://members.parliament.uk/members/lords/interests/register-of-lords-interests",
+      "why": "Lords register is published as pages and pdf, not through this API."
+    }
+  ]
+}

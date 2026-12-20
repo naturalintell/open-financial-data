@@ -1,0 +1,146 @@
+{
+  "id": "maryland-sdat-real-property-assessments",
+  "name": "Maryland Real Property Assessments (SDAT) with sales history and owner-name suppression",
+  "vertical": "real-estate",
+  "publisher": "Maryland State Department of Assessments and Taxation",
+  "jurisdiction": "US-MD",
+  "homepage": "https://opendata.maryland.gov/Property/Maryland-Real-Property-Assessments-Hidden-Property-/ed4q-f8tm",
+  "description": "One row per Maryland real-property account with a very wide record: address and geography, land use, structure details, assessed land and improvement values, three prior-sale records (date, price, deed, arm's-length flag), tax exemptions and homestead credit. 2.4 million parcels statewide; owner names are suppressed in this variant.",
+  "data_types": [
+    "property assessments",
+    "property sales history",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "Account ID",
+    "County code",
+    "Parcel map/grid/parcel",
+    "Deed reference"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "current roll",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://opendata.maryland.gov/resource/ed4q-f8tm.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 2.4M parcels at 25,000 per page (about 100 requests); each row is about 2 KB, so about 5 GB."
+  },
+  "license": {
+    "name": "Public Domain (per portal metadata)",
+    "url": "https://opendata.maryland.gov/Business-and-Economy/Maryland-Real-Property-Assessments_Hidden-Property/ed4q-f8tm",
+    "redistribution": "yes",
+    "notes": "Dataset ed4q-f8tm is flagged Public Domain on opendata.maryland.gov, attributed to SDAT and the Maryland Department of Planning. Owner names are suppressed in this variant."
+  },
+  "size": {
+    "records_estimate": 2435308,
+    "bytes_estimate": 5014204194,
+    "tokens_estimate": 2133703912,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from SoQL count(*): assessments 2,435,308. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 5,014,204,194 bytes; at the measured 2.35 bytes/token that is 2,133,703,912 tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows. Full run writes about 100 CSV pages of 25,000 rows (about 5 GB)."
+  },
+  "edges": [
+    {
+      "to": "ny-local-assessment-rolls",
+      "type": "complements",
+      "via": "Parcel assessed values",
+      "note": "Another statewide parcel assessment file."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "via": "Parcel assessed values and sales",
+      "note": "County-level equivalent."
+    },
+    {
+      "to": "king-county-assessor-data",
+      "type": "complements",
+      "via": "Parcel assessed values and sales",
+      "note": "County-level equivalent."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "State / county",
+      "note": "Price index against recorded sale prices."
+    },
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Market value estimates versus assessments."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "County",
+      "note": "New construction in the same counties."
+    },
+    {
+      "to": "connecticut-real-estate-sales",
+      "type": "complements",
+      "via": "Sale price / date",
+      "note": "Sale prices from another state."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "Parcel assessed values",
+      "note": "New York City equivalent."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Maryland Real Property Assessments with owner names (full variant)",
+      "url": "https://opendata.maryland.gov/",
+      "why": "Variant including owner names; left out for privacy."
+    },
+    {
+      "name": "Maryland Real Property Hidden Owner Names historical (SDAT) and tax sale data",
+      "url": "https://opendata.maryland.gov/",
+      "why": "Additional SDAT datasets."
+    }
+  ]
+}

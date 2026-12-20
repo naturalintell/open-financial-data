@@ -1,0 +1,154 @@
+{
+  "id": "canada-legisinfo-bills",
+  "name": "Canada Parliament LEGISinfo bills (all sessions, JSON)",
+  "vertical": "politics-influence",
+  "publisher": "Parliament of Canada",
+  "jurisdiction": "US",
+  "homepage": "https://www.parl.ca/legisinfo/",
+  "description": "Every bill introduced in the Parliament of Canada since the 35th Parliament (1994), one JSON record each: bill number, titles in English and French, sponsor and constituency, government or private member status, every stage with dates in both chambers, publication links to each text version, House and Senate vote details, short legislative summary and royal assent or statute chapter. Canada's budget implementation acts and bank, securities and insurance amendments are tracked here, so it ties the Canadian lobbying registry and Hansard to the bills they concern.",
+  "data_types": [
+    "bills",
+    "bill stages",
+    "sponsors",
+    "vote details",
+    "legislative summaries"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "bill Id",
+    "NumberCode + parliament + session",
+    "SponsorPersonId",
+    "statute year + chapter"
+  ],
+  "update_frequency": "daily when Parliament sits",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://www.parl.ca/legisinfo/en/bills/json?parlsession={parl}-{session}",
+      "https://www.parl.ca/legisinfo/en/bills/json?parlsession=all",
+      "https://www.parl.ca/legisinfo/en/bill/{parl}-{session}/{number}/json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless JSON file per session, 35th Parliament onward is about 25 requests."
+  },
+  "license": {
+    "name": "House of Commons / Parliament of Canada notices (no open licence named)",
+    "url": "https://www.ourcommons.ca/en/important-notices",
+    "redistribution": "conditional",
+    "notes": "The House of Commons open data page names no licence (describes open data as freely shared). The Important Notices permit accurate reproduction of House proceedings if not presented as official, but exclude reproduction for commercial financial gain. The earlier \"Open Government Licence - Canada\" claim was not found on any parliamentary page and parl.ca/en/about/terms-of-use is a 404. Treat as non-commercial attribution only until confirmed with the House."
+  },
+  "size": {
+    "records_estimate": 7168,
+    "bytes_estimate": 36000000,
+    "tokens_estimate": 6000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "parlsession=all returned 7,168 bills in a 35.9 MB file; 5.98 bytes per token measured by ./ofd test (JSON with many null fields). The 7,168 figure is parlsession=all (includes bills before the 35th Parliament); the fetcher collects 35th Parliament onward (~20 session files), so the real total is somewhat smaller.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "LEGISinfo open data documentation",
+      "url": "https://www.parl.ca/legisinfo/en/overview",
+      "license": "no licence named; see Important Notices",
+      "used": "yes",
+      "notes": "The JSON export linked from the Bills page."
+    },
+    {
+      "name": "openparliament.ca",
+      "url": "https://github.com/michaelmulley/openparliament",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "Different data (Hansard); AGPL code not copied."
+    }
+  ],
+  "prior_art_searched": "parl.ca LEGISinfo export links, GitHub openparliament.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of newest sessions. Full run probes sessions from 35-1 upward until a parliament has none (about 25 files, 36 MB total)."
+  },
+  "edges": [
+    {
+      "to": "canada-lobbying-registry",
+      "type": "influences",
+      "via": "bill number in communication reports; subject matter",
+      "note": "Lobbyist communication reports cite bills by number; this is the bill side."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "joins_on",
+      "via": "bill number + session",
+      "note": "Hansard debates on each bill."
+    },
+    {
+      "to": "bank-of-canada-valet-yields",
+      "type": "complements",
+      "via": "date",
+      "note": "Bond market reaction around budget bills."
+    },
+    {
+      "to": "canada-eccc-npri-ghgrp",
+      "type": "complements",
+      "via": "statute (e.g. carbon pricing acts)",
+      "note": "Climate legislation versus reported emissions."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "concept",
+      "note": "Westminster-system parliamentary record."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "complements",
+      "via": "concept",
+      "note": "Other legislature's bills."
+    },
+    {
+      "to": "canada-elections-political-contributions",
+      "type": "complements",
+      "via": "sponsor / party (names)",
+      "note": "Political contributions to parties and candidates in the Parliament that passes the bills."
+    },
+    {
+      "to": "canada-a2aj-legislation",
+      "type": "influences",
+      "via": "bill number -> statute chapter",
+      "note": "Bills that receive royal assent become the statutes in the consolidated legislation corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "House of Commons recorded votes (ourcommons.ca XML per division)",
+      "url": "https://www.ourcommons.ca/Members/en/votes",
+      "why": "Per-member votes keyed to bill numbers; /votes/{parl}/{sess}/{n}/xml works (about 250 KB each)."
+    },
+    {
+      "name": "Justice Laws Website consolidated statutes",
+      "url": "https://laws-lois.justice.gc.ca/eng/XML/Legis.xml",
+      "why": "Enacted Canadian law in XML."
+    },
+    {
+      "name": "Senate of Canada committee evidence",
+      "url": "https://sencanada.ca/en/committees/",
+      "why": "Banking committee hearings on financial bills."
+    }
+  ]
+}

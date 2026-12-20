@@ -1,0 +1,127 @@
+{
+  "id": "fdic-bankfind-demographics",
+  "name": "FDIC BankFind: Institution Demographics (quarterly)",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "Quarterly snapshot of the structural attributes of every FDIC-insured institution (1984 on): number of offices by type, charter and regulator, holding-company flags, CBSA and county of headquarters, minority-owned and community-bank indicators. Time-varying companion to the institutions table, used to condition financial panels on bank type.",
+  "data_types": [
+    "entity attributes panel",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "RSSD ID",
+    "FIPS",
+    "CBSA",
+    "RSSDHCR"
+  ],
+  "update_frequency": "quarterly (lags the financials by several quarters)",
+  "coverage": {
+    "start": "1984",
+    "end": "2025 (index lags)"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; 10,000 rows per request.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/demographics?filters=REPDTE:YYYYMMDD&limit=10000&offset=N"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API; about 170 requests plus paging. The index currently stops at 2025-06-30; empty newest quarters are skipped."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work, not subject to copyright in the US."
+  },
+  "size": {
+    "records_estimate": 1665311,
+    "bytes_estimate": 1594000000,
+    "tokens_estimate": 604000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "fdic-bankfind-institutions"
+    ],
+    "method": "API meta.total = 1,665,311 institution-quarters x 957 bytes per row (30-row sample, 28,717 bytes) = 1.59 GB, divided by 2.64 bytes/token from ./ofd test. unique_fraction 0.7: current-quarter attributes also in the institutions table.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin Python wrapper over the same BankFind Suite endpoints; confirmed endpoint names, filters and paging parameters. Not needed: the API is plain GETs."
+    },
+    {
+      "name": "fdic (PyPI)",
+      "url": "http://github.com/aocks/fdic",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL licence, so not adapted."
+    },
+    {
+      "name": "FDIC BankFind Suite API documentation",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official API; parameters (filters, fields, sort_by, offset, limit<=10000) and the risview_properties.yaml field list come from here."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FDIC BankFind clients; the official API docs at banks.data.fdic.gov/docs.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = rows. Full run: one JSONL per quarter from 1984-03-31, resumable; ~1.6 GB."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT"
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "joins_on",
+      "via": "FDIC CERT + REPDTE"
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "RSSD ID"
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "complements",
+      "via": "FDIC CERT"
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS county",
+      "note": "Geography of bank HQs."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "Structure events alongside quarterly demographics."
+    }
+  ],
+  "leads": []
+}

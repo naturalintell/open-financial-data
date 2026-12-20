@@ -1,0 +1,151 @@
+{
+  "id": "national-ckan-portals-finance",
+  "name": "National CKAN portals (Ireland, Hong Kong, Netherlands, Israel, Italy): finance datasets",
+  "vertical": "public-finance",
+  "publisher": "data.gov.ie, data.gov.hk, data.overheid.nl, data.gov.il, dati.gov.it",
+  "jurisdiction": "Global",
+  "homepage": "https://data.gov.ie/",
+  "description": "One record per dataset on five national CKAN portals matching finance terms (English, Dutch or Italian): central-bank statistics, budgets, taxes, procurement, company registers, subsidies. Short-listed because their central bank and statistics releases (CBI, HKMA, DNB, Bank of Israel, Banca d'Italia) are otherwise scattered.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CKAN dataset id",
+    "portal",
+    "publisher organisation"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host",
+    "endpoints": [
+      "https://data.gov.ie/api/3/action/package_search",
+      "https://data.gov.hk/en-data/api/3/action/package_search",
+      "https://data.overheid.nl/data/api/3/action/package_search",
+      "https://data.gov.il/api/3/action/package_search",
+      "https://dati.gov.it/opendata/api/3/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN APIs."
+  },
+  "license": {
+    "name": "Per-dataset licences (CC-BY and national open licences)",
+    "url": "https://data.gov.ie/",
+    "redistribution": "conditional",
+    "notes": "license_id per dataset; portals' own terms not re-read."
+  },
+  "size": {
+    "records_estimate": 32185,
+    "bytes_estimate": 90835411,
+    "tokens_estimate": 29978683,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch once: 32,185 unique datasets (Italy 20,793, Ireland 5,162, Netherlands 4,849, Hong Kong 1,293, Israel 88), 90,835,411 bytes of JSONL in 37 min; tokens = bytes / 3.03 bytes per token from ./ofd test = ~30M. The earlier 25k records and 32.5 MB used 1.3 KB per record from a top-hit sample; real records average 2.8 KB (Italian entries 3.2 KB). About 23 percent of titles contain a finance keyword; the central-bank and regulator publishers (DNB, CBS, Central Bank of Ireland, HKMA, Banca d'Italia, IVASS) are the finance-bearing part.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ckanapi (PyPI)",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CKAN client; confirmed package_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency."
+    },
+    {
+      "name": "CKAN Action API documentation",
+      "url": "https://docs.ckan.org/en/latest/api/index.html",
+      "license": "CC-BY-SA",
+      "used": "yes",
+      "notes": "package_search endpoint, 1,000-row page cap and 10,000-row start+rows window."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for CKAN clients; each portal's API pages (standard CKAN Action API).",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Run with no limit: for each of 5 portals and each of 23-28 terms pages 500 rows at a time up to the CKAN 10,000-row window, de-duplicated by (portal, id). Measured: about 37 min (dati.gov.it is slow), ~91 MB of JSONL, 32,185 datasets. Israel returns only 88 hits (data.gov.il search is narrow for English terms). Italian fuzzy matching ('banca', 'finanza', 'economia') is noisy; filter on organisation (Banca d'Italia, IVASS, DNB, CBS, Central Bank of Ireland, HKMA)."
+  },
+  "edges": [
+    {
+      "to": "data-europa-eu-catalogue-finance",
+      "type": "part_of",
+      "via": "dataset id",
+      "note": "Ireland, Netherlands and Italy (96 percent of this crawl) are harvested into data.europa.eu; Hong Kong and Israel are not."
+    },
+    {
+      "to": "uk-datagov-ckan-finance",
+      "type": "complements",
+      "via": "CKAN schema",
+      "note": "Same API family."
+    },
+    {
+      "to": "germany-govdata-ckan-finance",
+      "type": "complements",
+      "via": "CKAN schema",
+      "note": "Same API family."
+    },
+    {
+      "to": "cbs-netherlands-statline",
+      "type": "reports_on",
+      "via": "table id",
+      "note": "Dutch statistics releases."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "reports_on",
+      "via": "notice id",
+      "note": "National procurement listings."
+    },
+    {
+      "to": "hkma-open-api",
+      "type": "reports_on",
+      "via": "publisher (Hong Kong Monetary Authority)",
+      "note": "About 196 Hong Kong entries are HKMA statistics datasets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Japan catalog.data.go.jp and e-Stat API",
+      "url": "https://www.e-stat.go.jp/api/",
+      "why": "e-Stat needs an application ID (registration); catalog.data.go.jp refused scripted requests."
+    },
+    {
+      "name": "Brazil dados.gov.br API",
+      "url": "https://dados.gov.br/swagger-ui/index.html",
+      "why": "Returned 401 without a token; needs_setup candidate."
+    },
+    {
+      "name": "India data.gov.in resource API",
+      "url": "https://www.data.gov.in/apis",
+      "why": "Requires an API key; needs_setup candidate."
+    },
+    {
+      "name": "Spain datos.gob.es linked-data API",
+      "url": "https://datos.gob.es/apidata/catalog/dataset",
+      "why": "Keyless; different JSON shape, worth its own fetcher."
+    },
+    {
+      "name": "Statistics Netherlands OData catalogue",
+      "url": "https://opendata.cbs.nl/ODataCatalog/Tables",
+      "why": "Keyless catalogue of ~4,800 tables; cbs-netherlands-statline holds the claim."
+    }
+  ]
+}

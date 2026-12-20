@@ -1,0 +1,140 @@
+{
+  "id": "ffiec-nic-institutions",
+  "name": "FFIEC National Information Center (NIC): institution attributes, relationships and transformations",
+  "vertical": "banking",
+  "publisher": "FFIEC / Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.ffiec.gov/npw/FinancialReport/DataDownload",
+  "description": "The Federal Reserve's National Information Center structure data: every bank holding company, financial holding company, bank, thrift, branch and foreign banking organisation with its attributes (ATTRIBUTES_ACTIVE/CLOSED/BRANCH), parent-subsidiary and ownership relationships, and the history of mergers, acquisitions and closures (TRANSFORMATIONS). The backbone of US bank structure: it links an RSSD ID to its holding company, ultimate parent, regulator, and LEI.",
+  "data_types": [
+    "structured",
+    "entity master"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "RSSD ID",
+    "FDIC CERT",
+    "OCC charter",
+    "LEI",
+    "EIN",
+    "FIPS"
+  ],
+  "update_frequency": "daily/weekly",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "n/a",
+    "endpoints": [
+      "https://www.ffiec.gov/npw/FinancialReport/DataDownload"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "www.ffiec.gov/npw answers every scripted request (including the static ZIP URLs) with a 403 'CAPTCHA Error' page, verified with the shared http helper and plain curl using an honest User-Agent. Bypassing a CAPTCHA is not permitted."
+  },
+  "license": {
+    "name": "US Government work (FFIEC/Federal Reserve); no explicit licence",
+    "url": "https://www.ffiec.gov/",
+    "redistribution": "unknown",
+    "notes": "Public regulatory data; the host's usage notice forbids damaging or unauthorised access but does not state reuse terms."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 300000000,
+    "tokens_estimate": 100000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (blocked). Estimate from public descriptions: NIC attributes, relationships, transformations and branches ~3M rows x ~100 B = 0.3 GB at 3 B/token.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "pipeworx-io/mcp-ffiec-call-reports",
+      "url": "https://github.com/pipeworx-io/mcp-ffiec-call-reports",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Confirms www.ffiec.gov/npw returns 403 to scripted clients."
+    }
+  ],
+  "prior_art_searched": "GitHub searches for NIC/FR Y-9C bulk download scripts; only browser-automation approaches or WRDS mirrors turned up, and the host is behind a CAPTCHA.",
+  "fetch": {
+    "declared": "blocked",
+    "blocked_reason": "www.ffiec.gov/npw (National Information Center) serves a CAPTCHA 403 page to non-browser clients, including direct links to the static ZIPs. Automated access would mean circumventing bot detection, and no open mirror of the structure, relationship and transformation files exists.",
+    "sample_limit": 1,
+    "full_fetch_notes": "Human route: open https://www.ffiec.gov/npw/FinancialReport/DataDownload in a browser, solve the CAPTCHA, and download the NIC structure zips (Attributes for active, closed and branch records; Relationships; Transformations), saving them to a folder the collection run can read. Alternatives: ask the FFIEC/Federal Reserve for a keyed or mirrored feed, or license the data through WRDS or another vendor. Re-verified 2026-12: the page and the static zip URLs still return a 403 CAPTCHA page to scripted clients (checked with curl, honest User-Agent); no open mirror of the structure files was found (the Chicago Fed hosts only FR Y-9C financials, see fed-fr-y9c). Once a mirror URL exists, a fetcher is a plain download loop."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Bank records."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Filers and their holding companies."
+    },
+    {
+      "to": "fed-fr-y9c",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Holding-company financials."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "NIC carries LEIs for many entities."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "complements",
+      "via": "RSSD ID",
+      "note": "Fed view of mergers (transformations)."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Branch ownership."
+    },
+    {
+      "to": "sec-13d-13g",
+      "type": "joins_on",
+      "via": "name",
+      "note": "Holding-company ownership of listed banks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed Large Commercial Banks release",
+      "url": "https://www.federalreserve.gov/releases/lbr/",
+      "why": "Ranked list of large banks with RSSD IDs on federalreserve.gov (not behind the CAPTCHA); a partial structure source."
+    },
+    {
+      "name": "NIC public web interface (institution history)",
+      "url": "https://www.ffiec.gov/npw/",
+      "why": "Same host, human use only."
+    },
+    {
+      "name": "FDIC BankFind history/institutions",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "why": "Open substitute for bank-level structure (already catalogued)."
+    }
+  ]
+}

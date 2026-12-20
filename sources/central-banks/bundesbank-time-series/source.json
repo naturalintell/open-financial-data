@@ -1,0 +1,147 @@
+{
+  "id": "bundesbank-time-series",
+  "name": "Deutsche Bundesbank Time Series Databases (SDMX web service, all dataflows)",
+  "vertical": "central-banks",
+  "publisher": "Deutsche Bundesbank",
+  "jurisdiction": "DE",
+  "homepage": "https://www.bundesbank.de/en/statistics/time-series-databases",
+  "description": "All 94 dataflows of the Bundesbank statistical database: ECB reference exchange rates, German bank balance sheets and lending, monetary aggregates, securities and yields, balance of payments, financial accounts, corporate finance, government finance, deposit and loan interest rates. Each dataflow downloads as a zip of wide CSV files (series in columns with German/English titles, unit and flag rows).",
+  "data_types": [
+    "time series",
+    "banking statistics",
+    "exchange rates",
+    "interest rates"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "xml"
+  ],
+  "identifiers": [
+    "Bundesbank series key (e.g. BBEX3.D.USD.EUR.BB.AC.000)",
+    "dataflow id",
+    "time period"
+  ],
+  "update_frequency": "daily to quarterly",
+  "coverage": {
+    "start": "1948",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; big dataflows take up to a minute to build",
+    "endpoints": [
+      "https://api.statistiken.bundesbank.de/rest/metadata/dataflow/BBK",
+      "https://api.statistiken.bundesbank.de/rest/data/<dataflow> (Accept: application/vnd.bbk.data+csv-zip;version=1.0.0)",
+      "https://api.statistiken.bundesbank.de/rest/data/<dataflow>/<key>?format=csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, but needs the vendor Accept header to get whole dataflows as zips; 9 listed dataflows return 404 (no data). 85 requests, 73 MB zipped."
+  },
+  "license": {
+    "name": "Bundesbank terms of use (reuse with source attribution)",
+    "url": "https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972",
+    "redistribution": "conditional",
+    "notes": "Re-checked: the old /en/service/terms-of-use URL returned 404. Bundesbank terms of use allow reuse of its statistics free of charge if the source is credited and data/metadata are unmodified; ESCB statistics are covered by the same attribution-and-no-modification condition. No separate explicit open licence for Bundesbank-only national series was found, so treat commercial redistribution as unverified."
+  },
+  "size": {
+    "bytes_estimate": 704467486,
+    "tokens_estimate": 201000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "Downloaded all 85 non-empty dataflow zips: 73.2 MB zipped, 704.5 MB of CSV (largest BBKRT 152 MB, BBEX3 124 MB, BBFBOPV 124 MB). Divided by 3.5 bytes/token measured by ./ofd test on three flows = 201M tokens. Wide layout repeats header and unit rows for every series and the exchange-rate and euro-area flows duplicate ECB data, so unique_fraction 0.6.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bundesbank-sdmx / pandasdmx Bundesbank source",
+      "url": "https://pandasdmx.readthedocs.io/",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "pandaSDMX documents the Bundesbank endpoint; whole-dataflow zip route found in the API's own error message and used here."
+    },
+    {
+      "name": "Bundesbank statistics API documentation",
+      "url": "https://api.statistiken.bundesbank.de/doc/index.html",
+      "license": "Bundesbank terms",
+      "used": "yes",
+      "notes": "Official API description."
+    }
+  ],
+  "prior_art_searched": "Bundesbank API docs, pandaSDMX, GitHub search for Bundesbank bulk downloaders.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of dataflows (list order; the first three are small). Full run: 85 downloads, 73 MB zipped / 704 MB CSV, about 15 minutes total because the server builds each zip on demand (BBEX3 took 56 s, BBFBOPV 84 s). Existing zips are skipped on resume."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "Euro-area series; BBEX3 carries ECB reference rates."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "part_of",
+      "note": "Yield-curve data are part of the same database."
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "complements",
+      "note": "German banks in the SSM statistics."
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "complements",
+      "note": "German issuers and company registry."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "note": "German reporting to the BIS."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "note": "National accounts for Germany."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IFS reporting from Germany."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "note": "Bundesbank speeches."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bundesbank speeches, press releases and Monthly Report",
+      "url": "https://www.bundesbank.de/en/press/speeches",
+      "why": "Text corpus of the Bundesbank (English and German)."
+    },
+    {
+      "name": "Bundesbank Research Data and Service Centre (microdata)",
+      "url": "https://www.bundesbank.de/en/bundesbank/research/rdsc",
+      "why": "Bank-level and securities microdata (application needed)."
+    },
+    {
+      "name": "Bundesbank Financial Stability Review",
+      "url": "https://www.bundesbank.de/en/publications/reports/financial-stability-reviews",
+      "why": "Annual text report."
+    }
+  ]
+}

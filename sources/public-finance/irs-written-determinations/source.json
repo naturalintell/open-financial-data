@@ -1,0 +1,200 @@
+{
+  "id": "irs-written-determinations",
+  "name": "IRS written determinations (PLRs, TAMs) and Internal Revenue Bulletins",
+  "vertical": "public-finance",
+  "publisher": "US Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/written-determinations",
+  "description": "Private letter rulings, technical advice memoranda, chief counsel advice and other written determinations that the IRS must release under IRC 6110 (about 79,000 index rows from 1999), each a PDF with a UILC subject code; plus the weekly Internal Revenue Bulletin (revenue rulings, revenue procedures, notices, announcements, proposed and final regulations, 2003 onward). It is the authoritative English-language corpus of how the IRS applies the tax code to specific transactions: mergers, partnerships, trusts, derivatives, REITs, employee plans.",
+  "data_types": [
+    "legal text",
+    "tax rulings",
+    "pdf"
+  ],
+  "formats": [
+    "pdf",
+    "html (index)"
+  ],
+  "identifiers": [
+    "Written determination number (YYYYWWNNN)",
+    "UILC code",
+    "Internal Revenue Code section",
+    "Revenue Ruling / Procedure number",
+    "IRB number"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1999 (determinations); 2003 (bulletins)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None published; fetcher spaces requests at 0.2 s per host.",
+    "endpoints": [
+      "https://www.irs.gov/written-determinations?find=&items_per_page=200&order=release_date&sort=desc&page={n}",
+      "https://www.irs.gov/pub/irs-wd/{number}.pdf",
+      "https://www.irs.gov/pub/irs-irbs/irb{yy}-{ww}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Server-rendered paginated index (394 pages of 200) plus about 60,000 PDFs and 1,250 bulletin PDFs: roughly 65,000 plain GETs, no key. Recent determinations are image-only PDFs, so text extraction needs OCR (a later stage). Audit re-rating 2 to 3: the full collection is about 65,000 requests (394 index pages, 60k PDFs, 1,250 bulletins), the same per-document crawl plus PDF text extraction that rates irs-forms-instructions-publications (27.6k downloads) at 3, and about 55 percent of recent determinations are image-only and need OCR. Because of the re-rating this source no longer counts toward the easy-text headline."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.irs.gov/privacy-disclosure/irs-privacy-policy",
+    "redistribution": "yes",
+    "notes": "Released under IRC 6110 with taxpayer identifiers redacted."
+  },
+  "size": {
+    "records_estimate": 80000,
+    "bytes_estimate": 14000000000,
+    "tokens_estimate": 226000000,
+    "kind": "text",
+    "method": "Audit re-derivation. Index has 393 full pages x 200 + 54 = 78,654 rows, about 0.76 PDFs per row so about 60,000 distinct PDFs. pdftotext + estimate_text on 32 PDFs sampled from 8 index pages spanning 1999-2026: mean 2.6k tokens per PDF including the image-only ones (7 of 32 had no text layer, counted as 0), so 60k x 2.6k = 156M. Bulletins: pdftotext on 8 weekly bulletins from 2003-2024 gave a mean of 56k tokens; about 1,250 bulletins x 56k = 70M. Total about 226M. Image-only PDFs need OCR and are not counted.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IRS Written Determinations page and /pub/irs-wd PDFs (official)",
+      "url": "https://www.irs.gov/written-determinations",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Index query parameters and PDF naming."
+    },
+    {
+      "name": "IRS Internal Revenue Bulletin archive (official)",
+      "url": "https://www.irs.gov/irb",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "irbYY-NN.pdf naming."
+    },
+    {
+      "name": "Tax Notes / Bloomberg Tax",
+      "url": "https://www.taxnotes.com/",
+      "license": "proprietary",
+      "used": "no",
+      "notes": "Commercial indexes of the same rulings."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 25,
+    "full_fetch_notes": "limit counts index rows from the newest page (25 rows, plus the newest 2 bulletins). Full run: 394 index pages, about 60k PDFs (about 10 GB), about 1,250 bulletins (about 3 GB); sequential, hours, resumable. Image-only PDFs need OCR later."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "IRC section (UILC)",
+      "note": "Rulings interpret specific Internal Revenue Code sections."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "note": "Litigated tax controversies applying the same law."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "CFR / Treasury Decision",
+      "note": "Proposed and final Treasury regulations published in both the Register and bulletins."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "note": "Rulings apply 26 CFR."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "influences",
+      "note": "Companies cite private letter rulings and tax positions in 8-K, 10-K and merger proxy statements."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "note": "Aggregate statistics on the returns the rulings concern."
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "note": "GAO and TIGTA audits of IRS rulings practice."
+    },
+    {
+      "to": "irs-forms-instructions-publications",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "Forms, instructions and publications state the IRS position that private letter rulings and bulletins apply to specific cases."
+    },
+    {
+      "to": "irs-taxpayer-advocate-reports",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "The Taxpayer Advocate reports criticise and propose changes to IRS guidance and rulings practice."
+    },
+    {
+      "to": "jct-committee-prints",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "JCT explanations of tax legislation are the legislative background to the Code sections that rulings interpret."
+    },
+    {
+      "to": "treasury-tax-policy-documents",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "Treasury tax policy documents (Greenbook, regulatory agenda) set out the policy the rulings implement."
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "IRC section",
+      "note": "The Internal Revenue Manual is the IRS procedure that governs how rulings and determination letters are issued."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS Internal Revenue Manual",
+      "url": "https://www.irs.gov/irm",
+      "why": "IRS operating manual, large HTML text corpus."
+    },
+    {
+      "name": "IRS Publications, forms and instructions (irs-pdf)",
+      "url": "https://www.irs.gov/downloads/irs-pdf",
+      "why": "Several thousand PDFs of forms and instructions; textual tax guidance."
+    },
+    {
+      "name": "IRS Chief Counsel Advice (CCA) and Chief Counsel notices",
+      "url": "https://www.irs.gov/lawyers-and-tax-professionals/chief-counsel-advice",
+      "why": "Legal advice memoranda released under 6110."
+    },
+    {
+      "name": "IRS FAQs, Tax Topics, and Interactive Tax Assistant",
+      "url": "https://www.irs.gov/help/ita",
+      "why": "Q&A style guidance."
+    },
+    {
+      "name": "IRS Revenue Rulings, Revenue Procedures, Notices (irs-drop)",
+      "url": "https://www.irs.gov/downloads/irs-drop",
+      "why": "Individual PDFs of each ruling before they appear in the bulletin; directory listing blocked, linked from pages."
+    },
+    {
+      "name": "Treasury Inspector General for Tax Administration (TIGTA) reports",
+      "url": "https://www.tigta.gov/reports",
+      "why": "Audit reports on IRS operations."
+    },
+    {
+      "name": "Tax Court of Canada / UK First-tier Tribunal Tax decisions",
+      "url": "https://www.bailii.org/uk/cases/UKFTT/TC/",
+      "why": "Non-US tax adjudication text."
+    }
+  ]
+}

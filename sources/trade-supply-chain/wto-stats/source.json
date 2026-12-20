@@ -1,0 +1,194 @@
+{
+  "id": "wto-stats",
+  "name": "WTO Stats: BaTIS and TiSMoS services trade datasets, and the WTO Time Series API",
+  "vertical": "trade-supply-chain",
+  "publisher": "World Trade Organization (with OECD for BaTIS)",
+  "jurisdiction": "Global",
+  "homepage": "https://stats.wto.org/",
+  "description": "The WTO's statistical datasets: the OECD-WTO Balanced Trade in Services database (BaTIS, bilateral services trade by EBOPS category for about 200 economies since 2005, with reported and balanced values), Trade in Services by Mode of Supply (TiSMoS) with foreign-affiliate sales, and, via the Time Series API, merchandise trade, applied and bound tariffs, non-tariff measures and trade-policy indicators. It carries the services and tariff dimensions that customs data lack.",
+  "data_types": [
+    "services trade",
+    "tariffs",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "json"
+  ],
+  "identifiers": [
+    "EBOPS service item code",
+    "WTO reporter and partner code (ISO2 / 3-digit)",
+    "HS code (tariff indicators)"
+  ],
+  "update_frequency": "annual (BaTIS each November); API updated as data arrive",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None for the bulk zips; the Time Series API needs a free subscription key (WTO_API_KEY), quota per key",
+    "endpoints": [
+      "https://www.wto.org/english/res_e/statis_e/daily_update_e/OECD-WTO_BATIS_data_BPM6-1.zip",
+      "https://www.wto.org/english/res_e/statis_e/daily_update_e/Tismos.zip",
+      "https://api.wto.org/timeseries/v1/indicators",
+      "https://api.wto.org/timeseries/v1/data"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "The bulk zips are open files. The Time Series API (merchandise, tariffs) needs a free key and is therefore a separate optional step in the same fetcher."
+  },
+  "license": {
+    "name": "WTO statistics: no reuse licence found on the data pages",
+    "url": "https://www.wto.org/english/res_e/statis_e/trade_datasets_e.htm",
+    "redistribution": "unknown",
+    "notes": "The previous URL (info_e/disclaim_e.htm) is a 404 and the bulk-datasets page states no reuse terms. For related WTO IDB/CTS data the WITS terms say downloads may not be distributed for profit or commercial advantage and third-party redistribution needs WTO Secretariat approval. Treat BaTIS/TiSMoS as unknown until WTO confirms (func-statistics@wto.org)."
+  },
+  "size": {
+    "records_estimate": 50000000,
+    "bytes_estimate": 3180000000,
+    "tokens_estimate": 1850000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "imf-data",
+      "oecd-data"
+    ],
+    "method": "Remote zip directory: BATIS BPM6 bulk csv is 3,127,349,390 bytes at ~62 B/row (50M rows); at 1.71 bytes/token measured on 500 rows = 1.83B tokens. TiSMoS csv 46 MB + FATS 2 MB add ~25M tokens. Time Series API data (merchandise and tariff series) not counted: no key to measure it. BaTIS builds on IMF/OECD/Eurostat reports, so 30% is treated as overlap.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [
+      "OPTIONAL, only for the Time Series API (merchandise trade, tariffs). The bulk BaTIS and TiSMoS files need nothing.",
+      "Open https://apiportal.wto.org/ and click Sign up; create a free account with your own email and verify it.",
+      "Go to Products, subscribe to 'Timeseries' (free) and copy the Primary key from your Profile.",
+      "Add the line WTO_API_KEY=<your key> to the .env file in the open-financial-data root.",
+      "Verify: ./ofd test wto-stats --limit 3 and check .samples/wto-stats/indicators.json and data/."
+    ],
+    "env": [
+      "WTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "WTO Data Portal and Time Series API (official)",
+      "url": "https://apiportal.wto.org/",
+      "license": "WTO terms",
+      "used": "yes",
+      "notes": "Endpoints and parameters for indicators and data."
+    },
+    {
+      "name": "wtoapi / pywto wrappers on GitHub",
+      "url": "https://github.com/search?q=api.wto.org+timeseries&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small community wrappers around the same endpoints; not needed."
+    },
+    {
+      "name": "OECD-WTO BaTIS methodology",
+      "url": "https://www.wto.org/english/res_e/statis_e/trade_datasets_e.htm",
+      "license": "WTO terms",
+      "used": "consulted",
+      "notes": "Bulk file layout and codes."
+    }
+  ],
+  "prior_art_searched": "WTO trade datasets page, WTO API portal, GitHub code search for api.wto.org, PyPI wto",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit = rows from the BaTIS bulk csv (via Range inside the 1 GB remote zip); TiSMoS zip downloaded whole (6.5 MB). Full run downloads BaTIS BPM6 (~0.9 GB zipped, 3.1 GB csv) and TiSMoS resumably; with WTO_API_KEY set it also pulls every indicator in the API catalogue (500+). The superseded BPM5 BaTIS file is skipped. The WTO Tariff Download Facility (ttd.wto.org) bulk tariff files are not fetched (see leads)."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "country",
+      "note": "Merchandise trade, whereas BaTIS covers services."
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "HS code, country",
+      "note": "Tariffs (TRAINS, WTO IDB) overlap and cross-validate."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, services category",
+      "note": "BaTIS balances partner reports with IMF balance-of-payments services data."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Value-added trade including services."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Cross-border financial services flows."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "tariff nomenclature",
+      "note": "EU tariff legislation underlies the tariff series in the WTO API."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "country",
+      "note": "Goods trade base for the same country pairs."
+    },
+    {
+      "to": "wto-rtais-regional-trade-agreements",
+      "type": "complements",
+      "via": "country",
+      "note": "Regional trade agreements database from the WTO."
+    },
+    {
+      "to": "wto-dispute-settlement-cases",
+      "type": "complements",
+      "via": "country",
+      "note": "Trade statistics versus disputes among the same members."
+    }
+  ],
+  "leads": [
+    {
+      "name": "WTO Tariff Download Facility (ttd.wto.org) and Integrated Database (IDB)",
+      "url": "https://ttd.wto.org/",
+      "why": "MFN applied and bound tariffs by HS line per member; bulk downloads by reporter (registration or JS app)."
+    },
+    {
+      "name": "WTO documents online (docs.wto.org): dispute panel reports, Trade Policy Reviews",
+      "url": "https://docs.wto.org/",
+      "why": "Large corpus of trade-law and policy text (panel and Appellate Body reports, TPRs, notifications)."
+    },
+    {
+      "name": "WTO Regional Trade Agreements database (rtais.wto.org)",
+      "url": "https://rtais.wto.org/",
+      "why": "Text of every notified FTA with notification metadata."
+    },
+    {
+      "name": "WTO Integrated Trade Intelligence Portal (I-TIP) goods and services",
+      "url": "https://i-tip.wto.org/",
+      "why": "Notified non-tariff measures and services commitments."
+    },
+    {
+      "name": "WTO World Tariff Profiles and World Trade Statistical Review (PDF)",
+      "url": "https://www.wto.org/english/res_e/statis_e/world_tariff_profiles_e.htm",
+      "why": "Annual publications with commentary text."
+    },
+    {
+      "name": "WTO Dispute Settlement case pages",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/find_dispu_cases_e.htm",
+      "why": "Case-level documents with complainant, respondent and product."
+    }
+  ]
+}

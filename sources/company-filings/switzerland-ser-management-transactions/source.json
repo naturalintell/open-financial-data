@@ -1,0 +1,112 @@
+{
+  "id": "switzerland-ser-management-transactions",
+  "name": "Swiss management transactions notifications (SIX Exchange Regulation)",
+  "vertical": "company-filings",
+  "publisher": "SIX Exchange Regulation, Disclosure Office",
+  "jurisdiction": "CH",
+  "homepage": "https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html",
+  "description": "Every notification of directors' and executives' dealings in shares of Swiss-listed issuers: issuer, ISIN, transaction date, buy or sell, quantity, price per security in CHF, total amount and the notifier's function code. It is the Swiss analogue of SEC Form 4 and a direct signal for insider-trading event studies.",
+  "data_types": [
+    "insider-trading",
+    "filings",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ISIN",
+    "SIX issuer id (notificationSubmitterId)",
+    "notification id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2023-12 (rolling record of the current register)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; fetcher throttles per host",
+    "endpoints": [
+      "https://www.ser-ag.com/sheldon/management_transactions/v1/overview.json?pageSize=1000&pageNumber={n}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON, 7 pages of 1000 for the whole register. Only notifications since December 2023 are online."
+  },
+  "license": {
+    "name": "SIX Exchange Regulation website disclaimer: all rights reserved",
+    "url": "https://www.ser-ag.com/en/legal/disclaimer.html",
+    "redistribution": "no",
+    "notes": "Checked section 10: reproduction, transmission or use of the site content for public or commercial purposes without prior written consent of SIX is prohibited. The previously cited /en/legal-notices.html URL 404s. Public register, but obtain SIX consent before redistributing."
+  },
+  "size": {
+    "records_estimate": 6717,
+    "bytes_estimate": 3600000,
+    "tokens_estimate": 800000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API totalCount 6,717 x about 535 bytes of compact JSON (measured on 100 newest rows) = 3.6 MB, over the 4.53 bytes/token measured by ./ofd test.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub and PyPI for ser-ag.com scrapers (found a few R/Python notebooks that call this same /sheldon/ JSON endpoint); the site's own XHR endpoint was used.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = newest N notifications (single request). Full run is 7 requests, 4 MB; re-run periodically since only a rolling window is online."
+  },
+  "edges": [
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "ISIN / issuer",
+      "note": "US Form 3/4/5 analogue for Swiss issuers."
+    },
+    {
+      "to": "switzerland-ser-significant-shareholders",
+      "type": "complements",
+      "via": "ISIN / issuer id",
+      "note": "Same disclosure office, holdings thresholds vs insider dealings."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Issuer LEI."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "ticker (map ISIN to ticker externally)",
+      "note": "Price reaction to insider trades."
+    },
+    {
+      "to": "uk-fca-national-storage-mechanism",
+      "type": "complements",
+      "via": "ISIN (PDMR notices under UK MAR vs Swiss management transactions)",
+      "note": "UK MAR PDMR notifications analogue."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "issuer name / LEI",
+      "note": "Issuer annual reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SIX Exchange Regulation ad hoc announcements and other notifications",
+      "url": "https://www.ser-ag.com/en/resources/notifications-market-participants.html",
+      "why": "Other disclosure registers (ad hoc publicity, sanctions, listed issuers) on the same site."
+    }
+  ]
+}

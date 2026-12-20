@@ -1,0 +1,170 @@
+{
+  "id": "usda-ers-rural-urban-codes",
+  "name": "USDA ERS rural-urban classifications: RUCC, RUCA, Urban Influence Codes and County Typology Codes",
+  "vertical": "macro",
+  "publisher": "USDA Economic Research Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes",
+  "description": "The standard rural-urban classifications of US places: Rural-Urban Continuum Codes (1 to 9 by metro size and adjacency, county, 1974-2023), Rural-Urban Commuting Area codes (tract and ZIP, 1990-2020), Urban Influence Codes (county, 1993-2024) and County Typology Codes (farming, mining, manufacturing, government, recreation dependence, low employment, population loss, persistent poverty; 1979-2025). They are the ready-made place-type covariates for lending, deposit, branch-closure, broadband and disaster analysis outside metros.",
+  "data_types": [
+    "place classification",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "xls"
+  ],
+  "identifiers": [
+    "county FIPS",
+    "census tract FIPS",
+    "ZIP code",
+    "CBSA"
+  ],
+  "update_frequency": "RUCC/UIC decennial with census-based updates; RUCA each census; typology every ~5 years",
+  "coverage": {
+    "start": "1974",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://www.ers.usda.gov/data-products/rural-urban-continuum-codes",
+      "https://www.ers.usda.gov/data-products/rural-urban-commuting-area-codes",
+      "https://www.ers.usda.gov/data-products/urban-influence-codes",
+      "https://www.ers.usda.gov/data-products/county-typology-codes"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain files, but ers.usda.gov's gateway returns 403 to the stock python-urllib User-Agent; the project's honest User-Agent is accepted. Download links are discovered by scraping each data-product page (they carry cache-busting ids)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usda.gov/policies-and-links",
+    "redistribution": "yes",
+    "notes": "USDA ERS data are federal works; cite ERS. Re-check: usda.gov/policies-and-links returns 403 to non-browser clients, so the page could not be machine-checked; ERS publications state that data products are federal works."
+  },
+  "size": {
+    "records_estimate": 900000,
+    "bytes_estimate": 80700731,
+    "tokens_estimate": 22000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Range totals of all 30 csv/xls/xlsx links on the four pages = 80,700,731 bytes (36.0 MB csv, 44.7 MB xls/xlsx). csv at 3.2 bytes/token = 11M tokens; xls/xlsx assumed to expand to roughly the same text again (older vintages have no csv) = ~22M total. Not measurable for binary spreadsheets.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ERS data product pages",
+      "url": "https://www.ers.usda.gov/data-products/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Layout of data-product pages."
+    },
+    {
+      "name": "ruralurbancodes R/python packages",
+      "url": "https://github.com/topics/rural-urban-continuum-codes",
+      "license": "various",
+      "used": "no",
+      "notes": "Wrappers over the same downloads."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "No limit: scrapes the four data-product pages and downloads all 30 csv/xls/xlsx links (81 MB), resumable. xls/xlsx need a third-party reader in the parsing stage."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "county FIPS / census tract",
+      "note": "Rural tract and county flags for mortgage lending (HMDA rural designations use USDA/ERS RUCC and UIC)."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "Branch and deposit density by rural-urban class; FDIC rural/underserved classification."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "Branch closures in nonmetro and persistent-poverty counties."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "joins_on",
+      "via": "county FIPS / ZIP",
+      "note": "SBA lending by rural class (RUCA by ZIP)."
+    },
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "Crop insurance by farming-dependent county type."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "joins_on",
+      "via": "county FIPS",
+      "note": "County economic aggregates by type."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "County code changes between vintages."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "tract / ZCTA",
+      "note": "RUCA ZIP (ZCTA) to tract mappings."
+    },
+    {
+      "to": "census-population-estimates",
+      "type": "joins_on",
+      "via": "county FIPS"
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "county FIPS to metro / nonmetro"
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP / tract to RUCA code"
+    }
+  ],
+  "leads": [
+    {
+      "name": "USDA ERS Food Access Research Atlas",
+      "url": "https://www.ers.usda.gov/data-products/food-access-research-atlas",
+      "why": "Tract-level low-income, low-access flags."
+    },
+    {
+      "name": "USDA ERS Atlas of Rural and Small-Town America",
+      "url": "https://www.ers.usda.gov/data-products/atlas-of-rural-and-small-town-america",
+      "why": "County-level population, jobs, income and veterans series."
+    },
+    {
+      "name": "CDFI Fund Investment Areas / Low-Income Communities (NMTC)",
+      "url": "https://www.cdfifund.gov/",
+      "why": "Tract eligibility for New Markets Tax Credit based on poverty and income."
+    }
+  ]
+}

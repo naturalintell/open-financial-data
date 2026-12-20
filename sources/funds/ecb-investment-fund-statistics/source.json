@@ -1,0 +1,179 @@
+{
+  "id": "ecb-investment-fund-statistics",
+  "name": "ECB Investment Fund Statistics (IVF): euro-area investment fund balance sheets and flows by country, fund type and instrument",
+  "vertical": "funds",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/IVF",
+  "description": "Monthly and quarterly series (2008 onward) for investment funds resident in the euro area and other EU countries: holdings by instrument, currency, counterparty sector and country, issuance, redemptions and valuation changes, for equity, bond, mixed, hedge, real-estate and other funds, plus money market funds. One record is one observation of one series with 11 key dimensions. It is the aggregate, macro-statistical counterpart of fund-level registers and N-PORT-style holdings.",
+  "data_types": [
+    "statistics",
+    "balance_sheet",
+    "flows",
+    "time_series"
+  ],
+  "formats": [
+    "csv",
+    "sdmx"
+  ],
+  "identifiers": [
+    "SDMX series key",
+    "ISO country code",
+    "fund type (IVF_REP_SECTOR)",
+    "instrument (IVF_ITEM)"
+  ],
+  "update_frequency": "monthly (quarterly breakdowns)",
+  "coverage": {
+    "start": "2008-12",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; one request per reporting area, throttled by the fetcher",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/IVF/.{AREA}..........?format=csvdata&detail=dataonly",
+      "https://data-api.ecb.europa.eu/service/dataflow/ECB/IVF"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST. Whole-dataset requests time out, so the fetcher requests one reporting area at a time (about 1M rows, 80 MB each)."
+  },
+  "license": {
+    "name": "ECB statistical data reuse policy (attribution)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reuse including commercial is permitted with source acknowledgement."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 2000000000,
+    "tokens_estimate": 1260000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "Live counts with lastNObservations=1 give 563,803 series across the 26 areas (U2 36.8k, most euro-area countries 24.7k, HR 7.3k). AT has 19,953 series and 997,511 rows (79.3 MB, about 50 observations per series, 80 bytes per row); at 40-50 observations per series on average that is about 25M rows and about 2.0 GB (U2 alone about 160 MB). 1.59 bytes/token measured by ./ofd test (long repeated series keys) gives about 1.26B tokens. The ECB Data Portal source lists IVF among its flows, so most of it is counted there; unique_fraction 0.1 reflects that.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/data",
+      "license": "ECB",
+      "used": "yes",
+      "notes": "Official SDMX 2.1 REST syntax; key structure and csvdata format taken from it."
+    },
+    {
+      "name": "sdmx1 / pandaSDMX",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Generic SDMX clients; not needed, plain CSV is enough."
+    }
+  ],
+  "prior_art_searched": "ECB data portal docs, GitHub (sdmx clients, ecbdata).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of reporting areas (U2 euro area first); sample uses lastNObservations=1. Full run: 26 requests of about 80 MB each (several minutes per area), resumable per area, about 2 GB (U2 is the largest, about 160 MB). Parse by joining OBS_VALUE with the IVF_ITEM / IVF_REP_SECTOR code lists from the dataflow structure."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "dataflow IVF",
+      "note": "IVF is one dataflow of the ECB Data Portal."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "fund domicile / fund type",
+      "note": "Fund-level UCITS/AIF registers vs aggregate fund balance sheets."
+    },
+    {
+      "to": "ecb-securities-holdings-and-issues-statistics",
+      "type": "complements",
+      "via": "instrument, sector",
+      "note": "Investment funds' securities holdings vs issuance and holdings by sector."
+    },
+    {
+      "to": "ecb-pension-fund-statistics",
+      "type": "complements",
+      "via": "country, instrument",
+      "note": "Sister non-bank financial sector statistics."
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "complements",
+      "via": "money market funds",
+      "note": "MMF balance sheets feed euro short-term money markets."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "fund asset classes",
+      "note": "US mutual fund and ETF sector balance sheets."
+    },
+    {
+      "to": "ireland-cbi-fund-registers",
+      "type": "joins_on",
+      "via": "country IE, fund type",
+      "note": "Ireland and Luxembourg dominate euro-area fund assets."
+    },
+    {
+      "to": "ici-investment-company-statistics",
+      "type": "complements",
+      "via": "fund type",
+      "note": "Global industry totals vs euro-area ECB aggregates."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "country",
+      "note": "Macro context by member state."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country, sector",
+      "note": "Cross-border and NBFI statistics."
+    },
+    {
+      "to": "sec-nmfp-data-sets",
+      "type": "complements",
+      "via": "money market funds",
+      "note": "US money market fund holdings vs euro-area MMF aggregates."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "fund type",
+      "note": "US fund-level holdings against euro-area aggregates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB Investment fund statistics press releases and methodology",
+      "url": "https://www.ecb.europa.eu/stats/financial_corporations/investment_funds/html/index.en.html",
+      "why": "Text releases explaining each quarter's flows."
+    },
+    {
+      "name": "ECB Money Market Fund statistics (MMF dataflows)",
+      "url": "https://data-api.ecb.europa.eu/service/dataflow/ECB",
+      "why": "Check whether MMF series sit in a separate flow."
+    },
+    {
+      "name": "EFAMA quarterly statistical releases",
+      "url": "https://www.efama.org/data-research",
+      "why": "European fund industry totals (site blocks automated access)."
+    }
+  ]
+}

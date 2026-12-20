@@ -1,0 +1,140 @@
+{
+  "id": "ssbci-transactions-dataset",
+  "name": "Treasury SSBCI Transactions Dataset (state venture and credit programmes, 2011-2016)",
+  "vertical": "private-markets",
+  "publisher": "US Department of the Treasury",
+  "jurisdiction": "US",
+  "homepage": "https://catalog.data.gov/dataset/state-small-business-credit-initiative-ssbci-transactions-dataset",
+  "description": "Transaction-level data on every loan, loan guarantee, collateral support and venture capital investment made under the US Treasury's original State Small Business Credit Initiative (SSBCI, 2011 to 2016): state, programme, disbursement date, amount of SSBCI funds and concurrent private financing, borrower ZIP code, NAICS, employees, revenue, year incorporated, jobs created and retained, and for VC deals the fund category. About 22,000 rows. It is one of very few public datasets that shows early-stage private investment at deal level with public-money leverage ratios.",
+  "data_types": [
+    "structured",
+    "transactions"
+  ],
+  "formats": [
+    "csv",
+    "pdf"
+  ],
+  "identifiers": [
+    "unique_id (state_year_program_n)",
+    "state FIPS/USPS",
+    "ZIP code",
+    "NAICS code",
+    "lender name"
+  ],
+  "update_frequency": "static (released with the 2016 annual report, 19 October 2016)",
+  "coverage": {
+    "start": "2011",
+    "end": "2016-12-31"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none",
+    "endpoints": [
+      "https://home.treasury.gov/system/files/256/SSBCI-Transactions-Dataset.csv",
+      "https://home.treasury.gov/system/files/256/SSBCI-Data-Definitions.pdf",
+      "https://home.treasury.gov/system/files/256/SSBCI-Data-Documentation.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 6.4 MB keyless CSV plus four small PDFs."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.usa.gov/government-works",
+    "redistribution": "yes",
+    "notes": "Published by Treasury on home.treasury.gov and listed on data.gov. Borrower names are not included; the release protocol describes suppression rules."
+  },
+  "size": {
+    "records_estimate": 21964,
+    "bytes_estimate": 6418698,
+    "tokens_estimate": 2400000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED: Content-Length of the CSV is 6,418,698 bytes and a full download shows 21,965 lines (21,964 transactions). The 300-row sample measured 2.62 bytes per token by the harness (many sparse empty-field commas); 6.42 MB / 2.62 = 2.45M, rounded to 2.4M. PDFs add about 40k tokens and are not counted.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub and data.gov searches for SSBCI transaction dataset loaders; Treasury's own data.gov listing is the only access path and the file is a plain CSV, so no scraper is needed.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "One CSV (6.4 MB) and four PDFs (about 0.5 MB): seconds. The CSV is frozen at 2016; SSBCI 2.0 data is in treasury-ssbci2-reports.",
+    "sample_limit_meaning": "N = approximate CSV rows (bytes capped at N*300, cut at a line boundary); the four PDFs are always downloaded whole."
+  },
+  "edges": [
+    {
+      "to": "sba-sbic",
+      "type": "complements",
+      "via": "NAICS / state",
+      "note": "SBICs and SSBCI venture programmes finance the same small-cap companies."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "ZIP code, NAICS",
+      "note": "SBA loan data for comparison of public-credit small business lending."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "complements",
+      "via": "ZIP code, NAICS",
+      "note": "Other federal small business finance programmes in the same period (2020+)."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "ZIP code, NAICS",
+      "note": "SSBCI VC programmes co-invest with SBIR-funded firms."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "state, year, amount",
+      "note": "SSBCI-backed VC deals often accompany Reg D rounds."
+    },
+    {
+      "to": "census-susb",
+      "type": "joins_on",
+      "via": "NAICS, state",
+      "note": "Statistics of US Businesses by state and industry give the denominator for SSBCI penetration."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "state, year",
+      "note": "Business formation and survival in the same states."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "programme",
+      "note": "Federal obligations to states under SSBCI appear in spending data."
+    },
+    {
+      "to": "treasury-ssbci2-reports",
+      "type": "complements",
+      "via": "state, programme, NAICS, ZIP",
+      "note": "SSBCI 2.0 (2022 onwards) continues the same programme family; same transaction fields, different years."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SSBCI Summary of States annual reports 2011-2016",
+      "url": "https://home.treasury.gov/policy-issues/small-business-programs/state-small-business-credit-initiative-ssbci/ssbci-program-reports",
+      "why": "State-by-state narrative and aggregates (PDF) that explain the transaction file."
+    },
+    {
+      "name": "SSBCI Data Documentation and Definitions",
+      "url": "https://home.treasury.gov/system/files/256/SSBCI-Data-Documentation.pdf",
+      "why": "Variable definitions needed to parse VC_cat and trans_type; downloaded alongside the CSV."
+    }
+  ]
+}

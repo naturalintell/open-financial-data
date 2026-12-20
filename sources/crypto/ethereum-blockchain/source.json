@@ -1,0 +1,196 @@
+{
+  "id": "ethereum-blockchain",
+  "name": "Ethereum blockchain (AWS Public Blockchain Data, Parquet)",
+  "publisher": "Amazon Web Services (AWS Public Blockchain Data)",
+  "jurisdiction": "Global",
+  "homepage": "https://registry.opendata.aws/aws-public-blockchain/",
+  "description": "Every Ethereum block, transaction, event log, token transfer, internal call trace and contract deployment since genesis (30 Jul 2015), as daily Parquet partitions. The settlement layer for DeFi, stablecoins and tokenised assets: it holds every ERC-20/721/1155 transfer and every smart-contract event, the raw material for on-chain flow, liquidity and risk analysis.",
+  "data_types": [
+    "blockchain ledger",
+    "transactions",
+    "event logs",
+    "token transfers",
+    "traces",
+    "structured"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "Ethereum tx hash",
+    "Ethereum block number/hash",
+    "Ethereum address",
+    "ERC-20 contract address",
+    "event topic0"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015-07-30",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; anonymous S3 over HTTPS, listing 1000 keys per request",
+    "endpoints": [
+      "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/?list-type=2&prefix=v1.0/eth/",
+      "s3://aws-public-blockchain/v1.0/eth/{blocks,transactions,logs,token_transfers,traces,contracts}/date=YYYY-MM-DD/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open anonymous S3 bucket, plain HTTPS GETs, no key. Rated 2 because of volume (about 24,600 files, 7.9 TB of Parquet) and the need for a Parquet reader to decode."
+  },
+  "license": {
+    "name": "MIT-0 (AWS sample/data licence)",
+    "url": "https://github.com/aws-samples/digital-assets-examples/blob/main/LICENSE",
+    "redistribution": "yes",
+    "notes": "Registry points to the MIT-0 licence of aws-samples/digital-assets-examples. Ledger data itself is public."
+  },
+  "size": {
+    "records_estimate": 26610505,
+    "bytes_estimate": 12600000000000,
+    "tokens_estimate": 1270000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Bucket listing measured 7.9 TB of snappy Parquet across six tables (traces 4.43 TB, transactions 1.54 TB, logs 1.37 TB, token_transfers 0.51 TB, contracts 33 GB, blocks 20 GB; 24,600 files); all are fetched. Counted for tokens: blocks + transactions + contracts only (about 1.59 TB Parquet). traces (raw internal-call dumps), logs (hex topics and data) and token_transfers (derived from logs) are excluded as hash-dominated, the same rule applied to the multichain source. Parquet-to-text expansion assumed 1.6x (ratio measured on the Bitcoin tables, 1.5 KB Parquet vs 2.4 KB JSON per tx), giving 2.5 TB of text; a 175-tx block fetched as JSON-RPC measured 2.02 bytes/token with the harness estimator. 2.5e12 / 2.0 = 1.27e12 tokens. bytes_estimate (12.6 TB) covers everything fetched. Later revision: the earlier figure (5.9e12) counted traces and logs.",
+    "confidence": "low",
+    "notes": "Overwhelmingly hex (hashes, calldata). Counting only blocks, transactions and contracts; traces and logs are fetched but not counted. Parquet expansion factor is borrowed from Bitcoin, so confidence stays low."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AWS Public Blockchain Data (registry + analytics notebooks)",
+      "url": "https://github.com/aws-samples/digital-assets-examples",
+      "license": "MIT-0",
+      "used": "consulted",
+      "notes": "Documents bucket layout and schemas; the fetcher lists and downloads the same keys with plain HTTPS."
+    },
+    {
+      "name": "ethereum-etl",
+      "url": "https://github.com/blockchain-etl/ethereum-etl",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Original exporter whose schemas this dataset follows; needs a full node so not used."
+    },
+    {
+      "name": "Paradigm Cryo",
+      "url": "https://github.com/paradigmxyz/cryo",
+      "license": "MIT/Apache-2.0",
+      "used": "no",
+      "notes": "Extracts the same tables from an RPC node into Parquet; needs an archive node."
+    },
+    {
+      "name": "BigQuery public dataset crypto_ethereum",
+      "url": "https://console.cloud.google.com/marketplace/product/ethereum/crypto-ethereum-blockchain",
+      "license": "public",
+      "used": "no",
+      "notes": "Needs a Google Cloud account."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of files per table (oldest first). Full run lists the bucket (about 25 list calls) and downloads about 24,600 files, 7.9 TB; resumable. Parquet saved raw. Recent partitions are large (hundreds of MB each); budget weeks of bandwidth or fetch tables selectively by editing TABLES."
+  },
+  "edges": [
+    {
+      "to": "bitcoin-blockchain",
+      "type": "complements",
+      "note": "Other major base chain; identical bucket layout."
+    },
+    {
+      "to": "defillama-api",
+      "type": "reports_on",
+      "via": "contract address",
+      "note": "DefiLlama TVL/volume is computed from these contracts and events."
+    },
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "note": "Centralised-exchange price/trade data for ETH and tokens."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "joins_on",
+      "via": "ERC-20 contract address",
+      "note": "CoinGecko coin records carry contract addresses per chain."
+    },
+    {
+      "to": "snapshot-governance",
+      "type": "complements",
+      "note": "On-chain token holders vs off-chain DAO votes."
+    },
+    {
+      "to": "ethereum-eips",
+      "type": "governs",
+      "note": "EIPs/ERCs define the transaction types, token standards and events in this data."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "reports_on",
+      "via": "Ethereum address",
+      "note": "SDN entries list sanctioned Ethereum addresses (e.g. mixers)."
+    },
+    {
+      "to": "ethbeat-l2beat",
+      "type": "complements",
+      "note": "Rollups settle to Ethereum; ETHBEAT (formerly L2BEAT) tracks value secured."
+    },
+    {
+      "to": "google-bigquery-public-blockchain-datasets",
+      "type": "complements",
+      "via": "block number, transaction hash",
+      "note": "Same chain offered again in BigQuery (with decoded traces and token transfers); counted once, here."
+    },
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "complements",
+      "via": "chain, block number",
+      "note": "Same bucket family for Arbitrum and Base rollups."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Etherscan labels / eth-labels datasets",
+      "url": "https://github.com/brianleect/etherscan-labels",
+      "why": "Address labels (exchanges, protocols) to turn raw addresses into entities."
+    },
+    {
+      "name": "ethereum-lists/chains",
+      "url": "https://github.com/ethereum-lists/chains",
+      "why": "Registry of EVM chains and chain ids, joins other chain datasets."
+    },
+    {
+      "name": "Uniswap token lists and Trust Wallet assets",
+      "url": "https://github.com/trustwallet/assets",
+      "why": "Token metadata and logos by contract address."
+    },
+    {
+      "name": "4byte / openchain signature database",
+      "url": "https://openchain.xyz/signatures",
+      "why": "Decodes function selectors and event topics in calldata and logs."
+    },
+    {
+      "name": "Sourcify verified contracts repository",
+      "url": "https://sourcify.dev/",
+      "why": "Verified Solidity source and ABIs for deployed contracts: large source-code text corpus."
+    },
+    {
+      "name": "Ethereum beacon chain data (staking, validators)",
+      "url": "https://github.com/ethereum/beacon-APIs",
+      "why": "Proof-of-stake validator and staking data not in the execution-layer tables."
+    },
+    {
+      "name": "Google BigQuery crypto_ethereum",
+      "url": "https://cloud.google.com/blog/products/data-analytics/ethereum-bigquery-public-dataset-smart-contract-analytics",
+      "why": "Same tables plus decoded contracts/tokens; needs a cloud account."
+    }
+  ],
+  "vertical": "crypto"
+}

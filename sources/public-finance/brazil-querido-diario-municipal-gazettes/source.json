@@ -1,0 +1,186 @@
+{
+  "id": "brazil-querido-diario-municipal-gazettes",
+  "name": "Querido Diario: Brazilian municipal official gazettes, full text (Open Knowledge Brasil aggregates)",
+  "vertical": "public-finance",
+  "publisher": "Open Knowledge Brasil (Querido Diario project)",
+  "jurisdiction": "BR",
+  "homepage": "https://queridodiario.ok.org.br/",
+  "description": "Full extracted text of the daily official gazettes (diarios oficiais) of Brazilian municipalities, one XML per municipality-year with one record per gazette edition. Gazettes carry procurement notices (licitacoes, pregoes, dispensas), contract extracts and amendments, budget laws, supplementary credit decrees, fiscal-responsibility reports, tax-law changes and municipal-bond and fund resolutions: the primary text of local public finance for thousands of municipalities.",
+  "data_types": [
+    "official gazette text",
+    "procurement notices",
+    "municipal legislation",
+    "budget and fiscal reports"
+  ],
+  "formats": [
+    "zip",
+    "xml"
+  ],
+  "identifiers": [
+    "IBGE municipality code (7 digits)",
+    "CNPJ",
+    "edition number",
+    "publication date",
+    "licitacao / contract number"
+  ],
+  "update_frequency": "continuous (aggregates rebuilt periodically per state-year)",
+  "coverage": {
+    "start": "1960s (sparse; dense from about 2010)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Static S3 objects (about 650 zips) plus a small listing API; no documented limit, the helper throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://queridodiario.ok.org.br/api/aggregates/{UF}",
+      "https://data.queridodiario.ok.org.br/aggregates/{UF}/{UF}_{YYYY}.zip",
+      "https://queridodiario.ok.org.br/api/gazettes?querystring=...&size=100 (search with excerpts and per-gazette txt_url)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Official static zips per state-year, listed by a keyless API; AC has no aggregates endpoint. About 14.1 GB compressed. The XML mixes prose with giant numeric annexes (one Aracaju edition is 51 MB of precatorio and asset tables), so a corpus build should drop numeric-table lines and boilerplate; that filter is part of the measurement below."
+  },
+  "license": {
+    "name": "Brazilian official acts (not copyrightable, Lei 9.610/1998 art. 8 IV); project code MIT",
+    "url": "https://github.com/okfn-brasil/querido-diario",
+    "redistribution": "conditional",
+    "notes": "Gazette contents are public acts. Open Knowledge Brasil states no separate data licence for the aggregates; the scraper, API and text-processing code are MIT. Gazettes can name private individuals (appointments, beneficiaries): a build should keep the finance sections only. Checked: okfn-brasil/querido-diario repository is MIT; no data licence is stated on the aggregates page."
+  },
+  "size": {
+    "records_estimate": 4500000,
+    "bytes_estimate": 50000000000,
+    "tokens_estimate": 1300000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: the aggregates API lists 649 state-year zips totalling 14.1 GB compressed (AC absent): 11.3 GB for 2013-2025, 1.9 GB for 2005-2012, 0.9 GB before 2005. Later re-measurement with the filter now implemented in fetch.py (prose lines of 30+ characters and 60%+ letters, repeated long lines dropped, 1,500-character chunks kept with 3+ distinct finance terms; tokens by cf estimate_text) on six full modern zips (AL 2023, ES 2023, RS 2023, MT 2022, DF 2022, SC 2022; 162 MB compressed): 74k to 132k finance tokens per compressed MB, weighted mean 100k (the earlier 146k figure was not reproduced). Estimate: 11.3 GB x 100k + 1.9 GB x 60k + 0.9 GB x 30k = about 1.27B, rounded to 1.3B. Pre-2005 zips are mostly poor OCR. Range 0.9B to 1.8B; the six-zip sample is small states and mid-size zips, not SP/RJ.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "okfn-brasil/querido-diario",
+      "url": "https://github.com/okfn-brasil/querido-diario",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scrapy spiders for 5,000+ municipal gazette sites; the raw gazette collection behind the aggregates."
+    },
+    {
+      "name": "okfn-brasil/querido-diario-api",
+      "url": "https://github.com/okfn-brasil/querido-diario-api",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Source of the /aggregates/{UF} and /gazettes endpoints used by fetch.py."
+    },
+    {
+      "name": "okfn-brasil/querido-diario-data-processing",
+      "url": "https://github.com/okfn-brasil/querido-diario-data-processing",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Apache Tika text extraction and OpenSearch indexing that produce the text in the zips."
+    },
+    {
+      "name": "jvanz/querido_diario (Hugging Face)",
+      "url": "https://huggingface.co/datasets/jvanz/querido_diario",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Community parquet dump (10M to 100M rows, 2022 snapshot); older and unlicensed, the official aggregates are preferred."
+    }
+  ],
+  "prior_art_searched": "GitHub okfn-brasil organisation, Hugging Face search 'querido', the project's OpenAPI document.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts state-year zips (the smallest zips above 3 MB; in sample mode only the first 3 municipalities of each zip are processed). Full run downloads about 650 zips, 14.1 GB, resumable (existing zips and existing text/*.jsonl are skipped); the largest are SP/RJ 2022-2024 at 200-400 MB. The construction step runs inside fetch.py in both modes and writes text/{UF}_{YYYY}.jsonl (ibge, edition, date, text chunk); zips are kept as the raw record. Whole zip is read into memory per member: the largest single XML member is tens of MB."
+  },
+  "edges": [
+    {
+      "to": "brazil-siconfi-finbra",
+      "type": "reports_on",
+      "via": "IBGE municipality code",
+      "note": "Gazettes carry the budget laws, credit decrees and fiscal reports behind the municipal accounts in SICONFI."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "via": "CNPJ / contract number",
+      "note": "Federal transfers and spending versus the local acts that use them."
+    },
+    {
+      "to": "tcepi-bidcorpus-brazil-tenders",
+      "type": "complements",
+      "via": "licitacao number / municipality",
+      "note": "Tender documents from one state's audit court; gazettes publish the notices and awards."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Federal procurement open data; gazettes cover municipal procurement."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Contract extracts name suppliers by CNPJ."
+    },
+    {
+      "to": "brazil-tcu-acordaos",
+      "type": "complements",
+      "via": "concept",
+      "note": "Federal audit court rulings on the same kind of procurement and fiscal irregularities."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "concept",
+      "note": "US local government finance, same role in another country."
+    },
+    {
+      "to": "brazil-diario-oficial-da-uniao",
+      "type": "complements",
+      "via": "concept (federal vs municipal gazette)",
+      "note": "Federal gazette with national acts; this is the municipal layer. No document overlap."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Querido Diario gazette search API (per-gazette txt_url, excerpts)",
+      "url": "https://queridodiario.ok.org.br/api/docs",
+      "why": "Theme-tagged gazettes (/gazettes/by_theme) would let a build pull only procurement or budget acts."
+    },
+    {
+      "name": "Diario Oficial da Uniao (INLABS XML)",
+      "url": "https://inlabs.in.gov.br/",
+      "why": "Federal gazette with the same finance acts at national level; free registration."
+    },
+    {
+      "name": "State gazettes (Diarios Oficiais estaduais) and TCE decisions",
+      "url": "https://www.tce.sp.gov.br/",
+      "why": "State audit courts publish municipal accounts opinions as text."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "OCR-extracted gazette XML is filtered into finance prose (procurement, contracts, budget and fiscal acts).",
+    "inputs": [
+      "state-year zips of municipality XML from data.queridodiario.ok.org.br"
+    ],
+    "steps": [
+      "fetch.py downloads each state-year zip and streams its XML members (regex on <diario>, <conteudo>, <numero_edicao>, <data_publicacao>, <municipio_codigo_ibge>)",
+      "drop lines shorter than 30 characters or with under 60% letters; drop identical lines longer than 60 characters already seen in the same member",
+      "split the remaining text per edition into 1,500-character chunks and keep chunks with 3 or more distinct finance terms (regex FIN in fetch.py: licitacao, pregao, contrato, orcamento, credito suplementar, empenho, receita, despesa, tributo, IPTU, convenio, aditivo, R$, divida, precatorio...)",
+      "write jsonl per zip to text/; no models or extra tools needed (./ofd fetch brazil-querido-diario-municipal-gazettes runs it)"
+    ],
+    "tools": [
+      "Python standard library"
+    ],
+    "compute": "About 14 GB read once; roughly 1 CPU-minute per 50 MB zip, under one CPU-day in total."
+  }
+}

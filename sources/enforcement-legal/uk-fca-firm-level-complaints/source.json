@@ -1,0 +1,139 @@
+{
+  "id": "uk-fca-firm-level-complaints",
+  "name": "UK FCA firm-level and aggregate complaints data (half-yearly, 2012 to date)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Conduct Authority",
+  "jurisdiction": "GB",
+  "homepage": "https://www.fca.org.uk/data/complaints-data",
+  "description": "Half-yearly Excel workbooks in which every FCA-regulated firm that received 500+ complaints (or 100,000+ per year for the largest) reports complaints opened, closed within 3 days / 8 weeks, upheld rate and redress paid, split by product (banking and cards, insurance and pure protection, home finance, investments, pensions). Companion aggregate workbooks give industry totals by product and cause. This is the regulator-side firm-level record of consumer complaints, the UK counterpart of the CFPB complaint database.",
+  "data_types": [
+    "complaints",
+    "statistics"
+  ],
+  "formats": [
+    "xlsx",
+    "xls"
+  ],
+  "identifiers": [
+    "firm name",
+    "parent group",
+    "FCA reporting period"
+  ],
+  "update_frequency": "half-yearly",
+  "coverage": {
+    "start": "2012-H2",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; about 56 workbooks of 0.05-0.15 MB each.",
+    "endpoints": [
+      "https://www.fca.org.uk/data/complaints-data",
+      "https://www.fca.org.uk/publication/data/firm-level-complaints-data-{yyyy}-h{1|2}.xlsx",
+      "https://www.fca.org.uk/publication/data/aggregate-complaints-data-{yyyy}-h{1|2}.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically a 1 (56 keyless Excel workbooks, about 8 MB), but the FCA website terms (clause 4.8(iii)) forbid scrapers, robots and any automated tool or computer code to access or copy site content without written consent, so the collection needs the FCA's permission. Rated 5 per the blocked rule."
+  },
+  "license": {
+    "name": "FCA website terms and copyright notice (FCA-owned; OGL only where expressly stated)",
+    "url": "https://www.fca.org.uk/legal",
+    "redistribution": "no",
+    "notes": "Checked https://www.fca.org.uk/legal (the previously listed /terms-and-conditions URL returns 404). Para 3.1 says the FCA owns the copyright; 3.2 allows download for personal use or use within one organisation. The Open Government Licence applies only to joint FCA/BoE/PRA statistical outputs where it is expressly stated, and para 2.3 says the narrative text in the Data section stays under the copyright notice. The complaints workbooks carry no OGL statement, so treat them as internal-use only and seek FCA permission before redistributing a derived corpus."
+  },
+  "size": {
+    "records_estimate": 40000,
+    "bytes_estimate": 8000000,
+    "tokens_estimate": 1200000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "56 workbooks discovered from the index page; sample of 4 recent workbooks was 404 KB (about 0.1 MB each, 11 sheets, 227 rows in the main sheet); 56 x 0.1 MB = about 6-8 MB of xlsx, roughly 4 bytes of sheet text per token after unzipping gives about 1.2M tokens. Assumed, not measured per token. Records estimate: about 10,900 value cells per firm-level workbook, 28 periods x 2 workbooks, so tens of thousands of firm rows.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "1. Email the FCA for written consent to collect the complaints data workbooks by script (contact route via https://www.fca.org.uk/legal); clause 4.8(iii) of the website terms forbids automated access without it.",
+      "2. Alternatively a person can open https://www.fca.org.uk/data/complaints-data in a browser and download each half-year workbook for use within their own organisation (clause 3.2).",
+      "3. If consent is given, restore a fetcher that downloads the workbook links listed on that page (about 56 files, 8 MB) and run ./ofd test uk-fca-firm-level-complaints."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FCA complaints data landing page",
+      "url": "https://www.fca.org.uk/data/complaints-data",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "The fetcher scrapes the xlsx hrefs from this index page plus two period pages."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI search for FCA complaints data scrapers; none maintained, the files are plain links.",
+  "fetch": {
+    "sample_limit": 0,
+    "declared": "blocked",
+    "blocked_reason": "FCA website terms (https://www.fca.org.uk/legal, clause 4.8(iii)) forbid scrapers, robots, spiders or any automated tool or computer code to access, acquire or copy site content or data without the FCA's prior written consent; the workbooks carry no OGL statement. fetch.py and test.json removed in the audit.",
+    "full_fetch_notes": "If consent is given: 56 workbooks (firm-level and aggregate, half-yearly, 2012 to date), about 8 MB; filenames follow https://www.fca.org.uk/publication/data/firm-level-complaints-data-{yyyy}-h{1|2}.xlsx and aggregate-complaints-data-{yyyy}-h{1|2}.xlsx. Parse with openpyxl/pandas (older .xls need xlrd)."
+  },
+  "edges": [
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "via": "firm name (FRN via register lookup)",
+      "note": "Complaints rows are per authorised firm; match name or group to the register to obtain the FRN."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "governs",
+      "via": "DISP 1.10 / DISP App 1 complaints reporting rules",
+      "note": "DISP 1.10B requires the half-yearly complaints return that this data publishes."
+    },
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "via": "firm name",
+      "note": "Complaints that fail firm resolution escalate to the Financial Ombudsman; decisions are the outcome side."
+    },
+    {
+      "to": "uk-fos-half-yearly-complaints-data",
+      "type": "complements",
+      "via": "firm name / business group",
+      "note": "Same firms, the ombudsman-side counts."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company name",
+      "note": "US counterpart of firm-level consumer complaints."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "reports_on",
+      "via": "company name / group parent",
+      "note": "Group parents map to Companies House registered companies."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name (LEI after name matching)",
+      "note": "Firm names can be linked to LEIs for cross-border groups."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCA Financial Lives Survey",
+      "url": "https://www.fca.org.uk/financial-lives",
+      "why": "Large UK household survey on vulnerability and financial behaviour; microdata via UK Data Service (registration)."
+    },
+    {
+      "name": "FCA complaints data analysis PDFs",
+      "url": "https://www.fca.org.uk/data/complaints-data",
+      "why": "Narrative analyses 2017-2018 H1/H2 with causes of complaints."
+    }
+  ]
+}

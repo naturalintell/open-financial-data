@@ -1,0 +1,156 @@
+{
+  "id": "india-amfi-nav",
+  "name": "India AMFI: Mutual Fund NAV (current and history)",
+  "vertical": "funds",
+  "publisher": "Association of Mutual Funds in India (AMFI)",
+  "jurisdiction": "IN",
+  "homepage": "https://www.amfiindia.com/net-asset-value/nav-history",
+  "description": "Daily net asset value for every Indian mutual fund scheme (about 14,000 scheme/plan/option lines): scheme code, name, plan, option, ISINs, NAV and date. The AMFI portal's NAV History report returns all fund houses for any date range back to April 2006, and NAVAll.txt gives the current day's snapshot with scheme categories and AMC headers.",
+  "data_types": [
+    "fund NAV",
+    "time series",
+    "reference data"
+  ],
+  "formats": [
+    "txt (semicolon-separated)"
+  ],
+  "identifiers": [
+    "AMFI scheme code",
+    "ISIN"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2006-04",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; 248 monthly requests of 2 to 18 MB each, so one request at a time",
+    "endpoints": [
+      "https://portal.amfiindia.com/spages/NAVAll.txt",
+      "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt={dd-Mon-yyyy}&todt={dd-Mon-yyyy}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically a level-2 job (keyless, 248 month requests of 2-18 MB), but the AMFI Terms of Use prohibit storing a significant portion of the site and limit use to personal non-commercial purposes, so collection needs AMFI's written permission. Declared blocked."
+  },
+  "license": {
+    "name": "AMFI Terms of Use",
+    "url": "https://www.amfiindia.com/terms-of-use",
+    "redistribution": "no",
+    "notes": "Terms of Use grant a personal, non-commercial right to use the site, forbid publishing, selling or creating derivative works from site content, and say 'You shall not store electronically any significant portion of any part of the Site.' Bulk collection for a corpus therefore needs written permission from AMFI; the fetcher works technically but legal clearance is required before running it in full."
+  },
+  "size": {
+    "records_estimate": 28000000,
+    "bytes_estimate": 3160000000,
+    "tokens_estimate": 1070000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Month report sizes measured live for April of 2006/09/12/15/18/21/24 and Nov 2026: 2.8, 5.6, 7.8, 16.9, 18.4, 15.1, 14.2 and 17.4 MB. Linear interpolation across 248 months gives about 3.2 GB and ~28M rows (about 112 bytes/row, from 144,678 rows in 17.4 MB). Divided by 2.95 bytes/token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Write to AMFI (https://www.amfiindia.com, contact details on the site) asking for written permission, or a data licence, to store and use the full historical NAV reports for model training.",
+      "If granted, write the permission into license.notes, then write a fetcher against https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx?frmdt=DD-Mon-YYYY&todt=DD-Mon-YYYY (one request per month, April 2006 onward) and run ./ofd test india-amfi-nav.",
+      "Until then, use sec-nport-data-sets, brazil-cvm-fund-daily-nav and ecb-investment-fund-statistics for fund data that is licensed for reuse."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "mftool",
+      "url": "https://github.com/NayakwadiS/mftool",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client that wraps the NAVAll feed and per-scheme history; per-scheme calls would be tens of thousands of requests, so the all-AMC date-range report was used instead."
+    },
+    {
+      "name": "AmruthPillai/AMFI-NAV-History-Scraper",
+      "url": "https://github.com/AmruthPillai/AMFI-NAV-History-Scraper",
+      "license": "none declared on GitHub",
+      "used": "consulted",
+      "notes": "Confirmed the DownloadNAVHistoryReport_Po.aspx report as the history source; no licence so not copied."
+    },
+    {
+      "name": "captn3m0/historical-mf-data",
+      "url": "https://github.com/captn3m0/historical-mf-data",
+      "license": "none declared on GitHub",
+      "used": "consulted",
+      "notes": "Community archive of historical NAV files; useful cross-check, same AMFI terms apply to the underlying data."
+    },
+    {
+      "name": "mfapi.in",
+      "url": "https://www.mfapi.in/",
+      "license": "unverified",
+      "used": "no",
+      "notes": "Free community JSON API (api.mfapi.in/mf lists ~45k schemes); would need one request per scheme."
+    }
+  ],
+  "prior_art_searched": "GitHub (gh search), PyPI, AMFI portal download pages. A later check re-tested the April 2006 history window live (2.8 MB, valid report).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "BLOCKED on terms. No fetcher is shipped; the technical route (portal.amfiindia.com DownloadNAVHistoryReport_Po.aspx, 248 month windows of 2-18 MB, ~3.2 GB, keyless, semicolon-separated text) is documented under access.endpoints for use if AMFI grants written permission. Report lines: AMC and category header lines between data lines; parse by splitting on ';' and keeping lines with 8 fields.",
+    "declared": "blocked",
+    "blocked_reason": "AMFI Terms of Use (https://www.amfiindia.com/terms-of-use, read 2026-12-11) grant personal, non-commercial use only and state 'You shall not store electronically any significant portion of any part of the Site.' A bulk NAV history collection is exactly that, so it needs AMFI's written permission. Not collected."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "complements",
+      "note": "Same record type for Brazil."
+    },
+    {
+      "to": "nse-india-bhavcopy",
+      "type": "complements",
+      "note": "Exchange prices for the equities the schemes hold."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "complements",
+      "note": "Issuer filings for the holdings."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Scheme ISINs map to FIGI."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN"
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "EU fund registers."
+    },
+    {
+      "to": "sebi-aif-register",
+      "type": "complements"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEBI mutual fund portfolio disclosures (AMC monthly portfolios)",
+      "url": "https://www.amfiindia.com/research-information/other-data/mf-scheme-performance-details",
+      "why": "Monthly holdings disclosures per scheme, published as Excel files per AMC."
+    },
+    {
+      "name": "AMFI monthly data: AUM, folio counts, SIP flows",
+      "url": "https://www.amfiindia.com/research-information/amfi-monthly",
+      "why": "Industry aggregates by category; Excel/PDF."
+    },
+    {
+      "name": "mfapi.in scheme API",
+      "url": "https://www.mfapi.in/",
+      "why": "Community JSON API with per-scheme NAV history."
+    }
+  ]
+}

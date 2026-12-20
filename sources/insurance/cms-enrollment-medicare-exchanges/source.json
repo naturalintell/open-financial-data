@@ -1,0 +1,137 @@
+{
+  "id": "cms-enrollment-medicare-exchanges",
+  "name": "CMS enrolment and plan statistics: Medicare monthly enrolment, Medicare Advantage geographic variation, ACA Exchange effectuated enrolment",
+  "vertical": "insurance",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS), data.cms.gov",
+  "jurisdiction": "US",
+  "homepage": "https://data.cms.gov/",
+  "description": "Four CMS public datasets that size the government-backed health insurance markets: monthly Medicare enrolment by state and county split into Original Medicare and Medicare Advantage; Medicare Advantage beneficiary counts, demographics and utilisation per 1,000 by state; and ACA Exchange effectuated enrolment (monthly and annual) with APTC and CSR shares, average premium and subsidy by state and platform. They give the denominators for health insurers' Medicare Advantage and individual-market revenue.",
+  "data_types": [
+    "insurance enrollment",
+    "health insurance market"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "state",
+    "county FIPS",
+    "year/month",
+    "platform (HealthCare.gov vs State-based)"
+  ],
+  "update_frequency": "monthly (Medicare), annual/quarterly (Exchange)",
+  "coverage": {
+    "start": "2013 (Medicare), 2014 (Exchange)",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; CSV files on data.cms.gov.",
+    "endpoints": [
+      "https://data.cms.gov/data.json",
+      "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment",
+      "https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/health-insurance-marketplace/health-insurance-exchanges-monthly-effectuated-enrollment"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Catalogue JSON lists direct CSV links; the fetcher selects the newest version of each title, because the file URL changes with every release."
+  },
+  "license": {
+    "name": "CMS data.cms.gov terms (open government data)",
+    "url": "https://data.cms.gov/about/terms-and-conditions",
+    "redistribution": "yes",
+    "notes": "US Government work; CMS asks for attribution and notes that aggregate files contain no personal identifiers."
+  },
+  "size": {
+    "records_estimate": 900000,
+    "bytes_estimate": 217700000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real sizes by download: Medicare Monthly Enrollment 217.1 MB (August 2026 file), MA geographic variation 0.19 MB, monthly Exchange 0.26 MB, annual Exchange 0.04 MB = 217.7 MB; bytes_per_token 2.36 measured by ./ofd test; rows from the 241 B per row of the sample.",
+    "confidence": "medium",
+    "tokens_estimate": 92250000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.cms.gov catalogue (data.json)",
+      "url": "https://data.cms.gov/data.json",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "DCAT catalogue that lists current CSV and API links."
+    }
+  ],
+  "prior_art_searched": "GitHub (data.cms.gov, medicare monthly enrollment), CMS developer docs.",
+  "fetch": {
+    "sample_limit": 150,
+    "full_fetch_notes": "limit is rows of each CSV by byte range. Full run downloads four CSVs (218 MB). Each file name carries the release month, so the fetcher re-resolves the newest from data.json on each run; keep older versions if a time series of revisions matters. Medicare Advantage contract/plan/county monthly enrolment (cms.gov zip files) is a lead."
+  },
+  "edges": [
+    {
+      "to": "cms-marketplace-plan-puf",
+      "type": "complements",
+      "via": "state, plan year",
+      "note": "Plan and premium files versus effectuated enrolment counts."
+    },
+    {
+      "to": "cms-medical-loss-ratio",
+      "type": "complements",
+      "via": "state, year",
+      "note": "Insurer-level MLR rebates against market enrolment."
+    },
+    {
+      "to": "cms-medicare-trustees-report-tables",
+      "type": "reports_on",
+      "via": "Medicare Part C / A / B enrolment",
+      "note": "Trustees projections of enrolment and Medicare Advantage share."
+    },
+    {
+      "to": "uhc-transparency-in-coverage",
+      "type": "complements",
+      "via": "state / market",
+      "note": "Negotiated rates in the plans whose enrolment is counted here."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "via": "UnitedHealth, Humana, Centene, Elevance etc.",
+      "note": "Insurers report membership by segment that can be reconciled with CMS enrolment."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "complements",
+      "via": "state/county FIPS",
+      "note": "Coverage rates by source of insurance."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CMS Medicare Advantage monthly enrolment by contract, plan, state and county",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantage-part-d-contract-and-enrollment-data/monthly-enrollment-contract/plan/state/county",
+      "why": "Insurer-level (contract id) Medicare Advantage membership; zip files on cms.gov with changing names."
+    },
+    {
+      "name": "CMS Medicare Advantage landscape and plan benefit/bid files",
+      "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantage-part-d-contract-and-enrollment-data/benefits-data",
+      "why": "Premiums and benefits per plan."
+    },
+    {
+      "name": "CMS risk adjustment summary reports (ACA transfers by issuer)",
+      "url": "https://www.cms.gov/marketplace/resources/data/summary-reports-on-permanent-risk-adjustment-transfers",
+      "why": "Issuer-level risk adjustment payments, direct insurer financial data."
+    },
+    {
+      "name": "CMS Rate Review (ratereview.healthcare.gov)",
+      "url": "https://ratereview.healthcare.gov/",
+      "why": "Proposed and final rate increases per product; JavaScript front end."
+    }
+  ]
+}

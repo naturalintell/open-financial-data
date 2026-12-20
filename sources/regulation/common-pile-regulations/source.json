@@ -1,0 +1,150 @@
+{
+  "id": "common-pile-regulations",
+  "name": "Common Pile v0.1 Regulations.gov documents (SEC, FERC, EPA and 11 other agencies, plain text)",
+  "vertical": "regulation",
+  "publisher": "Common Pile (EleutherAI, University of Toronto, Vector Institute and others); text from regulations.gov (US GSA)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/common-pile/regulations",
+  "description": "225,196 plain-text documents (rules, proposed rules, notices and supporting material) published on regulations.gov by 14 US agencies, as one gzip JSON-lines tree on Hugging Face with the agency, document type, posted date and licence on every line. For finance the SEC block (37,032 documents) and the FERC block (33,961) matter; the rest is environmental, transport and health rulemaking. It is a ready-made, already-extracted route to the regulations.gov document layer that the directory otherwise only reaches through the Mirrulations S3 bucket (difficulty 3).",
+  "data_types": [
+    "rules",
+    "proposed rules",
+    "regulatory notices",
+    "supporting documents"
+  ],
+  "formats": [
+    "jsonl.gz"
+  ],
+  "identifiers": [
+    "regulations.gov document id",
+    "docket id",
+    "agency"
+  ],
+  "update_frequency": "static snapshot (v0, 2024-06)",
+  "coverage": {
+    "start": "1995",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; no key needed for public files",
+    "endpoints": [
+      "https://huggingface.co/datasets/common-pile/regulations/resolve/main/v0/{00000..00006}_regulations.jsonl.gz",
+      "https://huggingface.co/api/datasets/common-pile/regulations/tree/main?recursive=true"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Seven public gzip files, 1.34 GB, no key, no pagination. Fields are clean JSON."
+  },
+  "license": {
+    "name": "Public domain (US federal government works), compiled by Common Pile",
+    "url": "https://huggingface.co/datasets/common-pile/regulations",
+    "redistribution": "yes",
+    "notes": "Each line carries metadata.license (Public Domain) and the downloads.regulations.gov URL; Common Pile warns that license metadata can contain errors."
+  },
+  "size": {
+    "records_estimate": 225196,
+    "bytes_estimate": 6094568095,
+    "tokens_estimate": 330000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "federal-register",
+      "regulations-gov",
+      "sec-rulemaking-comments",
+      "kl3m-regulations-gov-documents"
+    ],
+    "method": "Full pass over all 7 shards (1.34 GB, streamed once from the CDN): 225,196 documents, 6.09e9 characters; SEC 37,032 documents / 1.03e9 characters; FERC 33,961 / 0.26e9. tokens_estimate counts only the SEC and FERC blocks (1.29e9 characters / 3.97 bytes per token measured by ./ofd test = about 0.33B tokens); the other 12 agencies (EPA 53% of text, FAA, FDA, USCG, FEMA, ...) are environment, transport and health and are excluded. Document types of the SEC block are Notice 77%, Proposed Rule 12%, Rule 12% by characters; the sample lines are Federal Register notices and rules (headers 'From the Federal Register Online via GPO Access'), so they duplicate the federal-register source, and there are no comment letters in this dataset. unique_fraction is therefore 0: the source documents a ready-made extracted route, it adds nothing to the headline.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Common Pile (r-three/common-pile) data-preparation code",
+      "url": "https://github.com/r-three/common-pile",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shows how the regulations dataset was built from the regulations.gov bulk download interface."
+    },
+    {
+      "name": "Mirrulations (MoravianUniversity)",
+      "url": "https://github.com/MoravianUniversity/mirrulations",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The S3 mirror behind the directory's regulations-gov source; includes comments, which this dataset does not."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and file tree, GitHub r-three/common-pile, regulations.gov bulk download docs.",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "Sample mode: limit=N gives N records spread over 4 shards (head of shards 0, 4, 6 and the SEC block of shard 1 via a 14 MB Range prefix). 7 gzip files, 1.34 GB, about 10 minutes. Filter on the agency field (sec, ferc). Resumable by file."
+  },
+  "edges": [
+    {
+      "to": "federal-register",
+      "type": "derived_from",
+      "via": "Federal Register notices and rules (document text)",
+      "note": "The SEC and FERC documents are Federal Register notices and rules re-posted on regulations.gov."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "derived_from",
+      "via": "regulations.gov document id (e.g. SEC-2005-0001-0001)",
+      "note": "Plain-text subset of the regulations.gov document layer, without comments or dockets."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "SEC file number / docket id",
+      "note": "Rule text here, comment letters there."
+    },
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "joins_on",
+      "via": "FERC docket number",
+      "note": "FERC notices here link to the docketed filings in eLibrary."
+    },
+    {
+      "to": "unified-agenda",
+      "type": "reports_on",
+      "via": "RIN / docket id",
+      "note": "Rulemakings planned in the Unified Agenda appear here as proposed and final rule documents."
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "influences",
+      "via": "final rules amend CFR titles",
+      "note": "Final-rule documents become CFR text."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "governs",
+      "via": "SEC rules on filing content",
+      "note": "SEC rule releases set what filers must put in EDGAR filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KL3M reg-docs (regulations.gov documents and comment attachments, tokenized)",
+      "url": "https://huggingface.co/datasets/alea-institute/kl3m-data-reg-docs",
+      "why": "Adds the comment and attachment layer (content.pdf, content.htm of comments) that Common Pile lacks."
+    },
+    {
+      "name": "Common Pile usgpo (GovInfo collections, 3.7M documents)",
+      "url": "https://huggingface.co/datasets/common-pile/usgpo",
+      "why": "Ready-made extracted GovInfo text (BILLS, CFR, CCAL ...); overlaps the govinfo-* sources already in the directory."
+    },
+    {
+      "name": "Common Pile caselaw_access_project",
+      "url": "https://huggingface.co/datasets/common-pile/caselaw_access_project",
+      "why": "Same cases as harvard-case-law, already in text form."
+    }
+  ]
+}

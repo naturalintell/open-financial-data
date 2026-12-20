@@ -1,0 +1,175 @@
+{
+  "id": "govinfo-congressional-serial-set",
+  "name": "US Congressional Serial Set 1817-1998 (GovInfo, item-level OCR PDFs)",
+  "vertical": "public-finance",
+  "publisher": "US Government Publishing Office (GovInfo)",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/app/collection/serialset",
+  "description": "Every House and Senate report and document bound in the Serial Set from 1817 to 1998: Treasury and Comptroller of the Currency annual reports, revenue, tariff, banking and currency bills with their reports, committee investigations of banks, railroads and trusts, appropriations estimates, claims, treaties of commerce. It is the main prose record of what Congress was told about money before 1998 and is absent from the directory, whose GovInfo coverage starts in 1989 to 1995.",
+  "data_types": [
+    "reports",
+    "documents",
+    "text"
+  ],
+  "formats": [
+    "pdf",
+    "xml"
+  ],
+  "identifiers": [
+    "GovInfo package id",
+    "Serial Set volume number",
+    "Congress and session",
+    "report or document number"
+  ],
+  "update_frequency": "static (historical series)",
+  "coverage": {
+    "start": "1817",
+    "end": "1998"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "no documented limit on www.govinfo.gov/content; fetcher keeps the shared 0.2 s per-host throttle",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/SERIALSET_sitemap_index.xml",
+      "https://www.govinfo.gov/sitemap/SERIALSET_{year}_sitemap.xml",
+      "https://www.govinfo.gov/content/pkg/{packageId}/pdf/{packageId}.pdf",
+      "https://api.govinfo.gov/collections/SERIALSET/{lastModified}?pageSize=1000&offsetMark=* (titles and document class, needs a free api.data.gov key)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "About 234k item PDFs fetched one request each from static sitemaps (no key), then pdftotext on each, so very many requests plus PDF extraction; a few items are 25 to 260 MB scans. Whole-volume PDFs (15k, up to 800 MB each) hold the same text and are skipped."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "Federal publications are public domain; GovInfo asks for attribution to GPO as source."
+  },
+  "size": {
+    "records_estimate": 221919,
+    "bytes_estimate": 12427464000,
+    "tokens_estimate": 446000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "govinfo-crpt-committee-reports"
+    ],
+    "method": "Count: GovInfo API collection endpoint reports 233,921 SERIALSET packages (volumes plus items). Mean text measured on a random 60-package sample drawn from one 1,000-package API page spread over 1812-1999: 51 items under 25 MB gave pdftotext mean 13.2k characters (4 to 56 pages), 5 items over 25 MB were not downloaded and are assumed 0.5M characters each from one 72 MB item measured at 0.39M, so mean about 56k characters x 233,921 = 13.2G characters / 4.2 = 3.1B tokens in all. Financial share: title keyword test (treasury, bank, currency, tariff, customs, revenue, tax, budget, debt, bond, insurance, appropriation, trade and similar) flags 19 percent of titles and 21 percent of sampled characters, but those include veterans' pensions and customs-house claims, so 15 percent is used: 3.1B x 0.15 = 470M. Private relief bills (the majority of items by count) are short and contribute little text. 0.95 unique because 1995 to 1998 committee reports are also in govinfo-crpt-committee-reports. Sample of 5 large items makes the total uncertain by a factor of two. Correction: counting every <loc> in all 182 year sitemaps gives 233,916 packages, of which 221,919 are item PDFs that fetch.py downloads and 11,997 are whole volumes it skips (the API count 233,921 includes the volumes, and the volumes duplicate the item text), so the base is 221,919 items: 221,919 x 56k chars / 4.2 x 0.15 = 446M tokens (was 470M). The sample of 20 items under 4 MB averages 10.6k chars after pdftotext, consistent with the 13.2k mean quoted for items under 25 MB.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo API and bulk help",
+      "url": "https://www.govinfo.gov/developers",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Sitemap and content URL patterns taken from GovInfo's own sitemaps; the API collection endpoint gives the count and titles."
+    },
+    {
+      "name": "Serial Set Discovery digital collection",
+      "url": "https://www.govinfo.gov/app/collection/serialset",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "The OCR text layer is GPO's own; no public scraper is needed."
+    },
+    {
+      "name": "usgpo/api.govinfo.gov (GovInfo API docs repo)",
+      "url": "https://github.com/usgpo/api",
+      "license": "CC0 / public domain",
+      "used": "consulted",
+      "notes": "Documents collections, packages and granules endpoints."
+    }
+  ],
+  "prior_art_searched": "GovInfo developer pages, GitHub usgpo, ./ofd search serial set and serialset (no hit; GovInfo CRPT, CHRG, GAO, CPRT collections exist under other ids).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample takes 20 items under 4 MB from years spread over 1817-1998. Full run loops over 182 year sitemaps and downloads every one of the 221,919 item PDFs (resumable by file; whole-volume packages, 11,997 of them, are skipped). Text extraction needs pdftotext and is not done in fetch.py."
+  },
+  "edges": [
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "via": "report number, Congress",
+      "note": "Serial Set carries committee reports through 1998; CRPT collection covers 1995 onward"
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "via": "bill number, Congress",
+      "note": "reports and documents explain the bills that became Statutes at Large"
+    },
+    {
+      "to": "congressional-record",
+      "type": "complements",
+      "via": "Congress and session",
+      "note": "debates versus the reports behind them"
+    },
+    {
+      "to": "archive-org-us-treasury-and-regulator-annual-reports",
+      "type": "complements",
+      "via": "agency, year",
+      "note": "Treasury and Comptroller of the Currency annual reports were also transmitted as Serial Set documents"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "agency",
+      "note": "rules after 1936 versus the congressional record of the same subjects"
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "via": "topic",
+      "note": "later audit reports on the programmes Congress created"
+    },
+    {
+      "to": "us-budget-of-the-us-government",
+      "type": "complements",
+      "via": "fiscal year",
+      "note": "appropriation estimates documents precede the modern budget series"
+    }
+  ],
+  "leads": [
+    {
+      "name": "GovInfo GOVPUB and CZIC collections",
+      "url": "https://www.govinfo.gov/app/collection/govpub",
+      "why": "agency publications (Treasury Bulletin, FDIC and Fed reports) with sitemaps in the same pattern"
+    },
+    {
+      "name": "GovInfo CDOC congressional documents and treaty documents",
+      "url": "https://www.govinfo.gov/sitemap/CDOC_sitemap_index.xml",
+      "why": "post-1995 House and Senate documents, same route"
+    },
+    {
+      "name": "Serial Set whole-volume PDFs",
+      "url": "https://www.govinfo.gov/content/pkg/SERIALSET-08524_00_00/pdf/SERIALSET-08524_00_00.pdf",
+      "why": "one 600 MB file per bound volume; fewer requests (15k) but 2+ TB, same text"
+    }
+  ],
+  "construction": {
+    "method": "ocr",
+    "summary": "GovInfo's OCR text layer in each Serial Set item PDF is extracted to plain text and filtered to money-related reports and documents.",
+    "inputs": [
+      "item PDFs listed by the per-year sitemaps (about 234k)",
+      "optional titles and document class from api.govinfo.gov collections/SERIALSET (free key)"
+    ],
+    "steps": [
+      "./ofd fetch govinfo-congressional-serial-set (full run, resumable) to download PDFs into <year>/<id>.pdf",
+      "for f in */*.pdf; do pdftotext -layout \"$f\" \"${f%.pdf}.txt\"; done",
+      "drop items whose text is under 300 characters (blank or image-only front matter)",
+      "finance filter: keep items whose title (API title field or first 400 characters of text) matches the treasury, bank, currency, tariff, revenue, tax, budget, debt, appropriation, trade, insurance, claims-of-contractors term list, or whose committee line is Finance, Ways and Means, Banking and Currency, Appropriations"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, used as a separate binary)"
+    ],
+    "compute": "About 13 GB of text from perhaps 2 TB of PDFs; pdftotext is fast, so 1 to 2 CPU-days plus download time."
+  }
+}

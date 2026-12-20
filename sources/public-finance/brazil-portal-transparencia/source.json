@@ -1,0 +1,155 @@
+{
+  "id": "brazil-portal-transparencia",
+  "name": "Portal da Transparencia: Brazilian federal spending, procurement and amendments (CGU bulk downloads)",
+  "vertical": "public-finance",
+  "publisher": "Controladoria-Geral da Uniao (CGU)",
+  "jurisdiction": "BR",
+  "homepage": "https://portaldatransparencia.gov.br/download-de-dados",
+  "description": "Monthly bulk CSVs of Brazilian federal budget execution (every commitment, liquidation and payment by agency, programme, action and beneficiary), public procurement (licitacoes with items and participants; direct purchases and contracts with amendments), the annual budget law and every parliamentary budget amendment. It is the Brazilian federal equivalent of USAspending, in Portuguese, joinable by CNPJ/CPF-masked beneficiary and agency codes.",
+  "data_types": [
+    "government spending",
+    "procurement",
+    "budget",
+    "structured"
+  ],
+  "formats": [
+    "csv (zipped, semicolon, Latin-1)"
+  ],
+  "identifiers": [
+    "Codigo Orgao / Unidade Gestora (SIAFI)",
+    "CNPJ of favorecido",
+    "Numero do empenho (commitment)",
+    "Numero licitacao / contrato",
+    "Funcional programatica",
+    "Emenda number"
+  ],
+  "update_frequency": "monthly (previous month published in early following month)",
+  "coverage": {
+    "start": "2013 (execution), 2011 (some procurement)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key for downloads, but a CloudFront WAF answers 202 or 405 to bursts of requests; use at least a 4 second pause (the fetcher does). The REST API needs a registered key and is not used.",
+    "endpoints": [
+      "https://portaldatransparencia.gov.br/download-de-dados/{dataset}/{yyyymm}",
+      "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/{dataset}/{yyyymm}_{Name}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 460 static monthly zips (despesas-execucao 167, compras about 160, licitacoes about 136 through 2024-04) plus yearly budget and the single emendas file, no key, but a WAF in front throttles bursts (HTTP 202 empty body / 405): the re-check's own 5 s-spaced probing was blocked after about 15 requests and needed a pause of several minutes, so full runs need slow sequential requests (hours) and re-runs after pauses. About 35 GB unpacked."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (Brazilian open data policy, Decreto 8.777/2016)",
+    "url": "https://portaldatransparencia.gov.br/pagina-interna/603393-dados-abertos",
+    "redistribution": "conditional",
+    "notes": "Open data under Brazil's national open data policy; cite CGU. Individuals' CPFs are masked."
+  },
+  "size": {
+    "records_estimate": 180000000,
+    "bytes_estimate": 35000000000,
+    "tokens_estimate": 12000000000,
+    "kind": "tabular",
+    "method": "A later check re-measured with Range probes and two full downloads (the first pass assumed procurement was only a few MB per month, which is wrong). Compressed sizes per month: despesas-execucao 3.8-8 MB (about 8x inflation, 59-65 MB CSV) x about 167 months = about 1.0 GB gz = about 8.5 GB; licitacoes 7-14 MB (2013-2023; 0.8 MB in 2024-04, none published after) x about 136 months = about 1.3 GB gz, measured inflation 19.5-19.8x (201606: 13.1 MB zip = 254 MB CSV, mostly ParticipantesLicitacao 185 MB; 202212: 8.0 MB = 158 MB) = about 25 GB; compras about 1.1 MB (7.8x, 8.7 MB CSV) x about 160 months = about 1.4 GB; yearly budget law and the 47 MB-gz emendas file about 0.5 GB. Total about 35 GB of semicolon CSV; / 2.9 bytes per token (measured on the extracted CSVs of licitacoes and compras, 2.86-3.19). Extrapolated from about 12 probed months of 460: low confidence.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Portal da Transparencia download-de-dados (official)",
+      "url": "https://portaldatransparencia.gov.br/download-de-dados",
+      "license": "CC BY (open data policy)",
+      "used": "yes",
+      "notes": "URL pattern /download-de-dados/{dataset}/{yyyymm} redirects to the static zip."
+    },
+    {
+      "name": "Portal da Transparencia API de dados",
+      "url": "https://api.portaldatransparencia.gov.br/swagger-ui/index.html",
+      "license": "CC BY",
+      "used": "no",
+      "notes": "Needs a free registered key; bulk files avoid it."
+    },
+    {
+      "name": "turicas/transparencia-gov-br (community scraper)",
+      "url": "https://github.com/turicas/transparencia-gov-br",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Community collector for the portal's downloads."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts monthly zips (newest first, round robin across despesas-execucao, licitacoes, compras). Full run: despesas-execucao and compras from 2013-01 and licitacoes 2013-01 to 2024-04 (later months are not published and are skipped) plus yearly orcamento-despesa and emendas, sequential with a 4 s pause (WAF), about 30 minutes of pauses alone; resumable by skipping existing zips. A run that is refused 12 times in a row aborts. Months not yet published answer 405/403 and are skipped. Resume after a WAF block by simply re-running; finished zips are skipped."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "US federal spending counterpart."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Listed companies as suppliers and beneficiaries."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "note": "Brazilian and Latin American procurement in OCDS."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "CNPJ / names",
+      "note": "Screen beneficiaries and suppliers."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "note": "Brazil's public debt context."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "Brazil fiscal and credit macro statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Portal da Transparencia: servidores, viagens, convenios, bolsa familia, CEIS/CNEP sanctions",
+      "url": "https://portaldatransparencia.gov.br/download-de-dados",
+      "why": "Other datasets on the same download pattern: federal payroll (servidores), travel, transfer agreements, social programmes, sanctioned companies."
+    },
+    {
+      "name": "Dados Abertos Receita Federal CNPJ",
+      "url": "https://dadosabertos.rfb.gov.br/CNPJ/",
+      "why": "Full Brazilian company register (50M+ companies), monthly zips, keyless; the join key for this data."
+    },
+    {
+      "name": "Tesouro Transparente / SICONFI",
+      "url": "https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf",
+      "why": "Municipal and state accounts (FINBRA, RREO, RGF), API keyless via apidatalake.tesouro.gov.br."
+    },
+    {
+      "name": "ComprasNet / Compras.gov.br dados abertos",
+      "url": "https://dadosabertos.compras.gov.br/",
+      "why": "Federal procurement APIs (SIASG), keyless Swagger."
+    },
+    {
+      "name": "TCU (Tribunal de Contas da Uniao) acordaos",
+      "url": "https://pesquisa.apps.tcu.gov.br/",
+      "why": "Audit court rulings, large Portuguese legal-financial text."
+    }
+  ]
+}

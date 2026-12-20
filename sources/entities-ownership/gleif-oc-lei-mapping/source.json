@@ -1,0 +1,124 @@
+{
+  "id": "gleif-oc-lei-mapping",
+  "name": "GLEIF OpenCorporates-ID to LEI mapping",
+  "vertical": "entities-ownership",
+  "publisher": "GLEIF",
+  "jurisdiction": "Global",
+  "homepage": "https://www.gleif.org/en/lei-data/lei-mapping/download-oc-to-lei-relationship-files",
+  "description": "Two-column join table (LEI, OpenCorporates ID such as us_de/4386463) linking LEI records to the OpenCorporates company database, about 1.8 million rows. It is the one free bridge from GLEIF entities to OpenCorporates jurisdiction/company-number identifiers, and therefore to every national register keyed the same way.",
+  "data_types": [
+    "identifier mapping"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "LEI",
+    "OpenCorporates ID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2019",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No limit documented; one static zip from mapping.gleif.org (no Range support).",
+    "endpoints": [
+      "https://mapping.gleif.org/api/v2/oc-lei/latest",
+      "https://mapping.gleif.org/api/v2/oc-lei/{uuid}/download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless zip (about 27 MB, 61 MB uncompressed) per week or day, listed by a JSON endpoint."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "redistribution": "yes",
+    "notes": "GLEIF publishes its mapping and reference files under CC0."
+  },
+  "size": {
+    "records_estimate": 1730581,
+    "bytes_estimate": 61133196,
+    "tokens_estimate": 25900000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Downloaded the latest zip (27.2 MB): one member lei-oc-20261208T025003.csv of 61,133,196 bytes uncompressed, 1,730,582 lines (1,730,581 rows plus header). ./ofd test measured 2.36 bytes/token on a 20,000-row sample, so about 25.9M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GLEIF mapping API (official)",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Same /api/v2/<type>/latest pattern as the ISIN file; the sibling source gleif-isin-lei-mapping was the template."
+    }
+  ],
+  "prior_art_searched": "GLEIF mapping pages and the existing gleif-isin-lei-mapping source; the official API is the best route.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = CSV rows, read from the first bytes of the zip (server has no Range support so a prefix is streamed and inflated). Full run downloads the whole zip; keep one snapshot per month."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Entity record for every LEI in the file."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "OpenCorporates ID",
+      "note": "Company records of the OpenCorporates database keyed by jurisdiction/number."
+    },
+    {
+      "to": "gleif-level2-relationships",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Adds parent/child relationships to the same LEI population."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "complements",
+      "via": "LEI",
+      "note": "ISIN side of the identifier bridge."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number (gb/<number>)",
+      "note": "UK company numbers embedded in the OpenCorporates ID."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "us_xx/<file number>",
+      "note": "US state file numbers embedded in the OpenCorporates ID."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "complements",
+      "via": "OpenCorporates ID (P1320) / LEI (P1278)",
+      "note": "Wikidata carries both identifiers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GLEIF Level 1 LEI-CDF delta files",
+      "url": "https://goldencopy.gleif.org/api/v2/golden-copies/publishes/latest",
+      "why": "Daily deltas to keep a mirror current."
+    }
+  ]
+}

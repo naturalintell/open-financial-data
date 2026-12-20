@@ -1,0 +1,173 @@
+{
+  "id": "nyc-dof-property-assessment",
+  "name": "NYC Department of Finance property valuation, assessment and sales",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Finance via NYC Open Data",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/City-Government/Property-Valuation-and-Assessment-Data-Tax-Classes-1/8y4t-faws",
+  "description": "The NYC assessment roll: market value, actual and transitional assessed value, exemptions, owner name, building class, lot and building dimensions, for every tax lot, with one row per BBL and fiscal year (11.7 million rows across tax classes 1-4), plus the rolling calendar-year sales file with price, date, address and building class. It is the main source for NYC property tax valuation and the join key (BBL) to ACRIS deeds and mortgages.",
+  "data_types": [
+    "property assessments",
+    "property transactions",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BBL (borough, block, lot)",
+    "BIN",
+    "building class",
+    "tax class"
+  ],
+  "update_frequency": "annual (roll), monthly (sales)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; optional SOCRATA_APP_TOKEN",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/8y4t-faws.json",
+      "https://data.cityofnewyork.us/resource/usep-8jbt.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata API; 11.7 M wide rows is ~235 requests of 50,000 rows. The assessment table uses keyset paging on `parid` (offset paging fails at depth); resumable."
+  },
+  "license": {
+    "name": "NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)",
+    "url": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/",
+    "redistribution": "yes",
+    "notes": "NYC Open Data FAQ: 'There are no restrictions on the use of Open Data'; the portal terms disclaim all warranties and bind the user to NYC.gov terms. Public data; contains owner names of private parties."
+  },
+  "size": {
+    "records_estimate": 11768391,
+    "bytes_estimate": 28809745899,
+    "tokens_estimate": 9832677781,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from Socrata column metadata (11,685,588 and 82,803). Bytes per row from 200-row samples (2,462 and 481 B JSON) = 28.8 GB; divided by 2.93 bytes/token measured. unique_fraction 1.0 (audit): the DOF roll is the primary source; nyc-pluto-mappluto is the derived one and carries the discount for the lot attributes and assessed values it repeats from this roll. Row counts re-checked live in the audit (11,685,588 and 82,803).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "nycdb",
+      "url": "https://github.com/nycdb/nycdb",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Loads DOF assessment and sales into Postgres; confirmed dataset ids. No code copied."
+    },
+    {
+      "name": "NYC DOF Rolling Sales and Annualized Sales",
+      "url": "https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page",
+      "license": "NYC open data terms",
+      "used": "consulted",
+      "notes": "Official xlsx per borough per year for 2003-present; same data as the rolling Socrata set for recent years."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows (first page) per dataset. Full run ~11.8 M rows / ~29 GB JSONL; the 11.7M-row roll uses keyset paging on `parid` (pages cut at parcel boundaries, resumable, `.done` marker), the 83k-row sales table uses offset paging."
+  },
+  "edges": [
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Deeds and mortgages recorded against the same lots."
+    },
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Land use and zoning attributes per lot."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Construction activity on the lots."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "note": "Another large assessor roll."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "influences",
+      "note": "The NYC assessment roll sets the property tax base in local finance data."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "FIPS county",
+      "note": "Official price index for the five boroughs."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "owner name",
+      "note": "Public REITs and real estate companies appear as owners (match by name only)."
+    },
+    {
+      "to": "nyc-hpd-housing-maintenance",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Housing maintenance for the same lots."
+    },
+    {
+      "to": "boston-property-assessment",
+      "type": "complements",
+      "via": null,
+      "note": "Another city assessor roll."
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Exemption detail and lien lists per tax lot."
+    },
+    {
+      "to": "nyc-dob-violations-complaints",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Building violations per tax lot."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC DOF Annualized Sales xlsx files",
+      "url": "https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page",
+      "why": "Official sales files 2003-present."
+    },
+    {
+      "name": "NYC DOF Property Tax Bills / tax liens",
+      "url": "https://data.cityofnewyork.us/browse?q=tax%20lien",
+      "why": "Tax lien sale lists."
+    },
+    {
+      "name": "NYC Rent Stabilization unit counts (DOF)",
+      "url": "https://data.cityofnewyork.us/browse?q=rent%20stabilized",
+      "why": "Stabilized unit counts per BBL."
+    },
+    {
+      "name": "NYC HPD violations, litigation and registration",
+      "url": "https://data.cityofnewyork.us/browse?q=HPD",
+      "why": "Housing code enforcement per BBL (several million rows)."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "nemotron-cc-finance",
+  "name": "Nemotron-CC (Common Crawl hosted): globally deduplicated English web text, finance and business share",
+  "vertical": "research-text",
+  "publisher": "NVIDIA / Common Crawl Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html",
+  "description": "Nemotron-CC is English Common Crawl text from 99 crawls (CC-MAIN-2013-20 to 2024-30) turned into a long-horizon pretraining set: 4.4T tokens of original text, globally fuzzy-deduplicated and split into five quality buckets, plus 1.9T tokens of LLM rewrites (not counted here). Common Crawl hosts the files itself as static JSONL.zst with no key. One record is one web page with text, URL, language and WARC record id.",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "business and finance web text"
+  ],
+  "formats": [
+    "jsonl.zst"
+  ],
+  "identifiers": [
+    "URL",
+    "WARC-Record-ID",
+    "crawl id"
+  ],
+  "update_frequency": "static snapshot (new versions irregular)",
+  "coverage": {
+    "start": "2013",
+    "end": "2024-07"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. data.commoncrawl.org (CloudFront); Common Crawl asks for modest parallelism and answers 503 SlowDown when exceeded (seen in testing); retry with backoff or run in AWS us-east-1 on s3://commoncrawl.",
+    "endpoints": [
+      "https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/data-jsonl.paths.gz",
+      "https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/data-jsonl/quality={q}/kind=actual/kind2=actual/{crawl}-part-{n}.jsonl.zstd"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static file tree, keyless, listing is one paths file. 21,138 original-text shards (7.9 TB compressed), and the finance cut is a keyword/classifier pass over all of them, the same shape as FineWeb. Difficulty 2 for the trivial fetch; the volume is the work. Needs zstd."
+  },
+  "license": {
+    "name": "NVIDIA Nemotron-CC terms on the Common Crawl contrib page (ODC-By style attribution) over Common Crawl Terms of Use; page text remains third-party",
+    "url": "https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html",
+    "redistribution": "conditional",
+    "notes": "Released for pretraining use with citation of the Nemotron-CC paper; the source pages keep their own copyright. Check the licence text on the index page before redistributing text. Re-check: the Common Crawl index page states no explicit licence, only cite-the-paper and terms of use; treat redistribution as conditional until checked against the HF card."
+  },
+  "size": {
+    "records_estimate": 180000000,
+    "bytes_estimate": 550000000000,
+    "tokens_estimate": 132000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.35,
+    "overlaps_with": [
+      "dolma3-pool-cc-finance-business",
+      "fineweb-hf",
+      "common-crawl-main-wet",
+      "dclm-baseline-finance"
+    ],
+    "method": "Count: listing data-jsonl.paths.gz has 31,279 files, of which 21,138 are kind=actual (2,755 high, 2,454 medium-high, 9,678 medium, 4,287 medium-low, 1,964 low); HEAD on 5 files per bucket gives 354-381 MB each, 7.89 TB compressed in all. Measured on 6 MB prefixes of 3 files per bucket (15 files, 72,262 documents, 220 MB of text): 2.5 text bytes per compressed byte, 4.17 bytes per token, mean document 2.0-3.9 KB. That gives 7.89 TB x 2.5 / 4.17 = 4.7T tokens against the 4.4T the authors publish (4.4T used). Finance share: keyword classifier (3 terms, 12 per 1,000 words) flagged 4.4% of text bytes weighted by bucket mass (2.3% high, 4.2% medium-high, 5.4% medium, 4.4% medium-low, 2.2% low); strict classifier 1.4%. Reading about 50 flagged pages (WET and Dolma 3 samples, general web text) put precision of the lenient flag at about 60-70%, so finance proper is 2.6-3%; 3% used (range 1.4% to 4.4%) = 1.3e11 tokens of finance, economics and business text. Unique fraction 0.35: both this set and Dolma 3 are English Common Crawl deduplicated across all crawls, so most pages recur; this set keeps pages Dolma 3's heuristic filters dropped and the low/medium-low buckets, about a third are new. The synthetic 1.9T tokens are excluded (rewrites of the same pages).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Nemotron-CC paper and release page",
+      "url": "https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html",
+      "license": "see page",
+      "used": "yes",
+      "notes": "Listing file, hive partitions (quality, kind, kind2) and file layout taken from the page."
+    },
+    {
+      "name": "NVIDIA NeMo-Curator",
+      "url": "https://github.com/NVIDIA/NeMo-Curator",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline used to build the set; reusable classifiers for the downstream finance cut."
+    }
+  ],
+  "prior_art_searched": "Common Crawl contrib page, arXiv 2412.02595, GitHub NVIDIA/NeMo-Curator, Hugging Face nvidia/Nemotron-CC-v2 (gated, so the Common Crawl-hosted copy is used).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of shards spread over the 21,138 kind=actual files, each cut to its first 2 MB and decoded with the zstd binary. Full run downloads all actual shards (7.9 TB, resumable); a finance filter must follow (keyword density or a trained classifier). Use quality=medium and medium-high first: they hold the highest finance density. Run next to the data in AWS to avoid CloudFront throttling."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "note": "Built from 99 main crawls.",
+      "via": "URL, crawl id"
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "note": "Alternative globally deduplicated English CC pool; Dolma 3 offers a ready topic cut, this set keeps more low-quality pages.",
+      "via": "URL"
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "FineWeb dedups only within a dump; Nemotron-CC dedups across all 99 crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "dclm-baseline-finance",
+      "type": "complements",
+      "note": "Nemotron-CC high quality buckets use DCLM-style classifiers on the same crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "note": "News-only crawl; some news pages recur here.",
+      "via": "URL"
+    },
+    {
+      "to": "common-crawl-finance-hosts-index-warc",
+      "type": "complements",
+      "note": "Host-filtered route to the same crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping Common Crawl finance pages."
+    },
+    {
+      "to": "allenai-c4-en-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "C4 2019-04 pages overlap."
+    },
+    {
+      "to": "redpajama-v2-cc-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Same dumps, different dedup."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Nemotron-CC-v2 / v2.1 (Hugging Face, gated)",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-v2",
+      "why": "Newer crawls through 2025 and multilingual extensions; gated, so needs a human to accept terms."
+    },
+    {
+      "name": "Nemotron-CC-Math and Nemotron-pretraining sample",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Dataset-sample",
+      "why": "Sample slices useful for testing the finance filter."
+    }
+  ]
+}

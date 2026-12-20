@@ -1,0 +1,154 @@
+{
+  "id": "ishares-etf-holdings",
+  "name": "iShares (BlackRock) ETF daily holdings CSV downloads",
+  "vertical": "funds",
+  "publisher": "BlackRock, Inc. (iShares)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ishares.com/us/products/etf-investments",
+  "description": "Full daily holdings of every iShares ETF (about 400 US-listed funds including IVV, IWM, AGG, LQD and the sector and country ranges), the biggest ETF family in the world: ticker, name, sector, asset class, market value, weight, notional, shares, CUSIP, ISIN, SEDOL, exchange and price. Each fund page offers a Download Holdings CSV, so this would be the single largest daily ETF holdings source.",
+  "data_types": [
+    "holdings"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker",
+    "CUSIP",
+    "ISIN",
+    "SEDOL"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "Unknown; bot protection active",
+    "endpoints": [
+      "https://www.ishares.com/us/products/<productId>/<slug>/<ajaxId>.ajax?fileType=csv&fileName=<TICKER>_holdings&dataType=fund",
+      "https://www.ishares.com/us/products/etf-investments"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Later re-test with an honest client: the holdings URL pattern (productPageUrl + /1467271812596.ajax?fileType=csv&fileName=IVV_holdings&dataType=fund, with or without siteEntryPassthrough=true) answers HTTP 200 with a text/csv content type and a content-disposition header but the body is the 2.4 MB iShares product page in HTML, not CSV; adding an Accept header does not change that. The product page's static HTML carries no holdings download link (it is built by JavaScript), so the current holdings endpoint could not be found without rendering the page in a browser. Product ids ARE available keyless: https://www.ishares.com/us/product-screener/product-screener-v3.1.jsn?dcrPath=/templatedata/config/product-screener-v3/data/en/us-ishares/ishares-product-screener-backend-config&siteEntryPassthrough=true returns 1.9 MB of JSON for about 529 funds (portfolioId, ticker, CUSIP, ISIN, productPageUrl, NAV, performance, fees), recorded as a lead. Holdings stay blocked."
+  },
+  "license": {
+    "name": "BlackRock/iShares website terms of use",
+    "url": "https://www.ishares.com/us/legal/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "Holdings are public for transparency; automated retrieval and reuse are governed by the site terms, which were not cleared. A human could get the files by downloading each fund's Holdings CSV in a browser, or ask BlackRock for a data licence."
+  },
+  "size": {
+    "records_estimate": 250000,
+    "bytes_estimate": 60000000,
+    "tokens_estimate": 18000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "ASSUMPTION, not measured (endpoint blocked): about 400 US ETFs; by analogy with the measured Invesco (251 ETFs: 78k rows, 32 MB, 8.5M tokens) and State Street (186 ETFs: 113k rows) snapshots, iShares has several times Invesco's constituent rows, taken as about 250k rows, 60 MB at about 3.3 bytes/token. ONE daily snapshot. Re-check: corpus_value and unique_fraction aligned with the other ETF holdings snapshots (positions repeat N-PORT and 13F); difficulty 5 so it does not enter the headline anyway.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "iShares ETF holdings scrapers on GitHub (ajax csv pattern)",
+      "url": "https://github.com/search?q=ishares+holdings+fileType%3Dcsv+ajax&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many scripts use the .ajax?fileType=csv URL; it returned HTML to an honest client on the test date, so none is usable here."
+    },
+    {
+      "name": "SEC Form N-PORT (public quarterly equivalent)",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Open alternative for iShares fund holdings, lagged by 60 days; already catalogued."
+    }
+  ],
+  "prior_art_searched": "GitHub code search, PyPI (ishares), ishares.com page source.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Not fetchable now. Open path: use sec-nport-data-sets for lagged iShares holdings, download each fund's Holdings CSV by hand in a browser, or obtain a BlackRock data licence. A browser-rendered run could recover the real download URL per fund; the product master JSON below is keyless.",
+    "declared": "blocked",
+    "blocked_reason": "The holdings CSV URL returns the product HTML page instead of CSV to automated clients (bot protection or a changed endpoint; BlackRock Source Defense scripts are loaded on the page); no keyless holdings API or bulk file was found; terms not cleared. Not bypassed."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP / series",
+      "note": "Lagged public N-PORT holdings of the same iShares funds."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Fund to series and class ids."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "BlackRock files 13F for its managed positions."
+    },
+    {
+      "to": "ssga-spdr-etf-holdings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Peer ETF issuer holdings for cross-issuer ownership totals."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Peer ETF issuer holdings."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ISIN",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "complements",
+      "via": "adviser",
+      "note": "BlackRock votes the shares held by these funds."
+    },
+    {
+      "to": "proshares-etf-holdings-nav",
+      "type": "complements",
+      "via": "ticker / CUSIP",
+      "note": "Peer issuer daily holdings and NAV."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ETF ISIN to LEI."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BlackRock Investment Stewardship voting bulletins and vote reports",
+      "url": "https://www.blackrock.com/corporate/about-us/investment-stewardship/vote-reporting",
+      "why": "Vote-by-vote disclosures and rationale bulletins; discover file URLs from the page."
+    },
+    {
+      "name": "iShares product screener JSON (all funds: ticker, CUSIP, ISIN, portfolioId, NAV, performance, fees)",
+      "url": "https://www.ishares.com/us/product-screener/product-screener-v3.1.jsn?dcrPath=/templatedata/config/product-screener-v3/data/en/us-ishares/ishares-product-screener-backend-config&siteEntryPassthrough=true",
+      "why": "Keyless 1.9 MB JSON, verified live on the re-check date; a fund-reference source that joins to N-PORT by CUSIP/ISIN."
+    }
+  ]
+}

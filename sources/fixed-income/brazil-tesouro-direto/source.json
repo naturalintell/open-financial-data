@@ -1,0 +1,152 @@
+{
+  "id": "brazil-tesouro-direto",
+  "vertical": "fixed-income",
+  "name": "Brazil Tesouro Direto: bond prices, sales, redemptions, investors and operations",
+  "publisher": "Secretaria do Tesouro Nacional (Tesouro Transparente)",
+  "jurisdiction": "BR",
+  "homepage": "https://www.tesourotransparente.gov.br/ckan/dataset?q=tesouro+direto",
+  "description": "Open data on Brazil's retail government bond programme: daily prices and rates of every offered Tesouro Direto bond since 2002, sales, buy-backs, coupon payments and maturities, bond stock outstanding, and the full transaction-level operations (one row per investor trade, 2014-) and anonymised investor register (age, gender, profession, state). Brazil is the largest emerging-market retail sovereign bond programme and one of the few with trade-level open data.",
+  "data_types": [
+    "bond prices",
+    "transactions",
+    "investor register (anonymised)",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Tipo Titulo + Data Vencimento (bond key)",
+    "Codigo do Investidor (anonymised)",
+    "date"
+  ],
+  "update_frequency": "daily (prices), monthly (operations, investors)",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented, but the server resets long transfers and rejects Range requests (HTTP 416), so very large CSVs may need several attempts",
+    "endpoints": [
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_search?q=tesouro+direto&rows=50",
+      "https://www.tesourotransparente.gov.br/ckan/dataset/{package}/resource/{id}/download/{file}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless CKAN catalogue and static files; the yearly operations and investor files are 40 MB to 1 GB each (ZIPs about five times smaller) from a server that resets long downloads, so the full pull is patient but simple."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0, as stated in the CKAN catalogue",
+    "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "redistribution": "conditional",
+    "notes": "Share-alike and attribution to the Tesouro Nacional; investor files are anonymised."
+  },
+  "size": {
+    "records_estimate": 95000000,
+    "bytes_estimate": 12800000000,
+    "tokens_estimate": 2730000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "CKAN resource sizes: operations 2014-2026 CSVs total 6.7 GB, investor CSVs (until 2017 plus 2018-2026) 6.05 GB, price/rate file 14.8 MB, sales 7.6 MB, buy-backs 6.6 MB, stock 0.7 MB: about 12.8 GB uncompressed (about 3.0 GB as the ZIPs the full run downloads). ./ofd test measured 2.48 bytes/token on a mixed sample (semicolon CSV, Portuguese): 12.8 GB / 2.48 = 5.2B tokens; rows about 71 bytes each give roughly 150M records. The investor register is demographic context rather than financial text, so only a part of it is core value. Correction: tokens_estimate now counts only the financial files (prices/rates, sales, buy-backs, stock and the per-year operations CSVs = 6.78 GB / 2.48 = 2.73B tokens, about 95M rows). The investor registers (6.05 GB, about 2.4B tokens, demographic attributes per investor) are catalogued and fetched but not counted in the headline. bytes_estimate is the whole 12.8 GB.",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "Tesouro Transparente CKAN API",
+      "url": "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_search",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "The catalogue lists every resource and its size; fetcher walks package_search and downloads the files."
+    },
+    {
+      "name": "tesouro-direto Python/R packages (e.g. rtesouro, tesouro-direto on PyPI)",
+      "url": "https://pypi.org/search/?q=tesouro+direto",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community readers of precotaxatesourodireto.csv; the CSV URLs are the same."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit=N takes the first N resources in priority order (prices, sales, redemptions, stock, operations, investors) as CSV cut at 400 KB each. The full run takes every resource, using the ZIP version when a yearly file also exists as ZIP (about 3.0 GB total, up to 190 MB per file); the server cannot resume, so a failed file restarts from byte 0 (4 attempts with backoff). The .gz bundles repeat the yearly files and are skipped. ZIPs are left unextracted. Not measured end to end: the big files were sized from the CKAN catalogue, not downloaded. Server drops long transfers and rejects Range; downloads retry but a multi-GB run may need several restarts."
+  },
+  "edges": [
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "bond type",
+      "note": "US counterpart; Brazil retail curve."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "note": "US retail Treasury programme counterpart."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "note": "Brazilian corporate bond issuers."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "complements",
+      "note": "Federal budget and debt service."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Brazilian issuance in BIS statistics."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "External debt of Brazil."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Brazilian public debt series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tesouro Transparente Dívida Pública Federal (DPF) monthly report datasets",
+      "url": "https://www.tesourotransparente.gov.br/temas/divida-publica-federal",
+      "why": "Federal public debt composition, holders and issuance; CKAN datasets."
+    },
+    {
+      "name": "Relatório Mensal da Dívida (monthly debt report)",
+      "url": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd",
+      "why": "Portuguese prose and tables on debt strategy."
+    },
+    {
+      "name": "B3 / ANBIMA secondary market prices for Brazilian bonds (TPF and debentures)",
+      "url": "https://data.anbima.com.br/",
+      "why": "Debenture and sovereign secondary prices; ANBIMA data portal needs registration."
+    },
+    {
+      "name": "Banco Central do Brasil SGS time series (Selic, yields)",
+      "url": "https://www3.bcb.gov.br/sgspub/",
+      "why": "Keyless API for Brazilian rates; macro slice."
+    },
+    {
+      "name": "CVM debentures register (dados abertos)",
+      "url": "https://dados.cvm.gov.br/dataset/",
+      "why": "Corporate bond register; belongs to the CVM node."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

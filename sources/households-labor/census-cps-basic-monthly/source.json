@@ -1,0 +1,162 @@
+{
+  "id": "census-cps-basic-monthly",
+  "name": "Current Population Survey (CPS) basic monthly microdata",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau for the Bureau of Labor Statistics",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html",
+  "description": "Person-level records from the monthly household survey that produces the US unemployment rate (about 60,000 households): employment status, hours, industry and occupation, class of worker, earnings (outgoing rotations), school enrolment, family income band, and state/metro. One row is a person-month with composite weights. It is the primary microdata behind unemployment, participation and wage statistics.",
+  "data_types": [
+    "labour force microdata",
+    "employment status",
+    "earnings",
+    "demographics"
+  ],
+  "formats": [
+    "csv",
+    "dat.gz (fixed width)",
+    "txt layout"
+  ],
+  "identifiers": [
+    "HRHHID household id",
+    "PULINENO person line",
+    "state FIPS (GESTFIPS)",
+    "CBSA/MSA code",
+    "industry and occupation codes (Census, NAICS-based)"
+  ],
+  "update_frequency": "monthly (about 4 weeks after reference month)",
+  "coverage": {
+    "start": "1994-01",
+    "end": "2026-11"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/cps/datasets/{year}/basic/{mon}{yy}pub.csv",
+      "https://www2.census.gov/programs-surveys/cps/datasets/{year}/basic/{mon}{yy}pub.dat.gz",
+      "https://www2.census.gov/programs-surveys/cps/datasets/{year}/basic/{year}_Basic_CPS_Public_Use_Record_Layout_plus_IO_Code_list.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "394 monthly files over 33 year folders, no key. Pre-2020 files are fixed width and need the year's record layout to parse; 2020+ are CSV with headers. About 13 GB to download."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Disclosure-protected public-use files."
+  },
+  "size": {
+    "records_estimate": 60000000.0,
+    "bytes_estimate": 49000000000.0,
+    "tokens_estimate": 19600000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: 82 monthly CSVs (9.65 GB) plus 312 dat.gz months (3.58 GB). dat.gz expands 11.1x (apr15pub: 13.0 MB to 144.5 MB measured), giving 39.7 GB fixed-width. Measured bytes per token: 2.0 on the CSV sample (./ofd test), 2.68 on the fixed-width file. 9.65 GB/2.0 + 39.7 GB/2.68 = 19.6 B tokens. Rotation-group overlap between months is not removed (the survey re-interviews households), so unique content is somewhat lower.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census CPS basic monthly FTP directory and record layouts (official)",
+      "url": "https://www2.census.gov/programs-surveys/cps/datasets/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming and layouts taken from the live listings."
+    },
+    {
+      "name": "krwilkin/cps-monthly-stata-prep",
+      "url": "https://github.com/krwilkin/cps-monthly-stata-prep",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Prepares Census CPS monthly flat files for Stata; confirms the file conventions."
+    },
+    {
+      "name": "IPUMS CPS (harmonised extracts)",
+      "url": "https://cps.ipums.org/cps/",
+      "license": "free with registration, terms apply",
+      "used": "no",
+      "notes": "Needs an account and extract request; bulk Census files used instead."
+    }
+  ],
+  "prior_art_searched": "GitHub (CPS basic monthly), Census data pages, IPUMS.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows from the newest monthly CSV (Range read) and its year's record layout. Full run: 394 monthly files, 1994-present, CSV where offered else dat.gz, plus layout txts; about 13 GB, resumable."
+  },
+  "edges": [
+    {
+      "to": "bls-timeseries",
+      "type": "derived_from",
+      "via": "LABSTAT LNS series",
+      "note": "Published unemployment, participation and earnings series are computed from these records."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series ids UNRATE, CIVPART",
+      "note": "Headline series that are tabulations of the CPS."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state FIPS, occupation/industry",
+      "note": "Annual ACS detail vs monthly CPS timing."
+    },
+    {
+      "to": "census-household-pulse-survey",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Pulse added high-frequency household questions during COVID."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "unemployment rate",
+      "note": "Labour-market slack is a mandate input for FOMC decisions."
+    },
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "household demographics",
+      "note": "Labour status vs household balance sheets."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "state, NAICS",
+      "note": "Household-survey employment vs establishment payrolls."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CPS ASEC (March supplement) public-use microdata",
+      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html",
+      "why": "Annual income, poverty, benefits and wealth-adjacent supplement; larger records and unique content."
+    },
+    {
+      "name": "CPS supplements (Displaced Workers, Tobacco, Fertility, Job Tenure, Unbanked/Underbanked)",
+      "url": "https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt.html",
+      "why": "FDIC Unbanked/Underbanked supplement is directly financial."
+    },
+    {
+      "name": "NBER CPS Merged Outgoing Rotation Groups",
+      "url": "https://www.nber.org/research/data/current-population-survey-data-merged-outgoing-rotation-groups",
+      "why": "Cleaned, merged earnings files."
+    },
+    {
+      "name": "BLS CPS public microdata page (bot-blocked from scripts)",
+      "url": "https://www.bls.gov/cps/data.htm",
+      "why": "Documentation and tables; www.bls.gov rejects scripted clients."
+    }
+  ]
+}

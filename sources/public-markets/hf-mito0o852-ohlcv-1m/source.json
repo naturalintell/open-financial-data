@@ -1,0 +1,139 @@
+{
+  "id": "hf-mito0o852-ohlcv-1m",
+  "name": "US equities 1-minute OHLCV bars, 1992-2026, monthly Parquet (mito0o852, Hugging Face)",
+  "vertical": "public-markets",
+  "publisher": "mito0o852 (Hugging Face user); original data vendor not stated",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/mito0o852/OHLCV-1m",
+  "description": "Monthly Parquet files of one-minute open, high, low, close and volume bars with ticker and UTC timestamp, 1992-01 to 2026-03. Roughly 7.4 billion rows across 411 files and 87 GB, the largest open stock price dataset in the catalogue by row count.",
+  "data_types": [
+    "intraday bars"
+  ],
+  "formats": [
+    "Parquet"
+  ],
+  "identifiers": [
+    "ticker symbol"
+  ],
+  "update_frequency": "static snapshot (last modified 2026-05)",
+  "coverage": {
+    "start": "1992-01",
+    "end": "2026-03"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; anonymous downloads are rate limited per IP, helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/mito0o852/OHLCV-1m/tree/main",
+      "https://huggingface.co/datasets/mito0o852/OHLCV-1m/resolve/main/{path}",
+      "https://datasets-server.huggingface.co/rows?dataset=mito0o852/OHLCV-1m"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain anonymous downloads of 411 Parquet files, 87 GB. Difficulty 2 because of size, not access; the datasets-server viewer is broken for this repo (mixed split formats), so only raw files work. The sample is the smallest monthly Parquet file (valid PAR1 magic bytes) plus Parquet-footer row counts for 12 months; rows were not decoded."
+  },
+  "license": {
+    "name": "None stated",
+    "url": "https://huggingface.co/datasets/mito0o852/OHLCV-1m",
+    "redistribution": "unknown",
+    "notes": "The dataset card carries no licence tag. It states that the bars were originally sourced from Finnhub.io, a commercial market data provider, and repackaged from monthly archives into Parquet. That makes the data real rather than synthetic, but the uploader grants no licence and Finnhub's own terms govern reuse, so treat redistribution as not cleared until those terms are checked. Row density suggests parts of the early history are sparse."
+  },
+  "size": {
+    "records_estimate": 7430000000,
+    "bytes_estimate": 446000000000,
+    "tokens_estimate": 146000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "hf-cryptospartan-stocks-bars-1m"
+    ],
+    "method": "Read the row count from the Parquet footers of 10 randomly chosen monthly files (HTTP Range): 4.6M to 34.4M rows, 6.8 to 13.5 bytes of Parquet per row, 11.8 bytes on average; 87.7 GB / 11.8 = 7.43e9 rows. CSV size per row assumed 60 bytes (timestamp with timezone 25, four prices 5-6 each, volume 6, ticker 4, commas); 7.43e9 x 60 = 4.46e11 bytes at the 3.06 bytes per token measured on the comparable neigezhu bars = 1.46e11 tokens. No sample rows could be decoded without a Parquet reader; the schema was read from the file's embedded metadata. Re-check: this is the most complete 1-minute US set so it keeps 1.0; hf-cryptospartan-stocks-bars-1m (Alpaca, 2016-2026) overlaps it and carries the discount.",
+    "confidence": "low",
+    "notes": "Provenance and authenticity are unverified: the file for 1992-01 alone has 4.6M rows (about 560 tickers in every one of about 8,000 minutes), which real 1-minute data from 1992 could not supply, so pre-2000s bars may be interpolated or synthetic. Parquet could not be decoded here, so no row values were inspected. Treat as low-confidence until provenance is established."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face datasets-server and Hub tree API",
+      "url": "https://huggingface.co/docs/dataset-viewer",
+      "license": "Hugging Face terms",
+      "used": "yes",
+      "notes": "Footer parsing is a small stdlib Thrift reader written for this fetcher."
+    },
+    {
+      "name": "mito0o852/OHLCV-1m dataset card",
+      "url": "https://huggingface.co/datasets/mito0o852/OHLCV-1m",
+      "license": "see card",
+      "used": "consulted",
+      "notes": "Schema and row counts read from the card and the API."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for ohlcv; no upstream documentation on the card.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of monthly files whose row counts are read from their Parquet footers (written to monthly_row_counts.csv); the sample also saves the smallest monthly file (about 22 MB) raw. Full run downloads 411 Parquet files, 87.7 GB, resumable by skipping existing files. A later stage needs a Parquet reader to turn them into text."
+  },
+  "edges": [
+    {
+      "to": "hf-cryptospartan-stocks-bars-1m",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "Another 1-minute US bar set (Alpaca, 2016+); overlap should be checked after parsing."
+    },
+    {
+      "to": "hf-fabhaus-equities-5m-enriched",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "5-minute bars with fundamentals for 2024+."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Listing venue, ETF flag and security names."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Issuer link for the tickers."
+    },
+    {
+      "to": "nasdaq-itch-historical",
+      "type": "complements",
+      "via": "ticker symbol, timestamp",
+      "note": "Full order-book detail for the days where bars are summarised."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol, date",
+      "note": "Daily short volume with the intraday price path."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "ticker symbol, date",
+      "note": "Daily prices to cross-check the aggregated minute bars."
+    }
+  ],
+  "leads": [
+    {
+      "name": "mito0o852/OHLCV-1m-Forex",
+      "url": "https://huggingface.co/datasets/mito0o852/OHLCV-1m-Forex",
+      "why": "FX companion by the same author."
+    },
+    {
+      "name": "Ashutosh53/OHLCV-1m, Rrishab/OHLCV-1m, ggaddam/OHLCV-1m",
+      "url": "https://huggingface.co/datasets/ggaddam/OHLCV-1m",
+      "why": "Likely copies or subsets of this dataset under other accounts; check before counting."
+    }
+  ]
+}

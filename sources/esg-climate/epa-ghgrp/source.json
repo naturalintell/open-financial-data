@@ -1,0 +1,172 @@
+{
+  "id": "epa-ghgrp",
+  "name": "EPA Greenhouse Gas Reporting Program (facility emissions, 2010-present)",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.epa.gov/ghgreporting",
+  "description": "Annual greenhouse gas emissions reported by about 8,000 large US facilities (power plants, refineries, chemicals, metals, landfills, oil and gas) and suppliers, by facility, year, sector, subpart and gas, with the reporting parent company and ownership shares. It is the US analogue of the EU ETS registry and the main facility-to-parent-company emissions source for Scope 1 analysis.",
+  "data_types": [
+    "emissions",
+    "facility registry",
+    "parent company ownership"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "GHGRP facility_id",
+    "FRS registry id",
+    "parent company name",
+    "NAICS",
+    "county FIPS",
+    "latitude/longitude"
+  ],
+  "update_frequency": "annual (data for year Y published in October of Y+1)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Envirofacts returns at most about 10,000 rows per request (rows/first:last); the fetcher pages 10,000 at a time.",
+    "endpoints": [
+      "https://data.epa.gov/efservice/{table}/count/JSON",
+      "https://data.epa.gov/efservice/{table}/rows/{first}:{last}/csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless REST service with simple row-range paging; about 1.6 million rows in nine tables, roughly 160 requests."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/web-policies-and-notices",
+    "redistribution": "yes",
+    "notes": "EPA publishes these data without restriction; facility and company names are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 1598898,
+    "bytes_estimate": 303800000,
+    "tokens_estimate": 105100000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from Envirofacts /count for the nine tables (1.60M rows) x sample bytes per row per table (68 to 310 B, first 300 rows each) = 304 MB; / 2.89 bytes per token measured by ./ofd test. Facility table repeats facility metadata per year, so tokens are inflated by repetition. Re-check: counts re-checked live (1,598,898 rows). Note: ghg_emitter_* tables are pivots of the same facility-year emissions as pub_facts_sector_ghg_emission, so true distinct content is perhaps 60% of the figure (unique_fraction cannot express intra-source overlap).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA Envirofacts Data Service API (official)",
+      "url": "https://www.epa.gov/enviro/envirofacts-data-service-api",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "URL grammar (count, rows/first:last, csv) taken from the official docs."
+    },
+    {
+      "name": "NREL foundational-industry-energy-data (fied.ghgrp.get_GHGRP_data)",
+      "url": "https://natlabrockies.github.io/foundational-industry-energy-data/_modules/fied/ghgrp/get_GHGRP_data.html",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Python paging logic over the same Envirofacts tables; warns of table renames, which is why this fetcher counts first."
+    },
+    {
+      "name": "kperry2215/pull_data_from_EPA_Envirofacts_API",
+      "url": "https://github.com/kperry2215/pull_data_from_EPA_Envirofacts_API",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Small example pulling GHGRP tables into pandas."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for GHGRP / Envirofacts clients; EPA developer docs.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows per table. Full run is about 160 requests of 10,000 rows (each 1-3 s), resumable by block. Tables chosen: pub_dim_facility (includes parent_company), pub_facts_sector_ghg_emission and four ghg_emitter_* tables. EPA's subpart-level detailed tables (c_fuel_level_information etc.) are much larger and are listed as a lead."
+  },
+  "edges": [
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "FRS registry id links GHGRP facilities to every other EPA program record.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "Same facilities report toxic releases to TRI and greenhouse gases to GHGRP; both name the parent company.",
+      "via": "FRS ID / parent company"
+    },
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "ECHO_EXPORTER carries a GHGRP flag and facility compliance history for the same facilities.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Climate TRACE asset-level estimates can be validated against reported GHGRP facility totals."
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "EU counterpart: installation-level verified emissions under a cap-and-trade system."
+    },
+    {
+      "to": "canada-eccc-npri-ghgrp",
+      "type": "complements",
+      "note": "Canadian facility-level GHG reporting programme."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "note": "Power plants in GHGRP map to EIA plant codes via the EPA/EIA ORIS crosswalk.",
+      "via": "ORIS / EIA plant id"
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "reports_on",
+      "note": "Parent company names let facility emissions be rolled up to listed registrants.",
+      "via": "parent company name"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "40 CFR Part 98 mandates the reporting."
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "note": "Rulemaking history of Part 98 and subpart amendments."
+    }
+  ],
+  "leads": [
+    {
+      "name": "GHGRP subpart-level detailed tables (Envirofacts: c_fuel_level_information, d_*, w_* etc.)",
+      "url": "https://www.epa.gov/enviro/greenhouse-gas-model",
+      "why": "Emissions by unit, fuel and process; far larger than the summary tables in this source."
+    },
+    {
+      "name": "GHGRP Data Sets (annual summary spreadsheets and emissions by unit and fuel type)",
+      "url": "https://www.epa.gov/ghgreporting/data-sets",
+      "why": "Bulk zips of the same data, useful as a cross-check."
+    },
+    {
+      "name": "EPA Inventory of US Greenhouse Gas Emissions and Sinks",
+      "url": "https://www.epa.gov/ghgemissions/inventory-us-greenhouse-gas-emissions-and-sinks",
+      "why": "National inventory totals the facility data reconciles to."
+    },
+    {
+      "name": "EPA FLIGHT tool data",
+      "url": "https://ghgdata.epa.gov/ghgp/main.do",
+      "why": "Interactive view of GHGRP; underlying data is what this source fetches."
+    }
+  ]
+}

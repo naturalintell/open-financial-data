@@ -1,0 +1,158 @@
+{
+  "id": "brazil-bcb-focus-expectations",
+  "name": "Banco Central do Brasil Focus market expectations survey (Olinda OData)",
+  "vertical": "central-banks",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+  "description": "Daily statistics (mean, median, standard deviation, minimum, maximum, number of respondents) of the Focus survey of market forecasts for IPCA, GDP, Selic, exchange rate, fiscal and external-sector variables, by horizon (annual, monthly, quarterly, 12 and 24 months ahead, Selic by Copom meeting) plus the Top-5 forecaster rankings. About 5 million rows since 1999, the main public measure of Brazilian market expectations and the input to Copom decisions. Portuguese field names; numeric data.",
+  "data_types": [
+    "survey statistics",
+    "forecasts",
+    "time series"
+  ],
+  "formats": [
+    "json (OData)"
+  ],
+  "identifiers": [
+    "Indicador (IPCA, PIB, Selic, Cambio...)",
+    "DataReferencia (forecast year/month/quarter)",
+    "Reuniao (Copom meeting, e.g. R7/2028)",
+    "Data (survey date)"
+  ],
+  "update_frequency": "daily (business days, published Mondays for the weekly report)",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; service returns 100,000 rows in about 8 s; $count is blocked (403)",
+    "endpoints": [
+      "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/<EntitySet>?$format=json&$top=100000&$skip=K&$orderby=Data%20desc",
+      "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/$metadata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless OData; 12 entity sets paged 100k rows at a time (about 50 requests in total). Quirk: $orderby must be written with a literal %20, a plus sign is rejected."
+  },
+  "license": {
+    "name": "ODbL (Open Data Commons Open Database License) per the BCB open-data catalogue",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "The dadosabertos.bcb.gov.br catalogue lists the Expectativas de Mercado dataset under ODbL: attribution and share-alike apply to derived databases."
+  },
+  "size": {
+    "records_estimate": 4992000,
+    "bytes_estimate": 1110000000,
+    "tokens_estimate": 330000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts found by binary search on $skip for each of 12 entity sets (Anuais 1.076M, Mensais 1.411M, Top5 Mensais 1.188M, Top5 Anuais 0.422M, Trimestrais 0.300M, Selic 0.090M, others smaller; sum 4.99M, +-12k). A 100,000-row page is 23.5 MB = 235 B/row; ./ofd test measured 3.37 bytes/token: 4.99M x 223 B = 1.11 GB / 3.37 = 330M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BCB Focus open data and Olinda documentation",
+      "url": "https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Entity-set names and OData parameters."
+    },
+    {
+      "name": "python-bcb (wilsonfreitas)",
+      "url": "https://github.com/wilsonfreitas/python-bcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Client for Olinda Expectativas, PTAX and SGS; confirms entity sets."
+    },
+    {
+      "name": "rbcb (wilsonfreitas)",
+      "url": "https://github.com/wilsonfreitas/rbcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "R equivalent."
+    }
+  ],
+  "prior_art_searched": "GitHub (python-bcb, rbcb), BCB Olinda documentation, dadosabertos.bcb.gov.br catalogue.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit=N takes the newest N rows of each of the first four entity sets (2000 is about 1.8 MB). Full run is 13 entity sets x up to 14 pages of 100k rows (about 50 requests, 1.1 GB JSON lines, a few minutes). Resumable per entity set. Re-run weekly for new surveys; rows are immutable once published."
+  },
+  "edges": [
+    {
+      "to": "brazil-bcb-copom-documents",
+      "type": "influences",
+      "via": "Copom meeting date (Reuniao R#/YYYY)",
+      "note": "Focus Selic expectations frame each Copom decision; the minutes explain the outcome."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "indicator and reference period (SGS series 433 IPCA, 432 Selic target, 1 USD)",
+      "note": "Realised outturns of the variables the survey forecasts."
+    },
+    {
+      "to": "ibge-sidra",
+      "type": "complements",
+      "via": "indicator (IPCA, PIB) and reference period",
+      "note": "IBGE publishes the inflation and GDP outturns that the forecasts are scored against."
+    },
+    {
+      "to": "brazil-tesouro-direto",
+      "type": "influences",
+      "via": "date",
+      "note": "Policy and inflation expectations move Brazilian Treasury bond prices and yields."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "influences",
+      "via": "date",
+      "note": "Expectation revisions precede moves in B3 equity and DI-future prices."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "date",
+      "note": "Credit-system outcomes under the rate path that Focus anticipates."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "Selic target rate, date",
+      "note": "Policy-rate history against which the Selic expectations can be compared."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "forecast variable and date",
+      "note": "US counterpart: professional-forecaster survey and real-time vintages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Olinda services catalogue (PTAX, taxaJuros, IFDATA, Informes)",
+      "url": "https://dadosabertos.bcb.gov.br/",
+      "why": "Dozens of OData services beyond Focus; several are already separate sources (brazil-bcb-ifdata, brazil-bcb-interest-rates-by-institution)."
+    },
+    {
+      "name": "BCB PTAX exchange-rate bulletins (Olinda PTAX)",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/$metadata",
+      "why": "Official daily USD/BRL and cross-currency fixing rates; keyless; 5 entity sets."
+    },
+    {
+      "name": "BCB SGS series not in the open-data catalogue",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados/ultimos/1?formato=json",
+      "why": "Sampling ids 1-30000 on the SGS API suggests roughly 18,000 live series against the 3,580 in the CKAN catalogue; scanning ids would add the rest (bcb-sgs is catalogued separately)."
+    }
+  ]
+}

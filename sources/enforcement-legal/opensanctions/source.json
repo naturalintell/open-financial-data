@@ -1,0 +1,159 @@
+{
+  "id": "opensanctions",
+  "name": "OpenSanctions (sanctions, PEPs, crime and debarment entities)",
+  "vertical": "enforcement-legal",
+  "publisher": "OpenSanctions (Open Sanctions GmbH)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.opensanctions.org/datasets/",
+  "description": "A continuously rebuilt graph of about 4 million entities (1.3M screening targets) merged from 300+ government and public sources: sanctions lists, politically exposed persons, wanted and debarred persons, company registries and ownership links, in the FollowTheMoney schema. It is the best single join layer between sanctions, enforcement, debarment lists and company identifiers.",
+  "data_types": [
+    "entity master",
+    "sanctions list",
+    "PEPs",
+    "ownership graph"
+  ],
+  "formats": [
+    "json (FtM lines)",
+    "csv"
+  ],
+  "identifiers": [
+    "OpenSanctions entity id (NK-...)",
+    "Wikidata QID",
+    "LEI",
+    "company registration numbers",
+    "IMO",
+    "passport/tax IDs",
+    "source dataset names"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current state (daily snapshots from 2021)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static files on GCS; no limit. Free for non-commercial use under CC BY-NC 4.0; commercial use needs a licence.",
+    "endpoints": [
+      "https://data.opensanctions.org/datasets/latest/default/entities.ftm.json",
+      "https://data.opensanctions.org/datasets/latest/default/targets.simple.csv",
+      "https://data.opensanctions.org/datasets/latest/index.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain HTTPS download of dated bulk files, no key. Entities file is 2.6 GB."
+  },
+  "license": {
+    "name": "CC BY-NC 4.0 (bulk data); commercial licence available",
+    "url": "https://www.opensanctions.org/licensing/",
+    "redistribution": "conditional",
+    "notes": "Non-commercial with attribution; each upstream dataset also has its own terms listed in the catalogue. Commercial use of the corpus requires a paid licence."
+  },
+  "size": {
+    "records_estimate": 3970000,
+    "bytes_estimate": 3100000000,
+    "tokens_estimate": 1000000000,
+    "kind": "mixed",
+    "method": "index.json: 3,970,167 entities. entities.ftm.json is 2.62 GB and targets.simple.csv 0.48 GB (a flat view of the same targets); 2.65 bytes/token measured on the first 3 MB of entities.ftm.json => 2.62 GB / 2.65 = ~1.0B tokens; CSV is a subset view and not added.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "ofac-sdn",
+      "eu-un-uk-sanctions"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "opensanctions/opensanctions",
+      "url": "https://github.com/opensanctions/opensanctions",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Crawlers for each upstream source; lists the underlying sources for leads."
+    },
+    {
+      "name": "OpenSanctions bulk data docs",
+      "url": "https://www.opensanctions.org/docs/bulk/",
+      "license": "CC BY-NC 4.0",
+      "used": "yes",
+      "notes": "Official bulk file URLs and formats."
+    },
+    {
+      "name": "opensanctions/nomenklatura",
+      "url": "https://github.com/opensanctions/nomenklatura",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Entity resolution tooling."
+    }
+  ],
+  "prior_art_searched": "GitHub opensanctions, OpenSanctions docs",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts files (3 MB cap each in sample; entities.ftm.json is cut mid-line). Full run: 4 files, ~3.1 GB. Use dated versions under /datasets/<yyyymmdd>/ for history. Consider the per-collection exports (sanctions, peps, crime) for subsets."
+  },
+  "edges": [
+    {
+      "to": "ofac-sdn",
+      "type": "derived_from",
+      "via": "OFAC UID",
+      "note": "Includes the SDN list."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "derived_from",
+      "note": "Includes EU, UN, UK lists."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "Wikidata QID",
+      "note": "Entities carry QIDs."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Company entities carry LEIs where known."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "joins_on",
+      "via": "entity name",
+      "note": "Offshore Leaks is one of the integrated datasets."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Registry identifiers shared."
+    },
+    {
+      "to": "world-bank-debarred-firms",
+      "type": "derived_from",
+      "note": "Debarment lists of multilateral banks are included."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenSanctions yente / API",
+      "url": "https://www.opensanctions.org/docs/api/",
+      "why": "Matching API for entity resolution (needs key)."
+    },
+    {
+      "name": "OpenSanctions per-source crawlers list",
+      "url": "https://www.opensanctions.org/datasets/",
+      "why": "Each upstream source (e.g. national debarment lists, wanted lists) is a candidate node."
+    },
+    {
+      "name": "Interpol red notices",
+      "url": "https://www.interpol.int/How-we-work/Notices/Red-Notices",
+      "why": "Wanted persons, API restricted."
+    }
+  ]
+}

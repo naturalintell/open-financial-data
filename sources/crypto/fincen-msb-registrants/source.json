@@ -1,0 +1,149 @@
+{
+  "id": "fincen-msb-registrants",
+  "name": "FinCEN Money Services Business (MSB) Registrant Search",
+  "publisher": "Financial Crimes Enforcement Network (US Treasury)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fincen.gov/resources/msb-state-selector",
+  "description": "FinCEN's public list of businesses registered as money services businesses under the Bank Secrecy Act: legal and trade names, addresses, states of operation and MSB activity types (money transmitter, currency dealer, issuer of money orders, and so on). It is the US registration backbone for crypto exchanges and virtual-currency transmitters, updated weekly, and the reference for who may legally transmit money in the US.",
+  "data_types": [
+    "entity register",
+    "regulatory registrations"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "MSB registration number",
+    "legal name",
+    "EIN (not public)",
+    "state"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2011",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Not documented",
+    "endpoints": [
+      "https://msb.fincen.gov/retrieve.msb.list.php (POST site=AA, per OpenSanctions crawler; unverified)",
+      "https://www.fincen.gov/resources/msb-state-selector (search page)"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Rated 5 only because the endpoint has never been reachable from the networks this was tested on and the list is otherwise form-only. If the single-POST route works it is difficulty 1."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fincen.gov/",
+    "redistribution": "yes",
+    "notes": "Federal government data; FinCEN states it does not verify registrant-supplied information."
+  },
+  "size": {
+    "records_estimate": 30000,
+    "bytes_estimate": 30000000,
+    "tokens_estimate": 10000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "No bulk file was reachable to measure. Assumed about 30,000 active registrants x about 1 KB of fields; 30 MB / 3 bytes per token = 1e7 tokens. Order-of-magnitude guess only.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OpenSanctions us_fincen_msb dataset",
+      "url": "https://www.opensanctions.org/datasets/us_fincen_msb/",
+      "license": "CC BY-NC 4.0 (commercial use needs a licence)",
+      "used": "consulted",
+      "notes": "OpenSanctions maintains a crawler and a bulk export of the MSB registrant list; the practical route to the data, covered by the opensanctions source."
+    },
+    {
+      "name": "opensanctions/opensanctions crawler for us_fincen_msb",
+      "url": "https://github.com/opensanctions/opensanctions/tree/main/datasets/us",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "datasets/us/fincen_msb/crawler.py shows the single POST (site=AA) that returns the whole list; fetch.py follows it."
+    }
+  ],
+  "fetch": {
+    "declared": "blocked",
+    "blocked_reason": "A keyless bulk route is documented but has never been seen to work: the OpenSanctions crawler (MIT) gets the full list with one POST to https://msb.fincen.gov/retrieve.msb.list.php with form field site=AA, returning a tab-separated file (OpenSanctions asserts 10,000-100,000 rows). From the networks this directory was built and re-tested on, msb.fincen.gov times out on HTTPS (plain HTTP answers 302 to HTTPS), most recently in December 2026 after more than ten minutes of retries, so no fetcher is shipped. If the host answers from your network, a fetcher is one request: contributions welcome. Otherwise ask FinCEN's Regulatory Helpline or file a FOIA request.",
+    "sample_limit": null,
+    "full_fetch_notes": "No fetcher. The documented route is a single POST returning a few MB: see blocked_reason."
+  },
+  "edges": [
+    {
+      "to": "esma-mica-register",
+      "type": "complements",
+      "note": "EU counterpart: MiCA CASP register."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "note": "Registered MSBs must screen against SDN lists."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "Public crypto companies disclose MSB registrations and state licences in 10-K filings."
+    },
+    {
+      "to": "bitcoin-blockchain",
+      "type": "reports_on",
+      "note": "Registered virtual-currency exchangers transact on this chain."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "note": "Prosecutions for operating unregistered MSBs."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "UK registration of cryptoasset businesses."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "note": "OpenSanctions republishes the FinCEN MSB list as entities (dataset us_fincen_msb, CC BY-NC)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FinCEN enforcement actions against virtual-currency MSBs",
+      "url": "https://www.fincen.gov/news/enforcement-actions",
+      "why": "Civil penalties against exchangers and mixers, with narrative text."
+    },
+    {
+      "name": "FinCEN BSA SAR statistics and Year in Review",
+      "url": "https://www.fincen.gov/reports/sar-stats",
+      "why": "Counts of suspicious activity reports including virtual currency typologies."
+    },
+    {
+      "name": "NMLS Consumer Access state money transmitter and BitLicense lists",
+      "url": "https://www.nmlsconsumeraccess.org/",
+      "why": "State-level licences of crypto businesses, including NYDFS BitLicense."
+    },
+    {
+      "name": "NYDFS BitLicense licensees",
+      "url": "https://www.dfs.ny.gov/virtual_currency_businesses",
+      "why": "List of New York virtual currency licensees."
+    },
+    {
+      "name": "Chainalysis and TRM public crypto-crime reports",
+      "url": "https://www.chainalysis.com/blog/",
+      "why": "Annual crypto-crime analyses (text and charts)."
+    }
+  ],
+  "vertical": "crypto",
+  "prior_art_searched": "GitHub (opensanctions), FinCEN pages, data.gov, OpenSanctions dataset index"
+}

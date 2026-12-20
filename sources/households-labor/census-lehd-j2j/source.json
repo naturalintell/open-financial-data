@@ -1,0 +1,158 @@
+{
+  "id": "census-lehd-j2j",
+  "name": "Census LEHD Job-to-Job Flows (J2J), bulk cuts",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau, Longitudinal Employer-Household Dynamics program",
+  "jurisdiction": "US",
+  "homepage": "https://lehd.ces.census.gov/data/#j2j",
+  "description": "Quarterly flows of workers between employers, industries, states and metros, built from linked UI wage records: job-to-job hires and separations, hires from and separations into nonemployment, earnings of movers at origin and destination, by worker sex, age, education, race, ethnicity and firm age and size. j2jod gives origin x destination state/metro/industry flows. One row is an origin/destination-industry-demographic-quarter. It measures labour reallocation, the 'quits' channel behind wage growth and inflation.",
+  "data_types": [
+    "labour mobility",
+    "job flows",
+    "earnings of movers",
+    "workforce demographics"
+  ],
+  "formats": [
+    "csv.gz",
+    "xlsx (aggregation documentation)"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "CBSA",
+    "NAICS sector/3-digit",
+    "ownership code",
+    "firm age/size",
+    "year, quarter"
+  ],
+  "update_frequency": "quarterly (R{year}Q{n} folders)",
+  "coverage": {
+    "start": "2000 (state dependent)",
+    "end": "2026 Q2"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on lehd.ces.census.gov",
+    "endpoints": [
+      "https://lehd.ces.census.gov/data/j2j/latest_release/{area}/{j2j|j2jod|j2jr}/{product}_{area}_{dem}_{firm}_{geo}_{ind}_{own}_u.csv.gz",
+      "https://lehd.ces.census.gov/data/schema/latest/ (label files)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 3,250 static csv.gz cut files across 52 area folders, no key. Volume is the only difficulty: 205 GB compressed for the cut files (j2jod is 200 GB of it)."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Noise-infused and suppressed; cite the release version in version_j2j.txt."
+  },
+  "size": {
+    "records_estimate": 17500000000.0,
+    "bytes_estimate": 1850000000000.0,
+    "tokens_estimate": 1080000000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "census-lehd-qwi",
+      "census-lehd-lodes"
+    ],
+    "method": "Directory listings of every area folder: cut files (excluding *_all bundles) are j2j 3.4 GB, j2jod 200.1 GB and j2jr 1.5 GB = 205 GB gzip, 3,255 files. Later re-measure on full RI j2jod files (the bulk of the volume): 8.9 MB gz -> 78.9 MB csv (8.8x, 748k rows, 105 B/row) and 67.5 MB gz -> 656.7 MB (9.7x); the earlier 3.9x/5x came from a 2 MB head with long runs of empty rows. Used 9.2x for j2jod (1.84 TB) and 5x for j2j/j2jr (25 GB) = 1.85 TB csv. Token density measured with tokens.estimate_text on 1 MB chunks of a j2jod file: 1.7 bytes/token (./ofd test on the j2j sample: 2.05), so about 1.08 T raw tokens. unique_fraction 0.1 because the 'ns' sector files are sums of the n-level files, the gm/gw geographies aggregate states/counties, most origin-destination cells are empty or status flags, and stock figures repeat QWI. Counted headline about 108 B tokens. Low confidence in the haircut.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census LEHD J2J download pages and schema (official)",
+      "url": "https://lehd.ces.census.gov/data/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Folder and file naming from the live listings."
+    },
+    {
+      "name": "Census J2J Explorer",
+      "url": "https://j2jexplorer.ces.census.gov/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Interactive viewer over the same data."
+    }
+  ],
+  "prior_art_searched": "GitHub (J2J, LEHD), Census LEHD documentation. No maintained bulk downloader found.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of j2j_ri_d_f_gs_ns_oslp_u.csv from the first 1.5 MB of its gzip plus the RI manifest. Full run: all areas and the three products, cut files only (the *_all bundles and xlsx are skipped), about 205 GB, resumable. Narrow PRODUCTS to ('j2j','j2jr') for a 5 GB subset without the origin-destination files."
+  },
+  "edges": [
+    {
+      "to": "census-lehd-qwi",
+      "type": "complements",
+      "via": "state FIPS, NAICS, firm age/size",
+      "note": "QWI gives stocks and flows within a job; J2J gives flows between jobs."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "state FIPS, NAICS",
+      "note": "Same wage-record base."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "state FIPS, NAICS",
+      "note": "Establishment employment totals."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state",
+      "note": "Worker transitions measured in the household survey."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "quits and job switching",
+      "note": "Job switching drives wage growth, a staple of Fed commentary."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "state",
+      "note": "Macro labour-market series."
+    },
+    {
+      "to": "dol-h1b-lca-disclosure",
+      "type": "complements",
+      "via": "state, industry",
+      "note": "Skilled worker mobility vs sponsored hires."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "industry, state",
+      "note": "JOLTS quits and hires in BLS time series versus linked-record job-to-job flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "LEHD J2J all-aggregation bundles (*_all.csv.gz)",
+      "url": "https://lehd.ces.census.gov/data/j2j/latest_release/",
+      "why": "36 GB of consolidated files excluded here to avoid double counting."
+    },
+    {
+      "name": "LEHD Post-Secondary Employment Outcomes",
+      "url": "https://lehd.ces.census.gov/data/pseo_experimental.html",
+      "why": "Earnings and industry of graduates."
+    },
+    {
+      "name": "Census Job-to-Job Flows Explorer API",
+      "url": "https://j2jexplorer.ces.census.gov/",
+      "why": "Interactive query front end."
+    }
+  ]
+}

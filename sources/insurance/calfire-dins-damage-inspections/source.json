@@ -1,0 +1,148 @@
+{
+  "id": "calfire-dins-damage-inspections",
+  "name": "CAL FIRE Damage Inspection (DINS) post-fire structure damage data, all incidents",
+  "vertical": "insurance",
+  "publisher": "California Department of Forestry and Fire Protection (CAL FIRE) via data.ca.gov / CNRA",
+  "jurisdiction": "US",
+  "homepage": "https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data",
+  "description": "Structure-level wildfire damage inspections: about 132,000 inspected buildings across California fires since 2013 with damage class (destroyed, major, minor, affected, no damage), structure type and category, roof, eaves, vent screen, siding, window and deck construction, defensible-space and propane features, address, county, APN, assessed improved value, year built and coordinates. It is the best open evidence of how building features change wildfire loss, the exposure that has driven California homeowners insurers out of the market.",
+  "data_types": [
+    "property damage",
+    "wildfire",
+    "geospatial"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "APN (parcel number)",
+    "incident name / number",
+    "address",
+    "county",
+    "lat/lon",
+    "global id"
+  ],
+  "update_frequency": "after each major incident",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "ArcGIS FeatureServer public layer; maxRecordCount 2000 per request. CSV/GeoJSON exports also available from gis.data.cnra.ca.gov.",
+    "endpoints": [
+      "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/POSTFIRE_MASTER_DATA_SHARE/FeatureServer/0/query",
+      "https://gis.data.cnra.ca.gov/api/download/v1/items/994d3dc4569640caadbbc3198d5a3da1/csv?layers=0"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Public ArcGIS REST layer, 67 requests of 2,000 rows for the whole layer."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (per data.ca.gov package metadata)",
+    "url": "https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data",
+    "redistribution": "conditional",
+    "notes": "CC BY: attribute CAL FIRE. Records include street addresses and APNs of damaged properties; treat as public property records and do not combine with owner identities."
+  },
+  "size": {
+    "records_estimate": 132522,
+    "bytes_estimate": 177700000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count 132,522 from the FeatureServer returnCountOnly query. 1,341 B per record measured on the 100-record sample (JSON attributes without geometry) = 177.7 MB; bytes_per_token 4.03 measured by ./ofd test.",
+    "confidence": "medium",
+    "tokens_estimate": 44090000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.ca.gov CKAN package cal-fire-damage-inspection-dins-data",
+      "url": "https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data",
+      "license": "CC BY",
+      "used": "yes",
+      "notes": "Found the master FeatureServer layer (the per-incident layers are subsets)."
+    },
+    {
+      "name": "Esri ArcGIS REST API query docs",
+      "url": "https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/",
+      "license": "Esri docs",
+      "used": "yes",
+      "notes": "resultOffset/resultRecordCount paging."
+    }
+  ],
+  "prior_art_searched": "GitHub (CAL FIRE DINS; only small analysis repos), data.ca.gov CKAN search, CNRA GIS portal.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit is rows (one request). Full run is 67 pages of 2,000 rows ordered by OBJECTID into JSON-lines files, resumable. The fetcher drops geometry (points); latitude/longitude fields are still in the attributes. New incidents append, so refetch after each fire season."
+  },
+  "edges": [
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "via": "date, county",
+      "note": "Wind and weather conditions around the fires; Storm Events also records wildfire and red-flag events."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "county FIPS, hazard type = wildfire",
+      "note": "Modelled wildfire expected annual loss versus realised structure damage."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "reports_on",
+      "via": "fire management assistance and major disaster declarations",
+      "note": "Declarations for California wildfires (FMAG, DR) map to DINS incidents."
+    },
+    {
+      "to": "openfema-public-assistance-projects",
+      "type": "complements",
+      "via": "county, disaster number",
+      "note": "Public Assistance repair projects after the same California wildfires."
+    },
+    {
+      "to": "cdc-atsdr-social-vulnerability-index",
+      "type": "joins_on",
+      "via": "census tract (from lat/lon)",
+      "note": "Social vulnerability of affected communities."
+    },
+    {
+      "to": "serff-filing-access",
+      "type": "influences",
+      "via": "California homeowners rate filings",
+      "note": "Wildfire losses drive the rate increases and non-renewals visible in rate filings."
+    },
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "ZIP / county",
+      "note": "Home value changes in burned areas."
+    }
+  ],
+  "leads": [
+    {
+      "name": "California Department of Insurance wildfire data calls and residential market data",
+      "url": "https://www.insurance.ca.gov/01-consumers/200-wrr/",
+      "why": "Insurer-level non-renewal and policy counts by ZIP after wildfires; site was unreachable from the test environment when checked."
+    },
+    {
+      "name": "CAL FIRE FRAP fire perimeters",
+      "url": "https://www.fire.ca.gov/what-we-do/fire-resource-assessment-program/fire-perimeters",
+      "why": "Polygon history of burned area since 1878."
+    },
+    {
+      "name": "California FAIR Plan statistics",
+      "url": "https://www.cfpnet.com/",
+      "why": "Insurer of last resort exposure and policy growth."
+    }
+  ]
+}

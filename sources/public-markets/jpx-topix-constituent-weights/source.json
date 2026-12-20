@@ -1,0 +1,154 @@
+{
+  "id": "jpx-topix-constituent-weights",
+  "name": "JPX TOPIX constituent weights plus index factsheets and methodology documents",
+  "vertical": "public-markets",
+  "publisher": "Japan Exchange Group (JPX) / JPX Market Innovation & Research",
+  "jurisdiction": "JP",
+  "homepage": "https://www.jpx.co.jp/english/markets/indices/topix/",
+  "description": "The full TOPIX constituent list (about 1,700 Tokyo-listed companies) with TSE security code, sector, size-index bucket and component weight, in English and Japanese, plus roughly 80 linked index documents: factsheets for TOPIX, JPX-Nikkei 400, thematic and REIT indices, methodology and calendar PDFs, and the long TOPIX history workbook. Index membership and weights drive passive flows, so this ties Japanese issuers to the funds that must hold them.",
+  "data_types": [
+    "index constituents",
+    "index methodology",
+    "reference"
+  ],
+  "formats": [
+    "csv",
+    "pdf",
+    "xls"
+  ],
+  "identifiers": [
+    "TSE security code",
+    "issuer name"
+  ],
+  "update_frequency": "constituent file at each review/month-end; documents ad hoc",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; JPX robots.txt allows all",
+    "endpoints": [
+      "https://www.jpx.co.jp/automation/english/markets/indices/topix/files/topixweight_e.csv",
+      "https://www.jpx.co.jp/automation/markets/indices/topix/files/topixweight_j.csv",
+      "https://www.jpx.co.jp/english/markets/indices/line-up/"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically trivial (static CSV and PDFs) but the JPX terms prohibit collection of site data for commercial purposes without permission or a paid contract."
+  },
+  "license": {
+    "name": "JPX website terms of use (all rights reserved)",
+    "url": "https://www.jpx.co.jp/english/term-of-use/index.html",
+    "redistribution": "no",
+    "notes": "The terms (read 2026) state JPX owns all rights and that collection of data or secondary use of the site's information for commercial purposes is strictly prohibited without prior permission or a paid contract; they also bar using the content with generative AI in ways that infringe rights or run contrary to the site's purpose. Treat as not redistributable and not cleared for model training without a JPX licence; the previous URL in this record (english/terms-of-use) returned 404."
+  },
+  "size": {
+    "records_estimate": 3400,
+    "bytes_estimate": 33700000,
+    "tokens_estimate": 2500000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD content-length of the 82 linked documents sums to 33.5 MB, mostly PDFs; divided by 14 bytes/token for text PDFs (tokens.BYTES_PER_TOKEN) gives 2.4M, plus 236 KB of constituent CSV at 2.9 bytes/token (80k). Re-check: 82 linked documents, HEAD content-length sum 33.49 MB confirmed.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "JPX topixweight CSV (official link on topix page)",
+      "url": "https://www.jpx.co.jp/english/markets/indices/topix/",
+      "license": "JPX terms",
+      "used": "yes",
+      "notes": "Direct file URL taken from the page and verified."
+    },
+    {
+      "name": "GitHub search topixweight_j.csv",
+      "url": "https://github.com/search?q=topixweight_j.csv&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several personal scripts download the same CSV; no maintained package."
+    }
+  ],
+  "prior_art_searched": "GitHub code search (topixweight), PyPI (jpx), JPX index pages.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched.",
+    "declared": "blocked",
+    "blocked_reason": "JPX website terms of use (read in audit) state that collection of data or secondary use of information from the site for commercial purposes is strictly prohibited unless JPX has granted prior permission or a paid contract, and restrict use with generative AI. Human route: request permission or a data licence from JPX (https://www.jpx.co.jp/english/markets/indices/topix/ and the JPX market data services pages); the TOPIX weight CSV can be read by hand for personal use."
+  },
+  "edges": [
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "joins_on",
+      "via": "TSE security code",
+      "note": "Index constituents' timely disclosures."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "joins_on",
+      "via": "securities code",
+      "note": "Annual securities reports and large-holder reports for each constituent."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "via": "issuer name + country",
+      "note": "NBIM's Japanese equity holdings vs the TOPIX universe."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "TSE code -> FIGI",
+      "note": "Resolve constituents to FIGI."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer name",
+      "note": "Constituent issuers to LEI."
+    },
+    {
+      "to": "gpif-stewardship-reports",
+      "type": "complements",
+      "via": "index",
+      "note": "GPIF's passive domestic equity mandates track TOPIX."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "US-registered funds that hold Japanese equities."
+    },
+    {
+      "to": "jpx-listed-issuers",
+      "type": "joins_on",
+      "via": "TSE security code",
+      "note": "Listed-issues master carries the same 4-digit code and market segment for every constituent."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Nikkei 225 and Nikkei index constituent files",
+      "url": "https://indexes.nikkei.co.jp/en/nkave/index/component",
+      "why": "Constituent list and weights for the other major Japanese index; terms need review."
+    },
+    {
+      "name": "JPX Corporate Governance Information Service",
+      "url": "https://www.jpx.co.jp/english/listing/cg-search/index.html",
+      "why": "Per-company governance reports (board composition, cross-shareholdings) for listed companies."
+    },
+    {
+      "name": "JPX investment-unit and share-price indices historic values",
+      "url": "https://www.jpx.co.jp/english/markets/indices/line-up/",
+      "why": "Index level histories by index."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "fda-orange-book",
+  "name": "FDA Orange Book data files (approved drug products, listed patents, exclusivities)",
+  "vertical": "venture-innovation",
+  "publisher": "US Food and Drug Administration, CDER",
+  "jurisdiction": "US",
+  "homepage": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+  "description": "Monthly tilde-delimited files with every FDA-approved small-molecule product (about 49,000 rows: ingredient, trade name, applicant, NDA/ANDA number, therapeutic-equivalence code, approval date), every patent listed against an NDA (about 22,800 rows with expiry date and use code) and every regulatory exclusivity. It is the standard way to date a drug franchise's loss of exclusivity, linking patents, applicants and approval numbers to pharma and biotech equities.",
+  "data_types": [
+    "drug products",
+    "patent listings",
+    "exclusivity periods"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "application number (NDA/ANDA)",
+    "product number",
+    "US patent number",
+    "applicant name",
+    "ingredient name"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1982",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; one 1.1 MB zip.",
+    "endpoints": [
+      "https://www.fda.gov/media/76860/download"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One small keyless zip. Only the current month is published, so history requires archiving each month (the fetcher stamps the file date)."
+  },
+  "license": {
+    "name": "US Government work (FDA), public domain",
+    "url": "https://www.fda.gov/about-fda/about-website/website-policies#linking",
+    "redistribution": "yes",
+    "notes": "FDA website content is public domain unless marked otherwise; credit FDA."
+  },
+  "size": {
+    "records_estimate": 74476,
+    "bytes_estimate": 8900000,
+    "tokens_estimate": 3100000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "openfda-drug-bulk"
+    ],
+    "method": "Zip of 1,110,221 bytes expands to products.txt 7.57 MB + patent.txt 1.26 MB + exclusivity.txt 0.08 MB = 8.9 MB; 2.84 bytes/token measured by ./ofd test = 3.1M tokens. The openFDA drugsfda JSON repeats part of products, hence 0.7.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FDA Orange Book data files page",
+      "url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File URL and layout."
+    },
+    {
+      "name": "openFDA orangebook dataset",
+      "url": "https://open.fda.gov/data/downloads/",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Same products as JSON (drug/orangebook partition)."
+    }
+  ],
+  "prior_art_searched": "FDA data-file page, openFDA downloads, GitHub search 'orange book fda parser'.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Sample equals full (one 1.1 MB zip). Run monthly and keep each dated zip to build history, since FDA only serves the latest file."
+  },
+  "edges": [
+    {
+      "to": "openfda-drug-bulk",
+      "type": "complements",
+      "via": "application number (NDA/ANDA)",
+      "note": "Drugs@FDA submissions and labels for the same applications."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Orange-Book-listed patents; claims text and assignee on the USPTO side."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Assignee, inventors and CPC for listed patents."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "joins_on",
+      "via": "US patent number",
+      "note": "Ownership transfers of listed drug patents."
+    },
+    {
+      "to": "clinicaltrials-gov",
+      "type": "joins_on",
+      "via": "ingredient / drug name",
+      "note": "Trials supporting the approvals."
+    },
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "joins_on",
+      "via": "drug / ingredient name",
+      "note": "Prescribing volume of the listed products."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "Applicants' 10-K and 8-K disclosures of patent expiry and ANDA litigation."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDA Purple Book (biologics, biosimilars, patent lists)",
+      "url": "https://purplebooksearch.fda.gov/downloads",
+      "why": "Biologics equivalent of the Orange Book."
+    },
+    {
+      "name": "FDA Paragraph IV certification list",
+      "url": "https://www.fda.gov/drugs/abbreviated-new-drug-application-anda/patent-certifications-and-suitability-petitions",
+      "why": "Generic challenges to listed patents, a lead indicator for litigation."
+    },
+    {
+      "name": "FDA Drug Approval Packages (review PDFs)",
+      "url": "https://www.accessdata.fda.gov/scripts/cder/daf/",
+      "why": "Full review text behind each approval."
+    }
+  ]
+}

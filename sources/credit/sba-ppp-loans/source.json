@@ -1,0 +1,136 @@
+{
+  "id": "sba-ppp-loans",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "SBA Paycheck Protection Program (PPP) loan data",
+  "publisher": "U.S. Small Business Administration",
+  "homepage": "https://data.sba.gov/dataset/ppp-foia",
+  "description": "Loan-level data on every disbursed PPP loan (2020-2021), about 11.8 million rows in 13 CSVs: borrower name and address, lender, loan amounts, jobs reported, NAICS, forgiveness amount and date, use-of-proceeds shares, race, ethnicity, gender and veteran status where reported. The largest small-business credit programme in US history and a key data set for fraud and lender-fee research.",
+  "data_types": [
+    "loan-level",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "SBA loan number",
+    "NAICS",
+    "lender location ID",
+    "ZIP",
+    "congressional district"
+  ],
+  "update_frequency": "irregular (last modified Oct 2024, as of 2024-09-30)",
+  "coverage": {
+    "start": "2020-04",
+    "end": "2024-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. 13 files of 0.27-0.45 GB.",
+    "endpoints": [
+      "https://data.sba.gov/dataset/ppp-foia",
+      "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-2022-07-001/public_up_to_150k_{n}_240930.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain CSV downloads; file names carry a data date, so the fetcher scrapes the dataset page for links instead of hard-coding them. data.sba.gov moved from CKAN to Drupal, so the old CKAN API is gone."
+  },
+  "license": {
+    "name": "U.S. Government Works",
+    "url": "https://data.sba.gov/dataset/ppp-foia",
+    "redistribution": "yes",
+    "notes": "Licence stated on the dataset page. Contains borrower names and addresses released under FOIA."
+  },
+  "size": {
+    "records_estimate": 11300000,
+    "bytes_estimate": 5220066338,
+    "tokens_estimate": 1720000000,
+    "kind": "tabular",
+    "method": "Sum of Content-Length of the 13 CSVs = 5,220,066,338 bytes. Sample of 100 rows: 462 bytes/row and 3.03 bytes/token, so 5.22 GB / 3.03 = 1.72B tokens; rows about 5.22 GB / 462 = 11.3M (SBA reports about 11.8M loans, the sample row width is slightly high). Audit: unique_fraction set to 0.6 (was 1.0), same treatment as sba-covid-eidl-loans: PPP loans are also published as assistance awards on USAspending, which holds a thinner field set (no lender-level demographics or jobs detail). Share is an estimate.",
+    "confidence": "high",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "usaspending"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SBA data.sba.gov PPP FOIA page",
+      "url": "https://data.sba.gov/dataset/ppp-foia",
+      "license": "US Government Works",
+      "used": "yes",
+      "notes": "Official files; link discovery from the page."
+    },
+    {
+      "name": "USAspending PPP awards",
+      "url": "https://www.usaspending.gov/",
+      "license": "US Government Works",
+      "used": "consulted",
+      "notes": "Alternative route to the same loans via award data."
+    }
+  ],
+  "prior_art_searched": "data.sba.gov, GitHub search 'PPP loan data', USAspending.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = rows of the first CSV (byte-range limited, last partial line dropped). Full run: 13 CSVs, 5.2 GB, resumable."
+  },
+  "edges": [
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "lender / NAICS",
+      "note": "Same agency and lenders, regular loan programmes."
+    },
+    {
+      "to": "sba-covid-eidl-loans",
+      "type": "complements",
+      "via": "borrower",
+      "note": "COVID relief lending alongside PPP."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "loan number",
+      "note": "PPP loans are also published as federal assistance awards; this FOIA file is SBA's own release, not derived from USAspending."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "lender name",
+      "note": "PPP lenders include many FDIC-insured banks (name matching needed)."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "borrower name / EIN",
+      "note": "Nonprofit borrowers; no EIN in the public file, so name match."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "NAICS / state",
+      "note": "Compare PPP take-up with firm dynamics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Pandemic Response Accountability Committee PPP fraud data",
+      "url": "https://www.pandemicoversight.gov/data-interactive-tools",
+      "why": "Fraud analytics built on PPP and EIDL data."
+    },
+    {
+      "name": "SBA PPP loan forgiveness reports",
+      "url": "https://www.sba.gov/funding-programs/loans/covid-19-relief-options/paycheck-protection-program",
+      "why": "Programme context and lender fee rules."
+    }
+  ]
+}

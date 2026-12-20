@@ -1,0 +1,146 @@
+{
+  "id": "china-szse-announcements",
+  "name": "SZSE (Shenzhen Stock Exchange) listed-company announcements and PDFs",
+  "vertical": "company-filings",
+  "publisher": "Shenzhen Stock Exchange (SZSE)",
+  "jurisdiction": "CN",
+  "homepage": "https://www.szse.cn/disclosure/listed/notice/index.html",
+  "description": "Every announcement filed by SZSE-listed companies and bond issuers (Main Board, ChiNext, bonds): periodic reports, interim results, shareholder meeting notices, legal opinions, valuation reports, regulatory inquiry letters and replies. The site's own keyless JSON API returns title, time, security code and PDF path, with about 4.8 million announcements since 2000.",
+  "data_types": [
+    "filings",
+    "announcements",
+    "pdf"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "SZSE security code (secCode)",
+    "announcement id (annId)"
+  ],
+  "update_frequency": "continuous (evenings of trading days)",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; fetcher throttles per host. Page size is capped at 50 rows.",
+    "endpoints": [
+      "POST https://www.szse.cn/api/disc/announcement/annList?random=0.5",
+      "https://disc.static.szse.cn/download{attachPath}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "The metadata API is keyless JSON, but the full corpus is 4.8 million announcements and PDFs (about 100k+ requests for metadata at 50 rows, 4.8 million downloads), the interface is undocumented and may change, and text needs PDF extraction of Chinese documents."
+  },
+  "license": {
+    "name": "Unknown (SZSE website terms)",
+    "url": "https://www.szse.cn/",
+    "redistribution": "unknown",
+    "notes": "Disclosure documents are public regulatory filings; the SZSE site terms were not found in English. Treat redistribution as unknown and check before republishing."
+  },
+  "size": {
+    "records_estimate": 4822043,
+    "bytes_estimate": 1000000000000,
+    "tokens_estimate": 120000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "china-cninfo-announcements"
+    ],
+    "method": "API announceCount for 2001-2026 = 4,822,043 (re-checked live; 2000 returns 0); mean attachment about 210 KB gives about 1 TB of PDF. Tokens: harness default of 14 PDF bytes/token would give 71B, but pdftotext on the 3 sampled Chinese PDFs gave about 23 PDF bytes per UTF-8 text byte-ratio-adjusted token for small notices and far higher for image-heavy ones; the sibling china-cninfo-announcements measured about 35 to 55 PDF bytes/token on Chinese PDFs, so 1 TB / 35 = about 29B tokens, low confidence. unique_fraction is 0: CNINFO (8.04M announcements across SZSE, SSE and BSE) is the CSRC-designated superset and keeps 1.0; every SZSE announcement is also in it. Audit: re-based on the re-measured CNINFO mean (30.5k characters per document, 36 random PDFs): 4.82M x about 25k tokens = about 120B; this is a subset of china-cninfo-announcements (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AKShare stock_notice_report and szse interfaces",
+      "url": "https://github.com/akfamily/akshare",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "AKShare wraps eastmoney and cninfo for announcements; the SZSE endpoint here was found from the site itself."
+    }
+  ],
+  "prior_art_searched": "GitHub (akshare, szse announcement scrapers), site network calls on szse.cn/disclosure/listed/notice.",
+  "fetch": {
+    "sample_limit": 120,
+    "full_fetch_notes": "limit = most recent N announcements (plus 3 PDFs). Full run: one day-window request set per calendar day back to 2000 (about 9,700 days, 50 rows per page), then PDFs under pdf/<date>/ (about 1 TB); set DOWNLOAD_PDFS=False for metadata only (about 2.5 GB JSONL). Resumable by day and file."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "security code + title + date",
+      "note": "CNINFO republishes SZSE and SSE disclosures; this is the primary exchange feed."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "via": "issuer annual report",
+      "note": "A-share annual reports are the Chinese analogue of 10-K."
+    },
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "dual-listed issuer name / stock code",
+      "note": "A+H dual-listed issuers file in both systems."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "complements",
+      "via": "filing type",
+      "note": "Same filing class from another national system."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer name (security code to LEI via vendors)",
+      "note": "Link issuers to LEI."
+    },
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "complements",
+      "via": "security code / issuer name",
+      "note": "CSRC penalty decisions and inquiry outcomes concern issuers whose disclosures appear here."
+    },
+    {
+      "to": "csindex-constituents-weights",
+      "type": "joins_on",
+      "via": "SZSE security code (secCode)",
+      "note": "Index constituents carry the same six-digit A-share codes."
+    },
+    {
+      "to": "hf-neigezhu-china-a-share-1min",
+      "type": "joins_on",
+      "via": "security code + publishTime",
+      "note": "Announcement timestamps align with minute bars for event-study price reaction."
+    },
+    {
+      "to": "hkex-list-of-securities",
+      "type": "joins_on",
+      "via": "dual-listed issuer name / stock code",
+      "note": "A+H issuers appear in both reference lists."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SZSE listed company list and daily statistics API",
+      "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1110&TABKEY=tab1",
+      "why": "Keyless JSON of all A-share listed companies (about 2,900) with sector, listing date and share capital; reference table for security codes."
+    },
+    {
+      "name": "SSE query.sse.com.cn disclosure API",
+      "url": "https://query.sse.com.cn/",
+      "why": "Shanghai counterpart; needs a Referer header, so confirm terms before using."
+    }
+  ]
+}

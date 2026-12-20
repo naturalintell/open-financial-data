@@ -1,0 +1,150 @@
+{
+  "id": "socrata-discovery-finance-datasets",
+  "name": "Socrata Discovery API: finance datasets across all public Socrata open-data portals",
+  "vertical": "public-finance",
+  "publisher": "Tyler Technologies (Socrata) / participating governments",
+  "jurisdiction": "Global",
+  "homepage": "https://dev.socrata.com/docs/other/discovery",
+  "description": "One record per Socrata dataset (state, city, county, federal and foreign portals: NYC, Chicago, Texas, California, Colombia, World Bank partners and hundreds more) matching a finance term: name, description, column names and types, domain, tags, licence, popularity and the SODA endpoint to pull rows. The single best index of municipal and state financial transaction data in the US.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Socrata 4x4 dataset id",
+    "domain",
+    "SODA endpoint"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Unauthenticated Discovery API is throttled but no documented hard limit; fetcher throttles per host",
+    "endpoints": [
+      "https://api.us.socrata.com/api/catalog/v1?q=<term>&only=datasets&limit=100&offset=<n>"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Discovery API; offset window of 10,000 per query."
+  },
+  "license": {
+    "name": "Per-dataset licences (mostly public domain or CC-BY); Socrata terms of use",
+    "url": "https://dev.socrata.com/docs/other/discovery",
+    "redistribution": "conditional",
+    "notes": "Catalogue metadata is factual; the Discovery API documentation sets no licence. Each dataset carries its own licence name in the record (many US government portals publish public domain data)."
+  },
+  "size": {
+    "records_estimate": 10539,
+    "bytes_estimate": 22788986,
+    "tokens_estimate": 6586412,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch once: 10,539 unique (domain, id) datasets from the 32 terms, 22,788,986 bytes of JSONL in 469 s; tokens = bytes / 3.46 bytes per token from ./ofd test. Relevance check on the full run: about 31 percent of titles contain a finance keyword; the rest are keyword noise, kept because the crawl cannot tell them apart.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python SODA client; the Discovery API is called directly instead."
+    },
+    {
+      "name": "Socrata Discovery API docs (dev.socrata.com)",
+      "url": "https://dev.socrata.com/docs/other/discovery",
+      "license": "public",
+      "used": "yes",
+      "notes": "Parameters q, only, limit, offset, domains."
+    }
+  ],
+  "prior_art_searched": "GitHub (sodapy, RSocrata), Socrata developer portal.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: Discovery API 100 per page, offset paging up to the 10,000 window for each of 32 terms, de-duplicated by (domain, id). Measured: about 8 min, ~23 MB of JSONL, 10,539 datasets. Row counts are not in the catalogue; use SODA $select=count(*) per dataset."
+  },
+  "edges": [
+    {
+      "to": "nyc-citywide-payroll",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "NYC citywide payroll (k397-673e) is an entry in this crawl."
+    },
+    {
+      "to": "chicago-vendor-payments-and-contracts",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "Chicago payments and contracts datasets (s4vu-giwb, rsxa-ify5) are entries in this crawl."
+    },
+    {
+      "to": "colombia-secop-ii-contracts",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "Colombia SECOP II contracts are served from the datos.gov.co Socrata domain (57 datasets of that domain are in this crawl)."
+    },
+    {
+      "to": "california-sco-by-the-numbers",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "California Controller data."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "Cook County assessor datasets (wvhk-k5uv, uzyt-m557) are entries in this crawl."
+    },
+    {
+      "to": "datagov-catalog-finance",
+      "type": "part_of",
+      "via": "dataset id",
+      "note": "Data.gov harvests Socrata portals."
+    },
+    {
+      "to": "arcgis-hub-finance-datasets",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "Other big municipal portal stack."
+    },
+    {
+      "to": "us-open-checkbooks-socrata",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "Los Angeles, Delaware and Austin checkbook datasets are on Socrata and appear in the crawl."
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "reports_on",
+      "via": "Socrata dataset id",
+      "note": "Large payment, contract and payroll datasets on Socrata portals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Socrata domains list (all portals)",
+      "url": "https://api.us.socrata.com/api/catalog/v1/domains",
+      "why": "Enumerate portals, then crawl each portal's finance-category datasets with row counts."
+    },
+    {
+      "name": "OpenGov / Tyler Open Finance budget portals",
+      "url": "https://opengov.com/",
+      "why": "Municipal budget transparency portals on a second platform with no public API found."
+    }
+  ]
+}

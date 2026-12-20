@@ -1,0 +1,165 @@
+{
+  "id": "ecb-ssm-list-of-supervised-entities",
+  "name": "ECB Banking Supervision: list of supervised entities (SSM), dated snapshots",
+  "vertical": "banking",
+  "publisher": "European Central Bank (Single Supervisory Mechanism)",
+  "jurisdiction": "EU",
+  "homepage": "https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html",
+  "description": "Dated Excel snapshots of every significant supervised entity and group directly supervised by the ECB (name, country, LEI, MFI/RIAD code, ground for significance, mixed financial holding status, branches) and every less significant institution under national authorities, with annexes of changes. The register of who the euro-area banking supervisor supervises, with LEIs.",
+  "data_types": [
+    "entity register",
+    "supervisory perimeter",
+    "Excel"
+  ],
+  "formats": [
+    "xlsx",
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "LEI",
+    "MFI code (RIAD)",
+    "country",
+    "supervised group"
+  ],
+  "update_frequency": "several times a year",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.listofsupervisedentities<YYYYMM>.en.xlsx",
+      "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.listofsupervisedentities<YYYYMM>_annex_changes.en.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Direct file URLs with a predictable date segment; the code HEAD-checks every month from 2014 (snapshots confirmed from 2020-02: 46 files)."
+  },
+  "license": {
+    "name": "ECB reuse policy (acknowledge source)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reproduction permitted provided the ECB is acknowledged as the source and content is not distorted (ECB Decision 2011/6/EU)."
+  },
+  "size": {
+    "records_estimate": 46,
+    "bytes_estimate": 17000000,
+    "tokens_estimate": 3200000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.12,
+    "overlaps_with": [
+      "gleif-lei"
+    ],
+    "method": "46 monthly snapshots found by HEAD checks (2020-02 to 2026-10), each about 377 KB xlsx with about 270 KB of shared-string text (~65k tokens) plus sheet XML; 46 x 70k = 3.2M raw tokens. Successive snapshots are near-identical (a handful of changes per release), and the entity names and LEIs are also held in the GLEIF golden copy, so unique_fraction is 0.12.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "7feilee/eufinreg",
+      "url": "https://github.com/7feilee/eufinreg",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Notes that the ECB list is published at a URL whose date segment changes each release; confirms no bulk API."
+    }
+  ],
+  "prior_art_searched": "GitHub for ECB supervised entities list parsers; EBA/ESMA registers are separate",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of dated xlsx snapshots (newest first). Full run: ~46 xlsx plus annex PDFs (~20 MB). Candidate months back to 2014 are probed with HEAD; older URL patterns may differ and are not covered."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Every significant entity row carries an LEI."
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "reports_on",
+      "via": "significant institutions",
+      "note": "SUP statistics aggregate the supervised perimeter listed here."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "reports_on",
+      "via": "country",
+      "note": "Consolidated banking data for the same banking systems."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "joins_on",
+      "via": "LEI, bank name",
+      "note": "EBA transparency data covers the large banks on the list."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "via": "Regulation (EU) No 1024/2013 (SSM Regulation)",
+      "note": "The SSM Regulation defines significance and the supervised perimeter."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "complements",
+      "via": "entity register",
+      "note": "Euro-area counterpart of the US NIC institution register."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country, banking system",
+      "note": "Cross-border bank claims for the same countries."
+    },
+    {
+      "to": "uk-pra-publications",
+      "type": "complements",
+      "via": "prudential supervisor",
+      "note": "UK equivalent supervisor's publications."
+    },
+    {
+      "to": "ecb-banking-supervision-communications",
+      "type": "complements",
+      "via": "bank name / SSM supervisory decisions",
+      "note": "Supervisory communications refer to the significant institutions on this list."
+    },
+    {
+      "to": "eba-eu-wide-stress-test",
+      "type": "joins_on",
+      "via": "LEI / bank name",
+      "note": "Stress-test participants are mostly significant institutions on the SSM list."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB SSM supervisory priorities, Pillar 2 requirements, SREP results",
+      "url": "https://www.bankingsupervision.europa.eu/banking/priorities/html/index.en.html",
+      "why": "Annual SREP outcomes and supervisory priorities, bank-level capital requirements."
+    },
+    {
+      "name": "ECB SSM supervisory newsletters and annual reports",
+      "url": "https://www.bankingsupervision.europa.eu/press/publications/newsletter/html/index.en.html",
+      "why": "Narrative supervisory publications."
+    },
+    {
+      "name": "ECB significance assessment decisions",
+      "url": "https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/html/index.en.html",
+      "why": "Annual significance assessment reports."
+    },
+    {
+      "name": "EBA Pillar 3 data hub",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "why": "Standardised Pillar 3 disclosures for EU institutions (not probed)."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "nyt-archive-api",
+  "name": "New York Times Archive API (article metadata, 1851-present)",
+  "vertical": "research-text",
+  "publisher": "The New York Times Company",
+  "jurisdiction": "US",
+  "homepage": "https://developer.nytimes.com/docs/archive-product/1/overview",
+  "description": "One call per month returns every NYT article record for that month: headline, abstract, snippet, lead paragraph, section, news desk, keywords (people, organisations, subjects), word count and URL, going back to September 1851. It is a century-and-a-half index of what the leading US newspaper chose to report, usable as a labelled event timeline; the article body is not included.",
+  "data_types": [
+    "news metadata",
+    "abstracts",
+    "keywords"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "article _id",
+    "URL",
+    "keywords (persons, organizations)",
+    "pub_date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1851-09",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free key: 500 requests/day and 5 per minute (12 s spacing); about 2,000 monthly calls for the whole archive.",
+    "endpoints": [
+      "https://api.nytimes.com/svc/archive/v1/{year}/{month}.json?api-key={key}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free key by self-registration; the whole archive needs about 2,060 calls, i.e. 4-5 days at the daily cap."
+  },
+  "license": {
+    "name": "NYT Developer Terms of Use (non-commercial API use; no wholesale storage or redistribution)",
+    "url": "https://developer.nytimes.com/terms",
+    "redistribution": "no",
+    "notes": "API content may be cached only as the terms allow and not republished; use for research and link out. Excluded from any redistributable corpus. NOTE: developer.nytimes.com/terms is a JavaScript page that could not be read automatically; NYT's wider terms reserve AI/ML training and text-and-data-mining rights, so confirm the API terms permit corpus use before running; treat as research-only metadata until then."
+  },
+  "size": {
+    "records_estimate": 1600000,
+    "bytes_estimate": 1900000000,
+    "tokens_estimate": 150000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "financial-news-multisource-hf"
+    ],
+    "method": "NOT MEASURED (key needed). The Archive API returns article metadata (headline, abstract, snippet, lead paragraph, keywords, ids, URLs), not article bodies. All-archive arithmetic: about 16M records, of which the distinct prose (headline plus abstract plus lead paragraph, the snippet repeats them) is about 350 bytes = about 85 tokens per record; the other ~850 bytes of the ~1.2 KB JSON record are ids, URLs and keyword wrappers, which are not counted. Only the business/economy share is counted (assumed about 10% of NYT items: Business, Economy, DealBook and Your Money desks): 16M x 10% x 85 = 0.14B, rounded to 0.15B. Low confidence (earlier 0.30B counted the JSON wrapper).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "NYT_API_KEY"
+    ],
+    "steps": [
+      "Open https://developer.nytimes.com/get-started and sign up for a free developer account (a person must do this; it cannot be automated).",
+      "Under 'Apps' create a new app, enable the 'Archive API' (and optionally Article Search), and copy the app's API key.",
+      "In the repo root create or edit the git-ignored file .env and add the line NYT_API_KEY=your-key.",
+      "Run ./ofd test nyt-archive-api --limit 1 to verify; it downloads January 2020 (about 8,000 articles)."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "NYT Developer Archive API docs",
+      "url": "https://developer.nytimes.com/docs/archive-product/1/overview",
+      "license": "terms apply",
+      "used": "yes",
+      "notes": "Endpoint and field list."
+    },
+    {
+      "name": "nytimesarticle / pynytimes",
+      "url": "https://github.com/michadenheijer/pynytimes",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community Python client for the NYT APIs."
+    }
+  ],
+  "prior_art_searched": "NYT developer portal, GitHub (pynytimes, nytimesarticle).",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "Needs NYT_API_KEY. limit = months (1: 2020-01, 2: adds 2008-10). Full run requests every month from 1851-09 at 12 s intervals; stop at the 500/day cap and re-run next day (existing files skipped)."
+  },
+  "edges": [
+    {
+      "to": "fed-board-press-releases",
+      "type": "reports_on",
+      "via": "date, organization keyword",
+      "note": "Coverage of Fed actions."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "date"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "organization keyword, date",
+      "note": "Coverage of enforcement cases."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "organization keyword, date"
+    },
+    {
+      "to": "guardian-open-platform",
+      "type": "complements",
+      "note": "UK counterpart."
+    },
+    {
+      "to": "americanstories-hf",
+      "type": "complements",
+      "via": "date",
+      "note": "Historical press before 1963, different papers."
+    },
+    {
+      "to": "financial-news-multisource-hf",
+      "type": "complements",
+      "note": "Overlapping content (see size.overlaps_with): the same documents or abstracts appear in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYT Article Search API",
+      "url": "https://developer.nytimes.com/docs/articlesearch-product/1/overview",
+      "why": "Query by keyword/date with snippets; same key."
+    },
+    {
+      "name": "NYT Annotated Corpus (LDC2008T19)",
+      "url": "https://catalog.ldc.upenn.edu/LDC2008T19",
+      "why": "1.8M articles 1987-2007 with human tags; paid LDC licence (blocked)."
+    },
+    {
+      "name": "NYT TimesMachine scans",
+      "url": "https://timesmachine.nytimes.com/",
+      "why": "Page images 1851-2002; subscription (blocked)."
+    }
+  ]
+}

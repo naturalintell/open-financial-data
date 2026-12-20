@@ -1,0 +1,145 @@
+{
+  "id": "brazil-cvm-fip-reports",
+  "name": "Brazil CVM FIP reports (private-equity and venture funds: quarterly and four-monthly reports)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/fip-doc-inf_trimestral",
+  "description": "Quarterly (2010-2023) and four-monthly (2024 onward) reports of Brazilian private-equity funds (FIP): net assets, committed vs subscribed vs paid-in capital, investor mix by type, and portfolio investment totals. A rare public view of the size and funding progress of a national private-equity industry.",
+  "data_types": [
+    "fund_reports",
+    "private_equity",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "CNPJ_FUNDO_CLASSE",
+    "DENOM_SOCIAL"
+  ],
+  "update_frequency": "four-monthly (quarterly before 2024)",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FIP/DOC/INF_TRIMESTRAL/DADOS/",
+      "https://dados.cvm.gov.br/dados/FIP/DOC/INF_QUADRIMESTRAL/DADOS/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open directory listings with one plain CSV per year, about 40 MB total."
+  },
+  "license": {
+    "name": "Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page",
+    "url": "http://www.opendefinition.org/licenses/odc-odbl",
+    "redistribution": "conditional",
+    "notes": "ODbL: attribution and share-alike for derived databases."
+  },
+  "size": {
+    "records_estimate": 59000,
+    "bytes_estimate": 40000000,
+    "tokens_estimate": 15900000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listings sum to 27.2 MB (INF_TRIMESTRAL, 14 yearly CSVs) plus 13.0 MB (INF_QUADRIMESTRAL, 3 files), plain CSV. 2.52 bytes/token measured by ./ofd test = about 15.9M tokens. Rows: the 2023 file is 5.35 MB with 7,847 rows (about 680 bytes per row, 100+ columns), so about 59k rows in 40 MB (earlier 260k was wrong).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "CVM Dados Abertos portal (CKAN API and directory listings)",
+      "url": "https://dados.cvm.gov.br/",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Directory listings under /dados/FIP/ used directly; confirmed by live fetch."
+    },
+    {
+      "name": "Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')",
+      "url": "https://github.com/search?q=dados.cvm.gov.br&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Confirm the directory layout; none needed beyond the official files."
+    }
+  ],
+  "prior_art_searched": "CVM open data portal, GitHub and PyPI searches for CVM/FIP scrapers.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = first N lines of the newest file in each directory. 17 plain CSVs, full run under a minute."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE",
+      "note": "Registry data for the FIP."
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Other funds holding FIP quotas."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Managers and investee companies."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "CNPJ of investee",
+      "note": "Listed companies in which FIPs invest."
+    },
+    {
+      "to": "sec-private-fund-statistics",
+      "type": "complements",
+      "via": "fund type",
+      "note": "US private-fund aggregates (Form PF) vs Brazilian FIPs."
+    },
+    {
+      "to": "sebi-aif-register",
+      "type": "complements",
+      "via": "fund category",
+      "note": "India's AIF register as an emerging-market peer."
+    },
+    {
+      "to": "brazil-cvm-asset-manager-registry",
+      "type": "joins_on",
+      "via": "CNPJ of manager",
+      "note": "Registered status of the managers."
+    },
+    {
+      "to": "brazil-cvm-public-offerings",
+      "type": "reports_on",
+      "via": "CNPJ",
+      "note": "FIP quota offerings registered with CVM."
+    },
+    {
+      "to": "brazil-cvm-fund-profiles-and-documents",
+      "type": "complements",
+      "via": "CNPJ_FUNDO_CLASSE",
+      "note": "Monthly profiles of other fund types; FIP data is the private-equity analogue."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ABVCAP / KPMG Brazil private equity consolidated data",
+      "url": "https://www.abvcap.com.br/",
+      "why": "Industry statistics for FIP/FIEE."
+    }
+  ]
+}

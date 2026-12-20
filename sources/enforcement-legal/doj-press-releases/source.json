@@ -1,0 +1,164 @@
+{
+  "id": "doj-press-releases",
+  "name": "DOJ press releases (Main Justice and US Attorneys, incl. FCPA and fraud actions)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Department of Justice",
+  "jurisdiction": "US",
+  "homepage": "https://www.justice.gov/news",
+  "description": "About 277,000 press releases from DOJ divisions and all 94 US Attorney offices: indictments, pleas, sentences, settlements and forfeitures, tagged by component and topic (Financial Fraud, Securities Fraud, Foreign Corruption, Antitrust, Money Laundering). It is the primary public narrative record of criminal and civil financial enforcement, including FCPA resolutions and sanctions-evasion cases.",
+  "data_types": [
+    "press releases",
+    "enforcement actions",
+    "legal text"
+  ],
+  "formats": [
+    "json",
+    "html"
+  ],
+  "identifiers": [
+    "DOJ release uuid",
+    "component / US Attorney office",
+    "topic uuid",
+    "defendant and company names",
+    "court docket number (in text)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2009 (earlier releases sparse)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; 50 results per page max. Fetcher paces at the shared 0.2s/host throttle.",
+    "endpoints": [
+      "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page={n}&sort=date&direction=ASC"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API with page numbers; about 5,550 requests (~20 min at the polite rate). Deep paging works (tested page 5400)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.justice.gov/legalpolicies",
+    "redistribution": "yes",
+    "notes": "justice.gov/legalpolicies: 'Unless otherwise indicated, information on Department of Justice websites is in the public domain'. Releases name charged individuals, who are presumed innocent until proven guilty. DOJ seals need authorisation."
+  },
+  "size": {
+    "records_estimate": 277566,
+    "bytes_estimate": 1500000000,
+    "tokens_estimate": 38000000,
+    "kind": "text",
+    "method": "AUDIT RE-DERIVATION (financial share only). API resultset 277,566 releases. 1,200 releases sampled from 24 random pages across the whole archive: mean body 2.9K characters (earlier 4.4K came from the newest 50), so whole set ~277,566 x 2.9K / 4.2 = ~190M tokens. All DOJ work is covered (drugs, firearms, violent crime, immigration, civil rights), so only the finance share counts: topic tags Financial Fraud, Tax, Securities, Money laundering, Corruption, Antitrust etc. cover 15.8% of characters, financial vocabulary density (securities, tax, bank fraud, money laundering, bribery/FCPA, antitrust, bankruptcy, sanctions, loans) 23.6%; 20% taken. tokens_estimate = 20% x 190M = ~38M.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DOJ Open Data API docs",
+      "url": "https://www.justice.gov/developer/api-documentation/api_v1",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official endpoint and parameters (pagesize, page, sort, direction)."
+    },
+    {
+      "name": "DOJ FCPA enforcement actions page",
+      "url": "https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Curated FCPA case list; case documents can be followed from release URLs."
+    },
+    {
+      "name": "Stanford FCPA Clearinghouse",
+      "url": "https://fcpa.stanford.edu/",
+      "license": "CC BY-NC-ND (site terms)",
+      "used": "no",
+      "notes": "Curated FCPA dataset; terms restrict redistribution, so catalogued as a lead."
+    }
+  ],
+  "prior_art_searched": "DOJ developer docs, GitHub (justice.gov press release scrapers), Stanford FCPA Clearinghouse",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit counts releases (newest first, one request). Full run pages ascending by date, 50 per request, 1,000 releases per chunk file, resumable. Filter to finance by topic tags or component after download."
+  },
+  "edges": [
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "defendant / case name",
+      "note": "Parallel SEC civil and DOJ criminal actions on the same schemes."
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "via": "docket number",
+      "note": "Releases cite the district court case that CourtListener holds."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "via": "defendant",
+      "note": "Joint CFTC/DOJ commodities fraud cases."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "reports_on",
+      "via": "entity name",
+      "note": "Sanctions-evasion prosecutions name SDN-listed parties."
+    },
+    {
+      "to": "fara-filings",
+      "type": "reports_on",
+      "via": "registrant",
+      "note": "DOJ FARA enforcement and registrant prosecutions."
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "reports_on",
+      "via": "individual name",
+      "note": "Broker fraud sentences link to BrokerCheck disclosure records."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "issuer name / CIK",
+      "note": "FCPA and securities fraud releases name public issuers."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "reports_on",
+      "via": "court / docket number",
+      "note": "Criminal and civil case records behind the press releases."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOJ Antitrust Division case filings",
+      "url": "https://www.justice.gov/atr/antitrust-case-filings",
+      "why": "Case documents (complaints, competitive impact statements) for price-fixing and merger enforcement."
+    },
+    {
+      "name": "DOJ FCPA documents (DPAs, NPAs, plea agreements)",
+      "url": "https://www.justice.gov/criminal/criminal-fraud/related-enforcement-actions",
+      "why": "Primary PDFs of corporate resolutions."
+    },
+    {
+      "name": "FBI most wanted / fraud alerts",
+      "url": "https://www.fbi.gov/wanted",
+      "why": "Fugitive financial criminals."
+    },
+    {
+      "name": "DOJ Office of Justice Programs / BJS fraud statistics",
+      "url": "https://bjs.ojp.gov/",
+      "why": "Aggregate criminal justice data."
+    }
+  ]
+}

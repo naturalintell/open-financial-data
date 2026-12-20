@@ -1,0 +1,189 @@
+{
+  "id": "uk-parliament-bills-api",
+  "name": "UK Parliament Bills API: every Bill, stage, sponsor and publication list (bills-api.parliament.uk)",
+  "vertical": "regulation",
+  "publisher": "UK Parliament",
+  "jurisdiction": "GB",
+  "homepage": "https://bills-api.parliament.uk/index.html",
+  "description": "One record is a Bill before the Commons or Lords: long title, summary, sponsors, bill type, session, current stage, every stage with its sitting dates and the list of publications (bill text versions, explanatory notes, amendment papers, briefing papers, with download links). It is the legislative pipeline for Acts such as the Financial Services and Markets Act 2023, ending in the Act that legislation.gov.uk then holds.",
+  "data_types": [
+    "bill metadata",
+    "stage timeline",
+    "publication index",
+    "sponsors"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "billId",
+    "session id",
+    "member id (sponsors)",
+    "Act citation (via isAct)"
+  ],
+  "update_frequency": "continuous during sittings",
+  "coverage": {
+    "start": "1983-84 session (older bills sparse)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; no published limit. Three small requests per bill.",
+    "endpoints": [
+      "https://bills-api.parliament.uk/api/v1/Bills?take=100&skip={n}",
+      "https://bills-api.parliament.uk/api/v1/Bills/{id}",
+      "https://bills-api.parliament.uk/api/v1/Bills/{id}/Stages",
+      "https://bills-api.parliament.uk/api/v1/Bills/{id}/Publications"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API with a clean OpenAPI description. About 4,100 bills times three calls is roughly 12,000 requests."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "yes",
+    "notes": "Free reuse with attribution, including commercial use."
+  },
+  "size": {
+    "records_estimate": 4095,
+    "bytes_estimate": 44000000,
+    "tokens_estimate": 12200000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The list endpoint reports totalResults 4,095 bills. A later check fetched bill, Stages and Publications for 30 random bills across the whole id range: mean 10.8 KB (the 15 newest bills in ./ofd test average 60 KB, older ones are small), so 4,095 x 10.8 KB = 44 MB. At ./ofd test's 3.61 bytes per token that is about 12M tokens. Bill text itself is linked, not included.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "UK Parliament developer hub and Bills API OpenAPI",
+      "url": "https://developer.parliament.uk/",
+      "license": "Open Parliament Licence",
+      "used": "yes",
+      "notes": "Endpoint shapes and parameters."
+    },
+    {
+      "name": "UKParliamentDeveloperHub samples",
+      "url": "https://github.com/UKParliament",
+      "license": "MIT (varies per repo)",
+      "used": "consulted",
+      "notes": "Official client examples."
+    }
+  ],
+  "prior_art_searched": "developer.parliament.uk, GitHub (UKParliament org), PyPI; no maintained bills client.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "About 12,300 requests, roughly one hour at the default throttle. Resumable: bills.jsonl.part is read on restart and finished bills are skipped. Publication download links (PDF and HTML bill text at bills.parliament.uk/publications/{id}) are not fetched here.",
+    "sample_limit_meaning": "limit = number of bills, newest updated first (15 is a good sample)."
+  },
+  "edges": [
+    {
+      "to": "uk-legislation",
+      "type": "influences",
+      "via": "Act title / isAct flag",
+      "note": "Bills that become Acts appear in legislation.gov.uk."
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "bill title / session",
+      "note": "Hansard debates on each bill stage."
+    },
+    {
+      "to": "uk-parliament-committee-evidence",
+      "type": "complements",
+      "via": "bill title",
+      "note": "Public bill committee and select committee evidence on the same bills."
+    },
+    {
+      "to": "uk-parliament-members-api",
+      "type": "joins_on",
+      "via": "memberId (sponsors)",
+      "note": "Sponsors and promoters resolve to Members API ids."
+    },
+    {
+      "to": "uk-parliament-written-questions",
+      "type": "complements",
+      "via": "bill title / member id",
+      "note": "Parliamentary questions on bill topics."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "Act citation",
+      "note": "Commencement and statutory notices."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "influences",
+      "via": "Financial Services and Markets Act 2023",
+      "note": "Financial services bills reshape the FCA rulebook."
+    },
+    {
+      "to": "govinfo-billsum-bill-summaries",
+      "type": "complements",
+      "via": "subject",
+      "note": "US counterpart: summaries of bills."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "retained EU law",
+      "note": "Bills implementing or replacing EU law."
+    },
+    {
+      "to": "uk-commons-votes",
+      "type": "joins_on",
+      "via": "bill title / member id",
+      "note": "Divisions on bill stages and sponsor member ids."
+    },
+    {
+      "to": "uk-lords-votes",
+      "type": "joins_on",
+      "via": "bill title / member id",
+      "note": "Lords divisions on the same bills."
+    },
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "joins_on",
+      "via": "memberId (sponsors)",
+      "note": "Financial interests of bill sponsors."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bill text documents on bills.parliament.uk",
+      "url": "https://bills.parliament.uk/",
+      "why": "HTML/PDF text of every bill version, explanatory notes and impact assessments (publication ids come from this API)."
+    },
+    {
+      "name": "UK Parliament Commons and Lords divisions APIs",
+      "url": "https://commonsvotes-api.parliament.uk/",
+      "why": "Division (vote) records per bill stage."
+    },
+    {
+      "name": "UK Parliament Treaties API",
+      "url": "https://treaties-api.parliament.uk/",
+      "why": "Treaties laid before Parliament, including tax and investment treaties."
+    },
+    {
+      "name": "UK Parliament Statutory Instruments API",
+      "url": "https://statutoryinstruments-api.parliament.uk/",
+      "why": "Delegated legislation scrutiny, the route by which most FCA/PRA enabling powers are used."
+    },
+    {
+      "name": "UK Parliament Committees API",
+      "url": "https://committees-api.parliament.uk/",
+      "why": "Treasury Committee inquiries and evidence linked to bills."
+    }
+  ]
+}

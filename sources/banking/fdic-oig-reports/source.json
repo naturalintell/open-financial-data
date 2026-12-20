@@ -1,0 +1,156 @@
+{
+  "id": "fdic-oig-reports",
+  "name": "FDIC Office of Inspector General reports (material loss reviews, failed bank reviews, audits and evaluations)",
+  "vertical": "banking",
+  "publisher": "FDIC Office of Inspector General",
+  "jurisdiction": "US",
+  "homepage": "https://www.fdicoig.gov/reports-publications/all",
+  "description": "About 435 FDIC OIG publications: material loss reviews and failed-bank reviews explaining why banks failed and what supervisors did or missed, audits and evaluations of FDIC supervision, resolution and risk programmes, semiannual reports to Congress and other reports. Each is a long analytical PDF.",
+  "data_types": [
+    "inspector general report text",
+    "PDF"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "bank name",
+    "FDIC CERT (in text)",
+    "report number (EVAL/AUD/REV)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.fdicoig.gov/reports-publications/all?page=<n>",
+      "https://www.fdicoig.gov/reports-publications/<category>/<slug>",
+      "https://www.fdicoig.gov/sites/default/files/reports/<YYYY-MM>/<file>.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Drupal listing (10 per page, ~44 pages) -> item pages -> PDF. Straightforward; two requests per item."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "redistribution": "yes",
+    "notes": "Federal OIG reports are US government works (17 U.S.C. 105: no copyright) and public records. fdicoig.gov publishes no separate reuse terms page."
+  },
+  "size": {
+    "records_estimate": 419,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 7000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Walked all 44 listing pages on 2026-12-11: 419 item pages (205 audits/evaluations, 124 bank failures, 36 semiannual reports, 54 other). Eight sampled PDFs averaged 88 KB text but 2 of 8 were 170-200 KB semiannual reports, which are only 9% of the items; weighting by category gives about 60 KB (~14k tokens) mean; 419 x 14k = 5.9M, plus headroom for scanned older reviews = 7M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Pile of Law OIG reports (existing catalogue entry)",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "license": "CC-BY-NC-SA-4.0",
+      "used": "consulted",
+      "notes": "Includes some OIG reports as a static snapshot; not used."
+    }
+  ],
+  "prior_art_searched": "GitHub and Hugging Face for FDIC OIG scrapers; found only the Pile of Law snapshot",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = items (newest first, each with its PDF). Full run: ~44 listing pages, 419 item pages, ~450 PDFs (~1.8 GB), resumable. Site moved from oig.fdic.gov (no longer resolves) to fdicoig.gov."
+  },
+  "edges": [
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "bank name / FDIC CERT",
+      "note": "Each material loss and failed-bank review explains one failure in this table."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Reviewed banks."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "reports_on",
+      "via": "FDIC CERT",
+      "note": "Pre-failure financial trajectory analysed in reviews."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "reports_on",
+      "via": "bank RSSD / CERT",
+      "note": "Call Report data cited in reviews."
+    },
+    {
+      "to": "fdic-enforcement-decisions-orders",
+      "type": "reports_on",
+      "via": "bank name",
+      "note": "Enforcement actions taken (or not) before failure."
+    },
+    {
+      "to": "fdic-cra-performance-evaluations",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "Compliance examination history of the same banks."
+    },
+    {
+      "to": "fed-oig-reports",
+      "type": "complements",
+      "via": "material loss review",
+      "note": "Parallel OIG reviews for Federal Reserve supervised failures."
+    },
+    {
+      "to": "fcic-resource-library",
+      "type": "complements",
+      "via": "crisis-era failures",
+      "note": "FCIC evidence on the 2008-2011 failures reviewed here."
+    },
+    {
+      "to": "fed-sr-letters",
+      "type": "complements",
+      "via": "supervisory guidance",
+      "note": "Supervisory guidance that OIGs assess."
+    },
+    {
+      "to": "pile-of-law-oig-reports",
+      "type": "complements",
+      "via": "report title",
+      "note": "Pile of Law holds a static snapshot of OIG reports including FDIC OIG; this source is the live primary."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Treasury OIG material loss reviews (OCC and OTS failures)",
+      "url": "https://oig.treasury.gov/",
+      "why": "OCC/OTS failure reviews and audits of OCC supervision; the Treasury OIG site returned 404 on its reports index at probe time."
+    },
+    {
+      "name": "oversight.gov all-OIG report database",
+      "url": "https://www.oversight.gov/reports",
+      "why": "Consolidated reports from every federal OIG; the site returned 406 to the project User-Agent at probe time."
+    },
+    {
+      "name": "FDIC OIG archived reports",
+      "url": "https://www.fdicoig.gov/reports-publications/archived-reports",
+      "why": "Older reports not in the main listing."
+    }
+  ]
+}

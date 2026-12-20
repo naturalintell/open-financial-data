@@ -1,0 +1,137 @@
+{
+  "id": "fcc-ecfs-filings",
+  "name": "FCC Electronic Comment Filing System (ECFS): filings, express-comment text and docket metadata",
+  "vertical": "regulation",
+  "publisher": "US Federal Communications Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.fcc.gov/ecfs/",
+  "description": "All public filings in FCC rulemaking and adjudication dockets: about 30.7 million filings, of which 28.95 million are short express comments (mostly the 2017 net neutrality docket 17-108) and 1.73 million are documents (comments, replies, ex parte notices, letters) from carriers, law firms and trade groups on spectrum auctions, universal service funding, mergers and rate regulation. Telecom commercial regulation, with filer and law-firm names that link to companies.",
+  "data_types": [
+    "public comments",
+    "regulatory dockets"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "proceeding (docket) number",
+    "filing id_submission",
+    "filer name",
+    "law firm",
+    "bureau"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "api.data.gov key: 1,000 requests per hour; DEMO_KEY allows about 10 to 30 per hour.",
+    "endpoints": [
+      "https://publicapi.fcc.gov/ecfs/filings?api_key=KEY&limit=100&offset=N&date_received=[gte]YYYY-MM-DD",
+      "https://publicapi.fcc.gov/ecfs/proceedings?api_key=KEY"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "The metadata API is easy with a free key, but the prose of the 1.73M document filings sits behind www.fcc.gov/ecfs/document/<id>/<n>, which returned an Akamai 403 to a non-browser client (bot protection, not bypassed). The 29M express comments carry their text in the API but are overwhelmingly campaign text unrelated to finance."
+  },
+  "license": {
+    "name": "US Government record; FCC API terms of service",
+    "url": "https://www.fcc.gov/general/api-terms-service",
+    "redistribution": "conditional",
+    "notes": "Filings are public records but third-party submissions may carry copyright; the API terms apply."
+  },
+  "size": {
+    "records_estimate": 30700000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 200000000,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "regulations-gov"
+    ],
+    "method": "Counts from the live API aggregations (2026-12-11): express_comment=1: 28,952,634; express_comment=0: 1,734,007. ASSUMED, not measured (DEMO_KEY exhausted, documents blocked): express comments about 100 tokens each, 2.9B raw, but the aggregations show the ten most frequent texts alone repeat over 1.3M times and the 17-108 docket is 98 percent of them, so about 20 percent unique and essentially no financial content; recorded 200M tokens as an upper bound for the telecom-regulatory share, marked marginal so it counts zero. Document PDFs (1.73M, perhaps 10B tokens) are not reachable by a non-browser client. unique_fraction 0.2 reflects internal duplication of express comments (form letters), overlaps_with lists the sibling comment system only as context.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FCC_API_KEY"
+    ],
+    "steps": [
+      "Open https://www.fcc.gov/ecfs/help/public_api and follow the link to request a free api.data.gov key (name and email; do it yourself).",
+      "Add FCC_API_KEY=<your key> to .env in the repo root.",
+      "Run ./ofd test fcc-ecfs-filings and open .samples/fcc-ecfs-filings/sample.jsonl to confirm filings with proceedings and text_data."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FCC ECFS public API help",
+      "url": "https://www.fcc.gov/ecfs/help/public_api",
+      "license": "FCC API terms",
+      "used": "yes",
+      "notes": "Endpoint publicapi.fcc.gov/ecfs/filings and filter syntax."
+    },
+    {
+      "name": "Apify FCC ECFS scrapers",
+      "url": "https://apify.com/maximedupre/fcc-ecfs",
+      "license": "commercial actor",
+      "used": "no",
+      "notes": "Wrap the same API."
+    }
+  ],
+  "prior_art_searched": "FCC developer pages, GitHub, Apify, apis.io catalogue.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run walks about 360 monthly windows, 100 filings per call (about 300,000 calls for 30.7M filings at 1,000 calls an hour is roughly 12 days); express comments dominate the volume. Documents are not fetched (blocked). Month 2017-04 to 2017-07 alone holds about 24M rows; split by day if the API caps offset depth."
+  },
+  "edges": [
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "docket number",
+      "note": "The federal-wide comment system; the FCC runs its own."
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "via": "docket / FCC rule citation",
+      "note": "Rulemaking notices that open ECFS dockets."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "filer company name",
+      "note": "Carriers and cable companies that file with both."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "merger docket",
+      "note": "Deals needing FCC approval are disclosed in 8-Ks."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "universal service funding programs",
+      "note": "Federal broadband funding."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCC EDOCS (orders, public notices, daily digest)",
+      "url": "https://docs.fcc.gov/public/attachments/",
+      "why": "Commission orders as DOC-<n>A1 files; no bulk index found, API at publicapi.fcc.gov needs another route."
+    },
+    {
+      "name": "FCC auction results and license data (opendata.fcc.gov)",
+      "url": "https://opendata.fcc.gov/",
+      "why": "Socrata datasets, tabular spectrum auction and licence data."
+    }
+  ]
+}

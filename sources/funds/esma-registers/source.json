@@ -1,0 +1,177 @@
+{
+  "id": "esma-registers",
+  "name": "ESMA Registers: AIF, UCITS, MMF and Cross-Border Fund Registers",
+  "vertical": "funds",
+  "publisher": "European Securities and Markets Authority (ESMA)",
+  "jurisdiction": "EU",
+  "homepage": "https://registers.esma.europa.eu/publication/",
+  "description": "ESMA's public registers of European investment funds and managers, served as Solr indexes: about 220,000 AIF/EuVECA/EuSEF funds notified by national authorities, 283,000 cross-border marketing notifications (AIF, UCITS, ELTIF), the 678 authorised EU money market funds, and the MiFID/UCITS/AIFMD entity register of UCITS management companies, AIFMs and investment firms (about 103,000 documents). Records carry LEIs, ISINs, manager, home regulator and status.",
+  "data_types": [
+    "entity master",
+    "fund registry",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "LEI",
+    "ISIN",
+    "national fund code",
+    "manager national code",
+    "MMF code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2011",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher pages 1000 documents per request with cursorMark and the shared 0.2 s throttle",
+    "endpoints": [
+      "https://registers.esma.europa.eu/solr/esma_registers_funds/select",
+      "https://registers.esma.europa.eu/solr/esma_registers_funds_cbdif/select",
+      "https://registers.esma.europa.eu/solr/esma_registers_mmf04/select",
+      "https://registers.esma.europa.eu/solr/esma_registers_upreg/select"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Solr API with cursor paging, about 600 requests for everything. ESMA says the Entities and other registers move to a new registers platform in 2027 which may change URLs."
+  },
+  "license": {
+    "name": "ESMA legal notice: copyright notice (reproduction authorised with acknowledgement of source)",
+    "url": "https://www.esma.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "The legal notice authorises reproduction of information on the ESMA site provided the source is acknowledged; transformed material must carry the stated disclaimer. It does not cite Decision 2011/833/EU. Register-specific terms were not found separately."
+  },
+  "size": {
+    "records_estimate": 607028,
+    "bytes_estimate": 630000000,
+    "tokens_estimate": 204000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Solr numFound measured live: funds 219,954 + funds_cbdif 282,886 + mmf04 678 + upreg ~102,000 = ~606k documents. A later check re-measured bytes per document on 3 cursor pages of 1000 docs per core (3 pages for funds, cbdif, upreg; all of mmf04): 1,323 / 822 / 1,269 / 1,017 bytes per doc => ~628 MB, divided by 3.09 bytes/token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ESMA Registers A2A help file",
+      "url": "https://registers.esma.europa.eu/publication/helpApp",
+      "license": "official documentation",
+      "used": "yes",
+      "notes": "Official predefined Solr URLs; core names and parameters taken from here."
+    },
+    {
+      "name": "European-Securities-Markets-Authority/esma_data_py",
+      "url": "https://github.com/European-Securities-Markets-Authority/esma_data_py",
+      "license": "EUPL-1.2",
+      "used": "consulted",
+      "notes": "ESMA-published Python client for FIRDS/FITRS data, not the Solr registers cores."
+    }
+  ],
+  "prior_art_searched": "ESMA registers A2A help page, GitHub and PyPI (esma_data_py).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run pages through four Solr cores, about 610 requests, resumable per core (.done marker). Output is raw Solr JSON lines; parent and child documents are separate lines linked by _root_. The full AIFMD/UCITS entity data sits in upreg, which includes MiFID investment firms (a lead for the company slices)."
+  },
+  "edges": [
+    {
+      "to": "ireland-cbi-fund-registers",
+      "type": "complements",
+      "note": "Ireland's national fund register; Irish funds appear in ESMA's AIF registers."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "FIRDS instrument reference data covers listed fund shares."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Fund and manager LEIs."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "note": "UK register (UK funds left the ESMA registers after Brexit)."
+    },
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "complements",
+      "note": "Brazilian fund registry."
+    },
+    {
+      "to": "eiopa-registers",
+      "type": "complements",
+      "note": "EU insurance registers, sibling ESA."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Map fund share ISINs to FIGI."
+    },
+    {
+      "to": "sebi-aif-register",
+      "type": "complements"
+    },
+    {
+      "to": "ecb-investment-fund-statistics",
+      "type": "complements"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ESMA FIRDS / FITRS",
+      "url": "https://www.esma.europa.eu/market-data-and-reporting/firds",
+      "why": "Reference data for all EU traded instruments incl. funds (catalogued with the derivatives and commodities sources)."
+    },
+    {
+      "name": "ESMA UCITS/AIFMD statistics and ESMA annual statistical reports on EU funds",
+      "url": "https://www.esma.europa.eu/publications-and-data/data-and-statistics",
+      "why": "Aggregated market statistics for EU alternative investment funds and UCITS."
+    },
+    {
+      "name": "ESMA Registers: Prospectus III documents and securities",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "why": "Core esma_registers_priii_documents holds EU prospectus metadata (registered by ISIN and LEI); related to prospectus sources."
+    },
+    {
+      "name": "ESMA Registers: Sanctions and Suspensions",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "why": "Cores esma_registers_sanctions and esma_registers_saris_new for enforcement links."
+    },
+    {
+      "name": "CSSF Luxembourg UCI lists",
+      "url": "https://www.cssf.lu/en/supervision-of-investment-vehicles/",
+      "why": "Luxembourg is the largest EU fund domicile; official UCI/SIF/RAIF lists are published as downloads."
+    },
+    {
+      "name": "ECB Investment Fund Statistics (IVF dataflow)",
+      "url": "https://data-api.ecb.europa.eu/service/data/IVF",
+      "why": "Euro-area investment fund balance sheets by fund type; keyless SDMX API, but unfiltered/wildcard queries time out (503), so the key must be partitioned by dimension."
+    },
+    {
+      "name": "AMF France GECO fund base and list of management companies",
+      "url": "https://www.data.gouv.fr/datasets/651427eaf6eab90fa3db2da3/",
+      "why": "French OPC and share lists (Excel) and portfolio management company list on data.gouv.fr."
+    },
+    {
+      "name": "Hong Kong SFC authorised funds, KOFIA fund disclosure (Korea), JITA/Toushin (Japan), Luxembourg CSSF UCI lists",
+      "url": "https://www.sfc.hk/en/Regulatory-functions/Products/List-of-authorized-investment-products",
+      "why": "Asian and Luxembourg fund registers are not built yet."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "world-bank-remittance-prices-and-flows",
+  "name": "World Bank Remittance Prices Worldwide and Remittance Flows (API series)",
+  "vertical": "macro",
+  "publisher": "World Bank (Remittance Prices Worldwide, KNOMAD, WDI)",
+  "jurisdiction": "Global",
+  "homepage": "https://remittanceprices.worldbank.org/",
+  "description": "Country-level average cost of sending and receiving $200 remittances by quarter (Remittance Prices Worldwide indicators, 2011 to 2020 vintage) together with personal remittance inflows and outflows in current US dollars and as a share of GDP, and migrant stock and net migration, by country and year. Each record is one country-period value. It is the cost-and-flow backbone for remittance market analysis; corridor and provider-level price data is behind a bot wall and listed as a lead.",
+  "data_types": [
+    "time series",
+    "remittance costs",
+    "remittance flows",
+    "migration"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ISO3 country code",
+    "WB indicator code",
+    "year or quarter"
+  ],
+  "update_frequency": "annual (flows), RPW API frozen at 2020",
+  "coverage": {
+    "start": "1960",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; API sometimes takes 25 s per call",
+    "endpoints": [
+      "https://api.worldbank.org/v2/country/all/indicator/SI.RMT.COST.OB.ZS?source=76&format=json",
+      "https://api.worldbank.org/v2/country/all/indicator/BX.TRF.PWKR.CD.DT?format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Indicators API; 9 indicators; a few dozen requests."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "yes",
+    "notes": "World Bank open data terms."
+  },
+  "size": {
+    "records_estimate": 130000,
+    "bytes_estimate": 35000000,
+    "tokens_estimate": 11000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.03,
+    "overlaps_with": [
+      "world-bank-wdi"
+    ],
+    "method": "API totals: 17,556 rows per WDI indicator x 7 WDI indicators + 1,680 rows per RPW indicator x 2 = about 126k rows; 48,647 bytes per 180-row sample = 270 B/row -> 34 MB; 2.98 bytes/token measured = 11M tokens. The WDI-sourced indicators duplicate world-bank-wdi, so unique_fraction is set to 0.4. Correction: world-bank-wdi downloads the whole WDI_CSV.zip, which holds the 7 WDI-sourced indicators (126k of 130k rows), so only the 2 RPW series (3,360 rows, about 1 MB) are not held elsewhere: unique_fraction 0.03 (was 0.4).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "World Bank Indicators API",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Query syntax with source ids 76 and 77."
+    }
+  ],
+  "prior_art_searched": "World Bank data help desk, remittanceprices.worldbank.org (Cloudflare challenge, 403 to scripted clients), KNOMAD pages (redirect to a worldbank.org brief with no files).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit=N takes N rows of each of the 9 indicators. Full run: 9 requests of up to 20,000 rows; slow API (the sample test took 4 minutes of wall time because of 25 s response times)."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wdi",
+      "type": "part_of",
+      "via": "WDI indicator code",
+      "note": "Remittance and migration indicators are WDI series."
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Survey of remittance senders and receivers."
+    },
+    {
+      "to": "imf-financial-access-survey",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Access and mobile money context for remittance corridors."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Cross-border payment infrastructure."
+    },
+    {
+      "to": "bcb-pix-statistics",
+      "type": "complements",
+      "via": "BR",
+      "note": "Domestic rail versus international remittance cost."
+    },
+    {
+      "to": "fincen-msb-registrants",
+      "type": "complements",
+      "via": "US money transmitters",
+      "note": "Licensed senders in the largest outbound corridor."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "BOP secondary income",
+      "note": "IMF balance-of-payments personal transfers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Remittance Prices Worldwide corridor and provider database",
+      "url": "https://remittanceprices.worldbank.org/data-download",
+      "why": "Per-provider fees, FX margins and corridor prices; Cloudflare-protected, a person may download the xlsx."
+    },
+    {
+      "name": "KNOMAD Bilateral Remittance Estimates",
+      "url": "https://www.knomad.org/data/remittances",
+      "why": "Origin-destination remittance matrix (xlsx); page now redirects to a World Bank brief."
+    },
+    {
+      "name": "CFPB remittance transfer rule data",
+      "url": "https://www.consumerfinance.gov/data-research/research-reports/",
+      "why": "US consumer remittance disclosures and rule text."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "denmark-cvr-open-data",
+  "name": "Denmark CVR register: companies, participants and ownership (system-to-system access)",
+  "vertical": "entities-ownership",
+  "publisher": "Danish Business Authority (Erhvervsstyrelsen)",
+  "jurisdiction": "DK",
+  "homepage": "https://datacvr.virk.dk/",
+  "description": "The Danish Central Business Register as an Elasticsearch index: every company and production unit with its full history, and every participant (owners with ownership-share intervals, board, directors, auditors, beneficial owners). One of the richest official ownership graphs in Europe; access is free but granted on written request.",
+  "data_types": [
+    "entity register",
+    "beneficial ownership"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CVR number",
+    "P-number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Not published; scroll in pages of 3,000.",
+    "endpoints": [
+      "http://distribution.virk.dk/cvr-permanent/virksomhed/_search",
+      "http://distribution.virk.dk/cvr-permanent/deltager/_search"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Requires emailing for credentials; then a standard Elasticsearch scroll."
+  },
+  "license": {
+    "name": "Danish open data (no explicit licence found)",
+    "url": "https://datacvr.virk.dk/",
+    "redistribution": "unknown",
+    "notes": "Public register data; terms come with the access reply (not verified). The keyless distribution.virk.dk offentliggoerelser index is open but covers annual reports only (see denmark-cvr); cvr-permanent returns 401 without credentials."
+  },
+  "size": {
+    "records_estimate": 2000000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 2860000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "NOT MEASURED (credentials needed): assumed ~2M companies x ~5 KB per full-history document = 10 GB at 3.5 bytes/token. Real full-history documents may be several times larger.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Email cvrselvbetjening@erst.dk asking for system-to-system access to the CVR index (distribution.virk.dk) and state your use.",
+      "When they reply with a user name and password, create .env in the repo root if missing.",
+      "Add the lines CVR_USER=<user> and CVR_PASSWORD=<password>.",
+      "Run ./ofd test denmark-cvr-open-data and check the first hits are company documents; adjust the field names if the response layout has changed."
+    ],
+    "env": [
+      "CVR_USER",
+      "CVR_PASSWORD"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Erhvervsstyrelsen CVR documentation",
+      "url": "https://datacvr.virk.dk/artikel/system-til-system-adgang-til-cvr-data",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Endpoints and access procedure."
+    }
+  ],
+  "prior_art_searched": "Official documentation only; fetcher was written but not run (no credentials).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Not verified live. limit = companies in one search page; full run scrolls the whole company index in 10,000-document JSONL files. Participants and production units need analogous runs."
+  },
+  "edges": [
+    {
+      "to": "denmark-cvr",
+      "type": "complements",
+      "via": "CVR number",
+      "note": "Annual-report publications for the same companies."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "beneficial owner",
+      "note": "BODS data includes Denmark."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "CVR number",
+      "note": "Danish LEI registration numbers."
+    },
+    {
+      "to": "norway-brreg",
+      "type": "complements",
+      "via": "organisation number",
+      "note": "Nordic counterpart."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "CVR number",
+      "note": "Danish tenderers."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name",
+      "note": "Owner screening."
+    }
+  ],
+  "leads": []
+}

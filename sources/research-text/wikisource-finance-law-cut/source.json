@@ -1,0 +1,168 @@
+{
+  "id": "wikisource-finance-law-cut",
+  "name": "English Wikisource: economics, taxation, commerce, banking and trade texts (category-tree cut, rendered through the parse API)",
+  "vertical": "research-text",
+  "publisher": "Wikimedia Foundation (Wikisource volunteers; underlying works mostly public domain)",
+  "jurisdiction": "Global",
+  "homepage": "https://en.wikisource.org/",
+  "description": "Full texts of historical and legal works held on English Wikisource that deal with economics, money, banking, taxation, trade, commerce and economic treaties: Encyclopaedia Britannica 1911 and 1922 articles on loans and finance, The Economic Journal, Popular Science Monthly essays on taxation, USDA and Farm Journal bulletins, treaty texts such as tax conventions, and Ackermann's Repository trade pieces. One record is one work page rendered with its transcluded proofread pages. The prose is edited, citable reference and period text that financial filings and statistics do not contain.",
+  "data_types": [
+    "historical economic texts",
+    "treaties",
+    "encyclopaedia articles"
+  ],
+  "formats": [
+    "jsonl (plain text)"
+  ],
+  "identifiers": [
+    "Wikisource page title",
+    "Wikisource category"
+  ],
+  "update_frequency": "continuous (MediaWiki)",
+  "coverage": {
+    "start": "1700",
+    "end": "2020s"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "MediaWiki API etiquette: serial requests, descriptive User-Agent (the http helper sends one); shared 0.2 s per-host pace",
+    "endpoints": [
+      "https://en.wikisource.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:<root>",
+      "https://en.wikisource.org/w/api.php?action=parse&page=<title>&prop=text"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Re-check: raised from 2 to 3. Keyless MediaWiki API, but main-namespace works only transclude proofread pages, so each work needs its own parse request (5 to 9 s each): some 10,000 serial renders, 10 to 20 hours, resumable. The 3.45 GB dump is not a shortcut. The construction step is the category walk, rendering and finance-density filter in fetch.py. The Legislation root is also walked by fetch.py but is not counted in the size estimate."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 for Wikisource text and metadata; the transcribed works are public domain or carry their own terms stated on the page",
+    "url": "https://wikisource.org/wiki/Wikisource:Copyright_policy",
+    "redistribution": "conditional",
+    "notes": "Attribution and share-alike apply to Wikimedia-authored text; Wikisource accepts only public-domain or compatibly licensed works, so the work texts themselves are free to reuse."
+  },
+  "size": {
+    "records_estimate": 3500,
+    "bytes_estimate": 40000000,
+    "tokens_estimate": 9000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Live category sizes (deepcat search, main namespace): Economics 2,480 works, Taxation 74, Commerce 342, Business 722, Finance 139, Banking 29, Money 46, Treaties 451. 22 to 25 randomly drawn works per root were rendered and measured: Economics mean 3,181 words with 68 percent of words in finance-dense works (density of 25 or more finance terms per 1,000 words) = 5.35M words; Taxation mean 5,934 words, 47 percent dense = 0.21M words. The other roots were not individually sampled (Wikimedia rate limits): Commerce, Business, Finance, Money, Banking and Treaties are estimated at 0.65M + 0.65M + 0.43M + 0.25M + 0.05M + 0.2M words from their counts, mean work lengths of 1,600 to 5,400 words and an assumed 15 to 60 percent dense share. About 15 percent of works sit in several roots. Sum about 7.2M words x 0.85 = 6.5M, x 1.33 tokens per word = about 9M tokens. ./ofd test: 24 works rendered, 10 passed the density filter (42 percent), average 1,150 words kept. Law and the US Supreme Court tree (13.9k and 5.2k works) are excluded as non-financial or held elsewhere. Other Wikisource languages (fr 1.29B words, ru 0.81B, pl 0.41B, de 0.25B, he 0.24B, it 0.18B in the main namespace) need their own roots and a non-English density list and are not counted. Re-check: arithmetic re-checked (per-root word sums 7.8M before the 15 percent cross-root overlap, about 6.6M x 1.33 = 8.8M tokens, so 9M holds); confidence stays low because six roots were not sampled. Because difficulty is now 3 the source does not enter the headline text total.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MediaWiki Action API (parse, categorymembers) as used by Wikisource tools",
+      "url": "https://www.mediawiki.org/wiki/API:Parsing_wikitext",
+      "license": "GPL-2.0-or-later (software); API use is free",
+      "used": "yes",
+      "notes": "The parse action renders a work with its transcluded Page: namespace, which the dump and TextExtracts do not give."
+    },
+    {
+      "name": "Common Pile v0.1 wikimedia component (wtf_wikipedia conversion of the March 2025 dumps incl. Wikisource)",
+      "url": "https://huggingface.co/datasets/common-pile/wikimedia",
+      "license": "CC BY-SA",
+      "used": "consulted",
+      "notes": "Converts wikitext only; read from the dataset card, not measured. Wikisource main pages that only transclude Page: content are likely to come out as shells."
+    },
+    {
+      "name": "spencermountain/wtf_wikipedia",
+      "url": "https://github.com/spencermountain/wtf_wikipedia",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Wikitext to plain text; unnecessary because the parse API returns rendered HTML."
+    }
+  ],
+  "prior_art_searched": "MediaWiki API docs, Wikisource dump index, Common Pile wikimedia card, GitHub wtf_wikipedia",
+  "fetch": {
+    "sample_limit": 24,
+    "full_fetch_notes": "limit = works rendered (spread over the roots, titles gathered breadth-first). Full run renders every title under every root, resumable via pages.jsonl. Use a single worker and keep the default pace; Wikimedia answers 429 when several clients run together."
+  },
+  "edges": [
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "via": "",
+      "note": "Primary-source and period texts behind the encyclopedia's economics and finance articles."
+    },
+    {
+      "to": "wikibooks-wikiversity-dumps",
+      "type": "complements",
+      "via": "",
+      "note": "Sibling Wikimedia projects."
+    },
+    {
+      "to": "gutenberg-econ-law-books",
+      "type": "complements",
+      "via": "",
+      "note": "Public-domain economics and law books; Wikisource holds periodicals, encyclopaedia entries and treaties instead."
+    },
+    {
+      "to": "us-income-tax-treaties",
+      "type": "complements",
+      "via": "treaty name",
+      "note": "Wikisource holds some treaty texts, e.g. the 1982 Australia-US income tax convention."
+    },
+    {
+      "to": "archive-org-financial-manuals",
+      "type": "complements",
+      "via": "",
+      "note": "Historical financial reference texts."
+    },
+    {
+      "to": "common-pile-books-scholarly",
+      "type": "complements",
+      "via": "",
+      "note": "Other openly licensed and public-domain text collections."
+    },
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "",
+      "note": "Period economic and financial text from another public-domain archive."
+    },
+    {
+      "to": "wikipedia-multilingual-dumps",
+      "type": "complements",
+      "via": "",
+      "note": "Encyclopaedic text from a sibling Wikimedia project in other languages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikisource editions in French, Russian, Polish, German, Hebrew and Italian",
+      "url": "https://fr.wikisource.org/",
+      "why": "About 3.2B words in the main namespace together; needs per-language root categories (Économie, Droit, Finance) and a term list."
+    },
+    {
+      "name": "Wikisource Page: namespace in the pages-articles dump",
+      "url": "https://dumps.wikimedia.org/enwikisource/latest/",
+      "why": "Proofread page text is in the 3.45 GB dump if whole-dump processing is preferred to API rendering."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Wikisource works filed under finance, economics, tax, commerce and trade categories are walked, rendered to plain text and filtered by finance-term density.",
+    "inputs": [
+      "category tree under the roots in ROOTS (list=categorymembers)",
+      "one parse API response per work"
+    ],
+    "steps": [
+      "./ofd fetch wikisource-finance-law-cut (BFS to depth 4 under each root, parse each title, strip tables and navigation, keep works with density >= 25 finance terms per 1,000 words)",
+      "For other languages repeat with that edition's root category names and a language-specific term list"
+    ],
+    "tools": [
+      "Python standard library",
+      "MediaWiki Action API"
+    ],
+    "compute": "about 10,000 serial API renders, 10 to 20 hours of wall clock, negligible CPU"
+  }
+}

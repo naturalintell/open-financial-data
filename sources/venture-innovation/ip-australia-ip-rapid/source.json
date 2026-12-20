@@ -1,0 +1,157 @@
+{
+  "id": "ip-australia-ip-rapid",
+  "name": "IP Australia IP RAPID (weekly open IP data: patents, trade marks, designs, plant breeder's rights)",
+  "vertical": "venture-innovation",
+  "publisher": "IP Australia",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/data/dataset/iprapid",
+  "description": "Weekly-updated successor of IPGOD: every Australian patent, trade mark, design and plant-breeder's-rights application with dates, status, classifications, titles and descriptions, procedural events, links (PCT and priority) and party activity records (applicant, owner, agent, with ABN, state and postcode). The ABN on party records lets IP ownership be joined to the Australian Business Register and ASIC company data.",
+  "data_types": [
+    "IP applications",
+    "IP events",
+    "classifications",
+    "applicant/owner parties"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "application number",
+    "party ID",
+    "ABN",
+    "IPC/CPC classification",
+    "PCT number",
+    "right type"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1900s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "data.gov.au CKAN file hosting; no limit documented.",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_show?id=iprapid",
+      "https://data.gov.au/data/dataset/423000b8-5735-4447-bcb9-792644bcd7ea/resource/c79b3af6-3720-44ac-9e39-6a68f5635924/download/iprapid.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 1.4 GB zip of six CSVs resolved from a stable CKAN package id; no key."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Attribute IP Australia. Party names of natural persons are personal data published by the agency."
+  },
+  "size": {
+    "records_estimate": 91000000,
+    "bytes_estimate": 9658417630,
+    "tokens_estimate": 3500000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "cipo-canada-patents"
+    ],
+    "method": "Zip directory read by Range (snapshot 2026-12): six CSVs = 9,658,417,630 bytes uncompressed; 2.75 bytes/token measured by ./ofd test on 1,800 rows = 3.5B tokens. Mostly id-heavy event and classification rows; trade marks and designs are not held by any other catalogued source, so 0.8 is kept unique and the PCT-linked patent families overlap other offices. Re-check: rows estimated per CSV as member bytes / sample bytes per row = about 91M (events 4.27 GB dominate).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IP RAPID data dictionary and CKAN package",
+      "url": "https://data.gov.au/data/dataset/iprapid",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Package id resolves the current zip."
+    },
+    {
+      "name": "IPGOD historic releases (2014-2022) on data.gov.au",
+      "url": "https://data.gov.au/data/dataset/ipgod2022",
+      "license": "CC BY 2.5",
+      "used": "no",
+      "notes": "Superseded by IP RAPID; same fields."
+    }
+  ],
+  "prior_art_searched": "data.gov.au CKAN search for IPGOD/IP RAPID, IP Australia developer pages, GitHub.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "Downloads iprapid.zip (1.36 GB), resumable. The 2022 IPGOD release is a similar 0.84 GB zip if history is wanted."
+  },
+  "edges": [
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "joins_on",
+      "via": "ABN (party_activity.abn)",
+      "note": "Resolve IP owners to ABR entities."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "ABN / company name",
+      "note": "Company register for applicants."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "ASX-listed innovators' IP."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "complements",
+      "via": "PCT number / priority number",
+      "note": "US family members of Australian applications."
+    },
+    {
+      "to": "epo-publication-server",
+      "type": "complements",
+      "via": "PCT / priority number",
+      "note": "European family members."
+    },
+    {
+      "to": "cipo-canada-patents",
+      "type": "complements",
+      "via": "IPC/CPC / PCT number",
+      "note": "Canadian counterpart of national IP office data."
+    },
+    {
+      "to": "uspto-trademark-full-text",
+      "type": "complements",
+      "via": "trade mark text / classes",
+      "note": "Trade marks across offices."
+    },
+    {
+      "to": "arc-australia-research-grants",
+      "type": "complements",
+      "via": "organisation name",
+      "note": "Research funding to patent output."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IP Australia Intellectual Property Longitudinal Research Data (IPLORD)",
+      "url": "https://data.gov.au/data/dataset/intellectual-property-longitudinal-research-data-2020",
+      "why": "Linked IP-to-business longitudinal panel with ABS data."
+    },
+    {
+      "name": "UK IPO IPSUM and trade mark data",
+      "url": "https://www.gov.uk/government/organisations/intellectual-property-office",
+      "why": "UK counterpart."
+    },
+    {
+      "name": "EUIPO open data (trade marks, designs)",
+      "url": "https://www.euipo.europa.eu/en/open-data",
+      "why": "EU trade marks and designs; requires an OAuth client."
+    }
+  ]
+}

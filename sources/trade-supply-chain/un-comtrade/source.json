@@ -1,0 +1,215 @@
+{
+  "id": "un-comtrade",
+  "name": "UN Comtrade: official international merchandise trade statistics",
+  "vertical": "trade-supply-chain",
+  "publisher": "United Nations Statistics Division (UN DESA)",
+  "jurisdiction": "Global",
+  "homepage": "https://comtradeplus.un.org/",
+  "description": "The UN's repository of customs-based merchandise trade statistics as reported by about 200 countries: value, quantity and weight for each reporter, partner, commodity (HS at 2 to 6 digits, SITC, BEC), flow, year or month, mode of transport and customs procedure, from 1962 for SITC and 1992 for HS. It is the canonical raw source behind most derived trade datasets (BACI, WITS, OEC) and the base for tariff, sanctions and supply-chain exposure analysis.",
+  "data_types": [
+    "trade flows",
+    "time series",
+    "structured",
+    "classification tables"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "HS commodity code (2/4/6 digit)",
+    "SITC",
+    "BEC",
+    "UN M49 reporter and partner code",
+    "ISO3 country"
+  ],
+  "update_frequency": "continuous (annual and monthly releases as countries report)",
+  "coverage": {
+    "start": "1962",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Keyless preview: 500 rows per call, ~1 call/s. Free key: 500 calls/day, 100,000 rows/call. Premium: bulk files and higher limits.",
+    "endpoints": [
+      "https://comtradeapi.un.org/public/v1/preview/C/A/HS",
+      "https://comtradeapi.un.org/data/v1/get/C/A/HS",
+      "https://comtradeapi.un.org/files/v1/app/reference/ListofReferences.json",
+      "https://comtradeapi.un.org/bulk/v1/get/C/A/HS"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Blocked by the licence agreement (automated downloading needs prior written UN permission); the technical routes are the free-key API (500 calls a day, 100,000+ calls for a complete pull) and paid Comtrade+ bulk files. Previously rated 4."
+  },
+  "license": {
+    "name": "UN Comtrade licence agreement (restricted re-dissemination)",
+    "url": "https://comtrade.un.org/licenseagreement.html",
+    "redistribution": "no",
+    "notes": "The UN Comtrade licence restricts copying, automated downloading, redistribution, publication and commercial exploitation of Comtrade material unless permitted; re-dissemination of unchanged data is a paid Premium Pro right. Transformed or derived data (BACI, WITS) is handled under those publishers' own terms. Ask comtrade@un.org before republishing raw rows. Audit: licence section 5 prohibits automated browsing or downloading without prior written UN permission, so the source is declared blocked."
+  },
+  "size": {
+    "records_estimate": 2000000000,
+    "bytes_estimate": 320000000000,
+    "tokens_estimate": 80000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "eurostat-comext"
+    ],
+    "method": "No public total. Assumption: annual HS6 reporter-partner-product records ~ 2 x the ~300M reconciled flows in BACI (mirror declarations) plus monthly series for ~100 reporters, ~2.0B rows in all; stored compactly (null fields dropped) at ~160 bytes and ~40 tokens per row. The raw API JSON measured by ./ofd test is ~1,000 bytes and 250 tokens per row because of ~40 null fields, which is not usable content. Audit: the 2.0B-row count remains an assumption (low confidence); a 16-column flat CSV of the sampled rows measures 96 bytes and 44 tokens per row, consistent with the 40 tokens per row used. Source is blocked, so none of it counts toward the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "COMTRADE_API_KEY"
+    ],
+    "steps": [
+      "Read the licence at https://comtrade.un.org/LicenseAgreement (section 5 restricts automated downloading).",
+      "Email the UN Statistics Division (comtrade@un.org) asking for written permission to download the full database automatically, or request a Comtrade+ subscription quote at https://comtradeplus.un.org/ (Premium Pro or Plus tiers include bulk files).",
+      "Once permission or a subscription exists, create an account at https://comtradeapi.un.org/, subscribe to the comtrade - v1 product, copy the Primary key from your Profile.",
+      "Add COMTRADE_API_KEY=<key> to .env in the open-financial-data root and ask the maintainer to restore a fetcher from the prior_art entries."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "comtradeapicall (PyPI, official UN package)",
+      "url": "https://github.com/uncomtrade/comtradeapicall",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Official wrapper; endpoint names, preview vs data routes and parameter names (reporterCode, cmdCode, flowCode, partnerCode, period) taken from it."
+    },
+    {
+      "name": "comtradr (R)",
+      "url": "https://github.com/ropensci/comtradr",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "GPL, not adapted."
+    },
+    {
+      "name": "UN Comtrade API Python wrapper (uncomtrade/comtradeapicall docs)",
+      "url": "https://comtradedeveloper.un.org/",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Developer portal with the OpenAPI specs."
+    }
+  ],
+  "prior_art_searched": "GitHub uncomtrade org, PyPI comtradeapicall, rOpenSci comtradr, UN Comtrade developer portal",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "No fetcher is shipped. A person must obtain the right to collect: ask the UN Statistics Division (comtrade@un.org) for written permission to download automatically, or buy a Comtrade+ subscription whose bulk files and higher API limits come with a usage licence. A fetcher would use the free-key API (comtradeapicall endpoints, 500 calls/day, 100,000 rows per call) and can be rebuilt from the prior_art entries once permission is in hand.",
+    "declared": "blocked",
+    "blocked_reason": "The UN Comtrade licence agreement (section 5, read 2026-12) prohibits 'any copying, automated browsing or downloading, redistribution, publication, or commercial exploitation' of its material without prior written permission of the United Nations, and does not mention the free API tier as such permission. Bulk collection of the whole database is therefore not permitted without a written agreement or a paid Comtrade+ licence."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "WITS re-serves Comtrade with tariff overlays."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US national source for the same US declarations."
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "EU primary CN8 source for EU reporters."
+    },
+    {
+      "to": "uk-hmrc-trade-info",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "UK primary source."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS code",
+      "note": "HS code definitions and vintage concordances."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Satellite nowcast of port volumes against customs records."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "country, HS",
+      "note": "WTO trade and tariff series."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "BACI reconciles Comtrade mirror declarations; Comtrade is the raw source."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "via": "country",
+      "note": "Sanctioned-country trade exposure."
+    },
+    {
+      "to": "harvard-atlas-economic-complexity",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Atlas hosts cleaned Comtrade-based trade tables."
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Canadian national source for the same declarations."
+    },
+    {
+      "to": "abs-merchandise-trade",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Australian national source for the same declarations."
+    },
+    {
+      "to": "brazil-comexstat",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Brazilian national source (NCM) for the same declarations."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "OECD BIMTS rebalances Comtrade reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "UN Comtrade bulk download (premium) and monthly releases",
+      "url": "https://comtradeplus.un.org/DataBulk",
+      "why": "Complete reporter-year files in one call; needs paid subscription."
+    },
+    {
+      "name": "UN Services Trade (UN Comtrade services, EBOPS)",
+      "url": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=all&period=2022&AggregateBy=none&BreakdownMode=plus",
+      "why": "Services trade by partner, in the same API with typeCode=S."
+    },
+    {
+      "name": "UN Comtrade+ data availability and reporting status",
+      "url": "https://comtradeapi.un.org/data/v1/getDA/C/A/HS",
+      "why": "Availability matrix that sizes the whole dataset exactly; needs the key."
+    },
+    {
+      "name": "Harvard Atlas of Economic Complexity data (Dataverse)",
+      "url": "https://dataverse.harvard.edu/dataverse/atlas",
+      "why": "Cleaned Comtrade-based trade with complexity metrics; keyless."
+    }
+  ]
+}

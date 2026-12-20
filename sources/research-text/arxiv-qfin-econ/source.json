@@ -1,0 +1,162 @@
+{
+  "name": "arXiv Quantitative Finance (q-fin) and Economics (econ): metadata + full text",
+  "publisher": "arXiv (Cornell University)",
+  "jurisdiction": "Global",
+  "homepage": "https://arxiv.org/archive/q-fin",
+  "description": "Every preprint in arXiv's q-fin (CP, EC, GN, MF, PM, PR, RM, ST, TR) and econ (EM, GN, TH) archives, including cross-lists: title, authors, abstract, categories, DOI, journal reference, licence, plus the full-text PDF. The main open channel of quantitative finance research (derivatives pricing, portfolio theory, risk, market microstructure) and a fast-growing econometrics and theory archive.",
+  "data_types": [
+    "research papers",
+    "abstracts",
+    "metadata",
+    "full text"
+  ],
+  "formats": [
+    "xml",
+    "pdf"
+  ],
+  "identifiers": [
+    "arXiv id",
+    "DOI",
+    "ORCID (in some records)",
+    "arXiv category"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1997 (q-fin from 2008-12-ish; cross-lists back to 1990s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "arXiv terms: one request every 3 seconds, single connection; OAI-PMH pages are 1300 records. The fetcher enforces 3 s on arxiv.org.",
+    "endpoints": [
+      "https://oaipmh.arxiv.org/oai?verb=ListRecords&metadataPrefix=arXiv&set=q-fin",
+      "https://oaipmh.arxiv.org/oai?verb=ListRecords&metadataPrefix=arXiv&set=econ",
+      "https://arxiv.org/pdf/{id}",
+      "https://export.arxiv.org/api/query?search_query=cat:q-fin.GN"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless OAI-PMH (about 29 pages of 1300 records for the metadata of both sets) is trivial. The 3-second rule makes the ~37k PDFs a ~31 hour single-connection crawl, hence 2; arXiv's own bulk route (s3://arxiv, requester pays) is the fast alternative."
+  },
+  "license": {
+    "name": "Mixed per paper: arXiv non-exclusive licence, CC BY, CC BY-SA, CC0 and others",
+    "url": "https://info.arxiv.org/help/license/index.html",
+    "redistribution": "conditional",
+    "notes": "Metadata is CC0. Full text keeps each author's licence (the OAI record carries it); only CC-licensed papers may be redistributed. Reading and text mining for research is permitted by arXiv."
+  },
+  "size": {
+    "records_estimate": 37157,
+    "bytes_estimate": 33000000000,
+    "tokens_estimate": 430000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "method": "37,157 papers (arXiv API count for the 12 q-fin/econ categories, cross-lists included). Full text: 3 sampled PDFs gave 42-54 KB of pdftotext text each (mean 46 KB) / 4.2 bytes per token = 11k tokens x 37,157 = 0.41B. Metadata: 1300 OAI records = 2.9 MB, so 83 MB / 3.4 bytes per token = 0.02B. PDFs assumed ~0.9 MB mean for the bytes figure.",
+    "confidence": "low"
+  },
+  "prior_art": [
+    {
+      "name": "arxiv-public-datasets (mattbierbaum)",
+      "url": "https://github.com/mattbierbaum/arxiv-public-datasets",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "OAI-PMH harvesting pattern (resumption tokens) and its note on arXiv's access rules; PDF/fulltext download logic referenced."
+    },
+    {
+      "name": "arXiv OAI-PMH and API user manual (official)",
+      "url": "https://info.arxiv.org/help/oa/index.html",
+      "license": "arXiv terms of use",
+      "used": "yes",
+      "notes": "Official endpoints, set names (q-fin, econ) and the 3 s rate rule."
+    },
+    {
+      "name": "arXiv bulk data on S3 (official)",
+      "url": "https://info.arxiv.org/help/bulk_data_s3.html",
+      "license": "arXiv terms of use",
+      "used": "consulted",
+      "notes": "Requester-pays bucket with all PDFs and source tarballs; the right route for the whole archive, not used here because it needs an AWS account."
+    },
+    {
+      "name": "aRxiv (ropensci)",
+      "url": "https://github.com/ropensci/aRxiv",
+      "license": "NOASSERTION",
+      "used": "no",
+      "notes": "R client for the query API; no logic needed beyond OAI."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit counts q-fin OAI records (a full 1300-record page is kept) and the first 3 PDFs. Full run: both sets then every PDF, resumable (token file + skip existing PDFs). Expect ~31 h for PDFs at 3 s each; run one process only."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI / arXiv id",
+      "note": "OpenAlex indexes every arXiv paper as a work with citations and topics."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Papers later published in journals share the DOI."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "joins_on",
+      "via": "arXiv id",
+      "note": "S2ORC carries parsed arXiv full text."
+    },
+    {
+      "to": "nber-working-papers",
+      "type": "complements",
+      "note": "Economics working papers: NBER for applied economics, arXiv q-fin for quantitative methods."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "note": "RePEc covers the same economics/finance literature from publisher archives."
+    },
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "note": "Empirical asset-pricing papers use these factor series."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "Empirical q-fin papers study the firms and filings recorded there."
+    }
+  ],
+  "leads": [
+    {
+      "name": "unarXive full-text corpus",
+      "url": "https://github.com/IBM/unarxive",
+      "why": "Parsed arXiv full text with citation contexts (check licence on the repo)."
+    },
+    {
+      "name": "ar5iv HTML renderings of arXiv papers",
+      "url": "https://ar5iv.labs.arxiv.org/",
+      "why": "HTML full text without PDF parsing."
+    },
+    {
+      "name": "Kaggle arXiv metadata snapshot",
+      "url": "https://www.kaggle.com/datasets/Cornell-University/arxiv",
+      "why": "Weekly JSON snapshot of all arXiv metadata, an alternative to OAI paging."
+    },
+    {
+      "name": "arXiv stat.AP / stat.ME / math.PR cross-lists",
+      "url": "https://arxiv.org/archive/stat",
+      "why": "Statistics and probability papers heavily used in finance, partly cross-listed already."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "arxiv-qfin-econ",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

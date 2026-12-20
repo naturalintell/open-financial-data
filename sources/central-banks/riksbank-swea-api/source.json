@@ -1,0 +1,180 @@
+{
+  "id": "riksbank-swea-api",
+  "name": "Sveriges Riksbank SWEA API: policy rate, SEK exchange rates, Swedish and foreign government yields, STIBOR-type and swap series",
+  "vertical": "central-banks",
+  "publisher": "Sveriges Riksbank",
+  "jurisdiction": "SE",
+  "homepage": "https://developer.api.riksbank.se/",
+  "description": "Open REST API of the Swedish central bank (SWEA, Statistics and Wealth data): about 117 daily, monthly and annual series with full history, including the repo/policy rate since 1994, SEK exchange rates against all major currencies since 1993, the Swedish TCW index, Swedish treasury bills and government bond yields, covered-bond and swap rates, and benchmark government yields for 10 foreign countries. One record is a (date, value) observation for a series id. Core Nordic macro and rates data that joins the policy-rate, FX and sovereign-yield sources by date and currency code.",
+  "data_types": [
+    "policy rates",
+    "exchange rates",
+    "government bond yields",
+    "money market rates",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "seriesId (e.g. SECBREPOEFF, SEKEURPMI)",
+    "ISO currency code pair",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1987",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "About 5 requests per minute and 1,000 per day without a key (HTTP 429 with retry-after); a free key raises this. Fetcher paces at 13 s per call and needs no key.",
+    "endpoints": [
+      "https://api.riksbank.se/swea/v1/Series",
+      "https://api.riksbank.se/swea/v1/Groups",
+      "https://api.riksbank.se/swea/v1/Observations/{seriesId}/{fromDate}[/{toDate}]",
+      "https://api.riksbank.se/swea/v1/CrossRates/{seriesId1}/{seriesId2}/{from}/{to}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, one request per series; the only constraint is the 5 calls/minute limit (117 series is about 25 minutes)."
+  },
+  "license": {
+    "name": "Riksbank open data terms (free use incl. commercial, \"Source: Sveriges Riksbank\")",
+    "url": "https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/",
+    "redistribution": "conditional",
+    "notes": "Riksbank states the API data may be used and adapted freely without permission, with 'Source: Sveriges Riksbank' stated; processed data must not be attributed to the Riksbank as source, and no 'official partnership' may be implied. Foreign government bond series are marked source 'Refinitiv' and may carry third-party restrictions."
+  },
+  "size": {
+    "records_estimate": 900000,
+    "bytes_estimate": 37000000,
+    "tokens_estimate": 15000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "bis-central-bank-policy-rates-and-assets"
+    ],
+    "method": "Sampled 3 series: 8,173-9,871 daily observations at ~40 bytes each (JSON), measured 2.48 bytes/token. Upper bound of observations from the catalogue's min/max dates x 5/7 for all 117 series = 0.92M, so about 37 MB, about 15M tokens. Policy rate and some yields also appear in BIS policy-rate series.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "riksbanken/swea-api-examples and riksbankspy-style clients",
+      "url": "https://github.com/Riksbanken",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Official Riksbank GitHub organisation documents the API; endpoint layout taken from the OpenAPI description at developer.api.riksbank.se."
+    },
+    {
+      "name": "DBnomics Riksbank provider",
+      "url": "https://db.nomics.world/",
+      "license": "various",
+      "used": "no",
+      "notes": "Mirror only."
+    }
+  ],
+  "prior_art_searched": "GitHub (Riksbanken org), PyPI search for riksbank/swea, DBnomics provider list.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of series (policy rate first). Full run: 117 series at 13 s pacing = about 25 minutes, ~37 MB; resumable, existing series files are skipped. The 'closed' series stop at their max date, so refresh needs deleting files."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "central bank policy rate, date",
+      "note": "Riksbank policy rate is one of the BIS central-bank series; this holds the full Swedish history and rates."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "via": "central bank, date",
+      "note": "Riksbank speeches/decisions explain the rate path."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "ISO currency, date",
+      "note": "Euro-area counterpart: EUR/SEK and euro-area yields."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "country, maturity, date",
+      "note": "German 5y/10y yields are also carried here as a benchmark."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "maturity, date",
+      "note": "US 10y benchmark carried in both."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "via": "maturity, date",
+      "note": "UK gilt benchmark comparison."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series, date",
+      "note": "FRED mirrors a subset of Swedish rates and SEK crosses."
+    },
+    {
+      "to": "norges-bank-data-api",
+      "type": "complements",
+      "via": "policy rate, currency",
+      "note": "Nordic neighbour: Norwegian policy rate and NOK crosses."
+    },
+    {
+      "to": "riksbank-publications",
+      "type": "complements",
+      "via": "date",
+      "note": "Monetary policy reports and decisions explaining the series (wanted)."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=SE",
+      "note": "BIS bulk statistics for Sweden."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "policy rate, FX, date",
+      "note": "Peer central-bank rates database"
+    },
+    {
+      "to": "turkey-tcmb-evds",
+      "type": "complements",
+      "via": "policy rate, FX, date",
+      "note": "Peer central-bank rates database"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Riksbank Monetary Policy Reports, Minutes and Financial Stability Reports",
+      "url": "https://www.riksbank.se/en-gb/press-and-published/publications/",
+      "why": "Policy text for the Riksbank; the site serves 500 KB list pages, no API."
+    },
+    {
+      "name": "Riksbank Monetary policy decisions and press releases",
+      "url": "https://www.riksbank.se/en-gb/press-and-published/",
+      "why": "Decision text joining to the policy-rate series."
+    },
+    {
+      "name": "Statistics Sweden (SCB) PxWeb API",
+      "url": "https://www.scb.se/en/services/open-data-api/",
+      "why": "Swedish CPI, GDP and credit data that the Riksbank reacts to."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "fannie-mae-single-family-loan-performance",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "Fannie Mae Single-Family Loan Performance Data",
+  "publisher": "Fannie Mae",
+  "homepage": "https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/fannie-mae-single-family-loan-performance-data",
+  "description": "Loan-level acquisition and monthly performance data for Fannie Mae single-family mortgages (a subset: 30-year-or-shorter fully amortizing fixed-rate, full-documentation loans; no ARMs, balloon, interest-only or government-insured loans) acquired from 2000 onward, plus a separate HARP set,, one pipe-delimited row per loan-month (about 110 fields): balance, rate, delinquency status, modification, termination reason, loss components, plus origination fields (credit score, LTV, DTI, channel, property, state, 3-digit ZIP). The standard open dataset for mortgage credit-risk modelling.",
+  "data_types": [
+    "loan-level",
+    "performance"
+  ],
+  "formats": [
+    "zip",
+    "csv (pipe-delimited)"
+  ],
+  "identifiers": [
+    "loan sequence number",
+    "state",
+    "3-digit ZIP",
+    "MSA"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2000",
+    "end": "2026"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "registration",
+    "rate_limit": "Data Dynamics: one-click download of all files; individual downloads capped at 100 files per hour.",
+    "endpoints": [
+      "https://datadynamics.fanniemae.com/data-dynamics/#/reportMenu;category=HP"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free registration (email confirmation) and acceptance of terms are required; an account cannot be created by a script. The capitalmarkets.fanniemae.com site is behind a Cloudflare challenge (403 to scripts), so even the public sample file and R code cannot be fetched without a browser. Once a person has the zips (about 100 files) the fetcher ingests them."
+  },
+  "license": {
+    "name": "Fannie Mae Data Dynamics Terms and Conditions (no redistribution or external commercial use without written consent)",
+    "url": "https://www.fanniemae.com/about-us/legal-disclosure",
+    "redistribution": "no",
+    "notes": "The dataset page (read 2026-12) says the user must register, accept the Terms and Conditions, which prohibit distributing the data to third parties or using it in support of external commercial purposes without Fannie Mae's express written consent. Contact Fixed-Income Marketing (800-2FANNIE) for commercial use. The terms PDF itself returns 403 to scripts."
+  },
+  "size": {
+    "records_estimate": 1800000000,
+    "bytes_estimate": 270000000000,
+    "tokens_estimate": 77000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumption-based, not measured (registration wall; the sample file and file sizes are not reachable by script). Fannie's page limits the primary dataset to a subset of acquisitions (fixed-rate, fully amortizing, full documentation), so the earlier 60M-loan assumption is cut to about 45M loans (a 2015 Fannie tutorial cited nearly 22M for 2000-2012 acquisitions) x about 40 observed months = about 1.8B loan-month rows at about 150 bytes (pipe-delimited, many empty fields) = about 270 GB; at about 3.5 bytes per token = about 77B tokens. Not part of the headline (difficulty 3).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FANNIE_MAE_LOCAL_DIR"
+    ],
+    "steps": [
+      "Open https://capitalmarkets.fanniemae.com/credit-risk-transfer/fannie-mae-single-family-loan-performance-data in a browser and click 'Access the Data' (goes to https://datadynamics.fanniemae.com/data-dynamics/#/reportMenu;category=HP).",
+      "Click Register, create a free Data Dynamics account with your own details (an email confirms the registration) and accept the Terms and Conditions. Note that they prohibit redistributing the data and external commercial use. Do not share the credentials.",
+      "Sign in, open Single-Family Loan Performance Data and use 'Download All Files' (one click; individual downloads are capped at 100 files per hour). Choose the Primary dataset and, if wanted, the HARP dataset. Quarterly zips are named like 2023Q1.zip.",
+      "Put all the zip files in one folder, for example ~/data/fannie.",
+      "Add the line FANNIE_MAE_LOCAL_DIR=~/data/fannie to .env in the repo root.",
+      "Run ./ofd test fannie-mae-single-family-loan-performance to verify the first zip is readable. The files have no header row; use the layout at https://capitalmarkets.fanniemae.com/resources/file/credit-risk/pdf/crt-file-layout-and-glossary.pdf."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Fannie Mae Data Dynamics sample files and R code",
+      "url": "https://www.fanniemae.com/loanperformance",
+      "license": "Fannie Mae terms",
+      "used": "consulted",
+      "notes": "Official file layout and R loader; no unauthenticated download."
+    },
+    {
+      "name": "Apify 'fanniemae-scraper'",
+      "url": "https://apify.com/quarterly_jingo/fanniemae-scraper",
+      "license": "commercial actor",
+      "used": "no",
+      "notes": "Third-party paid scraper; not evaluated."
+    },
+    {
+      "name": "dataquestio/loan-prediction",
+      "url": "https://github.com/dataquestio/loan-prediction",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shows manual download and column names of the acquisition/performance files."
+    }
+  ],
+  "prior_art_searched": "GitHub (Data Dynamics scripts), Fannie Mae developer portal, Apify store: no maintained open downloader.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Ingest step, not a crawler: reads zips from FANNIE_MAE_LOCAL_DIR. Not run against live data because registration is required. Expect hundreds of GB unzipped; the pipe-delimited member has no header row (use the published layout)."
+  },
+  "edges": [
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "note": "The other GSE; similar schema."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "enterprise loans",
+      "note": "Anonymised GSE acquisitions with other fields."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "purchaser_type / tract",
+      "note": "HMDA origination records for the same vintages."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state / MSA",
+      "note": "Home price paths that drive loss severity."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "note": "Private-label RMBS comparison."
+    },
+    {
+      "to": "ginnie-mae-disclosure",
+      "type": "complements",
+      "note": "Agency-guaranteed government-insured loans."
+    },
+    {
+      "to": "fannie-mae-selling-and-servicing-guides",
+      "type": "reports_on",
+      "via": "",
+      "note": "Loans originated under the Selling Guide"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fannie Mae Credit Risk Transfer (CAS) deal data",
+      "url": "https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer",
+      "why": "Reference pool and deal disclosure files."
+    },
+    {
+      "name": "Fannie Mae Historical Credit Scores",
+      "url": "https://historicalcreditscores.fanniemae.com/",
+      "why": "Credit score model comparison dataset."
+    },
+    {
+      "name": "Fannie Mae Multifamily DUS disclosure",
+      "url": "https://mfdusdisclose.fanniemae.com/",
+      "why": "Multifamily loan-level disclosure."
+    },
+    {
+      "name": "Fannie Mae Single-Family HARP dataset",
+      "url": "https://www.fanniemae.com/loanperformance",
+      "why": "Home Affordable Refinance Program loans (separate files)."
+    },
+    {
+      "name": "Fannie Mae Data Dynamics APIs",
+      "url": "https://capitalmarkets.fanniemae.com/tools-applications/data-dynamics",
+      "why": "The page says the loan performance data is also available through APIs (account required)."
+    }
+  ]
+}

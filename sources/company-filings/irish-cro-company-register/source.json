@@ -1,0 +1,134 @@
+{
+  "id": "irish-cro-company-register",
+  "name": "Ireland CRO open data: company register and financial statements filing index",
+  "vertical": "company-filings",
+  "publisher": "Companies Registration Office (CRO), Ireland",
+  "jurisdiction": "IE",
+  "homepage": "https://opendata.cro.ie/",
+  "description": "The Irish Companies Registration Office publishes two keyless CKAN datastore tables: every company ever registered (status, type, registration and dissolution dates, address, NACE code, last annual-return and accounts dates) and an index of every set of financial statements filed since 2022 (company number, period end, receipt date, PDF file name). It is the Irish registry spine that joins to LEI, ESEF and Companies House style records.",
+  "data_types": [
+    "registry",
+    "filings",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "CRO company number",
+    "NACE v2 code",
+    "Eircode"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1892 (registrations); filings index from 2022",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; fetcher throttles per host",
+    "endpoints": [
+      "https://opendata.cro.ie/api/3/action/datastore_search?resource_id={id}&limit=32000&offset={n}",
+      "https://opendata.cro.ie/api/3/action/package_show?id=companies",
+      "https://opendata.cro.ie/api/3/action/package_show?id=financial-statements"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "CKAN datastore API with no key; about 40 requests of 32,000 rows reach the full set. Accounts PDFs themselves are not on this portal (they sit behind the paid CORE service)."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "Both CKAN datasets declare CC BY 4.0; attribute the Companies Registration Office."
+  },
+  "size": {
+    "records_estimate": 1488778,
+    "bytes_estimate": 810000000,
+    "tokens_estimate": 295000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "CKAN totals checked live: 831,410 company rows x about 760 bytes of JSON (measured on 200 rows) plus 657,368 filing-index rows (204,566+222,392+230,410) x about 294 bytes = about 825 MB, over the 2.82 bytes/token measured by ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CRO open data portal docs",
+      "url": "https://opendata.cro.ie/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "CKAN datastore_search used as documented."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for opendata.cro.ie scrapers; found only ad hoc notebooks, the standard CKAN API is enough.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per table. Full run is about 45 paged requests, roughly 800 MB of JSON lines; finished tables are skipped on rerun."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name / registration authority RA000402 id",
+      "note": "Irish LEI records carry the CRO number as registration id."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "complements",
+      "via": "company name; shared Irish/UK registry model",
+      "note": "Neighbouring registry for cross-border groups."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "joins_on",
+      "via": "LEI via name / CRO number",
+      "note": "Irish listed issuers file ESEF reports; CRO gives the private-company base."
+    },
+    {
+      "to": "ireland-cbi-fund-registers",
+      "type": "complements",
+      "via": "CRO company number",
+      "note": "Irish fund managers and ICAV/companies appear in both."
+    },
+    {
+      "to": "ireland-ppr",
+      "type": "complements",
+      "via": "Eircode / address",
+      "note": "Eircode links company addresses to property transactions."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "company name",
+      "note": "Cross-border insolvency and dissolution notices."
+    },
+    {
+      "to": "national-ckan-portals-finance",
+      "type": "part_of",
+      "via": "CKAN datastore API (opendata.cro.ie)",
+      "note": "The CRO portal is one of the national CKAN portals swept there."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CRO CORE bulk accounts and charges",
+      "url": "https://www.cro.ie/",
+      "why": "Full accounts PDFs and charge registrations are sold, not open."
+    },
+    {
+      "name": "Irish Companies Registration Office company name changes",
+      "url": "https://opendata.cro.ie/dataset/company-names",
+      "why": "Check for extra CKAN datasets as CRO publishes them."
+    }
+  ]
+}

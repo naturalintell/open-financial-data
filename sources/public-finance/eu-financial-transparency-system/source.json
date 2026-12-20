@@ -1,0 +1,165 @@
+{
+  "id": "eu-financial-transparency-system",
+  "name": "EU Financial Transparency System (FTS): beneficiaries of EU budget funds, 2007 onward",
+  "vertical": "public-finance",
+  "publisher": "European Commission, DG Budget",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/budget/financial-transparency-system/",
+  "description": "Every commitment of the EU budget under direct management to a named beneficiary since 2007: grants (Horizon, Erasmus+, LIFE, Digital Europe), procurement contracts, prizes and financial instruments, with beneficiary name, registration and VAT number, country and NUTS2 region, budget line and programme, responsible department, contracted and consumed amounts, project id and subject. It is the EU counterpart of USAspending and links companies and universities to EU money.",
+  "data_types": [
+    "EU budget commitments",
+    "grant and contract awards",
+    "structured"
+  ],
+  "formats": [
+    "xlsx"
+  ],
+  "identifiers": [
+    "beneficiary registration number",
+    "VAT number",
+    "project ID",
+    "call ID",
+    "budget line",
+    "NUTS2"
+  ],
+  "update_frequency": "annual (previous budget year published mid-year)",
+  "coverage": {
+    "start": "2007",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; 19 static workbooks (2026 returns 404 until the year closes).",
+    "endpoints": [
+      "https://ec.europa.eu/budget/financial-transparency-system/download/<yyyy>_FTS_dataset_en.xlsx",
+      "https://data.europa.eu/api/hub/search/search?q=financial%20transparency%20system"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless direct downloads, but the format is xlsx (272 MB compressed in total, 19 workbooks 2007-2025); the fetcher shows how to stream rows with only zipfile and regex, the scraping run keeps raw workbooks."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (Commission reuse policy)",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "yes",
+    "notes": "Commission Decision 2011/833/EU reuse: attribution. Beneficiary names include natural persons for some grant types."
+  },
+  "size": {
+    "records_estimate": 1483000,
+    "bytes_estimate": 1305000000,
+    "tokens_estimate": 303000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts read from the <dimension> element of each yearly workbook's sheet1.xml (2007: 29,015 ... 2022: 123,457 ... 2025: 82,466) sum to 1,483,035 rows incl. 19 headers; 19 workbooks, 271.6 MB xlsx in total (2.02 GB of sheet XML). ./ofd test measured 3,000 rows of the 2025 workbook = 2.65 MB TSV (880 bytes per row, 4.31 bytes per token), applied to all years = 1.305 GB / 4.31 = 303M tokens. A long repeated boilerplate column lowers information per token; older years have the same 39 columns but not always the same fill.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FTS download page (official)",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/download.html",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Workbook URL pattern; the page itself now returns 404, URLs found through data.europa.eu (listed there under CC BY 4.0)."
+    },
+    {
+      "name": "data.europa.eu dataset 'fts'",
+      "url": "https://data.europa.eu/data/datasets/fts",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Resource list."
+    },
+    {
+      "name": "farmsubsidy.org / OpenSpending EU FTS loaders",
+      "url": "https://github.com/openspending",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Older loaders for the pre-2014 format."
+    }
+  ],
+  "prior_art_searched": "data.europa.eu, GitHub (financial transparency system).",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = data rows, taken from the newest workbook through HTTP Range on the xlsx (a zip), written as TSV; 3,000 rows takes about 20 seconds because sharedStrings (8 MB) must be read. Full run downloads the 19 yearly workbooks (272 MB), skipping existing ones; the next stage converts them to TSV with the same _rows() parser. Column sets differ in early years (2007-2013)."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "concept",
+      "note": "US federal award data; same role for the EU budget."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "beneficiary / contractor name, VAT",
+      "note": "EU institutions' own procurement appears in both TED notices and FTS contract commitments."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "organisation name / registration number",
+      "note": "Lobbying organisations that also receive EU funds."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "registration number / name",
+      "note": "Entity resolution of corporate beneficiaries."
+    },
+    {
+      "to": "eib-open-data-projects",
+      "type": "complements",
+      "via": "project / beneficiary",
+      "note": "EIB lending to the same projects and organisations."
+    },
+    {
+      "to": "360giving-grants-uk",
+      "type": "complements",
+      "via": "concept",
+      "note": "Grant-level open data from UK funders."
+    },
+    {
+      "to": "eu-funding-tenders-opportunities",
+      "type": "joins_on",
+      "via": "call ID / programme",
+      "note": "Calls and topics behind FTS grant commitments."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "joins_on",
+      "via": "project ID",
+      "note": "Horizon project abstracts and participants matching FTS project IDs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EU Funding & Tenders portal calls and grants",
+      "url": "https://ec.europa.eu/info/funding-tenders/opportunities/data/referenceData/grantsTenders.json",
+      "why": "Call text and topic descriptions behind FTS project IDs."
+    },
+    {
+      "name": "CORDIS project data (Horizon projects, organisations)",
+      "url": "https://cordis.europa.eu/data/cordis-h2020projects.csv",
+      "why": "Project abstracts and participants matching FTS project IDs."
+    },
+    {
+      "name": "EU budget data (EU Spending and Revenue, budgetary tables)",
+      "url": "https://ec.europa.eu/budget/graphs/revenue_expediture.html",
+      "why": "Budget totals by heading to anchor FTS commitments."
+    },
+    {
+      "name": "Kohesio and cohesion open data (ESIF)",
+      "url": "https://cohesiondata.ec.europa.eu/",
+      "why": "Structural fund projects, a very large separate beneficiary set."
+    }
+  ]
+}

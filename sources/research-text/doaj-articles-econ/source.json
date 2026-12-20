@@ -1,0 +1,126 @@
+{
+  "id": "doaj-articles-econ",
+  "name": "DOAJ article metadata and abstracts: economics, finance, business and law journals",
+  "vertical": "research-text",
+  "publisher": "Directory of Open Access Journals (DOAJ)",
+  "jurisdiction": "Global",
+  "homepage": "https://doaj.org",
+  "description": "DOAJ article-level index: 14.1M articles from vetted open-access journals. Library of Congress subject terms select economic theory, economic history, labour and industries, commerce, finance, public finance, business and law: ~550,000 articles with abstract, keywords, authors, DOI, ISSN and fulltext link.",
+  "data_types": [
+    "article metadata",
+    "abstracts",
+    "keywords",
+    "full-text links"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "DOI",
+    "ISSN",
+    "DOAJ id",
+    "LCC code"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1960s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless search API, max 100 per page and 10,000 hits per query (fetcher partitions by subject term and year).",
+    "endpoints": [
+      "https://doaj.org/api/search/articles/{query}?pageSize=100&page=n"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Simple pagination but needs term x year (and date) partitions to stay under the 10k cap; abstract level only (full text is linked, not hosted). Law (~285k of the ~550k articles) is general legal scholarship, mostly not financial."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 for DOAJ metadata (articles keep journal licences)",
+    "url": "https://doaj.org/terms/",
+    "redistribution": "conditional",
+    "notes": "Share-alike on the metadata; linked full text licences vary per journal. doaj.org/terms could not be fetched by an automated client (403); CC BY-SA 4.0 for DOAJ metadata is as stated in the DOAJ public data dump docs."
+  },
+  "size": {
+    "records_estimate": 550000,
+    "bytes_estimate": 1430000000,
+    "tokens_estimate": 370000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "crossref-works",
+      "openalex"
+    ],
+    "method": "API totals per LCC subject term: economic theory 41.8k, economic history 33.3k, industries/labour 8.6k, commerce 35.6k, finance 77.2k, public finance 4.7k, business 161k, law 285k = 647k, minus overlaps ~550k. Sample of 50 records = 130.7 KB, 675 tokens each (3.87 bytes/token): 550 k x 675 = 0.37 B.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DOAJ API docs",
+      "url": "https://doaj.org/api/v4/docs",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Search query syntax."
+    },
+    {
+      "name": "DOAJ public data dump",
+      "url": "https://doaj.org/docs/public-data-dump/",
+      "license": "CC BY-SA",
+      "used": "consulted",
+      "notes": "Official article dump (needs fetching from the dump page); search API used instead for partial selection."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and the publisher's developer documentation",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit meaning: articles; 50 from the first term, newest year. 8 terms x 66 years; Law and Business exceed the 10,000-hit cap in recent years (Law ~20k per year), so those term-years are split by created_date ranges (verified: the split Business 2025 ranges sum to 12,376). Each term-year writes <term>-<year>[_lo_hi].jsonl and a .done marker so reruns skip finished partitions. ~6,500 requests. Articles with several subject terms appear once per term: dedupe on DOI/id. The official public data dump is the better bulk route if the whole index is wanted."
+  },
+  "edges": [
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Same articles, DOI registration metadata."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Citations and topics."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "DOI / ISSN",
+      "note": "Economics journals indexed in both."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI",
+      "note": "CORE holds the full texts of DOAJ journals."
+    },
+    {
+      "to": "ssrn",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Preprint versions of articles listed here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DOAJ public data dump (articles)",
+      "url": "https://doaj.org/docs/public-data-dump/",
+      "why": "Full article dump in one file"
+    }
+  ]
+}

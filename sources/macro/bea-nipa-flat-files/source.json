@@ -1,0 +1,155 @@
+{
+  "id": "bea-nipa-flat-files",
+  "name": "BEA National Income and Product Accounts: flat text files (all NIPA tables)",
+  "vertical": "macro",
+  "publisher": "US Bureau of Economic Analysis",
+  "jurisdiction": "US",
+  "homepage": "https://apps.bea.gov/national/Release/TXT/",
+  "description": "Every NIPA series (GDP and components, personal income and outlays, PCE price indexes, corporate profits, government receipts and expenditures, saving and investment) as three-column annual, quarterly and monthly text files plus register files that map series codes to table lines and labels. One record is a series code, period and value. It is the keyless bulk equivalent of the BEA API NIPA dataset and the source for headline GDP and PCE inflation.",
+  "data_types": [
+    "time series",
+    "national accounts"
+  ],
+  "formats": [
+    "csv",
+    "txt"
+  ],
+  "identifiers": [
+    "BEA SeriesCode (e.g. A191RL)",
+    "NIPA TableId and LineNo"
+  ],
+  "update_frequency": "monthly (several times per release cycle)",
+  "coverage": {
+    "start": "1929",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+      "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+      "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt",
+      "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+      "https://apps.bea.gov/national/Release/TXT/TablesRegister.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five static text files, 86 MB in total, no key."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bea.gov/about/policies-and-information",
+    "redistribution": "yes",
+    "notes": "BEA data are federal government works; citation requested."
+  },
+  "size": {
+    "records_estimate": 5300000,
+    "bytes_estimate": 85600000,
+    "tokens_estimate": 41000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "bea-api",
+      "fred"
+    ],
+    "method": "Content-length of the five files: 0.97 + 0.03 + 12.09 + 35.58 + 36.92 = 85.6 MB; ./ofd test measured 2.09 bytes/token on a 7 MB sample of the same files. unique_fraction 0.8 because the same series exist in the BEA API and FRED.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BEA NIPA flat file release page",
+      "url": "https://apps.bea.gov/national/Release/TXT/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official flat files; fetcher downloads them directly."
+    },
+    {
+      "name": "beaapi",
+      "url": "https://github.com/us-bea/beaapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "API client for the same NIPA data, requires a key."
+    }
+  ],
+  "prior_art_searched": "BEA site, GitHub us-bea, PyPI",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of files from the list (registers first); data files are cut at 3 MB in sample mode. Full run: five downloads, 86 MB. The files are replaced in place at each release, so keep dated copies."
+  },
+  "edges": [
+    {
+      "to": "bea-api",
+      "type": "part_of",
+      "via": "NIPA TableName / SeriesCode",
+      "note": "NIPA dataset of the BEA API."
+    },
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series code",
+      "note": "FRED republishes NIPA series (GDP, PCE, GDPC1)."
+    },
+    {
+      "to": "alfred",
+      "type": "complements",
+      "via": "series vintages",
+      "note": "ALFRED holds earlier vintages of NIPA revisions that the flat files overwrite."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "saving and investment",
+      "note": "Z.1 integrates with NIPA flows."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "complements",
+      "via": "national totals",
+      "note": "State and county accounts sum to national totals."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "real-time GDP vintages",
+      "note": "Real-time data set stores historical NIPA vintages."
+    },
+    {
+      "to": "cbo-data",
+      "type": "complements",
+      "via": "NIPA-basis budget and economy",
+      "note": "CBO projections are expressed on the NIPA basis."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "federal receipts and spending",
+      "note": "Government sector NIPA tables reconcile to Treasury cash data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BEA NIPA Underlying Detail tables",
+      "url": "https://apps.bea.gov/iTable/?reqid=19&step=2&isuri=1&categories=underlying",
+      "why": "Detailed PCE and investment lines not in the main tables."
+    },
+    {
+      "name": "BEA Archive of NIPA vintages / Survey of Current Business",
+      "url": "https://apps.bea.gov/scb/",
+      "why": "Historical vintages and commentary text."
+    },
+    {
+      "name": "BEA GDP news release PDFs",
+      "url": "https://www.bea.gov/news/current-releases",
+      "why": "Release text, one of the highest-signal macro text sets."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "finra-arbitration-awards-online",
+  "name": "FINRA Arbitration Awards Online (securities customer and industry arbitration awards, 1988 to date)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Industry Regulatory Authority",
+  "jurisdiction": "US",
+  "homepage": "https://www.finra.org/arbitration-mediation/arbitration-awards-online",
+  "description": "About 66,600 arbitration awards, orders and motions (NASD, FINRA, NYSE, AMEX, CBOE, MSRB and other forums) with case number, claimants, respondents (brokerage firms and registered representatives), representatives, arbitrators, hearing site, award date and the award PDF stating damages, fees and any expungement. It is the principal record of how securities disputes between investors and broker-dealers end, since customer agreements force most such disputes into FINRA arbitration.",
+  "data_types": [
+    "arbitration awards",
+    "legal text"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "case number (YY-NNNNN)",
+    "respondent firm name",
+    "CRD number (in expungement awards)",
+    "forum"
+  ],
+  "update_frequency": "continuous (days after service)",
+  "coverage": {
+    "start": "1988",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "Terms prohibit volume or frequency circumvention; 15 rows per list page.",
+    "endpoints": [
+      "https://www.finra.org/arbitration-mediation/arbitration-awards-online?page={n}",
+      "https://www.finra.org/sites/default/files/aao_documents/{case}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The list is plain HTML (15 awards per page, about 4,400 pages) and PDFs have stable names, so it is technically trivial, but the Arbitration Awards Online Terms of Use restrict bulk copying, scraping and database building to investor-protection, academic, compliance or regulatory uses with attribution and disclosures, and forbid commercial redistribution. A general corpus build needs FINRA's written permission."
+  },
+  "license": {
+    "name": "FINRA Arbitration Awards Online Terms of Use",
+    "url": "https://www.finra.org/arbitration-mediation/arbitration-awards/finra-arbitration-awards-online-terms-use",
+    "redistribution": "no",
+    "notes": "Section 5 allows scraping for investor protection, academic, compliance or regulatory purposes with attribution, notice of terms and retrieval date; Section 6 forbids creating databases or derivative works, selling or distributing the data, and bulk copying otherwise; Section 7 requires written requests for other uses."
+  },
+  "size": {
+    "records_estimate": 66617,
+    "bytes_estimate": 6600000000,
+    "tokens_estimate": 250000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Archive size of 66,617 documents from the ParseForge actor description (65,372 awards); award PDFs about 100 KB each (about 6.6 GB). Assuming about 15K characters of text per award (not measured; no sample was fetched because of the terms) / about 4 bytes per token = about 4K tokens x 66.6K = about 250M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Read the Terms of Use: https://www.finra.org/arbitration-mediation/arbitration-awards/finra-arbitration-awards-online-terms-use",
+      "2. If the corpus use qualifies under Section 5 (investor protection, academic, compliance or regulatory), build the fetcher with the attribution and retrieval-date disclosures; otherwise send a written request under Section 7 to FINRA Dispute Resolution Services (address on the terms page) describing the purpose.",
+      "3. After approval, page through https://www.finra.org/arbitration-mediation/arbitration-awards-online?page=0..N (15 rows per page) and download the linked PDFs under /sites/default/files/aao_documents/."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ParseForge FINRA Arbitration Awards Scraper (Apify)",
+      "url": "https://apify.com/parseforge/finra-arbitration-awards-scraper",
+      "license": "commercial (pay per event)",
+      "used": "consulted",
+      "notes": "Confirms the list structure and that the archive holds 66,617 documents; paid third-party service, not adopted."
+    }
+  ],
+  "prior_art_searched": "Web and Apify store search; no maintained open-source scraper found. FINRA briefly published download links in August 2026 and then withdrew them (AdvisorHub, 8 Sep 2026); FINRA said they are expected to return.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If permitted: about 4,440 list pages of 15 rows (case id, parties, representatives, arbitrators, hearing site, doc type, forum, date) and about 66.6K PDFs (about 6.6 GB, text-searchable). Watch for the official bulk download to reappear.",
+    "declared": "blocked",
+    "blocked_reason": "FINRA's Arbitration Awards Online Terms of Use restrict scraping and database-building to investor-protection, academic, compliance or regulatory purposes and forbid redistribution, and robots.txt disallows both the search page and the aao_documents PDF directory. A general corpus build requires written permission under Section 7. FINRA also pulled a new download feature in Sept 2026 and says it will return, which would be the clean route."
+  },
+  "edges": [
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "CRD number (expungement awards), firm and representative names",
+      "note": "Awards against brokers appear in BrokerCheck disclosures; expungement awards list CRD numbers."
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "complements",
+      "via": "respondent firm / individual name",
+      "note": "Regulatory discipline versus customer arbitration outcomes for the same firms."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "governs",
+      "via": "FINRA Rule 12000/13000 Code of Arbitration Procedure",
+      "note": "Arbitration rules govern the forum."
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "joins_on",
+      "via": "firm / adviser name, CRD",
+      "note": "Adviser disclosures list arbitrations."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "via": "respondent firm name (broker-dealer CIK via lookup)",
+      "note": "Large broker-dealer respondents (Morgan Stanley, Schwab) map to CIKs."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "firm name",
+      "note": "Consumer-side complaints versus securities arbitration outcomes."
+    },
+    {
+      "to": "cfpb-prepaid-account-agreements",
+      "type": "complements",
+      "via": "arbitration clause text",
+      "note": "Pre-dispute arbitration clauses in consumer contracts drive filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINRA Arbitration statistics (monthly)",
+      "url": "https://www.finra.org/arbitration-mediation/dispute-resolution-statistics",
+      "why": "Counts of case filings and awards by type and year in aggregate, possibly open."
+    },
+    {
+      "name": "FNRW Data Portal (FINRA new data portal)",
+      "url": "https://dataportal.fnrw.finra.org/",
+      "why": "New portal for arbitration awards, disciplinary actions and rules; Cloudflare-protected for scripts, may offer sanctioned downloads."
+    },
+    {
+      "name": "AAA consumer arbitration statistics",
+      "url": "https://www.adr.org/consumer-arbitration-statistics",
+      "why": "Case outcomes in the largest consumer arbitration provider."
+    },
+    {
+      "name": "CFPB arbitration study data",
+      "url": "https://www.consumerfinance.gov/data-research/research-reports/arbitration-study-report-to-congress-2015/",
+      "why": "2015 study of arbitration clauses in consumer financial contracts."
+    }
+  ]
+}

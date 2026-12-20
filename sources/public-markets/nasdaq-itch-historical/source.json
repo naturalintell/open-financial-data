@@ -1,0 +1,198 @@
+{
+  "id": "nasdaq-itch-historical",
+  "name": "Nasdaq TotalView-ITCH 5.0 Historical Full-Depth Order Book Archive",
+  "vertical": "public-markets",
+  "publisher": "Nasdaq (Market Data / EMI)",
+  "jurisdiction": "US",
+  "homepage": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/",
+  "description": "Whole trading days of every Nasdaq order book event (add, execute, cancel, delete, replace, trade, stock directory, halts, LULD, short sale restriction) at nanosecond timestamps, as gzipped binary ITCH 5.0 message streams. It is the deepest free US equity microstructure dataset, covering every Nasdaq- and many NYSE-listed symbols for each of the roughly 22 whole trading days Nasdaq publishes on its EMI server (not a daily archive).",
+  "data_types": [
+    "order book messages",
+    "trades",
+    "market microstructure",
+    "stock directory"
+  ],
+  "formats": [
+    "gzip of binary ITCH 5.0 (decoded to csv by fetch.py)"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "stock locate code",
+    "order reference number",
+    "match number",
+    "MPID"
+  ],
+  "update_frequency": "irregular: about 20 whole-day files, new days added every few weeks in 2025-2026",
+  "coverage": {
+    "start": "2019-01-30 (earliest .gz present; 2018 entries are md5 files only)",
+    "end": "2026-12 (about 22 sampled trading days, not every day)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No limit documented on the IIS directory; files are 3.5-18 GB each and the server honours HTTP Range requests (resumable).",
+    "endpoints": [
+      "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/{file}.gz",
+      "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/",
+      "https://emi.nasdaq.com/ITCH/Nasdaq%20PSX%20ITCH/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open directory listing, no key, resumable downloads; the difficulty is volume: about 185 GB gzipped for the main folder, and the binary needs the decoder in fetch.py before it is text."
+  },
+  "license": {
+    "name": "No licence stated (Nasdaq sample data on the EMI server)",
+    "url": "https://emi.nasdaq.com/ITCH/",
+    "redistribution": "unknown",
+    "notes": "The directory listing carries no terms of use (the earlier DPUSdata URL 404s); Nasdaq market data is normally licensed. Treat as research access and get written clarification before redistributing or training commercial models."
+  },
+  "size": {
+    "records_estimate": 15400000000,
+    "bytes_estimate": 644000000000,
+    "tokens_estimate": 290000000000,
+    "kind": "tabular",
+    "method": "Top-level folder lists 22 ITCH gz files totalling about 185 GB. Measured on the first 60 MB of S121025-v50.txt.gz: 148 MB binary and 4.97M messages, i.e. 0.083 messages per gz byte (2.46x gzip ratio, 29.8 bytes per framed message). The CSV decode of that sample averages 41.8 bytes and about 19 tokens per message (tokens.estimate_text on a type-stratified sample). 185 GB x 0.083 = 15.4B messages x 19 = about 290B tokens; bytes_estimate is the decoded CSV (15.4B x 41.8). The measured slice is pre-market, so the market-hours message mix may shift this by +/-30%. Excludes BX and PSX folders (leads) and the 295 MB tvagg.gz. Re-checked: the live listing has 23 .gz files totalling 185.6 GB (22 ITCH days plus the 295 MB non-ITCH tvagg.gz that fetch.py also downloads); they are a sparse set of sample days (2019-2026), not a continuous daily history, so the headline cannot grow by waiting for more days. Licence unresolved (see licence notes), so treat the 290B tokens as available-but-unlicensed. Audit: tick or order-book archive, marginal bulk (counts zero); not the only record of its market's trades.",
+    "confidence": "low",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Nasdaq TotalView-ITCH 5.0 specification (official)",
+      "url": "https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf",
+      "license": "Nasdaq terms",
+      "used": "yes",
+      "notes": "Message layouts used by the decoder; verified byte sizes (R=39, A=36, E=31, D=19, U=35, P=44)."
+    },
+    {
+      "name": "GitHub: charles-cooper/itch-order-book",
+      "url": "https://github.com/charles-cooper/itch-order-book",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reference ITCH 5.0 parser in C++, cross-checked field order."
+    },
+    {
+      "name": "GitHub: rorydriscoll/NasdaqITCH / ITCH parsers (Python: itch, pyitch)",
+      "url": "https://github.com/search?q=itch+5.0+parser&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many parsers exist; none is needed for fetching because the files are plain HTTP downloads."
+    },
+    {
+      "name": "Stefan Jansen, Machine Learning for Trading (market microstructure chapter, ITCH order book notebooks)",
+      "url": "https://github.com/stefan-jansen/machine-learning-for-trading",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Notebooks that download and parse a Nasdaq ITCH 5.0 sample from the same EMI server; folder layout moved between editions (03_market_microstructure in the current edition), so only the repo root is linked."
+    }
+  ],
+  "prior_art_searched": "GitHub for ITCH 5.0 parsers and the EMI download location; Nasdaq Trader data product pages.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts 100,000-message blocks: sample range-reads the first limit*1.25 MB of the newest S*.gz day and decodes up to limit*100k messages to CSV. Full run downloads every .gz day file in the top-level folder raw (about 185 GB, resumable by size) - decide how many days you really want before running it. Decode with decode_to_csv(), which streams without holding a day in memory. Sub-folders (BX, PSX, NOII, FEB 2022) are not walked; add them from the leads."
+  },
+  "edges": [
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Stock directory (R) messages carry the same symbols, ETF and round-lot attributes."
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "SEC aggregate market quality metrics computed from the same order book events."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Daily short volume against intraday message flow."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Off-exchange volume for the same symbols."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Regulation NMS and Rule 612 tick sizes shape quoting visible in the order book; Reg SHO Rule 201 restrictions appear in Y messages. (edge direction: this dataset records activity regulated by the rule)"
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "FIGI mapping for the symbols."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Cboe index and volume history for the same period."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "note": "Another venue family of tick and market data"
+    },
+    {
+      "to": "iex-hist-pcap-archive",
+      "type": "complements",
+      "via": "symbol",
+      "note": "Audit: same subject from another angle or jurisdiction as iex-hist-pcap-archive."
+    },
+    {
+      "to": "hf-mito0o852-ohlcv-1m",
+      "type": "complements",
+      "via": "symbol",
+      "note": "Audit: same subject from another angle or jurisdiction as hf-mito0o852-ohlcv-1m."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Nasdaq BX ITCH archive",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/",
+      "why": "Same ITCH 5.0 format for the BX exchange: about 12 day files of 0.4-1.7 GB."
+    },
+    {
+      "name": "Nasdaq PSX ITCH archive",
+      "url": "https://emi.nasdaq.com/ITCH/Nasdaq%20PSX%20ITCH/",
+      "why": "PSX exchange order book days."
+    },
+    {
+      "name": "Nasdaq NOII (imbalance) files",
+      "url": "https://emi.nasdaq.com/ITCH/NOII/",
+      "why": "Net order imbalance indicator history for opening/closing crosses."
+    },
+    {
+      "name": "Nasdaq Global Index Service (GIS) files",
+      "url": "https://emi.nasdaq.com/ITCH/GIS/",
+      "why": "Index data files on the same server."
+    },
+    {
+      "name": "Nasdaq Stock_Locate_Codes",
+      "url": "https://emi.nasdaq.com/ITCH/Stock_Locate_Codes/",
+      "why": "Daily locate-code to symbol maps, helpful when decoding messages without the R block."
+    },
+    {
+      "name": "IEX historical DEEP/TOPS pcap",
+      "url": "https://iextrading.com/trading/market-data/",
+      "why": "Another free full-depth exchange feed; the older API URL returned HTTP 403, so it needs manual checking."
+    },
+    {
+      "name": "LOBSTER limit order book data",
+      "url": "https://data.lobsterdata.com/",
+      "why": "Reconstructed Nasdaq order books; samples are free, full data paid."
+    }
+  ]
+}

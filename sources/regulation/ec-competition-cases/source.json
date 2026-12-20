@@ -1,0 +1,165 @@
+{
+  "id": "ec-competition-cases",
+  "name": "European Commission competition case search: antitrust, mergers and state aid decisions",
+  "vertical": "regulation",
+  "publisher": "European Commission, DG Competition",
+  "jurisdiction": "EU",
+  "homepage": "https://competition-cases.ec.europa.eu/",
+  "description": "The Commission's register of competition cases: antitrust and cartel decisions (AT), merger control (M), state aid (SA), Digital Markets Act (DMA) and foreign subsidies (FS) cases, each with parties, sectors, legal basis, timeline, decision dates, Official Journal links and the case documents. About 74,000 case records and ~28,000 English documents, of which ~18,000 are PDFs (decisions, trustee notices, commitments, award summaries). It joins the companies concerned to Commission decisions and, through appeals, to CJEU judgments.",
+  "data_types": [
+    "competition decisions",
+    "merger decisions",
+    "state aid decisions"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "case number (AT./M./SA.)",
+    "CELEX number",
+    "company name",
+    "NACE sector"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit. The search service returns at most 10,000 results per query (the fetcher bisects case-number ranges); throttled by the shared helper (0.2 s per request).",
+    "endpoints": [
+      "https://competition-cases.ec.europa.eu/assets/env-json-config.json (runtime config: modules.odse.cs.url and public client key, read at run time)",
+      "POST {cs.url}/search?text=***&pageNumber=N&pageSize=100&apiKey={key} (multipart form, part 'query' = JSON bool query on metadataType, caseInstrument, caseNumberPart, attachmentLanguage)",
+      "https://ec.europa.eu/competition/{antitrust|mergers|state_aid|digital_markets_act|foreign_subsidies}/{attachmentLink} (PDF documents)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Undocumented but keyless: the single-page app's own search service, with a public client key that the app downloads in its runtime config (nothing is registered or hard-coded). Full run is ~740 search pages for 74,275 cases, a second pass for ~28,000 English document records and ~18,000 PDF downloads (about 1.2 GB) at a polite rate: several hours, resumable. Not documented as a public API, so the endpoint may change; the config file location is the single point to re-check."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Commission reuse policy, Decision 2011/833/EU)",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "yes",
+    "notes": "Commission legal notice: unless otherwise indicated, EU-owned content is licensed CC BY 4.0 (credit, indicate changes); third-party material inside documents (e.g. party submissions) may need separate clearance. Case records name companies and some individuals."
+  },
+  "size": {
+    "records_estimate": 92300,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 59000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Live counts from the search service: 74,275 case records (AT 762, M 10,449, SA 62,661, FS 348, DMA 55) and 917,233 document records, of which English-language: SA 20,767, M 6,983, AT 369; DOCS-type PDFs ~18,100 (SA 10,722 plus AT and M). Case JSON measured 1.1-1.65 KB per slimmed record: 74,275 x 1.5 KB = ~111 MB / 3.3 bytes per token = ~34M tokens. PDF text measured with pdftotext on 20 sampled PDFs: AT mean 42k characters (369 x 42k), M mean 2k (trustee notices and AC opinions; assumed 5k for the mix including decisions), SA mean 1.7k (award summaries; assumed 5k with decisions) = ~105M characters / 4.2 = ~25M tokens. Total ~59M. Raw size: JSON 111 MB plus PDFs ~1.05 GB. The ~900k non-English and non-PDF document records are not fetched.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Competition case search (the public web app)",
+      "url": "https://competition-cases.ec.europa.eu/",
+      "license": "CC BY 4.0 (Commission reuse policy)",
+      "used": "yes",
+      "notes": "The fetcher calls the same search service the app calls; endpoint, query shape and the attachment URL pattern were read from the app's runtime configuration and published JavaScript."
+    },
+    {
+      "name": "DG COMP case pages and decision PDFs",
+      "url": "https://ec.europa.eu/competition/",
+      "license": "CC BY 4.0 (Commission reuse policy)",
+      "used": "yes",
+      "notes": "Host of the PDF documents."
+    }
+  ],
+  "prior_art_searched": "Public GitHub search for 'competition-cases.ec.europa.eu' and DG COMP case search scrapers found nothing maintained; the web app's own network requests and runtime configuration were used.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = about N/3 cases per instrument (AT, M, SA) from the highest-numbered range, N/3 English document records, at most N PDFs. Full run: for each instrument (AT, M, SA, InstrumentDMA, InstrumentFS) bisect caseNumberPart into ranges of under 9,500 results, write cases/ and attachments/ jsonl per range, then download every English .pdf of type DOCS from ec.europa.eu/competition/<instrument folder>/. Resumable per range file and per PDF. Not fetched: non-English documents, URL-type attachments, press releases (links are in the case records). Join key: caseNumber (AT./M./SA.), which also appears in CJEU judgments on appeals."
+  },
+  "edges": [
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "reports_on",
+      "via": "case number / CELEX",
+      "note": "Court appeals review these Commission decisions."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "CELEX (Reg. 139/2004, Reg. 1/2003, Art. 107 TFEU)",
+      "note": "Decisions apply the competition regulations and Treaty articles published in EUR-Lex; Cellar also holds OJ notices of the same cases."
+    },
+    {
+      "to": "doj-antitrust-merger-filings",
+      "type": "complements",
+      "via": "company names (US/UK counterpart; fuzzy match)",
+      "note": "US merger review of the same deals."
+    },
+    {
+      "to": "uk-cma-cases",
+      "type": "complements",
+      "via": "company names (US/UK counterpart; fuzzy match)",
+      "note": "UK merger and market decisions on the same transactions."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "beneficiary / company name (state aid vs procurement awards)",
+      "note": "State aid and public procurement overlap."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company name to LEI",
+      "note": "Entity resolution of parties."
+    },
+    {
+      "to": "sec-tender-offers-and-merger-filings",
+      "type": "complements",
+      "via": "company names (US/UK counterpart; fuzzy match)",
+      "note": "US filings for cross-border deals."
+    },
+    {
+      "to": "ec-have-your-say-feedback",
+      "type": "complements",
+      "via": "DG COMP initiative / legal basis",
+      "note": "Consultations on competition rules and state aid guidelines."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "complements",
+      "via": "DG COMP initiative / legal basis",
+      "note": "Finance-topic consultations (COMP) with attachments."
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Other EU-level enforcement register; different regulator."
+    }
+  ],
+  "leads": [
+    {
+      "name": "State Aid Transparency Public Search (TAM)",
+      "url": "https://webgate.ec.europa.eu/competition/transparency/public",
+      "why": "Individual aid awards above EUR 100k by beneficiary."
+    },
+    {
+      "name": "Merger decision PDFs on ec.europa.eu/competition/mergers",
+      "url": "https://ec.europa.eu/competition/mergers/cases1/",
+      "why": "Full-text decisions per case."
+    },
+    {
+      "name": "Competition case search: non-English document versions and press releases",
+      "url": "https://competition-cases.ec.europa.eu/search",
+      "why": "~900k further document records (24 languages) are indexed; the English-only fetch skips them."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "hf-cfpb-complaint-narratives",
+  "name": "CFPB consumer complaints with narratives (1.69M, Hugging Face mirror of the CCDB, to Feb 2024)",
+  "vertical": "credit",
+  "publisher": "CFPB (data); BEE-spoke-data (Hugging Face mirror, config has-text)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints",
+  "description": "The roughly 1.69 million CFPB Consumer Complaint Database records that carry the consumer's own narrative of what happened (scrubbed of personal data), with product, issue, company, state, dates and company response. Pulled February 2024. Free-text complaints about banks, card issuers, lenders, credit bureaus and debt collectors are the largest open body of retail financial-services grievance prose.",
+  "data_types": [
+    "consumer complaint narratives",
+    "complaints"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "Complaint ID",
+    "Company",
+    "State",
+    "ZIP code (3 digits)",
+    "Product"
+  ],
+  "update_frequency": "static snapshot (Feb 2024)",
+  "coverage": {
+    "start": "2015-03",
+    "end": "2024-02"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN for parquet; datasets-server /rows API answered HTTP 429 after a few dozen calls in testing.",
+    "endpoints": [
+      "https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints/resolve/main/has-text/train-0000{0,1,2}-of-00003.parquet (about 300 MB each)",
+      "https://datasets-server.huggingface.co/rows?dataset=BEE-spoke-data/consumer-finance-complaints&config=has-text&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Three public parquet shards, no key. Needs a parquet reader (not in the standard library) to extract the narrative column. The official CFPB complaints.csv.zip export no longer carries narratives (verified: 15 columns, none text) and its search API blocks automated clients (Akamai Access Denied), so this mirror is the practical route; it stops at Feb 2024."
+  },
+  "license": {
+    "name": "CC0 1.0 (Hugging Face card; US government open data)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "yes",
+    "notes": "CFPB publishes narratives only with consumer consent after removing personal information; the mirror card is CC0. Mirror maintained by a third party, so it will not receive CFPB updates."
+  },
+  "size": {
+    "records_estimate": 1689573,
+    "bytes_estimate": 2100000000,
+    "tokens_estimate": 440000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "cfpb-consumer-complaints"
+    ],
+    "method": "Row count 1,689,573 (datasets-server total, real). A later check re-measured narrative length on 600 rows spread over offsets 0-1.3M (dates 2015-2023): mean 1,033 characters (2023 rows 1,440; 2021-22 rows 750-860; 2015-19 rows 900-1,180), replacing the earlier 1,100 guess taken from the newest rows. 1,689,573 x 1,033 B = 1.75 GB of narrative / about 4.0 bytes per token (3.93 measured on whole JSON rows, text alone slightly higher) = about 440M tokens. Narrative column only; structured columns are tabular and already in cfpb-consumer-complaints, which carries no narratives (verified), so unique_fraction stays 1.0. Narratives contain XXXX redaction tokens and repeated boilerplate in credit-report disputes, not deduplicated.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CFPB/consumer-finance-complaints (Hugging Face, CFPB org)",
+      "url": "https://huggingface.co/datasets/CFPB/consumer-finance-complaints",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Official loading-script repo; it downloads the CFPB API export, which is now access-denied, so it was not used."
+    },
+    {
+      "name": "davidheineman/consumer-finance-complaints-large",
+      "url": "https://huggingface.co/datasets/davidheineman/consumer-finance-complaints-large",
+      "license": "Apache-2.0 (card)",
+      "used": "consulted",
+      "notes": "Second mirror with a complaint_what_happened column, 1.4 GB, 11 shards; same data."
+    },
+    {
+      "name": "Hugging Face datasets-server API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "/rows paging for the sample."
+    }
+  ],
+  "prior_art_searched": "Hugging Face search for cfpb and consumer complaints, CFPB files host and search API, GitHub.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit counts rows read through /rows (100 per call; throttled by Hugging Face after a few dozen calls). Full run downloads three raw parquet shards (925 MB, resumable); extract 'Consumer complaint narrative' with pyarrow later. The sample and full paths differ because the standard library cannot read parquet. Note: full path (3 parquet shards, 925 MB, real shard sizes 300.8/314.1/310.2 MB) differs from the /rows sample path because the stdlib cannot read parquet; both hit the same dataset and config."
+  },
+  "edges": [
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "derived_from",
+      "via": "Complaint ID",
+      "note": "Mirror of the CCDB rows that carry a narrative (to Feb 2024); the official export in the directory has the structured fields for all 19.8M complaints but no narrative text."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "influences",
+      "via": "Company",
+      "note": "Complaint volume and themes by company precede enforcement."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "state, product",
+      "note": "Mortgage complaints versus lending records."
+    },
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "note": "UK ombudsman decisions versus US consumer complaint narratives."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "company name to CIK/ticker",
+      "note": "Match listed banks and lenders to their complaint volume."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Match complaint companies to FDIC-insured banks."
+    },
+    {
+      "to": "finra-arbitration-awards-online",
+      "type": "complements",
+      "note": "Securities customer disputes versus banking and credit complaints."
+    },
+    {
+      "to": "uk-fca-firm-level-complaints",
+      "type": "complements",
+      "via": "firm / product",
+      "note": "UK regulator complaint counts versus US complaint prose."
+    },
+    {
+      "to": "hf-banking-app-reviews-uk",
+      "type": "complements",
+      "note": "Long complaint narratives versus short app reviews."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFPB complaint database API with narratives (official)",
+      "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+      "why": "Official source of newer narratives; search API blocks bots and the CSV export dropped narratives, so a human-assisted export may be needed for post-Feb-2024 data."
+    }
+  ]
+}

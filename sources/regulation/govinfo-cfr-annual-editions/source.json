@@ -1,0 +1,178 @@
+{
+  "id": "govinfo-cfr-annual-editions",
+  "name": "Code of Federal Regulations: annual editions 1996-present (govinfo bulk XML)",
+  "vertical": "regulation",
+  "publisher": "Office of the Federal Register / US GPO (GovInfo)",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/bulkdata/CFR",
+  "description": "The official annual edition of the CFR, re-issued every year as one XML volume set per title. One record is a title in one edition year, so the full set is 30 snapshots of the whole US rulebook that let you see what a rule said at any year-end since 1996. Title 12 (banks), 17 (securities), 26 (tax) and 31 (Treasury/AML) are the finance core.",
+  "data_types": [
+    "legal text",
+    "regulations",
+    "annual snapshots"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "CFR citation (title/part/section)",
+    "edition year",
+    "Federal Register citation",
+    "US Code authority citation"
+  ],
+  "update_frequency": "annual (titles issued in quarterly batches during the year)",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; no documented limit. The fetcher throttles to one request per host every 0.2 s.",
+    "endpoints": [
+      "https://www.govinfo.gov/bulkdata/CFR/{year}/title-{n}/CFR-{year}-title-{n}.zip",
+      "https://www.govinfo.gov/bulkdata/CFR/{year}/CFR-{year}.zip",
+      "https://www.govinfo.gov/bulkdata/json/CFR/{year}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zip files, listed by an open JSON directory API. About 1,500 title zips, 4.6 GB compressed in total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "GPO bulk data is free of restrictions; some embedded material from third parties may be copyrighted."
+  },
+  "size": {
+    "records_estimate": 1500,
+    "bytes_estimate": 25170000000,
+    "tokens_estimate": 820000000,
+    "kind": "text",
+    "method": "Whole corpus: 25.2 GB of XML for 1996-2026 (zip directories; 2024 edition 1.19 GB). Tag-stripped body text of five 2024 volumes (Titles 7, 17, 26, 31, 40) measured 6.86 bytes per token (cf estimate_text), so about 3.7B tokens of whole-CFR text; the earlier 4.95B counted XML tags. The CFR covers all 50 titles (EPA Title 40 alone is 19% of bytes), so tokens_estimate is the financial share: Titles 12, 13, 16, 17, 19, 26, 27 and 31 are 261 MB of the 1,194 MB 2024 edition = 21.9% (zip directory sizes), giving about 0.82B. Consecutive annual editions are 85-90% identical and the newest duplicates the current eCFR, so unique_fraction 0.10: one edition plus about 10% yearly change over 29 editions, minus the part held by ecfr, is about 3 of 30 editions.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "ecfr"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo Bulk Data Repository (official)",
+      "url": "https://www.govinfo.gov/bulkdata/CFR",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory layout and the JSON listing API (Accept: application/json on /bulkdata/json/...) taken from GPO's guide."
+    },
+    {
+      "name": "usgpo/bulk-data",
+      "url": "https://github.com/usgpo/bulk-data",
+      "license": "no licence asserted (US Government work, public domain)",
+      "used": "consulted",
+      "notes": "GPO's own documentation of the bulk data collections and CFR XML schema."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Citation extraction for CFR/USC references; the earlier unitedstates/cfr reference does not exist."
+    },
+    {
+      "name": "unitedstates/citation",
+      "url": "https://github.com/unitedstates/citation",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Citation extraction for CFR/USC references; the earlier unitedstates/cfr reference does not exist."
+    }
+  ],
+  "prior_art_searched": "GitHub unitedstates org listing and repo searches 'govinfo' and 'ecfr' (2026-12); GPO bulk-data docs. GPO's own repository documents the layout; no maintained downloader found.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts (year, title) zips taken from the newest complete edition, financial titles first. Full run is about 1,500 zips (50 titles x 31 years), 4.6 GB compressed / 25 GB uncompressed, resumable by skipping existing files. Title 1-50; 404s (reserved title 35, not-yet-published titles in the current year) are skipped."
+  },
+  "edges": [
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "The eCFR is the continuously updated current version of the same code; these are the official dated snapshots."
+    },
+    {
+      "to": "federal-register",
+      "type": "derived_from",
+      "note": "Each annual edition consolidates the final rules published in the Federal Register during the year.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "Authority lines in every CFR part cite the statute behind it.",
+      "via": "US Code citation"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "joins_on",
+      "note": "Rules link back to their rulemaking dockets and public comments.",
+      "via": "Docket ID"
+    },
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "note": "Regulatory plans reference the CFR parts that will be amended.",
+      "via": "RIN / CFR citation"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "note": "UK equivalent: statutory instruments hold the delegated financial rules."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "implements",
+      "note": "Each CFR part cites the Statutes at Large and US Code provisions that authorise it.",
+      "via": "statutory authority citation"
+    },
+    {
+      "to": "reginfo-eo12866-reviews",
+      "type": "joins_on",
+      "note": "Significant rules in each edition went through OIRA review keyed by RIN.",
+      "via": "RIN"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "joins_on",
+      "note": "Information collections in the inventory cite the CFR sections that require them.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "note": "CRS reports explain how the regulations in each edition came about."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFR annual editions 1938-1995",
+      "url": "https://www.govinfo.gov/app/collection/cfr",
+      "why": "Older volumes exist only as scanned PDF and text; would extend the series back 58 years."
+    },
+    {
+      "name": "CFR-2026 partial and CFR-1996 partial",
+      "url": "https://www.govinfo.gov/bulkdata/CFR/1996",
+      "why": "The edge years are partial because titles are issued in quarterly batches; count them as part-years."
+    },
+    {
+      "name": "Federal Register Index and LSA (List of Sections Affected)",
+      "url": "https://www.govinfo.gov/app/collection/lsa",
+      "why": "Maps each CFR section to the rules that amended it, for building change histories."
+    }
+  ]
+}

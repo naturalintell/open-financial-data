@@ -1,0 +1,142 @@
+{
+  "id": "mexico-inegi-enigh",
+  "name": "INEGI ENIGH: Mexico household income and expenditure survey microdata (2016-2024)",
+  "vertical": "households-labor",
+  "publisher": "Instituto Nacional de Estadistica y Geografia (INEGI)",
+  "jurisdiction": "MX",
+  "homepage": "https://www.inegi.org.mx/programas/enigh/nc/2024/",
+  "description": "Biennial household survey of about 90,000 Mexican households: income by source (wages, business, rents, transfers, remittances), itemised monthly expenditure on food, housing, health, education, transport and cards, household members, jobs, dwelling features and agricultural activity, with expansion factors. One row is a household, person, job, income line or expenditure line depending on the table. It is Mexico's equivalent of the Consumer Expenditure Survey and the base for CPI weights and poverty measurement (CONEVAL).",
+  "data_types": [
+    "household income by source",
+    "household expenditure",
+    "remittances",
+    "labour income",
+    "dwelling characteristics"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "folioviv (dwelling id)",
+    "foliohog (household id)",
+    "state/locality size",
+    "clave (item code)",
+    "survey edition"
+  ],
+  "update_frequency": "biennial (even years, released mid-following year)",
+  "coverage": {
+    "start": "2016",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www.inegi.org.mx (HEAD requests return an HTML page, GET works)",
+    "endpoints": [
+      "https://www.inegi.org.mx/contenidos/programas/enigh/nc/{year}/microdatos/enigh{year}_ns_{table}_csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Twelve small csv zips per edition, no key, Range requests work. A non-existent URL returns HTTP 200 with an HTML page, so the fetcher checks the zip magic bytes. Editions before 2016 use other file names."
+  },
+  "license": {
+    "name": "INEGI Terminos de Libre Uso de la Informacion",
+    "url": "https://www.inegi.org.mx/inegi/terminos.html",
+    "redistribution": "conditional",
+    "notes": "Terms allow copying, distribution, adaptation and commercial reuse with attribution (\"Fuente: INEGI\"), a notice when data are transformed, and no implication of INEGI endorsement."
+  },
+  "size": {
+    "records_estimate": 38000000,
+    "bytes_estimate": 3740000000,
+    "tokens_estimate": 1730000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "open_remote_zip member sizes for 60 csv zips (2016-2024, 12 tables each): 616 + 648 + 736 + 877 + 862 MB = 3.74 GB. ./ofd test measured the bytes per token on a 500-row head of concentradohogar (wide numeric rows) at 2.16, so 3.74 GB / 2.16 = 1.73 B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "INEGI ENIGH microdata pages (official)",
+      "url": "https://www.inegi.org.mx/programas/enigh/nc/2024/#microdatos",
+      "license": "open",
+      "used": "yes",
+      "notes": "Table and file naming."
+    },
+    {
+      "name": "ENIGH Python/R loaders (e.g. github.com/topics/enigh)",
+      "url": "https://github.com/topics/enigh",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Variable dictionaries; not needed for raw download."
+    }
+  ],
+  "prior_art_searched": "INEGI site, GitHub (enigh). Official csv zips need no wrapper.",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit = rows of concentradohogar.csv from the newest edition, read from the remote zip by Range. Full run: all 12 tables for 2024, 2022, 2020, 2018, 2016 (about 60 zips, 0.55 GB compressed, 3.7 GB csv); non-existent tables are skipped by a PK magic check."
+  },
+  "edges": [
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "complements",
+      "via": "state, household",
+      "note": "ENOE gives labour-force status; ENIGH gives income and spending of the same households population."
+    },
+    {
+      "to": "brazil-ibge-pof",
+      "type": "complements",
+      "via": "household",
+      "note": "Brazilian household budget survey."
+    },
+    {
+      "to": "bls-consumer-expenditure-pumd",
+      "type": "complements",
+      "via": "household expenditure",
+      "note": "US counterpart."
+    },
+    {
+      "to": "mexico-imss-open-data",
+      "type": "complements",
+      "via": "state, sector",
+      "note": "Formal wages from administrative records versus survey income."
+    },
+    {
+      "to": "world-bank-pip",
+      "type": "complements",
+      "via": "country, income",
+      "note": "PIP uses ENIGH to compute Mexican poverty and inequality."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "income distribution",
+      "note": "Mexican income distribution."
+    },
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "household finances",
+      "note": "US wealth-and-income survey."
+    }
+  ],
+  "leads": [
+    {
+      "name": "INEGI ENIF National Financial Inclusion Survey",
+      "url": "https://www.inegi.org.mx/programas/enif/2021/",
+      "why": "Financial inclusion microdata with CNBV."
+    },
+    {
+      "name": "CONEVAL poverty measurement datasets",
+      "url": "https://www.coneval.org.mx/Medicion/MP/Paginas/Programas_BD_2022.aspx",
+      "why": "Poverty indicators built from ENIGH."
+    }
+  ]
+}

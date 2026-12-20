@@ -1,0 +1,123 @@
+{
+  "id": "opendatasoft-public-catalogue-finance",
+  "name": "Opendatasoft public data network: finance, budget and economy datasets (data.opendatasoft.com)",
+  "vertical": "public-finance",
+  "publisher": "Opendatasoft and federated portals",
+  "jurisdiction": "Global",
+  "homepage": "https://data.opendatasoft.com/",
+  "description": "One record per dataset in the Opendatasoft federated catalogue (hundreds of portals, strongly French and Belgian: Banque de France, ACPR, Caisse des Depots, regions, cities, SNCF, La Poste) matching a finance term in English or French: title, description, themes, keywords, licence, row count, fields. Includes ACPR insurance and bank statistics and French local-authority budgets.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Opendatasoft dataset_id@portal",
+    "dataset_uid",
+    "portal domain"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; limit<=100 and offset+limit<=10,000",
+    "endpoints": [
+      "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets?where=search(\"<term>\")&limit=100&offset=<n>"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Explore v2.1 API."
+  },
+  "license": {
+    "name": "Per-dataset licences (Licence Ouverte, ODbL, CC and others)",
+    "url": "https://help.opendatasoft.com/apis/ods-explore-v2/",
+    "redistribution": "conditional",
+    "notes": "License text is per dataset."
+  },
+  "size": {
+    "records_estimate": 46944,
+    "bytes_estimate": 103011730,
+    "tokens_estimate": 28299925,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.19,
+    "overlaps_with": [
+      "banque-de-france-webstat",
+      "france-datagouv-catalogue-finance"
+    ],
+    "method": "Measured by running the full fetch once: 46,944 unique datasets from the 41 terms (the earlier 90k was an assumption), 103,011,730 bytes of JSONL in 25 min; tokens = bytes / 3.64 bytes per token from ./ofd test = 28.3M. 36,837 records (78 percent) are Banque de France Webstat series definitions (dataset ids ending @banquedefrance), which banque-de-france-webstat already holds in its 43,602-series catalogue export, and 2.5 percent match data.gouv.fr titles already in france-datagouv-catalogue-finance, so unique_fraction is 0.19 (about 5.4M unique tokens). About 24 percent of all titles contain a finance keyword by regex.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Opendatasoft Explore API v2.1 docs",
+      "url": "https://help.opendatasoft.com/apis/ods-explore-v2/",
+      "license": "public",
+      "used": "yes",
+      "notes": "catalog/datasets with where=search()."
+    }
+  ],
+  "prior_art_searched": "GitHub (ODS Python client) and Opendatasoft's API docs.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: 100 per page, offset paging up to the 10,000 window for each of 41 terms, de-duplicated by dataset uid. Measured: about 25 min, ~103 MB of JSONL, 46,944 datasets. 'banque' alone reports 43.7k hits, almost all Banque de France Webstat series; to avoid that duplicate, exclude dataset ids ending @banquedefrance or filter on the publisher domain."
+  },
+  "edges": [
+    {
+      "to": "france-datagouv-catalogue-finance",
+      "type": "complements",
+      "via": "dataset title/publisher",
+      "note": "Same French public data, other catalogue."
+    },
+    {
+      "to": "france-boamp-procurement",
+      "type": "reports_on",
+      "via": "dataset id suffix @boamp-datadila",
+      "note": "BOAMP notices are published on the network as boamp-datadila datasets (26 hits for boamp)."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "reports_on",
+      "via": "dataset id suffix @bodacc-datadila",
+      "note": "BODACC announcements are published on the network as bodacc-datadila datasets (9 hits for bodacc)."
+    },
+    {
+      "to": "data-europa-eu-catalogue-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "EU-level harvest."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "country code",
+      "note": "Euro-area statistics."
+    },
+    {
+      "to": "banque-de-france-webstat",
+      "type": "reports_on",
+      "via": "dataset id suffix @banquedefrance",
+      "note": "About 36,800 of the records are Banque de France Webstat series definitions that this source also catalogues; counted once there."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Banque de France opendatasoft portal (ACPR statistics)",
+      "url": "https://data.banquefrance.fr/",
+      "why": "Primary insurance and bank prudential statistics for France seen in the sample; build as its own source."
+    }
+  ]
+}

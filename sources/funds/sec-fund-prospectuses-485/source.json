@@ -1,0 +1,169 @@
+{
+  "id": "sec-fund-prospectuses-485",
+  "name": "SEC Fund Prospectuses and SAIs (Forms 485BPOS, 485APOS, 485BXT)",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/edgar/search/",
+  "description": "Post-effective amendments to Form N-1A registration statements, which carry the complete current prospectus and Statement of Additional Information of each US mutual fund and ETF family: objectives, strategies, risks, fees, portfolio manager details, share-class terms, policies on valuation, proxy voting, trading and taxes. Long-form legal and investment text, 1996 to now.",
+  "data_types": [
+    "prospectuses",
+    "statements of additional information",
+    "text"
+  ],
+  "formats": [
+    "txt (complete submission text: HTML/XML/PDF documents inside)",
+    "tsv index"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID",
+    "class ID",
+    "ticker",
+    "accession number"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Per-filing crawl of ~295,000 submissions from the EDGAR form index (about 14 hours of requests at 6/s); each is multi-MB HTML to be parsed later."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 295376,
+    "bytes_estimate": 420000000000,
+    "tokens_estimate": 15600000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Filing counts measured from SEC's filings_type_year CSV (re-check): 485BPOS 212,162 + 485APOS 46,989 + 485BXT 36,225 = 295,376 (the earlier 135,000 was an assumption). Tokens: assumed ~60,000 visible-text tokens for each of the 259k BPOS/APOS filings (multi-fund prospectus plus SAI; pre-2005 and single-fund filings are smaller) and ~1,000 for each BXT extension notice = ~15.6B. Raw bytes assume ~1.4 MB per filing (HTML plus wrappers). Tokens per filing not measured. sec-edgar-filings already discounts these forms (unique_fraction 0.6), so this source keeps 1.0. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-fund-prospectuses-485. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "secedgar",
+      "url": "https://github.com/sec-edgar/sec-edgar",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Bulk and per-filing EDGAR downloader that works from the quarterly full-index files, same approach as the EDGAR-index fetchers here."
+    },
+    {
+      "name": "sec-edgar-downloader",
+      "url": "https://pypi.org/project/sec-edgar-downloader/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Per-company filing downloader; confirmed the Archives/edgar/data/<CIK>/<accession>.txt pattern."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, SEC developer docs (EDGAR full-index)",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "Full run reads ~120 quarterly indexes, then downloads ~295,000 submissions (hundreds of GB raw; consider filtering to 485BPOS only or storing compressed), resumable per file. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "complements",
+      "note": "XBRL risk/return extract of the same prospectuses."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "part_of",
+      "note": "Fund registration statements are a subset of all registration statements."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of"
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "CIK / series ID / class ID"
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "series ID"
+    },
+    {
+      "to": "sec-ncen-data-sets",
+      "type": "joins_on",
+      "via": "series ID"
+    },
+    {
+      "to": "sec-fund-shareholder-reports-ncsr",
+      "type": "complements",
+      "note": "Annual report text of the same funds."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Form N-1A (17 CFR 274.11A) and Rule 485 define the content."
+    },
+    {
+      "to": "sec-investment-company-act-applications",
+      "type": "complements",
+      "note": "Exemptive relief that ETFs cite in their SAIs."
+    },
+    {
+      "to": "sec-edgar-reporting-taxonomies",
+      "type": "complements",
+      "note": "Fund taxonomies (risk/return) used for the XBRL in these filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Forms 497, 497K and 497J (prospectus supplements and summary prospectuses)",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Tens of thousands more fund prospectus documents per year; same fetcher with different FORMS."
+    },
+    {
+      "name": "Form N-1A, N-2, N-14 and S-6 registration statements (new funds, closed-end funds, UITs)",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Initial registrations and closed-end/UIT disclosure; same fetcher."
+    },
+    {
+      "name": "Form 24F-2NT annual sales and redemption notices",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Per-fund annual share sales; small structured filings."
+    }
+  ]
+}

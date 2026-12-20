@@ -1,0 +1,143 @@
+{
+  "id": "ecb-pension-fund-statistics",
+  "name": "ECB euro-area pension fund statistics (PFB, PFBM, PFBR)",
+  "vertical": "pensions",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/PFB",
+  "description": "Quarterly euro-area and national pension fund statistics from the ECB Statistical Data Warehouse: balance-sheet assets and liabilities by instrument (deposits, bonds, equity, investment fund shares, insurance technical reserves), counterpart sector and currency, plus numbers of members and beneficiaries and the regulation-based breakdown. Complements the EIOPA IORP statistics with a harmonised ECB-compiled time series back to 1999 for the largest pension systems (NL, DE, FR, IE, IT, ES and others).",
+  "data_types": [
+    "time series",
+    "balance sheet",
+    "pension fund assets and liabilities"
+  ],
+  "formats": [
+    "csv",
+    "sdmx"
+  ],
+  "identifiers": [
+    "ECB series KEY",
+    "REF_AREA (ISO country)",
+    "ICPF_ITEM",
+    "reporting sector S129"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/PFB?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/PFBM?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/PFBR?format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API returning whole-dataflow CSV in one request each; three requests in total."
+  },
+  "license": {
+    "name": "ECB statistics reuse policy (free reuse with attribution)",
+    "url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reuse allowed provided the ECB is acknowledged as source; no alteration of meaning."
+  },
+  "size": {
+    "records_estimate": 33000,
+    "bytes_estimate": 12050000,
+    "tokens_estimate": 4300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "Full CSV flows measured with curl: PFB 2,311,656 bytes, PFBM 87,175, PFBR 9,649,239 = 12.05 MB. ./ofd test measured 2.78 bytes/token on 150 kB sample, so about 4.3M tokens. The ECB Data Portal source already catalogues the whole portal, so only part of this is unique. Re-check: PFB, PFBM and PFBR are all among the 104 dataflows that ecb-data-portal's fetcher downloads in full (verified in the ECB dataflow list), so the content is wholly duplicated there; unique_fraction set to 0.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal SDMX API docs",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB reuse policy",
+      "used": "yes",
+      "notes": "Endpoint pattern and csvdata format."
+    },
+    {
+      "name": "sdmx1 / pandaSDMX",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Generic SDMX client; not needed for plain CSV."
+    }
+  ],
+  "prior_art_searched": "ECB data portal API docs, GitHub (ecb sdmx pension funds); official CSV API is simpler than any client.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = rows per flow (download cut at limit x 2500 bytes). Full run is three requests, 12 MB, under a minute."
+  },
+  "edges": [
+    {
+      "to": "eiopa-occupational-pensions-statistics",
+      "type": "complements",
+      "via": "country, pension fund balance sheet items",
+      "note": "ECB-compiled euro-area pension fund balance sheets versus EIOPA IORP supervisory data."
+    },
+    {
+      "to": "oecd-pension-statistics",
+      "type": "complements",
+      "via": "country, asset class",
+      "note": "Same sector from OECD Global Pension Statistics, wider country set."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "note": "Dataflows PFB, PFBM, PFBR of the ECB Data Portal."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "pension fund sector balance sheet",
+      "note": "US counterpart (Z.1 pension entitlements and fund assets)."
+    },
+    {
+      "to": "eiopa-risk-free-rates",
+      "type": "complements",
+      "note": "Discount-rate curve used to value IORP liabilities.",
+      "via": "discount curve for valuing pension liabilities"
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "complements",
+      "note": "Euro-area yield curve that drives pension fund liability valuation.",
+      "via": "euro-area yield curve, valuation date"
+    },
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Insurance and pension funds are the two long-term institutional investor sectors."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB insurance corporation statistics (ICB, ICO)",
+      "url": "https://data.ecb.europa.eu/data/datasets/ICB",
+      "why": "Insurance corporation balance sheets on the same API."
+    },
+    {
+      "name": "DNB pension fund statistics (Netherlands)",
+      "url": "https://www.dnb.nl/en/statistics/data-search/",
+      "why": "Largest European DB system, fund-level data."
+    }
+  ]
+}

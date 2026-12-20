@@ -1,0 +1,180 @@
+{
+  "id": "courtlistener-recap-archive",
+  "name": "RECAP Archive: PACER dockets and filings (CourtListener S3)",
+  "vertical": "enforcement-legal",
+  "publisher": "Free Law Project (RECAP crowd-sourced PACER archive)",
+  "jurisdiction": "US",
+  "homepage": "https://free.law/recap/",
+  "description": "Millions of federal court filings (complaints, motions, orders, proofs of claim, schedules) as PDFs plus one docket-sheet XML per case, keyed by court and PACER case id, stored in a publicly listable S3 bucket. Bankruptcy and district courts dominate, so it holds the pleadings behind securities class actions, fraud prosecutions and corporate bankruptcies, with party names and tax IDs in the docket XML.",
+  "data_types": [
+    "court filings",
+    "dockets",
+    "legal documents"
+  ],
+  "formats": [
+    "pdf",
+    "xml"
+  ],
+  "identifiers": [
+    "court code",
+    "PACER case id",
+    "docket number",
+    "document number and attachment",
+    "party names, EIN/Tax ID (bankruptcy dockets)"
+  ],
+  "update_frequency": "continuous (crowd-sourced uploads)",
+  "coverage": {
+    "start": "1980s (sparse), dense from 2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Anonymous S3 listing and GET, 1,000 keys per list call; no documented limit. Be polite: sample used <6 list calls per second.",
+    "endpoints": [
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?prefix=recap/gov.uscourts.{court}.",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/recap/gov.uscourts.{court}.{pacer_case_id}.docket.xml",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/recap/gov.uscourts.{court}.{pacer_case_id}.{doc}.{att}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "AUDIT: re-rated from 2. The only route is the public S3 bucket, one object per PDF with no bulk archive (CourtListener's bulk-data folder has no RECAP documents table): about 5.65M case folders in 235 court prefixes and an estimated ~19M PDF objects (~5 TB), so the full collection needs tens of millions of list and GET requests plus pdftotext on every PDF (a fifth of district PDFs are scans without a text layer)."
+  },
+  "license": {
+    "name": "No licence stated for the archive; US court filings (judicial orders are federal government works, party filings may carry author copyright)",
+    "url": "https://free.law/recap/",
+    "redistribution": "conditional",
+    "notes": "free.law/recap states no licence for the S3 archive itself (the site footer's CC BY-ND covers free.law web content only). Court orders are public domain; attorney-authored filings may be copyrighted, and filings can contain unredacted personal data. Ask Free Law Project before republishing at scale."
+  },
+  "size": {
+    "records_estimate": 5650000,
+    "bytes_estimate": 4900000000000,
+    "tokens_estimate": 24000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "courtlistener"
+    ],
+    "method": "AUDIT RE-DERIVATION (financial share only). Case census: listing all 235 court prefixes with delimiter paging gave 5,652,769 case folders (941,639 in 97 bankruptcy courts, 4,139,673 in district and other trial courts, 571,457 in appellate and state-appellate prefixes). Per class, 70 random cases each (every 50th case id of each court, courts weighted by case count) were listed and up to three PDFs per case under 6 MB run through pdftotext: bankruptcy 2.0 PDFs per case and 48.0K characters per PDF (449 KB mean); district 4.1 PDFs per case and 8.8K characters per PDF (167 KB; 5% have no text layer, so ~21 bytes per character); appellate 0.46 PDFs per case and 20.2K characters. Whole bucket: ~90B + 151B + 5B characters = ~246B characters, ~59B tokens at 4.2 chars/token (earlier lower bound 19.6B counted only 49 of 235 courts). Finance share: every bankruptcy-court document counts (vocabulary check 99.5%), district documents by vocabulary density (bankruptcy, securities, tax, bank/loan terms >= 8 per 10k chars) 6.7% of characters, appellate 28%: ~102B characters => tokens_estimate ~24B. Heavy-tailed, samples of 70 cases and 109 bankruptcy PDFs: low confidence, +/-50%. unique_fraction 0.9: opinions among these PDFs are also in courtlistener.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Free Law Project RECAP docs",
+      "url": "https://free.law/recap/",
+      "license": "CC0 / AGPL code",
+      "used": "yes",
+      "notes": "Describes the archive and its S3 storage; fetcher lists the public bucket."
+    },
+    {
+      "name": "freelawproject/recap",
+      "url": "https://github.com/freelawproject/recap",
+      "license": "BSD-2-Clause",
+      "used": "consulted",
+      "notes": "RECAP extension and upload API (not needed for read access)."
+    },
+    {
+      "name": "CourtListener RECAP REST API v4",
+      "url": "https://www.courtlistener.com/help/api/rest/recap/",
+      "license": "public",
+      "used": "no",
+      "notes": "Needs a free API token; S3 path is keyless."
+    }
+  ],
+  "prior_art_searched": "Free Law Project docs and GitHub, S3 bucket listing",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts objects (about 1/3 docket XML and 2/3 PDFs under 3 MB, from the nysb prefix). Full run lists all 236 'gov.uscourts.<court>.' prefixes and downloads every .pdf/.xml (resumable). Set COURTS or DOCKETS_ONLY at the top of fetch.py to restrict: docket XML alone is a few hundred GB at most and carries parties, tax IDs and every docket entry text. Listing all prefixes alone takes hours (tens of thousands of list calls). AUDIT: size census of the whole bucket (see size.method): 5.65M case folders, ~19M PDFs; budget weeks, restrict COURTS to the bankruptcy prefixes (names ending in b, 0.94M cases, ~90B characters of text) for the finance-relevant part."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "court / PACER case id",
+      "note": "Same cases: CourtListener holds opinions and docket metadata, RECAP holds the filings."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "joins_on",
+      "via": "court / docket number",
+      "note": "Case outcomes and nature of suit for the same dockets."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "docket number",
+      "note": "SEC complaints and final judgments are filed here."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "docket number",
+      "note": "Indictments, pleas and sentencing filings."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Bankruptcy dockets list debtor Tax ID/EIN."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Chapter 11 debtors that are SEC registrants."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "via": "docket number",
+      "note": "CFTC complaints."
+    },
+    {
+      "to": "pacer-bankruptcy-dockets",
+      "type": "complements",
+      "via": "court / case number",
+      "note": "RECAP holds the free subset of PACER bankruptcy dockets."
+    },
+    {
+      "to": "us-bankruptcy-claims-registers",
+      "type": "complements",
+      "via": "debtor / case number",
+      "note": "Claims-agent registers for the large Chapter 11 cases that also appear as RECAP dockets."
+    },
+    {
+      "to": "us-courts-bankruptcy-statistics",
+      "type": "reports_on",
+      "via": "district",
+      "note": "Filing statistics for the same bankruptcy courts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CourtListener RECAP search/document API (plain_text with OCR)",
+      "url": "https://www.courtlistener.com/help/api/rest/recap/",
+      "why": "Free token; returns OCR text so image PDFs become usable text."
+    },
+    {
+      "name": "PACER Case Locator",
+      "url": "https://pcl.uscourts.gov/",
+      "why": "Authoritative case index (paid per page, no scraping)."
+    },
+    {
+      "name": "Kroll / Stretto / Epiq claims-agent bankruptcy sites",
+      "url": "https://restructuring.ra.kroll.com/",
+      "why": "Large-case chapter 11 documents (per-case public portals)."
+    },
+    {
+      "name": "US Courts bankruptcy filings statistics",
+      "url": "https://www.uscourts.gov/statistics-reports/caseload-statistics-data-tables",
+      "why": "Aggregate filings series for macro joins."
+    }
+  ]
+}

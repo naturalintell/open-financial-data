@@ -1,0 +1,125 @@
+{
+  "id": "globalx-etf-holdings",
+  "name": "Global X ETFs daily holdings downloads",
+  "vertical": "funds",
+  "publisher": "Global X Management Company (Mirae Asset)",
+  "jurisdiction": "US",
+  "homepage": "https://www.globalxetfs.com/funds/",
+  "description": "Daily full-holdings CSVs for about 56 Global X US ETFs (covered-call income funds QYLD, XYLD, RYLD; thematic funds BOTZ, AIQ, CLOU, LIT, URA, COPX; country and dividend funds), one file per fund per business day with % of net assets, ticker, name, SEDOL, price, shares and market value, including option and cash lines. Files are served from the publisher's asset host with roughly a year of daily history.",
+  "data_types": [
+    "holdings"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker",
+    "SEDOL"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2024",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host. The www.globalxetfs.com pages answer HTTP 429 (Vercel checkpoint) but the static asset host does not.",
+    "endpoints": [
+      "https://assets.globalxetfs.com/funds/holdings/<ticker>_full-holdings_<YYYYMMDD>.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static CSVs on assets.globalxetfs.com, one per fund per business day, with history back to about late 2024. The website itself is behind a Vercel JavaScript checkpoint that the fetcher does not touch or bypass; only the published file URLs are requested. The ticker list is hard-coded (fund list page blocked), so new funds need adding. Full history is about 25,000 small requests."
+  },
+  "license": {
+    "name": "Global X website terms of use",
+    "url": "https://www.globalxetfs.com/terms-of-use/",
+    "redistribution": "unknown",
+    "notes": "Terms not cleared (the site is behind a bot checkpoint and could not be read). Holdings files are published for public transparency on the asset host linked from fund pages. Confirm before republishing."
+  },
+  "size": {
+    "records_estimate": 5500,
+    "bytes_estimate": 404000,
+    "tokens_estimate": 159000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Measured: one latest-day snapshot of all 56 funds = 5,482 data rows, 404 KB ; 404 KB / 2.54 bytes per token measured by ./ofd test on the 5-fund sample = about 159k tokens. ONE daily snapshot; history adds the same amount per business day (mostly repeated positions). unique_fraction 0.3 because lagged N-PORT and 13F carry the same positions.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "assets.globalxetfs.com holdings URL pattern",
+      "url": "https://www.globalxetfs.com/funds/qyld/",
+      "license": "Global X terms",
+      "used": "yes",
+      "notes": "The fund page's Download Full Holdings link resolves to this static CSV path (the older ?download_full_holdings=true query on the page itself now hits the Vercel checkpoint). Verified by live requests for 56 funds and 2024-2026 dates."
+    }
+  ],
+  "prior_art_searched": "GitHub code search, PyPI.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of funds (56 known tickers). Default full run: latest business day for all 56 funds, 56 requests, about 0.4 MB, under a minute. History: set OFD_GLOBALX_FROM=YYYY-MM-DD in .env (files exist from roughly late 2024) to fetch every business day from then, about 56 funds x 250 days a year, 8 KB each: roughly 25,000 requests and 200 MB for 2025-2026; resumable (existing files skipped), run in date shards if needed. The fund list page is behind a Vercel JavaScript checkpoint, so the ticker list is hard-coded and was verified by live requests; funds Global X launches later need adding."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "ticker / series",
+      "note": "Lagged public N-PORT holdings of Global X funds."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Fund to series and class ids."
+    },
+    {
+      "to": "ark-invest-etf-holdings",
+      "type": "complements",
+      "via": "ticker / name",
+      "note": "Thematic ETF peers."
+    },
+    {
+      "to": "direxion-etf-holdings",
+      "type": "complements",
+      "via": "ticker / name",
+      "note": "Peer issuer holdings."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ticker / SEDOL",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "proshares-etf-holdings-nav",
+      "type": "complements",
+      "via": "ticker / CUSIP",
+      "note": "Peer issuer daily holdings and NAV."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "ticker / name",
+      "note": "Peer issuer holdings; Global X rows carry SEDOL instead of CUSIP."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Global X fund list and premium/discount data",
+      "url": "https://www.globalxetfs.com/funds/",
+      "why": "Behind the checkpoint; would give the complete ticker list and NAV history."
+    }
+  ]
+}

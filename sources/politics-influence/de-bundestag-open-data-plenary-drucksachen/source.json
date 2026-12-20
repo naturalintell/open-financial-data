@@ -1,0 +1,179 @@
+{
+  "id": "de-bundestag-open-data-plenary-drucksachen",
+  "name": "German Bundestag open data: plenary protocols (WP 1-21), Drucksachen (printed papers, WP 1-19) and member master data",
+  "vertical": "politics-influence",
+  "publisher": "Deutscher Bundestag",
+  "jurisdiction": "DE",
+  "homepage": "https://www.bundestag.de/services/opendata",
+  "description": "Full text in XML of every plenary protocol of the Bundestag since 1949 (1st to 21st electoral term) and of the printed papers (Drucksachen: government and member bills, motions, committee reports and answers to interpellations) for terms 1 to 19, plus the master data of all members since 1949. It carries the verbatim debate and the legislative documents behind German financial and banking law.",
+  "data_types": [
+    "plenary protocols",
+    "legislative documents (bills, motions, reports)",
+    "member master data"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "Wahlperiode and document number (19/2)",
+    "Drucksache number",
+    "member id (Stammdaten)",
+    "DIP vorgang id"
+  ],
+  "update_frequency": "after each sitting for the current term; zips per finished term",
+  "coverage": {
+    "start": "1949",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; static blobs.",
+    "endpoints": [
+      "https://www.bundestag.de/resource/blob/870686/pp19.zip",
+      "https://www.bundestag.de/resource/blob/870680/drs19.zip",
+      "https://www.bundestag.de/ajax/filterlist/de/services/opendata/866354-866354",
+      "https://www.bundestag.de/ajax/filterlist/de/services/opendata/1058442-1058442",
+      "https://www.bundestag.de/resource/blob/472878/MdB-Stammdaten.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zips discovered by scraping the site's ajax file lists (links carry blob ids that change when the Bundestag republishes a file, so the fetcher re-reads the lists each run). Drucksachen for terms 20 and 21 are not in bulk; they are served per id by the DIP API route (bundestag.de/dip-api/api/v1/drucksache-text/{id}) and left as a lead."
+  },
+  "license": {
+    "name": "Bundestag open data terms (free reuse with source attribution)",
+    "url": "https://www.bundestag.de/services/opendata",
+    "redistribution": "conditional",
+    "notes": "The open data page offers the files for free use; the Bundestag asks for source attribution. Official works under German copyright law section 5 are free of copyright; check the page terms before bulk redistribution."
+  },
+  "size": {
+    "records_estimate": 140000,
+    "bytes_estimate": 8800000000,
+    "tokens_estimate": 410000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Remote zip directories for all 19 plenary and 19 Drucksachen zips (WP1-19): plenary XML 2.04 GB (about 4,300 sittings), Drucksachen XML 6.52 GB (about 164,000 files); WP20-21 add about 0.26 GB: 8.8 GB. Measured on 42 plenary and 210 Drucksachen XMLs from 7 terms each: visible text is 0.97-0.99 of plenary bytes and 0.94-0.98 of Drucksachen bytes, 7.0 bytes per word (German compounds), taken as 3.7 bytes per token -> about 8.4 GB of text = 2.27B tokens whole. General parliamentary text, so only the finance share counts: plenary protocols cut into 1,500-word chunks and Drucksachen scored per document with a German finance lexicon (Finanz, Steuer, Haushalt, Kredit, Bank, Versicherung, Zoll, Konjunktur ...) at 10 hits per 1000 words: plenary 12-32% by term (mean 19%), Drucksachen 5-10% for recent terms and 50-60% for WP2-5, size-weighted 17%. 0.18 taken: 2.27B x 0.18 = 410M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bundestag open data page",
+      "url": "https://www.bundestag.de/services/opendata",
+      "license": "see terms",
+      "used": "yes",
+      "notes": "File lists read from the site's ajax filterlists; zip central directories read via Range."
+    },
+    {
+      "name": "DIP API (dip.bundestag.de)",
+      "url": "https://dip.bundestag.de/",
+      "license": "CC BY-SA 4.0 data, API key required",
+      "used": "consulted",
+      "notes": "Richer metadata API for processes and documents; needs a key obtained from the Bundestag, so not used."
+    },
+    {
+      "name": "open-discourse/open-discourse",
+      "url": "https://github.com/open-discourse/open-discourse",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Parses the same plenary protocol XML into a speeches database."
+    }
+  ],
+  "prior_art_searched": "GitHub (bundestag plenarprotokolle xml, open-discourse), bundestag.de open data page.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = members read from pp19.zip and drs19.zip (remote Range), plus the newest WP21 sitting. Full run downloads 38 zips, the master data zip and 329 sitting xml, about 2.7 GB compressed, resumable."
+  },
+  "edges": [
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "complements",
+      "note": "Lobbying register entries against the Drucksachen and debates those organisations targeted.",
+      "via": "organisation name"
+    },
+    {
+      "to": "de-abgeordnetenwatch-api",
+      "type": "joins_on",
+      "note": "Roll-call votes and member profiles.",
+      "via": "member name / party"
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "influences",
+      "note": "Bills (Gesetzentwurf Drucksachen) become the statutes published at gesetze-im-internet.de.",
+      "via": "bill -> statute"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "Bundestag bills transposing EU directives.",
+      "via": "directive transposition"
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "complements",
+      "note": "German company disclosure under the commercial law the Bundestag legislates."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "EU register entries for organisations also active in Berlin.",
+      "via": "organisation name"
+    },
+    {
+      "to": "france-assemblee-nationale-open-data",
+      "type": "complements",
+      "note": "French legislative counterpart."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party, cabinet",
+      "note": "Party family and cabinet context."
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "complements",
+      "via": "plenary verbatim",
+      "note": "European Parliament counterpart."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "plenary verbatim, votes",
+      "note": "Canadian counterpart."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "complements",
+      "note": "German parliamentary papers on EU files against the European Parliament record.",
+      "via": "legislative procedure"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Comparable plenary debate from the UK.",
+      "via": "topic"
+    }
+  ],
+  "leads": [
+    {
+      "name": "DIP Bundestag API",
+      "url": "https://dip.bundestag.de/",
+      "why": "Legislative processes, document text for WP 20 and 21 and roll-call data; needs a key (free on request)."
+    },
+    {
+      "name": "Bundestag roll-call votes (Namentliche Abstimmungen)",
+      "url": "https://www.bundestag.de/parlament/plenum/abstimmung/liste",
+      "why": "Per-member vote files in xlsx and csv per vote on the open data page."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "nyc-citywide-payroll",
+  "name": "NYC Citywide Payroll Data (all city employees by fiscal year)",
+  "vertical": "public-finance",
+  "publisher": "NYC Office of Payroll Administration",
+  "jurisdiction": "US-NY",
+  "homepage": "https://data.cityofnewyork.us/City-Government/Citywide-Payroll-Data-Fiscal-Year-/k397-673e",
+  "description": "One row per city employee per fiscal year: agency, title, work borough, agency start date, base salary, pay basis, regular hours and gross pay, overtime hours and pay, and other pay. About 7.3 million rows FY2014 to FY2026. The best open payroll record of a large public employer, useful for public labour cost, overtime and pay-structure analysis.",
+  "data_types": [
+    "payroll records",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "Payroll number (agency)",
+    "Agency name",
+    "Title description",
+    "Fiscal year"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "FY2014",
+    "end": "FY2026"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/k397-673e.csv",
+      "https://data.cityofnewyork.us/resource/k397-673e.json?$select=count(*)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 7.3M rows at 50,000 per page (about 150 requests). The $order=:id count and first page can take 30-60 s on this dataset."
+  },
+  "license": {
+    "name": "NYC Open Data terms of use",
+    "url": "https://www.nyc.gov/main/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "The old terms page (nyc.gov/html/data/terms.html) is gone and the new one refuses scripted requests, so the terms could not be read here. NYC Open Data is published for public reuse, but verify before redistributing. Rows carry employee names (public record, personal data)."
+  },
+  "size": {
+    "records_estimate": 7337410,
+    "bytes_estimate": 1490910350,
+    "tokens_estimate": 573427057,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "us-socrata-payments-contracts-payroll"
+    ],
+    "method": "Row counts from SoQL count(*): payroll 7,337,410. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 1,490,910,350 bytes; at the measured 2.60 bytes/token that is 573,427,057 tokens. Sample is the first 1,000 rows by :id, which are fiscal 2025 rows, so earlier years may differ slightly. DUPLICATE: the identical Socrata dataset(s) (NYC citywide payroll k397-673e) are also fetched by us-socrata-payments-contracts-payroll (built separately), which is counted instead, so unique_fraction is 0 here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows per dataset. Full run writes one CSV per 50,000 rows (about 150 files, ~1.5 GB); pages already on disk are skipped. Rows hold employee names, which is public record but personal data."
+  },
+  "edges": [
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "Government employment payroll",
+      "note": "State and local personnel spending in aggregate."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "NAICS 92 / county",
+      "note": "Wages in local government by county; compare pay structure with city microdata."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "Borough",
+      "note": "NYC property-tax base that funds this payroll."
+    },
+    {
+      "to": "nyc-comptroller-pension-holdings",
+      "type": "complements",
+      "via": "NYC pension systems",
+      "note": "Payroll drives pension liabilities invested in these holdings."
+    },
+    {
+      "to": "us-open-checkbooks-socrata",
+      "type": "complements",
+      "via": "Government spending",
+      "note": "Vendor payments of other US governments, the non-payroll half of city spending."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "Occupation / earnings",
+      "note": "Compare city pay with microdata earnings."
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "part_of",
+      "via": "Socrata dataset id",
+      "note": "Same dataset is fetched there too; this source is the narrower, single-publisher view."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC Checkbook (Comptroller) spending, contracts and payroll with API",
+      "url": "https://www.checkbooknyc.com/",
+      "why": "City spending transactions by agency and vendor; has an XML API, not yet catalogued."
+    },
+    {
+      "name": "NYC City Record Online procurement notices",
+      "url": "https://data.cityofnewyork.us/City-Government/City-Record-Online/dg92-zbpx",
+      "why": "Contract awards and solicitations."
+    },
+    {
+      "name": "California State Controller public pay (publicpay.ca.gov)",
+      "url": "https://publicpay.ca.gov/",
+      "why": "Payroll for every California public employer; bulk download."
+    },
+    {
+      "name": "Ontario Public Sector Salary Disclosure (Sunshine List)",
+      "url": "https://www.ontario.ca/page/public-sector-salary-disclosure",
+      "why": "Annual salary lists above CAD 100k for Ontario public employees."
+    }
+  ]
+}

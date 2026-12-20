@@ -1,0 +1,134 @@
+{
+  "id": "slovakia-rpvs-open-data",
+  "name": "Slovakia Register of Public Sector Partners (RPVS) open data",
+  "vertical": "entities-ownership",
+  "publisher": "Ministry of Justice of the Slovak Republic",
+  "jurisdiction": "SK",
+  "homepage": "https://rpvs.gov.sk/opendatav2",
+  "description": "Register of companies that receive public money or contracts, with their authorised person, ultimate beneficial owners (including flags for public officials), partners and verification documents. About 292,000 rows across four main entity sets in an OData API; one of the few full beneficial-ownership registers that is openly downloadable.",
+  "data_types": [
+    "beneficial ownership",
+    "entity register"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ICO",
+    "RPVS Id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2017",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No numeric limit published; server pages 20 rows per request.",
+    "endpoints": [
+      "https://rpvs.gov.sk/opendatav2/PartneriVerejnehoSektora",
+      "https://rpvs.gov.sk/opendatav2/KonecniUzivateliaVyhod",
+      "https://rpvs.gov.sk/opendatav2/OpravneneOsoby",
+      "https://rpvs.gov.sk/opendatav2/VerejniFunkcionari"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless OData, but only 20 rows per page: about 14,600 requests for the full set."
+  },
+  "license": {
+    "name": "Not stated (Slovak public-sector open data)",
+    "url": "https://rpvs.gov.sk/opendatav2",
+    "redistribution": "unknown",
+    "notes": "Licence not stated on the endpoint. Data include names and addresses of natural persons (beneficial owners, officials); check GDPR and licence before redistribution."
+  },
+  "size": {
+    "records_estimate": 292360,
+    "bytes_estimate": 181700000,
+    "tokens_estimate": 57700000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "OData $count: 68,926 + 149,038 + 68,049 + 6,347 rows. With $expand (Partner link, address, legal form, nationality) ./ofd test measured 640/658/559/229 bytes per row for the four sets on 60-row samples -> ~182 MB; 3.15 bytes/token measured -> ~57.7M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "RPVS OData documentation",
+      "url": "https://rpvs.gov.sk/opendatav2",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Entity set names from $metadata; follows @odata.nextLink."
+    },
+    {
+      "name": "Open Ownership RPVS data",
+      "url": "https://www.openownership.org/",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Open Ownership has worked with this register."
+    }
+  ],
+  "prior_art_searched": "Checked the endpoint metadata and Open Ownership; no maintained crawler found.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = rows per entity set. Every set is fetched with $expand=Partner (CisloVlozky, the register file number tying owners and officials to partner companies) plus address, legal form and nationality. Full run follows @odata.nextLink (20 rows per page, ~14,600 requests); a .state file keeps the last link for resuming."
+  },
+  "edges": [
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "beneficial owner",
+      "note": "Another beneficial-ownership dataset; lead there."
+    },
+    {
+      "to": "slovakia-registeruz",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Financial statements of the same companies."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Public contract winners must be in RPVS."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name/DoB",
+      "note": "PEP and sanctions matching on owners."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Slovak LEI registration numbers."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "via": "beneficial owner",
+      "note": "UK equivalent."
+    },
+    {
+      "to": "czech-ares-register",
+      "type": "complements",
+      "via": "ICO",
+      "note": "Czech counterpart register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Slovak Register of Legal Entities (RPO) open data",
+      "url": "https://www.registeruz.sk/cruz-public/home/",
+      "why": "Main entity register and statutory bodies."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "uk-fos-half-yearly-complaints-data",
+  "name": "UK Financial Ombudsman Service: firm-level complaints data (half-yearly, quarterly, annual)",
+  "vertical": "credit",
+  "publisher": "Financial Ombudsman Service",
+  "jurisdiction": "GB",
+  "homepage": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight",
+  "description": "Every six months the ombudsman publishes, per named financial business above a 30 new / 30 resolved threshold (45/45 in some periods), the number of new complaints by sector (banking and credit, mortgages, insurance, investments, pensions) and the share resolved in the consumer's favour, plus early-resolution data. About 250 firms and 110,000+ complaints per half-year. Quarterly and annual pages carry product-level new-case and uphold-rate tables. It is the main public league table of which firms lose disputes, and is the outcome layer behind the FCA complaints returns.",
+  "data_types": [
+    "complaints",
+    "statistics"
+  ],
+  "formats": [
+    "xlsx",
+    "html"
+  ],
+  "identifiers": [
+    "business name",
+    "business group"
+  ],
+  "update_frequency": "half-yearly (quarterly product tables)",
+  "coverage": {
+    "start": "2021",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; ~30 pages plus two small xlsx each.",
+    "endpoints": [
+      "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight/half-yearly-complaints-data-h{1|2}-{yyyy}",
+      "https://www.financial-ombudsman.org.uk/files/{id}/Business-complaints-data-H{1|2}-{yyyy}.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Predictable page slugs, static file links resolved against the page's <base href>; no key. Attachment names and ids vary per period so the fetcher reads them from each page. Older (pre-2021) data sits under /data-insight/ with different URLs (lead)."
+  },
+  "license": {
+    "name": "Financial Ombudsman Service website terms (copyright reserved)",
+    "url": "https://www.financial-ombudsman.org.uk/legal-policy",
+    "redistribution": "no",
+    "notes": "Checked https://www.financial-ombudsman.org.uk/legal-policy (the previously listed /terms-conditions URL returns 404). FOS owns the copyright; extracts may be downloaded and printed for personal use, and material must not be reproduced or stored on another website or retrieval system without prior permission unless a page says otherwise. No open licence is stated for the data workbooks, so redistribution needs permission from FOS."
+  },
+  "size": {
+    "records_estimate": 6000,
+    "bytes_estimate": 6000000,
+    "tokens_estimate": 250000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Probed all candidate slugs live: 29 distinct pages exist (11 half-yearly H1 2021 to H1 2026, 14 quarterly, 4 annual) with about 110 attachments. Measured visible text: a half-yearly HTML page about 18K characters (the same table as its xlsx), Business-complaints xlsx about 28K characters of cell text; at roughly 3.5 characters per token that is 5K + 8K tokens per half-year, less for quarterly and annual pages. About 29 pages x 8-9K unique tokens = about 250K tokens. Assumed per-page average, not measured per token.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FOS our-insight pages",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "No third-party scraper found; slugs and attachment links are read from the pages."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for 'financial ombudsman complaints data' scrapers; only commentary sites (Complainy, NoReply) that copy the tables, no reusable code.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "About 90 candidate slugs are probed (404s skipped), ~30 pages and 60 xlsx, a couple of minutes in total. Re-run after each publication in January/April/July/October. Slug pattern for quarterly pages changes (q1-2026-27); fetcher tries both year orderings."
+  },
+  "edges": [
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "via": "business name",
+      "note": "Individual published decisions behind the aggregate upheld rates."
+    },
+    {
+      "to": "uk-fca-firm-level-complaints",
+      "type": "complements",
+      "via": "business name / group",
+      "note": "Firm-reported complaints (FCA) versus escalated complaints (FOS) for the same firms."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "via": "business name (regulatory name, FRN via lookup)",
+      "note": "FOS business name is the official regulatory name, so it joins the FCA register."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "governs",
+      "via": "DISP 1.10, DISP 4",
+      "note": "FOS jurisdiction and complaint rules sit in DISP."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Business groups map to registered companies."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company name",
+      "note": "US analogue, firm-level consumer complaint volumes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FOS pre-2019 business complaints data (csv)",
+      "url": "https://www.financial-ombudsman.org.uk/data-insight/complaints-data",
+      "why": "Historic csv files such as Business-complaints-data-resolved-cases-H2-2019.csv with resolved-in-favour percentages."
+    },
+    {
+      "name": "FOS annual complaints data and insight",
+      "url": "https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight/annual-complaints-data-insight-2024-25",
+      "why": "Product-level new cases and uphold rates for each year."
+    }
+  ]
+}

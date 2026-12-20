@@ -1,0 +1,148 @@
+{
+  "id": "occ-options-volume",
+  "name": "OCC options market data: monthly cleared contract volume, listed option roots and series-level open interest",
+  "vertical": "public-markets",
+  "publisher": "The Options Clearing Corporation (OCC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest",
+  "description": "The central clearing house for all US listed options publishes daily cleared contract volume (equity, index, debt, futures), the list of every listed option root symbol, and for each underlying every listed series (expiry, strike, call/put) with current open interest and position limits. It is the volume and open-interest backbone for put/call ratios, options-market-structure work and positioning studies, and it joins to the SEC and exchange symbol directories by ticker.",
+  "data_types": [
+    "options volume",
+    "open interest",
+    "option series",
+    "position limits"
+  ],
+  "formats": [
+    "CSV",
+    "tab-delimited text"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "option root symbol"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; helper throttles to 5 requests/s.",
+    "endpoints": [
+      "https://marketdata.theocc.com/daily-volume-statistics?reportType=D&format=csv&volumeQueryType=O&symbolType=O&reportDate=YYYYMMDD",
+      "https://marketdata.theocc.com/delo-download?prodType=ALL&downloadFields=OS&format=txt",
+      "https://marketdata.theocc.com/series-search?symbolType=U&symbol={ROOT}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static-style URLs. Monthly volume is about 220 requests; series-level open interest needs one request per underlying (about 6,450, plus an option-root fallback request for about 7% of roots), simple but roughly 25 minutes at the polite 5 requests/s. Series data is a current snapshot only: history needs a daily re-run."
+  },
+  "license": {
+    "name": "OCC website terms of use",
+    "url": "https://www.theocc.com/terms-and-conditions",
+    "redistribution": "unknown",
+    "notes": "Public market-data reports with no stated reuse licence. The OCC terms page returns a Cloudflare bot challenge (HTTP 403) to automated clients, so the terms could not be read in a later check; treat redistribution as unknown and check in a browser before republishing."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 71000000,
+    "tokens_estimate": 20400000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: 200 random roots through series-search symbolType=U averaged 9.6 KB (median 4.6 KB; 93% of roots resolve, the rest via symbolType=O), plus giants (SPX 1.41 MB, SPY 460 KB, QQQ 344 KB, NDX 369 KB, XSP 346 KB, RUT 307 KB, others 70-200 KB) = about 70 MB for about 6,450 roots; monthly volume files 3 KB x 220 = 0.7 MB; roots list 70 KB. About 71 MB at 46 bytes per row = 1.5M rows; divided by the measured 3.48 bytes per token = 20M tokens. One snapshot only. (An earlier estimate assumed 50 KB mean per root and 320 MB, which was 4x too high.)",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OCC Market Data Center",
+      "url": "https://marketdata.theocc.com/",
+      "license": "OCC terms",
+      "used": "yes",
+      "notes": "URL parameters read from the OCC volume query pages and verified live."
+    },
+    {
+      "name": "GitHub search: marketdata.theocc.com scrapers",
+      "url": "https://github.com/search?q=marketdata.theocc.com&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small one-off scripts calling daily-volume-statistics; none maintained as a library."
+    }
+  ],
+  "prior_art_searched": "OCC site, GitHub code search for marketdata.theocc.com.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of monthly volume files (and up to 5 underlyings' series: AAPL, SPY, TSLA, SPX, QQQ). Full run: about 220 monthly files back to 2008-01, the roots list, then one series-search request per root (about 6,450; tries symbolType=U, falls back to O for roots that are not an underlying such as SPXW); resumable by skipping existing files. Series pages are today's snapshot, so keep dated copies for history. Index underlyings such as SPX, NDX, RUT, VIX do resolve with symbolType=U."
+  },
+  "edges": [
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "via": "put/call ratios, index options",
+      "note": "Cboe publishes its own put/call ratios; OCC gives cleared volume across all option exchanges."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol / option root",
+      "note": "Nasdaq Trader options roots list matches OCC root symbols."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK",
+      "note": "Underlying symbols map to issuers and CIKs."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Options volume against short sale volume for the same names."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Open interest alongside outstanding short positions."
+    },
+    {
+      "to": "cboe-cfe-futures-statistics",
+      "type": "complements",
+      "note": "Futures volume at CFE versus options cleared at OCC.",
+      "via": "date, product volume"
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "Derivatives positioning data from the CFTC side.",
+      "via": "date, underlying index/commodity"
+    },
+    {
+      "to": "hf-fabhaus-equities-5m-options",
+      "type": "joins_on",
+      "via": "OCC option root / underlying symbol",
+      "note": "5-minute traded option bars for the contracts listed here."
+    },
+    {
+      "to": "hf-rissin-nse-options-intraday",
+      "type": "complements",
+      "via": "date, options volume and open interest",
+      "note": "Indian index options counterpart to US cleared options data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OCC daily volume by symbol (volume query)",
+      "url": "https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest/volume-query",
+      "why": "Per-symbol daily volume and open interest history; form-driven, not probed."
+    }
+  ]
+}

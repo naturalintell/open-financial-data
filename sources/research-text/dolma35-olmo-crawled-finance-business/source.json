@@ -1,0 +1,182 @@
+{
+  "id": "dolma35-olmo-crawled-finance-business",
+  "name": "Dolma 3.5 olmo-crawled-pdfs: finance_and_business topic (olmOCR-2 text of web PDFs, 123 GB zstd)",
+  "vertical": "research-text",
+  "publisher": "Allen Institute for AI (Ai2)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/allenai/dolma3.5_pool/tree/main/dolma4pdfs/olmo-crawled-pdfs_ngram_filtered/__label__finance_and_business",
+  "description": "About 12 million web-crawled PDFs that the WebOrganizer topic classifier put under finance and business, converted to text with olmOCR-2: central bank, regulator and ministry reports, working papers, annual reports and shareholder letters, insurance and bank terms, accounting course material, law-review articles on commercial law, theses. One record is one PDF with its source URL and a quality score; the PDF set is the Dolma 3 crawl re-processed with a better OCR model and an updated cut-off (November 2025).",
+  "data_types": [
+    "reports",
+    "working papers",
+    "regulatory documents",
+    "annual reports",
+    "theses"
+  ],
+  "formats": [
+    "jsonl.zst"
+  ],
+  "identifiers": [
+    "document sha1 id",
+    "source URL",
+    "WebOrganizer topic",
+    "combined_quality_score"
+  ],
+  "update_frequency": "irregular (Dolma 3.5 release, January 2026)",
+  "coverage": {
+    "start": "1900s",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Hub resolve URLs are CDN-served; 429 on the tree API appears when it is hit in a tight loop, so list once and cache.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/allenai/dolma3.5_pool/tree/main/dolma4pdfs/olmo-crawled-pdfs_ngram_filtered/__label__finance_and_business/qual_00NN",
+      "https://huggingface.co/datasets/allenai/dolma3.5_pool/resolve/main/{path}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open file tree with no key and no per-document requests: 1,949 shards of about 63 MB in 20 quality buckets, 123 GB in all. Needs the zstd tool to read (Python 3.9 stdlib cannot)."
+  },
+  "license": {
+    "name": "ODC-By 1.0 for the dataset; each underlying document keeps its own licence",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "redistribution": "conditional",
+    "notes": "Allen AI releases the pool for research and educational use under ODC-By with its Responsible Use Guidelines. The text comes from PDFs that third parties published (reports, working papers, regulator documents, theses, journal articles); copyright stays with the original holders. Check the licence column per document before redistributing text; training use is the intended purpose."
+  },
+  "size": {
+    "records_estimate": 11900000,
+    "bytes_estimate": 388000000000,
+    "tokens_estimate": 48500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "finepdfs-hf",
+      "semantic-scholar-s2orc",
+      "econstor-repository",
+      "world-bank-open-knowledge",
+      "mpra-munich-repec",
+      "dolma35-s2orcforolmo-econ-business-law",
+      "dolma3-pool-finance-business-pdfs"
+    ],
+    "method": "Tree API: 1,949 shards, 123.1 GB zstd (20 buckets of 6.0-6.5 GB). Three full shards from buckets qual_0000, 0009 and 0017 decompressed: 18,692 documents, 608.6 MB of text (32.6 KB per document, ranging from 15 KB in the lowest bucket to 96 KB in the highest) = 3.15 bytes of text per compressed byte, so 388 GB of text; 4.0 bytes per token gives 97 B tokens for the folder (about 11.9 M documents). Finance share 0.5, from reading 28 random documents (15 clearly financial, economic, banking, insurance, accounting or regulatory; the rest tender notices, thesis tables of contents, university forms, project plans). Unique fraction 0.5 because the PDFs come from Common Crawl and Semantic Scholar crawls that FinePDFs and S2ORC also cover, and the same hosts (EconStor, World Bank, MPRA, SEC, BIS) appear.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "allenai/dolma3_pool and allenai/dolma3.5_pool dataset cards",
+      "url": "https://huggingface.co/datasets/allenai/dolma3.5_pool",
+      "license": "ODC-By 1.0",
+      "used": "yes",
+      "notes": "Folder layout, shard naming and zstd JSONL schema taken from the cards and the Hub tree API."
+    },
+    {
+      "name": "allenai/olmocr (olmOCR toolkit, produced the text)",
+      "url": "https://github.com/allenai/olmocr",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Pipeline that turned the PDFs into text; not needed to read the released shards."
+    },
+    {
+      "name": "allenai/dolma3 GitHub repository (pool documentation)",
+      "url": "https://github.com/allenai/dolma3",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Describes pool construction, topic tagging and deduplication."
+    },
+    {
+      "name": "huggingface_hub / datasets load_dataset(data_files=...)",
+      "url": "https://huggingface.co/docs/datasets/loading",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Needs pip packages; the fetcher uses the Hub tree API and resolve URLs with the standard library, plus the system zstd binary for the sample."
+    }
+  ],
+  "prior_art_searched": "Hugging Face Hub (allenai, HuggingFaceFW), GitHub allenai/dolma3 and allenai/olmocr.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = number of documents kept from the first 8 MB of one qual_0009 shard (needs the zstd binary for decoded output; without it the raw slice is saved). Full run (limit=None): 1,949 shards, about 123 GB, resumable by file size. Decompress with `zstd -d` or pzstd. Rank documents with metadata.combined_quality_score and metadata.wo_topic; apply a finance classifier before training because about half of the folder is administrative or tender material. The older Dolma 3 release of the same PDFs is dolma3-olmocr-finance-business."
+  },
+  "edges": [
+    {
+      "to": "dolma3-olmocr-finance-business",
+      "type": "supersedes",
+      "via": "source URL",
+      "note": "Same crawled PDFs re-read with olmOCR-2, larger cut-off, global deduplication."
+    },
+    {
+      "to": "dolma35-s2orcforolmo-econ-business-law",
+      "type": "complements",
+      "via": "dedupe_priority",
+      "note": "Academic half of the same release; documents were deduplicated across the pools."
+    },
+    {
+      "to": "finepdfs-hf",
+      "type": "complements",
+      "via": "source URL",
+      "note": "Both are OCR'd web PDFs; FinePDFs is the larger Common Crawl set."
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "via": "WebOrganizer topic",
+      "note": "Web pages with the same topic label from the Dolma 3 Common Crawl pool."
+    },
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "complements",
+      "via": "source URL (documents.worldbank.org)",
+      "note": "World Bank reports appear among the crawled PDFs."
+    },
+    {
+      "to": "econstor-repository",
+      "type": "complements",
+      "via": "source URL (econstor.eu)",
+      "note": "EconStor working papers appear among the crawled PDFs."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "source URL (sec.gov)",
+      "note": "A small share of documents are SEC-hosted PDFs also held as EDGAR filings."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "via": "source URL (fraser.stlouisfed.org)",
+      "note": "Federal Reserve historical minutes and reports appear as PDFs."
+    },
+    {
+      "to": "bis-working-papers",
+      "type": "complements",
+      "via": "source URL (bis.org)",
+      "note": "BIS papers appear among the crawled PDFs."
+    },
+    {
+      "to": "dolma3-pool-finance-business-pdfs",
+      "type": "supersedes",
+      "via": "source URL",
+      "note": "The older olmOCR pass over the same crawled PDFs (same folder as dolma3-olmocr-finance-business)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Dolma 3.5 olmo-crawled-pdfs crime_and_law, politics, education_and_jobs and industrial folders",
+      "url": "https://huggingface.co/datasets/allenai/dolma3.5_pool/tree/main/dolma4pdfs/olmo-crawled-pdfs_ngram_filtered",
+      "why": "Sibling topic folders with commercial-law, public-policy and business-school material; need a finance classifier."
+    },
+    {
+      "name": "Dolma 3 pool data/olmocr_science_pdfs-* folders",
+      "url": "https://huggingface.co/datasets/allenai/dolma3_pool/tree/main/data",
+      "why": "Earlier release of the same PDFs with a different OCR model."
+    }
+  ]
+}

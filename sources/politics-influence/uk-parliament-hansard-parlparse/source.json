@@ -1,0 +1,173 @@
+{
+  "id": "uk-parliament-hansard-parlparse",
+  "name": "UK Parliament Hansard, committees and Register of Interests (mySociety parlparse XML)",
+  "vertical": "politics-influence",
+  "publisher": "mySociety (TheyWorkForYou / parlparse), from UK Parliament, Scottish Parliament, Senedd and NI Assembly records",
+  "jurisdiction": "GB",
+  "homepage": "https://parser.theyworkforyou.com/",
+  "description": "Speech-level XML of the UK House of Commons and Lords debates, Westminster Hall, public bill committees, written answers and ministerial statements, division lists (votes), the Register of Members' Financial Interests, plus Scottish Parliament, Senedd, Northern Ireland Assembly and London Mayor's Questions. Speakers carry member ids that link to MPs, so debates, votes and members' outside interests can be joined.",
+  "data_types": [
+    "parliamentary debates",
+    "written questions and answers",
+    "votes",
+    "members' financial interests"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "speech id",
+    "person id (parlparse)",
+    "member id",
+    "division number",
+    "bill / SI references in text"
+  ],
+  "update_frequency": "daily when Parliament sits",
+  "coverage": {
+    "start": "1918 (Commons debates, earlier volumes in separate sets); 1999 devolved parliaments",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; directory-listing HTTP.",
+    "endpoints": [
+      "https://www.theyworkforyou.com/pwdata/scrapedxml/{set}/{file}.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static XML files per sitting day, no key. About 108,000 files in 20 sets; page-by-page listing then one GET each. The site is behind no challenge on this path (the main theyworkforyou.com pages are)."
+  },
+  "license": {
+    "name": "Open Parliament Licence v3.0 (source) / mySociety data terms",
+    "url": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/",
+    "redistribution": "conditional",
+    "notes": "Hansard text is Crown/Parliament copyright under the OPL (attribution, no misrepresentation). mySociety asks users of the XML to credit TheyWorkForYou/parlparse; check the parlparse repository licence notes. The OPL page returns 403 to non-browser clients, so the terms could not be re-read by script; OPL v3.0 itself is the standard UK Parliament licence."
+  },
+  "size": {
+    "records_estimate": 108000,
+    "bytes_estimate": 18500000000,
+    "tokens_estimate": 294000000,
+    "kind": "text",
+    "method": "Directory listings of the 24 scrapedxml sets sum to 18.6 GB over about 108k files (debates 8.36 GB, wrans 3.09, lordspages 1.74, westminhall 0.70, standing 0.65, ni 0.41, sp 0.34 ...). Raw XML is mostly markup: on 100 sampled files (30 debates, 14 wrans, 14 lordspages, and 8 or fewer from each of the other sets, spread across years) the visible text is 0.76 of the bytes for debates, 0.39 for wrans, 0.81 for lordspages, 0.83 westminhall, 0.69 standing. Prose sets then total about 11.0 GB of text at about 5.9 bytes per word = 4.5 bytes per token = 2.45B tokens whole. Not counted: divisionsonly and lordsdivisionsonly (vote lists, 0.94 GB, repeated inside debates), regmem and regmem-* (1.6 GB of repeated register snapshots, kept at uk-parliament-register-of-interests). General parliamentary debate, so only the finance share counts: sections split at each heading, scored with the 40-term finance lexicon, byte share 12% (debates 11.7%, wrans 15%, lords 9.8%) -> 2.45B x 0.12 = 294M tokens.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "mysociety/parlparse",
+      "url": "https://github.com/mysociety/parlparse",
+      "license": "mixed (see repo)",
+      "used": "yes",
+      "notes": "Publisher of these XML files; listing structure and set names taken from its output layout."
+    },
+    {
+      "name": "mysociety/theyworkforyou",
+      "url": "https://github.com/mysociety/theyworkforyou",
+      "license": "AGPL (NOASSERTION in API)",
+      "used": "consulted",
+      "notes": "Website code; not used."
+    },
+    {
+      "name": "UK Parliament Hansard API",
+      "url": "https://hansard-api.parliament.uk/swagger/ui/index",
+      "license": "OPL v3.0",
+      "used": "consulted",
+      "notes": "Keyless JSON search API for contributions; verified live; not used for bulk because parlparse gives complete sitting-day files."
+    }
+  ],
+  "prior_art_searched": "GitHub (parlparse, theyworkforyou), UK Parliament developer hub, Hansard API.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = newest N files from each of debates, lordspages, wrans and regmem (each regmem file is ~8.5 MB so keep limit small). Full run lists all 20 sets and downloads every file (resumable). Older volumes of debates and sets such as 'scrapedxml/debates' pre-2000 may be sparse; the Register of Interests (regmem) is a full snapshot each time (repeated content, so the unique token share is lower than the byte total)."
+  },
+  "edges": [
+    {
+      "to": "uk-legislation",
+      "type": "reports_on",
+      "note": "Debates on bills and statutory instruments that become UK legislation.",
+      "via": "bill / SI title"
+    },
+    {
+      "to": "fca-handbook",
+      "type": "influences",
+      "note": "Parliamentary scrutiny shapes FCA/PRA regulation.",
+      "via": "topic"
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "Treasury Committee and ministerial statements on the Bank of England."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Members' registered interests name companies.",
+      "via": "company name/number"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "Lobbying context for UK vs EU."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "Division lists (UK) versus roll calls (US)."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "note": "Persons with significant control versus MPs' declared interests."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Hansard API (hansard-api.parliament.uk)",
+      "url": "https://hansard-api.parliament.uk/swagger/ui/index",
+      "why": "Keyless JSON search over contributions, debates, divisions, 1803 to present."
+    },
+    {
+      "name": "Historic Hansard (api.parliament.uk/historic-hansard)",
+      "url": "https://api.parliament.uk/historic-hansard/index.html",
+      "why": "1803-2005 debates as linked pages."
+    },
+    {
+      "name": "UK Parliament Members, Written Questions, Commons Votes and Committees APIs",
+      "url": "https://developer.parliament.uk/",
+      "why": "JSON APIs for members, questions, divisions and committee evidence."
+    },
+    {
+      "name": "ORCL Register of Consultant Lobbyists",
+      "url": "https://orcl.my.site.com/CLR/s/",
+      "why": "UK consultant lobbyist register."
+    },
+    {
+      "name": "Electoral Commission political donations",
+      "url": "https://search.electoralcommission.org.uk/",
+      "why": "UK political donations and loans CSV export."
+    },
+    {
+      "name": "Bundestag open data (Plenarprotokolle XML, Drucksachen, MdB)",
+      "url": "https://www.bundestag.de/services/opendata",
+      "why": "German parliament protocols all legislative periods; DIP API needs a key."
+    },
+    {
+      "name": "Canada openparliament.ca / Hansard XML",
+      "url": "https://openparliament.ca/api/",
+      "why": "Canadian Hansard, bills and votes API."
+    },
+    {
+      "name": "Australia Parliament Hansard (OpenAustralia / APH)",
+      "url": "https://www.openaustralia.org.au/api/",
+      "why": "Australian Hansard via XML (api key)."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "fred-release-calendar",
+  "name": "FRED release calendar: every statistical release and every historical and scheduled release date",
+  "vertical": "macro",
+  "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+  "jurisdiction": "US",
+  "homepage": "https://fred.stlouisfed.org/releases/calendar",
+  "description": "The master list of about 300 statistical releases that feed FRED and ALFRED (Employment Situation, CPI, GDP, Industrial Production, H.15 rates, FOMC, Treasury auctions...) with their publishing agency, and every date on which each release was published, plus future scheduled dates. It is the one open table that lets you turn any macro series into an event time stamp at day resolution and join releases across BLS, BEA, Census and the Fed.",
+  "data_types": [
+    "release calendar",
+    "event dates",
+    "release metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "release id",
+    "release name",
+    "release date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1776-07-04 (API origin; real data from the 1910s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "FRED API allows 120 requests per minute.",
+    "endpoints": [
+      "https://api.stlouisfed.org/fred/releases",
+      "https://api.stlouisfed.org/fred/releases/dates",
+      "https://api.stlouisfed.org/fred/release/sources?release_id=N"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free API key (account required); a few hundred requests in total."
+  },
+  "license": {
+    "name": "FRED API terms of use",
+    "url": "https://fred.stlouisfed.org/docs/api/terms_of_use.html",
+    "redistribution": "conditional",
+    "notes": "Release dates are facts, but the API terms limit redistribution and require attribution and the 'not endorsed' notice; individual series have their own source terms."
+  },
+  "size": {
+    "records_estimate": 60000,
+    "bytes_estimate": 6000000,
+    "tokens_estimate": 1800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed about 300 releases x 100 median dates, 30 tokens per JSON row. NOT measured: the API needs a key (fetcher written against the documented API).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://fredaccount.stlouisfed.org/apikeys and sign in, or create a free FRED account (name, email, password; confirm the email).",
+      "Click 'Request API Key', enter a short description of the use (for example 'open financial data research') and accept the terms; the 32-character key appears immediately.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line FRED_API_KEY=<your key>.",
+      "Run ./ofd test fred-release-calendar --limit 2. Open .samples/fred-release-calendar/release-dates-000000.json and check release_dates has rows with release_id, release_name and date."
+    ],
+    "env": [
+      "FRED_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FRED API v1 releases/dates documentation",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/releases_dates.html",
+      "license": "FRED terms",
+      "used": "yes",
+      "notes": "Parameters and pagination."
+    },
+    {
+      "name": "mortada/fredapi",
+      "url": "https://github.com/mortada/fredapi",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python client; confirms realtime parameters."
+    }
+  ],
+  "prior_art_searched": "FRED API docs, GitHub (fredapi, release calendar scrapers).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "UNTESTED (no FRED_API_KEY): limit counts pages of 1000 release-date rows, newest first. Full run: releases list, all release dates by offset (include_release_dates_with_no_data=true adds scheduled dates), plus one release/sources call per release (about 300). Verify the offset paging and that date ordering parameters are accepted on first run."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "reports_on",
+      "via": "release id",
+      "note": "Every FRED series belongs to a release; this is the release table."
+    },
+    {
+      "to": "alfred",
+      "type": "reports_on",
+      "via": "release date = vintage date",
+      "note": "ALFRED vintage dates are these release dates."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "BLS release dates (CPI, payrolls, JOLTS)."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "BEA release dates."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "Fed H.15, G.17, G.19 release dates."
+    },
+    {
+      "to": "bea-release-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "Agency calendar with times; FRED holds the history."
+    },
+    {
+      "to": "us-bls-release-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "Keyed route to the BLS schedule."
+    },
+    {
+      "to": "census-economic-indicators-calendar",
+      "type": "complements",
+      "via": "release date",
+      "note": "Agency calendar with times."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "influences",
+      "via": "release date",
+      "note": "Yield reaction window around releases."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "influences",
+      "via": "release date",
+      "note": "Macro contracts close on these dates."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "release date = vintage date",
+      "note": "Vintage dates match release dates."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "Census releases listed here."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FRED release tables (release/tables)",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/release_tables.html",
+      "why": "Table layout and element hierarchy for each release."
+    },
+    {
+      "name": "ALFRED vintage dates per series",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/series_vintagedates.html",
+      "why": "Exact date each series value changed."
+    }
+  ]
+}

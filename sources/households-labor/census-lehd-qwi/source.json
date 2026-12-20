@@ -1,0 +1,171 @@
+{
+  "id": "census-lehd-qwi",
+  "name": "Census LEHD Quarterly Workforce Indicators (QWI), county-level bulk",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau, Longitudinal Employer-Household Dynamics program",
+  "jurisdiction": "US",
+  "homepage": "https://lehd.ces.census.gov/data/#qwi",
+  "description": "Quarterly county x industry x worker-demographic time series built from linked state UI wage records: employment, hires, separations, turnover, job creation and destruction, and average monthly earnings of stable and new hires, cut by sex x age, sex x education, race x ethnicity, firm age and firm size, from 1990s to present. One row is a county-industry-demographic-quarter with 45 measures and status flags. It is the richest public series on local labour-market flows and earnings.",
+  "data_types": [
+    "labour market flows",
+    "earnings",
+    "hires and separations",
+    "workforce demographics"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "county FIPS (geography)",
+    "state FIPS",
+    "NAICS sector/3/4/5/6-digit",
+    "ownership code",
+    "firm age and size class",
+    "year, quarter"
+  ],
+  "update_frequency": "quarterly (R{year}Q{n} release folders; latest_release alias)",
+  "coverage": {
+    "start": "1990s (state dependent)",
+    "end": "2026 Q2"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on lehd.ces.census.gov",
+    "endpoints": [
+      "https://lehd.ces.census.gov/data/qwi/latest_release/{st}/qwi_{st}_{dem}_{firm}_{geo}_{ind}_{own}_u.csv.gz",
+      "https://lehd.ces.census.gov/data/qwi/R2026Q4/{st}/",
+      "https://lehd.ces.census.gov/data/schema/latest/ (label files)",
+      "https://api.census.gov/data/timeseries/qwi (key)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 6,900 static csv.gz files across 53 state/national folders, no key. Sheer volume is the only difficulty: the full county scope is about 360 GB compressed and all geographies 950 GB. Directory listings are parsed; files are named by cut so labels come from the LEHD schema files."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Synthetic-data protected (noise infusion) and suppressed cells; cite LEHD QWI release number."
+  },
+  "size": {
+    "records_estimate": 8000000000.0,
+    "bytes_estimate": 1680000000000.0,
+    "tokens_estimate": 870000000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "census-lehd-lodes",
+      "bls-qcew"
+    ],
+    "method": "Directory listings of all 53 folders, 6,873 files, 951 GB compressed; scope gc + gn (county and national) = 358 GB (re-summed at audit: gc 358.0 GB in 1,248 files, gn 0.2 GB). Gzip expansion measured at audit on two whole Rhode Island files: qwi_ri_sa_f_gc_ns_op 20.8 MB -> 88.8 MB (4.3x) and qwi_ri_sa_f_gs_n4_op 36.9 MB -> 186.5 MB (5.1x); the earlier 11.2x came from the head of a file and the 6x assumed was too high, so 4.7x used = about 1.68 TB. Token density measured with tokens.estimate_text over ten 1 MB slices spread through each of those two files: 1.93 bytes per token (./ofd test 1.79 on a head sample), giving about 0.87 T raw tokens. unique_fraction 0.15 because: oslp files contain the private-sector rows of the op files (about 0.5), sector/3-digit rows are sums of 4-digit rows (about 0.5-0.7), and half the columns are status flags (about 0.6). Counted about 130 B tokens (tabular, so outside the text headline). Low confidence on the expansion ratio for the large n4-n6 files and on the haircut. Audit: was 1.2 T.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census LEHD QWI download pages and schema (official)",
+      "url": "https://lehd.ces.census.gov/data/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming and cut definitions from the live directory and schema files."
+    },
+    {
+      "name": "jamgreen/lehdr (R)",
+      "url": "https://github.com/jamgreen/lehdr",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Covers LODES not QWI; QWI uses the same host and layout conventions."
+    },
+    {
+      "name": "Census QWI API",
+      "url": "https://www.census.gov/data/developers/data-sets/qwi.html",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs a free key and is rate-limited; bulk CSVs preferred."
+    }
+  ],
+  "prior_art_searched": "GitHub (lehdr, qwi), Census QWI documentation.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of qwi_ri_sa_f_gc_ns_oslp_u.csv from the first 4 MB of its gzip plus the RI manifest. Full run: every state and national folder, county and national geographies (GEOS constant; add gm/gs/gw for the aggregations), about 360 GB, resumable. Releases are revised quarterly, so a re-run should compare version_qwi.txt first."
+  },
+  "edges": [
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "county FIPS, NAICS, state",
+      "note": "Same LEHD wage-record base; QWI gives flows and earnings, LODES gives block-level stocks."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "county FIPS, NAICS",
+      "note": "Employment totals for the same establishments from tax records."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "county FIPS, NAICS, firm age/size",
+      "note": "Firm-level entry/exit vs worker-level hires and separations by firm age and size."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state FIPS",
+      "note": "Household survey flows vs administrative flows."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "state/county FIPS",
+      "note": "FRED carries selected QWI-derived state series."
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "state/county FIPS",
+      "note": "Regional wage income."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "via": "labour market flows",
+      "note": "Hires and quits rates inform Fed labour-market assessments."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "industry, state",
+      "note": "Survey- and payroll-based employment series to compare with the UI-wage-record flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "LEHD Job-to-Job Flows (J2J) bulk",
+      "url": "https://lehd.ces.census.gov/data/j2j/latest_release/",
+      "why": "Worker moves between employers, industries and states; same host and layout, another multi-hundred-GB set."
+    },
+    {
+      "name": "LEHD Post-Secondary Employment Outcomes (PSEO)",
+      "url": "https://lehd.ces.census.gov/data/pseo_experimental.html",
+      "why": "Earnings of graduates by institution and field."
+    },
+    {
+      "name": "LEHD Employment Hours (QWI Hours)",
+      "url": "https://lehd.ces.census.gov/data/",
+      "why": "Hours worked per quarter, newer LEHD product."
+    },
+    {
+      "name": "LEHD Schema label files",
+      "url": "https://lehd.ces.census.gov/data/schema/latest/",
+      "why": "Needed to decode QWI codes (industry, firm age, flags)."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "vanguard-fund-holdings",
+  "name": "Vanguard ETF and mutual fund full portfolio holdings (investor.vanguard.com JSON)",
+  "vertical": "funds",
+  "publisher": "The Vanguard Group",
+  "jurisdiction": "US",
+  "homepage": "https://investor.vanguard.com/",
+  "description": "Per-fund JSON of every stock and bond position (name, ticker, ISIN, CUSIP, SEDOL, shares, market value, percent weight, and for bonds coupon, maturity and face amount) behind the holdings tab of Vanguard's public fund pages, for about 90 ETFs and mutual funds (about 157k positions in all). Vanguard is the second-largest asset manager and index-fund holdings are the base of passive ownership of US and world equity and bond markets.",
+  "data_types": [
+    "holdings",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ticker",
+    "ISIN",
+    "CUSIP",
+    "SEDOL"
+  ],
+  "update_frequency": "monthly or quarterly snapshots (asOfDate in each response)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles at 0.2 s per request",
+    "endpoints": [
+      "https://investor.vanguard.com/vmf/api/{TICKER}/portfolio-holding/stock.json?start=1&count=5000",
+      "https://investor.vanguard.com/vmf/api/{TICKER}/portfolio-holding/bond.json?start=1&count=5000"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically a keyless JSON endpoint (a fetcher worked technically: 90 tickers, count capped at 5,000 per call so BND needs two pages, only the latest as-of date is served), but Vanguard's terms of use forbid automated access and copying of site data, so a bulk scrape is not permitted without Vanguard's written permission."
+  },
+  "license": {
+    "name": "Vanguard website Terms of Use (personal, non-commercial use only; automated access and copying prohibited)",
+    "url": "https://investor.vanguard.com/terms-conditions",
+    "redistribution": "no",
+    "notes": "Terms read 2026-12: licence is 'solely for your personal, informational, and noncommercial use'; users may not copy, redistribute or exploit site data, nor use 'devices or software that provide repeated automated access to this Site, other than those made generally available by Vanguard'. The /vmf/ endpoint is not documented as a public API."
+  },
+  "size": {
+    "records_estimate": 157000,
+    "bytes_estimate": 61000000,
+    "tokens_estimate": 19000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.18,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Live count of the size field for all 90 tickers (stock and bond sleeves, de-duplicated against identical mutual-fund share classes of the same portfolio): 157,121 positions. About 390 bytes per JSON row (500-row sample files are 189 KB) = about 61 MB; 3.17 bytes/token measured by ./ofd test = about 19M tokens. Same positions are public (lagged) in N-PORT, hence unique_fraction 0.18.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "etf-scraper (PyPI)",
+      "url": "https://github.com/nikulpatel3141/ETF-Scraper",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents Vanguard as one of its supported issuers via the same vmf endpoint style."
+    },
+    {
+      "name": "Vanguard public fund pages (network calls)",
+      "url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+      "license": "Vanguard terms",
+      "used": "yes",
+      "notes": "Endpoint pattern observed and confirmed live."
+    }
+  ],
+  "prior_art_searched": "PyPI/GitHub (etf-scraper, holdings_dl), web search for Vanguard holdings JSON.",
+  "fetch": {
+    "declared": "blocked",
+    "blocked_reason": "Vanguard's Terms of Use prohibit repeated automated access to investor.vanguard.com and copying of its data. Route that is permitted: the same fund holdings are public, lagged monthly, in SEC Form N-PORT (catalogued as sec-nport-data-sets, public domain), and Vanguard itself publishes holdings via its fund pages for individual viewing. A human could ask Vanguard for written permission or a data licence.",
+    "sample_limit": 6,
+    "full_fetch_notes": "A fetcher was tested (sample passed 2026-12-11, 6 tickers, 940 KB; real JSON holdings with ISIN/CUSIP/SEDOL); none is shipped unless Vanguard grants permission. Pages with start/count (max count 5000); 90 tickers (stock and bond sleeves), about 157k positions, about 60 MB. VXUS, VNLA, VFLQ, target-date and money-market funds return no holdings."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "ISIN / CUSIP",
+      "note": "Current holdings vs lagged monthly N-PORT filings of the same funds."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Map ticker to series and class ids."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Vanguard Group 13F aggregate vs fund-level holdings."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN / CUSIP / ticker",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Holding ticker to issuer CIK."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Holding ISIN to issuer LEI."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "reports_on",
+      "via": "fund series",
+      "note": "How Vanguard funds voted the shares they hold."
+    },
+    {
+      "to": "ssga-spdr-etf-holdings",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Peer issuer's daily holdings."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "ticker",
+      "note": "Peer issuer's daily holdings."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "reports_on",
+      "via": "adviser name",
+      "note": "Vanguard Group and Vanguard Advisers are registered advisers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Vanguard fund price, distribution and expense-ratio JSON (vmf API)",
+      "url": "https://investor.vanguard.com/investment-products/etfs/profile/vti",
+      "why": "Other panels of the fund page load from similar endpoints; not probed."
+    },
+    {
+      "name": "Vanguard Investment Stewardship",
+      "url": "https://corporate.vanguard.com/",
+      "why": "Proxy-voting policy and reports (old deep link moved)."
+    }
+  ]
+}

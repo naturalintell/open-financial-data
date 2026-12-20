@@ -1,0 +1,157 @@
+{
+  "id": "uk-indices-of-deprivation",
+  "name": "English Indices of Deprivation (IoD 2010, 2015, 2019, 2025) at LSOA level",
+  "vertical": "households-labor",
+  "publisher": "UK Ministry of Housing, Communities and Local Government (GOV.UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.gov.uk/government/collections/english-indices-of-deprivation",
+  "description": "The official relative measure of deprivation for each of England's roughly 33,000 Lower-layer Super Output Areas: scores, ranks and deciles for the Index of Multiple Deprivation and its seven domains (income, employment, education, health, crime, barriers to housing, living environment), plus income deprivation affecting children and older people and population denominators, for four vintages. It is the standard small-area stress and affluence covariate for UK lending, property, insurance and local-authority finance analysis.",
+  "data_types": [
+    "small-area deprivation indices",
+    "geographic statistics",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "LSOA code (2011 or 2021)",
+    "local authority district code",
+    "IMD rank/decile"
+  ],
+  "update_frequency": "every 4-6 years (2010, 2015, 2019, 2025)",
+  "coverage": {
+    "start": "2010",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; GOV.UK content API plus assets.publishing.service.gov.uk",
+    "endpoints": [
+      "https://www.gov.uk/api/content/government/statistics/english-indices-of-deprivation-2025",
+      "https://assets.publishing.service.gov.uk/media/<id>/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Four csv downloads of about 8-10 MB each, discovered through a keyless GOV.UK JSON API; 11 further xlsx workbooks per vintage are listed in the manifest but only the all-in-one csv is fetched."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "yes",
+    "notes": "OGL v3.0, attribution to MHCLG."
+  },
+  "size": {
+    "records_estimate": 131000,
+    "bytes_estimate": 37300000,
+    "tokens_estimate": 11700000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The four all-in-one csvs sum to 37.3 MB (9.9 MB 2025, 9.7 MB 2019, 9.8 MB 2015, 7.9 MB 2010, from GOV.UK attachment sizes), about 32,800 LSOAs each, divided by 3.18 bytes/token measured by ./ofd test. Excludes the xlsx workbooks (another ~190 MB, mostly the same indicators in sheet form).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GOV.UK content API",
+      "url": "https://content-api.publishing.service.gov.uk/reference.html",
+      "license": "OGL v3.0",
+      "used": "yes",
+      "notes": "Used to enumerate attachments per release instead of scraping the HTML page."
+    },
+    {
+      "name": "mySociety composite IMD (UK-wide)",
+      "url": "https://github.com/mysociety/composite_uk_imd",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "UK-wide composite across England, Wales, Scotland and Northern Ireland; lead for non-English indices."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "No limit: lists attachments for four releases through the content API, writes manifest.json, downloads each all-in-one csv (about 37 MB total). Add the xlsx workbooks (Files 2-9) from the manifest for domain and underlying-indicator detail."
+  },
+  "edges": [
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "joins_on",
+      "via": "LSOA code (LSOA11CD / LSOA21CD)",
+      "note": "ONSPD maps postcodes to LSOA and carries IMD deciles; this file gives the full domain scores."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "joins_on",
+      "via": "LSOA via postcode",
+      "note": "Sale prices by deprivation decile."
+    },
+    {
+      "to": "uk-house-price-index",
+      "type": "joins_on",
+      "via": "local authority district code",
+      "note": "LAD-level price index against LAD summaries."
+    },
+    {
+      "to": "uk-epc-register",
+      "type": "joins_on",
+      "via": "LSOA via postcode",
+      "note": "Energy performance by deprivation."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "LSOA via registered-office postcode",
+      "note": "Company formation by local deprivation."
+    },
+    {
+      "to": "uk-fos-half-yearly-complaints-data",
+      "type": "reports_on",
+      "via": "local authority / LSOA",
+      "note": "Complaint volumes can be normalised against deprived-area populations."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "via": "LAD code",
+      "note": "ONS regional statistics for the same local authorities."
+    },
+    {
+      "to": "census-saipe",
+      "type": "complements",
+      "via": "small-area poverty",
+      "note": "US counterpart: model-based small-area poverty estimates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Scottish Index of Multiple Deprivation (SIMD 2020v2)",
+      "url": "https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/",
+      "why": "Data-zone level deprivation for Scotland."
+    },
+    {
+      "name": "Welsh Index of Multiple Deprivation (WIMD 2019)",
+      "url": "https://statswales.gov.wales/Catalogue/Community-Safety-and-Social-Inclusion/Welsh-Index-of-Multiple-Deprivation",
+      "why": "LSOA level for Wales."
+    },
+    {
+      "name": "Northern Ireland Multiple Deprivation Measure 2017",
+      "url": "https://www.nisra.gov.uk/statistics/deprivation/northern-ireland-multiple-deprivation-measure-2017-nimdm2017",
+      "why": "Super output areas for Northern Ireland."
+    },
+    {
+      "name": "IoD xlsx workbooks (domains, sub-domains, underlying indicators)",
+      "url": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025",
+      "why": "Indicator-level detail, listed in this source's manifest."
+    }
+  ]
+}

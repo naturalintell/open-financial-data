@@ -1,0 +1,138 @@
+{
+  "id": "uk-datagov-ckan-finance",
+  "name": "data.gov.uk catalogue: finance, tax, spending and company datasets",
+  "vertical": "public-finance",
+  "publisher": "UK Government Digital Service (data.gov.uk)",
+  "jurisdiction": "GB",
+  "homepage": "https://data.gov.uk/",
+  "description": "One record per dataset in the UK open-data catalogue (CKAN, ~61k datasets from central government, local councils, NHS and regulators) that matches one of 30 finance terms: title, description, publisher, tags, licence and every resource with format and URL. It is the finder for the thousands of 'spend over 25,000 pounds' council and department transaction files, budgets, accounts, FCA and PRA statistics and procurement releases.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CKAN dataset id",
+    "publisher organisation",
+    "resource URL"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; fetcher throttles per host",
+    "endpoints": [
+      "https://ckan.publishing.service.gov.uk/api/3/action/package_search"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API, plain paged GETs."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 for the portal; each dataset has its own licence",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "Metadata carries per-dataset licence ids (mostly OGL, some non-commercial or unspecified). Redistribution of the metadata follows OGL attribution; resources need individual checks."
+  },
+  "size": {
+    "records_estimate": 10936,
+    "bytes_estimate": 24136574,
+    "tokens_estimate": 7836550,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by running the full fetch (limit=None) once: 10,936 unique datasets from the 30 terms, 24,136,574 bytes of JSONL in 85 s; tokens = bytes / 3.08 bytes per token from ./ofd test. The 60-record sample (1.19 KB per record) under-represented the deep hits (2.2 KB per record on average). Relevance check on the full run: about 43 percent of titles contain a finance keyword; the rest are keyword noise, kept because the crawl cannot tell them apart.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ckanapi (PyPI)",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official CKAN client; confirmed package_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency."
+    },
+    {
+      "name": "CKAN Action API documentation",
+      "url": "https://docs.ckan.org/en/latest/api/index.html",
+      "license": "CC-BY-SA",
+      "used": "yes",
+      "notes": "package_search endpoint, 1,000-row page cap and 10,000-row start+rows window."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for CKAN clients; data.gov.uk developer docs (it exposes the standard CKAN Action API at ckan.publishing.service.gov.uk).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: for each of 30 terms pages 500 rows at a time up to the CKAN 10,000-row window, de-duplicates by dataset id and writes one JSONL file. Measured: about 85 s, ~24 MB of JSONL, 10,936 datasets. Note: the match is keyword relevance, so many hits are not financial (seabed surveys match 'bank', 'fund'); filter on organisation or tags when selecting spend files. No term hit the 10,000-row window."
+  },
+  "edges": [
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "reports_on",
+      "via": "dataset: Contracts Finder",
+      "note": "Catalogues departmental procurement releases and spend files."
+    },
+    {
+      "to": "360giving-grants-uk",
+      "type": "reports_on",
+      "via": "publisher file URL",
+      "note": "Many 360Giving grant files are listed as data.gov.uk datasets."
+    },
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "reports_on",
+      "via": "dataset id",
+      "note": "Price Paid Data is one of the catalogue entries."
+    },
+    {
+      "to": "data-europa-eu-catalogue-finance",
+      "type": "complements",
+      "via": "dataset title/publisher",
+      "note": "European portal harvests many national catalogues; UK is outside it since Brexit."
+    },
+    {
+      "to": "canada-open-government-ckan-finance",
+      "type": "complements",
+      "via": "CKAN schema",
+      "note": "Same CKAN API shape, another jurisdiction."
+    },
+    {
+      "to": "datagov-catalog-finance",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "US federal equivalent catalogue."
+    },
+    {
+      "to": "uk-hmrc-govuk-publications",
+      "type": "complements",
+      "via": "publisher (HMRC); dataset title",
+      "note": "About 165 catalogue entries are HMRC statistics and tax receipt tables that also appear as gov.uk publications."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Spend over 25,000 pounds council transaction files (aggregated)",
+      "url": "https://data.gov.uk/search?q=spend+over+25000",
+      "why": "Thousands of per-council per-month CSVs; a bulk crawler over this catalogue's resources would give a UK local-government transaction corpus."
+    },
+    {
+      "name": "NHS England and DHSC accounts and finance releases",
+      "url": "https://data.gov.uk/search?publisher=nhs-england",
+      "why": "Large uniform financial files reachable from this catalogue."
+    }
+  ]
+}

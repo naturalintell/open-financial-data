@@ -1,0 +1,203 @@
+{
+  "id": "legistar-municipal-legislation",
+  "name": "Legistar municipal legislation: matters and staff-report PDFs of 19 US city and county councils",
+  "vertical": "public-finance",
+  "publisher": "Granicus Legistar (hosted by each city or county clerk)",
+  "jurisdiction": "US",
+  "homepage": "https://webapi.legistar.com/",
+  "description": "Ordinances, resolutions, council budget actions, contract approvals and clerk files that 19 large US councils (Seattle, King County, San Francisco, Oakland, Denver, Boston, San Jose, Nashville, Baltimore, Columbus, Phoenix, St Paul, Long Beach, Fresno, Sacramento, Milwaukee, Pittsburgh, Detroit, Miami-Dade) keep on Legistar, with the legislative wording from the API and links to attached staff reports. Property-tax levies, bond authorisations and reimbursement resolutions, rate ordinances, labour contracts, tax abatements and development agreements are enacted here.",
+  "data_types": [
+    "legislation",
+    "reports",
+    "text"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "MatterId",
+    "MatterFile (e.g. CB 118329, Ord 12345)",
+    "Legistar client name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990s (varies by city)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "no documented limit; shared 0.2 s per-host throttle. Some cities (NYC, Chicago, Austin, LA, Portland, Houston, Dallas, San Diego) are behind a token or an edge block and are excluded.",
+    "endpoints": [
+      "https://webapi.legistar.com/v1/{client}/matters?$top=1000&$skip=n&$orderby=MatterId",
+      "https://webapi.legistar.com/v1/{client}/matters/{MatterId}/versions",
+      "https://webapi.legistar.com/v1/{client}/matters/{MatterId}/texts/{MatterTextId}",
+      "https://webapi.legistar.com/v1/{client}/matters/{MatterId}/attachments",
+      "(attachment PDFs on legistar2.granicus.com are disallowed by that host's robots.txt and are not fetched)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and unthrottled API, but about three requests per matter over 583k matters (about 1.8M calls, about 100 hours at the polite throttle), per-entity crawling. Attachment PDFs are not collectable from legistar2.granicus.com (robots.txt Disallow /), so only the API text, which is short, is fetched; the construction step adds nothing but the finance filter."
+  },
+  "license": {
+    "name": "Public records of US local governments (no copyright claimed in most cases)",
+    "url": "https://webapi.legistar.com/Home/Terms",
+    "redistribution": "unknown",
+    "notes": "Municipal records are public by law; webapi.legistar.com publishes no licence or terms (its /Home/Terms URL returns Access Denied to scripts), the API is open without registration for these clients, per-city terms were not checked. webapi.legistar.com has no robots.txt; legistar2.granicus.com (attachment PDFs) disallows all crawlers, which fetch.py respects."
+  },
+  "size": {
+    "records_estimate": 583000,
+    "bytes_estimate": 1100000000,
+    "tokens_estimate": 40000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later rebuild. The original estimate (285M) assumed 14k characters per matter including staff-report PDFs on legistar2.granicus.com, whose robots.txt is 'User-agent: * Disallow: /', so those are not collected. Counts: paging every client with $select=MatterId,MatterTypeName on 2026-12-11 gives 599,728 matters, 16,721 of them appointments, so about 583k records after dropping appointments (a few more personnel/claim matters also dropped). Text actually fetched is MatterTextPlain from the API: measured on 25 random matters per client for 8 clients, mean characters per matter (including matters with no text) Seattle 2.0k, King County 0.9k, San Francisco 0.4k, Denver 0.3k, Boston 0.05k, Phoenix 1.4k, Milwaukee 2.3k, Columbus 4.4k; weighting by matter counts and assuming 1.5k for the 8 unmeasured clients gives about 1.06G characters = 260M tokens at 4.1 chars per token. Financial share 15 percent (budget, levy, tax, rate, MOU, bond actions: measured on 46 Seattle matters in the first pass, not re-measured) gives about 40M tokens. Only a handful of permitted-host PDFs add to this. Confidence low: 25 matters per client, Columbus dominates the mean.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Granicus Legistar Web API documentation",
+      "url": "https://webapi.legistar.com/Help",
+      "license": "vendor documentation",
+      "used": "yes",
+      "notes": "Endpoint patterns for matters, attachments, events, event items."
+    },
+    {
+      "name": "City Bureau / Documenters 'councilmatic' (datamade/django-councilmatic)",
+      "url": "https://github.com/datamade/django-councilmatic",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Open-source scrapers that mirror Legistar through the same Web API for Chicago, NYC and other cities."
+    },
+    {
+      "name": "opencivicdata/python-legistar-scraper",
+      "url": "https://github.com/opencivicdata/python-legistar-scraper",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Scraper for Legistar sites without a usable API."
+    },
+    {
+      "name": "Council Data Project cdp-backend",
+      "url": "https://github.com/CouncilDataProject/cdp-backend",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Ingests Legistar events for Seattle and other cities and attaches transcripts."
+    }
+  ],
+  "prior_art_searched": "GitHub (datamade, opencivicdata, CouncilDataProject), Legistar API help page; ./ofd search legistar (no hit).",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "Full run iterates 19 clients (599,728 matters counted on 2026-12-11, 16,721 appointments, more personnel orders and claims skipped). matters.jsonl per client is appended and skipped on rerun by MatterId. Per matter: attachments, versions and one text request, about 1.8M requests in all, roughly 100 hours at the shared 0.2 s throttle. Attachment PDFs are downloaded only where the host's robots.txt allows it; legistar2.granicus.com (robots.txt: User-agent * Disallow /) holds almost all of them, so the sample, and the bulk of the full run, is the API text only. Other Legistar tenants (about 1,000 exist) can be added to CLIENTS after a probe of /bodies."
+  },
+  "edges": [
+    {
+      "to": "localview-public-meeting-transcripts",
+      "type": "complements",
+      "via": "Census place",
+      "note": "written council record versus spoken meeting transcript for the same cities"
+    },
+    {
+      "to": "us-socrata-payments-contracts-payroll",
+      "type": "reports_on",
+      "via": "city, vendor, contract number",
+      "note": "contract approvals in matters precede payments in the open-data portals"
+    },
+    {
+      "to": "us-city-building-permits",
+      "type": "reports_on",
+      "via": "city, address",
+      "note": "development agreements and rezonings precede permits"
+    },
+    {
+      "to": "msrb-emma",
+      "type": "reports_on",
+      "via": "issuer name",
+      "note": "bond ordinances authorise the issues whose official statements are on EMMA"
+    },
+    {
+      "to": "irs-soi-tax-exempt-bond-statistics",
+      "type": "complements",
+      "via": "issuer type",
+      "note": "aggregate municipal bond issuance"
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "complements",
+      "via": "city",
+      "note": "abatement programmes enacted by council"
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "joins_on",
+      "via": "place name, FIPS",
+      "note": "place identifiers for each client"
+    },
+    {
+      "to": "census-qspp-govspension-api",
+      "type": "complements",
+      "via": "government unit",
+      "note": "pension funding actions"
+    },
+    {
+      "to": "legistar-event-agendas-and-minutes",
+      "type": "complements",
+      "via": "Legistar client, MatterId / EventId",
+      "note": "a separate source takes event agenda and minutes PDFs; this one takes matter records and their attachments (staff reports, ordinance text). Agenda packets can repeat some attachments, so a small overlap (under 15 percent) is possible and was not subtracted"
+    },
+    {
+      "to": "meetingbank-city-council-transcripts",
+      "type": "complements",
+      "via": "city, MatterFile",
+      "note": "MeetingBank agenda items link to the same legislative files"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Other open Legistar tenants",
+      "url": "https://webapi.legistar.com/v1/{client}/bodies",
+      "why": "about 1,000 jurisdictions use Legistar; each can be probed for HTTP 200 and added, multiplying the corpus several times"
+    },
+    {
+      "name": "Legistar events and event items (minutes, agenda packets)",
+      "url": "https://webapi.legistar.com/v1/seattle/events",
+      "why": "EventAgendaFile and EventMinutesFile are PDFs of full agenda packets and minutes"
+    },
+    {
+      "name": "CivicPlus Municode meetings, Granicus Agenda Management, BoardDocs, Novus, PrimeGov",
+      "url": "https://www.granicus.com/",
+      "why": "other agenda platforms with public portals, each needs its own scraper; thousands of school boards on BoardDocs"
+    },
+    {
+      "name": "Planning commission staff reports (Accela / city planning portals)",
+      "url": "https://www.sfplanning.org/",
+      "why": "development approvals, environmental reviews and fee studies"
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Matter records and their legislative text versions come from the Legistar API; staff-report PDFs are collected only from hosts whose robots.txt allows crawling, and pdftotext turns those into text.",
+    "inputs": [
+      "matters.jsonl per client (API JSON with title, type, body, status, MatterText plain-text versions and attachment links)",
+      "attachment PDFs under 15 MB, only from hosts whose robots.txt allows it (legistar2.granicus.com does not)"
+    ],
+    "steps": [
+      "./ofd fetch legistar-municipal-legislation (full run) into <client>/matters.jsonl (texts included) and <client>/pdf/",
+      "the matter text is already plain text in matters.jsonl field texts[].text; no step needed",
+      "optional for the few PDFs that were collected: for f in <client>/pdf/*.pdf; do pdftotext -layout \"$f\" \"${f%.pdf}.txt\"; done and join on the MatterId prefix",
+      "finance filter: keep MatterTypeName in Ordinance, Resolution, Council Budget Action, Information Item, Clerk File whose title or text matches budget, levy, tax, bond, fund, appropriation, rate, MOU, contract, abatement, development agreement, lease, purchase"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, separate binary)"
+    ],
+    "compute": "About 1.8M HTTP requests (matters pages, attachments, versions, texts per matter) at the 0.2 s per-host throttle on webapi.legistar.com, so about 100 hours of wall clock, no GPU; pdftotext only for the few permitted PDFs."
+  }
+}

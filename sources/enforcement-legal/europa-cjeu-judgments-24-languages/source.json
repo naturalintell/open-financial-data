@@ -1,0 +1,134 @@
+{
+  "id": "europa-cjeu-judgments-24-languages",
+  "name": "EUROPA: Court of Justice of the EU judgments in all 24 languages (Hugging Face, NCube/europa)",
+  "vertical": "enforcement-legal",
+  "publisher": "NCube (Salmon et al., ACL 2024) from Publications Office of the EU / EUR-Lex",
+  "jurisdiction": "EU",
+  "homepage": "https://huggingface.co/datasets/NCube/europa",
+  "description": "284,957 full-text records of Court of Justice and General Court judgments, about 19,300 judgments each in up to 24 official EU languages, with the Court's own keyphrases. One record is one judgment in one language (celex_id, lang, input_text, keyphrases). Covers tax and VAT, competition and state aid, free movement of capital and services, consumer credit, trade marks and other economic law, the full reasoning text rather than the OJ case notices.",
+  "data_types": [
+    "court judgments",
+    "case law",
+    "keyphrases"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "CELEX",
+    "ECLI"
+  ],
+  "update_frequency": "static snapshot (scraped 2023)",
+  "coverage": {
+    "start": "1954",
+    "end": "2023"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key",
+    "endpoints": [
+      "https://huggingface.co/datasets/NCube/europa/resolve/main/data/{split}-{n}-of-{N}.parquet",
+      "https://datasets-server.huggingface.co/first-rows?dataset=NCube/europa&config=default&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "25 static parquet files, 5.2 GB, direct HTTPS, no key. Needs pyarrow to read them; the sample preview endpoint truncates long cells to 100 characters, the files do not."
+  },
+  "license": {
+    "name": "MIT (dataset card); underlying CJEU texts under Commission Decision 2011/833/EU reuse policy",
+    "url": "https://huggingface.co/datasets/NCube/europa",
+    "redistribution": "yes",
+    "notes": "Dataset card says MIT; the judgments are EU documents reusable with acknowledgement."
+  },
+  "size": {
+    "records_estimate": 284957,
+    "bytes_estimate": 11000000000,
+    "tokens_estimate": 520000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "cjeu-case-law-cellar"
+    ],
+    "method": "Real counts from the datasets-server size API: 284,957 rows, dataset_size 11.44 GB (train 131,076, valid 63,373, test 90,508), i.e. about 40 KB per record. Whitespace padding in the text is about 5%, so about 10.9 GB of clean text = 2.6B tokens at 4.2 bytes per token. This is 19,300 judgments x 24 languages: roughly 23/24 of it is translation of the same judgments. English (1/24) is held by cjeu-case-law-cellar, hence unique_fraction 0.95. Financial share: CJEU case law is general; from the keyphrases of the 30 preview rows and the Court's subject mix (VAT and customs, competition and state aid, capital, establishment and services, consumer credit, versus trade marks, environment, public health, staff) 0.35 is taken as the finance/economic-law share: tokens_estimate = 2.6B x 0.35 = 0.9B. The share is a judgement from a tiny sample, so confidence is low. Mean length was not measured on a spread sample (the preview truncates cells); the figure rests on the published dataset size. REVISED FINANCIAL SHARE (the audit of eurlex-resources-multilingual measured 14 percent on 130 English acts with a strict heading match; the keyword proxy above is generous): Stricter reading of the CJEU subject mix (VAT and customs, competition and state aid, free movement of capital, consumer credit and company law only): 0.20. Whole-corpus figure 2.6B tokens x 0.20 = 0.52B recorded in tokens_estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NCube/europa (Hugging Face)",
+      "url": "https://huggingface.co/datasets/NCube/europa",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "The dataset itself; fetcher downloads its parquet files."
+    },
+    {
+      "name": "EUROPA paper and code (Salmon, Bakhsh, Tsatsaronis et al.)",
+      "url": "https://arxiv.org/abs/2403.00252",
+      "license": "paper",
+      "used": "consulted",
+      "notes": "Describes the EUR-Lex scrape and keyphrase extraction."
+    },
+    {
+      "name": "Cellar REST via cjeu-case-law-cellar",
+      "url": "https://publications.europa.eu/webapi/rdf/sparql",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Live route with Accept-Language per language, one request per judgment and language (difficulty 3)."
+    }
+  ],
+  "prior_art_searched": "Hugging Face datasets search, arXiv, EUR-Lex reuse page",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "25 parquet files (train 9, valid 6, test 10), 5.2 GB. Read with pyarrow; columns celex_id, lang, input_text, keyphrases. The splits are random, so union all three. Snapshot of 2023 judgments; later judgments need the Cellar route in cjeu-case-law-cellar with Accept-Language."
+  },
+  "edges": [
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Same judgments; this source carries all 24 language versions, the Cellar source English plus orders and AG opinions."
+    },
+    {
+      "to": "eurlex-resources-multilingual",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "OJ C case notices in 24 languages; this source holds the full judgment text."
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "CELEX",
+      "note": "Judgments interpret the regulations and directives held in eur-lex."
+    },
+    {
+      "to": "ec-competition-cases",
+      "type": "reports_on",
+      "via": "case number",
+      "note": "Court rulings on Commission competition and state aid decisions."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "note": "Legislative background to the law the Court interprets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "InCaseLaw / CURIA multilingual judgments",
+      "url": "https://curia.europa.eu/",
+      "why": "Official source, but curia.europa.eu is JavaScript and bot guarded; Cellar is the open route."
+    },
+    {
+      "name": "MultiLegalPile caselaw and legislation subsets",
+      "url": "https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile",
+      "why": "National court decisions of EU states in their own languages."
+    }
+  ]
+}

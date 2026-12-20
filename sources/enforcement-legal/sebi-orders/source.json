@@ -1,0 +1,162 @@
+{
+  "id": "sebi-orders",
+  "name": "SEBI enforcement orders (adjudication, final, settlement, interim orders and SAT/court orders)",
+  "vertical": "enforcement-legal",
+  "publisher": "Securities and Exchange Board of India",
+  "jurisdiction": "IN",
+  "homepage": "https://www.sebi.gov.in/enforcement/orders.html",
+  "description": "SEBI's published orders against issuers, brokers, advisers and individuals: front-running, insider trading, disclosure breaches, unregistered advice, with the full order text (PDF) and date. About 12,000 listed items; the principal enforcement record for the Indian securities market.",
+  "data_types": [
+    "enforcement orders",
+    "adjudication orders",
+    "regulatory decisions"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "respondent name / PAN not shown",
+    "order title",
+    "SEBI order page id (_NNNNN.html)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; site WAF blocks scripted POSTs, so the fetcher uses GET date windows only.",
+    "endpoints": [
+      "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=2&ssid=9&smid=6&fromDate=DD-MM-YYYY&toDate=DD-MM-YYYY",
+      "https://www.sebi.gov.in/enforcement/orders/{mon-yyyy}/{slug}_{id}.html",
+      "https://www.sebi.gov.in/sebi_data/attachdocs/{mon-yyyy}/{file}.pdf",
+      "https://www.sebi.gov.in/sebirss.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No pager API (AJAX pager is behind a WAF); GET date-window bisection works but needs ~300 monthly windows plus ~24,000 page/PDF fetches, and the WAF could tighten."
+  },
+  "license": {
+    "name": "SEBI Website Policy (reproduction with permission)",
+    "url": "https://www.sebi.gov.in/website-policy.html",
+    "redistribution": "conditional",
+    "notes": "Copyright Policy: material may be reproduced free of charge after taking permission by email, must be reproduced accurately, not in a misleading context, with the source acknowledged; third-party material excluded. No ban on automated access is stated. Orders name individuals."
+  },
+  "size": {
+    "records_estimate": 12050,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 120000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listing shows 482 pages x 25 = ~12,050 orders. 4 recent PDFs held 41k-177k characters (mean 96k, ~22k tokens) but older and appeal-notice items are far shorter; assume ~10k tokens average => ~120M. Bytes assume ~0.7 MB average PDF. Window counts re-checked 2026-12: 77 (Mar 2010), 110 (Mar 2018), 32 (Mar 2024), 82 (Mar 2025) per month, consistent with ~12-15k.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Mendeley: Securities law enforcement in India (~8,000 SEBI orders)",
+      "url": "https://data.mendeley.com/datasets/ppdk9pzfdp/2",
+      "license": "see dataset",
+      "used": "consulted",
+      "notes": "Academic analysis of SEBI orders PDFs; confirms PDF route."
+    },
+    {
+      "name": "SEBI RSS feed",
+      "url": "https://www.sebi.gov.in/sebirss.xml",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Latest items only."
+    }
+  ],
+  "prior_art_searched": "GitHub/web search for SEBI order scrapers (none for enforcement orders), SEBI RSS, the site's own JS (entry.js).",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = newest N orders from the last 60 days (page + PDF). Full run walks monthly windows from 2000, bisecting any window that returns 25 rows; resumable (per-month list files and existing downloads are skipped). Expect hours."
+  },
+  "edges": [
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "respondent name / appeal",
+      "note": "Appeals from SEBI orders reach High Courts."
+    },
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "respondent name",
+      "note": "Supreme Court appeals from SAT and SEBI."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "reports_on",
+      "via": "company name / scrip code",
+      "note": "Orders concern listed issuers' disclosures and trading."
+    },
+    {
+      "to": "nse-india-bhavcopy",
+      "type": "reports_on",
+      "via": "scrip / dates",
+      "note": "Trading patterns in front-running and manipulation orders."
+    },
+    {
+      "to": "bse-india-bhavcopy",
+      "type": "reports_on",
+      "via": "scrip / dates",
+      "note": "Same, BSE side."
+    },
+    {
+      "to": "sebi-aif-register",
+      "type": "reports_on",
+      "via": "registered entity name",
+      "note": "Orders against AIFs and registered intermediaries."
+    },
+    {
+      "to": "india-amfi-nav",
+      "type": "reports_on",
+      "via": "fund name",
+      "note": "Orders involving mutual funds."
+    },
+    {
+      "to": "india-ibbi-order-pdfs",
+      "type": "complements",
+      "via": "company / respondent name"
+    },
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "complements",
+      "via": "respondent name (cross-market enforcement)"
+    },
+    {
+      "to": "sebi-fpi-fvci-registers",
+      "type": "complements",
+      "via": "registered entity name"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "respondent name (cross-border cases)"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAT (Securities Appellate Tribunal) orders",
+      "url": "https://sat.gov.in/",
+      "why": "Appeal decisions on SEBI orders."
+    },
+    {
+      "name": "SEBI settlement orders and informal guidance",
+      "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=2&ssid=9&smid=0",
+      "why": "Other enforcement subsections of the same listing."
+    }
+  ]
+}

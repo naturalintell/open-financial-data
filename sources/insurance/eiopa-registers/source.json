@@ -1,0 +1,159 @@
+{
+  "id": "eiopa-registers",
+  "name": "EIOPA Register of Insurance Undertakings",
+  "vertical": "insurance",
+  "publisher": "European Insurance and Occupational Pensions Authority (EIOPA)",
+  "jurisdiction": "EU",
+  "homepage": "https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings",
+  "description": "Weekly-updated register of every authorised insurance and reinsurance undertaking in the EEA as reported by national supervisors: official and local name, home country and supervisor, national identification code, LEI, registration and operation dates, address, website, and each cross-border relationship (freedom of services, branches) by host country. About 15,350 active and 6,550 non-active rows. It is the entity spine for European insurance.",
+  "data_types": [
+    "entity register",
+    "regulatory register",
+    "cross-border passporting"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "LEI",
+    "national identification code",
+    "NCA",
+    "home country",
+    "host country"
+  ],
+  "update_frequency": "weekly (Fridays)",
+  "coverage": {
+    "start": "current register plus non-active history",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No key. Server returns HTTP 429 if hit repeatedly; the fetcher makes six requests in total.",
+    "endpoints": [
+      "https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "No bulk file, but the page's own Export link returns the full result as CSV: GET page, POST Search (activity filter), POST Export with the hidden VIEWSTATE fields. Works without JavaScript and takes about 20 seconds. Fragile if EIOPA redesigns the form."
+  },
+  "license": {
+    "name": "EIOPA legal notice (reuse with attribution)",
+    "url": "https://www.eiopa.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "EIOPA disclaims liability for accuracy and says national registers prevail. Reuse allowed with acknowledgement of EIOPA as source."
+  },
+  "size": {
+    "records_estimate": 21900,
+    "bytes_estimate": 7140000,
+    "tokens_estimate": 2400000,
+    "kind": "tabular",
+    "method": "Full run measured: active export 4,895,911 bytes (15,350 rows) plus non-active export 2,244,711 bytes (about 6,550 rows) = 7.14 MB. About 3.0 bytes per token for name/address/code CSV (estimated; test.json measured 4.9 MB single file).",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EIOPA register page export button (official)",
+      "url": "https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings",
+      "license": "EIOPA legal notice",
+      "used": "yes",
+      "notes": "The fetcher replays the page's own search and export postbacks."
+    },
+    {
+      "name": "EIOPA register of insurance undertakings (new public site)",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/registers-and-databases_en",
+      "license": "EIOPA legal notice",
+      "used": "no",
+      "notes": "The redesigned site rate-limited the probe (HTTP 429) and links back to register.eiopa.europa.eu."
+    }
+  ],
+  "prior_art_searched": "GitHub for scrapers of the EIOPA register (none found), EIOPA site and its register subdomain.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts register states: 1 = active undertakings only, otherwise active and non-active. Each state is one export (about 5 MB and 2 MB). Output files are skipped when they exist, so delete them to refresh the weekly snapshot. Uses an explicit honest User-Agent because the site is sensitive to automated clients."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "2,274 distinct LEIs among active undertakings; GLEIF adds legal form, address and parent relationships."
+    },
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "complements",
+      "via": "country",
+      "note": "Undertakings in the register are those whose reporting rolls into the statistics."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "national identification code",
+      "note": "National company registry records for the same entities."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Wikidata carries LEI property for many insurers."
+    },
+    {
+      "to": "naic-data",
+      "type": "complements",
+      "via": "entity name/LEI",
+      "note": "US counterpart: NAIC company information for US-licensed insurers."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "via": "Directive 2009/138/EC art. 8 of Regulation (EU) 1094/2010",
+      "note": "EIOPA is required to publish the register under its founding regulation and Solvency II licensing rules."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "LEI",
+      "note": "ESMA registers cover investment firms and funds, sister EU supervisory register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EIOPA Register of IORPs (pension funds)",
+      "url": "https://register.eiopa.europa.eu/registers/register-of-institutions-for-occupational-retirement-provision",
+      "why": "Same form technique returns CSV of EU occupational pension institutions."
+    },
+    {
+      "name": "EIOPA database of pension plans and products in the EEA",
+      "url": "https://register.eiopa.europa.eu/registers/database-of-pension-plans-and-products-in-the-eea",
+      "why": "Product-level pension register."
+    },
+    {
+      "name": "EIOPA Register of Insurance Intermediaries",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/registers-and-databases_en",
+      "why": "Links to national intermediary registers."
+    },
+    {
+      "name": "EIOPA global systemically important insurer list and FSB lists",
+      "url": "https://www.fsb.org/work-of-the-fsb/policy-development/addressing-structural-vulnerabilities-from-asset-management-activities/",
+      "why": "Entity lists tied to LEIs of major insurers."
+    },
+    {
+      "name": "FCA Financial Services Register",
+      "url": "https://register.fca.org.uk/",
+      "why": "UK authorised insurers and intermediaries; REST API needs a key."
+    },
+    {
+      "name": "Lloyd's market directory and syndicate list",
+      "url": "https://www.lloyds.com/market-resources/market-directory",
+      "why": "Lloyd's managing agents and syndicates, not in EIOPA after Brexit."
+    }
+  ]
+}

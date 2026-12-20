@@ -1,0 +1,167 @@
+{
+  "id": "un-hs-classification",
+  "name": "Harmonized System and product classifications with concordances (UN Comtrade, UNSD, WCO HS)",
+  "vertical": "trade-supply-chain",
+  "publisher": "UN Statistics Division / UN Comtrade (classification of the World Customs Organization)",
+  "jurisdiction": "Global",
+  "homepage": "https://unstats.un.org/unsd/classifications/Econ",
+  "description": "The code lists that every trade dataset is keyed on: all vintages of the Harmonized System (HS 1992 to HS 2022, about 5,600 six-digit subheadings with descriptions), SITC revisions 1 to 4 and Broad Economic Categories, plus the UN conversion and correlation tables that map HS vintages to each other and to SITC and BEC. Without them tariffs, customs flows and export controls cannot be joined across years or nomenclatures.",
+  "data_types": [
+    "classification tables",
+    "concordances",
+    "reference data"
+  ],
+  "formats": [
+    "json",
+    "xlsx",
+    "csv"
+  ],
+  "identifiers": [
+    "HS 2/4/6 digit code",
+    "SITC code",
+    "BEC code",
+    "HS vintage (H0-H6)"
+  ],
+  "update_frequency": "every 5 years (HS revisions); correlation tables on release",
+  "coverage": {
+    "start": "1988",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://comtradeapi.un.org/files/v1/app/reference/ListofReferences.json",
+      "https://unstats.un.org/unsd/classifications/Econ/tables/HS2022toHS2017ConversionAndCorrelationTables.xlsx",
+      "https://raw.githubusercontent.com/datasets/harmonized-system/main/data/harmonized-system.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Small static files; xlsx concordances need a spreadsheet parser later."
+  },
+  "license": {
+    "name": "UN public data / ODC-PDDL (GitHub mirror)",
+    "url": "https://unstats.un.org/unsd/classifications/Econ",
+    "redistribution": "conditional",
+    "notes": "UN classification files are published for free use; the HS nomenclature itself is WCO copyright and the UN files are distributed under UN terms. The GitHub mirror is ODC-PDDL-1.0. The Comtrade reference JSON files are served by comtradeapi.un.org and fall under the UN Comtrade licence; the UNSD xlsx tables and the GitHub CSV are separate."
+  },
+  "size": {
+    "records_estimate": 120000,
+    "bytes_estimate": 21000000,
+    "tokens_estimate": 6000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Comtrade classification JSON files measured live: 17,061,518 bytes for all 'cmd:' files; plus ~1.5 MB of xlsx concordances and 0.85 MB GitHub csv; ~21 MB / 3.5 bytes per token (./ofd test measured 4.0 on a mixed sample) = ~6M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "datasets/harmonized-system",
+      "url": "https://github.com/datasets/harmonized-system",
+      "license": "ODC-PDDL-1.0",
+      "used": "yes",
+      "notes": "CSV of HS codes with sections, used directly."
+    },
+    {
+      "name": "UNSD classification downloads",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/tables/",
+      "license": "UN terms",
+      "used": "yes",
+      "notes": "Conversion and correlation tables."
+    },
+    {
+      "name": "comtradeapicall reference data",
+      "url": "https://github.com/uncomtrade/comtradeapicall",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the reference file location."
+    }
+  ],
+  "prior_art_searched": "UNSD Econ classifications site, GitHub datasets org, Comtrade reference list, GitHub search for harmonized system csv",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit>0 selects the sample set (Comtrade HS and H6 files, one xlsx, GitHub csvs). Full run: ~22 Comtrade JSON files (17 MB), 5 UNSD xlsx concordances, 2 GitHub csv. UNSD also has HS to ISIC/CPC correlation tables and older HS vintage pairs; the file names that resolve are listed in the fetcher."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "part_of",
+      "via": "HS code",
+      "note": "Comtrade reference classification endpoint."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "joins_on",
+      "via": "HS6"
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "joins_on",
+      "via": "HS6",
+      "note": "US schedule extends HS6 to 10 digits."
+    },
+    {
+      "to": "uk-trade-tariff-api",
+      "type": "joins_on",
+      "via": "HS6"
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "joins_on",
+      "via": "HS6 / CN8"
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "joins_on",
+      "via": "HS10 prefix"
+    },
+    {
+      "to": "wto-stats",
+      "type": "joins_on",
+      "via": "HS6, EBOPS"
+    },
+    {
+      "to": "bis-entity-list",
+      "type": "complements",
+      "via": "ECCN-HS",
+      "note": "Export control classification versus customs classification."
+    },
+    {
+      "to": "census-trade-code-schedules",
+      "type": "complements",
+      "via": "Schedule B / HS",
+      "note": "US export schedule built on HS."
+    }
+  ],
+  "leads": [
+    {
+      "name": "WCO HS Nomenclature explanatory notes (paid) and HS Online",
+      "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx",
+      "why": "Authoritative explanatory text; behind a licence."
+    },
+    {
+      "name": "UNSD CPC, ISIC, NAICS correspondence tables",
+      "url": "https://unstats.un.org/unsd/classifications/Econ/",
+      "why": "Links product codes to industry classifications used in macro and company data."
+    },
+    {
+      "name": "Census Schedule B and NAICS-HS concordances",
+      "url": "https://www.census.gov/foreign-trade/schedules/b/index.html",
+      "why": "US export classification and industry bridges."
+    },
+    {
+      "name": "EU CN to CPA and PRODCOM correspondence (RAMON)",
+      "url": "https://ec.europa.eu/eurostat/ramon/",
+      "why": "EU nomenclature correlations for trade versus production statistics."
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "sec-investment-company-act-applications",
+  "name": "SEC Investment Company Act exemptive applications and orders (40-APP, 40-OIP)",
+  "vertical": "private-markets",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/rules-regulations/exemptive-applications-orders",
+  "description": "Applications to the SEC for exemption from the Investment Company Act (Form 40-APP and amendments) and the SEC notices and orders that grant them. The documents carry the co-investment relief that lets BDCs, interval funds and private credit vehicles invest alongside affiliated funds, plus relief for continuously offered private-markets funds, exchange-listed products and manager structures. Dense legal prose describing fund structures and conflicts.",
+  "data_types": [
+    "filings",
+    "text",
+    "legal"
+  ],
+  "formats": [
+    "html",
+    "txt"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC accession number",
+    "SEC file number (812-)",
+    "Investment Company Act release number (IC-)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, contact email in User-Agent",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.idx",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession-no-dashes}/index.json"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "About 25,000-30,000 filings, one folder each, so tens of thousands of requests (a few hours). Order releases (IC-xxxxx) are also on sec.gov/rules-regulations/exemptive-applications-orders and are a lead for a second fetcher."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings and data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 20000,
+    "bytes_estimate": 2200000000,
+    "tokens_estimate": 170000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "method": "ESTIMATE, not measured: assume about 20,000 40-APP/40-APP/A/40-OIP/40-6B filings 1996-2026 (several hundred a year incl. amendments) at about 12k tokens (applications 15-60 pages, amendments often full restatements) = about 240M tokens; HTML/text at about 9 bytes/token = about 2.2 GB. Raw volume about 240M tokens; amendments repeat the base application (about 30%), so tokens_estimate counts the distinct 170M. Counted under sec-edgar-filings: the same documents are collected in bulk from the daily Feed tarballs, so this per-form slice adds nothing to the total (unique_fraction 0).",
+    "confidence": "low",
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ]
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-investment-company-act-applications. The address is sent only to sec.gov hosts, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC exemptive applications and orders index",
+      "url": "https://www.sec.gov/rules-regulations/exemptive-applications-orders",
+      "license": "US public domain",
+      "used": "consulted",
+      "notes": "Lists the orders (IC releases); a future fetcher can scrape it."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "EDGAR folder pattern reference."
+    }
+  ],
+  "prior_art_searched": "Web search for scrapers of 40-APP / SEC exemptive orders (none found); EDGAR access docs.",
+  "fetch": {
+    "sample_limit": 2,
+    "sample_limit_meaning": "N = filings from the newest quarter with matches; sample value 2.",
+    "full_fetch_notes": "Iterates quarterly form.idx files from 1996, downloads every text-like document per filing, resumable. SEC requires a contact User-Agent (OFD_CONTACT). Confirm the exact EDGAR form-type strings (40-APP, 40-APP/A, 40-OIP, 40-6B) against a sample form.idx and extend FORMS if the SEC uses 'IC-' order types."
+  },
+  "edges": [
+    {
+      "to": "sec-bdc-data-sets",
+      "type": "governs",
+      "via": "CIK",
+      "note": "Co-investment orders determine how BDCs allocate deals with affiliates."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "Forms 40-APP etc. are EDGAR form types."
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CIK",
+      "note": "Holdings of funds that operate under these orders."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "adviser name",
+      "note": "Applicant advisers and their affiliates."
+    },
+    {
+      "to": "sec-no-action-letters",
+      "type": "complements",
+      "note": "Staff relief under the Advisers and Investment Company Acts."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "IC release number",
+      "note": "Notices of applications are published in the Federal Register."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Investment Company Act section 6(c), 17(d) and Rule 17d-1 (17 CFR 270)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Federal Register notices of applications (IC-)",
+      "url": "https://www.sec.gov/rules-regulations/exemptive-applications-orders",
+      "why": "Notice and order texts with release numbers."
+    },
+    {
+      "name": "SEC Investment Company Act release index",
+      "url": "https://www.sec.gov/rules-regulations/litigation-regulatory-releases/investment-company-act-releases",
+      "why": "IC releases with dates and text."
+    },
+    {
+      "name": "SEC no-action and interpretive letters on private funds",
+      "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters",
+      "why": "Staff positions on private fund structures."
+    },
+    {
+      "name": "SEC Division of Investment Management guidance updates",
+      "url": "https://www.sec.gov/divisions/investment/guidance.shtml",
+      "why": "FAQ-style guidance on funds."
+    },
+    {
+      "name": "SEC Private Fund Adviser Rules (2023, vacated 2024) comment file",
+      "url": "https://www.sec.gov/rules-regulations/2022/02/s7-03-22",
+      "why": "Rulemaking and comment letters, link to sec-rulemaking-comments."
+    }
+  ]
+}

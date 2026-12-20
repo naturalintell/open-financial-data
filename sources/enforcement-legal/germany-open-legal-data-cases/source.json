@@ -1,0 +1,160 @@
+{
+  "id": "germany-open-legal-data-cases",
+  "name": "Germany: Open Legal Data court decisions (Hugging Face dump, gated)",
+  "vertical": "enforcement-legal",
+  "publisher": "Open Legal Data e.V. (openlegaldata.io)",
+  "jurisdiction": "DE",
+  "homepage": "https://huggingface.co/datasets/openlegaldata/court-decisions-germany",
+  "description": "423,941 German court decisions in the May 2026 dump (251,038 in the 2022 dump): federal courts (BGH, BVerwG, BFH, BAG, BSG, BVerfG) and state courts, with court, file number, date, ECLI, decision text as HTML and as markdown, and extracted reference markers to cited laws and cases. Covers banking, insolvency, company, capital markets and tax disputes. Needs a free Hugging Face login to accept the dataset terms.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "citation markers"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "ECLI",
+    "file number (Aktenzeichen)",
+    "court id",
+    "reference_markers (law and case citations)"
+  ],
+  "update_frequency": "irregular (2022-10-18 and 2026-05-20 dumps)",
+  "coverage": {
+    "start": "1950s (dense from 2000)",
+    "end": "2026-05"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "registration",
+    "rate_limit": "Hugging Face Hub fair use. Needs a read token.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/openlegaldata/court-decisions-germany?blobs=true",
+      "https://huggingface.co/datasets/openlegaldata/court-decisions-germany/resolve/main/dump-20260520/train-{n}-of-00054.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Bulk Parquet files, but the dataset is gated (accept terms, token). Needs a Parquet reader in the parsing stage. The file listing was readable without login; the files and the dataset card were not."
+  },
+  "license": {
+    "name": "Unknown (gated; terms shown on the dataset page after login)",
+    "url": "https://huggingface.co/datasets/openlegaldata/court-decisions-germany",
+    "redistribution": "unknown",
+    "notes": "German court decisions are official works without copyright (UrhG par. 5), but the compilation terms are behind the gate. Read them before use."
+  },
+  "size": {
+    "records_estimate": 423941,
+    "bytes_estimate": 26686194854,
+    "tokens_estimate": 345000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "germany-bfh-tax-decisions"
+    ],
+    "method": "AUDIT RE-DERIVATION (financial share only). Dataset card: dump-20260520 has 423,941 rows (gated parquet, not readable here). The public Open Legal Data API (de.openlegaldata.io, same corpus, content field included) was sampled at 160 random case ids: mean 22.3K visible characters per decision, so whole corpus ~424k x 22.3K / 4.1 = ~2.3B tokens (earlier 2.5B from bytes). All German court levels (administrative, social, labour, civil, criminal, tax), so only the finance share counts: German vocabulary density (Steuer, Bank, Darlehen, Insolvenz, Gesellschafter, GmbH, Handelsrecht, Kapital, Wertpapier ...) = 19% of characters at >= 15 per 10k chars, 26% at >= 10: a broad list, so 15% is taken. tokens_estimate = 15% x 2.3B = ~345M. germany-bfh-tax-decisions (~60M tokens of Federal Fiscal Court decisions) is inside this corpus, hence unique_fraction 0.85.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Create or sign in to a free account at https://huggingface.co.",
+      "2. Open https://huggingface.co/datasets/openlegaldata/court-decisions-germany and accept the access conditions (click the agree button; access is granted automatically).",
+      "3. Go to https://huggingface.co/settings/tokens, create a token of type Read and copy it.",
+      "4. In the repo root create or open .env (git-ignored) and add the line HF_TOKEN=hf_xxx (your token).",
+      "5. Verify with: ./ofd test germany-open-legal-data-cases --limit 1 (downloads the 1,000-row subset, about 27 MB)."
+    ],
+    "env": [
+      "HF_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "openlegaldata/oldp (Open Legal Data platform)",
+      "url": "https://github.com/openlegaldata/oldp",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Platform behind the dumps; defines the case schema."
+    },
+    {
+      "name": "Hugging Face dataset card",
+      "url": "https://huggingface.co/datasets/openlegaldata/court-decisions-germany",
+      "license": "gated",
+      "used": "yes",
+      "notes": "Dump layout (dump-YYYYMMDD, -10k, -1k subsets) from the readable file listing."
+    }
+  ],
+  "prior_art_searched": "Hugging Face Hub, GitHub (openlegaldata), static.openlegaldata.io (moved to the Hub).",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "Sample downloads the 1,000-row subset dump-20260520-1k (about 27 MB, slightly over the usual sample budget). Full run downloads the 54 Parquet files of dump-20260520 (10.7 GB), resumable. Not live-tested: needs HF_TOKEN."
+  },
+  "edges": [
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "note": "BFH decisions appear in both; the dump adds all other federal and state courts.",
+      "via": "ECLI / file number"
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "reports_on",
+      "note": "Each decision's reference markers point to paragraphs of federal laws.",
+      "via": "reference_markers (law citations)"
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "reports_on",
+      "note": "Company and insolvency disputes name registered entities.",
+      "via": "company name"
+    },
+    {
+      "to": "germany-offeneregister",
+      "type": "reports_on",
+      "note": "Entities named in decisions.",
+      "via": "company name"
+    },
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "complements",
+      "note": "Lobbying around the laws the courts apply."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "note": "Dutch case law; same ECLI scheme.",
+      "via": "ECLI"
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "note": "French case law.",
+      "via": "ECLI"
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "note": "EU law and CJEU case law cited in German decisions.",
+      "via": "CELEX"
+    }
+  ],
+  "leads": [
+    {
+      "name": "openlegaldata/laws-germany (laws dump, ODbL)",
+      "url": "https://huggingface.co/datasets/openlegaldata/laws-germany",
+      "why": "Parquet dump of German federal laws; overlaps germany-gesetze-im-internet."
+    },
+    {
+      "name": "openlegaldata/legal-citation-graph-germany",
+      "url": "https://huggingface.co/datasets/openlegaldata/legal-citation-graph-germany",
+      "why": "Citation graph between decisions and laws."
+    },
+    {
+      "name": "Rechtsprechung im Internet (rechtsprechung-im-internet.de) federal court decisions XML",
+      "url": "https://www.rechtsprechung-im-internet.de/",
+      "why": "Official bulk of federal court decisions from the Federal Ministry of Justice; ungated alternative."
+    }
+  ]
+}

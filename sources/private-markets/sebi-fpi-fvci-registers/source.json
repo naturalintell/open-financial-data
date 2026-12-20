@@ -1,0 +1,131 @@
+{
+  "id": "sebi-fpi-fvci-registers",
+  "name": "SEBI registers of Foreign Portfolio Investors and Foreign Venture Capital Investors",
+  "vertical": "private-markets",
+  "publisher": "Securities and Exchange Board of India",
+  "jurisdiction": "IN",
+  "homepage": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=29",
+  "description": "SEBI's public registers of Foreign Portfolio Investors (about 11,660 pension funds, sovereign funds, mutual funds, hedge funds and other foreign institutions investing in Indian listed securities) and Foreign Venture Capital Investors (about 315 foreign VC and PE investors in Indian unlisted companies): name, registration number, address, country and validity. They identify which overseas institutions, including US public pension funds, own Indian assets and complement the AIF register on the domestic side.",
+  "data_types": [
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "html",
+    "jsonl"
+  ],
+  "identifiers": [
+    "SEBI registration number (INUSFP..., IN/FVCI/...)",
+    "investor name",
+    "country"
+  ],
+  "update_frequency": "continuously",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none published; shared 1 request/second host throttle; about 480 requests for a full run",
+    "endpoints": [
+      "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=29",
+      "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=25",
+      "POST https://www.sebi.gov.in/sebiweb/ajax/other/getintmfpiinfo.jsp (intmId, doDirect=<page index>)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Same AJAX POST as sebi-aif-register; requires a Referer pointing at the register page or the WAF blocks the call. 25 rows per page, about 480 pages in total. Contact-person and e-mail fields (where shown) are dropped by the fetcher."
+  },
+  "license": {
+    "name": "No explicit licence (public regulator register)",
+    "url": "https://www.sebi.gov.in/",
+    "redistribution": "unknown",
+    "notes": "SEBI site terms are not an open-data licence. Public register; check terms before redistributing. Personal contact data is not collected."
+  },
+  "size": {
+    "records_estimate": 11975,
+    "bytes_estimate": 2590000,
+    "tokens_estimate": 770000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED: site totals are 11,660 FPIs and 315 FVCIs. Later re-measure from the sample: FPI rows are about 218 bytes (10,881 B / 50) and FVCI rows 167 bytes (8,366 B / 50), so 11,660 x 218 + 315 x 167 = about 2.59 MB; at the harness's 3.37 bytes/token that is about 770k tokens (the original blended 57 tokens/row figure under-weighted the FPI rows). Deep pages checked live: FPI page 466 and FVCI page 12 return the last rows.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub search for SEBI FPI register scrapers: only older Selenium scripts for the NSDL FPI monitor, not the SEBI register. Fetcher adapts SEBI's own other.js AJAX call.",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "About 480 POSTs, 10 minutes, writes fvci.jsonl and fpi.jsonl. Capture date matters (register shows current status).",
+    "sample_limit_meaning": "N = approximate rows per register (pages of 25); 50 reads 2 pages of each."
+  },
+  "edges": [
+    {
+      "to": "sebi-aif-register",
+      "type": "complements",
+      "via": "SEBI registration",
+      "note": "Domestic AIF register from the same SEBI endpoint."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "joins_on",
+      "via": "investor name",
+      "note": "Norway's fund and other sovereigns appear as registered FPIs."
+    },
+    {
+      "to": "calpers-investment-reports",
+      "type": "joins_on",
+      "via": "investor name",
+      "note": "US public pensions (CalPERS, CalSTRS, NYC) are registered FPIs."
+    },
+    {
+      "to": "nyc-comptroller-pension-holdings",
+      "type": "joins_on",
+      "via": "investor name",
+      "note": "NYC pension funds hold Indian assets via FPI registrations."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "complements",
+      "via": "shareholding patterns",
+      "note": "Listed company filings show FPI shareholding by category."
+    },
+    {
+      "to": "nse-india-bhavcopy",
+      "type": "complements",
+      "note": "Market data on the securities FPIs trade."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "investor name (to LEI)",
+      "note": "Many FPIs have LEIs."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "investor name",
+      "note": "US institutions' 13F holdings next to their Indian registrations."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NSDL FPI Monitor (daily FPI investment and AUC statistics)",
+      "url": "https://www.fpi.nsdl.co.in/web/Reports/ReportDetail.aspx",
+      "why": "Daily FPI flows by asset class and sector in India; HTML reports."
+    },
+    {
+      "name": "SEBI other registers via same endpoint (mutual funds 23, portfolio managers 33, investment advisers 13, InvITs 20, merchant bankers 9)",
+      "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=23",
+      "why": "Only intmId changes. Investment adviser and portfolio manager rows carry personal contact fields that must be dropped."
+    }
+  ]
+}

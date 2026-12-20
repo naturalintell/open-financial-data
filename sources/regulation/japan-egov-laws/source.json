@@ -1,0 +1,163 @@
+{
+  "id": "japan-egov-laws",
+  "name": "Japan e-Gov Law API: statutes, cabinet orders and ministerial ordinances (Japanese XML)",
+  "vertical": "regulation",
+  "publisher": "Digital Agency, Government of Japan (e-Gov Law Search)",
+  "jurisdiction": "JP",
+  "homepage": "https://laws.e-gov.go.jp/docs/",
+  "description": "Current text of every Japanese law in the e-Gov database (9,589 laws): Acts, cabinet orders, imperial ordinances and ministerial ordinances, as Standard Law XML with category, abbreviation and revision metadata. Includes the Financial Instruments and Exchange Act (金融商品取引法, 4.5 MB), Banking Act, Companies Act, Insurance Business Act and the FSA cabinet office orders that govern EDINET filings and Japanese markets.",
+  "data_types": [
+    "legislation",
+    "legal text",
+    "ordinances"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "law_id (e.g. 323AC0000000025)",
+    "law number (昭和二十三年法律第二十五号)",
+    "law_revision_id",
+    "category",
+    "abbreviation"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1868 (Meiji-era laws still in force or listed)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; documented as open. Keep to a few requests per second.",
+    "endpoints": [
+      "https://laws.e-gov.go.jp/api/2/laws?limit=100&offset={n}",
+      "https://laws.e-gov.go.jp/api/2/law_file/xml/{law_id}",
+      "https://laws.e-gov.go.jp/api/2/law_data/{law_id}",
+      "https://laws.e-gov.go.jp/api/2/keyword?keyword={q}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official REST API, but the full collection is 96 catalogue pages plus one request per law (9,589) and the XML is Japanese with a few multi-MB laws; not-yet-in-force laws need a revision-id fallback (handled in fetch.py)."
+  },
+  "license": {
+    "name": "Government of Japan Standard Terms of Use v2.0 (compatible with CC BY 4.0)",
+    "url": "https://laws.e-gov.go.jp/policy/",
+    "redistribution": "yes",
+    "notes": "e-Gov Law Search terms: reuse allowed under the Government of Japan Standard Terms of Use (v2.0, CC BY 4.0 compatible) with source attribution; law texts are not protected by copyright. The terms page is client-rendered, so the wording could not be read from a script; verify at https://laws.e-gov.go.jp/policy/."
+  },
+  "size": {
+    "records_estimate": 9589,
+    "bytes_estimate": 2500000000,
+    "tokens_estimate": 50000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Catalogue total_count 9,589 laws; 150 random laws gave mean law_file XML 269 KB, so about 2.5 GB. The XML is tag-heavy: on 12 random laws the tag-stripped text was 1 character per 7.1 raw bytes, so about 350M characters, or about 330M tokens at roughly 1.1 characters per token (the earlier 600M counted tags). The collection is all Japanese law, so tokens_estimate is the financial share: the catalogue categories finance and insurance (318), general finance (300), national tax (286), government bonds (110), commerce (140), foreign exchange and trade (54) and local public finance (160) are 1,368 of 9,589 laws = 14%, counted at 0.15, giving about 50M. Law size by category was not measured, so confidence is low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "e-Gov Law API v2 documentation (official)",
+      "url": "https://laws.e-gov.go.jp/apitop/",
+      "license": "Government of Japan terms",
+      "used": "yes",
+      "notes": "Endpoint names and parameters (the earlier docs URL returned 404)."
+    },
+    {
+      "name": "takurot/egov-law-mcp",
+      "url": "https://github.com/takurot/egov-law-mcp",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "MCP server wrapping the same API; confirms endpoint use."
+    }
+  ],
+  "prior_art_searched": "GitHub searches 'egov law' and 'e-gov law api' (2026-12); official API documentation.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit counts laws, finance-category (金融・保険) first, using only the first 3 catalogue pages in sample mode. Full run: 96 catalogue pages + 9,589 law_file/xml GETs, about 1 GB, resumable. law_file/xml returns the current revision; older revisions via law_revision_id are available. Later fix: laws that are promulgated but not yet in force (current_revision_status UnEnforced, for example 508AC0000000093) return 404 from law_file/xml/{law_id}; the fetcher now falls back to the law_revision_id and skips ids with no file. Before the fix a full run would have crashed at the first such law. Later fix: laws that are promulgated but not yet in force (current_revision_status UnEnforced, for example 508AC0000000093) return 404 from law_file/xml/{law_id}; the fetcher now falls back to the law_revision_id and skips ids with no file. Before the fix a full run would have crashed at the first such law."
+  },
+  "edges": [
+    {
+      "to": "japan-edinet",
+      "type": "governs",
+      "note": "The Financial Instruments and Exchange Act mandates EDINET disclosure.",
+      "via": "FIEA"
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU counterpart law database."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "note": "US statutory counterpart."
+    },
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "governs",
+      "note": "Government bond issuance rules and the Public Finance Act."
+    },
+    {
+      "to": "boj-documents",
+      "type": "governs",
+      "note": "The Bank of Japan Act defines BoJ mandate and reporting."
+    },
+    {
+      "to": "japan-e-stat",
+      "type": "complements",
+      "note": "Statistics law and national statistics."
+    },
+    {
+      "to": "korea-law-go-kr-open-api",
+      "type": "complements",
+      "note": "Parallel national law collections (finance and tax statutes)."
+    },
+    {
+      "to": "taiwan-moj-laws-regulations",
+      "type": "complements",
+      "note": "Parallel national law collections."
+    },
+    {
+      "to": "hong-kong-elegislation-hkel",
+      "type": "complements",
+      "note": "Parallel national law collections."
+    }
+  ],
+  "leads": [
+    {
+      "name": "e-Gov Law Search revision history",
+      "url": "https://laws.e-gov.go.jp/api/2/law_revisions/{law_id}",
+      "why": "All past revisions per law: time series of legal change."
+    },
+    {
+      "name": "FSA (Japan) notifications and guidelines",
+      "url": "https://www.fsa.go.jp/common/law/index.html",
+      "why": "Supervisory guidelines and public comment records, Japanese PDF/HTML."
+    },
+    {
+      "name": "Japan Government Gazette (Kanpo)",
+      "url": "https://kanpou.npb.go.jp/",
+      "why": "Official gazette; limited free access."
+    },
+    {
+      "name": "Japanese Law Translation (English)",
+      "url": "https://www.japaneselawtranslation.go.jp/en/laws",
+      "why": "Unofficial English translations of key laws including FIEA."
+    },
+    {
+      "name": "Diet legislative database (kokkai.ndl.go.jp)",
+      "url": "https://kokkai.ndl.go.jp/api.html",
+      "why": "Diet minutes API: debates behind financial legislation."
+    }
+  ]
+}

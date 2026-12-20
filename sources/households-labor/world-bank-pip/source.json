@@ -1,0 +1,158 @@
+{
+  "id": "world-bank-pip",
+  "name": "World Bank Poverty and Inequality Platform (PIP)",
+  "vertical": "households-labor",
+  "publisher": "World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://pip.worldbank.org/",
+  "description": "Harmonised household-survey estimates of poverty headcount, gap, severity, Gini, MLD, median, mean welfare and decile shares for about 170 economies since 1981, at the international poverty lines in 2021 PPP, plus regional and global aggregates and the supporting GDP, CPI, PPP and population tables. One row is a country x reporting year x poverty line. It is the reference series for global inequality and the consumer-demand base in emerging markets.",
+  "data_types": [
+    "poverty rates",
+    "inequality (Gini, deciles)",
+    "household welfare means",
+    "PPP and deflators"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "ISO3 country code",
+    "region code",
+    "reporting year",
+    "poverty line"
+  ],
+  "update_frequency": "semi-annual (March and September)",
+  "coverage": {
+    "start": "1981",
+    "end": "2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; modest paging not required (country=all returns whole table)",
+    "endpoints": [
+      "https://api.worldbank.org/pip/v1/pip?country=all&year=all&povline={line}&fill_gaps={true|false}&format=csv",
+      "https://api.worldbank.org/pip/v1/pip-grp",
+      "https://api.worldbank.org/pip/v1/aux?table={table}&format=csv",
+      "https://api.worldbank.org/pip/v1/pip-info"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless REST API returning whole tables as csv in one call. The pip.worldbank.org host is a single-page app; the data API lives on api.worldbank.org/pip/v1."
+  },
+  "license": {
+    "name": "CC BY 4.0 (World Bank Open Data)",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "yes",
+    "notes": "Attribute the World Bank PIP and the data vintage."
+  },
+  "size": {
+    "records_estimate": 117000,
+    "bytes_estimate": 20700000,
+    "tokens_estimate": 7800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "world-bank-wdi"
+    ],
+    "method": "Measured: full fetch (3 poverty lines x survey/interpolated, pip-grp and 14 aux tables) = 20.7 MB, 117k rows, tokens.estimate_text = 7.8 M. Poverty-line variants repeat the welfare columns, and WDI republishes headline PIP series, so unique_fraction 0.7.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "worldbank/pipr (R client)",
+      "url": "https://github.com/worldbank/pipr",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the /pip/v1 endpoints and parameter names."
+    },
+    {
+      "name": "PIP API documentation",
+      "url": "https://pip.worldbank.org/api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Endpoint list and table names."
+    }
+  ],
+  "prior_art_searched": "GitHub (pip world bank, pipr), PIP docs, World Bank Data360. The API is open and sufficient.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = countries (first N of the aux countries table) at the $3.00 line, survey years only, plus three aux tables. Full run: povlines 3.00/4.20/8.30 x fill_gaps true/false, pip-grp and 14 aux tables, about 21 MB. Add the version= parameter to pin an old release (see /pip/v1/pip-info)."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO3 country code, year",
+      "note": "WDI republishes headline poverty and Gini indicators."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "ISO3 country code, year",
+      "note": "Survey-based versus tax-based inequality."
+    },
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "ISO3 country code, year",
+      "note": "Labour market structure against poverty."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "Macro series for the same economies."
+    },
+    {
+      "to": "un-data",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "UN indicators."
+    },
+    {
+      "to": "imf-financial-access-survey",
+      "type": "complements",
+      "via": "ISO3 country code",
+      "note": "Financial inclusion versus poverty."
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "ISO3 country code, year",
+      "note": "Financial inclusion against poverty and inequality."
+    },
+    {
+      "to": "brazil-ibge-pof",
+      "type": "derived_from",
+      "via": "ISO3 country code (BRA)",
+      "note": "Brazilian PIP estimates are computed from IBGE household surveys."
+    },
+    {
+      "to": "mexico-inegi-enigh",
+      "type": "derived_from",
+      "via": "ISO3 country code (MEX)",
+      "note": "Mexican PIP estimates are computed from ENIGH."
+    }
+  ],
+  "leads": [
+    {
+      "name": "World Bank Global Findex microdata",
+      "url": "https://www.worldbank.org/en/publication/globalfindex",
+      "why": "Household financial inclusion survey (open data, registration for microdata)."
+    },
+    {
+      "name": "Luxembourg Income Study",
+      "url": "https://www.lisdatacenter.org/",
+      "why": "Harmonised micro-data, registration."
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "epo-publication-server",
+  "name": "EPO European Publication Server (full-text XML of EP A and B documents)",
+  "vertical": "venture-innovation",
+  "publisher": "European Patent Office",
+  "jurisdiction": "EU",
+  "homepage": "https://data.epo.org/publication-server/",
+  "description": "Every European patent application (A documents) and granted European patent (B documents) published since December 1978, as full ST.36 XML with bibliographic data, abstract, claims (in three languages for grants) and the description; also PDF and HTML. It is the keyless route to the EPO's authoritative patent text, covering inventions from European, US and Asian applicants.",
+  "data_types": [
+    "patent full text",
+    "bibliographic",
+    "structured"
+  ],
+  "formats": [
+    "xml",
+    "pdf",
+    "html",
+    "zip"
+  ],
+  "identifiers": [
+    "EP publication number with kind code",
+    "EP application number",
+    "priority numbers",
+    "IPC/CPC classes",
+    "applicant names",
+    "DOCDB family"
+  ],
+  "update_frequency": "weekly (Wednesdays)",
+  "coverage": {
+    "start": "1978",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Fair use: 10 GB per IP in any sliding 7-day window (EPS REST guide v1.6); about 1 Mbit/s; robots asked to run 19:00-07:00 GMT or weekends",
+    "endpoints": [
+      "https://data.epo.org/publication-server/rest/v1.2/publication-dates",
+      "https://data.epo.org/publication-server/rest/v1.2/publication-dates/{YYYYMMDD}/patents",
+      "https://data.epo.org/publication-server/rest/v1.2/patents/{docId}/document.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and simple, but one request per document (about 7-8 million requests) and a 10 GB per 7 days cap on about 380 GB of XML, so a complete crawl takes roughly nine months from one IP. The fetcher keeps a byte budget log and pauses cleanly. Prior to 2006 the XML is OCR-derived and not publication quality."
+  },
+  "license": {
+    "name": "EPO website terms of use (patent documents are public record)",
+    "url": "https://www.epo.org/en/legal/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "EPO permits reuse of the data subject to its website terms and the fair-use charter; automated retrieval must use the REST interface. Check the terms before republishing the raw XML. For different licensing see the EPO bulk DOCDB and OPS products."
+  },
+  "size": {
+    "records_estimate": 7700000,
+    "bytes_estimate": 376000000000,
+    "tokens_estimate": 67000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "allenai-us-patents",
+      "google-patents-public-data",
+      "uspto-patent-grants-fulltext"
+    ],
+    "method": "2,443 publication dates; documents per weekly date sampled at 892 (1980), 1,677 (1990), 2,829 (2000), 3,576 (2005), 4,084 (2015), 6,133 (2020), 5,630 (2024) = about 7.7M documents; mean XML size sampled per era 17-40 KB before 2015 and 70-100 KB after 2020 = about 376 GB; 3.42 bytes/token measured by ./ofd test on 40 documents (JSONL-escaped, so slightly conservative) gives about 110B, rounded down to 100B. Includes A1 and B1 documents of the same inventions. Audit 2026-12: Audit: the 3.42 bytes per token counted XML tags as tokens. On the 40 saved B documents, stripping tags leaves 75% of the bytes at 4.23 bytes per token (5.6 raw bytes per content token), so 376 GB / 5.6 = about 67B tokens of content (was 100B). Unique fraction 0.5 (was 1.0, overlaps empty): the A1 and B1 documents of one invention repeat the description, and about half of EP specifications are the same English text as a US or WO family member. Sample is granted B documents of one date only, so confidence stays low.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPS REST services reference guide (EPO)",
+      "url": "https://data.epo.org/publication-server/doc/EPS%20REST%20services.pdf",
+      "license": "EPO terms",
+      "used": "yes",
+      "notes": "Endpoint templates and the 10 GB/7 day fair-use limit."
+    },
+    {
+      "name": "epo-cli (smcronin) EPS bulk download guide",
+      "url": "https://github.com/smcronin/epo-cli/blob/master/docs/guides/eps-bulk-download.md",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Confirms the date -> patents -> document workflow and resume strategy; code not copied."
+    }
+  ],
+  "prior_art_searched": "EPO developer docs, GitHub search for EPS and OPS clients (epo-cli, python-epo-ops-client).",
+  "fetch": {
+    "sample_limit": 40,
+    "full_fetch_notes": "No limit: newest-first, one JSONL per publication date with doc id and raw XML, resumable by date file. A byte log in _downloads.json enforces a 9 GB budget per sliding 7 days and returns early, rerun to continue. Expect months of wall time; run from one IP only."
+  },
+  "edges": [
+    {
+      "to": "epo-open-patent-services",
+      "type": "complements",
+      "via": "EP publication number",
+      "note": "OPS adds legal status, INPADOC family and worldwide bibliographic data."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "complements",
+      "via": "priority / family numbers",
+      "note": "US family members."
+    },
+    {
+      "to": "cipo-canada-patents",
+      "type": "complements",
+      "via": "priority / family numbers",
+      "note": "Canadian family members."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "European Patent Convention and EU patent regulation govern publication."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "EU-funded inventions."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "applicant name",
+      "note": "Applicant entities to legal entities."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "Listed European issuers whose patent portfolios appear here."
+    },
+    {
+      "to": "allenai-us-patents",
+      "type": "complements",
+      "via": "family / priority",
+      "note": "US counterpart text of EP patents."
+    },
+    {
+      "to": "google-patents-public-data",
+      "type": "complements",
+      "via": "publication number",
+      "note": "Same EP documents in the BigQuery dataset."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EPO bulk DOCDB (worldwide bibliographic data)",
+      "url": "https://www.epo.org/en/searching-for-patents/data/bulk-data-sets/docdb",
+      "why": "Bibliographic data for 100+ patent offices, 200 GB backfile; requires a licence (EPO databases terms)."
+    },
+    {
+      "name": "EPO PATSTAT",
+      "url": "https://www.epo.org/en/searching-for-patents/business/patstat",
+      "why": "Standard research database of worldwide patents; paid/licensed, catalogue as blocked."
+    },
+    {
+      "name": "EPO European Patent Register data (legal status)",
+      "url": "https://www.epo.org/en/searching-for-patents/data/web-services/register",
+      "why": "Procedural status and oppositions; free API, registration required."
+    },
+    {
+      "name": "WIPO PATENTSCOPE (PCT publications)",
+      "url": "https://patentscope.wipo.int/",
+      "why": "International PCT publications with full text; bulk data via paid WIPO products."
+    },
+    {
+      "name": "Google Patents Public Data on BigQuery",
+      "url": "https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data",
+      "why": "Global patent text, family and citation data; needs a GCP billing account."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "europarl-mep-conflict-interest-declarations",
+  "name": "European Parliament MEP declarations on awareness of conflicts of interest",
+  "vertical": "politics-influence",
+  "publisher": "European Parliament",
+  "jurisdiction": "EU",
+  "homepage": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+  "description": "Two-page declarations that MEPs file when they act as rapporteur, committee chair, delegation member or similar, stating that they are aware of the conflict-of-interest rules and listing any interests relevant to the task. About 3,200 to 5,400 a year since 2023 (rising), each with the MEP name, role, body or procedure, and a PDF. It ties individual legislators to specific dossiers and bodies.",
+  "data_types": [
+    "conflict of interest declarations",
+    "legislator disclosures"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "declaration id (DCI-...)",
+    "EP person id",
+    "dossier / procedure reference",
+    "corporate body code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2023",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; deep offsets return HTTP 500 so the year filter is used.",
+    "endpoints": [
+      "https://data.europarl.europa.eu/api/v2/meps-declarations?year=YYYY&limit=100&offset=N&format=application/ld%2Bjson",
+      "https://data.europarl.europa.eu/distribution/doc/{id}_en.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless API plus one PDF request per declaration (about 12,000 files). PDF text extraction is a later step. Full declarations of financial interests are on the MEP profile pages, not in this API."
+  },
+  "license": {
+    "name": "European Parliament legal notice (CC BY 4.0 for Open Data Portal)",
+    "url": "https://www.europarl.europa.eu/legal-notice/en/",
+    "redistribution": "conditional",
+    "notes": "Reusable with attribution; documents name individual MEPs."
+  },
+  "size": {
+    "records_estimate": 14100,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 7500000,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "A later check paged the year filter: 2023 = 343, 2024 = 3,180, 2025 = 5,145, 2026 (to date) = 5,430, total ~14,100 declarations (an earlier 12,000 was assumed). Each PDF is 85 KB for a two-page near-identical form; pdftotext on the sample gives ~2.1k characters (~530 tokens), of which almost all is boilerplate, and the ticked 'not aware of a conflict' box does not survive text extraction. 14,100 x 530 = ~7.5M tokens. The informative part is the metadata (MEP, role, committee, procedure reference), not the PDF text, so corpus_value is marginal and counts zero toward the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "European Parliament Open Data API (official)",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "meps-declarations endpoint read from the OpenAPI spec."
+    }
+  ],
+  "prior_art_searched": "EP open data developer corner, GitHub search 'meps-declarations'.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit = declarations (metadata + PDF). Full run loops years 2023 to now with 100-row pages (2026 alone has ~5,400 rows) and downloads every PDF (~1.2 GB), resumable by file existence. The text content is a form; for most uses keep only the JSON metadata and skip the PDFs."
+  },
+  "edges": [
+    {
+      "to": "eu-parliament-open-data-meps",
+      "type": "joins_on",
+      "via": "EP person id / MEP name",
+      "note": "Each declaration belongs to an MEP record."
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "joins_on",
+      "via": "procedure reference in declaration",
+      "note": "Rapporteur declarations name the dossier."
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "complements",
+      "via": "EP person id",
+      "note": "Same legislators' public statements."
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "MEP name / organisation name",
+      "note": "Lobbyist side of conflict-of-interest scrutiny."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "French officials' declarations of interests."
+    },
+    {
+      "to": "de-bundestag-lobbyregister",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "German lobby register."
+    },
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "joins_on",
+      "via": "EP person id",
+      "note": "Declarations tie rapporteurs and shadow rapporteurs to the votes on their reports."
+    },
+    {
+      "to": "de-abgeordnetenwatch-api",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "German MP disclosures and side jobs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MEP declarations of financial interests (profile pages)",
+      "url": "https://www.europarl.europa.eu/meps/en/home",
+      "why": "Outside income and holdings per MEP as PDFs."
+    },
+    {
+      "name": "MEP meetings with interest representatives",
+      "url": "https://www.europarl.europa.eu/meps/en/home",
+      "why": "Lobbying meetings per MEP."
+    }
+  ]
+}

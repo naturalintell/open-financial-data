@@ -1,0 +1,174 @@
+{
+  "id": "france-bodacc",
+  "name": "BODACC: French official bulletin of civil and commercial announcements (creations, sales, insolvencies, deposits of accounts)",
+  "vertical": "company-filings",
+  "publisher": "DILA (Direction de l'information legale et administrative) with the commercial court registries",
+  "jurisdiction": "FR",
+  "homepage": "https://www.data.gouv.fr/datasets/bodacc/",
+  "description": "Every notice published in BODACC since 2008 as one Opendatasoft dataset of 51.7 million records: company registrations and modifications (A), insolvency, safeguard and liquidation judgments and sales of businesses (A and B), and notices of annual accounts deposits (C), each with SIREN, court registry, address, legal form, capital, activity and the full structured event. It is the event stream of the French corporate register and the main open record of French business failures.",
+  "data_types": [
+    "company events",
+    "insolvency proceedings",
+    "sales of businesses",
+    "accounts deposit notices"
+  ],
+  "formats": [
+    "jsonl",
+    "csv",
+    "parquet (via Opendatasoft exports)"
+  ],
+  "identifiers": [
+    "SIREN / RCS number",
+    "notice id",
+    "court registry (greffe)",
+    "department",
+    "legal form"
+  ],
+  "update_frequency": "daily (bulletins on business days)",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Opendatasoft anonymous quotas apply to the records API (100 per call); the export endpoint streams a full filtered file in one request.",
+    "endpoints": [
+      "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/exports/jsonl",
+      "https://bodacc-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/annonces-commerciales/records",
+      "https://www.data.gouv.fr/datasets/bodacc/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless export endpoint; month windows of about 340k rows (600 MB) download in one request."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Re-use free with attribution to DILA; personal data of sole traders is subject to the limits in the DILA re-use conditions."
+  },
+  "size": {
+    "records_estimate": 51735316,
+    "bytes_estimate": 97000000000,
+    "tokens_estimate": 29000000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Dataset total_count 51,735,316 (API). The 3,000 newest notices measured 1.88 KB each (5.63 MB) at 3.31 bytes per token; a full month (Nov 2026) was 344,053 rows and 628 MB, consistent. 51.7M x 1.88 KB = 97 GB / 3.31.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Opendatasoft Explore API v2.1 exports (official)",
+      "url": "https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/api/",
+      "license": "Etalab Open Licence",
+      "used": "yes",
+      "notes": "Export endpoint and ODSQL where clause."
+    },
+    {
+      "name": "aalepere/BODACC_API",
+      "url": "https://github.com/aalepere/BODACC_API",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "Makes insolvency notices queryable; shows the notice structure."
+    },
+    {
+      "name": "Mcastres/Bodacc",
+      "url": "https://github.com/Mcastres/Bodacc",
+      "license": "none stated",
+      "used": "no",
+      "notes": "Script that saves announcements from the old bulletin site."
+    },
+    {
+      "name": "DILA BODACC bulk archive (FTP)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BODACC/",
+      "license": "Etalab Open Licence",
+      "used": "consulted",
+      "notes": "Original XML/PDF bulletins per day; alternative route."
+    }
+  ],
+  "prior_art_searched": "GitHub (bodacc), data.gouv.fr dataset page, DILA open data FTP.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit counts the newest notices. Full run downloads one export per month from 2008-01 (about 190 files, 0.2-0.7 GB each) and re-downloads the current month; existing months are skipped."
+  },
+  "edges": [
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Registre national des entreprises holds the register records these notices change."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "complements",
+      "via": "SIREN / issuer name",
+      "note": "Listed issuers' regulated information alongside their register events."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "SIREN (RA000189)",
+      "note": "GLEIF carries the French SIREN."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "Global aggregation of French register data."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "via": "court / proceedings",
+      "note": "Insolvency judgments announced here may appear in case law."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "complements",
+      "via": "company name",
+      "note": "Lobbying register covers firms that also appear in notices."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU Insolvency Regulation and company-law directives require publication."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "via": "commune",
+      "note": "Business sales notices relate to local property markets."
+    }
+  ],
+  "leads": [
+    {
+      "name": "INSEE SIRENE stock files (all French legal units and establishments)",
+      "url": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      "why": "The entity register keyed on SIREN; tens of millions of rows."
+    },
+    {
+      "name": "Annuaire des entreprises API (recherche-entreprises.api.gouv.fr)",
+      "url": "https://recherche-entreprises.api.gouv.fr/",
+      "why": "Keyless search over the SIREN base with financial indicators from filed accounts."
+    },
+    {
+      "name": "BODACC XML/PDF daily bulletins (DILA FTP)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BODACC/",
+      "why": "Original bulletins for provenance and for years before 2008."
+    },
+    {
+      "name": "BALO (Bulletin des annonces legales obligatoires)",
+      "url": "https://www.data.gouv.fr/datasets/balo/",
+      "why": "Mandatory legal notices of listed companies (financial statements, mergers)."
+    }
+  ]
+}

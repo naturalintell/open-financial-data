@@ -1,0 +1,156 @@
+{
+  "id": "damodaran-datasets",
+  "name": "Damodaran Online datasets (industry multiples, betas, margins, discount rates, VC and private-company benchmarks)",
+  "vertical": "private-markets",
+  "publisher": "NYU Stern (Aswath Damodaran)",
+  "jurisdiction": "Global",
+  "homepage": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html",
+  "description": "Aswath Damodaran's annual January-updated datasets of industry and country averages built from about 40,000 listed companies: betas and unlevered betas, equity risk premiums and country risk premiums, cost of capital, PE, EV/EBITDA, price-to-sales and price-to-book multiples, margins, return on capital, debt ratios, dividend and buyback yields, capex, working capital, tax rates, growth rates and historical returns on stocks, bonds and bills, for the US, Europe, Japan, China, India, emerging markets and global samples. For private markets they are the standard public-comparable benchmarks used to value private companies and set discount rates, including the data behind private-company discount and VC-method valuations.",
+  "data_types": [
+    "structured",
+    "statistics",
+    "valuation benchmarks"
+  ],
+  "formats": [
+    "xls",
+    "xlsx",
+    "html"
+  ],
+  "identifiers": [
+    "industry name (Damodaran 94-industry classification)",
+    "country",
+    "region"
+  ],
+  "update_frequency": "annual (first two weeks of January); equity risk premium monthly",
+  "coverage": {
+    "start": "1928 (historical returns); 1990s (industry data)",
+    "end": "2026"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none published; shared 1 request/second host throttle",
+    "endpoints": [
+      "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html",
+      "https://pages.stern.nyu.edu/~adamodar/pc/datasets/<name>.xls",
+      "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static page with about 283 direct links to xls/xlsx/htm files (17.6 MB of spreadsheets by Content-Length; the htm tables do not report a length). Legacy .xls binary format needs a later parsing step (xlrd or LibreOffice). The archive page adds about 1,960 older files that this fetcher does not download."
+  },
+  "license": {
+    "name": "No licence stated; author says 'no strings attached'",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html",
+    "redistribution": "unknown",
+    "notes": "The author states the data is shared with no strings attached for use in teaching and valuation, but also says it is derived from commercial services (Bloomberg, Morningstar, Capital IQ, Compustat) and he avoids reproducing company-level vendor data. Treat redistribution as unconfirmed and cite the author."
+  },
+  "size": {
+    "records_estimate": 283,
+    "bytes_estimate": 26000000,
+    "tokens_estimate": 800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "fama-french-data-library",
+      "shiller-us-market-data"
+    ],
+    "method": "PARTLY MEASURED: HEAD requests on 246 xls/xlsx files total 17,576,908 bytes; 37 linked htm tables report no length (about 8 MB estimated). Later re-measure: the 12-file sample (1.94 MB) held 29,673 tokens per the harness (33.7 bytes/token, because xls is mostly binary BIFF and Excel-exported htm is mostly styling markup), so 26 MB / 33.7 = about 0.8M tokens. The original 2.5M assumed 8 bytes/token and was about 3x too high.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Damodaran Online data page",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "The fetcher harvests datacurrent.html."
+    },
+    {
+      "name": "Various pandas notebooks reading Damodaran xls files",
+      "url": "https://github.com/search?q=damodaran+datasets+xls&type=code",
+      "license": "varies",
+      "used": "no",
+      "notes": "None is a maintained scraper; every one hard-codes a few filenames."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for 'damodaran datasets download' found small notebooks that fetch individual xls files, no maintained scraper; the fetcher harvests every link from the data page instead.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "About 283 files, 26 MB, about 5 minutes at the 1 request/second throttle. Re-run each January; filenames are overwritten in place, so keep a capture date. The archive (dataarchived.html, about 1,960 files going back to 1990s) is a separate crawl with the same list_files() helper; pass page=dataarchived.html.",
+    "sample_limit_meaning": "N = files downloaded from datacurrent.html in page order."
+  },
+  "edges": [
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "via": "industry classification, factor returns",
+      "note": "Industry portfolios and factors versus Damodaran's industry betas and multiples."
+    },
+    {
+      "to": "shiller-us-market-data",
+      "type": "complements",
+      "via": "S&P 500 series",
+      "note": "Damodaran's implied equity risk premium uses the S&P 500 series Shiller also publishes."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "derived_from",
+      "via": "company fundamentals",
+      "note": "Industry multiples and margins are built from listed-company financials."
+    },
+    {
+      "to": "ritter-ipo-data",
+      "type": "complements",
+      "via": "industry",
+      "note": "IPO pricing multiples versus listed-company multiples."
+    },
+    {
+      "to": "crunchbase-2015-open-export",
+      "type": "complements",
+      "via": "industry category",
+      "note": "Private-company funding rounds valued against public industry multiples."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "industry group",
+      "note": "Private offering amounts versus public benchmarks."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "Aggregate corporate balance sheets behind the capital structure statistics."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "risk-free rate",
+      "note": "Damodaran's discount rates start from the Treasury yield."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Damodaran archived datasets (1990s to 2025)",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html",
+      "why": "About 1,960 older xls files, giving the full history of industry betas and multiples; same fetcher with page=dataarchived.html."
+    },
+    {
+      "name": "Damodaran Online blog (Musings on Markets)",
+      "url": "https://aswathdamodaran.blogspot.com/",
+      "why": "Long-form valuation commentary including startup and VC valuation posts; text corpus candidate."
+    },
+    {
+      "name": "Damodaran country risk premium PDFs and spreadsheets (ctryprem)",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html",
+      "why": "Country default spreads and risk premiums for emerging-market private deals."
+    }
+  ]
+}

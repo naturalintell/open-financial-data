@@ -1,0 +1,134 @@
+{
+  "id": "finepdfs-hf",
+  "name": "FinePDFs (HF): text from PDFs in Common Crawl, finance share",
+  "vertical": "research-text",
+  "publisher": "Hugging Face (HuggingFaceFW)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/HuggingFaceFW/finepdfs",
+  "description": "About 3 trillion tokens extracted from 475 million PDFs (105 Common Crawl snapshots 2013-2025 plus refetches) in 1,733 language-script configs, with URL, per-page metadata and OCR flags. PDFs are where annual reports, prospectuses, investor presentations, regulator reports and research live, so the finance share is far higher than in HTML crawls and is mostly absent from WET-based sets.",
+  "data_types": [
+    "pdf text",
+    "reports",
+    "filings (non-EDGAR)"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl id",
+    "language-script code"
+  ],
+  "update_frequency": "one release (2025)",
+  "coverage": {
+    "start": "2013",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless Hugging Face downloads.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/HuggingFaceFW/finepdfs/tree/main/data/{config}",
+      "https://huggingface.co/datasets/HuggingFaceFW/finepdfs/resolve/main/data/{config}/train/{shard}.parquet",
+      "https://datasets-server.huggingface.co/rows?dataset=HuggingFaceFW/finepdfs&config={config}&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open keyless parquet, but the full collection is tens of TB (needs pyarrow to read, and a finance filter pass while streaming): Open Parquet; English alone is 2.5 TB (206.9M rows). The text is already extracted, so no PDF parsing is required."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use and per-document copyright",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "redistribution": "conditional",
+    "notes": "Attribution; PDFs are copyrighted documents (many are public regulator or issuer filings); the card offers a copyright opt-out route."
+  },
+  "size": {
+    "records_estimate": 22000000,
+    "bytes_estimate": 640000000000,
+    "tokens_estimate": 140000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "sec-10k-annual-reports",
+      "world-bank-wds-documents-fulltext",
+      "common-crawl-main-wet"
+    ],
+    "method": "Finance share only: card says 3T tokens in 475M documents. Measured on 994 English documents at random offsets of eng_Latn (206.9M rows): 36 documents (3.6%) holding 6.3% of words passed the finance classifier. Non-English assumed lower (about 3%), English about half the tokens, so about 4.7% x 3T = 1.4e11 tokens, about 22M documents. bytes_per_token 3.89 measured by ./ofd test. Unique fraction 0.7 because some annual reports are also in EDGAR and World Bank document sets.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "HuggingFace datatrove",
+      "url": "https://github.com/huggingface/datatrove",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Extraction pipeline (Docling/rolmOCR); not needed to download."
+    },
+    {
+      "name": "HF datasets-server API",
+      "url": "https://huggingface.co/docs/dataset-viewer/rows",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "Sampling endpoints."
+    }
+  ],
+  "prior_art_searched": "HuggingFace dataset card and GitHub huggingface/datatrove.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows in total across eng_Latn and deu_Latn (100 per request). Full run downloads the parquet shards of CONFIGS (six languages by default; English is 2.5 TB). Keep only documents whose URL domain or text passes the finance classifier; the file URL in each row identifies issuer and regulator PDFs directly."
+  },
+  "edges": [
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "complements",
+      "via": "issuer name / ticker",
+      "note": "Annual reports of non-US issuers and US investor decks that are not on EDGAR."
+    },
+    {
+      "to": "world-bank-wds-documents-fulltext",
+      "type": "complements",
+      "note": "Multilateral development bank reports also reach the crawl as PDFs."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "complements",
+      "via": "URL, crawl id",
+      "note": "PDFs are excluded from WET text; this set fills that gap from the same snapshots."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "HTML counterpart."
+    },
+    {
+      "to": "imf-elibrary-working-papers",
+      "type": "complements",
+      "note": "IMF and similar research PDFs are in both."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "Annual reports as PDF alongside the structured ESEF filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Common Pile v0.1 arXiv/PubMed/government PDFs",
+      "url": "https://huggingface.co/common-pile",
+      "why": "Openly licensed scholarly and government text."
+    },
+    {
+      "name": "olmOCR-mix / olmo PDF corpora (AI2)",
+      "url": "https://huggingface.co/datasets/allenai/olmOCR-mix-0225",
+      "why": "OCR-quality PDF text training mix."
+    }
+  ]
+}

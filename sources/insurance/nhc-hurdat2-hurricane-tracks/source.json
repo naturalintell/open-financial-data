@@ -1,0 +1,146 @@
+{
+  "id": "nhc-hurdat2-hurricane-tracks",
+  "name": "NHC HURDAT2 Atlantic and Northeast/North Central Pacific hurricane best tracks",
+  "vertical": "insurance",
+  "publisher": "NOAA National Hurricane Center (NHC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.nhc.noaa.gov/data/#hurdat",
+  "description": "Six-hourly best-track records (position, maximum wind, central pressure, wind radii from 2004) for every known Atlantic tropical and subtropical cyclone since 1851 and every Northeast and North Central Pacific cyclone since 1949, in the compact HURDAT2 text format. It is the official US hurricane record and the standard event table for catastrophe-loss modelling, so it is the hazard side of homeowners, commercial property and reinsurance losses.",
+  "data_types": [
+    "tropical cyclone tracks",
+    "hazard events"
+  ],
+  "formats": [
+    "txt"
+  ],
+  "identifiers": [
+    "ATCF storm id (AL011851, EP011949)",
+    "storm name",
+    "date/time UTC",
+    "lat/lon"
+  ],
+  "update_frequency": "annual (post-season best-track release, dated files)",
+  "coverage": {
+    "start": "1851 (Atlantic), 1949 (Pacific)",
+    "end": "2025 season"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; two small text files.",
+    "endpoints": [
+      "https://www.nhc.noaa.gov/data/hurdat/",
+      "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+      "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+      "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atlantic.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two static text files in a directory listing; the fetcher picks the newest dated file for each basin because the file name changes at every release. Pre-1851 and other-basin tracks are in noaa-ibtracs-tropical-cyclones."
+  },
+  "license": {
+    "name": "US Government work (NOAA), public domain",
+    "url": "https://www.weather.gov/disclaimer",
+    "redistribution": "yes",
+    "notes": "NOAA/NWS data are US federal government works and may be used without restriction; NOAA asks for attribution to the source."
+  },
+  "size": {
+    "records_estimate": 92500,
+    "bytes_estimate": 11159084,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real total: content-length of the two newest files (7,071,568 B Atlantic + 4,087,516 B Pacific = 11.16 MB); 120.7 B per line measured on the sample (92.5k lines); bytes_per_token 2.52 measured by ./ofd test.",
+    "confidence": "high",
+    "tokens_estimate": 4428000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "tropycal",
+      "url": "https://github.com/tropycal/tropycal",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python reader for HURDAT2 and IBTrACS; confirmed the file layout (header line plus data lines, N/S/E/W coordinates, -999 for missing)."
+    },
+    {
+      "name": "NHC HURDAT2 format documentation",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atlantic.pdf",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "Field definitions for the data lines."
+    }
+  ],
+  "prior_art_searched": "GitHub (hurdat2, ibtracs), PyPI tropycal, NHC data page and format PDFs.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit counts lines of each basin file (byte range of the same files, cut at a whole line). Full run downloads both files (11 MB). Re-run after each season's post-analysis release (usually April-May) to pick up the new dated file."
+  },
+  "edges": [
+    {
+      "to": "noaa-ibtracs-tropical-cyclones",
+      "type": "complements",
+      "via": "storm id / date-time",
+      "note": "IBTrACS merges HURDAT2/ATCF with other agencies' tracks; same storms, global scope."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "date, state/county FIPS",
+      "note": "Storm Events records the surge, wind and flood damage events caused by the tracked hurricanes."
+    },
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "influences",
+      "via": "date of loss, county FIPS",
+      "note": "Landfalling hurricanes drive NFIP claim spikes (Katrina, Sandy, Harvey, Ian)."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "reports_on",
+      "via": "disaster declaration incident dates",
+      "note": "Hurricane declarations in OpenFEMA map to storm tracks by name and date."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "hazard type = hurricane",
+      "note": "NRI expected annual loss for hurricanes can be calibrated against the historical track frequency."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "influences",
+      "via": "insurer ticker / event date",
+      "note": "Insurers report catastrophe losses and reserve changes in 8-Ks after named hurricanes."
+    },
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "influences",
+      "via": "catastrophe losses by country",
+      "note": "Atlantic hurricane losses feed reinsurers and cat-exposed insurers reported in cross-country insurance statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NHC tropical cyclone reports (post-storm PDFs, damage totals)",
+      "url": "https://www.nhc.noaa.gov/data/tcr/",
+      "why": "Per-storm narrative with damage and fatality estimates; text for the corpus."
+    },
+    {
+      "name": "NHC storm surge SLOSH and hurricane wind radii archives (GIS)",
+      "url": "https://www.nhc.noaa.gov/gis/",
+      "why": "Shapefile forecast cones and wind swaths for exposure modelling."
+    },
+    {
+      "name": "NOAA Billion-Dollar Weather and Climate Disasters archive",
+      "url": "https://www.ncei.noaa.gov/access/billions/",
+      "why": "Event loss totals; the dataset page is JavaScript-driven and the programme ended in 2025, so needs a headless-browser or archive.org route."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "nl-tweede-kamer-verslagen",
+  "name": "Dutch House of Representatives verbatim reports (Handelingen and committee debates, OData open data, 2013-present)",
+  "vertical": "politics-influence",
+  "publisher": "Tweede Kamer der Staten-Generaal",
+  "jurisdiction": "NL",
+  "homepage": "https://opendata.tweedekamer.nl/",
+  "description": "Verbatim reports (VLOS XML) of every plenary sitting and committee debate of the Tweede Kamer from 2013, delivered through the official OData open data portal with per-activity titles and speaker ids. Covers the budget debates, tax plans, pensions, banking supervision and financial markets debates. Counted here is the financial and economic share, selected by the Kamer committee or debate title (Financien, Economische Zaken, Belastingdienst, toeslagen, pensioen, banks).",
+  "data_types": [
+    "verbatim parliamentary reports",
+    "debates",
+    "speeches"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "Verslag Id (GUID)",
+    "Vergadering Id",
+    "Activiteit Id",
+    "Persoon Id",
+    "Zaak/Dossier number (kamerstuknummer)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; OData page size 250. The service tolerates sequential requests; ~24,000 report versions to enumerate.",
+    "endpoints": [
+      "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Verslag",
+      "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Verslag/{Id}/resource",
+      "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Vergadering",
+      "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Official keyless OData API with simple paging; one extra request per report. A meeting has up to three versions (draft, interim, final): take the final one else the newest. About 7,700 meetings and 3.3 GB XML, so a full run is a few thousand requests."
+  },
+  "license": {
+    "name": "CC0 1.0 (Tweede Kamer open data: content and API data)",
+    "url": "https://opendata.tweedekamer.nl/disclaimer",
+    "redistribution": "yes",
+    "notes": "The portal disclaimer (Licentie section, re-read later) says that unless stated otherwise the content and the data offered through the APIs fall under the Creative Commons CC0 1.0 public domain dedication, including commercial reuse. Only the official portrait photos of members are CC BY-NC 4.0 (not fetched here)."
+  },
+  "size": {
+    "records_estimate": 7680,
+    "bytes_estimate": 240000000,
+    "tokens_estimate": 66000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "parlamint-parliamentary-debates"
+    ],
+    "method": "OData listing of Verslag: 23,993 report versions for 7,680 meetings; best version per meeting (final, else interim, else draft) sums to 3.27 GB XML (1,425 final = 1.92 GB, 3,873 interim = 1.20 GB, 2,382 draft = 0.15 GB, from ContentLength). Sample of 30 random reports (17.1 MB): visible text is 48.5% of the XML bytes; 3.6 characters per token (Dutch) gives 3.27 GB x 0.485 / 3.6 = ~440M tokens for the whole corpus. Financial share: in the same sample, activity text under titles matching financi*, belasting, bank, economische, pensioen, rente, toeslagen, verzekering, fiscaal, begroting-related and similar was 23% of characters but dominated by two tax-committee reports; halved to 15% for clustering. Tokens = 440M x 0.15 = ~66M. unique 0.6 because ParlaMint-NL covers 2015-2022 of the same debates.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Tweede Kamer Open Data Portal (official)",
+      "url": "https://opendata.tweedekamer.nl/",
+      "license": "CC0 1.0 (portal disclaimer)",
+      "used": "yes",
+      "notes": "Documentation for the OData v4 service and the VLOS report schema."
+    },
+    {
+      "name": "tkapi (Python wrapper for the Tweede Kamer API)",
+      "url": "https://github.com/openkamer/tkapi",
+      "license": "no LICENSE file found at re-check time (previously stated as MIT, unverified)",
+      "used": "consulted",
+      "notes": "Community client; the fetcher only needs the Verslag endpoints so it does not depend on it."
+    }
+  ],
+  "prior_art_searched": "GitHub tk-api-client, opendata.tweedekamer.nl, officielebekendmakingen.nl (Handelingen also published there), ParlaMint-NL.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of most recently changed meetings. Full run lists all ~24,000 Verslag rows (~100 pages of 250, sorted by GewijzigdOp), keeps the best version per meeting and downloads ~7,700 XML files (3.3 GB), resumable (existing xml/ files skipped; re-run to pick up new final versions). Select the finance subset from the <activiteit> titles / committee name in the XML."
+  },
+  "edges": [
+    {
+      "to": "parlamint-parliamentary-debates",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "ParlaMint-NL 2015-2022 is the same debates with CAP topic labels."
+    },
+    {
+      "to": "netherlands-bwb-wetten-overheid",
+      "type": "reports_on",
+      "via": "wet / bill (kamerstuk) number",
+      "note": "Debates on the bills that become consolidated Dutch legislation."
+    },
+    {
+      "to": "statistics-netherlands-cbs",
+      "type": "reports_on",
+      "via": "budget and economic statistics",
+      "note": "Economic debates cite CBS and CPB numbers."
+    },
+    {
+      "to": "nl-kifid-uitspraken",
+      "type": "complements",
+      "via": "financial consumer protection",
+      "note": "Parliamentary debates on financial complaints bodies and consumer protection."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive numbers",
+      "note": "Debates on implementing EU directives (CRD, MiFID)."
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "complements",
+      "via": "topic",
+      "note": "EU-level counterpart."
+    },
+    {
+      "to": "netherlands-officiele-bekendmakingen",
+      "type": "complements",
+      "via": "kamerstuk number, bill (wet) number",
+      "note": "Kamerstukken (bills, budget papers, committee reports) are catalogued there; this source holds the verbatim debates on them."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Tweede Kamer Document and Kamerstuk records (742,747 documents)",
+      "url": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Document",
+      "why": "Kamerstukken, brieven, moties and begrotingen; each Document has a /resource download (docx/pdf); large, finance-heavy (Ministry of Finance letters) but needs format checks."
+    },
+    {
+      "name": "Officiele Bekendmakingen (Staatscourant, Handelingen, Kamerstukken) SRU",
+      "url": "https://repository.overheid.nl/",
+      "why": "Official publications bulk via SRU, includes Handelingen XML back to 1995."
+    },
+    {
+      "name": "Eerste Kamer open data",
+      "url": "https://opendata.eerstekamer.nl/",
+      "why": "Senate documents and debates."
+    },
+    {
+      "name": "Algemene Rekenkamer reports",
+      "url": "https://www.rekenkamer.nl/",
+      "why": "Court of Audit reports to Parliament."
+    }
+  ]
+}

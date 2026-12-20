@@ -1,0 +1,154 @@
+{
+  "id": "documentcloud-public-documents",
+  "name": "DocumentCloud public documents (7.4 million investigative, FOIA and court documents with OCR text)",
+  "vertical": "enforcement-legal",
+  "publisher": "DocumentCloud (MuckRock Foundation)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.documentcloud.org/",
+  "description": "DocumentCloud hosts about 7.4 million public documents uploaded by newsrooms, FOIA requesters and agencies: released corporate and agency records, inspector general and court filings, investigative exhibits (for example the AIG bailout IG report, Madoff court documents, Chrysler bankruptcy filings). Each has OCR text at a predictable public URL and a keyless search API. Rich in released document sets, but the site's robots.txt declares ai-train=no, so it is catalogued as blocked for corpus collection.",
+  "data_types": [
+    "public documents with OCR text and metadata (title, source, organisation, page count)"
+  ],
+  "formats": [
+    "json (API)",
+    "txt (OCR text per document)",
+    "pdf"
+  ],
+  "identifiers": [
+    "DocumentCloud document id",
+    "organization id",
+    "source"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "not documented; API answers keyless for public documents",
+    "endpoints": [
+      "https://api.www.documentcloud.org/api/documents/search/?q=<query>&version=2.0 (count and cursor pagination)",
+      "https://api.www.documentcloud.org/api/documents/<id>/",
+      "https://s3.documentcloud.org/documents/<id>/<slug>.txt (full OCR text)",
+      "https://s3.documentcloud.org/documents/<id>/pages/<slug>-p<n>.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically trivial (keyless JSON search API plus static .txt files, tested 2026-12-12) but the site's robots.txt carries 'Content-Signal: search=yes,ai-train=no,use=reference' for all agents, which forbids collecting content for AI training; many documents are also third-party material (RECAP court filings, CIA CREST scans) that overlap other sources."
+  },
+  "license": {
+    "name": "Per-document; platform terms and robots.txt content signal ai-train=no",
+    "url": "https://www.documentcloud.org/robots.txt",
+    "redistribution": "no",
+    "notes": "Document copyright stays with the uploader or the originating agency; US government records are public domain but the platform signals a ban on AI training collection. Do not scrape for training without written permission from MuckRock."
+  },
+  "size": {
+    "records_estimate": 7393450,
+    "bytes_estimate": 0,
+    "tokens_estimate": 1000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "courtlistener-recap-archive"
+    ],
+    "method": "Search API count with empty query: 7,393,450 public documents (2026-12-12); a broad finance keyword query matched 1,426,721 but is over-inclusive. A random draw of 25 documents from ids 1 to 24M averaged 5.7 pages (median 2); 7.4M x 5.7 = 42M pages x about 400 tokens = 17B tokens whole corpus. Finance, business and financial-law share assumed about 6% (a large part of the index is US federal court filings already in RECAP, CIA CREST scans, police and local-government records), so about 1.0B. Not measured on a classified sample; low confidence. Blocked, so it counts nothing.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Do not collect for model training: robots.txt content signal says ai-train=no.",
+      "2. If a licence is wanted, ask MuckRock (https://www.muckrock.com/about/contact/) for written permission or a research data agreement.",
+      "3. For individual documents the keyless API is usable by humans for reading: GET https://api.www.documentcloud.org/api/documents/search/?q=...&version=2.0."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "documentcloud-api (MuckRock python client)",
+      "url": "https://github.com/MuckRock/python-documentcloud",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official client; confirms public search and text endpoints."
+    },
+    {
+      "name": "DocumentCloud API documentation",
+      "url": "https://www.documentcloud.org/help/api/",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Documents search, pagination and asset URLs."
+    }
+  ],
+  "prior_art_searched": "DocumentCloud API docs, python-documentcloud, robots.txt and content-signal text; no AI-training dataset built from DocumentCloud found.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not built: collection for training is forbidden by the site's robots.txt content signal.",
+    "declared": "blocked",
+    "blocked_reason": "robots.txt on www.documentcloud.org, api.www.documentcloud.org and s3.documentcloud.org states 'Content-Signal: search=yes,ai-train=no,use=reference'. Ask MuckRock for permission."
+  },
+  "edges": [
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "PACER docket documents",
+      "note": "A large share of DocumentCloud's index is RECAP court filings (titles 'gov.uscourts.<court>.<id>')."
+    },
+    {
+      "to": "oversight-gov-ig-reports",
+      "type": "complements",
+      "via": "inspector general reports",
+      "note": "Newsrooms upload IG reports (SIGTARP AIG report is document id 1)."
+    },
+    {
+      "to": "pile-of-law-oig-reports",
+      "type": "complements",
+      "via": "inspector general reports",
+      "note": "Easier route for IG reports."
+    },
+    {
+      "to": "fcic-resource-library",
+      "type": "complements",
+      "via": "crisis-era documents",
+      "note": "Madoff, AIG and Chrysler document sets sit in both."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "SEC filings",
+      "note": "Agency filings uploaded as exhibits."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "FOIA and rulemaking records",
+      "note": "Agency-released records."
+    },
+    {
+      "to": "enron-email-corpus-cmu",
+      "type": "complements",
+      "via": "released corporate document sets",
+      "note": "Another released internal-document corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MuckRock FOIA requests and responses",
+      "url": "https://www.muckrock.com/api_v1/",
+      "why": "FOIA request text and agency responses; the API returned 401 without credentials, so it needs registration and the same operator's ai-train=no policy applies."
+    },
+    {
+      "name": "UCSF Industry Documents Library",
+      "url": "https://www.industrydocuments.ucsf.edu/",
+      "why": "Tobacco, drug, chemical and fossil-fuel internal records (tens of millions of pages); finance share low and the terms page was behind a bot challenge, so not built."
+    },
+    {
+      "name": "Government Attic and agency FOIA reading rooms (SEC, FDIC, Fed, Treasury)",
+      "url": "https://www.governmentattic.org/",
+      "why": "Released agency documents and FOIA logs, individual PDFs."
+    }
+  ]
+}

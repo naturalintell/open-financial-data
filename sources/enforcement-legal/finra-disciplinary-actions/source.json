@@ -1,0 +1,149 @@
+{
+  "id": "finra-disciplinary-actions",
+  "name": "FINRA Disciplinary Actions Online (AWCs, decisions and orders)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Industry Regulatory Authority",
+  "jurisdiction": "US",
+  "homepage": "https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions",
+  "description": "Roughly 19,500 FINRA disciplinary actions since 2005: Letters of Acceptance, Waiver and Consent, Office of Hearing Officers and NAC decisions, with case id, narrative summary of the violations and sanctions, document type, the firms and individuals involved and the action date. It is the main public record of broker-dealer misconduct, linked to firms and people by CRD number.",
+  "data_types": [
+    "enforcement actions",
+    "case summaries"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "FINRA case id (e.g. 2021073567001)",
+    "CRD number (in document names and text)",
+    "firm and individual names",
+    "FINRA rule numbers"
+  ],
+  "update_frequency": "monthly (continuous additions)",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "Not applicable: automated bulk access is not permitted by the terms of use.",
+    "endpoints": [
+      "https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions?page={n}",
+      "https://www.finra.org/sites/default/files/fda_documents/{caseid}%20{name}%20CRD%20{crd}%20AWC.pdf (robots-disallowed)"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "FINRA's Terms of Use (finra.org/terms-of-use) forbid using 'any data mining, scraping or harvesting tools (including robots)' to copy the site in bulk and forbid building a database from it; robots.txt also disallows the PDF directory. The listing table is technically fetchable (15 rows/page, 1,304 pages) but doing so breaches the terms, so no fetcher is shipped."
+  },
+  "license": {
+    "name": "FINRA Terms of Use (bulk scraping and database-building prohibited)",
+    "url": "https://www.finra.org/terms-of-use",
+    "redistribution": "no",
+    "notes": "Terms of use clause prohibits bulk copying, scraping tools and creating a database from the site without express permission. Individual records are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 19500,
+    "bytes_estimate": 19000000,
+    "tokens_estimate": 5000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Page 0 and 600 hold 15 rows, last page (1303) 11 => ~19,550 rows. Sample of 20 rows: 19.6 KB JSON (~980 bytes/row, 3.86 bytes/token by ./ofd test) => ~19 MB / 3.86 = ~5M tokens for summaries. The PDFs (not fetched, robots-disallowed) would add roughly 20K documents x ~4K tokens = ~80M tokens. Re-check: source is blocked by terms, so it is excluded from the easy headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "1. Ask FINRA for written permission or a data licence for Disciplinary Actions Online (contact route via https://www.finra.org/terms-of-use and https://developer.finra.org/).",
+      "2. Check https://developer.finra.org/catalog for a regulatory-actions or disciplinary dataset available through the FINRA API (free tier needs a FINRA API Console account created by a person).",
+      "3. Once permitted, write sources/enforcement-legal/finra-disciplinary-actions/fetch.py to page https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions?page=N (0-based, 15 rows per page, 1,304 pages; columns case id + document link, summary, document type, parties, action date), or use the API."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FINRA Disciplinary Actions Online page",
+      "url": "https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions",
+      "license": "FINRA terms",
+      "used": "yes",
+      "notes": "Fetcher reads the public listing table (?page=N)."
+    },
+    {
+      "name": "FINRA Data API (developer.finra.org)",
+      "url": "https://developer.finra.org/",
+      "license": "FINRA API terms",
+      "used": "no",
+      "notes": "Needs registered credentials and licensed use; offered as the compliant route to full data."
+    }
+  ],
+  "prior_art_searched": "FINRA site/robots.txt, developer.finra.org, GitHub search",
+  "fetch": {
+    "sample_limit": 0,
+    "declared": "blocked",
+    "blocked_reason": "FINRA Terms of Use prohibit scraping and building databases from finra.org without permission, and robots.txt disallows the document PDFs; obtain written permission or use FINRA's licensed API.",
+    "full_fetch_notes": "If permitted: 1,304 listing pages of 15 rows (~19.5K actions, ~5M tokens of summaries) and ~20K AWC/decision PDFs (~80M tokens). An earlier listing-table fetcher breached the terms, so no fetcher is shipped."
+  },
+  "edges": [
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "CRD number",
+      "note": "Actions appear as disclosures on BrokerCheck individual and firm records."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "respondent",
+      "note": "Parallel SEC actions against the same broker-dealers."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Futures counterpart (NFA/CFTC)."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "implements",
+      "via": "FINRA rule number",
+      "note": "Actions cite FINRA rules (e.g. 2010, 3110)."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "CRD number",
+      "note": "Advisers and dual registrants carry CRD numbers."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "reports_on",
+      "via": "reporting violations",
+      "note": "Trade reporting failures concern TRACE and OATS data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINRA Monthly Disciplinary and Other FINRA Actions (PDF reports)",
+      "url": "https://www.finra.org/rules-guidance/oversight-enforcement/monthly-disciplinary-actions",
+      "why": "Monthly narrative reports; check robots/terms before collecting."
+    },
+    {
+      "name": "FINRA Individuals Barred list",
+      "url": "https://www.finra.org/rules-guidance/oversight-enforcement/individuals-barred-finra",
+      "why": "List of barred individuals with CRD numbers."
+    },
+    {
+      "name": "FINRA Arbitration Awards Online",
+      "url": "https://www.finra.org/arbitration-mediation/arbitration-awards",
+      "why": "Tens of thousands of customer-dispute awards (scrape, terms to check)."
+    },
+    {
+      "name": "NFA BASIC / disciplinary actions",
+      "url": "https://www.nfa.futures.org/basicnet/",
+      "why": "Futures industry registration and discipline."
+    }
+  ]
+}

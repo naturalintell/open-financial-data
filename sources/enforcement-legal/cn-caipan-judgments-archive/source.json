@@ -1,0 +1,157 @@
+{
+  "id": "cn-caipan-judgments-archive",
+  "name": "China Judgments Online (wenshu) full-text archive 1985-2021, about 68M judgments (Internet Archive 'caipan')",
+  "vertical": "enforcement-legal",
+  "publisher": "Internet Archive item 'caipan' (data compiled from wenshu.court.gov.cn by macrodatas.cn)",
+  "jurisdiction": "CN",
+  "homepage": "https://archive.org/details/caipan",
+  "description": "Yearly zips of monthly CSVs holding the full text of Chinese court judgments, rulings and mediation records from China Judgments Online, 1985 to 2021 (2020 missing), with case number, court, region, case type, cause of action (案由), parties and cited statutes. Financial and commercial disputes (loan contracts, private lending, credit cards, bills, securities, insurance, guarantees, shareholder and company cases, financial crimes) form a large and identifiable share via the cause-of-action column. It is the only keyless bulk route found to Chinese judgments at scale.",
+  "data_types": [
+    "text",
+    "court decisions"
+  ],
+  "formats": [
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "case number (案号)",
+    "court",
+    "cause of action (案由)",
+    "wenshu docId"
+  ],
+  "update_frequency": "static (frozen 2021 snapshot)",
+  "coverage": {
+    "start": "1985",
+    "end": "2021 (no 2020)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "archive.org keyless HTTP downloads; fetcher throttles per host. Range requests work, so single CSVs can be read from inside a zip.",
+    "endpoints": [
+      "https://archive.org/metadata/caipan",
+      "https://archive.org/download/caipan/{YEAR}年裁判文书数据.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTTP files, no key, but 36 zips from 0.4 MB to 14 GB (75 GB compressed, 275 GB uncompressed); archive.org throughput is the limit. Financial subset needs a filter on 案由, 案件名称 and 当事人 after download (案由 is blank in 16-40% of rows). Legal status of the redistribution chain is uncertain (see licence)."
+  },
+  "license": {
+    "name": "None stated on the archive.org item; underlying documents are Chinese court judgments",
+    "url": "https://archive.org/details/caipan",
+    "redistribution": "unknown",
+    "notes": "Court judgments are official documents (PRC Copyright Law art. 5 excludes them from protection) but the wenshu site's terms were not verified and the third-party compilation and re-hosting have no licence; judgments contain personal data (court-redacted). The collection run should have a human confirm legal comfort before bulk use. Nothing here bypasses an access control: the fetcher only reads the public archive.org files. Re-check: rows carry natural-person names and consumer-debt cases; drop 民间借贷, family and criminal rows before use."
+  },
+  "size": {
+    "records_estimate": 67700000,
+    "bytes_estimate": 275000000000,
+    "tokens_estimate": 10000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION of the financial share (whole-corpus figures kept from the first pass: archive item 'caipan', 36 yearly zips, 75.0 GB; ~67.7M documents, ~86.5B characters, 1.4 chars/token => ~62B tokens for everything). Sampled with HTTP Range reads through the remote zips: 28,757 rows (first 1,200-1,500 rows of 2-3 random monthly CSVs in each of 15 years, 1985-2021, 18,000 of them from 2014-2021), mean 1.39K characters per judgment weighted by zip size. A judgment counts as financial when its 案由 (or 案件名称 where 案由 is blank, 21% of rows) names banking, financial loan contracts (金融借款), credit cards, insurance, securities, futures, bills, trusts, funds, financial leasing, guarantees, pawn, small loans, bankruptcy or illegal fund-raising; private lending (民间借贷), traffic, labour, family, housing, sale-of-goods, criminal property cases and social insurance are excluded. Share of characters by year: 2003-05 3-8%, 2008 8%, 2014 12%, 2015 12%, 2016-18 14-16%, 2019 23%, 2021 20%; weighted by each year's zip size = 16.3% (an earlier 10% came from 100 rows). tokens_estimate = 16.3% x 86.5B chars / 1.4 = ~10B tokens. Year weights are the main uncertainty (2013-2019 hold 85% of the bytes); the 1.4 chars/token rate and the document count were not re-checked.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cncases/cases",
+      "url": "https://github.com/cncases/cases",
+      "license": "MPL-2.0",
+      "used": "consulted",
+      "notes": "Documents the 85M-document wenshu dump from macrodatas.cn (BT, 102 GB) and indexes it; the archive.org item is the same data over HTTP."
+    },
+    {
+      "name": "qundao/data-zh-legal-judgements (Hugging Face)",
+      "url": "https://huggingface.co/datasets/qundao/data-zh-legal-judgements",
+      "license": "CC-BY-SA-4.0 (gated, auto-approval)",
+      "used": "consulted",
+      "notes": "94.7 GB parquet re-pack of the same 1985-2021 dump; gated, so archive.org is the keyless route."
+    },
+    {
+      "name": "MNBVC law/judgement (Hugging Face)",
+      "url": "https://huggingface.co/datasets/liwu/MNBVC",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "127 GB of judgments, likely the same wenshu source; not catalogued separately to avoid double counting."
+    }
+  ],
+  "prior_art_searched": "archive.org metadata and file list; GitHub cncases/cases; Hugging Face search for Chinese judgments (qundao, MNBVC, IndustryCorpus2 law_judiciary).",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "Sample mode: limit = rows per sample year (sample 50 rows from each of 2012 and 2016, read via HTTP Range inside the zip). Full run downloads all 36 yearly zips, 75 GB (resumable by size check, partial .part files resume); allow many hours. Process with csv.field_size_limit raised; filter on 案由, 案件名称 and 当事人 for the financial subset (about one tenth of chars). 2020 is not in the archive."
+  },
+  "edges": [
+    {
+      "to": "china-csrc-enforcement-and-rules",
+      "type": "complements",
+      "via": "securities and market-conduct cases",
+      "note": "CSRC administrative penalties vs court judgments on the same conduct."
+    },
+    {
+      "to": "china-cninfo-announcements",
+      "type": "reports_on",
+      "via": "listed-company name / disputes",
+      "note": "Judgments name listed companies and banks in financial disputes; company names join to announcements."
+    },
+    {
+      "to": "china-lawrefbook-laws",
+      "type": "complements",
+      "via": "statutes cited in 法律依据 column",
+      "note": "Judgments cite these statutes in 法律依据; the statute text lives there."
+    },
+    {
+      "to": "taiwan-moj-laws-regulations",
+      "type": "complements",
+      "via": "Chinese-language legal text",
+      "note": "Taiwan statutes, same legal vocabulary in traditional characters."
+    },
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "court decisions",
+      "note": "Comparable national case-law bulk corpus."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "court opinions",
+      "note": "US counterpart of full-text judgments."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "reports_on",
+      "via": "listed-company name",
+      "note": "Court disputes involving exchange-listed companies."
+    }
+  ],
+  "leads": [
+    {
+      "name": "qundao/data-zh-legal-judgements parquet re-pack (HF, gated auto)",
+      "url": "https://huggingface.co/datasets/qundao/data-zh-legal-judgements",
+      "why": "Same data as parquet; a faster route once the human accepts the gating terms."
+    },
+    {
+      "name": "MNBVC law/judgement (127 GB)",
+      "url": "https://huggingface.co/datasets/liwu/MNBVC/tree/main/law",
+      "why": "Probably the same wenshu origin; verify overlap before counting."
+    },
+    {
+      "name": "China Judgments Online 2020-2024 documents",
+      "url": "https://wenshu.court.gov.cn/",
+      "why": "The official site; account and anti-bot controls, so left out. Gap years 2020 and 2022+."
+    },
+    {
+      "name": "Taiwan Judicial Yuan judgments open data",
+      "url": "https://opendata.judicial.gov.tw/",
+      "why": "Registered-member API for Taiwan judgments, see taiwan-judicial-yuan-judgments."
+    }
+  ]
+}

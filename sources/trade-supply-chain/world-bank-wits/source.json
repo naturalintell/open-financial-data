@@ -1,0 +1,171 @@
+{
+  "id": "world-bank-wits",
+  "name": "World Bank WITS: trade and tariff summary statistics (TradeStats)",
+  "vertical": "trade-supply-chain",
+  "publisher": "The World Bank (with UNCTAD, ITC, UN DESA, WTO)",
+  "jurisdiction": "Global",
+  "homepage": "https://wits.worldbank.org/",
+  "description": "World Integrated Trade Solution TradeStats: imports and exports by reporter, partner country and product group (HS and SITC sectors) from UN Comtrade, plus MFN and effectively applied weighted-average tariffs, tariff dispersion and duty-free shares from UNCTAD TRAINS and WTO data, for about 200 reporters from 1988. Its summary indicators are the quickest consistent way to compare tariff barriers and trade exposure across countries.",
+  "data_types": [
+    "trade flows",
+    "tariffs",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "ISO3 country",
+    "WITS product-group code",
+    "HS/SITC sector",
+    "indicator code"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1988",
+    "end": "2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Not documented; responses over a size cap are rejected (year=all with partner=all is refused), so requests go by reporter x year",
+    "endpoints": [
+      "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade/reporter/{iso3}/year/{yyyy}/partner/all/product/all/indicator/{code}",
+      "https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-tariff/reporter/{iso3}/year/{yyyy}/partner/all/product/all/indicator/{code}",
+      "https://wits.worldbank.org/API/V1/wits/datasource/tradestats-trade/country/ALL"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, but ~30,000 requests of ~1 MB XML (reporter x year x indicator); the detailed TRAINS tariff-line source returns 403 to anonymous clients and bulk downloads are manual."
+  },
+  "license": {
+    "name": "WITS Terms and Conditions (UN Comtrade re-dissemination needs UNSD permission)",
+    "url": "https://wits.worldbank.org/wits/registration/TermsAndCondtions.aspx",
+    "redistribution": "no",
+    "notes": "The WITS terms say UN Comtrade data is copyrighted by the UN and made available for internal use only, with re-dissemination in any form requiring written UNSD permission; TRAINS data is free for registered WITS users; WTO IDB/CTS data may not be distributed for profit or commercial advantage. The terms page does not mention CC BY, so the earlier CC BY 4.0 claim was wrong."
+  },
+  "size": {
+    "records_estimate": 170000000,
+    "bytes_estimate": 9000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "un-comtrade"
+    ],
+    "method": "Assumption from samples: one reporter-year-indicator response is 0.95-1.1 MB with ~5,700 observations (170 bytes each, 6 requests sampled). ~200 reporters x 37 years x 4 indicators = ~30k requests, roughly 30% empty for early years or small reporters, so ~9 GB at the measured 3.02 bytes/token = ~3B tokens. Trade values come from Comtrade and tariff values partly from TRAINS, so 70% is treated as overlap. Overlap treated as 70% because the trade values are Comtrade re-publications.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "WITS API documentation (official)",
+      "url": "https://wits.worldbank.org/witsapiintro.html",
+      "license": "World Bank terms",
+      "used": "yes",
+      "notes": "SDMX URL patterns, datasource names and indicator codes."
+    },
+    {
+      "name": "wits (R/Python) wrappers on GitHub",
+      "url": "https://github.com/search?q=wits.worldbank.org%2FAPI&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Small scripts calling the same URLs; none handle the size cap."
+    },
+    {
+      "name": "pandasdmx",
+      "url": "https://github.com/dr-leo/pandaSDMX",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Generic SDMX client; WITS' non-standard endpoints work with plain URLs."
+    }
+  ],
+  "prior_art_searched": "WITS API intro page, GitHub code search for wits.worldbank.org/API, PyPI wits and pandasdmx",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of data requests (USA, Germany ... 2020). Full run loops reporters x 2024..1988 x 4 indicators (~30k requests), resumable per file. Reporters are read from the country list; empty responses are skipped. Add more indicators (see indicators_*.xml) if needed, e.g. trade by product-group shares and tariff dispersion."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "derived_from",
+      "via": "HS/SITC product group, ISO3",
+      "note": "TradeStats trade values are Comtrade summaries."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "HS, country",
+      "note": "WTO tariffs and services trade."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "ISO3"
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US line-level duty rates versus WITS averages."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Same publisher; external debt of the same economies."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "WDI trade shares of GDP."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS code"
+    },
+    {
+      "to": "wto-rtais-regional-trade-agreements",
+      "type": "complements",
+      "via": "country",
+      "note": "Preferential agreements that drive the tariff rates WITS reports."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Value-added and bilateral trade measures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "WITS bulk download files by country (TRAINS tariff lines, 'bulk download' page)",
+      "url": "https://wits.worldbank.org/bulkdownload.aspx",
+      "why": "Tariff-line data by reporter and year as downloadable files; tariff lines at HS6 are not served by the anonymous API."
+    },
+    {
+      "name": "UNCTAD TRAINS and UNCTAD Stat non-tariff measures database",
+      "url": "https://trains.unctad.org/",
+      "why": "NTM notifications by HS code; free but registration-gated downloads."
+    },
+    {
+      "name": "ITC Market Access Map and Trade Map",
+      "url": "https://www.macmap.org/",
+      "why": "Tariffs and NTMs; free registration, no open API."
+    },
+    {
+      "name": "World Bank Global Database on Non-Tariff Measures",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0038003",
+      "why": "Cleaned NTM data by product and country."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "dtcc-sdr-public-dissemination",
+  "name": "DTCC Data Repository public price dissemination (CFTC and SEC swap trades)",
+  "vertical": "derivatives-commodities",
+  "publisher": "DTCC Data Repository (SDR), under CFTC Part 43 and SEC Regulation SBSR",
+  "jurisdiction": "US",
+  "homepage": "https://pddata.dtcc.com/ppd/",
+  "description": "Real-time public record of every reportable swap and security-based swap trade, amendment and cancellation disseminated by DTCC's swap data repository: execution time, product, notional (capped when large), price, fixed rate, tenor, currencies, clearing and platform flags, and the UPI/ISDA taxonomy. One row is one dissemination event, in end-of-day cumulative files per regulator and asset class (CFTC rates, credit, equity, FX, commodities; SEC credit, equity, rates; Canadian rates, credit, equity).",
+  "data_types": [
+    "transactions",
+    "swaps",
+    "trade-level prices"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "Dissemination identifier",
+    "Original dissemination identifier",
+    "UPI",
+    "ISDA product taxonomy",
+    "underlier ID (ISIN, index name)"
+  ],
+  "update_frequency": "daily (end-of-day cumulative) and every 5 minutes (slices)",
+  "coverage": {
+    "start": "2024-12 (files older than about 2024-12-04 answer HEAD 200 but GET 403)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; public S3 bucket, fetcher throttles to 5 requests/s",
+    "endpoints": [
+      "https://kgc0418-tdw-data-0.s3.amazonaws.com/dashboard/Cumulative.json",
+      "https://kgc0418-tdw-data-0.s3.amazonaws.com/dashboard/Slice.json",
+      "https://kgc0418-tdw-data-0.s3.amazonaws.com/{cftc|sec|ca}/eod/{REG}_CUMULATIVE_{RATES|CREDITS|EQUITIES|FOREX|COMMODITIES}_{YYYY}_{MM}_{DD}.zip",
+      "https://pddata.dtcc.com/ppd/api/general/bucketname (current bucket name)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static zips on S3 with a JSON index, so technically trivial; rated 2 because the full run is about 5,600 files and 100 GB zipped, and DTCC site terms restrict use to internal or personal purposes (see licence). Only the last roughly two years can be fetched."
+  },
+  "license": {
+    "name": "DTCC public dissemination terms (use restricted)",
+    "url": "https://pddata.dtcc.com/ppd/",
+    "redistribution": "unknown",
+    "notes": "Data is public under CFTC Part 43 / SEC Reg SBSR, but DTCC's PPD terms are reported to allow internal or personal use only and bar redistribution of raw or derived data (per a community client's README); the terms page is a JavaScript app that could not be read directly. Treat as non-redistributable and have redistribution reviewed before bulk use."
+  },
+  "size": {
+    "records_estimate": 740000000,
+    "bytes_estimate": 933000000000,
+    "tokens_estimate": 316000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured uncompressed sizes of 2 days per quarter per feed via HTTP Range (zip central directory), averaged per quarter and multiplied by the days in each quarter from 2024-12-04 to 2026-12-10: CFTC_EQ 265 GB, SEC_EQ 637 GB, CFTC_FX 18 GB, CFTC_IR 9 GB, rest under 3 GB = 933 GB (103 GB zipped, a 9x ratio). Divided by 2.95 bytes/token (audit 2026-12-11: re-measured on the 11 sample files with each non-empty cell tokenised and one token per delimiter, 2.88 to 3.08 bytes/token; the earlier 1.97 from ./ofd test charged every empty quoted field as 1.2 tokens, which a real tokenizer merges). Row total is rough: dashboard row counts for the last 365 days (about 233M CFTC and 507M SEC rows) extended to the full window. Note: dashboard row counts for the newest 365 days were re-summed (about 740M rows, SEC_EQ 507M, CFTC_EQ 209M); the earlier part of the window was extrapolated, files before about 2024-12-05 return 403.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "davidawad/cftc-rs",
+      "url": "https://github.com/davidawad/cftc-rs",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Rust client for the same PPD zips; confirmed the daily files and the 2025-01 availability horizon. GPL, so no code copied."
+    },
+    {
+      "name": "pipeworx-io/mcp-dtcc-swaps",
+      "url": "https://github.com/pipeworx-io/mcp-dtcc-swaps",
+      "license": "see repo",
+      "used": "yes",
+      "notes": "Documents the dashboard/Cumulative.json and Slice.json index files on the S3 bucket and the bucketname endpoint; only those endpoint locations were used."
+    },
+    {
+      "name": "imanuelcostigan/dataonderivatives",
+      "url": "https://github.com/imanuelcostigan/dataonderivatives",
+      "license": "GPL",
+      "used": "consulted",
+      "notes": "R package for older DTCC DDR files (pre-2025 layout); not used."
+    },
+    {
+      "name": "rahulgupta1096/otc-trades",
+      "url": "https://github.com/rahulgupta1096/otc-trades",
+      "license": "see repo",
+      "used": "no",
+      "notes": "Local web app over the same cumulative equity files; no fetch logic needed beyond the index."
+    }
+  ],
+  "prior_art_searched": "GitHub topics dtcc / sdr, cftc-rs, dataonderivatives, kaichen.work python example (old layout), DTCC PPD dashboard network calls.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit=N means: newest non-empty end-of-day file of each of 11 feeds, first N CSV rows only (Range reads of the remote zip). Full run walks every calendar day from 2024-12-04 per feed (about 5,600 zips, 103 GB zipped, 933 GB as CSV, equities are 97%); HEAD returns 200 for older files but GET returns 403, which the fetcher treats as 'no file'. Run the SEC_EQ and CFTC_EQ feeds last; they can be parsed lazily from zip. Intraday 5-minute slices (dashboard/Slice.json) duplicate the end-of-day content and are not fetched."
+  },
+  "edges": [
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "The CFTC weekly swaps report aggregates SDR records, of which this is the public price-forming subset (the report is derived from this kind of data, not the reverse)."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "Futures positioning vs OTC swap trades from the same regulator."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "note": "EU instrument reference and MiFID II transparency data for OTC derivatives."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "note": "Counterparties are not disclosed, but UPI/underlier legal entities map to LEI in the reference-entity field of credit swaps."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN/FIGI of underliers",
+      "note": "Equity swap underliers are ISINs, mappable to FIGI."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Rates, FX and credit-spread series for interpreting reported swap prices."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "17 CFR Part 43",
+      "note": "Real-time public reporting rule that mandates the dissemination."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Enforcement for swap reporting and dissemination failures."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "via": "product / underlier",
+      "note": "CME repository publishes the same Part 43 dissemination for its own swaps."
+    },
+    {
+      "to": "bis-otc-derivatives-statistics",
+      "type": "complements",
+      "via": "risk category / instrument",
+      "note": "Survey totals to compare with trade-level swap data."
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "influences",
+      "via": "17 CFR Part 43",
+      "note": "No-action and exemptive relief changes who must report and what is disseminated."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ICE Trade Vault public swap data",
+      "url": "https://www.icetradevault.com/ctr-tradevault-regulatory-reports/",
+      "why": "Second CFTC-registered SDR (credit, commodities); same Part 43 feed for ICE-reported trades."
+    },
+    {
+      "name": "CME SDR public price dissemination",
+      "url": "https://www.cmegroup.com/trading/global-repository-services/",
+      "why": "CME's swap data repository publishes its own Part 43 dissemination files; completes SDR coverage."
+    },
+    {
+      "name": "DTCC PPD intraday slices",
+      "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/dashboard/Slice.json",
+      "why": "5-minute files listing each new dissemination; useful for a live feed, duplicates the daily files."
+    },
+    {
+      "name": "ESMA EMIR trade repository public data",
+      "url": "https://www.esma.europa.eu/data-reporting",
+      "why": "EU derivatives reporting statistics; analogue of US SDR data."
+    },
+    {
+      "name": "CFTC Weekly Swaps Report SDR methodology",
+      "url": "https://www.cftc.gov/MarketReports/SwapsReports/ExplanatoryNotes/index.htm",
+      "why": "Explains how SDR data are transformed; helps parse dissemination files."
+    }
+  ]
+}

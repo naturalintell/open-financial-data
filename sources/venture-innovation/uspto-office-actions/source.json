@@ -1,0 +1,169 @@
+{
+  "id": "uspto-office-actions",
+  "name": "USPTO Office Actions (full text weekly archives and 2017 research dataset)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Patent and Trademark Office",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/oact",
+  "description": "Full text of public Office Actions issued by patent examiners (rejections, objections, cited art and reasoning) from 2020, bundled as weekly JSON zips, plus the Office Action Research Dataset of 4.4 million actions mailed 2008-June 2017 with grounds of rejection by application. The examiner's reasoning is rich legal-technical prose and shows how hard it is to get protection in a technology area.",
+  "data_types": [
+    "examiner correspondence text",
+    "rejection grounds",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "application number",
+    "patent number",
+    "office action date",
+    "examiner art unit",
+    "rejection type (101/102/103/112)"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "ODP per-key fair-use thresholds; bulk files are large single downloads, not many small calls",
+    "endpoints": [
+      "https://api.uspto.gov/api/v1/datasets/products/{productIdentifier}?includeFiles=true",
+      "https://api.uspto.gov/api/v1/datasets/products/files/{productIdentifier}/{fileName}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Level 3: the key needs a USPTO.gov account with MFA plus ID.me identity verification (approval-gated registration); after that it is a plain keyed API with one download per file. Not live-tested: without a key api.uspto.gov answers 401/403, so the request shape follows the official docs and pyUSPTO. Weekly OACT zips for 2020-present plus a handful of one-time research files."
+  },
+  "license": {
+    "name": "US Government work (public domain mark)",
+    "url": "https://www.uspto.gov/terms-use-uspto-websites",
+    "redistribution": "yes",
+    "notes": "USPTO bulk data products carry a public-domain mark; ODP account terms of use govern API access."
+  },
+  "size": {
+    "records_estimate": 6500000,
+    "bytes_estimate": 70000000000,
+    "tokens_estimate": 15000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (no key). OACT covers actions from 2020-01-06 to date: about 1M public actions a year x 6.8 years x about 3.3k tokens (12-15 KB of JSON text) = about 22B tokens at the optimistic end; discounted to 15B because only actions on published applications are public and many are short non-final or restriction notices. PTOFFACT adds 4.4M mostly-structured rows (about 2 GB) that are folded into the byte figure.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://data.uspto.gov and choose Sign in, then create a USPTO.gov account at https://account.uspto.gov if you do not have one (email activation code valid 48 hours, and mandatory multi-factor authentication such as Okta Verify).",
+      "In the USPTO.gov account settings open the Open Data Portal section and fill the four required profile fields (Job Title, Organization Name, Organization Type, Intended Use). API keys of accounts missing them were deactivated on 2026-10-08.",
+      "Create or reuse an ID.me account and verify your identity there (government-issued ID; people outside the US verify on a video call), then in the USPTO.gov dashboard choose Verify USPTO account with ID.me. This is a one-time link.",
+      "Open https://data.uspto.gov/apikey (Manage API Key), click the button to request API key access, and copy the key. If it shows Activate API Key, click that.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add the line USPTO_API_KEY=<your key>.",
+      "Run ./ofd test <this source id>. The key is sent only to api.uspto.gov in the X-API-KEY header. Keys expire if unused for a year."
+    ],
+    "env": [
+      "USPTO_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "pyUSPTO (DunlapCoddingPC)",
+      "url": "https://github.com/DunlapCoddingPC/pyUSPTO",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "Bulk Data client: endpoints api/v1/datasets/products/{id}, includeFiles/offset/limit/latest parameters, X-API-KEY header and download path; re-implemented with the shared http helper."
+    },
+    {
+      "name": "USPTO ODP Bulk Data API documentation",
+      "url": "https://data.uspto.gov/apis/bulk-data/product",
+      "license": "US Government",
+      "used": "yes",
+      "notes": "Product metadata schema (productFileBag.fileDataBag, fileDownloadURI)."
+    },
+    {
+      "name": "BDSS to ODP mapping (USPTO)",
+      "url": "https://data.uspto.gov/documents/documents/BDSS-to-ODP-API-Mapping.pdf",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Maps retired bulkdata.uspto.gov (BDSS) product names to ODP product IDs. The BDSS host no longer answers."
+    }
+  ],
+  "prior_art_searched": "USPTO ODP docs and Swagger, GitHub (pyUSPTO and other ODP clients), PyPI, archive.org and Hugging Face for keyless mirrors (none current; the old BDSS host bulkdata.uspto.gov and the PatentsView S3 buckets no longer serve files).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "After USPTO_API_KEY is set: OACT weekly zips (2023-12-18 onwards for the weekly archive, covering data from 2020-01-06) and the one-time PTOFFACT research files. The JSON schema is in the ODP documentation."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "reports_on",
+      "via": "application number",
+      "note": "Each action concerns a published application."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "reports_on",
+      "via": "application number",
+      "note": "Outcome of prosecution."
+    },
+    {
+      "to": "patentsview",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "Examiner and classification data."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "complements",
+      "via": "application number",
+      "note": "Owner of applications under examination."
+    },
+    {
+      "to": "harvard-hupd-patent-applications",
+      "type": "joins_on",
+      "via": "application number",
+      "note": "HUPD decision labels for 2004-2018 filings."
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "via": "MPEP / 37 CFR",
+      "note": "Examination practice rules are noticed in the Federal Register."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "35 U.S.C. 101-103, 112",
+      "note": "Statutory grounds of rejection."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USPTO Patent Application Office Actions Research Dataset (PTOFFACT)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "2008-2017 action-level data, part of this fetcher."
+    },
+    {
+      "name": "USPTO PTAB trial and appeal decisions",
+      "url": "https://developer.uspto.gov/ptab-web/",
+      "why": "Appeals and inter partes reviews; separate API."
+    },
+    {
+      "name": "USPTO Patent Examination Data System bulk (PEDSJSON)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Static 1900-2000 application snapshots migrated from PEDS."
+    },
+    {
+      "name": "USPTO Patent File Wrapper bulk (PTFWPRE, PTFWPRD)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Bibliographic and assignment data per application in JSON, in 10-year increments and daily deltas."
+    }
+  ]
+}

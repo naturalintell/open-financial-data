@@ -1,0 +1,128 @@
+{
+  "id": "ussc-individual-offender-datafiles",
+  "name": "US Sentencing Commission Individual Offender Datafiles (FY2012-FY2025 CSV)",
+  "vertical": "enforcement-legal",
+  "publisher": "United States Sentencing Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.ussc.gov/research/datafiles/commission-datafiles",
+  "description": "One row per federal offender sentenced in each fiscal year (about 63,000 a year): primary offence guideline (including fraud, securities and money laundering), loss and gain amounts, guideline range, departures, sentence length, statute of conviction, district and demographics. The quantitative record of how federal financial crime is sentenced.",
+  "data_types": [
+    "sentencing records",
+    "criminal case microdata"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "pdf"
+  ],
+  "identifiers": [
+    "district",
+    "primary guideline",
+    "statute (USC title/section)",
+    "fiscal year"
+  ],
+  "update_frequency": "annual (fiscal-year file each year)",
+  "coverage": {
+    "start": "FY2012 (CSV; FY2002 in SAS/SPSS)",
+    "end": "FY2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented.",
+    "endpoints": [
+      "https://www.ussc.gov/sites/default/files/zip/opafy{YY}nid_csv.zip",
+      "https://www.ussc.gov/sites/default/files/pdf/research-and-publications/datafiles/*Codebook*.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless zip files (321 MB for 14 years) but each CSV expands ~70x (about 1.5 GB per year, 22,000 mostly empty columns), so ingestion needs sparse handling."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ussc.gov/",
+    "redistribution": "yes",
+    "notes": "US federal agency data; datafiles exclude identifiers per the Commission."
+  },
+  "size": {
+    "records_estimate": 880000,
+    "bytes_estimate": 22000000000,
+    "tokens_estimate": 310000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "14 CSV zips total 321,484,198 bytes; FY25 expands 1,515,761,030 bytes from 21.3 MB, ~63k rows x 22,149 columns, almost all empty. Tokens are counted on non-empty values only: 200 sampled rows held ~370 non-empty cells = ~880 characters per row of values (about 3.9k characters if column names are included) = ~350 tokens at ~2.5 chars/token; x ~880k rows = ~310M. Counting raw bytes would inflate this ~60x and is not used. Financial offences (fraud, securities, money laundering, tax) are a minority of rows; most are drug, immigration and firearm cases.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "USSC datafile creation instructions and codebooks",
+      "url": "https://www.ussc.gov/research/datafiles/commission-datafiles",
+      "license": "public",
+      "used": "consulted",
+      "notes": "Codebooks for decoding columns."
+    }
+  ],
+  "prior_art_searched": "ussc.gov datafile page; no maintained community loader found.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows from the newest zip via HTTP Range (no full download). Full run downloads 14 zips + codebooks (~330 MB); parse CSVs with a streaming reader (rows are very wide)."
+  },
+  "edges": [
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "district / offence",
+      "note": "Prosecutions announced by DOJ are sentenced in these data."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "district / docket",
+      "note": "FJC IDB carries the criminal docket side."
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "district",
+      "note": "Dockets for sentenced cases."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "statute of conviction (18 USC 1343, 15 USC 78j)",
+      "note": "Convictions cite federal statutes."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "offence type",
+      "note": "Parallel criminal outcomes of SEC cases."
+    },
+    {
+      "to": "us-courts-caseload-statistics",
+      "type": "complements",
+      "via": "district",
+      "note": "Aggregate criminal filings by district."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USSC Interactive Data Analyzer and Sourcebook tables",
+      "url": "https://ida.ussc.gov/",
+      "why": "Pre-aggregated sentencing statistics."
+    },
+    {
+      "name": "USSC organizational-offender datafiles",
+      "url": "https://www.ussc.gov/research/datafiles/commission-datafiles",
+      "why": "Sentencing of corporations, a smaller companion file."
+    }
+  ]
+}

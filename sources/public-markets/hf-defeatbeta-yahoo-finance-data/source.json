@@ -1,0 +1,185 @@
+{
+  "id": "hf-defeatbeta-yahoo-finance-data",
+  "name": "defeatbeta Yahoo Finance data (prices, statements, earnings call transcripts, news, SEC filing index)",
+  "vertical": "public-markets",
+  "publisher": "defeatbeta (Hugging Face user), compiled from Yahoo Finance, Nasdaq and US Treasury",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data",
+  "description": "Regularly refreshed Parquet tables for US (and Hong Kong) listed companies: daily stock prices, dividends and splits, statements, profiles and officers, revenue breakdowns, shares outstanding, earnings-call transcripts, Yahoo news, an SEC filing index, Treasury yields and exchange rates, with a spec.json update log. Published ODC-By, but the underlying Yahoo and Nasdaq terms are stricter.",
+  "data_types": [
+    "daily prices",
+    "financial statements",
+    "earnings call transcripts",
+    "news",
+    "reference data",
+    "structured",
+    "text"
+  ],
+  "formats": [
+    "parquet",
+    "json"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "SEC CIK",
+    "report date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "varies by table (US prices from the 1960s-1980s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub CDN; no key for public datasets",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/defeatbeta/yahoo-finance-data/tree/main?recursive=true",
+      "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/{table}.parquet",
+      "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/spec.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "24 files over HTTPS, no key, 4.8 GB in total; Parquet reader needed to parse."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (as declared on the card)",
+    "url": "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data",
+    "redistribution": "conditional",
+    "notes": "Attribution under ODC-By. The card says the data is sourced from Yahoo Finance, Nasdaq and the US Treasury 'for research and educational purposes'; Yahoo's and Nasdaq's own terms restrict redistribution, so the uploader's licence may not carry through. Treat as conditional and check upstream terms."
+  },
+  "size": {
+    "records_estimate": 120000000,
+    "bytes_estimate": 16000000000,
+    "tokens_estimate": 6000000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.84,
+    "overlaps_with": [
+      "sec-xbrl-company-facts",
+      "treasury-yield-curves",
+      "hf-earnings-call-transcripts"
+    ],
+    "method": "Audit re-derivation from Parquet footers read over HTTP Range (row counts and per-column uncompressed sizes). Text: transcripts table 243,472 calls, 15.67M paragraphs, content column 9.97 GB uncompressed (9.91 GB after 4-byte length prefixes) / 4.0 bytes per token (measured on comparable transcripts) = 2.5B; news table 1.70M articles, paragraph column 7.36 GB plus titles 0.12 GB / 4.2 = 1.8B; text total 4.3B (72 percent, so kind stays mixed). Tables: US prices 37.7M rows and HK prices 9.3M rows at about 57 bytes as CSV = 2.7 GB, statements 31.6M rows at about 70 bytes = 2.2 GB, SEC filing index 8.0M rows at about 150 bytes = 1.2 GB, other tables small: about 6.1 GB / 3.6 bytes per token (harness-measured on the JSON sample) = 1.7B. Total about 6.0B (was 4.0B, assumed from compressed file sizes). Unique fraction 0.84: statements (0.6B), the SEC filing index (0.3B) and Treasury yields repeat SEC and Treasury sources; the 33k S&P 500 transcripts also sit in hf-earnings-call-transcripts (research-text), but this is the more complete transcript set (243k calls) so it keeps them and that source should be discounted by its own auditor.",
+    "confidence": "medium",
+    "notes": "Unique fraction 0.75: statements and Treasury yields repeat SEC XBRL and Treasury sources and the transcripts may duplicate other transcript datasets; prices, news and profiles are unique."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "defeat-beta/defeatbeta-api",
+      "url": "https://github.com/defeat-beta/defeatbeta-api",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "The author's Python and MCP API over the same files; documents table layout and the spec.json update log."
+    },
+    {
+      "name": "ranaroussi/yfinance",
+      "url": "https://github.com/ranaroussi/yfinance",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Per-ticker Yahoo scraper; this dataset already holds the output."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search, GitHub for Yahoo Finance bulk mirrors",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of smallest Parquet tables to save raw (plus README, spec.json, company_tickers.json and a tree.json file listing). Full run downloads all 24 files (4.8 GB), resumable. Re-run daily and compare spec.json for incremental updates; transcripts and news are the large tables."
+  },
+  "edges": [
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker, CIK",
+      "note": "company_tickers.json carries the SEC CIK for each ticker."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "derived_from",
+      "via": "CIK, fiscal period",
+      "note": "stock_statement duplicates XBRL-reported values; use the SEC source as primary."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "CIK, filing date",
+      "note": "stock_sec_filing indexes EDGAR filings."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "derived_from",
+      "via": "date",
+      "note": "daily_treasury_yield table is the Treasury par curve."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "ticker, call date",
+      "note": "Another earnings-call transcript corpus; check overlap."
+    },
+    {
+      "to": "hf-fabhaus-equities-5m-enriched",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Intraday bars for the same universe."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Short volume against daily prices."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Ticker to exchange and ETF/test-issue flags."
+    },
+    {
+      "to": "hf-cryptospartan-stocks-bars-1m",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Intraday bars for the same US tickers as the daily prices here."
+    },
+    {
+      "to": "hf-fabhaus-equities-5m-options",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Options bars for the same underlyings."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Audit: shares an identifier with sec-edgar-company-submissions."
+    },
+    {
+      "to": "hf-mito0o852-ohlcv-1m",
+      "type": "complements",
+      "via": "symbol",
+      "note": "Audit: same subject from another angle or jurisdiction as hf-mito0o852-ohlcv-1m."
+    }
+  ],
+  "leads": [
+    {
+      "name": "mito0o852/OHLCV-1m",
+      "url": "https://huggingface.co/datasets/mito0o852/OHLCV-1m",
+      "why": "Large 1-minute OHLCV compilation on the Hub with no declared licence; check provenance."
+    },
+    {
+      "name": "expected-value/dukascopy-ticks (MIT-labelled mirror of Dukascopy ticks)",
+      "url": "https://huggingface.co/datasets/expected-value/dukascopy-ticks",
+      "why": "2.1 billion FX ticks (21 GB) but derived from Dukascopy data whose own terms forbid redistribution; the original is a blocked source (dukascopy-tick-data)."
+    },
+    {
+      "name": "edarchimbaud timeseries datasets",
+      "url": "https://huggingface.co/edarchimbaud",
+      "why": "Daily stock-price time series on the Hub; licence and provenance not checked."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "kalshi-prediction-markets",
+  "name": "Kalshi prediction markets: series, events, markets, daily candlesticks and trades",
+  "vertical": "politics-influence",
+  "publisher": "Kalshi (CFTC-regulated designated contract market)",
+  "jurisdiction": "US",
+  "homepage": "https://docs.kalshi.com/",
+  "description": "Every Kalshi event-contract family (series), event, strike-level market and public trade for the finance-relevant categories (Economics, Financials, Politics, Elections, Companies, Crypto, Commodities, World). Contracts on the Fed target rate (KXFED), CPI, GDP, payrolls, unemployment, S&P and Nasdaq levels, bitcoin, tariffs and elections carry the resolution rules, source agency, open and close times, and a continuous crowd-implied probability and volume history. It is the cleanest open series of market-implied expectations for a scheduled release or rule decision.",
+  "data_types": [
+    "prediction markets",
+    "event contracts",
+    "expectations",
+    "trades",
+    "OHLC candlesticks"
+  ],
+  "formats": [
+    "json",
+    "jsonl"
+  ],
+  "identifiers": [
+    "series ticker",
+    "event ticker",
+    "market ticker"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2021",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Public market-data endpoints are keyless; Kalshi documents tiered rate limits (about 20 reads/s basic). The harness throttles to 5 req/s per host.",
+    "endpoints": [
+      "https://api.elections.kalshi.com/trade-api/v2/series",
+      "https://api.elections.kalshi.com/trade-api/v2/events?series_ticker=&status=&with_nested_markets=true",
+      "https://api.elections.kalshi.com/trade-api/v2/historical/markets?series_ticker=",
+      "https://api.elections.kalshi.com/trade-api/v2/series/{series}/markets/{market}/candlesticks",
+      "https://api.elections.kalshi.com/trade-api/v2/markets/trades?ticker="
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and cleanly paginated, but the full collection is millions of requests (one candlestick and one or more trade requests per market, across hundreds of thousands of markets) and must respect rate limits. Climate and Weather daily series (about 600) are excluded as non-financial bulk."
+  },
+  "license": {
+    "name": "Kalshi developer terms",
+    "url": "https://kalshi.com/developers",
+    "redistribution": "unknown",
+    "notes": "Market data is served by a public unauthenticated API. Kalshi's terms govern API use and redistribution of market data; review them before republishing the corpus. No account or key was used."
+  },
+  "size": {
+    "records_estimate": 30000000,
+    "bytes_estimate": 15000000000,
+    "tokens_estimate": 5000000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed about 450k markets in the crawled categories (about 9,600 series after dropping Climate and Weather daily-temperature series) x (4.5 KB metadata + about 30 KB candles and trades) = about 15 GB, divided by 2.94 bytes per token measured on trades JSON = about 5B tokens. Total market and trade counts are not published, so this is an assumption; difficulty 3 so it does not count toward the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Kalshi API docs and OpenAPI spec",
+      "url": "https://docs.kalshi.com/",
+      "license": "Kalshi terms",
+      "used": "yes",
+      "notes": "Endpoints and pagination."
+    },
+    {
+      "name": "Jon-Becker/prediction-market-analysis",
+      "url": "https://github.com/Jon-Becker/prediction-market-analysis",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community bulk collector of Kalshi and Polymarket trades; confirms the trades-by-ticker crawl pattern."
+    }
+  ],
+  "prior_art_searched": "GitHub (kalshi historical data, prediction-market-analysis), Kalshi docs, PyPI kalshi-python.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts series, priority macro series first (KXFED, KXFEDDECISION, KXCPI, KXGDP...). The first market of each gets daily candlesticks and one page of trades. Full run crawls events by status (open/closed/settled), historical/markets, then candlesticks (1440-minute) and all trade pages per market; resumable per file. Run candlesticks and trades after metadata and prioritise Economics and Financials. Cutoffs for archived data are at /historical/cutoff."
+  },
+  "edges": [
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Same macro and political questions priced on a second venue; compare implied probabilities."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "FOMC meeting date",
+      "note": "KXFED markets resolve on each FOMC statement; the statement is the event."
+    },
+    {
+      "to": "fred",
+      "type": "reports_on",
+      "via": "series (FEDFUNDS, CPIAUCSL, GDP, PAYEMS, UNRATE)",
+      "note": "Resolution values come from the same macro series."
+    },
+    {
+      "to": "bls-timeseries",
+      "type": "reports_on",
+      "via": "CPI, payrolls and unemployment releases",
+      "note": "Markets resolve on BLS release values."
+    },
+    {
+      "to": "bea-release-calendar",
+      "type": "reports_on",
+      "via": "release timestamp",
+      "note": "Kalshi GDP and PCE markets close and resolve around BEA release times."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "reports_on",
+      "via": "GDP and PCE series",
+      "note": "Resolution source for GDP markets."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "macro variable and date",
+      "note": "Professional forecaster expectations versus the market-implied expectation."
+    },
+    {
+      "to": "atlanta-fed-market-probability-tracker",
+      "type": "complements",
+      "via": "FOMC meeting date",
+      "note": "Futures-implied versus Kalshi-implied policy rate probabilities."
+    },
+    {
+      "to": "alfred",
+      "type": "reports_on",
+      "via": "series and vintage",
+      "note": "First-release values are what the contracts settle on."
+    },
+    {
+      "to": "us-bls-release-calendar",
+      "type": "reports_on",
+      "via": "release timestamp",
+      "note": "Release schedule that sets contract expiry."
+    },
+    {
+      "to": "predictit-market-data",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Political prediction market on a second venue."
+    },
+    {
+      "to": "metaculus-forecasts",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Forecasting-question crowd predictions."
+    },
+    {
+      "to": "hf-polymarket-orderbook-archive",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Order-book level data on Polymarket."
+    },
+    {
+      "to": "census-economic-indicators-calendar",
+      "type": "reports_on",
+      "via": "release timestamp",
+      "note": "Census release times anchor contracts on retail sales, housing and trade data."
+    },
+    {
+      "to": "fred-release-calendar",
+      "type": "reports_on",
+      "via": "release date",
+      "note": "Resolution sources are FRED/BLS/BEA releases whose dates are listed here."
+    },
+    {
+      "to": "fed-board-press-releases",
+      "type": "reports_on",
+      "via": "FOMC decision timestamp",
+      "note": "FOMC decision press releases resolve KXFED contracts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Kalshi bulk trade/market data on S3",
+      "url": "https://docs.kalshi.com/getting_started/historical_data",
+      "why": "Kalshi documents historical data cutoffs; check for bulk export before crawling per-market."
+    },
+    {
+      "name": "PredictIt market data API",
+      "url": "https://www.predictit.org/api/marketdata/all/",
+      "why": "Snapshot of all PredictIt contracts; history only by archiving."
+    },
+    {
+      "name": "Metaculus public API",
+      "url": "https://www.metaculus.com/api/",
+      "why": "Forecasting questions with crowd and community prediction histories (token now required for some endpoints)."
+    },
+    {
+      "name": "Iowa Electronic Markets data",
+      "url": "https://iem.uiowa.edu/iem/",
+      "why": "Academic prediction markets since 1988, a long history of election prices."
+    }
+  ]
+}

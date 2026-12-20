@@ -1,0 +1,177 @@
+{
+  "id": "ilostat-bulk",
+  "name": "ILOSTAT (ILO labour statistics), per-indicator bulk CSVs",
+  "vertical": "households-labor",
+  "publisher": "International Labour Organization (ILO)",
+  "jurisdiction": "Global",
+  "homepage": "https://ilostat.ilo.org/data/",
+  "description": "The ILO's global labour database: about 1,970 indicators (employment, unemployment, wages, earnings, hours, labour cost, informality, working poverty, trade unions, collective bargaining, social protection, migration, SDG labour indicators) for 190+ countries, annual to monthly, with ILO harmonised and modelled estimates plus national survey series by sex, age, education, occupation and industry. One row is country x indicator x classification x period. It is the cross-country labour backbone for comparing household income and employment risk worldwide.",
+  "data_types": [
+    "labour statistics",
+    "wages and earnings",
+    "informality",
+    "unemployment",
+    "harmonised cross-country series"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ISO3 ref_area",
+    "ILO indicator id",
+    "source id (e.g. BA:13951 = labour force survey)",
+    "ISIC and ISCO classification codes"
+  ],
+  "update_frequency": "continuous (monthly refresh of series; modelled estimates twice a year)",
+  "coverage": {
+    "start": "1938 (earliest series; most from 1980s)",
+    "end": "2026"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented. The bulk page (ilostat.ilo.org/data/bulk) is behind a Cloudflare challenge; the rplumber.ilo.org data service the page uses answers scripted clients without a key.",
+    "endpoints": [
+      "https://rplumber.ilo.org/metadata/toc/indicator/?lang=en&format=.csv",
+      "https://rplumber.ilo.org/data/indicator/?id={indicator_id}&lang=en&format=.csv",
+      "https://rplumber.ilo.org/data/indicator/?id={id}&timefrom={year}&format=.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 1,970 requests (one per indicator) after one table-of-contents call, no key; the largest indicators are tens of MB each. rplumber is an undocumented-in-bulk but public ILO service used by ILOSTAT's own R package, so its URL scheme could change; the official bulk page is unavailable to scripts."
+  },
+  "license": {
+    "name": "CC BY 4.0 (ILO terms: free reuse with attribution)",
+    "url": "https://www.ilo.org/rights-and-permissions",
+    "redistribution": "conditional",
+    "notes": "ILO rights-and-permissions page: since 3 May 2023 ILO databases and datasets with referential metadata are under CC BY 4.0 (the earlier cited ilo.org/about-ilo/terms-use URL is 404). Excludes restricted microdata supplied by constituents; pre-2023 vintages have a separate section. Cite as ILO, ILOSTAT database, with link; label modelled estimates."
+  },
+  "size": {
+    "records_estimate": 405000000.0,
+    "bytes_estimate": 24000000000.0,
+    "tokens_estimate": 7000000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "ilostat"
+    ],
+    "method": "Table of contents fetched live: 1,971 indicators, sum of n.records = 404,966,115. A sample row averages about 55-65 bytes (./ofd test files: 276 KB for 4,700 rows of SDG_0111), so about 24 GB; 3.39 bytes per token measured by ./ofd test on three indicator files gives about 7.0 B tokens. Some indicators repeat the same observations under different classifications and the ILO modelled estimates re-publish national survey values, so true unique content is lower. Audit: duplicate of ilostat (macro vertical), which uses the same rplumber.ilo.org indicator endpoints, covers the same 1,971 indicators and carries the primary 31 GB / 14.1 B token estimate; unique_fraction set to 0 so the dataset counts once.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ilostat R package (ILO)",
+      "url": "https://github.com/ilostat/Rilostat",
+      "license": "see repo",
+      "used": "yes",
+      "notes": "The package calls the same rplumber endpoints (toc and data/indicator); URL patterns were taken from its documentation and verified live."
+    },
+    {
+      "name": "ILOSTAT bulk download facility (official, Cloudflare-protected)",
+      "url": "https://ilostat.ilo.org/data/bulk/",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Official bulk page returned 403 'Just a moment' to scripts."
+    }
+  ],
+  "prior_art_searched": "GitHub (Rilostat), ILOSTAT documentation pages.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of indicators (first N in the table of contents, from timefrom=2022, cut at 2 MB). Full run: about 1,970 requests; resumable by file. Run politely (the helper throttles to 0.2 s per host). Indicator ids ending _A, _Q, _M mark annual, quarterly and monthly series."
+  },
+  "edges": [
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "derived_from",
+      "via": "ISO country BR",
+      "note": "ILO national series for Brazil are harmonised from PNAD."
+    },
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "derived_from",
+      "via": "ISO country MX",
+      "note": "ILO series for Mexico come from ENOE."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "derived_from",
+      "via": "ISO country US",
+      "note": "ILO series for the US are built from the CPS."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "Macro unemployment and wage series."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "World Bank labour indicators partly re-publish ILO data."
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "OECD employment database."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "ISO3 country, NUTS",
+      "note": "EU Labour Force Survey tables."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "ISO country code",
+      "note": "Wage shares and inequality."
+    },
+    {
+      "to": "ilostat",
+      "type": "complements",
+      "via": "ILO indicator id, country",
+      "note": "Same ILOSTAT bulk indicator tables catalogued under the macro vertical; that source carries the tokens."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ILOSTAT bulk download page (manual)",
+      "url": "https://ilostat.ilo.org/data/bulk/",
+      "why": "Official per-indicator and per-country gz files; Cloudflare challenge."
+    },
+    {
+      "name": "ILO NATLEX labour law database",
+      "url": "https://natlex.ilo.org/",
+      "why": "Labour legislation text by country (regulation vertical edge)."
+    },
+    {
+      "name": "ILO NORMLEX international labour standards and supervisory comments",
+      "url": "https://normlex.ilo.org/",
+      "why": "Conventions and country comments as text."
+    },
+    {
+      "name": "Eurostat Labour Force Survey (EU-LFS) microdata",
+      "url": "https://ec.europa.eu/eurostat/web/microdata/european-union-labour-force-survey",
+      "why": "Anonymised microdata, application and research proposal needed."
+    },
+    {
+      "name": "OECD Employment Database and Earnings Distribution",
+      "url": "https://www.oecd.org/en/data/datasets/oecd-employment-database.html",
+      "why": "Harmonised OECD wage and employment series."
+    },
+    {
+      "name": "World Bank Global Findex microdata",
+      "url": "https://www.worldbank.org/en/publication/globalfindex",
+      "why": "Household financial inclusion survey, 140 countries; open CSV downloads."
+    }
+  ]
+}

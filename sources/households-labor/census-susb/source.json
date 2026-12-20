@@ -1,0 +1,133 @@
+{
+  "id": "census-susb",
+  "name": "Census Statistics of US Businesses (SUSB): firms, establishments, employment and payroll by size and NAICS",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/susb.html",
+  "description": "Annual tabulations of the number of firms, establishments, employment and annual payroll by enterprise size (employment and receipts), NAICS industry to six digits, for the US, every state, county and metro area. One row is a geography x industry x size class. It is the denominator for small-business structure: how concentrated each industry is and where small firms carry the jobs.",
+  "data_types": [
+    "firm counts",
+    "establishment counts",
+    "employment by firm size",
+    "payroll",
+    "industry structure"
+  ],
+  "formats": [
+    "tab/comma-delimited txt"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "CBSA",
+    "NAICS 2-6 digit",
+    "enterprise size class",
+    "year"
+  ],
+  "update_frequency": "annual (about 3 years lag)",
+  "coverage": {
+    "start": "1997",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/susb/datasets/{year}/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "86 static txt files, 2.5 GB total, no key. Some years were re-issued (OLD- prefixed copies exist for 2022)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 26000000,
+    "bytes_estimate": 2507000000,
+    "tokens_estimate": 830000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "census-business-dynamics"
+    ],
+    "method": "Recursive directory listing of susb/datasets: 86 txt files totalling 2.507 GB. ./ofd test measured 3.03 bytes/token on a 2021 us_state_6digitnaics head, so 2.507 GB / 3.03 = 830 M tokens. The OLD- re-issues are included in the byte total; unique_fraction 0.8 allows for those and the totals rows that repeat across files. Set to supporting at a later check: general business statistics (context data), not filings or financial series.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census SUSB datasets page (official)",
+      "url": "https://www.census.gov/programs-surveys/susb/data/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Directory layout from the live listing."
+    }
+  ],
+  "prior_art_searched": "Census SUSB data page; the Census Data API has no SUSB dataset (checked data.json). Official static files are enough.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = rows read from the head of a us_state_6digitnaics file of the newest year that has one (Range read). Full run: every .txt of every year folder, 86 files, 2.5 GB, resumable."
+  },
+  "edges": [
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "NAICS, state, county FIPS",
+      "note": "BDS gives dynamics (births/deaths); SUSB gives the size-class stock."
+    },
+    {
+      "to": "census-nonemployer-statistics",
+      "type": "complements",
+      "via": "NAICS, county FIPS",
+      "note": "Employer firms (SUSB) plus non-employer sole proprietors."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "joins_on",
+      "via": "NAICS, county FIPS",
+      "note": "Establishment employment and wages cross-check."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "NAICS, state",
+      "note": "Small-business lending against the size distribution of firms."
+    },
+    {
+      "to": "census-lehd-qwi",
+      "type": "joins_on",
+      "via": "NAICS, county FIPS",
+      "note": "Hires and earnings by firm size against firm counts."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "NAICS",
+      "note": "Business receipts from tax data."
+    },
+    {
+      "to": "census-btos",
+      "type": "complements",
+      "via": "NAICS, state",
+      "note": "Survey of conditions among employer firms of these size classes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Annual Business Survey (ABS)",
+      "url": "https://www.census.gov/programs-surveys/abs.html",
+      "why": "Owner demographics and innovation by employer firm."
+    }
+  ]
+}

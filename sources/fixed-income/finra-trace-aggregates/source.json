@@ -1,0 +1,168 @@
+{
+  "id": "finra-trace-aggregates",
+  "vertical": "fixed-income",
+  "name": "FINRA TRACE Aggregates and Fixed Income Market Data",
+  "publisher": "FINRA",
+  "jurisdiction": "US",
+  "homepage": "https://www.finra.org/filing-reporting/trace/data",
+  "description": "Aggregate (not trade-level) data from TRACE, the US bond trade-reporting facility: weekly and monthly Treasury volumes by tenor and venue, corporate and agency market breadth, sentiment and capped volume, agency MBS/CMO/TBA pricing and securitized product trading activity. The keyless public part is only weekly Treasury aggregates 2019 to Jan 2023; everything current is in the FINRA Data API which needs free OAuth client credentials.",
+  "data_types": [
+    "trade aggregates",
+    "structured"
+  ],
+  "formats": [
+    "xlsx",
+    "zip",
+    "csv"
+  ],
+  "identifiers": [
+    "date",
+    "security type",
+    "tenor bucket",
+    "CUSIP (in pricing datasets)"
+  ],
+  "update_frequency": "weekly / monthly / daily depending on dataset",
+  "coverage": {
+    "start": "2019 (public files); API varies by dataset",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "FINRA Data API: free credentials, 5,000 rows per call, per-credential quota",
+    "endpoints": [
+      "https://cdn.finra.org/trace/treasury-aggregates/ts-weekly-aggregates-{2019|2020|2021}.zip",
+      "https://www.finra.org/sites/default/files/{yyyy-mm}/ts-weekly-aggregates-{date}.xlsx",
+      "https://ews.fip.finra.org/fip/rest/ews/oauth2/access_token?grant_type=client_credentials",
+      "https://api.finra.org/data/group/fixedIncomeMarket/name/{dataset}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "FINRA website terms of use (https://www.finra.org/terms-of-use, read 2026-12) prohibit using scraping or harvesting tools (including robots), copying the site in bulk, and building a database of site data, without written permission. The fetcher scraped the aggregates page and downloaded its files. Blocked on terms, not technique; the keyless files are only about 1 MB and stop in Feb 2023, so little is lost."
+  },
+  "license": {
+    "name": "FINRA website terms of use; FINRA API terms of service",
+    "url": "https://www.finra.org/terms-of-use",
+    "redistribution": "no",
+    "notes": "The general FINRA terms limit use to personal or professional non-commercial purposes and prohibit bulk-copying tools, scraping bots, building databases and derivative works without written permission; the FINRA Data API terms govern the API route. The weekly Treasury aggregate files are published for download, but redistribution of the corpus needs FINRA permission. Ask FINRA before republishing."
+  },
+  "size": {
+    "records_estimate": 5000,
+    "bytes_estimate": 1000000,
+    "tokens_estimate": 300000,
+    "kind": "tabular",
+    "method": "Only the keyless part was measured: 3 yearly zips (about 0.3 MB each, 52 small xlsx each) plus about 8 weekly xlsx = about 1 MB, treated as 0.3M tokens (zips of xlsx, so extracted text is a fraction of the bytes). API dataset volumes could not be measured without credentials and are excluded from the estimate.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FINRA_API_CLIENT_ID",
+      "FINRA_API_CLIENT_SECRET"
+    ],
+    "steps": [
+      "Read https://www.finra.org/terms-of-use (clause on bulk copying, scraping tools and building databases) and decide whether your use is covered.",
+      "Write to FINRA (via the contact form linked from https://www.finra.org/filing-reporting/trace/data or the TRACE Product Support team) and request written permission to collect the published TRACE files programmatically, naming the files and the purpose.",
+      "Alternatively download the files by hand in a browser one at a time under the personal/professional terms, or use the FINRA Data API after accepting its terms yourself in the developer console (https://developer.finra.org).",
+      "Once written permission is on file, restore a fetcher from git history or write one against the endpoints listed in this source and re-run ./ofd test <id>."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FINRA API Console documentation",
+      "url": "https://developer.finra.org/docs",
+      "license": "FINRA terms",
+      "used": "yes",
+      "notes": "Dataset names and OAuth flow taken from the developer docs; the API route could not be live-tested without credentials."
+    },
+    {
+      "name": "pyfinra / finra-api GitHub clients",
+      "url": "https://github.com/search?q=finra+api+python&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several thin clients around the same OAuth + paged CSV flow; none covers fixedIncomeMarket specially."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetcher: blocked on FINRA website terms; needs written permission from FINRA or manual download.",
+    "declared": "blocked",
+    "blocked_reason": "FINRA website terms of use (https://www.finra.org/terms-of-use, read 2026-12) prohibit using scraping or harvesting tools (including robots), copying the site in bulk, and building a database of site data, without written permission. The fetcher scraped the aggregates page and downloaded its files. Blocked on terms, not technique; the keyless files are only about 1 MB and stop in Feb 2023, so little is lost."
+  },
+  "edges": [
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "via": "security type",
+      "note": "Primary-market auctions versus secondary trading volume."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "note": "Debt outstanding that the trading volume refers to."
+    },
+    {
+      "to": "nyfed-markets-data",
+      "type": "complements",
+      "note": "Dealer positions and financing for the same markets."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "complements",
+      "note": "FINRA Rule 6730 mandates TRACE reporting; the notices explain the dissemination rules behind these aggregates."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "note": "OTC equity counterpart on the same FINRA data platform."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "complements",
+      "via": "securitized product",
+      "note": "Collateral behind securitized TRACE volumes."
+    },
+    {
+      "to": "msrb-emma",
+      "type": "complements",
+      "note": "Municipal trade data counterpart (MSRB RTRS)."
+    },
+    {
+      "to": "ofr-short-term-funding-monitor",
+      "type": "complements",
+      "note": "Money-market and funding context for the same Treasury and corporate markets."
+    },
+    {
+      "to": "finra-trace-fact-book",
+      "type": "complements",
+      "via": "TRACE market segment",
+      "note": "Same TRACE system, aggregate tables"
+    }
+  ],
+  "leads": [
+    {
+      "name": "TRACE Fact Book (annual)",
+      "url": "https://www.finra.org/filing-reporting/trace/data/trace-fact-book",
+      "why": "Annual statistics on corporate, agency and securitized trading; PDF/Excel."
+    },
+    {
+      "name": "TRACE Corporate Bond monthly aggregates (Market Data Center)",
+      "url": "https://www.finra.org/finra-data/fixed-income",
+      "why": "Public web tables of most-active and market breadth; JS-rendered."
+    },
+    {
+      "name": "Enhanced TRACE / TRACE Academic Data via WRDS",
+      "url": "https://wrds-www.wharton.upenn.edu/pages/about/data-vendors/finra/",
+      "why": "Transaction-level corporate bonds, paid or academic licence; blocked for open collection."
+    },
+    {
+      "name": "FINRA TRACE Historical Data subscription",
+      "url": "https://www.finra.org/filing-reporting/trace/data/historic-trace-data-products",
+      "why": "Paid transaction-level files by year."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "world-bank-wdi",
+  "name": "World Bank World Development Indicators (bulk CSV + Indicators API)",
+  "vertical": "macro",
+  "publisher": "The World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://datatopics.worldbank.org/world-development-indicators/",
+  "description": "About 1,500 development and macro indicators for 265 economies and aggregates, 1960 to present: GDP and growth, prices, trade, debt, finance, demography, poverty, infrastructure. One record is one country-indicator row with a column per year, plus indicator definitions with long source notes. Together with IMF and OECD data it is the standard cross-country panel behind most macro-finance research.",
+  "data_types": [
+    "time series",
+    "macroeconomic indicators",
+    "development statistics",
+    "metadata"
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "ISO 3166 alpha-3 country code",
+    "WDI indicator code",
+    "World Bank source id",
+    "region and income group codes"
+  ],
+  "update_frequency": "quarterly (major update in July, minor updates Dec/Mar/Sep)",
+  "coverage": {
+    "start": "1960",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. The API paginates (per_page up to 1000); the shared client throttles at 0.2 s.",
+    "endpoints": [
+      "https://databankfiles.worldbank.org/public/ddpext_download/WDI_CSV.zip",
+      "https://api.worldbank.org/v2/sources",
+      "https://api.worldbank.org/v2/indicator?source=2&format=json&per_page=1000",
+      "https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 283 MB keyless zip holds the whole database; the Indicators API is also keyless. The sample reads zip members by HTTP Range."
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "yes",
+    "notes": "World Bank Open Data terms: CC BY 4.0 with attribution; some indicators carry third-party licences noted in the series metadata."
+  },
+  "size": {
+    "records_estimate": 400000,
+    "bytes_estimate": 285000000,
+    "tokens_estimate": 119000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Remote zip directory: WDICSV.csv 199.1 MB + WDIfootnote.csv 75.9 MB + WDISeries.csv 6.0 MB + WDIcountry-series 1.4 MB + WDICountry 0.16 MB = 282.6 MB, plus ~2 MB of API indicator definitions = 285 MB; divided by 2.4 bytes/token measured on the first 3 MB of WDICSV.csv (wide table, long decimals).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "wbgapi",
+      "url": "https://github.com/tgherzog/wbgapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Maintained Python wrapper of the World Bank API; confirms source ids and paging; not used (needs requests)."
+    },
+    {
+      "name": "World Bank Data API documentation (official)",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589",
+      "license": "World Bank terms",
+      "used": "yes",
+      "notes": "Endpoint patterns."
+    },
+    {
+      "name": "DataBank bulk download (official)",
+      "url": "https://databank.worldbank.org/source/world-development-indicators",
+      "license": "World Bank terms",
+      "used": "yes",
+      "notes": "The WDI_CSV.zip bulk file path."
+    }
+  ],
+  "prior_art_searched": "GitHub (tgherzog/wbgapi), World Bank data help desk, DataBank download page",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = MB of WDICSV.csv to read in sample mode (small zip members are always read whole). Full run downloads WDI_CSV.zip (283 MB) and the indicator catalogue pages; resumable. Other databases in the same API (list in api/sources.json, 71 sources incl. WGI, IDS, GFDD, Findex) are leads."
+  },
+  "edges": [
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "IMF indicators for the same countries and years.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "oecd-data",
+      "type": "complements",
+      "note": "OECD national accounts for members.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "un-data",
+      "type": "complements",
+      "note": "UN SDG database reuses many WB series.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "penn-world-table",
+      "type": "complements",
+      "note": "PWT supplies PPP-adjusted GDP and productivity beside WDI GDP.",
+      "via": "ISO3 country code"
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "part_of",
+      "note": "IDS is another database in the same World Bank API.",
+      "via": "source id 6"
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Commodity price context for WDI trade and terms-of-trade series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the WB provider.",
+      "via": "indicator code"
+    },
+    {
+      "to": "world-bank-open-knowledge",
+      "type": "complements",
+      "note": "Documents and reports that analyse these indicators.",
+      "via": "country"
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "complements",
+      "via": "indicator code",
+      "note": "long indicator definitions"
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "trade"
+    },
+    {
+      "to": "world-bank-pip",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "poverty"
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "financial inclusion"
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "inequality"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Worldwide Governance Indicators (WGI_CSV.zip)",
+      "url": "https://databankfiles.worldbank.org/public/ddpext_download/WGI_CSV.zip",
+      "why": "3 MB keyless zip, governance scores by country, joins on ISO3."
+    },
+    {
+      "name": "Global Financial Development Database (GFDD)",
+      "url": "https://www.worldbank.org/en/publication/gfdr/data/global-financial-development-database",
+      "why": "Bank, market and financial inclusion indicators by country; World Bank API source 32."
+    },
+    {
+      "name": "Global Findex Database",
+      "url": "https://www.worldbank.org/en/publication/globalfindex/Data",
+      "why": "Household financial inclusion survey, API source 28 and microdata."
+    },
+    {
+      "name": "Doing Business archive (source 1)",
+      "url": "https://archive.doingbusiness.org/en/data",
+      "why": "Regulatory indicators for 190 economies, discontinued in 2021 but still downloadable."
+    },
+    {
+      "name": "World Bank Data360 API",
+      "url": "https://data360.worldbank.org",
+      "why": "New unified World Bank data platform; may supersede the legacy Indicators API."
+    },
+    {
+      "name": "World Bank Poverty and Inequality Platform API",
+      "url": "https://pip.worldbank.org/api",
+      "why": "Keyless poverty and inequality estimates by country-year."
+    }
+  ]
+}

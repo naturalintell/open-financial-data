@@ -1,0 +1,162 @@
+{
+  "id": "poland-sejm-eli-legal-acts",
+  "name": "Poland Sejm ELI API: Dziennik Ustaw and Monitor Polski legal acts with amendment and EU-directive references",
+  "vertical": "regulation",
+  "publisher": "Kancelaria Sejmu (Chancellery of the Sejm of Poland)",
+  "jurisdiction": "PL",
+  "homepage": "https://api.sejm.gov.pl/eli.html",
+  "description": "One record is a Polish legal act (statute, regulation, uniform text) from the Journal of Laws (Dziennik Ustaw, 98,000 acts since 1918) or the Monitor Polski (67,000 acts), with title, type, status (in force, repealed), entry-into-force date, keywords, the EU directives it implements and the acts that amend, repeal or are based on it. HTML full text is served for 39,110 Dziennik Ustaw acts (all of 2024, a minority of older years); every Monitor Polski act is PDF-only. It covers the Polish banking, securities, insurance and AML acts and the Financial Supervision Authority (KNF) regulations.",
+  "data_types": [
+    "legal text",
+    "act metadata",
+    "amendment graph",
+    "EU directive links"
+  ],
+  "formats": [
+    "json",
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "ELI address (WDU20240000001)",
+    "publisher/year/position (DU/2024/1)",
+    "EU directive references",
+    "KNF as authorised body"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1918",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; none published. Be gentle: one request per act.",
+    "endpoints": [
+      "https://api.sejm.gov.pl/eli/acts",
+      "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}",
+      "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{pos}",
+      "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{pos}/text.html"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API. Metadata is cheap (about 200 year lists) but full text is one request per act (39,110 HTML texts, heavy-tailed sizes up to several MB); the rest of Dziennik Ustaw and all of Monitor Polski are PDF-only."
+  },
+  "license": {
+    "name": "Public legal texts (Polish Copyright Act art. 4: official documents are not protected)",
+    "url": "https://api.sejm.gov.pl/",
+    "redistribution": "yes",
+    "notes": "Legal acts are official texts excluded from copyright in Poland; the Sejm API terms are not separately restrictive. Check https://api.sejm.gov.pl/ for any change."
+  },
+  "size": {
+    "records_estimate": 165000,
+    "bytes_estimate": 9600000000,
+    "tokens_estimate": 105000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counted textHTML flags: 39,110 acts with HTML. 60 random HTML texts averaged 247 KB, 25% of it tag-stripped text, 2.4 GB of text at about 3.4 bytes per token = about 700M tokens of whole-corpus text. This is the already stripped figure, kept. The collection is all of a national statute book (health, agriculture, transport, criminal and so on), not only finance, so tokens_estimate is the financial share; 0.15 is a proxy taken from the shares measured on other statute books in this audit (Japan 14%, US Code 20%, CFR 22%, UK about 15%), not measured on this corpus, so confidence is low. About 105M.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Sejm API documentation (ELI)",
+      "url": "https://api.sejm.gov.pl/eli.html",
+      "license": "public",
+      "used": "yes",
+      "notes": "Endpoints and fields."
+    },
+    {
+      "name": "Polish Legal Acts / ELI datasets on GitHub and Hugging Face",
+      "url": "https://huggingface.co/datasets?search=polish+legal",
+      "license": "mixed",
+      "used": "no",
+      "notes": "Derived datasets; the API is the primary source."
+    }
+  ],
+  "prior_art_searched": "api.sejm.gov.pl docs, GitHub and Hugging Face search for Polish legal acts and ISAP scrapers; ISAP (isap.sejm.gov.pl) is the HTML front end of the same data.",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "About 200 list requests plus 39,110 text requests (about 9.6 GB); roughly 11 hours at the default throttle. Resumable by file. PDF-only acts (older DU and all MP) need a separate pass with text.pdf if wanted.",
+    "sample_limit_meaning": "limit = number of acts with HTML text, from the newest Dziennik Ustaw year that has any (15 is a good sample)."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "directives field (EU directive reference)",
+      "note": "Each act lists the EU directives it transposes."
+    },
+    {
+      "to": "poland-krs-api",
+      "type": "governs",
+      "via": "Commercial Companies Code / KRS Act",
+      "note": "The Acts that mandate the court register."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "subject",
+      "note": "Comparable national law."
+    },
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "complements",
+      "via": "subject",
+      "note": "Comparable national law."
+    },
+    {
+      "to": "france-legifrance-legi",
+      "type": "complements",
+      "via": "subject",
+      "note": "Comparable national law."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "reports_on",
+      "via": "Banking Law / CRR implementation",
+      "note": "Polish banks in the EU stress test are governed by these Acts."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "Act on Trading in Financial Instruments",
+      "note": "National basis for market registers."
+    },
+    {
+      "to": "fca-handbook",
+      "type": "complements",
+      "via": "subject",
+      "note": "Comparable financial-services rulebook from another jurisdiction."
+    }
+  ],
+  "leads": [
+    {
+      "name": "KNF (Polish FSA) legal acts and recommendations",
+      "url": "https://www.knf.gov.pl/en/",
+      "why": "Supervisory recommendations and resolutions (Komisja Nadzoru Finansowego) that sit under the Acts."
+    },
+    {
+      "name": "Sejm API: prints (druki), proceedings, votings",
+      "url": "https://api.sejm.gov.pl/sejm.html",
+      "why": "Bills (druki), committee work and roll-call votes in the same API, the law-making side."
+    },
+    {
+      "name": "Sejm ELI act status changes and references",
+      "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1",
+      "why": "The references object is a ready-made amendment graph (amends, repeals, based on)."
+    },
+    {
+      "name": "Dziennik Urzedowy KNF (supervisory gazette)",
+      "url": "https://dziennikurzedowy.knf.gov.pl/",
+      "why": "Official journal of the Polish financial supervisor."
+    }
+  ]
+}

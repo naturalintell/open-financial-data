@@ -1,0 +1,173 @@
+{
+  "id": "fec-bulk-data",
+  "name": "FEC campaign finance bulk data (candidates, committees, contributions, expenditures)",
+  "vertical": "politics-influence",
+  "publisher": "US Federal Election Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+  "description": "The FEC's two-year-cycle bulk files: candidate and committee master tables, candidate-committee linkages, every itemized individual contribution (Schedule A, with name, employer, occupation, amount), committee-to-candidate and committee-to-committee transfers, and operating expenditures. It maps who funds which candidates and PACs, and joins employers and committees to the corporate and lobbying world.",
+  "data_types": [
+    "campaign contributions",
+    "committees",
+    "candidates",
+    "expenditures"
+  ],
+  "formats": [
+    "csv (pipe-delimited zip)"
+  ],
+  "identifiers": [
+    "CMTE_ID",
+    "CAND_ID",
+    "FEC filing/transaction id (SUB_ID, TRAN_ID)",
+    "employer name",
+    "ZIP"
+  ],
+  "update_frequency": "weekly during the cycle",
+  "coverage": {
+    "start": "1980",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated. The S3 origin behind www.fec.gov answers HTTP 416 to Range requests starting after the first MiB, so zips cannot be read remotely from the tail.",
+    "endpoints": [
+      "https://www.fec.gov/files/bulk-downloads/{cycle}/{family}{yy}.zip (families: cn, cm, ccl, indiv, pas2, oth, oppexp, weball, webl, webk)",
+      "https://www.fec.gov/files/bulk-downloads/data_dictionaries/{family}_header_file.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain zip downloads, no key. The volume is the only cost: 24.4 GB zipped across 24 cycles, indiv alone is 22 GB."
+  },
+  "license": {
+    "name": "US federal public record (FEC reuse restriction)",
+    "url": "https://www.fec.gov/updates/sale-or-use-contributor-information/",
+    "redistribution": "conditional",
+    "notes": "Public data, but 52 U.S.C. 30111(a)(4) forbids using contributor names and addresses to solicit contributions or for commercial purposes."
+  },
+  "size": {
+    "records_estimate": 850000000,
+    "bytes_estimate": 113600000000,
+    "tokens_estimate": 45300000000,
+    "kind": "tabular",
+    "method": "Summed Content-Length of every zip 1980-2026 by family via HEAD (indiv 22.15 GB, oth 1.43, oppexp 0.58, pas2 0.25, rest <0.05 = 24.4 GB). Unzipped sizes from the deflate ratio measured on a 3 MB prefix of each family (indiv 4.43x, pas2 4.9x, oth 7.3x, oppexp 5.9x) = about 113.6 GB; divided by 2.51 bytes per token measured by ./ofd test on 300-row samples. Rows: indiv ~150 bytes per row.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FEC bulk downloads page and data dictionaries (official)",
+      "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File naming and header CSVs taken from here."
+    },
+    {
+      "name": "fecgov/openFEC",
+      "url": "https://github.com/fecgov/openFEC",
+      "license": "CC0-like (NOASSERTION)",
+      "used": "consulted",
+      "notes": "The FEC API source; not needed because bulk files are complete."
+    },
+    {
+      "name": "OpenSecrets bulk data",
+      "url": "https://www.opensecrets.org/open-data/bulk-data",
+      "license": "terms apply",
+      "used": "no",
+      "notes": "Registration and terms required."
+    }
+  ],
+  "prior_art_searched": "GitHub (fec), FEC developer docs, OpenSecrets, ProPublica campaign finance API (retired).",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = rows per family file for the newest cycle, read from the first 1.5 MB of each zip (inflated from the first local header; no tail access). Full run downloads every family zip for cycles 1980-2026 (24 GB) into <cycle>/ and is resumable. indiv zips for 2022 and 2024 are 3-4 GB each, so allow a few hours."
+  },
+  "edges": [
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Contributions (FEC) and lobbying spend (LDA/LD-203) are linked through employers, PACs and lobbyist donors.",
+      "via": "employer / registrant name"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "legislators-*.yaml carries each member's FEC candidate ids.",
+      "via": "FEC CAND_ID"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "note": "Employer and PAC sponsor names resolve to listed companies; corporate PAC receipts follow earnings and filings.",
+      "via": "company name -> CIK"
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "Members' votes can be joined to their donors via candidate/legislator ids.",
+      "via": "bioguide / FEC id via congress-legislators"
+    },
+    {
+      "to": "fara-filings",
+      "type": "complements",
+      "note": "Foreign-agent activity and the foreign-national contribution ban (52 U.S.C. 30121)."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Federal contractors' employees and PACs appear as donors; contract awards follow.",
+      "via": "employer / recipient name"
+    },
+    {
+      "to": "irs-form-990",
+      "type": "complements",
+      "note": "Politically active nonprofits (501(c)(4), 527) file 990s and appear as FEC dark-money conduits.",
+      "via": "EIN/name"
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "note": "Member assets and trades alongside who funds them.",
+      "via": "member name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenFEC API (Schedule A/B/E, filings, independent expenditures)",
+      "url": "https://api.open.fec.gov/developers/",
+      "why": "Row-level API with e-filing raw data; needs a free api.data.gov key."
+    },
+    {
+      "name": "FEC electronic filing raw .fec files",
+      "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+      "why": "Raw e-filings before processing, includes 24/48-hour reports and super PAC independent expenditures."
+    },
+    {
+      "name": "IRS 527 political organizations disclosure data",
+      "url": "https://www.irs.gov/charities-non-profits/political-organizations",
+      "why": "Form 8871/8872 for 527 groups, including contributors."
+    },
+    {
+      "name": "State campaign finance: National Institute on Money in Politics / FollowTheMoney",
+      "url": "https://www.followthemoney.org/",
+      "why": "State-level contributions; successor data now at OpenSecrets."
+    },
+    {
+      "name": "Open Elections / MIT Election Data and Science Lab returns",
+      "url": "https://electionlab.mit.edu/data",
+      "why": "Vote returns to pair with money."
+    },
+    {
+      "name": "UK Electoral Commission donations database",
+      "url": "https://search.electoralcommission.org.uk/",
+      "why": "Non-US campaign finance, CSV export."
+    }
+  ]
+}

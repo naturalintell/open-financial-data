@@ -1,0 +1,160 @@
+{
+  "id": "wikimedia-pageviews-finance-articles",
+  "name": "Wikimedia daily pageviews for finance and economics articles (REST API)",
+  "vertical": "research-text",
+  "publisher": "Wikimedia Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://wikimedia.org/api/rest_v1/#/Pageviews%20data",
+  "description": "Daily human pageview counts since July 2015 for the English Wikipedia articles in finance, banking, regulation, central-bank, crisis and economics categories (about 9,700 articles). Public attention to topics like bank runs, inflation, a regulator, or a crypto collapse can be lined up against market, filing and news data.",
+  "data_types": [
+    "attention time series"
+  ],
+  "formats": [
+    "CSV",
+    "JSON"
+  ],
+  "identifiers": [
+    "Wikipedia article title",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015-07-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Documented limit 200 requests per second per client; the fetcher is far below it. MediaWiki API returned 429 when category lookups were hammered, so the shared throttle is used.",
+    "endpoints": [
+      "https://en.wikipedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:{cat}",
+      "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{title}/daily/{start}/{end}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless documented REST API; one request per article returns the whole daily history. About 9,700 article requests plus about 1,300 category requests: roughly 30-60 minutes."
+  },
+  "license": {
+    "name": "CC0 for pageview data (Wikimedia analytics data)",
+    "url": "https://dumps.wikimedia.org/legal.html",
+    "redistribution": "yes",
+    "notes": "Wikimedia pageview data is released under CC0."
+  },
+  "size": {
+    "records_estimate": 40600000,
+    "bytes_estimate": 1660000000,
+    "tokens_estimate": 418000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured in a later check: running the fetcher's category expansion without a limit (30 seed categories, first 40 sub-categories each) gives 9,701 distinct articles, not the 4,000 first claimed. The 12 sampled articles have a row on 99% of days, so each article has about 4,190 daily rows (2015-07-01 to 2026-12-09): 9,701 x 4,190 = 40.6M rows. The sample measures 40.9 bytes per CSV row (title included) and 10.3 tokens per row (4.21 bytes per token in test.json): about 1.66 GB and 418M tokens. Pageview counts are attention telemetry, not financial text, so corpus_value is marginal and the source counts zero toward the headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "mwviews",
+      "url": "https://github.com/mediawiki-utilities/python-mwviews",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the same Pageviews API; endpoint pattern confirmed against it."
+    },
+    {
+      "name": "Wikimedia Pageviews API docs",
+      "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/",
+      "license": "CC BY-SA",
+      "used": "consulted",
+      "notes": "Official endpoint reference."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, Wikimedia developer docs.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "Sample (limit=12): 12 articles spread across the list, last 400 days. About 9,700 article requests plus about 1,300 category requests; roughly 30-60 minutes at the default throttle. Resumable by file. The article list is cached in articles.json: delete it to refresh. Articles with no views in range return 404 and are skipped. The monthly pageview_complete dump (all articles, about 3.4 GB bz2 a month) is a lead, not fetched here."
+  },
+  "edges": [
+    {
+      "to": "wikipedia-dumps",
+      "type": "joins_on",
+      "via": "article title",
+      "note": "Article text for the same pages."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "Wikipedia sitelink title",
+      "note": "Organisation entities carry the en.wikipedia title."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "date",
+      "note": "News volume against Wikipedia attention."
+    },
+    {
+      "to": "reddit-finance-arctic-shift",
+      "type": "complements",
+      "via": "date",
+      "note": "Social discussion versus encyclopaedia lookups."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "via": "meeting date",
+      "note": "Attention spikes around Fed decisions."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "rule date",
+      "note": "Attention versus comment volume on rules."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "date",
+      "note": "Market and macro stress periods."
+    },
+    {
+      "to": "umich-surveys-of-consumers",
+      "type": "complements",
+      "via": "month",
+      "note": "Survey sentiment versus search/attention."
+    },
+    {
+      "to": "ec-have-your-say",
+      "type": "complements",
+      "via": "date",
+      "note": "Attention to EU rules (MiCA, CRR) against the dates of Commission consultations."
+    },
+    {
+      "to": "esma-consultation-responses",
+      "type": "complements",
+      "via": "date",
+      "note": "Public attention against consultation dates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikimedia pageview_complete monthly dumps",
+      "url": "https://dumps.wikimedia.org/other/pageview_complete/monthly/",
+      "why": "Every article and project, 3.4 GB bz2 per month; generic, so marginal for finance unless filtered to a title list."
+    },
+    {
+      "name": "Wikipedia clickstream",
+      "url": "https://dumps.wikimedia.org/other/clickstream/",
+      "why": "Monthly referrer to article transitions."
+    },
+    {
+      "name": "Google Trends",
+      "url": "https://trends.google.com/",
+      "why": "Search interest; no official keyless API."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "mexico-inegi-enoe-microdata",
+  "name": "INEGI ENOE quarterly labour-force microdata (Mexico)",
+  "vertical": "households-labor",
+  "publisher": "Instituto Nacional de Estadistica y Geografia (INEGI)",
+  "jurisdiction": "MX",
+  "homepage": "https://www.inegi.org.mx/programas/enoe/15ymas/",
+  "description": "Person-level microdata from Mexico's national occupation and employment survey (about 126,000 dwellings per quarter): employment status, informality, hours, earnings in pesos and minimum-wage multiples, industry and occupation, education, household and dwelling characteristics, with expansion factors. One row is a person (SDEM, COE1/COE2) or household/dwelling (HOG, VIV) in a quarter. It is the main source on Mexican wages, informality and underemployment, and the way to measure household income that payroll data miss.",
+  "data_types": [
+    "household microdata",
+    "labour force",
+    "informality",
+    "earnings"
+  ],
+  "formats": [
+    "csv (zip)"
+  ],
+  "identifiers": [
+    "cd_a (city/area)",
+    "ent (state)",
+    "upm (primary sampling unit)",
+    "v_sel, n_hog, n_ren (dwelling, household, person)",
+    "SINCO occupation and SCIAN industry codes"
+  ],
+  "update_frequency": "quarterly (about 6 weeks after quarter end)",
+  "coverage": {
+    "start": "2005 Q1",
+    "end": "2026 Q3"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on inegi.org.mx",
+    "endpoints": [
+      "https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/{yyyy}trim{q}_csv.zip (2005Q1-2020Q1)",
+      "https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_n_{yyyy}_trim{q}_csv.zip (2020Q3-2022Q4)",
+      "https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_{yyyy}_trim{q}_csv.zip (2023Q1-)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "86 static zips (2.6 GB), no key. File names follow three eras and no index lists them, so the fetcher probes each quarter with a 2-byte Range request. 2020 Q2 has no file (pandemic, face-to-face collection suspended). Column names are Spanish and lower case."
+  },
+  "license": {
+    "name": "INEGI Terminos de libre uso de la informacion (free use with attribution)",
+    "url": "https://www.inegi.org.mx/inegi/terminos.html",
+    "redistribution": "conditional",
+    "notes": "A later check read https://www.inegi.org.mx/inegi/terminos.html live: Terminos de Libre Uso permit copying, distribution, adaptation and commercial use as input to other products, provided INEGI is credited ('Fuente: INEGI, <product>'), metadata is not stripped, transformations are disclosed and no INEGI endorsement is implied."
+  },
+  "size": {
+    "records_estimate": 130000000.0,
+    "bytes_estimate": 27500000000.0,
+    "tokens_estimate": 11000000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "86 quarterly zips counted by Range probe: 2.61 GB compressed. Zip directories read live for three quarters: 353 MB raw from 36.0 MB (2026 Q3), 282 MB from 22.6 MB (2015 Q3), 325 MB from 33.5 MB (2005 Q1), mean about 320 MB raw per quarter, so about 27.5 GB. ./ofd test measured 2.49 bytes per token on 3,000 rows each of SDEM and COE1, giving 11 B tokens. The rotating panel (each dwelling interviewed for five quarters) means quarters overlap in respondents.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "INEGI ENOE microdata pages (official)",
+      "url": "https://www.inegi.org.mx/programas/enoe/15ymas/#microdatos",
+      "license": "INEGI free use",
+      "used": "yes",
+      "notes": "Zip naming per era checked against live files."
+    },
+    {
+      "name": "Gabriel-Assuncao/PNADcIBGE (analogous Brazilian client)",
+      "url": "https://github.com/Gabriel-Assuncao/PNADcIBGE",
+      "license": "see repo",
+      "used": "no",
+      "notes": "Brazil only; no maintained general ENOE downloader found."
+    }
+  ],
+  "prior_art_searched": "GitHub (ENOE microdatos, INEGI), INEGI program pages.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of the SDEM and COE1 CSVs from the newest quarter's zip, read via Range. Full run: 86 quarterly zips (2.6 GB), resumable. Quarters outside the three naming eras (e.g. 2020 Q2) do not exist."
+  },
+  "edges": [
+    {
+      "to": "ilostat-bulk",
+      "type": "complements",
+      "via": "ISO country MX",
+      "note": "ILO indicators for Mexico come from ENOE."
+    },
+    {
+      "to": "brazil-ibge-pnadc-microdata",
+      "type": "complements",
+      "via": "labour force concepts",
+      "note": "Latin American household labour surveys for comparison."
+    },
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO country MX",
+      "note": "Labour indicators."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO country MX",
+      "note": "Macro labour series."
+    },
+    {
+      "to": "wid-world",
+      "type": "complements",
+      "via": "ISO country MX",
+      "note": "Income distribution."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "state (ent) and ISO MX",
+      "note": "Export-dependent employment (maquiladora states) vs trade flows."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "labour force concepts",
+      "note": "US-Mexico labour market comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "INEGI ENIGH household income and expenditure survey microdata",
+      "url": "https://www.inegi.org.mx/programas/enigh/nc/2022/",
+      "why": "Biennial household income and spending; Mexico's CE/SCF analogue, CSV downloads."
+    },
+    {
+      "name": "INEGI ENCEVI / ENIF (national financial inclusion survey)",
+      "url": "https://www.inegi.org.mx/programas/enif/2021/",
+      "why": "Financial inclusion microdata (banking, credit, savings), with CNBV."
+    },
+    {
+      "name": "INEGI Censo Economico microdata and DENUE business directory",
+      "url": "https://www.inegi.org.mx/app/descarga/?ti=6",
+      "why": "Business register with 5 million establishments (CSV)."
+    },
+    {
+      "name": "IMSS open data on insured workers",
+      "url": "https://datos.imss.gob.mx/",
+      "why": "Formal employment and wages by employer size, municipality and sector, monthly."
+    },
+    {
+      "name": "Canada Labour Force Survey PUMF",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/71M0001X",
+      "why": "Open Government Licence monthly microdata; statcan.gc.ca returns 403 to scripted clients."
+    },
+    {
+      "name": "India PLFS microdata (MoSPI)",
+      "url": "https://microdata.gov.in/",
+      "why": "Periodic Labour Force Survey unit-level data; registration."
+    },
+    {
+      "name": "UK Labour Force Survey / Annual Population Survey (UK Data Service)",
+      "url": "https://ukdataservice.ac.uk/",
+      "why": "Registration and licence agreement needed."
+    }
+  ]
+}

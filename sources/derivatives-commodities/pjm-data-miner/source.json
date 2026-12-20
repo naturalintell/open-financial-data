@@ -1,0 +1,145 @@
+{
+  "id": "pjm-data-miner",
+  "name": "PJM Data Miner 2: LMPs and load (largest US power market)",
+  "vertical": "derivatives-commodities",
+  "publisher": "PJM Interconnection",
+  "jurisdiction": "US",
+  "homepage": "https://dataminer2.pjm.com/",
+  "description": "PJM's Data Miner 2 API serves day-ahead and real-time hourly locational marginal prices for about 12,000 pricing nodes with energy, congestion and loss components, plus hourly metered load by zone and many other feeds, from the 2000s. One row is a node-hour.",
+  "data_types": [
+    "power prices",
+    "nodal prices",
+    "load"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "pnode_id",
+    "pnode_name",
+    "zone",
+    "hour"
+  ],
+  "update_frequency": "hourly to daily",
+  "coverage": {
+    "start": "2000s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Free tier about 6 requests per minute",
+    "endpoints": [
+      "https://api.pjm.com/api/v1/da_hrl_lmps",
+      "https://api.pjm.com/api/v1/hrl_load_metered",
+      "https://api.pjm.com/api/v1/rt_hrl_lmps"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free subscription key (401 without it, verified). Day-ahead LMPs are about 290,000 rows per day at 50,000 rows per page = 6 requests per day; 2019 to now is about 2,900 days = about 17,000 requests, and the non-member limit is 6 requests per minute, so about 48 hours of pure waiting plus 190 GB of JSON. Very many requests, hence level 3."
+  },
+  "license": {
+    "name": "PJM website terms (no open licence found)",
+    "url": "https://www.pjm.com/about-pjm/legal.aspx",
+    "redistribution": "unknown",
+    "notes": "PJM's Legal page states that access to the website confers no licence or ownership interest in the content; no data reuse licence is published for Data Miner 2. Treat redistribution as unknown and check the API portal terms accepted at registration."
+  },
+  "size": {
+    "records_estimate": 553000000,
+    "bytes_estimate": 190000000000,
+    "tokens_estimate": 56000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Assumed, not measured (no key): da_hrl_lmps about 8,000 priced sources on average x 8,760 hours x 7.9 years (2019 to 2026) = 553M rows at about 340 bytes of JSON = 188 GB; hrl_load_metered adds about 20 zones x 8,760 x 7.9 = 1.4M rows (under 1 GB); 3.4 bytes/token assumed (json rate in ofd/tokens.py) = about 56B tokens. A later check made the fetcher and the estimate consistent: real-time LMPs (rt_hrl_lmps, about the same size again) are no longer fetched or counted. The earlier 660M-row figure did not match its own arithmetic.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "PJM_API_KEY"
+    ],
+    "steps": [
+      "Open https://apiportal.pjm.com and click 'Sign in' at the top right, then choose the sign-up / create-account option and register with your own email address (free; non-members are allowed).",
+      "Confirm the email PJM sends, then sign in to the portal again.",
+      "Open 'Products' (or 'APIs') and subscribe to the Data Miner 2 product on the free tier; wait for approval if the portal asks for it.",
+      "Open your profile page, then 'Subscriptions', and copy the Primary key (the secondary key also works).",
+      "Add the line PJM_API_KEY=<your key> to .env in the repo root.",
+      "Run ./ofd test pjm-data-miner to verify; it should write day files under .samples/pjm-data-miner/da_hrl_lmps/. Keep to 6 requests per minute unless PJM has raised your limit."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "gridstatus",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "PJM module shows endpoint use."
+    }
+  ],
+  "prior_art_searched": "gridstatus, PJM API portal.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "Untested without a key (401 without the Ocp-Apim-Subscription-Key header). limit=N is the newest N days of each feed (day-ahead LMPs and zonal metered load). Full run: every day since 2019-01-01, 50,000-row pages, resumable per day file, about 190 GB and about 17,000 requests for LMPs alone; at the non-member 6 requests per minute that is about 47 hours of waiting. rt_hrl_lmps takes the same call if added to FEEDS (doubles the volume)."
+  },
+  "edges": [
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "note": "Adjacent ISO."
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "Adjacent ISO."
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "ieso-ontario-market-reports",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "note": "EIA-930 demand.",
+      "via": "balancing authority PJM"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "joins_on",
+      "note": "Bilateral sales at PJM hubs.",
+      "via": "hub"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "note": "Generators in PJM.",
+      "via": "plant"
+    }
+  ],
+  "leads": [
+    {
+      "name": "PJM capacity auction (RPM) results",
+      "url": "https://www.pjm.com/markets-and-operations/rpm",
+      "why": "Capacity prices."
+    },
+    {
+      "name": "PJM Data Miner 2 real-time hourly LMPs (rt_hrl_lmps) and 5-minute LMPs",
+      "url": "https://dataminer2.pjm.com/feed/rt_hrl_lmps",
+      "why": "Same API and call shape; real-time prices roughly double the volume."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "eia-open-data",
+  "name": "EIA Open Data bulk files (electricity, petroleum, natural gas, coal, outlooks)",
+  "vertical": "derivatives-commodities",
+  "publisher": "U.S. Energy Information Administration",
+  "jurisdiction": "US",
+  "homepage": "https://www.eia.gov/opendata/bulk/",
+  "description": "EIA's complete statistical series as keyless bulk downloads: 29 zips, each a line-delimited JSON file with one series per line (id, name, units, geography, frequency and the full [period, value] history). Covers US and international crude oil, products, natural gas, coal, electricity generation, prices and hourly grid operations (EBA), state energy data, short-term forecasts and every Annual Energy Outlook vintage. The primary public source for energy commodity fundamentals and prices (WTI, Brent, Henry Hub spot and retail prices).",
+  "data_types": [
+    "time series",
+    "energy statistics",
+    "forecasts"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "EIA series ID",
+    "EIA plant code",
+    "balancing authority code",
+    "state FIPS/abbreviation",
+    "country ISO3 code"
+  ],
+  "update_frequency": "daily to annual by dataset (most weekly/monthly)",
+  "coverage": {
+    "start": "1949",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for bulk files",
+    "endpoints": [
+      "https://www.eia.gov/opendata/bulk/manifest.txt",
+      "https://www.eia.gov/opendata/bulk/{DATASET}.zip (ELEC, PET, NG, COAL, EBA, INTL, SEDS, STEO, TOTAL, AEO2014..AEO2026, IEO*, NUC_STATUS, PET_IMPORTS, EMISS)",
+      "https://api.eia.gov/v2/ (REST, free key, not needed for bulk)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Manifest plus 29 static zips, no key. The largest (EBA 710 MB, ELEC 302 MB zipped) download in minutes."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "redistribution": "yes",
+    "notes": "EIA data and publications are in the public domain; EIA asks for citation."
+  },
+  "size": {
+    "records_estimate": 3300000,
+    "bytes_estimate": 10161000000,
+    "tokens_estimate": 5236000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed uncompressed member sizes of all 29 zips read from their central directories (1.64 GB zipped, 10.16 GB as JSON lines; EBA 4.5 GB, ELEC 1.5 GB, AEO editions 3.1 GB) divided by 1.94 bytes/token measured by ./ofd test on the first series of every dataset = 5.24B tokens. Series count is approximate; AEO vintages overlap partly but are distinct forecasts.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EIA Open Data bulk download documentation",
+      "url": "https://www.eia.gov/opendata/bulkfiles.php",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official manifest.txt and zip layout used directly."
+    },
+    {
+      "name": "systemcatch/eiapy",
+      "url": "https://github.com/systemcatch/eiapy",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Client for the keyed API v1/v2; not needed because the bulk files are keyless."
+    },
+    {
+      "name": "EIA API v2 documentation",
+      "url": "https://www.eia.gov/opendata/documentation.php",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "REST route (free key, 5,000 rows per request) for incremental updates."
+    }
+  ],
+  "prior_art_searched": "EIA bulk-download page, GitHub eiapy / EIA API clients, PyPI.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N means the first N series (lines) of every dataset, via Range reads of the remote zips (all 29 datasets, about 15 s). Full run: 29 zips, 1.64 GB, resumable; EBA.zip (710 MB) and ELEC.zip (302 MB) dominate. Each zip holds one .txt of JSON lines. Re-run weekly; manifest.txt carries last_updated per dataset so only changed zips need refetching."
+  },
+  "edges": [
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "via": "EIA utility/plant ID",
+      "note": "FERC Form 1 utilities and plants map to EIA-860/923 codes (as done by PUDL)."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "Energy futures positioning against EIA physical stocks and prices."
+    },
+    {
+      "to": "jodi-oil-gas",
+      "type": "complements",
+      "note": "International oil and gas statistics from JODI against EIA INTL."
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "joins_on",
+      "via": "EIA plant code / EPA facility ID",
+      "note": "Power plant emissions linked to EIA generation and fuel data."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "FRED redistributes selected EIA price series; EIA is the primary source."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Monthly crude, natural gas and coal benchmark prices."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "note": "US energy imports and exports valued in trade statistics."
+    },
+    {
+      "to": "global-energy-monitor",
+      "type": "complements",
+      "note": "Plant- and pipeline-level trackers for assets behind EIA aggregates."
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "note": "European power market data; EIA EBA is the US analogue."
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "complements",
+      "via": "plant / utility",
+      "note": "Plant-level survey microdata behind the aggregated electricity series."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "via": "power market",
+      "note": "Wholesale transactions against EIA price and generation series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EIA-860 / 861 / 923 / 176 detailed survey files",
+      "url": "https://www.eia.gov/electricity/data/eia860/",
+      "why": "Plant-, generator- and utility-level survey microdata (xlsx/csv zips), the source behind PUDL tables; plant IDs link to FERC and EPA."
+    },
+    {
+      "name": "EIA Petroleum Supply Monthly and Weekly Petroleum Status Report tables",
+      "url": "https://www.eia.gov/petroleum/supply/monthly/",
+      "why": "Publication tables and text with analysis; overlaps the PET bulk series but adds narrative."
+    },
+    {
+      "name": "EIA Today in Energy / Natural Gas Weekly Update",
+      "url": "https://www.eia.gov/todayinenergy/",
+      "why": "Daily energy analysis articles, a text corpus on energy markets (HTML)."
+    },
+    {
+      "name": "EIA Form 7A / 914 coal and gas production surveys",
+      "url": "https://www.eia.gov/naturalgas/ngqs/",
+      "why": "Company-level production and sales survey tables."
+    },
+    {
+      "name": "PUDL (Catalyst Cooperative) EIA tables",
+      "url": "https://data.catalyst.coop/",
+      "why": "Cleaned EIA-860/923/930 parquet on keyless S3; reuse for entity linkage rather than rescraping."
+    }
+  ]
+}

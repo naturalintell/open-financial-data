@@ -1,0 +1,157 @@
+{
+  "id": "csindex-constituents-weights",
+  "name": "China Securities Index (CSI): index master list, constituents and closing weights (about 3,000 indices)",
+  "vertical": "public-markets",
+  "publisher": "China Securities Index Co., Ltd (CSI)",
+  "jurisdiction": "CN",
+  "homepage": "https://www.csindex.com.cn/en/",
+  "description": "The index master list (code, English and Chinese name, asset class, series, publish date, constituent count, latest close) for about 3,046 indices, and for each equity or bond index the constituent list and closing weights as xls files. It covers CSI 300, CSI 500, CSI 1000, SSE 50, STAR 50 and the thematic indices that China's ETFs and public funds track, so it ties index membership to the fund flows that follow it.",
+  "data_types": [
+    "index constituents",
+    "index weights",
+    "reference"
+  ],
+  "formats": [
+    "xls",
+    "json"
+  ],
+  "identifiers": [
+    "index code",
+    "exchange security code"
+  ],
+  "update_frequency": "constituents at each review (semi-annual); weights daily/monthly per index",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; server is slow (about 5 s per file in testing)",
+    "endpoints": [
+      "POST https://www.csindex.com.cn/csindex-home/index-list/query-index-item",
+      "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/<code>cons.xls",
+      "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/<code>closeweight.xls"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless, but about 6,000 xls requests on a slow server (several hours) and legacy .xls (OLE) parsing; the fetcher checks the OLE signature because missing files can return an image. Only the current constituents and weights are served, not history."
+  },
+  "license": {
+    "name": "CSI website terms (index data copyright of CSI)",
+    "url": "https://www.csindex.com.cn/en/",
+    "redistribution": "unknown",
+    "notes": "The CSI site is a JavaScript single-page app and its terms page could not be read by automated fetch during a later check, so the licence is unverified. Index data is CSI's copyright; treat as not redistributable until the terms are read."
+  },
+  "size": {
+    "records_estimate": 2360000,
+    "bytes_estimate": 1400000000,
+    "tokens_estimate": 47000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Index list: 3,046 indices, sum of consNumber = 2.36M constituent rows. Each closeweight row holds 10 columns (date, index code, CN and EN index name, constituent code, CN and EN constituent name, CN and EN exchange, weight), about 50 tokens (assumed, CJK-heavy; the harness cannot measure xls): 118M raw tokens. The cons files carry the same rows without the weight and are not counted. Nested indices (CSI 300 within CSI 800 within CSI 1000) repeat the same few thousand A-share names, so a 0.4 dedup factor is applied inside tokens_estimate (47M) and unique_fraction stays 1.0 because no other catalogued source holds this content. Low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "akshare (akfamily/akshare)",
+      "url": "https://github.com/akfamily/akshare",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "index_stock_cons_csindex and index_stock_cons_weight_csindex use these cons and closeweight xls URLs; endpoints confirmed live."
+    },
+    {
+      "name": "csindex.com.cn index-list API",
+      "url": "https://www.csindex.com.cn/en/indices/index",
+      "license": "CSI terms",
+      "used": "yes",
+      "notes": "The query-index-item POST is what the site's index list calls."
+    }
+  ],
+  "prior_art_searched": "GitHub (akshare, tushare), PyPI, csindex.com.cn network calls.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of indices from the top of the master list. Full run: about 31 list pages of 100 (35 s) plus up to 6,000 xls downloads (about 1.4 GB), resumable per file; expect hours. Run semi-annually at index reviews."
+  },
+  "edges": [
+    {
+      "to": "china-cninfo-announcements",
+      "type": "joins_on",
+      "via": "A-share security code",
+      "note": "Constituent issuers' announcements and reports."
+    },
+    {
+      "to": "china-szse-announcements",
+      "type": "joins_on",
+      "via": "security code",
+      "note": "Shenzhen-listed constituents."
+    },
+    {
+      "to": "hkex-list-of-securities",
+      "type": "complements",
+      "via": "stock code",
+      "note": "Hong Kong-listed counterparts of Stock Connect eligible names."
+    },
+    {
+      "to": "jpx-topix-constituent-weights",
+      "type": "complements",
+      "via": "index constituents",
+      "note": "Another national benchmark constituent file."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "exchange ticker",
+      "note": "Resolve A-share codes to FIGI."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "issuer name",
+      "note": "Issuer entity resolution."
+    },
+    {
+      "to": "hf-neigezhu-china-a-share-1min",
+      "type": "complements",
+      "via": "security code",
+      "note": "Price bars for constituents."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "index",
+      "note": "Global ETFs tracking China indices (for example CSI-linked funds) hold these constituents."
+    },
+    {
+      "to": "jpx-listed-issuers",
+      "type": "complements",
+      "via": "index constituents",
+      "note": "Japanese counterpart: listed-issue master for another national benchmark universe."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SSE and SZSE index constituents and methodology",
+      "url": "https://www.sse.com.cn/market/sseindex/indexlist/",
+      "why": "Exchange-run indices (SSE 50, SZSE Component) with their own files."
+    },
+    {
+      "name": "CSI index methodology PDFs",
+      "url": "https://www.csindex.com.cn/en/indices/index-detail/000300",
+      "why": "Per-index compilation rules PDF links in each index detail page."
+    },
+    {
+      "name": "MSCI index methodology documents",
+      "url": "https://www.msci.com/index-methodology",
+      "why": "Open PDFs of MSCI methodology (constituent files are licensed, not open)."
+    }
+  ]
+}

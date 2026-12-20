@@ -1,0 +1,158 @@
+{
+  "id": "israel-boi-statistics-sdmx",
+  "name": "Bank of Israel statistics database (SDMX REST, 43 dataflows)",
+  "vertical": "central-banks",
+  "publisher": "Bank of Israel",
+  "jurisdiction": "IL",
+  "homepage": "https://www.boi.org.il/en/economic-roles/statistics/",
+  "description": "The Bank of Israel's SDMX 3.0 data service with 43 dataflows: exchange rates, the BOI interest rate, bank balance sheets and financial statements, interest rates and volumes of bank credit and mortgages, credit-card companies, payments (cheques, ATM, ACH-MASAV, RTGS-ZAHAV), balance of payments and external debt, institutional investors and mutual funds, Tel Aviv-exchange securities, Telbor and the zero-coupon yield curve with inflation expectations, real-estate indicators, labour, industry and foreign-trade series. English labels, CSV output.",
+  "data_types": [
+    "time series",
+    "bank statistics",
+    "payments"
+  ],
+  "formats": [
+    "csv",
+    "sdmx-ml"
+  ],
+  "identifiers": [
+    "SERIES_CODE",
+    "REP_ENTITY (bank code)",
+    "dataflow id"
+  ],
+  "update_frequency": "daily to quarterly depending on dataflow",
+  "coverage": {
+    "start": "1950s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; one dataflow = one request",
+    "endpoints": [
+      "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/structure/dataflow/BOI.STATISTICS",
+      "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/{ID}/1.0/?format=csv",
+      "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/{ID}/1.0/?format=csv&lastNObservations=N"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX; one request per dataflow (43 requests). The largest (CARDS, FTR) return 250-280 MB each and need a long timeout."
+  },
+  "license": {
+    "name": "Bank of Israel terms of use: all rights reserved, no copying without written consent",
+    "url": "https://www.boi.org.il/en/terms-of-use/",
+    "redistribution": "no",
+    "notes": "The terms state that all content, including tables, is the exclusive property of the BOI and that the user may not copy, publish, disseminate, transmit or sell it without prior written consent. The SDMX service itself carries no separate licence; redistribution of the raw data needs BOI consent."
+  },
+  "size": {
+    "records_estimate": 5100000,
+    "bytes_estimate": 851000000,
+    "tokens_estimate": 475000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Fetched every dataflow's full CSV once and summed the response sizes: 851,003,713 bytes (CARDS 284 MB, FTR 246 MB, LBM 30 MB, EXR 23 MB, NA 19 MB, BFR_99 12 MB ...). ./ofd test measured 1.79 bytes/token on a bank-statement sample (long coded series names): 851 MB / 1.79 = 475M tokens; rows estimated at 167 bytes/line.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Bank of Israel SDMX service docs",
+      "url": "https://www.boi.org.il/en/economic-roles/statistics/",
+      "license": "BOI terms",
+      "used": "yes",
+      "notes": "Data and structure URLs follow the SDMX 3.0 REST convention."
+    },
+    {
+      "name": "sdmx1 / pandasdmx (Python)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Generic SDMX clients; the plain CSV route avoids the dependency."
+    },
+    {
+      "name": "boi-api community wrappers",
+      "url": "https://github.com/search?q=edge.boi.gov.il",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Shows the same FusionEdgeServer endpoint."
+    }
+  ],
+  "prior_art_searched": "BOI statistics pages, GitHub search for edge.boi.gov.il, SDMX client libraries.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N takes the first four dataflows with lastNObservations=N. Full run is 43 requests, 851 MB of CSV; dataflow versions are assumed 1.0 (a 404 skips the flow, check dataflows.xml for versions). Resumable by file. Two flows (CARDS, FTR) are about 250 MB each; keep timeouts at 600 s."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country IL, BOI rate",
+      "note": "Cross-country policy rate series."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country IL, series",
+      "note": "IMF-harmonised monetary series."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country IL, bank claims",
+      "note": "Cross-border banking claims."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "currency pair EUR/ILS, date",
+      "note": "ECB euro reference rate against the shekel."
+    },
+    {
+      "to": "israel-companies-registry",
+      "type": "complements",
+      "via": "bank and company name",
+      "note": "Registered entities behind the banks, funds and insurers in the BOI tables."
+    },
+    {
+      "to": "israel-isa-magna",
+      "type": "complements",
+      "via": "issuer / institution name",
+      "note": "Securities-regulator filings of the issuers whose rates and balance sheets appear here."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country IL, payment systems",
+      "note": "Payments-system statistics (ZAHAV, MASAV) in the BIS CPMI set."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bank of Israel publications: monetary policy decisions and minutes, Inflation Report, Financial Stability Report",
+      "url": "https://www.boi.org.il/en/communication-and-publications/",
+      "why": "Text corpus (English editions available)."
+    },
+    {
+      "name": "data.gov.il Bank of Israel organisation (30 CKAN datasets)",
+      "url": "https://data.gov.il/api/3/action/package_search?fq=organization:bank_israel",
+      "why": "Branch and ATM lists, average exchange rates 2001-2013, mortgage rates; overlaps largely with the SDMX service."
+    },
+    {
+      "name": "Tel Aviv Stock Exchange (TASE) data hub",
+      "url": "https://www.tase.co.il/en",
+      "why": "Prices and issuer data; MAYA API returns 403 to automated clients."
+    },
+    {
+      "name": "Israel Capital Market, Insurance and Savings Authority datasets",
+      "url": "https://www.gov.il/en/departments/capital_market_insurance_and_savings_authority",
+      "why": "Pension, insurance and provident-fund data; no keyless API verified."
+    }
+  ]
+}

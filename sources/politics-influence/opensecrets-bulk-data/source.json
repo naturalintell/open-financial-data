@@ -1,0 +1,140 @@
+{
+  "id": "opensecrets-bulk-data",
+  "name": "OpenSecrets bulk data: lobbying, PAC, revolving door and personal finance",
+  "vertical": "politics-influence",
+  "publisher": "Center for Responsive Politics (OpenSecrets)",
+  "jurisdiction": "US",
+  "homepage": "https://www.opensecrets.org/open-data",
+  "description": "OpenSecrets (Center for Responsive Politics) bulk data: processed federal campaign contributions, PAC and 527 records, lobbying reports with client and issue and bill tags, personal financial disclosures, and cleaned industry and interest-group coding. Its industry codes and revolving-door classification are widely used to link money to legislation, but the files sit behind an approved account on a site protected by an anti-bot challenge.",
+  "data_types": [
+    "campaign contributions",
+    "lobbying reports",
+    "PAC data",
+    "personal finance disclosures",
+    "industry coding"
+  ],
+  "formats": [
+    "csv",
+    "txt"
+  ],
+  "identifiers": [
+    "CID (candidate id)",
+    "industry/sector code",
+    "lobbying client id",
+    "FEC committee id",
+    "UniqueID"
+  ],
+  "update_frequency": "periodic",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "registration",
+    "rate_limit": "Not published.",
+    "endpoints": [
+      "https://www.opensecrets.org/open-data/bulk-data"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The site returns an anti-bot challenge (HTTP 403 'Just a moment') to scripted clients, and bulk downloads require an approved account with non-commercial terms."
+  },
+  "license": {
+    "name": "Non-commercial use with attribution (OpenSecrets terms)",
+    "url": "https://www.opensecrets.org/open-data/bulk-data-terms-of-service",
+    "redistribution": "no",
+    "notes": "Secondary sources describe bulk data as free for non-commercial use with credit to OpenSecrets; the current terms page could not be read (challenge). Do not redistribute."
+  },
+  "size": {
+    "records_estimate": 50000000,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 2500000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.2,
+    "overlaps_with": [
+      "fec-bulk-data",
+      "senate-lda-lobbying"
+    ],
+    "method": "ASSUMED, not measured: contributions ~1990-present cleaned FEC rows plus lobbying tables, assumed ~50M rows x ~160 bytes = ~8 GB at ~3.2 bytes per token. Mostly repackaged FEC and LDA records, so unique_fraction 0.2 (industry coding is the new part).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://www.opensecrets.org/open-data/bulk-data in a normal browser and read the terms of service.",
+      "Create an account and request bulk data access yourself (approval may take days) - this project does not create accounts or accept terms.",
+      "Download the files you need and place them under .data/opensecrets-bulk-data/ for a later parsing stage."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Sunlight Foundation datacommons bulk docs",
+      "url": "https://sunlightlabs.github.io/datacommons/bulk_data.html",
+      "license": "CC BY-NC-SA",
+      "used": "consulted",
+      "notes": "Describes the OpenSecrets bulk file layouts."
+    },
+    {
+      "name": "opensecrets-open-data Google group",
+      "url": "https://groups.google.com/g/opensecrets-open-data",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "User reports of the account and download flow."
+    }
+  ],
+  "prior_art_searched": "OpenSecrets site (blocked by challenge), Sunlight datacommons docs, Google group.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "A human would register for bulk data, accept the terms and download manually. Checked 2026-12-11: every /open-data/bulk-data* page returns the Cloudflare \"Just a moment\" challenge (HTTP 403) to scripted clients and no keyless mirror was found. The underlying raw data is available keyless elsewhere in this directory: FEC (fec-bulk-data), LDA (senate-lda-lobbying) and DIME (stanford-dime-ideology-money); what is unique here is OpenSecrets industry coding.",
+    "declared": "blocked",
+    "blocked_reason": "opensecrets.org serves a Cloudflare-style anti-bot challenge to scripted clients and bulk data requires an approved account under non-commercial terms; automated access is not permitted here."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "derived_from",
+      "via": "FEC committee id / candidate id",
+      "note": "Contributions are processed FEC data."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "derived_from",
+      "via": "filing uuid / client name",
+      "note": "Lobbying tables are processed LDA reports with industry coding."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "opensecrets_id",
+      "note": "congress-legislators carries the OpenSecrets CID."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "CID / bonica ids",
+      "note": "Alternative cleaned money data."
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "via": "member id",
+      "note": "OpenSecrets processes personal financial disclosures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenSecrets revolving door database",
+      "url": "https://www.opensecrets.org/revolving",
+      "why": "Government-to-lobbying job moves; no bulk download found."
+    },
+    {
+      "name": "Senate LDA LD-2 lobbyist covered positions",
+      "url": "https://lda.gov/api/redoc/v1/",
+      "why": "covered_position field gives prior government jobs in the free LDA data (already in senate-lda-lobbying)."
+    }
+  ]
+}

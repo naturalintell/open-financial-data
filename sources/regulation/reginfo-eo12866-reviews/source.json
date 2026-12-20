@@ -1,0 +1,158 @@
+{
+  "id": "reginfo-eo12866-reviews",
+  "name": "OIRA EO 12866 regulatory reviews and outside meetings (reginfo.gov XML)",
+  "vertical": "regulation",
+  "publisher": "OMB Office of Information and Regulatory Affairs (OIRA) / GSA reginfo.gov",
+  "jurisdiction": "US",
+  "homepage": "https://www.reginfo.gov/public/do/XMLReportList",
+  "description": "OIRA's published record of significant rules under review and concluded since 2002: RIN, agency, stage, economically-significant flag, dates received and concluded, decision (consistent, withdrawn, returned), and a Dodd-Frank flag. Companion files list EO 12866 meetings between OIRA and outside parties (requester organisation, RIN, date), which is the lobbying touchpoint in front of the final rule.",
+  "data_types": [
+    "rule review records",
+    "regulatory meetings",
+    "agency list"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "RIN",
+    "agency code",
+    "Federal Register citation"
+  ],
+  "update_frequency": "daily (under review) / annual (completed)",
+  "coverage": {
+    "start": "1981",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; about 30 static XML files, one GET each.",
+    "endpoints": [
+      "https://www.reginfo.gov/public/do/XMLViewFileAction?f=EO_RULES_UNDER_REVIEW.xml",
+      "https://www.reginfo.gov/public/do/XMLViewFileAction?f=EO_RULE_COMPLETED_{year}.xml",
+      "https://www.reginfo.gov/public/do/XMLViewFileAction?f=EO_12866_Meeting_Data_First_Half_2024.xml",
+      "https://www.reginfo.gov/public/do/XMLReportList"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 30 plain XML downloads linked from one index page; no key, no pagination."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.reginfo.gov/public/jsp/Utilities/disclaimer.myjsp",
+    "redistribution": "yes",
+    "notes": "Meeting files name the outside requester organisations and individual attendees; public record but treat names as personal data downstream."
+  },
+  "size": {
+    "records_estimate": 49000,
+    "bytes_estimate": 26800000,
+    "tokens_estimate": 7300000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "All 51 files listed on XMLReportList downloaded and measured: 26.8 MB (29 yearly completed-review files 1981-2025 plus under-review, 30-day and YTD, two 2024 meeting files and the agency list). 14,338 review records in 2000-2025 files, 33,803 in 1981-1999 files, 1,197 meeting rows; cf tokenizer on the whole set gives 7.3M tokens (3.65 bytes per token). The 30-day and YTD files repeat rows of the yearly files (under 1% of tokens).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "reginfo.gov XML Reports (official)",
+      "url": "https://www.reginfo.gov/public/do/XMLReportList",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official XML files and schema OIRA.REPORTS.xsd."
+    }
+  ],
+  "prior_art_searched": "reginfo.gov XML report list, GitHub search for reginfo EO 12866 scrapers (only one-off research code found).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of yearly completed-review files in the sample (plus under-review, agency list and a meeting file). Full run is 51 GETs, 27 MB, about a minute, and includes every yearly file back to 1981 and the 2024 meeting files. Meeting files carry requester names (lobbyists and trade-group staff) in REQUESTOR_NAME."
+  },
+  "edges": [
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "note": "Same Regulation Identifier Number: agenda entry, OIRA review, then final rule.",
+      "via": "RIN"
+    },
+    {
+      "to": "federal-register",
+      "type": "influences",
+      "note": "OIRA review concludes before the rule is published; DATE_PUBLISHED and RIN link to the Federal Register document.",
+      "via": "RIN"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "joins_on",
+      "note": "The docket for a rule shares the RIN with the review record.",
+      "via": "RIN"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "EO 12866 meetings are lobbying contacts on a named rulemaking; join to LDA reports by organisation and subject.",
+      "via": "RIN / issue text"
+    },
+    {
+      "to": "opensecrets-bulk-data",
+      "type": "joins_on",
+      "note": "Meeting requesters match registered lobbying clients and trade groups.",
+      "via": "requester organisation name"
+    },
+    {
+      "to": "ecfr",
+      "type": "influences",
+      "note": "Concluded reviews end up as amendments to the CFR.",
+      "via": "RIN / CFR part"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "complements",
+      "note": "Rules under review frequently alter the information collections in the PRA inventory.",
+      "via": "agency code"
+    },
+    {
+      "to": "federal-register-agencies",
+      "type": "complements",
+      "via": "agency name / agency code",
+      "note": "Resolves the 4-digit agency codes and acronyms used in the review files"
+    },
+    {
+      "to": "ecfr-agencies-cfr-map",
+      "type": "complements",
+      "via": "agency name",
+      "note": "Maps the reviewing agency to the CFR titles it writes"
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "RIN",
+      "note": "SEC rules under OIRA review are the ones that later draw comment letters"
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "Dodd-Frank / statutory deadline flags",
+      "note": "Each review row flags whether the rule implements Dodd-Frank, TCJA, the Health Care Act and carries a legal deadline"
+    }
+  ],
+  "leads": [
+    {
+      "name": "OIRA EO 12866 review search (1981-2001 history)",
+      "url": "https://www.reginfo.gov/public/do/eoAdvancedSearchMain",
+      "why": "The XML starts in 2002; earlier reviews and attached documents are only searchable in the UI."
+    },
+    {
+      "name": "OIRA EO 12866 regulatory review documents (submitted drafts)",
+      "url": "https://www.reginfo.gov/public/do/eoPackageMain",
+      "why": "Draft rule text and OIRA correspondence for ongoing reviews."
+    }
+  ]
+}

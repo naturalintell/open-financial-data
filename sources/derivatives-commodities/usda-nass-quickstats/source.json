@@ -1,0 +1,179 @@
+{
+  "id": "usda-nass-quickstats",
+  "name": "USDA NASS Quick Stats (full database bulk files)",
+  "vertical": "derivatives-commodities",
+  "publisher": "USDA National Agricultural Statistics Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.nass.usda.gov/datasets",
+  "description": "The complete NASS statistics database: one row per statistic (commodity, class, practice, unit, geography down to county, year, reference period, value, CV) from the Census of Agriculture (1840s-2022) and every survey: planted and harvested acreage, yield, production, stocks, prices received and paid, livestock inventories and slaughter, farm income and expenses, labor, demographics and conservation practices. It is the primary public source for US crop and livestock fundamentals behind grain, oilseed, cotton, livestock and dairy markets.",
+  "data_types": [
+    "agricultural statistics",
+    "time series",
+    "commodity fundamentals"
+  ],
+  "formats": [
+    "tsv",
+    "gz"
+  ],
+  "identifiers": [
+    "State FIPS",
+    "County code / ANSI",
+    "Agricultural statistics district (ASD)",
+    "commodity description",
+    "CFTC-relevant commodity names (corn, soybeans, wheat, cattle, hogs, cotton)"
+  ],
+  "update_frequency": "weekly rebuild (files re-dated)",
+  "coverage": {
+    "start": "1850s (Census), annual surveys from 1910s",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; keyless static files (the keyed API allows 50,000 rows per call)",
+    "endpoints": [
+      "https://www.nass.usda.gov/datasets (index of current files)",
+      "https://www.nass.usda.gov/sites/default/files/datasets/qs.{crops|animals_products|economics|demographics|environmental}_YYYYMMDD.txt.gz",
+      "https://quickstats.nass.usda.gov/api/ (free key, not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five static gzip files; the current file names carry the build date so they are scraped from the datasets page. About 2.7 GB gzipped."
+  },
+  "license": {
+    "name": "US Government work (public domain); NASS asks for citation",
+    "url": "https://www.usda.gov/about-usda/policies-and-links",
+    "redistribution": "yes",
+    "notes": "NASS data are public domain US government statistics; Quick Stats terms ask users to cite NASS and not imply endorsement."
+  },
+  "size": {
+    "records_estimate": 57800000,
+    "bytes_estimate": 20887000000,
+    "tokens_estimate": 4520000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Gzip files total 2.73 GB (Content-Length). Decompressing the first 25 MB of each gave ratios 7.2 to 9.1x, so about 20.9 GB of TSV (crops 8.2, economics 4.7, demographics 3.7, animals 3.7, environmental 0.7 GB) and 57.8M rows at about 360 bytes/row; divided by 4.62 bytes/token measured by ./ofd test on 500 rows of each file = 4.5B tokens. Ratio extrapolated from file heads.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NASS Quick Stats API and bulk download page",
+      "url": "https://quickstats.nass.usda.gov/api",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "The official bulk .txt.gz files from the datasets page are used; the keyed API is documented as the incremental route."
+    },
+    {
+      "name": "rnassqs (R)",
+      "url": "https://github.com/rdinter/rnassqs",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "R wrapper of the keyed API; GPL and needs a key."
+    },
+    {
+      "name": "nass (PyPI)",
+      "url": "https://pypi.org/project/nass/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the keyed API; not needed for bulk files."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI (nass, rnassqs, usda-quickstats), NASS datasets page.",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit=N means the first N data rows of each of the 5 files, read from the first 2 MB of each gzip via Range. Full run: 5 files, 2.73 GB gzipped, resumable by size check (the file name carries the date; delete older dated files when updating). Fields are tab-separated with a header line; '(D)' marks withheld values."
+  },
+  "edges": [
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "via": "commodity",
+      "note": "WASDE national supply/demand balances draw on NASS production and stocks reports."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Physical crop and livestock fundamentals for the futures markets positioned in COT."
+    },
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "joins_on",
+      "via": "State and county FIPS, commodity",
+      "note": "Crop insurance cost-of-loss and acreage by county and crop."
+    },
+    {
+      "to": "usda-fas-psd",
+      "type": "complements",
+      "note": "International production, supply and distribution with US figures from NASS."
+    },
+    {
+      "to": "fao-faostat-bulk",
+      "type": "complements",
+      "note": "Global agricultural production; FAOSTAT uses NASS for US."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "joins_on",
+      "via": "State/county FIPS",
+      "note": "Weather events against crop yields and livestock losses."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "State/county FIPS",
+      "note": "USDA farm program payments by county."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Global price benchmarks versus NASS prices received."
+    },
+    {
+      "to": "usda-esmis-publications",
+      "type": "complements",
+      "via": "commodity / state / year",
+      "note": "The report texts whose statistics are loaded into Quick Stats."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NASS Quick Stats keyed API",
+      "url": "https://quickstats.nass.usda.gov/api",
+      "why": "Free key; incremental pulls by year, commodity and state instead of re-downloading 2.7 GB."
+    },
+    {
+      "name": "NASS publications archive (Crop Production, Grain Stocks, Hogs and Pigs, Cattle on Feed reports)",
+      "url": "https://usda.library.cornell.edu/concern/publications/",
+      "why": "The narrative PDF/text reports that move markets (releases back to the 1970s); Cornell ESMIS is now at esmis.nal.usda.gov."
+    },
+    {
+      "name": "USDA ERS data products (Feed Grains, Oil Crops, Wheat, Cotton yearbooks)",
+      "url": "https://www.ers.usda.gov/data-products/",
+      "why": "Curated commodity time series (csv/xlsx), complements NASS."
+    },
+    {
+      "name": "USDA AMS Market News (MARS API)",
+      "url": "https://mymarketnews.ams.usda.gov/",
+      "why": "Daily and weekly reported cash prices for grains, cattle, hogs, dairy, produce; large daily price corpus (key needed)."
+    },
+    {
+      "name": "USDA FAS Export Sales Reporting (ESR)",
+      "url": "https://apps.fas.usda.gov/export-sales/esrd1.html",
+      "why": "Weekly export sales by commodity and country, a core grain-market indicator (api.data.gov key)."
+    },
+    {
+      "name": "USDA Census of Agriculture 2022 tables",
+      "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/",
+      "why": "County-level ag census tables and PDFs; partly in Quick Stats but with narrative volumes."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "banque-de-france-webstat",
+  "name": "Banque de France Webstat: pre-built statistical tables (national financial accounts, balance of payments, bank series) and the 43,602-series catalogue",
+  "vertical": "central-banks",
+  "publisher": "Banque de France",
+  "jurisdiction": "FR",
+  "homepage": "https://webstat.banque-france.fr/en/",
+  "description": "The Banque de France's open-data portal (Opendatasoft) exposes 179 pre-built tables and reports as bulk files: annual and quarterly national financial accounts (base 2020, 2010 and 2000) with full SDMX codes, balance of payments tables, ACPR historical series, credit and deposit archives, historical exchange and LIBOR rates and methodological notes. It also publishes the catalogue of 43,602 SDMX series with bilingual titles and dimension descriptions (inflation, balance of payments, credit, financial accounts, surveys). Series values themselves are served only by the keyed Banque de France API.",
+  "data_types": [
+    "national financial accounts",
+    "balance of payments",
+    "bank statistics",
+    "series metadata"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "xlsx",
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "SDMX series key (CODE_SDMX, dataset_id)",
+    "reference area",
+    "institutional sector",
+    "instrument"
+  ],
+  "update_frequency": "monthly to quarterly",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "X-RateLimit 5,000 requests per period shown in headers; downloads are few.",
+    "endpoints": [
+      "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/tableaux_rapports_preetablis/records",
+      "https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/tableaux_rapports_preetablis/files/<id>",
+      "https://webstat.banque-france.fr/api/explore/v2.1/catalog/exports/json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Opendatasoft API; 179 attachments plus one 430 MB catalogue export. Per-series observation values are not reachable keyless (has_records=false), so those would need the official API's client id: not attempted."
+  },
+  "license": {
+    "name": "Banque de France Webstat terms (Etalab Open Licence v2.0 for open data)",
+    "url": "https://webstat.banque-france.fr/en/pages/terms-of-use/",
+    "redistribution": "unknown",
+    "notes": "Etalab Open Licence v2.0 was an early assumption: the terms/legal-notice pages could not be read (JS-rendered), so the licence name is UNVERIFIED. Confirm at https://webstat.banque-france.fr/en/legal-notices/ before redistributing."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 700000000,
+    "tokens_estimate": 236000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.35,
+    "overlaps_with": [
+      "dbnomics",
+      "ecb-data-portal",
+      "eurostat",
+      "insee-bdm"
+    ],
+    "method": "Measured by downloading every non-image attachment: 163 MB CSV, 105 MB unzipped zip contents, 9 MB XML, 9 MB PDF = about 277 MB of tables at 2.38 bytes/token = 116M tokens, plus the 430 MB catalogue JSON export (~120M tokens of heavily repeated bilingual titles). unique_fraction 0.35: the catalogue is ~10% unique and French financial accounts and BoP also flow into ECB/Eurostat datasets.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Webstat Opendatasoft Explore API v2.1 docs",
+      "url": "https://webstat.banque-france.fr/api/explore/v2.1/console",
+      "license": "Banque de France",
+      "used": "yes",
+      "notes": "records and exports endpoints."
+    },
+    {
+      "name": "DBnomics Banque de France provider",
+      "url": "https://db.nomics.world/BDF",
+      "license": "Etalab",
+      "used": "no",
+      "notes": "Redistributes series values (keyed upstream)."
+    }
+  ],
+  "prior_art_searched": "Webstat API docs, DBnomics provider list, GitHub for webstat clients.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of table attachments (CSV/ZIP/XLSX/XML/PDF, images skipped) plus 100 catalogue entries. Full run: ~170 files (~280 MB) and the 430 MB catalogue export (takes ~2 minutes); resumable. Files are Latin-1 encoded CSV with semicolons."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "SDMX series key, reference area=FR",
+      "note": "Euro-area aggregates that Banque de France series feed."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "via": "national financial accounts, ESA 2010",
+      "note": "Eurostat holds the same ESA tables for all member states."
+    },
+    {
+      "to": "insee-bdm",
+      "type": "complements",
+      "via": "French national accounts",
+      "note": "INSEE is the national statistics institute; BdF holds the financial accounts."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=FR",
+      "note": "BIS statistics for France."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "central bank",
+      "note": "French balance sheet within Eurosystem."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "company failures",
+      "note": "Failure counts in Webstat tables vs BODACC insolvency notices."
+    },
+    {
+      "to": "france-insee-sirene",
+      "type": "complements",
+      "via": "French enterprises",
+      "note": "Enterprise population behind the corporate credit series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "provider BDF",
+      "note": "DBnomics mirrors the BDF provider including observation values (43,602 series), which this keyless Webstat route cannot deliver; use it for the values"
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "France",
+      "note": "National credit conditions."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series",
+      "note": "FRED carries a few French series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Banque de France Webstat official API (client id)",
+      "url": "https://developer.banque-france.fr/",
+      "why": "Needed for the 43,602 series' observation values; registration required, so not attempted."
+    },
+    {
+      "name": "Banque de France Financial Stability Report, Monthly Bulletin and Working Papers",
+      "url": "https://www.banque-france.fr/en/publications-and-statistics/publications",
+      "why": "French central bank text."
+    },
+    {
+      "name": "Banque de France Observatoire des Credits aux Entreprises and Mediation du credit",
+      "url": "https://www.banque-france.fr/en/statistics",
+      "why": "Corporate credit and failure statistics."
+    },
+    {
+      "name": "DBnomics BDF provider (series values)",
+      "url": "https://db.nomics.world/BDF",
+      "why": "Keyless route to the observation values missing here; covered by the dbnomics source"
+    }
+  ]
+}

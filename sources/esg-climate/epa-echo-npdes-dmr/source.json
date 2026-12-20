@@ -1,0 +1,132 @@
+{
+  "id": "epa-echo-npdes-dmr",
+  "name": "EPA ECHO NPDES Discharge Monitoring Reports and permit limits (FY2009-present)",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency",
+  "jurisdiction": "US",
+  "homepage": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set",
+  "description": "Every monthly effluent measurement (parameter, value, limit, statistical base, exceedance flag) that wastewater and industrial dischargers report under Clean Water Act permits, one CSV per federal fiscal year, plus the permit limits table. Row-level compliance evidence for water pollution by permitted facility; very large and numeric.",
+  "data_types": [
+    "effluent monitoring",
+    "permit limits",
+    "compliance"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "NPDES permit id (EXTERNAL_PERMIT_NMBR)",
+    "permitted feature",
+    "parameter code",
+    "monitoring period"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "FY2009 (prefy2009 archive older)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static zips of 250 MB to 1.4 GB.",
+    "endpoints": [
+      "https://echo.epa.gov/files/echodownloads/npdes_dmrs_fy{year}.zip",
+      "https://echo.epa.gov/files/echodownloads/npdes_dmrs_prefy2009.zip",
+      "https://echo.epa.gov/files/echodownloads/npdes_limits.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "20 static zips, no key; the only cost is volume (about 10.6 GB compressed, 164 GB uncompressed)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/web-policies-and-notices",
+    "redistribution": "yes",
+    "notes": "EPA publishes these data without restriction; facility and company names are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 750000000,
+    "bytes_estimate": 164266000000,
+    "tokens_estimate": 80130000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Central directories of all 20 zips read by Range: FY2009-FY2026 files 4.0-9.7 GB each, prefy2009 23.6 GB, limits 7.4 GB; total 164.27 GB uncompressed. / 2.05 bytes per token measured on the first 200 rows of FY2026 and limits (numeric-heavy, so the true ratio on later rows may be better). Record count is an extrapolation at about 220 B per row. Re-check: all 20 central directories re-read, 164.27 GB uncompressed / 10.6 GB zipped confirmed. These are raw monthly effluent measurements (telemetry-like); the exceedance and violation flags that matter for finance are already in epa-echo npdes_downloads, so treat the headline contribution with caution. Audit: re-classed marginal. 164 GB of raw monthly outfall measurement rows is low-information bulk for the corpus; an earlier review note already says the violation and exceedance flags that matter are in epa-echo.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA ECHO ICIS-NPDES DMR and limit data set (official)",
+      "url": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File names and layout from the official page."
+    },
+    {
+      "name": "edgi-govdata-archiving/ECHO-Pipeline",
+      "url": "https://github.com/edgi-govdata-archiving/ECHO-Pipeline",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Archiver for the ECHO downloads page, includes DMR files."
+    }
+  ],
+  "prior_art_searched": "ECHO downloads page, EDGI repos on GitHub.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "Sample reads 200 rows of the newest fiscal-year file and of npdes_limits via Range. Full run downloads 20 zips (about 10.6 GB compressed), resumable; unzip needs about 165 GB. FY2026 is a partial year. Excludes npdes_eff_downloads (derived, 16.8 GB)."
+  },
+  "edges": [
+    {
+      "to": "epa-echo",
+      "type": "part_of",
+      "note": "NPDES program tables (violations, permits, inspections) in the ECHO national download.",
+      "via": "NPDES id"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "Permits link to FRS facilities.",
+      "via": "NPDES id -> REGISTRY_ID"
+    },
+    {
+      "to": "epa-tri",
+      "type": "complements",
+      "note": "Water releases reported to TRI can be compared with DMR measurements for the same facility.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "usgs-water-data",
+      "type": "complements",
+      "note": "River monitoring data downstream of permitted outfalls."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "40 CFR Parts 122-125 (NPDES) and effluent guidelines (Parts 400-471) set the limits."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECHO npdes_eff_downloads",
+      "url": "https://echo.epa.gov/files/echodownloads/npdes_eff_downloads.zip",
+      "why": "Effluent violations by period, derived from DMRs (16.8 GB uncompressed)."
+    },
+    {
+      "name": "EPA Water Quality Portal (WQX) bulk data",
+      "url": "https://www.waterqualitydata.us/",
+      "why": "Ambient water-quality samples; keyless API, very large."
+    },
+    {
+      "name": "EPA ATTAINS impaired waters",
+      "url": "https://www.epa.gov/waterdata/attains",
+      "why": "Impaired waterbody assessments (npdes_attains_downloads.zip in ECHO has a join)."
+    }
+  ]
+}

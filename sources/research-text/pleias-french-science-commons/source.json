@@ -1,0 +1,147 @@
+{
+  "id": "pleias-french-science-commons",
+  "name": "PleIAs French Science Commons: 1.25 M French-origin open-access publications (HAL and OpenAlex), page-level Markdown, economics and law share",
+  "vertical": "research-text",
+  "publisher": "PleIAs, with OPERAS, the French Ministry of Culture and the Quebec chair on the discoverability of French-language science",
+  "jurisdiction": "FR",
+  "homepage": "https://huggingface.co/datasets/PleIAs/French-Science-Commons",
+  "description": "Full text of 1,248,860 French-origin scientific documents (1.19 M articles and 59,232 theses, 2007-2026) read from the PDFs with the dots.ocr vision model and stored one page per row with document metadata (title, author, DOI, discipline, licence, source repository). About 80 percent of pages are in French; the economics, management and law share sits mostly in HAL's humanities and social sciences discipline.",
+  "data_types": [
+    "academic full text",
+    "theses",
+    "working papers"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "HAL id / OpenAlex id",
+    "DOI",
+    "discipline",
+    "licence"
+  ],
+  "update_frequency": "static (2026 release)",
+  "coverage": {
+    "start": "2007",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. The viewer rows API (used for the sample) is rate limited and returns 429 under load; the parquet files are plain CDN downloads.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/PleIAs/French-Science-Commons/tree/main/{french_open_science|hal_open_access}",
+      "https://huggingface.co/datasets/PleIAs/French-Science-Commons/resolve/main/{path}",
+      "https://datasets-server.huggingface.co/rows?dataset=PleIAs/French-Science-Commons&config=default&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Open parquet files (348 files, 37 GB) but they must be read with pyarrow or duckdb, rows are single pages that have to be regrouped by id, and the finance subset must be cut by discipline or text, since most economics papers carry only HAL's broad social-science label."
+  },
+  "license": {
+    "name": "Per-document licences (mostly CC-BY, CC-BY-SA, CC0, Licence Ouverte); the HAL part includes author-copyright documents",
+    "url": "https://huggingface.co/datasets/PleIAs/French-Science-Commons",
+    "redistribution": "conditional",
+    "notes": "The dataset card states that the HAL Open Access collection mixes Creative Commons and copyrighted documents whose distribution HAL permits; the `terms` column summarises the conditions per document. Check it before anything beyond model training and data mining."
+  },
+  "size": {
+    "records_estimate": 1248860,
+    "bytes_estimate": 114000000000,
+    "tokens_estimate": 460000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "hal-open-archive-econ",
+      "openalex",
+      "core-open-access",
+      "theses-fr-soutenues-bulk"
+    ],
+    "method": "Dataset card: 1,248,860 documents, 15,694,707,465 words, 42,639,321 page rows (viewer size API), 37.0 GB parquet. At about 1.45 tokens per French word with Markdown that is about 23 B tokens for the whole corpus. Finance share set at 2 percent, a conservative reading of two small samples through the viewer rows API: (1) 796,000 words from 8 random offsets: discipline Sciences economiques 0.8 percent of words, supra category Sciences sociales 11 percent; (2) 1,500 rows from 15 random offsets, which hit only 50 documents (pages of one document are contiguous), none labelled economics, while a loose keyword test on titles and first lines matched 15 percent of words. HAL files most economics and management papers under the generic Sciences humaines et sociales label (23-35 percent of words), of which economics, management and law are about 10 percent in the theses.fr file (see theses-fr-soutenues-bulk). 23 B x 2 percent = 0.46 B. Confidence is low because document-level clustering makes the samples noisy. Unique fraction 0.6: HAL's economics papers are also described in hal-open-archive-econ and many are in OpenAlex and CORE, but those sources carry no text at difficulty 1-2.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PleIAs/French-Science-Commons dataset card",
+      "url": "https://huggingface.co/datasets/PleIAs/French-Science-Commons",
+      "license": "per document",
+      "used": "yes",
+      "notes": "File layout, columns and counts."
+    },
+    {
+      "name": "Halvest (Almanach, Inria): HAL open-access full-text corpus",
+      "url": "https://huggingface.co/datasets/almanach/Halvest",
+      "license": "per document",
+      "used": "consulted",
+      "notes": "The HAL part of this corpus continues the Halvest project."
+    },
+    {
+      "name": "rednote-hilab/dots.ocr",
+      "url": "https://huggingface.co/rednote-hilab/dots.ocr",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "OCR model that produced the text; not needed to read the parquet files."
+    }
+  ],
+  "prior_art_searched": "Hugging Face Hub (PleIAs, almanach), HAL API, OpenAlex.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = number of page rows (spread over three offsets) read through the viewer rows API, which returns HTTP 429 under load; retry later. Full run: 348 parquet files, about 37 GB, resumable by file size, then read with pyarrow/duckdb, filter on discipline, supra and title keywords (economie, gestion, finance, droit des affaires, fiscalite, banque, assurance, comptabilite) and regroup pages by id. Standard-library Python cannot read parquet."
+  },
+  "edges": [
+    {
+      "to": "hal-open-archive-econ",
+      "type": "complements",
+      "via": "HAL id",
+      "note": "Same HAL documents: this source carries the OCR text, the HAL source the metadata."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "OpenAlex id / DOI",
+      "note": "Documents outside HAL are identified by OpenAlex id."
+    },
+    {
+      "to": "theses-fr-soutenues-bulk",
+      "type": "complements",
+      "via": "NNT / HAL TEL id",
+      "note": "Full text of about 59,000 theses listed in the theses.fr file."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "DOI / title",
+      "note": "CORE harvests HAL."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "title / DOI",
+      "note": "French economics papers are also indexed in RePEc."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "complements",
+      "via": "DOI",
+      "note": "French-language papers that S2ORC mostly lacks."
+    }
+  ],
+  "leads": [
+    {
+      "name": "almanach/Halvest",
+      "url": "https://huggingface.co/datasets/almanach/Halvest",
+      "why": "Earlier HAL full-text corpus with per-document discipline labels (shs.eco, shs.gestion, shs.droit)."
+    },
+    {
+      "name": "PleIAs/common_corpus (OpenScience collection, 281 B tokens)",
+      "url": "https://huggingface.co/datasets/PleIAs/common_corpus",
+      "why": "OpenAlex open-access full text; shuffled into 10,000 equal parquet shards (about 4.5 TB), so the science part can only be cut after reading everything: difficulty 3."
+    }
+  ]
+}

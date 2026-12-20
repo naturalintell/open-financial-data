@@ -1,0 +1,150 @@
+{
+  "id": "fjc-integrated-database",
+  "name": "Federal Judicial Center Integrated Database (civil, criminal, appeals, bankruptcy)",
+  "vertical": "enforcement-legal",
+  "publisher": "Federal Judicial Center (data from the Administrative Office of the US Courts)",
+  "jurisdiction": "US",
+  "homepage": "https://www.fjc.gov/research/idb",
+  "description": "Case-level statistics for every federal civil case filed since 1970, criminal defendants since 1970, appeals since 1971 and bankruptcy cases since 2007: court, docket number, nature of suit, filing, termination and disposition dates, parties' roles, damages demanded, class-action flag and procedural progress. It is the best open record of securities, antitrust, fraud and bankruptcy litigation volume across US district courts.",
+  "data_types": [
+    "case-level records",
+    "court statistics"
+  ],
+  "formats": [
+    "csv",
+    "bz2"
+  ],
+  "identifiers": [
+    "court (circuit/district code)",
+    "docket number",
+    "office",
+    "nature of suit code",
+    "origin"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "1970",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Public S3 bucket, no limit documented; one 280 MB file.",
+    "endpoints": [
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?prefix=bulk-data/fjc-integrated-database-",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/fjc-integrated-database-{YYYY-MM-DD}.csv.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "AUDIT: fjc.gov itself is closed to scripts (robots.txt disallows /research/idb/ and the files sit behind a JavaScript antibot form), but the Free Law Project publishes a dated bz2 CSV copy of the IDB case table in the public CourtListener bulk bucket (one 280 MB keyless download). Fetcher uses that mirror and never touches fjc.gov."
+  },
+  "license": {
+    "name": "Public domain (US federal judiciary data)",
+    "url": "https://www.fjc.gov/research/idb",
+    "redistribution": "yes",
+    "notes": "FJC asks for citation; data derive from AO case-management systems and exclude sealed matters. Mirror: the Free Law Project bulk-data page states its files are free of known copyright restrictions (CourtListener bulk-data licence)."
+  },
+  "size": {
+    "records_estimate": 7400000,
+    "bytes_estimate": 1930000000,
+    "tokens_estimate": 840000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "AUDIT RE-DERIVATION: the 2026-09-30 snapshot is 279.6 MB of bz2; the first 3 MB decode to 20.7 MB / 79,591 rows (6.9x), so ~1.93 GB of CSV and ~7.4M rows; ./ofd test measured 2.3 bytes per token on the head rows => ~840M tokens (earlier 2B was a pure assumption). Rows are codes, dates and names, so kind stays tabular and nothing counts toward the text headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "FJC IDB Research Guide",
+      "url": "https://www.fjc.gov/sites/default/files/IDB-Research-Guide.pdf",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Field definitions and file layout."
+    },
+    {
+      "name": "Jonathan Nagler / ISSI / Harvard Dataverse mirrors of IDB civil files",
+      "url": "https://dataverse.harvard.edu/",
+      "license": "varies",
+      "used": "no",
+      "notes": "Mirrors exist but are not maintained consistently."
+    }
+  ],
+  "prior_art_searched": "FJC site HTML (antibot form), web search, GitHub",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts rows: sample decodes the first rows of the newest snapshot by a Range request. Full run downloads the newest bulk-data/fjc-integrated-database-<date>.csv.bz2 (~280 MB, ~1.9 GB as CSV, ~7M rows, columns incl. nature_of_suit, filing and termination dates, disposition, plaintiff, defendant, circuit_id, district_id). The bucket also holds empty placeholder keys; the fetcher skips keys under 1 MB. Older tapes and the criminal, appeals and bankruptcy IDB tables are not in this mirror unless present in the same CSV (dataset_source column); fjc.gov remains closed to scripts."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "joins_on",
+      "via": "court / docket number",
+      "note": "Same federal cases; CourtListener adds text, IDB adds structured outcomes."
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "joins_on",
+      "via": "court / docket number",
+      "note": "RECAP dockets of the same cases."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "court / docket number",
+      "note": "SEC civil actions appear as nature-of-suit securities cases."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "court / docket number",
+      "note": "Criminal fraud cases match IDB criminal defendants."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "note": "Tax litigation outside district courts."
+    },
+    {
+      "to": "us-courts-caseload-statistics",
+      "type": "complements",
+      "via": "court / nature of suit",
+      "note": "Aggregate caseload tables versus case-level IDB records."
+    },
+    {
+      "to": "us-courts-bankruptcy-statistics",
+      "type": "complements",
+      "via": "district",
+      "note": "Bankruptcy filing statistics for the same districts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "US Courts judicial business statistics (caseload tables)",
+      "url": "https://www.uscourts.gov/statistics-reports/analysis-reports/judicial-business",
+      "why": "Aggregate bankruptcy filings and civil caseload series for macro joins."
+    },
+    {
+      "name": "Stanford Securities Class Action Clearinghouse",
+      "url": "https://securities.stanford.edu/",
+      "why": "Curated federal securities class action filings (terms restrict bulk reuse)."
+    },
+    {
+      "name": "Cornerstone / NERA securities class action reports",
+      "url": "https://www.cornerstone.com/",
+      "why": "Annual settlement statistics."
+    },
+    {
+      "name": "Epiq AACER bankruptcy statistics",
+      "url": "https://www.epiqglobal.com/",
+      "why": "Monthly filing counts (paid)."
+    }
+  ]
+}

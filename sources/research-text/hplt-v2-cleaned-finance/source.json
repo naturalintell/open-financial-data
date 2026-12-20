@@ -1,0 +1,156 @@
+{
+  "id": "hplt-v2-cleaned-finance",
+  "name": "HPLT 2.0 cleaned English web text (Internet Archive and Common Crawl crawls), finance and business share",
+  "vertical": "research-text",
+  "publisher": "HPLT project (Charles University, University of Oslo, University of Edinburgh and partners)",
+  "jurisdiction": "Global",
+  "homepage": "https://hplt-project.org/datasets/v2.0",
+  "description": "HPLT 2.0 is the cleaned, deduplicated web collection built from Internet Archive crawls (wide5 to wide17) and Common Crawl dumps (cc14 to cc22): 160 static JSONL.zst files for English alone (about 41 GB each), one record per web page with text, URL, crawl collection, language identification, per-paragraph language and document quality scores. About a quarter of the files come from Internet Archive crawls that are not in Common Crawl.",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "business and finance web text"
+  ],
+  "formats": [
+    "jsonl.zst"
+  ],
+  "identifiers": [
+    "URL",
+    "crawl collection",
+    "document id"
+  ],
+  "update_frequency": "static snapshot (new versions irregular)",
+  "coverage": {
+    "start": "2012",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. data.hplt-project.org static files; listing is one text file (eng_Latn_map.txt). No stated rate limit; use a few parallel connections.",
+    "endpoints": [
+      "https://data.hplt-project.org/two/cleaned/eng_Latn_map.txt",
+      "https://data.hplt-project.org/two/cleaned/eng_Latn/{1..160}.jsonl.zst"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static files, no key, one listing file. Volume is the work: 160 files, 6.5 TB compressed, then a finance filter pass. Needs zstd."
+  },
+  "license": {
+    "name": "CC0 1.0 for the HPLT compilation; page text remains third-party",
+    "url": "https://hplt-project.org/datasets/v2.0",
+    "redistribution": "conditional",
+    "notes": "HPLT releases the compilation under CC0 and asks users to respect the original copyright and a takedown contact; the underlying pages are not relicensed."
+  },
+  "size": {
+    "records_estimate": 110000000,
+    "bytes_estimate": 450000000000,
+    "tokens_estimate": 110000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.35,
+    "overlaps_with": [
+      "common-crawl-main-wet",
+      "dolma3-pool-cc-finance-business",
+      "nemotron-cc-finance",
+      "fineweb-hf"
+    ],
+    "method": "Count: eng_Latn_map.txt lists 160 files; HEAD on 6 randomly chosen files gives 34.8-48.4 GB (mean 41.0 GB), 6.55 TB compressed. Measured on 6 MB prefixes of those 6 files (24,946 documents, 98.7 MB of text): 2.74 text bytes per compressed byte, 4.06 bytes per token, mean document 3.96 KB. Whole English set = 6.55 TB x 2.74 / 4.06 = 4.4T tokens (about 4.5B documents). Finance share: keyword classifier flagged 4.0% of text bytes, strict classifier 1.5%; with the 60-70% precision seen when reading flagged pages, 2.5% is used (range 1.5% to 4.0%) = 1.1e11 tokens. Unique fraction 0.35: of 32 files checked (every fifth file, first records), 8 are Internet Archive wide crawls (25%) and 24 are Common Crawl collections; the IA quarter is not in any Common Crawl derivative, the CC part is assumed 10% new against Dolma 3 and Nemotron-CC.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "HPLT datasets 2.0 page and HF mirror",
+      "url": "https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned",
+      "license": "CC0-1.0",
+      "used": "yes",
+      "notes": "File map and record schema."
+    },
+    {
+      "name": "HPLT 2.0 paper (arXiv 2503.10267)",
+      "url": "https://arxiv.org/abs/2503.10267",
+      "license": "CC-BY",
+      "used": "consulted",
+      "notes": "Collection and cleaning method, language counts."
+    }
+  ],
+  "prior_art_searched": "hplt-project.org dataset page, Hugging Face HPLT/HPLT2.0_cleaned README, arXiv.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of files spread over the 160-file listing, each cut to its first 2 MB (first collection in the file only, since files are sorted by collection) and decoded with zstd. Full run downloads 160 files of about 41 GB (6.5 TB), resumable; then filter by keyword density and keep doc_scores above a threshold. Files 123-155 are the Internet Archive wide crawls; start there for text that no other Common Crawl derivative holds."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "complements",
+      "note": "The cc* collections are Common Crawl dumps; the wide* collections are Internet Archive crawls not in CC.",
+      "via": "URL"
+    },
+    {
+      "to": "wayback-cdx-investor-relations",
+      "type": "complements",
+      "note": "Internet Archive crawl material versus per-site Wayback captures.",
+      "via": "URL"
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "note": "Same CC dumps cleaned differently.",
+      "via": "URL"
+    },
+    {
+      "to": "nemotron-cc-finance",
+      "type": "complements",
+      "note": "Same CC dumps cleaned differently.",
+      "via": "URL"
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "Same CC dumps cleaned differently.",
+      "via": "URL"
+    },
+    {
+      "to": "fineweb2-multilingual",
+      "type": "complements",
+      "note": "HPLT also publishes 190+ other languages; FineWeb-2 is the multilingual alternative.",
+      "via": "URL"
+    },
+    {
+      "to": "dclm-baseline-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping Common Crawl part."
+    },
+    {
+      "to": "redpajama-v2-cc-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping Common Crawl part."
+    },
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "URL",
+      "note": "News pages in both."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HPLT 2.0 non-English cleaned collections (deu_Latn, fra_Latn, spa_Latn, zho_Hans, jpn_Jpan ...)",
+      "url": "https://data.hplt-project.org/two/cleaned/",
+      "why": "Each language has a map file; non-English finance share is unmeasured here and probably larger than FineWeb-2's 5e10 assumption."
+    },
+    {
+      "name": "HPLT 3.0",
+      "url": "https://hplt-project.org/datasets",
+      "why": "Newer release announced; check for finance-relevant crawls."
+    }
+  ]
+}

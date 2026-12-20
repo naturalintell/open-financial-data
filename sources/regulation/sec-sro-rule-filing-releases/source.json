@@ -1,0 +1,198 @@
+{
+  "name": "SEC self-regulatory organization rulemaking: SRO rule-filing releases and Exhibit 5 rule text (all exchanges, FINRA, MSRB, clearing agencies)",
+  "vertical": "regulation",
+  "publisher": "U.S. Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking",
+  "description": "The SEC's own register of every proposed rule change by a self-regulatory organisation under Exchange Act section 19(b): each national securities exchange, FINRA and NASD, MSRB, DTC, NSCC, FICC, OCC, ICC, LCH SA, ICE Clear Europe, NMS plans and 17d-2 plans. One record is a release PDF (notice of filing with the SRO's own statement of purpose and rule text, order of approval, extension or institution of proceedings), plus Exhibit 5 (redlined rule text) and, where posted, the 19b-4 form. This is how the rulebooks of the US market structure change, filing by filing, from 2006 onward.",
+  "data_types": [
+    "rule filings",
+    "SEC notices and orders",
+    "rule text exhibits"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "SEC release number (34-NNNNN)",
+    "SRO file number (SR-ORG-YYYY-NN)"
+  ],
+  "update_frequency": "daily (about 1,500 to 2,500 releases a year)",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: at most 10 requests a second with a declared contact in the User-Agent; the helper throttles to about 6 a second.",
+    "endpoints": [
+      "https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking/national-securities-exchanges/all-years?page=N",
+      "https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking/<slug>?page=N (finra, nasd, msrb, dtc, nscc, ficc, occ, icc, iceeu, lchsa, nms, 17d-2 ...)",
+      "https://www.sec.gov/files/rules/sro/<org>/<year>/34-NNNNN.pdf",
+      "https://www.sec.gov/files/rules/sro/<org>/<year>/34-NNNNN-ex5.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static server-rendered HTML tables, 10 releases per page, plain ?page=N paging, no JavaScript and no login; about 3,500 listing pages and about 52,500 PDFs (about 6 GB) at SEC's 10 requests a second limit. Needs the contact email SEC requires. Construction step: pdftotext on each PDF (scans are rare; all sampled files extracted cleanly)."
+  },
+  "license": {
+    "name": "US federal government work (SEC releases); exhibits are SRO-authored public filings",
+    "url": "https://www.sec.gov/about/privacy-information#copyright",
+    "redistribution": "yes",
+    "notes": "SEC releases are public domain. Exhibits and 19b-4 forms are filed by the SROs with the SEC and published by it without restriction. sec.gov robots.txt has no AI-training signal."
+  },
+  "size": {
+    "records_estimate": 52500,
+    "bytes_estimate": 5800000000,
+    "tokens_estimate": 150000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.15,
+    "overlaps_with": [
+      "federal-register"
+    ],
+    "method": "Real count: the listing has about 35,000 releases (national-securities-exchanges/all-years has 2,730 pages x 10; per-SRO pages: finra 142, nasd 82, occ 68, dtc 54, nscc 51, ficc 53, nms 50, msrb 39, icc 41, iceeu 34 and smaller ones; paged ?page=N). A 310-row systematic sample across the exchange listing (every 90th page) showed 309 with a release PDF and 155 (50 percent) with an Exhibit 5. Means measured with pdftotext on 20 sampled files 2020-2026 plus 16 files 2008-2022 from several SROs: release PDF about 16,000 characters (range 2,400-34,000), Exhibit 5 about 3,500 characters. 35,000 x 16,000 + 17,500 x 3,500 = about 620M characters at 4.2 characters per token = about 150M tokens. The release text (notice of filing, SRO's statement, order) is the same text the SEC publishes in the Federal Register, so only the Exhibits, 19b-4 forms and the few releases never printed in the Register are new: unique_fraction 0.15 (Exhibit share 68M of 620M characters = 11 percent, plus a margin for releases outside the Register). Comment letters on SRO filings are not counted here (see leads). Re-check: records_estimate corrected to 35,000 releases + about 17,500 Exhibit 5 PDFs = 52,500 (19b-4 forms not counted). Release text overlaps federal-register (difficulty 1, 470M tokens), hence the low unique_fraction.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-sro-rule-filing-releases. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "sec-api.io SRO / rule filings endpoints (commercial)",
+      "url": "https://sec-api.io",
+      "license": "commercial",
+      "used": "no",
+      "notes": "Paid wrapper; the SEC tables are open."
+    },
+    {
+      "name": "EDGAR-CORPUS (Loukas et al.) data section",
+      "url": "https://github.com/nlpaueb/edgar-crawler",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "Shows the pdf/html to text route for filings; GPL code not copied. Does not cover SRO rule filings."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for sec.gov SRO rulemaking scrapers, academic papers on exchange rule changes, the SEC site itself (no bulk file or API exists for the SRO tables; the HTML listing is the route).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "sample_limit is the number of PDFs; 20 gives pages spread evenly over the exchange listing (2 releases per page, with Exhibit 5). About 3,500 listing pages plus about 52,500 PDFs, roughly 6 GB; at 6 requests a second about 4 hours of requests. Resumable (existing files skipped). Output: .html listings and .pdf files named <org>__<year>__<release>[-ex5|-19b-4].pdf. Run pdftotext (poppler, GPL as a tool, not linked) over the PDFs for the text. SEC requires a real contact email in the User-Agent (OFD_CONTACT); a placeholder contact string is rejected with HTTP 403. Per-filing comment letters live at /rules-regulations/public-comments/sr-<org>-<year>-<n> for recent filings; the fetcher does not collect them."
+  },
+  "edges": [
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "SEC release number / FR citation",
+      "note": "The same notices are printed in the Federal Register; this source adds the Exhibit 5 rule text and 19b-4 forms."
+    },
+    {
+      "to": "finra-rules-notices",
+      "type": "governs",
+      "via": "FINRA rule number",
+      "note": "Each FINRA rule filing here is the rulemaking behind a rule in the FINRA rulebook."
+    },
+    {
+      "to": "msrb-rule-book",
+      "type": "governs",
+      "via": "MSRB rule number",
+      "note": "MSRB rule changes approved through these releases."
+    },
+    {
+      "to": "finra-notice-comment-letters",
+      "type": "complements",
+      "via": "FINRA regulatory notice number / SR-FINRA file number",
+      "note": "Notice comment letters precede the 19b-4 filing."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "via": "S7 file number vs SR file number",
+      "note": "Commission rulemaking versus SRO rulemaking at the same agency."
+    },
+    {
+      "to": "cftc-industry-filings-rule-submissions",
+      "type": "complements",
+      "via": "exchange / clearing house",
+      "note": "The CFTC-side counterpart for futures exchanges and clearing houses."
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "influences",
+      "via": "exchange",
+      "note": "Fee and market-structure rule changes shape the reported market-quality statistics."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "influences",
+      "via": "exchange",
+      "note": "Listing and trading rule changes for Nasdaq markets."
+    },
+    {
+      "to": "occ-options-volume",
+      "type": "influences",
+      "via": "OCC",
+      "note": "OCC rule filings govern options clearing."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "via": "DTCC",
+      "note": "DTCC clearing-agency rule filings."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "via": "exchange / issuer",
+      "note": "Listing standards changed here apply to the issuers filing on EDGAR."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC comment letters on SRO filings (/comments/sr-*, /rules-regulations/public-comments/sr-*)",
+      "url": "https://www.sec.gov/rules-regulations/public-comments/sr-finra-2026-024",
+      "why": "Recent filings expose a comment index with PDF letters (one sampled letter 95,000 characters); older filings use a different index URL not found; crypto ETF 19b-4s have thousands of letters."
+    },
+    {
+      "name": "SEC Commission orders and notices (exemptive and administrative orders)",
+      "url": "https://www.sec.gov/rules-regulations/commission-orders-notices",
+      "why": "Same release-PDF structure, not catalogued."
+    },
+    {
+      "name": "NYSE, Nasdaq, Cboe own rulebook sites with version history",
+      "url": "https://rules.cboe.com/",
+      "why": "Current rulebooks with effective-date history; not checked for terms."
+    },
+    {
+      "name": "FINRA rule filings on finra.org (SR-FINRA-*)",
+      "url": "https://www.finra.org/rules-guidance/rule-filings",
+      "why": "Source of the Exhibit 5 text; finra.org is blocked in the directory, the SEC copy here is the easy route."
+    }
+  ],
+  "id": "sec-sro-rule-filing-releases",
+  "construction": {
+    "method": "extract",
+    "summary": "Release and exhibit PDFs converted to text",
+    "inputs": [
+      "listing pages and PDFs"
+    ],
+    "steps": [
+      "pdftotext -layout is not needed; run: pdftotext <file>.pdf - for every downloaded PDF",
+      "concatenate per release id, release first, then -ex5 and -19b-4 parts"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, used as a separate tool)"
+    ],
+    "compute": "minutes of CPU per 10,000 PDFs"
+  }
+}

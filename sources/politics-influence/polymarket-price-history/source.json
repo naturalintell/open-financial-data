@@ -1,0 +1,165 @@
+{
+  "id": "polymarket-price-history",
+  "name": "Polymarket outcome-token price history (implied probability time series)",
+  "vertical": "politics-influence",
+  "publisher": "Polymarket",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.polymarket.com/market-data/prices-order-books",
+  "description": "For each Polymarket market with trading volume, the full price (= market-implied probability) series of the Yes outcome token at up to 12-hour to daily resolution since market creation, attached to the question text, dates, volume and event grouping. It is the time axis that polymarket-gamma-markets lacks: probability of a rate cut, a tariff, a bill or an election outcome before and after the release or ruling that resolved it.",
+  "data_types": [
+    "prediction market prices",
+    "implied probabilities",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "conditionId",
+    "clob token id",
+    "market slug"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2020",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; Polymarket applies per-IP limits (retry on 429). One price request per market after the Gamma crawl.",
+    "endpoints": [
+      "https://data-api.polymarket.com/v2/prices-history?token_id=<id>&interval=max&fidelity=1440",
+      "https://gamma-api.polymarket.com/markets/keyset?order=volumeNum&ascending=false"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless. One request per market, a few hundred thousand requests; the old clob.polymarket.com/prices-history route is retired (HTTP 410), so use the v2 data-api route."
+  },
+  "license": {
+    "name": "Polymarket terms of use",
+    "url": "https://polymarket.com/tos",
+    "redistribution": "unknown",
+    "notes": "Public unauthenticated API; terms apply to redistribution. No account or key used."
+  },
+  "size": {
+    "records_estimate": 15000000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 370000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "polymarket-gamma-markets"
+    ],
+    "method": "Sample: 15 top-volume closed markets gave 4,264 points and 354 KB (about 24 KB per market, but top markets are long-lived). Assumed about 300k markets with volume at about 4 KB each = 1.2 GB / 3.2 bytes per token measured. Market metadata copy overlaps gamma; the price series are new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Polymarket docs: prices and order books",
+      "url": "https://docs.polymarket.com/market-data/prices-order-books",
+      "license": "Polymarket terms",
+      "used": "yes",
+      "notes": "v2 prices-history route and parameters."
+    },
+    {
+      "name": "Polymarket/py-clob-client",
+      "url": "https://github.com/Polymarket/py-clob-client",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official client; legacy price-history call now retired."
+    }
+  ],
+  "prior_art_searched": "Polymarket docs, GitHub (polymarket price history scraper, py-clob-client).",
+  "fetch": {
+    "sample_limit": 15,
+    "full_fetch_notes": "limit counts markets (highest volume first, closed only). Full run walks Gamma keyset pages by descending volume and stops at zero volume; one price request per market with interval=max and fidelity=1440 (the server coarsens resolution on long histories; use startTs/endTs windows for finer data). Only the first (Yes) token is fetched since No = 1 - Yes."
+  },
+  "edges": [
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "derived_from",
+      "via": "conditionId / clobTokenIds",
+      "note": "Prices are keyed by the token ids in the Gamma market records."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Same questions on a regulated venue."
+    },
+    {
+      "to": "manifold-markets",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Play-money crowd view of the same events."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "FOMC meeting date",
+      "note": "Rate-decision markets resolve on FOMC statements."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "rule or order date",
+      "note": "Markets on tariffs, executive orders and rules."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "bill number",
+      "note": "Markets on bill passage."
+    },
+    {
+      "to": "voteview",
+      "type": "reports_on",
+      "via": "election and vote date",
+      "note": "Markets on elections and congressional votes."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "complements",
+      "via": "date",
+      "note": "Crypto price context for crypto and ETF-approval markets."
+    },
+    {
+      "to": "hf-polymarket-orderbook-archive",
+      "type": "complements",
+      "via": "conditionId / token id",
+      "note": "Order-book snapshots for the same markets (2026)."
+    },
+    {
+      "to": "predictit-market-data",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Another political market venue."
+    },
+    {
+      "to": "metaculus-forecasts",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Forecasting platform."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Polymarket order-book and trade history (data-api /trades)",
+      "url": "https://docs.polymarket.com/market-data",
+      "why": "Trade-level history for the same markets; check the v2 route and limits."
+    },
+    {
+      "name": "Polymarket on-chain CTF exchange events (Polygon)",
+      "url": "https://polygonscan.com/",
+      "why": "Full on-chain fill history, available via the aws-public-blockchain-multichain dataset."
+    }
+  ]
+}

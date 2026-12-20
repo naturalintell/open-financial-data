@@ -1,0 +1,151 @@
+{
+  "id": "retraction-watch-database",
+  "name": "Retraction Watch database of retracted papers (Crossref open CSV, CC0)",
+  "vertical": "research-text",
+  "publisher": "Crossref (data from The Center for Scientific Integrity / Retraction Watch)",
+  "jurisdiction": "Global",
+  "homepage": "https://gitlab.com/crossref/retraction-watch-data",
+  "description": "One row per retraction, correction or expression of concern across all scholarly fields: title, subject class, institution, journal, publisher, authors, original and retraction DOIs, retraction nature and coded reasons (fraud, data error, plagiarism and so on). It is a quality signal for the finance and economics literature in the other research-text sources, joinable on DOI.",
+  "data_types": [
+    "bibliographic metadata",
+    "retraction notices"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "DOI (original paper)",
+    "DOI (retraction notice)",
+    "PubMed ID",
+    "Retraction Watch record ID"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1927",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; single static file on GitLab",
+    "endpoints": [
+      "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv",
+      "https://api.labs.crossref.org/data/retractionwatch"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One open 69 MB CSV file, no key."
+  },
+  "license": {
+    "name": "CC0 1.0 (Crossref open dataset)",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+    "redistribution": "yes",
+    "notes": "Crossref acquired the dataset in 2023 and publishes it as open data, CC0."
+  },
+  "size": {
+    "records_estimate": 70000,
+    "bytes_estimate": 68829579,
+    "tokens_estimate": 850000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length is 68,829,579 bytes (measured) at 4.02 bytes per token (./ofd test), about 17M tokens for the whole file across all fields. Only the business, economics and social-science rows are finance-relevant: about 5 percent (the 300-row sample showed 42 percent Business/Technology and 15 percent Social Science, but early rows are skewed to one retraction wave), so about 0.85M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Crossref Retraction Watch data repository",
+      "url": "https://gitlab.com/crossref/retraction-watch-data",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Official file; fetcher downloads it directly."
+    },
+    {
+      "name": "Crossref REST API (update-type filter)",
+      "url": "https://api.crossref.org/works?filter=update-type:retraction",
+      "license": "CC0 metadata",
+      "used": "consulted",
+      "notes": "Equivalent per-DOI retraction links in crossref-works."
+    }
+  ],
+  "prior_art_searched": "Crossref docs, GitLab repository, PyPI (retractionwatch clients), GitHub",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = number of rows. Full run: one 69 MB download, seconds. Filter the Subject column on (B/T) Business, Economics, Finance and (SOC) for the finance share."
+  },
+  "edges": [
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Every row has the DOI of the retracted paper; crossref-works holds its metadata."
+    },
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex works carry an is_retracted flag derived from this data."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "paper DOI",
+      "note": "Flags retracted items in economics archives."
+    },
+    {
+      "to": "ssrn",
+      "type": "complements",
+      "via": "DOI 10.2139",
+      "note": "SSRN-hosted papers retracted or withdrawn."
+    },
+    {
+      "to": "semantic-scholar-s2orc",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Filter retracted papers out of full-text training sets."
+    },
+    {
+      "to": "nih-icite",
+      "type": "joins_on",
+      "via": "PubMed ID",
+      "note": "Citation metrics for the same PubMed items."
+    },
+    {
+      "to": "opencitations-index",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Find citations to retracted papers."
+    },
+    {
+      "to": "datacite-econ-metadata",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Retractions of repository items registered through DataCite."
+    },
+    {
+      "to": "unpaywall-open-access-locations",
+      "type": "complements",
+      "via": "DOI",
+      "note": "Free-text locations of retracted papers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Crossref update-type=retraction notices in the REST API",
+      "url": "https://api.crossref.org/works?filter=update-type:retraction",
+      "why": "Notice-level text and dates for any DOI."
+    },
+    {
+      "name": "PubPeer",
+      "url": "https://pubpeer.com/",
+      "why": "Post-publication review comments on suspect papers; terms not checked."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "chronicling-america-ocr",
+  "name": "Chronicling America OCR text (Library of Congress, 1736-1963)",
+  "vertical": "research-text",
+  "publisher": "Library of Congress, National Digital Newspaper Program",
+  "jurisdiction": "US",
+  "homepage": "https://chroniclingamerica.loc.gov/data/ocr/",
+  "description": "Bulk OCR output for about 21 million digitised US newspaper pages: per-page plain text and ALTO XML packed in 3,065 batch tarballs, with state, title (LCCN), date and edition in the path. One record is one newspaper page; coverage includes daily stock and bond tables, bank notices, commodity reports and the coverage of the panics of 1837, 1873, 1893, 1907 and 1929.",
+  "data_types": [
+    "historical newspaper OCR",
+    "market reports"
+  ],
+  "formats": [
+    "tar.bz2 (txt + ALTO xml)"
+  ],
+  "identifiers": [
+    "LCCN",
+    "issue date",
+    "edition",
+    "page sequence"
+  ],
+  "update_frequency": "batches added periodically",
+  "coverage": {
+    "start": "1736",
+    "end": "1963"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; be polite (a few connections). The search API at loc.gov is separate and rate-limited.",
+    "endpoints": [
+      "https://chroniclingamerica.loc.gov/data/ocr/",
+      "https://chroniclingamerica.loc.gov/data/ocr/{batch}.tar.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain keyless downloads of 3,065 tarballs (2.5 TB compressed, 5 MB to 4 GB each); volume and OCR noise (see sample) are the only costs. Per-article segmentation needs ALTO parsing or the americanstories-hf derivative."
+  },
+  "license": {
+    "name": "Public domain / no known copyright restrictions (Library of Congress)",
+    "url": "https://www.loc.gov/collections/chronicling-america/about-this-collection/rights-and-access/",
+    "redistribution": "yes",
+    "notes": "Issues up to 1963 are cleared by the NDNP; the Library asks for credit but imposes no restriction."
+  },
+  "size": {
+    "records_estimate": 21000000,
+    "bytes_estimate": 566000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "americanstories-hf"
+    ],
+    "method": "Whole-corpus arithmetic: 3,065 batches, 2,506.6 GB compressed (parsed from the directory page); sample 10.96 MB of tarballs held 115 OCR pages = 2.48 MB .txt (21.5 KB per page), txt/tarball 0.226 -> 566 GB text / 3.85 bytes per token = 1.3e11 tokens for all 21M pages. Newspapers are general news, so only a finance share is counted. Audit measurement: the first 9 MB of ten random batches (919 OCR pages of at least 100 words, issues from 1830 to 1919, 5.2M words) were classified page by page. The strict classifier used for FineWeb (at least 12 finance terms per 1,000 words) flags 0 of 919 pages, because a whole page mixes market reports with other columns and OCR noise; at half that density (at least 6 per 1,000 words and at least 2 strong terms) 17 pages hold 2.2 percent of words (0 percent before 1870, 1.7 percent 1900s, 5.4 percent 1910s). Taking 2.3 percent x 1.3e11 = 3.0e9 tokens (earlier assumed 3 percent, 4e9). Low confidence: ten batches, pages not articles, OCR errors inflate token counts.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "LoC Chronicling America bulk data page",
+      "url": "https://chroniclingamerica.loc.gov/about/api/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Batch tarball layout and index page."
+    },
+    {
+      "name": "dell-research-harvard/AmericanStories",
+      "url": "https://github.com/dell-research-harvard/AmericanStories",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Layout-aware article extraction from the same scans; catalogued as americanstories-hf."
+    },
+    {
+      "name": "LibraryOfCongress/data-exploration",
+      "url": "https://github.com/LibraryOfCongress/data-exploration",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Notebooks for the loc.gov JSON API."
+    }
+  ],
+  "prior_art_searched": "GitHub (LibraryOfCongress, dell-research-harvard), LoC API documentation.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of small batches (max 3), downloaded whole, OCR .txt members extracted and the tarball deleted. Full run downloads all 3,065 tarballs (2.5 TB) unchanged and resumable; extract *.txt (about 0.57 TB) afterwards. loc.gov's JSON search endpoint returned 403/525 when checked, so the bulk route is used."
+  },
+  "edges": [
+    {
+      "to": "americanstories-hf",
+      "type": "complements",
+      "note": "AmericanStories is the article-segmented derivative of these same OCR scans (it is derived from this source, and carries unique_fraction 0)."
+    },
+    {
+      "to": "archive-org-commercial-financial-chronicle",
+      "type": "complements",
+      "via": "date",
+      "note": "Weekly financial paper for the same decades; this adds daily general press."
+    },
+    {
+      "to": "trove-newspaper-articles",
+      "type": "complements",
+      "note": "Australian equivalent."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "date",
+      "note": "Market reports in newspapers precede machine-readable price series."
+    },
+    {
+      "to": "jst-macrohistory-database",
+      "type": "complements",
+      "via": "date, country",
+      "note": "Macro history of the panics reported in print."
+    },
+    {
+      "to": "fcic-final-report",
+      "type": "complements",
+      "note": "Modern crisis narrative versus contemporary press."
+    },
+    {
+      "to": "fraser",
+      "type": "complements",
+      "note": "St. Louis Fed archive of historical economic documents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Chronicling America search API",
+      "url": "https://www.loc.gov/apis/json-and-yaml/",
+      "why": "Page-level full-text search once an endpoint works from the scraping host."
+    },
+    {
+      "name": "Europeana Newspapers full text",
+      "url": "https://www.europeana.eu/en/collections/topic/18-newspapers",
+      "why": "European digitised newspapers with CC0 metadata and mostly public-domain text."
+    },
+    {
+      "name": "Delpher (Dutch newspapers)",
+      "url": "https://www.delpher.nl/",
+      "why": "Dutch historical press, API on request."
+    },
+    {
+      "name": "British Library Heritage Made Digital newspapers (BNA open subset)",
+      "url": "https://www.bl.uk/collection-guides/heritage-made-digital-newspapers",
+      "why": "19th-century UK press, open download."
+    },
+    {
+      "name": "Papers Past (NZ)",
+      "url": "https://paperspast.natlib.govt.nz/",
+      "why": "NZ newspapers 1839-1950, API via DigitalNZ key ."
+    }
+  ]
+}

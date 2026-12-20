@@ -1,0 +1,159 @@
+{
+  "id": "crunchbase-2015-open-export",
+  "name": "Crunchbase 2015 open CSV export (companies, rounds, investments, acquisitions)",
+  "vertical": "private-markets",
+  "publisher": "Crunchbase (community mirror notpeter/crunchbase-data)",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/notpeter/crunchbase-data",
+  "description": "The December 2015 Crunchbase open data export, republished as CSV by a community mirror: about 70k organisations, 120k funding rounds, 176k investor-to-round links and 19k acquisitions of startups worldwide, with round type (seed, angel, venture A-F, private equity, debt), amounts in USD, dates, investor names and locations, and acquirer and price. It is the largest freely downloadable venture financing history and the only open way to see who invested in whom up to 2015.",
+  "data_types": [
+    "structured",
+    "transactions",
+    "registers"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Crunchbase permalink (company, investor, round)",
+    "company name",
+    "country/state/city",
+    "category list"
+  ],
+  "update_frequency": "static snapshot (December 2015; repo last pushed January 2016)",
+  "coverage": {
+    "start": "1900s (mostly 2000)",
+    "end": "2015-12"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub raw and API unauthenticated limits (60 API calls/hour); fetcher makes 1 API call plus 6 file downloads",
+    "endpoints": [
+      "https://api.github.com/repos/notpeter/crunchbase-data/contents",
+      "https://raw.githubusercontent.com/notpeter/crunchbase-data/master/companies.csv",
+      "https://raw.githubusercontent.com/notpeter/crunchbase-data/master/rounds.csv",
+      "https://raw.githubusercontent.com/notpeter/crunchbase-data/master/investments.csv",
+      "https://raw.githubusercontent.com/notpeter/crunchbase-data/master/acquisitions.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Five CSV files, 75 MB, keyless download from GitHub raw."
+  },
+  "license": {
+    "name": "CC BY-NC 4.0 (Crunchbase licensing guidelines)",
+    "url": "https://raw.githubusercontent.com/notpeter/crunchbase-data/master/LICENSE",
+    "redistribution": "conditional",
+    "notes": "Crunchbase states the 2015 export is available to non-commercial users under CC-BY-NC and that all commercial uses require a commercial agreement. Training a commercial model on this file is likely a commercial use: get a licence from Crunchbase or exclude it. The GitHub repo itself has no licence field; the wrapper script is MIT."
+  },
+  "size": {
+    "records_estimate": 387000,
+    "bytes_estimate": 75362000,
+    "tokens_estimate": 24000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED: byte sizes from the GitHub API (companies 10.94 MB, rounds 19.59 MB, investments 40.77 MB, acquisitions 3.99 MB, additions 0.07 MB = 75.36 MB). The 200-row sample measured 3.14 bytes/token. 75.36 MB / 3.14 = 24.0M tokens. Rows estimated from sampled bytes per row: about 70k + 120k + 176k + 19k + 2k.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "notpeter/crunchbase-data",
+      "url": "https://github.com/notpeter/crunchbase-data",
+      "license": "MIT (script); data CC-BY-NC",
+      "used": "yes",
+      "notes": "This is the dataset itself; the fetcher downloads the CSVs it publishes."
+    },
+    {
+      "name": "Crunchbase Open Data Map (official, paid API)",
+      "url": "https://data.crunchbase.com/",
+      "license": "proprietary",
+      "used": "no",
+      "notes": "Requires an API key and a commercial agreement for anything beyond basic."
+    }
+  ],
+  "prior_art_searched": "GitHub search for Crunchbase CSV exports and scrapers; found notpeter/crunchbase-data and several forks that copy the same files. Crunchbase's own bulk export now needs an enterprise licence (see crunchbase-bulk-data).",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "6 files, 75 MB, about 30 seconds. Snapshot never changes, so a single run is enough. Files are skipped if already complete (size matches the GitHub API).",
+    "sample_limit_meaning": "N = approximate rows per CSV (bytes capped at N*350 and cut at a line boundary); additions.csv is small and downloaded whole."
+  },
+  "edges": [
+    {
+      "to": "crunchbase-bulk-data",
+      "type": "complements",
+      "via": "Crunchbase permalink",
+      "note": "The current (paid, blocked) Crunchbase dataset covers the same companies with later data; the 2015 snapshot is the only open slice. Permalink scheme is shared."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "company name, round date, amount",
+      "note": "US venture rounds in Crunchbase mostly have a matching Form D filing; use to verify amounts and find issuers' CIKs."
+    },
+    {
+      "to": "yc-oss-companies",
+      "type": "complements",
+      "via": "company name",
+      "note": "YC companies appear in Crunchbase rounds."
+    },
+    {
+      "to": "ritter-ipo-data",
+      "type": "complements",
+      "via": "company name",
+      "note": "Which VC-backed companies later IPO."
+    },
+    {
+      "to": "pitchbook-data",
+      "type": "complements",
+      "note": "Commercial equivalent with current coverage."
+    },
+    {
+      "to": "preqin-data",
+      "type": "complements",
+      "note": "Fund-side view of the same investors."
+    },
+    {
+      "to": "sec-form-c-crowdfunding",
+      "type": "complements",
+      "via": "company name",
+      "note": "Seed-stage rounds raised through Reg CF."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "company name",
+      "note": "Government grants to the same startups."
+    },
+    {
+      "to": "uspto-patent-assignments",
+      "type": "complements",
+      "via": "company name",
+      "note": "Patent ownership of funded startups."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Crunchbase open data map (basic organisation summaries)",
+      "url": "https://data.crunchbase.com/",
+      "why": "Free-tier API with limited fields; needs an API key."
+    },
+    {
+      "name": "Harvard Dataverse and Kaggle startup funding datasets",
+      "url": "https://dataverse.harvard.edu/",
+      "why": "Researcher-compiled VC datasets; search for later extractions that update this one."
+    },
+    {
+      "name": "SEC Form D bulk data",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+      "why": "Primary-source US private round filings 2008-present; already catalogued as sec-form-d-data-sets."
+    }
+  ]
+}

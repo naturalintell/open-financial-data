@@ -1,0 +1,168 @@
+{
+  "id": "nyc-hpd-housing-maintenance",
+  "name": "NYC HPD housing maintenance: violations, complaints, litigation and registrations",
+  "vertical": "real-estate",
+  "publisher": "NYC Department of Housing Preservation and Development",
+  "jurisdiction": "US",
+  "homepage": "https://data.cityofnewyork.us/browse?q=HPD",
+  "description": "Housing Preservation and Development records of tenant complaints and problems, building and housing-code violations, housing litigation cases against landlords, and multiple-dwelling registrations with owner and managing-agent contacts for every registered NYC residential building. One row is a violation, a complaint problem, a litigation case or a registration. It is the main primary source on building condition, landlord behaviour and distress risk behind NYC residential real estate, REIT multifamily exposure and mortgage collateral.",
+  "data_types": [
+    "violations",
+    "complaints",
+    "litigation",
+    "registrations"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "BBL (boro, block, lot)",
+    "BIN",
+    "HPD building id",
+    "HPD registration id",
+    "ZIP"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata throttles by IP without an app token; optional SOCRATA_APP_TOKEN raises it.",
+    "endpoints": [
+      "https://data.cityofnewyork.us/resource/wvxf-dwi5.json",
+      "https://data.cityofnewyork.us/resource/ygpa-z7cr.json",
+      "https://data.cityofnewyork.us/resource/59kj-x8nc.json",
+      "https://data.cityofnewyork.us/resource/tesw-yqqr.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SODA paging (50,000 rows per request), about 28.5 M rows in 4 datasets, so roughly 600 requests; an optional free app token avoids throttling."
+  },
+  "license": {
+    "name": "NYC Open Data terms of use",
+    "url": "https://opendata.cityofnewyork.us/overview/#termsofuse",
+    "redistribution": "yes",
+    "notes": "NYC Open Data is free for public use with no registration; the terms disclaim warranties. Registrations contain owner and agent names of record."
+  },
+  "size": {
+    "records_estimate": 28523235,
+    "bytes_estimate": 33269265756,
+    "tokens_estimate": 10268291900,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from $select=count(*) per dataset (violations 11,519,465; complaints/problems 16,573,662; litigations 242,981; registrations 187,127). Bytes per row measured on 200-row JSONL samples of each dataset (1,210 / 1,154 / 525 / 402 B), times row count, divided by 3.24 bytes per token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "NYC Open Data Socrata API",
+      "url": "https://dev.socrata.com/foundry/data.cityofnewyork.us/wvxf-dwi5",
+      "license": "CC0/terms of use",
+      "used": "yes",
+      "notes": "Official SODA endpoint; fetcher pages with $order=:id."
+    },
+    {
+      "name": "NYCPlanning/data-engineering and open-source HPD scrapers on GitHub",
+      "url": "https://github.com/NYCPlanning",
+      "license": "MIT (various)",
+      "used": "consulted",
+      "notes": "Confirms dataset ids and the BBL join logic."
+    }
+  ],
+  "prior_art_searched": "GitHub, Socrata developer docs, NYC Open Data catalogue",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run pages all four datasets (about 28.5 M rows, ~33 GB of JSONL), resumable by page file. The wvxf violations dataset needs long timeouts on count queries; paging by :id is fine."
+  },
+  "edges": [
+    {
+      "to": "nyc-pluto-mappluto",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Violations and complaints per tax lot; PLUTO supplies lot use, units, year built."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Assessed value and sales for the same lots; link condition to value."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "Deeds, mortgages and liens on the same lots; registrations name owners for party matching."
+    },
+    {
+      "to": "nyc-dob-permits",
+      "type": "complements",
+      "via": "BBL / BIN",
+      "note": "Construction activity vs maintenance enforcement on the same building."
+    },
+    {
+      "to": "nyc-dob-violations-complaints",
+      "type": "complements",
+      "via": "BBL / BIN",
+      "note": "Buildings department enforcement alongside HPD housing-code enforcement."
+    },
+    {
+      "to": "census-american-housing-survey",
+      "type": "complements",
+      "via": "NYC metro area",
+      "note": "Survey view of housing quality for the same market."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "BBL / address",
+      "note": "Subsidised-housing and fair-market-rent context for rent-regulated stock."
+    },
+    {
+      "to": "ny-local-assessment-rolls",
+      "type": "complements",
+      "via": "BBL / SBL",
+      "note": "State-level assessment rolls covering NYC and upstate."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Consumer mortgage complaints versus building-level distress by ZIP."
+    },
+    {
+      "to": "nyc-dof-exemptions-tax-liens-housing-production",
+      "type": "joins_on",
+      "via": "BBL",
+      "note": "HPD affordable housing production and tax exemptions on the same buildings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NYC HPD Alternative Enforcement Program, Underlying Conditions and Charges",
+      "url": "https://data.cityofnewyork.us/browse?q=HPD%20charges",
+      "why": "Emergency repair charges and AEP buildings; direct landlord-distress signal."
+    },
+    {
+      "name": "NYC Housing Maintenance Code complaints 311 service requests",
+      "url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+      "why": "Very large 311 table; heat and hot water complaint volumes."
+    },
+    {
+      "name": "NYC Rent Stabilization registrations (DHCR via Rent Guidelines Board)",
+      "url": "https://rentguidelinesboard.cityofnewyork.us/resources/",
+      "why": "Stabilized unit counts per building; drives multifamily valuation."
+    }
+  ]
+}

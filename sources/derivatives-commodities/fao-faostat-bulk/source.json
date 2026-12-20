@@ -1,0 +1,161 @@
+{
+  "id": "fao-faostat-bulk",
+  "name": "FAOSTAT bulk downloads (global agriculture, food, trade, prices and emissions)",
+  "vertical": "derivatives-commodities",
+  "publisher": "Food and Agriculture Organization of the United Nations (FAO)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.fao.org/faostat/en/#data",
+  "description": "The full FAOSTAT database as 69 normalised CSV domains for 245 countries and territories since 1961: crop and livestock production, the detailed bilateral trade matrix (52M rows), producer and consumer prices, food balance sheets and supply-utilization accounts, fertilizer, pesticide and land use, agri-emissions, forestry, investment and macro indicators. The reference global data on agricultural commodity output, trade and prices.",
+  "data_types": [
+    "agricultural statistics",
+    "trade flows",
+    "prices",
+    "time series"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "json"
+  ],
+  "identifiers": [
+    "FAO area code / M49",
+    "FAO item code / CPC",
+    "HS (trade matrix, partial)",
+    "element code"
+  ],
+  "update_frequency": "domain by domain, annual to monthly",
+  "coverage": {
+    "start": "1961",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://bulks-faostat.fao.org/production/datasets_E.json (catalogue)",
+      "https://bulks-faostat.fao.org/production/{Name}_E_All_Data_(Normalized).zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "A JSON catalogue and 69 static zips, no key, no limits; the 410 MB trade-matrix zip is the largest."
+  },
+  "license": {
+    "name": "CC BY 4.0 with FAO additional terms of use",
+    "url": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/",
+    "redistribution": "conditional",
+    "notes": "FAO statistical databases are CC BY 4.0 (attribution in FAO's citation format) plus additional terms: no commercial promotion or implied endorsement, and third-party data in some domains may not be redistributable; check dataset metadata."
+  },
+  "size": {
+    "records_estimate": 173533407,
+    "bytes_estimate": 26000000000,
+    "tokens_estimate": 10000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Catalogue FileRows sum to 173,533,407 rows over 69 domains (1.51 GB zipped). Sample rows average 150 bytes (1.82 MB / 12,006 rows over six domains); QCL measured at 545 MB / 4.2M rows (130 B/row) and TM at 8.49 GB / 52.4M rows (162 B/row) from zip directories, so 26 GB CSV; divided by 2.6 bytes/token measured by ./ofd test = 10.0B tokens. Domains overlap partly (FBS vs FBSH historic, archive domains).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FAOSTAT R package (CRAN)",
+      "url": "https://cran.r-project.org/package=FAOSTAT",
+      "license": "GPL-2.0",
+      "used": "no",
+      "notes": "R package using the same bulk catalogue; GPL, no code copied."
+    },
+    {
+      "name": "FAOSTAT bulk download catalogue datasets_E.json",
+      "url": "https://bulks-faostat.fao.org/production/datasets_E.json",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Official machine-readable catalogue with file locations and row counts; used directly."
+    }
+  ],
+  "prior_art_searched": "GitHub (FAOSTAT R package, faostat PyPI, pyfaostat), FAOSTAT bulk page.",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit=N means the first N rows of six commodity-relevant domains (QCL, PP, TM, FBS, CP, RFB), streamed from the remote zips; the catalogue datasets_E.json is saved too. Full run: 69 zips, 1.51 GB, resumable by existing file; names are saved as {code}_{original name}. Files are zipped CSVs (UTF-8) with code-list CSVs inside."
+  },
+  "edges": [
+    {
+      "to": "usda-fas-psd",
+      "type": "complements",
+      "via": "commodity, country",
+      "note": "USDA's independent balances for the same commodities."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "via": "commodity",
+      "note": "US sub-national detail; FAOSTAT US figures come from NASS."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS commodity code, reporter/partner",
+      "note": "Customs-based trade flows versus FAO's agricultural trade matrix."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Global price benchmarks versus FAO producer prices."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "note": "US-centric monthly outlook for the same markets."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "note": "Macro and price context by country."
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "via": "country",
+      "note": "Agricultural emissions estimates from two angles."
+    },
+    {
+      "to": "fao-food-price-index",
+      "type": "complements",
+      "via": "commodity",
+      "note": "FAO price index next to production and trade statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FAO Food Price Index and AMIS Market Monitor",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "why": "Monthly index data and the AMIS/FAO monthly market commentary (text)."
+    },
+    {
+      "name": "FAO GIEWS Country Briefs and Crop Prospects and Food Situation",
+      "url": "https://www.fao.org/giews/en/",
+      "why": "Regular text reports on crop conditions and food security by country; unique narrative corpus."
+    },
+    {
+      "name": "FAO FishStat",
+      "url": "https://www.fao.org/fishery/en/statistics",
+      "why": "Global fisheries production and trade database (bulk zip)."
+    },
+    {
+      "name": "FAO FPMA Food Price Monitoring tool",
+      "url": "https://fpma.fao.org/",
+      "why": "Domestic retail and wholesale food prices by country and market, monthly."
+    },
+    {
+      "name": "AMIS Market Database",
+      "url": "https://www.amis-outlook.org/amis-monitoring/",
+      "why": "G20 grain market information system: supply/demand balances and stocks."
+    }
+  ]
+}

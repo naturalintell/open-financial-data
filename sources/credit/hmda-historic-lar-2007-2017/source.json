@@ -1,0 +1,144 @@
+{
+  "id": "hmda-historic-lar-2007-2017",
+  "vertical": "credit",
+  "jurisdiction": "US",
+  "name": "HMDA Loan/Application Register 2007-2017 (CFPB historic archive)",
+  "publisher": "Consumer Financial Protection Bureau / FFIEC",
+  "homepage": "https://www.consumerfinance.gov/data-research/hmda/historic-data/",
+  "description": "Pre-2018 HMDA nationwide all-records files: one row per mortgage application or origination with about 78 fields (agency, respondent id, loan type and purpose, amount in $000s, action taken, tract, applicant race, sex and income, denial reasons, rate spread, lien status, HOEPA). Spans the housing boom, crash and recovery, and is the standard source for studies of subprime lending and the financial crisis.",
+  "data_types": [
+    "loan-level",
+    "structured",
+    "fair lending"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "respondent ID + agency code",
+    "census tract",
+    "county FIPS",
+    "MSA/MD",
+    "state FIPS"
+  ],
+  "update_frequency": "static archive (final 2017 release)",
+  "coverage": {
+    "start": "2007",
+    "end": "2017"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; 11 files of 0.18-0.45 GB (codes) or 1.0-1.7 GB (labels).",
+    "endpoints": [
+      "https://files.consumerfinance.gov/hmda-historic-loan-data/hmda_{yyyy}_nationwide_all-records_codes.zip",
+      "https://files.consumerfinance.gov/hmda-historic-loan-data/hmda_{yyyy}_nationwide_all-records_labels.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eleven direct zip downloads on a stable CDN path, no key. The 'labels' variant repeats a text label beside every code and is 4.6x larger (149 GB uncompressed vs 32 GB): the fetcher takes the codes variant."
+  },
+  "license": {
+    "name": "US Government work (public domain) / public HMDA data",
+    "url": "https://www.consumerfinance.gov/data-research/hmda/",
+    "redistribution": "yes",
+    "notes": "Public HMDA data."
+  },
+  "size": {
+    "records_estimate": 175000000,
+    "bytes_estimate": 32260000000,
+    "tokens_estimate": 15200000000,
+    "kind": "tabular",
+    "method": "Uncompressed CSV member sizes read from each zip's central directory via Range requests: codes variant total 32.26 GB for 2007-2017. Sample of 200 rows measured 2.12 bytes/token, so 32.26 GB / 2.12 = 15.2B tokens. Row count (about 175M) is approximate, from 32.26 GB / about 185 bytes per row.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cfpb/HMDA_Data_Science_Kit",
+      "url": "https://github.com/cfpb/HMDA_Data_Science_Kit",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Documents the historic file layout and download locations."
+    }
+  ],
+  "prior_art_searched": "CFPB HMDA historic data page, GitHub cfpb org.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = CSV rows read from the 2017 codes zip through Range requests. Full run: 11 zips, 4.1 GB compressed total (codes), resumable. Labels variant: swap '_codes' for '_labels' (about 13.3 GB compressed)."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "supersedes",
+      "note": "2018+ format replaced this series; same lenders and tracts continue."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "respondent_id + agency_code",
+      "note": "Respondent ids map to FDIC cert / RSSD / NCUA charter for depository lenders."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID"
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "respondent_id",
+      "note": "Lending by banks that failed in 2008-2012."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "census tract / MSA",
+      "note": "Crisis-era house price series."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "purchaser_type"
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "FIPS"
+    },
+    {
+      "to": "ffiec-census-flat-file",
+      "type": "joins_on",
+      "via": "census tract",
+      "note": "Tract demographics"
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "via": "census tract",
+      "note": "GSE acquisitions 2008-2017"
+    },
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "complements",
+      "via": "county",
+      "note": "FHA endorsements"
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMDA data 1990-2006 (FFIEC archive)",
+      "url": "https://www.ffiec.gov/hmda/",
+      "why": "Older HMDA files before 2007 exist on FFIEC/NARA media; check availability."
+    }
+  ]
+}

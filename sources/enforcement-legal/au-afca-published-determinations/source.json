@@ -1,0 +1,140 @@
+{
+  "id": "au-afca-published-determinations",
+  "name": "AFCA (Australia) published determinations database (including legacy FOS, CIO and SCT decisions)",
+  "vertical": "enforcement-legal",
+  "publisher": "Australian Financial Complaints Authority",
+  "jurisdiction": "AU",
+  "homepage": "https://www.afca.org.au/what-to-expect/search-published-decisions",
+  "description": "Searchable database of the de-identified determinations of AFCA (since November 2018) and its predecessor schemes (Financial Ombudsman Service, Credit and Investments Ombudsman, Superannuation Complaints Tribunal): tens of thousands of PDFs with case number, financial firm, product line, issue and resolution date. Covers banking, credit, insurance, superannuation and investments, and names the financial firm in each decision.",
+  "data_types": [
+    "decisions",
+    "legal text"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "case number (e.g. 12-25-328044)",
+    "financial firm name",
+    "product line",
+    "issue type"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "portal",
+    "auth": "none",
+    "rate_limit": "Cloudflare challenge on all afca.org.au hosts",
+    "endpoints": [
+      "https://my.afca.org.au/searchpublisheddecisions/",
+      "https://www.afca.org.au/what-to-expect/search-published-decisions"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Both the new portal (Salesforce, decisions from 14 June 2024) and the legacy search (service02.afca.org.au/fossic_search) redirect to a Cloudflare 'Just a moment' challenge for scripted clients (HTTP 403); the portal is JavaScript-rendered. A headless browser would have to defeat bot protection, which is not permitted here."
+  },
+  "license": {
+    "name": "AFCA published-determination reproduction terms",
+    "url": "https://my.afca.org.au/searchpublisheddecisions/",
+    "redistribution": "conditional",
+    "notes": "AFCA permits de-identified published determinations to be viewed, copied, printed and reproduced for personal or other non-commercial purposes, subject to conditions listed on the portal page (not read in full here); commercial reuse is not covered."
+  },
+  "size": {
+    "records_estimate": 30000,
+    "bytes_estimate": 3000000000,
+    "tokens_estimate": 150000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not fetched. The Fincomplaintiq site says the library holds 'tens of thousands' of determinations and a freelance brief says 'many, many 000's'; assume 30,000 determinations x about 5K tokens (determinations are 5-15 pages) = about 150M tokens. Pure assumption, low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "1. Browse https://my.afca.org.au/searchpublisheddecisions/ in a normal browser to confirm access and read the reproduction terms.",
+      "2. For a bulk copy ask AFCA through the contact page https://www.afca.org.au/about-afca/contact-us for permission or a data extract; there is no sanctioned bulk download.",
+      "3. Third-party coding of AFCA decisions exists (afcaopendata.org) but is itself derived and unlicensed for redistribution."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "AFCA Open Data (afcaopendata.org)",
+      "url": "https://www.afcaopendata.org/",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Third-party coded dataset of AFCA determinations, shows structure (firm, product line, issue, outcome, amount awarded)."
+    },
+    {
+      "name": "Notte 'search_published_decisions' browser function",
+      "url": "https://anything.notte.cc/marketplace/afca-org-au",
+      "license": "commercial",
+      "used": "no",
+      "notes": "Paid browser-automation wrapper; relies on defeating the site's protections."
+    }
+  ],
+  "prior_art_searched": "Web search for AFCA scrapers; only commercial browser automation and a derived analysis site.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If AFCA grants access: enumerate by date range or case-number keyword search, then download each determination PDF; the portal returns case number, firm, resolution date and determination URL per result.",
+    "declared": "blocked",
+    "blocked_reason": "AFCA's portals sit behind a Cloudflare challenge that returns HTTP 403 to non-browser clients, and the search is JavaScript-rendered; bypassing the challenge is not allowed and no bulk file or API is offered."
+  },
+  "edges": [
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "via": "product / complaint type",
+      "note": "UK ombudsman decisions."
+    },
+    {
+      "to": "au-afca-datacube",
+      "type": "complements",
+      "via": "financial firm name",
+      "note": "Complaint volumes per firm versus the minority that end in determinations."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "joins_on",
+      "via": "financial firm name (AFS licence / ABN via lookup)",
+      "note": "Firms in determinations hold AFS or credit licences on ASIC registers."
+    },
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "joins_on",
+      "via": "firm name / ABN",
+      "note": "Map firm names to ABN entities."
+    },
+    {
+      "to": "apra-adi-statistics",
+      "type": "reports_on",
+      "via": "authorised deposit-taking institution name",
+      "note": "Bank and insurer determinations relate to APRA-regulated institutions."
+    },
+    {
+      "to": "apra-superannuation-statistics",
+      "type": "reports_on",
+      "via": "superannuation fund name",
+      "note": "Super fund determinations (death and TPD claims)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "AFCA annual review and complaint statistics",
+      "url": "https://www.afca.org.au/news/statistics",
+      "why": "Annual complaint statistics by product and firm type."
+    },
+    {
+      "name": "ASIC Report 'Internal dispute resolution data'",
+      "url": "https://asic.gov.au/regulatory-resources/find-a-document/reports/",
+      "why": "IDR data by firm reported to ASIC (open data on data.gov.au)."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "hf-mitchel-us-tax-court-opinions",
+  "name": "US Tax Court opinions 1986-2026: 14,914 full texts (Hugging Face andrew-mitchel/tax-court-opinions)",
+  "vertical": "enforcement-legal",
+  "publisher": "andrew-mitchel on Hugging Face (text from the United States Tax Court's own PDFs, converted with pdfminer)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions",
+  "description": "The text of 14,914 opinions of the US Tax Court (regular T.C. opinions, memorandum opinions and summary opinions), primarily 1995 to November 2026 with some back to 1986, one row per opinion with a filename that encodes date, type, case name, page count, docket number and judge. A single 175 MB parquet file, an openly licensed route to the opinions that the court itself serves only through a per-document API.",
+  "data_types": [
+    "tax court opinions",
+    "tax litigation"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "docket number",
+    "judge",
+    "date",
+    "case name"
+  ],
+  "update_frequency": "periodic (last update December 2026)",
+  "coverage": {
+    "start": "1986",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face resolve URL, Range requests supported, no key.",
+    "endpoints": [
+      "https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions/resolve/main/cases.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One parquet file. The fetcher includes a small pure-Python parquet reader (snappy, dictionary pages) because the repo has no parquet library; the full decode takes several CPU-minutes. With pyarrow or pandas it is a one-liner. The official route (us-tax-court-opinions) needs about 36,000 requests."
+  },
+  "license": {
+    "name": "MIT (dataset card); opinions are US government works",
+    "url": "https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions",
+    "redistribution": "yes",
+    "notes": "Card declares MIT for the compilation; the opinions themselves are court records with no copyright. Text quality: pdfminer output, older scans carry OCR errors. Opinions name individual taxpayers (public court record, published by the court itself); no sealed or confidential filings are included."
+  },
+  "size": {
+    "records_estimate": 14914,
+    "bytes_estimate": 367889084,
+    "tokens_estimate": 89700000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "us-tax-court-opinions",
+      "courtlistener"
+    ],
+    "method": "Ran the full fetch (14,914 rows, 367.8 MB of text, 88 s). tokens.estimate_text on a 2% random sample (335 opinions) gives 4.10 bytes per token: 367.8M / 4.10 = 89.7M tokens (mean 6.0k per opinion). unique_fraction 0: these are the same opinions as us-tax-court-opinions (court PDFs) and are also held in CourtListener's Tax Court collection, so counting them again would double-count; this source is the one that can actually be collected at difficulty 1 (the court route is rated 3), so re-rate or zero the others instead if it is to carry the tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "andrew-mitchel/tax-court-opinions (Hugging Face)",
+      "url": "https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "The dataset itself; built from the court's PDFs at dawson.ustaxcourt.gov with pdfminer."
+    },
+    {
+      "name": "apache/arrow (pyarrow) / parquet-format specification",
+      "url": "https://github.com/apache/parquet-format",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "fetch.py re-implements the small part of the parquet format needed (Thrift compact footer, data and dictionary pages, snappy) in stdlib; spec followed, no code copied."
+    },
+    {
+      "name": "courtlistener / US Tax Court Dawson API (this directory: us-tax-court-opinions)",
+      "url": "https://dawson.ustaxcourt.gov/",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Original per-document route, difficulty 3."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (tax court), the Tax Court site, GitHub.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample mode (limit=20): 20 rows (Range-reads the first dictionary page of the text column, about 7 to 15 MB; takes 1 to 1.5 minutes because the pages are decompressed in pure Python). Full run reads the whole 175 MB file over Range requests and decodes it in pure Python (about 5 to 10 CPU-minutes) into tax_court_opinions.jsonl (14,914 lines of filename + text). Alternatively download cases.parquet and read it with pyarrow."
+  },
+  "edges": [
+    {
+      "to": "us-tax-court-opinions",
+      "type": "derived_from",
+      "via": "docket number",
+      "note": "Same opinions as the court's own site, reached through a bulk copy; overlap with the official-site node."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "docket number, case name",
+      "note": "CourtListener also holds Tax Court opinions."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "via": "IRC sections discussed",
+      "note": "Litigated disputes versus IRS private rulings on the same code sections."
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "IRC sections, IRS procedures",
+      "note": "IRS procedures that the court reviews."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "IRC section citations",
+      "note": "Opinions apply Title 26."
+    },
+    {
+      "to": "us-state-tax-appeals-decisions",
+      "type": "complements",
+      "via": "topic: tax appeals",
+      "note": "State-level tax tribunals."
+    },
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "via": "topic: apex tax court decisions",
+      "note": "German counterpart."
+    },
+    {
+      "to": "uk-upper-tribunal-tax-chancery-decisions",
+      "type": "complements",
+      "via": "topic: tax tribunal decisions",
+      "note": "UK counterpart."
+    },
+    {
+      "to": "irs-taxpayer-advocate-reports",
+      "type": "complements",
+      "via": "topic: taxpayer disputes",
+      "note": "Advocate reports on disputes that reach the court."
+    }
+  ],
+  "leads": [
+    {
+      "name": "US Board of Tax Appeals / Tax Court reports 1924-1985",
+      "url": "https://www.ustaxcourt.gov/",
+      "why": "Earlier reported decisions exist in print and Google Books/Harvard CAP; not in this dataset."
+    }
+  ]
+}

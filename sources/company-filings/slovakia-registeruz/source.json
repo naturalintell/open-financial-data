@@ -1,0 +1,157 @@
+{
+  "id": "slovakia-registeruz",
+  "name": "Slovakia Register of Financial Statements (Register uctovnych zavierok, registeruz.sk)",
+  "vertical": "company-filings",
+  "publisher": "Ministry of Finance of the Slovak Republic (Financial Directorate / DataCentrum)",
+  "jurisdiction": "SK",
+  "homepage": "https://www.registeruz.sk/cruz-public/home/api",
+  "description": "Public API to every financial statement, annual report and audit report deposited by Slovak companies, public bodies and non-profits since about 2009: accounting-unit master data (ICO, tax id, NACE, city), statement headers, the balance sheet and profit-and-loss tables as structured cells with their templates, and PDF attachments. About 7 million statement filings; deposit is mandatory and the statements of companies are public, which makes this a full-population source for a whole country.",
+  "data_types": [
+    "financial statements",
+    "annual reports",
+    "audit reports",
+    "accounting-unit register"
+  ],
+  "formats": [
+    "json",
+    "pdf (attachments)"
+  ],
+  "identifiers": [
+    "ICO (company id)",
+    "DIC (tax id)",
+    "NACE code",
+    "statement id",
+    "template id",
+    "LEI (leiKod, where filed)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None stated; list calls return up to 10,000 ids per request, detail calls one record each. The shared client throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://www.registeruz.sk/cruz-public/api/uctovne-zavierky?zmenene-od={date}&max-zaznamov={n}&pokracovat-za-id={id}",
+      "https://www.registeruz.sk/cruz-public/api/uctovna-zavierka?id={id}",
+      "https://www.registeruz.sk/cruz-public/api/uctovny-vykaz?id={id}",
+      "https://www.registeruz.sk/cruz-public/api/uctovna-jednotka?id={id}",
+      "https://www.registeruz.sk/cruz-public/api/vyrocne-spravy",
+      "https://www.registeruz.sk/cruz-public/api/sablona?id={id}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless and well documented, but there is no bulk file: about 7M statements need roughly 3-4 detail requests each (25M+ requests, about two months at 5 per second), plus separate attachment downloads for PDFs. Some statements are marked non-public and return empty content."
+  },
+  "license": {
+    "name": "Creative Commons CC0 1.0 (stated on the RUZ Open API page)",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "yes",
+    "notes": "The API documentation (Licencia section) states that all data in the RUZ Open API is published under CC0. Statements flagged non-public are not served; entity records contain tax ids and some personal names of sole traders."
+  },
+  "size": {
+    "records_estimate": 7000000,
+    "bytes_estimate": 21000000000,
+    "tokens_estimate": 7000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Id ranges are dense up to about 7.3M statement ids (checked at cursors 0, 2M, 4M, 6M, 7M). The 30-statement recent-change sample measured 2.8 KB of JSON per statement incl. statements and entity at 2.79 bytes per token; assumed 3 KB x 7M = 21 GB. PDF attachments excluded.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "RegisterUZ API documentation (official)",
+      "url": "https://www.registeruz.sk/cruz-public/home/api",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "List/detail endpoint design, zmenene-od and pokracovat-za-id parameters."
+    },
+    {
+      "name": "Slovak open-data community scrapers (ico.rpo, finstat clones)",
+      "url": "https://github.com/search?q=registeruz",
+      "license": "varies",
+      "used": "no",
+      "notes": "GitHub search for registeruz returned no maintained, licensed client; the official API is simple enough."
+    }
+  ],
+  "prior_art_searched": "GitHub repository search (registeruz api, slovak register financial statements), data.gov.sk and the official API page.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit counts statements changed in the last 10 days (about 1.7 s each because of 3-4 requests). Full run pages ids 1,000 at a time from 2000-01-01 with a persisted cursor (cursor.txt) and writes zavierky/<id/100000>.jsonl; budget weeks to months. Use the 'zmenene-od' parameter for incremental updates."
+  },
+  "edges": [
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Slovak suppliers in public tenders carry ICO."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "ICO (RA000526)",
+      "note": "GLEIF holds Slovak register numbers."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "ICO",
+      "note": "Global register aggregation."
+    },
+    {
+      "to": "denmark-cvr",
+      "type": "complements",
+      "via": "register structure",
+      "note": "Another full-population annual-accounts register."
+    },
+    {
+      "to": "norway-regnskapsregisteret",
+      "type": "complements",
+      "via": "register structure",
+      "note": "Same kind of statutory accounts register."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU Accounting Directive 2013/34/EU underlies deposit duty."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Listed Slovak issuers' ESEF reports."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Slovak Register of Legal Entities (RPO)",
+      "url": "https://rpo.statistics.sk/rpo/",
+      "why": "Entity register (owners, addresses) keyed on the same ICO."
+    },
+    {
+      "name": "Slovak Commercial Register open data (ORSR)",
+      "url": "https://www.orsr.sk/",
+      "why": "Commercial register extracts with shareholders and statutory bodies."
+    },
+    {
+      "name": "Slovak ORSR / Obchodny vestnik (Commercial Bulletin)",
+      "url": "https://www.zbierky.sk/",
+      "why": "Official gazette of company notices and insolvencies."
+    },
+    {
+      "name": "RUZ annual reports (vyrocne-spravy) via the same API",
+      "url": "https://www.registeruz.sk/cruz-public/home/api",
+      "why": "The /vyrocne-spravy list and detail endpoints (CC0) carry annual reports with PDF attachments: far more text than the structured statements fetched here."
+    }
+  ]
+}

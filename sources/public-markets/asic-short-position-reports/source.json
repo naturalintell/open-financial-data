@@ -1,0 +1,155 @@
+{
+  "id": "asic-short-position-reports",
+  "name": "ASIC Daily Aggregated Short Position Reports (Australia)",
+  "vertical": "public-markets",
+  "publisher": "Australian Securities and Investments Commission (ASIC)",
+  "jurisdiction": "AU",
+  "homepage": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/",
+  "description": "Daily table of reported short positions in every ASX-listed product: aggregate short position, total product in issue and percent of shares sold short, one file per reporting day since June 2010. Gross short positions are reported by market participants to ASIC and published four business days later, making this the best non-US daily short interest series available as open data.",
+  "data_types": [
+    "short positions",
+    "percent shorted"
+  ],
+  "formats": [
+    "csv (UTF-8 recent, UTF-16 tab-separated older)"
+  ],
+  "identifiers": [
+    "ASX product code",
+    "product name"
+  ],
+  "update_frequency": "daily (T+4 business days)",
+  "coverage": {
+    "start": "2010-06-16",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static CSV files plus a JSON index; no documented limit.",
+    "endpoints": [
+      "https://download.asic.gov.au/short-selling/short-selling-data.json",
+      "https://download.asic.gov.au/short-selling/RR{YYYYMMDD}-{version}-SSDailyAggShortPos.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "A JSON index lists every available file; 4,171 small CSVs at predictable URLs, no key. Older files are UTF-16."
+  },
+  "license": {
+    "name": "CC BY 4.0 (ASIC copyright page lists short selling position reporting data)",
+    "url": "https://www.asic.gov.au/about-asic/dealing-with-asic/copyright-and-linking-to-our-websites",
+    "redistribution": "yes",
+    "notes": "ASIC's copyright and linking page lists 'Short selling position reporting data' among ten classes of content that may be reproduced verbatim under Creative Commons Attribution 4.0 International without further permission, for sale or free. Acknowledge ownership, e.g. '© Australian Securities & Investments Commission: Reproduced with permission.' (the earlier note that the copyright page 404ed referred to a wrong URL)."
+  },
+  "size": {
+    "records_estimate": 4600000,
+    "bytes_estimate": 230000000,
+    "tokens_estimate": 62000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Index lists 4,171 daily files. ./ofd test measured 4 recent files: 188 KB, 59,153 tokens at 3.17 bytes per token = 14.8k tokens per file. 4,171 x 14.8k = 62M tokens; older UTF-16 files are twice the bytes for similar text, so bytes_estimate (about 55 KB average) is 230 MB.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ASIC short position reports page (official)",
+      "url": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/",
+      "license": "unconfirmed",
+      "used": "yes",
+      "notes": "The page's own JavaScript reads short-selling-data.json and builds file URLs; reproduced exactly."
+    },
+    {
+      "name": "GitHub search: ASIC short selling downloaders",
+      "url": "https://github.com/search?q=SSDailyAggShortPos&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "A few small scripts download the same RR*-SSDailyAggShortPos.csv files; none maintained as a library."
+    }
+  ],
+  "prior_art_searched": "ASIC page source, GitHub code search for SSDailyAggShortPos.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts daily files (newest first). Full run is about 4,171 requests, 230 MB; resumable. Older files are UTF-16 with tab separators (decode with utf-16); recent ones are UTF-8 comma separated. Saved as published."
+  },
+  "edges": [
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "US counterpart: semi-monthly short interest."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "joins_on",
+      "via": "ASX product code",
+      "note": "Company announcements for the same ASX codes."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "company name",
+      "note": "ASIC company registers for issuers behind each product."
+    },
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "note": "US daily short sale volume."
+    },
+    {
+      "to": "asx-listed-companies",
+      "type": "joins_on",
+      "via": "ASX product code",
+      "note": "ASX official list gives sector and listing date for each code."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "issuer / ISIN",
+      "note": "EU national net short position registers are the European counterpart"
+    },
+    {
+      "to": "uk-fca-net-short-positions",
+      "type": "complements",
+      "note": "Audit: same subject from another angle or jurisdiction as uk-fca-net-short-positions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ASX listed companies CSV",
+      "url": "https://www.asx.com.au/asx/research/ASXListedCompanies.csv",
+      "why": "Official list of every ASX code with GICS industry; live and keyless (106 KB)."
+    },
+    {
+      "name": "ASX daily market statistics and historical prices",
+      "url": "https://www.asx.com.au/markets/market-resources/asx-historical-data",
+      "why": "ASX publishes some historical data for sale; delayed prices are free per-symbol."
+    },
+    {
+      "name": "ASIC short selling shorts year-to-date files",
+      "url": "https://www.asic.gov.au/regulatory-resources/markets/short-selling/",
+      "why": "YTD aggregates and legacy reports on the same host."
+    },
+    {
+      "name": "Cboe Australia and ASX Chi-X trading statistics",
+      "url": "https://www.cboe.com/au/equities/market_statistics/",
+      "why": "Australian competitor venue market data."
+    },
+    {
+      "name": "JPX short selling positions report (Japan)",
+      "url": "https://www.jpx.co.jp/english/markets/statistics-equities/short-selling/",
+      "why": "Japanese aggregate short selling by sector and balance of large short positions."
+    },
+    {
+      "name": "ESMA / national net short position registers (EU)",
+      "url": "https://www.esma.europa.eu/",
+      "why": "EU significant net short positions per issuer; non-US short coverage."
+    }
+  ]
+}

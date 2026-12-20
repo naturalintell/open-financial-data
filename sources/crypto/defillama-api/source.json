@@ -1,0 +1,205 @@
+{
+  "id": "defillama-api",
+  "name": "DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)",
+  "publisher": "DefiLlama",
+  "jurisdiction": "Global",
+  "homepage": "https://api-docs.defillama.com/",
+  "description": "The open aggregator of DeFi analytics: total value locked history for about 9,200 protocols and every chain, every stablecoin's circulating supply by chain, about 15,000 yield pools with APY/TVL history, DEX volume, protocol fees and revenue, derivatives and options volume, and a database of exploits with amounts and techniques. The standard source for what is deployed on-chain and how much value it holds.",
+  "data_types": [
+    "protocol TVL time series",
+    "stablecoin supply",
+    "yield pools",
+    "trading volume",
+    "fees and revenue",
+    "hack database",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "DefiLlama protocol slug/id",
+    "CoinGecko id (gecko_id)",
+    "CoinMarketCap id (cmcId)",
+    "token contract address",
+    "chain name"
+  ],
+  "update_frequency": "hourly",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Free API, no key; DefiLlama documents a fair-use limit and returns 402 for pro-only endpoints (raises, emissions, oracles, forks, categories); the helper throttles to 5 requests/s",
+    "endpoints": [
+      "https://api.llama.fi/protocols",
+      "https://api.llama.fi/protocol/{slug}",
+      "https://api.llama.fi/v2/chains",
+      "https://api.llama.fi/v2/historicalChainTvl",
+      "https://stablecoins.llama.fi/stablecoins",
+      "https://stablecoins.llama.fi/stablecoin/{id}",
+      "https://yields.llama.fi/pools",
+      "https://yields.llama.fi/chart/{pool}",
+      "https://api.llama.fi/overview/{dexs,fees,options,open-interest}",
+      "https://api.llama.fi/summary/{dexs,fees}/{slug}",
+      "https://api.llama.fi/hacks"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API with plain GETs; about 30,000 requests and about 8-9 GB for the full per-protocol, per-pool and per-stablecoin crawl, so rate and volume rather than access make it a 2. Some endpoints (raises, emissions, categories) are pro-only and not covered."
+  },
+  "license": {
+    "name": "No explicit data licence found (free public API)",
+    "url": "https://api-docs.defillama.com/",
+    "redistribution": "unknown",
+    "notes": "DefiLlama describes the free API as open and asks for attribution informally; the docs site is JavaScript-rendered and states no data licence in reachable text. The api-docs repository is MIT; that covers the docs, not the data. Treat redistribution as unknown until confirmed with DefiLlama."
+  },
+  "size": {
+    "records_estimate": 410000,
+    "bytes_estimate": 8600000000,
+    "tokens_estimate": 3000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "List endpoints measured: protocols 9.9 MB (9,237), pools 10.3 MB (15,056), overviews about 30 MB, hacks 0.8 MB, stablecoins 0.6 MB. Per-item samples: protocol detail 0.35-1.2 MB at mid-ranking (random 10 averaged 0.46 MB; 9,237 x 0.6 MB = 5.5 GB), pool chart 0.1-0.26 MB (15,056 x 0.12 MB = 1.8 GB), stablecoin detail about 0.17 MB x 477 = 0.1 GB, dex and fee summaries about 40 KB x 4,000 = 0.16 GB. Total about 8.6 GB; harness measured 2.83 bytes/token on the sample, 8.6e9 / 2.83 = 3.0e9 tokens.",
+    "confidence": "low",
+    "notes": "The largest protocol histories (Aave v3 is 32 MB alone) skew the mean; per-protocol detail is highly redundant (tokensInUsd repeats tokens)."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DefiLlama/api-docs (OpenAPI specs)",
+      "url": "https://github.com/DefiLlama/api-docs",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "defillama-openapi-free.json lists the free endpoints; the fetcher follows it."
+    },
+    {
+      "name": "DefiLlama/defillama-server and DefiLlama/yield-server",
+      "url": "https://github.com/DefiLlama/yield-server",
+      "license": "AGPL-3.0 (yield-server) / see repo",
+      "used": "no",
+      "notes": "Server-side adapters that compute the data; not needed since the API exposes the results."
+    },
+    {
+      "name": "defillama2 (PyPI)",
+      "url": "https://github.com/itzmestar/defillama2",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community Python client; confirmed endpoint paths."
+    },
+    {
+      "name": "DefiLlama/defillama-sdk",
+      "url": "https://github.com/DefiLlama/defillama-sdk",
+      "license": "MIT",
+      "used": "no",
+      "notes": "On-chain query SDK for adapters."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of protocols, stablecoins, pools, and dex/fee summaries to pull (list endpoints saved whole except the sample copy keeps 200 rows). Full run: about 9,200 protocol files, 477 stablecoin files, 15,000 pool charts, about 4,000 summaries; resumable (existing files skipped); 8-9 GB. Overview endpoints are requested with excludeTotalDataChart=true; per-protocol summaries carry the charts."
+  },
+  "edges": [
+    {
+      "to": "ethereum-blockchain",
+      "type": "reports_on",
+      "via": "contract address",
+      "note": "TVL, volume and fees are computed from the on-chain contracts and events in this dataset."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "joins_on",
+      "via": "CoinGecko coin id (gecko_id)",
+      "note": "Protocols and stablecoins reference CoinGecko ids."
+    },
+    {
+      "to": "binance-public-data",
+      "type": "complements",
+      "note": "CEX volume vs DEX volume for the same assets."
+    },
+    {
+      "to": "ethbeat-l2beat",
+      "type": "complements",
+      "note": "Rollup total value secured and risk reviews from another aggregator."
+    },
+    {
+      "to": "snapshot-governance",
+      "type": "complements",
+      "note": "Protocol DAOs govern the protocols tracked here."
+    },
+    {
+      "to": "crypto-dao-governance-forums",
+      "type": "complements",
+      "note": "Governance discussion for the same protocols."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "note": "Stablecoin yields and DeFi lending rates vs traditional consumer credit conditions."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "note": "Hack and exploit incidents overlap with sanctioned actors and addresses."
+    },
+    {
+      "to": "circle-usdc-eurc-reserve-attestations",
+      "type": "reports_on",
+      "via": "stablecoin",
+      "note": "Circulating USDC and EURC supply against attested reserves."
+    },
+    {
+      "to": "aws-public-blockchain-multichain",
+      "type": "complements",
+      "via": "chain",
+      "note": "TVL per chain beside raw chain data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DefiLlama Pro API: raises (funding rounds), emissions, categories, oracles, forks, ETF flows",
+      "url": "https://defillama.com/pro-api",
+      "why": "Venture funding rounds in crypto and token unlock schedules; needs a paid key."
+    },
+    {
+      "name": "DefiLlama coins price API (coins.llama.fi)",
+      "url": "https://api-docs.defillama.com/",
+      "why": "Historical token prices by chain:address, keyless, batch endpoints."
+    },
+    {
+      "name": "DefiLlama bridges API",
+      "url": "https://bridges.llama.fi/bridges",
+      "why": "Cross-chain bridge volumes; returned 503 during cataloguing, retry."
+    },
+    {
+      "name": "DefiLlama treasuries and protocol revenue",
+      "url": "https://api.llama.fi/treasury/uniswap",
+      "why": "Per-protocol DAO treasuries in USD."
+    },
+    {
+      "name": "DefiLlama adapters repository",
+      "url": "https://github.com/DefiLlama/DefiLlama-Adapters",
+      "why": "Open code mapping each protocol to its contracts: an address-to-protocol map for labelling on-chain data."
+    },
+    {
+      "name": "Token Terminal and Artemis public dashboards",
+      "url": "https://tokenterminal.com/",
+      "why": "Alternative protocol fundamentals (revenue, P/S); free tiers limited."
+    },
+    {
+      "name": "Rekt News leaderboard and SlowMist hacked database",
+      "url": "https://rekt.news/leaderboard/",
+      "why": "Narrative post-mortems of exploits to join with the hack records."
+    }
+  ],
+  "vertical": "crypto"
+}

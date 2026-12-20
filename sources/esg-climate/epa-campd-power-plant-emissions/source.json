@@ -1,0 +1,194 @@
+{
+  "id": "epa-campd-power-plant-emissions",
+  "name": "EPA CAMPD continuous emissions monitoring: hourly and daily power plant SO2, NOx, CO2 and heat input by unit (1995-present)",
+  "vertical": "esg-climate",
+  "publisher": "US EPA Clean Air Markets Division (CAMPD)",
+  "jurisdiction": "US",
+  "homepage": "https://campd.epa.gov/data/bulk-data-files",
+  "description": "Measured emissions of SO2, NOx and CO2 (mass and rate), gross load, steam load, heat input, fuel type, unit type and installed pollution controls for every fossil-fuel power unit in the Acid Rain, CSAPR and related programmes, hour by hour and day by day. It is the highest-resolution open record of power plant emissions and operating hours, and joins to utility and independent power producer owners through the ORIS facility ID.",
+  "data_types": [
+    "continuous emissions monitoring",
+    "power plant operations",
+    "emission controls"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Facility ID (ORIS code)",
+    "Unit ID",
+    "state",
+    "fuel type",
+    "program code"
+  ],
+  "update_frequency": "quarterly (hourly and daily files updated with each quarterly submission)",
+  "coverage": {
+    "start": "1995",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated. The bulk-files listing/metadata API needs a key; the CSV objects are public and their names are predictable, so no key is used. Bursts of requests from one IP can return 403.",
+    "endpoints": [
+      "https://api.epa.gov/easey/bulk-files/emissions/daily/state/emissions-daily-{year}-{st}.csv",
+      "https://api.epa.gov/easey/bulk-files/emissions/hourly/state/emissions-hourly-{year}-{st}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 3,000 predictable static files; the hourly set is roughly 150 GB, and the key-gated listing endpoint is avoided by constructing names (missing state-years return 403)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://campd.epa.gov/data/bulk-data-files",
+    "redistribution": "yes",
+    "notes": "EPA CAMPD data are public. No separate licence page: the data are US federal government works served by EPA (the generic EPA web-policies page no longer resolves)."
+  },
+  "size": {
+    "records_estimate": 1500000000,
+    "bytes_estimate": 155000000000,
+    "tokens_estimate": 50000000000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "HEAD content-length on sampled state-years: Alabama hourly 35 MB (1995), 227 MB (2005), 248 MB (2015), 187 MB (2023); all-state sums 965 MB (1995, 24 states), 7.7 GB (2005, 49 states); daily files about 1/30 of hourly. Summing an assumed national curve over 1995-2025 gives roughly 150 GB hourly + 5 GB daily; / 2.83 bytes per token measured by ./ofd test = about 50B tokens. Audit: re-classed marginal. About 97% of the bytes are hourly continuous-emissions-monitor readings per unit (raw telemetry, one row per stack per hour); the finance-relevant annual and facility-level figures are in epa-ghgrp and the daily files.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CAMPD Bulk Data Files page",
+      "url": "https://campd.epa.gov/data/bulk-data-files",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File categories and the per-state naming used by the site."
+    },
+    {
+      "name": "US-EPA-CAMD/easey-campd-bulk-files / CAMD API",
+      "url": "https://github.com/US-EPA-CAMD",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "API source repositories; the keyed API is not used."
+    },
+    {
+      "name": "Zenodo mirrors of CAMPD daily emissions by state",
+      "url": "https://zenodo.org/records/15047671",
+      "license": "CC-BY",
+      "used": "consulted",
+      "notes": "Third-party copies of the same files, confirming the file naming."
+    }
+  ],
+  "prior_art_searched": "CAMPD site, EPA CAM API portal, GitHub org US-EPA-CAMD, Zenodo.",
+  "fetch": {
+    "sample_limit": 400,
+    "full_fetch_notes": "limit = rows read from Vermont 2023 daily and hourly files (about 250 bytes per row cap). Full run loops years 1995-present x 53 state codes x {daily, hourly}; absent combinations are skipped (they answer 403). Monthly, annual and quarterly aggregates, allowance holdings and transactions, compliance and facility-attribute files also exist on the same bulk page but their object names could not be discovered without a key; see leads."
+  },
+  "edges": [
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Annual GHGRP subpart D CO2 for power plants versus CEMS-measured CO2 mass.",
+      "via": "ORIS code / FRS ID, year"
+    },
+    {
+      "to": "epa-echo",
+      "type": "joins_on",
+      "note": "Plant compliance and Clean Air Act enforcement history for the same units.",
+      "via": "FRS ID (via ORIS crosswalk)"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "FRS program links include CAMD facilities.",
+      "via": "ORIS code"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "note": "EIA-860/923 give owner, capacity, generation and fuel cost for the same plants.",
+      "via": "ORIS facility code = EIA plant code"
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Aggregate generation and fuel price series.",
+      "via": "plant code, state"
+    },
+    {
+      "to": "wri-global-power-plant-database",
+      "type": "joins_on",
+      "note": "Global plant register includes US plants with EIA ids.",
+      "via": "plant name, EIA plant code"
+    },
+    {
+      "to": "global-energy-monitor",
+      "type": "complements",
+      "note": "Plant ownership chains for coal and gas units.",
+      "via": "plant, owner"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "EU counterpart: verified power-sector installation emissions.",
+      "via": "installation, year"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Climate TRACE power estimates can be validated against CEMS-measured emissions.",
+      "via": "asset, year"
+    },
+    {
+      "to": "epa-aqs-airdata",
+      "type": "complements",
+      "note": "Ambient pollutant concentrations around the plants.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "note": "Wholesale electricity transactions by owner.",
+      "via": "plant owner"
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "note": "European unit generation data parallels US unit loads.",
+      "via": "unit-level generation"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Part 75 mandates continuous emissions monitoring and reporting.",
+      "via": "40 CFR Part 75"
+    }
+  ],
+  "leads": [
+    {
+      "name": "CAMPD allowance holdings, transactions and compliance bulk files",
+      "url": "https://campd.epa.gov/data/bulk-data-files",
+      "why": "Cap-and-trade allowance accounts and compliance by owner; object names need the key-gated listing endpoint."
+    },
+    {
+      "name": "CAMPD apportioned quarterly hourly emissions (SMOKE-ready)",
+      "url": "https://campd.epa.gov/data/bulk-data-files",
+      "why": "Quarterly files with emissions apportioned to units; larger than the facility files."
+    },
+    {
+      "name": "CAMPD facility attributes",
+      "url": "https://campd.epa.gov/data/bulk-data-files",
+      "why": "Unit attributes: owner, operator, fuel, controls, capacity."
+    },
+    {
+      "name": "Zenodo EPA CAMPD facility lists",
+      "url": "https://zenodo.org/records/15068896",
+      "why": "Third-party mirror of facility lists."
+    }
+  ]
+}

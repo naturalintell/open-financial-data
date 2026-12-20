@@ -1,0 +1,168 @@
+{
+  "id": "germany-bgbl-offenegesetze-archives",
+  "name": "Germany Bundesgesetzblatt Part I and II, 1949-2021 (OffeneGesetze.de yearly archives of gazette PDFs)",
+  "vertical": "regulation",
+  "publisher": "OffeneGesetze.de (Open Knowledge Foundation Deutschland) from the Bundesanzeiger Verlag publication of the Bundesgesetzblatt",
+  "jurisdiction": "DE",
+  "homepage": "https://offenegesetze.de/daten",
+  "description": "Every issue of the German Federal Law Gazette as published: Part I (federal statutes, ordinances, commercial, banking, tax and capital-market laws as promulgated) and Part II (international treaties, double taxation agreements, customs tariff and trade agreements) in yearly tar.bz2 archives of PDFs with a text layer (OCR for the pre-1998 scans). It is the original, as-enacted text behind the consolidated database gesetze-im-internet.de and the only source of the amending acts' wording.",
+  "data_types": [
+    "legal text",
+    "statutes",
+    "ordinances",
+    "treaties",
+    "tax conventions"
+  ],
+  "formats": [
+    "pdf",
+    "tar.bz2"
+  ],
+  "identifiers": [
+    "BGBl Part and year and page (BGBl. I 2015 S. 1114)",
+    "ELI (bund/BGBl-1/year/number)",
+    "issue number",
+    "statute abbreviation in titles"
+  ],
+  "update_frequency": "irregular (archives frozen at 2021; the official platform recht.bund.de carries 2023 onwards)",
+  "coverage": {
+    "start": "1949",
+    "end": "2021"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; static file server with 144 archives.",
+    "endpoints": [
+      "https://offenegesetze.de/daten",
+      "https://media.offenegesetze.de/bgbl1/<year>.tar.bz2",
+      "https://media.offenegesetze.de/bgbl2/<year>.tar.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static yearly archives (10.7 GB in all) from a keyless file server, but the content is PDF: the 1949-1997 volumes are scans with an OCR text layer (about 9 GB for only 0.85 GB of text), so the parse stage needs pdftotext and tolerates OCR noise. The 2022-2026 archives linked on the page return 404."
+  },
+  "license": {
+    "name": "Official works, no copyright (Urheberrechtsgesetz section 5); archive compiled by OffeneGesetze.de",
+    "url": "https://offenegesetze.de/",
+    "redistribution": "yes",
+    "notes": "Laws and official gazettes are amtliche Werke without copyright protection in Germany (UrhG section 5(1)). OffeneGesetze.de makes the cleaned PDFs available as open data; check its imprint for any terms on the compilation before republishing the archives themselves."
+  },
+  "size": {
+    "records_estimate": 15000,
+    "bytes_estimate": 1400000000,
+    "tokens_estimate": 58000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "germany-gesetze-im-internet"
+    ],
+    "method": "HEAD sizes of the 144 existing archives sum to 10.66 GB (9.09 GB for 1949-1997 scans, 1.57 GB for 1998-2021). Measured with pdftotext -layout on the first 20 MB of nine archives (Part I 1955, 1975, 1992, 2005, 2015; Part II 1960, 1985, 2005, 2018; 233 PDFs): text per PDF byte is 0.094 for the OCR scans (1955-1992, 0.086-0.103) and 0.57 for 1998-2021 (0.34-0.87), no empty PDFs. Whole text = 9.09 GB x 0.094 + 1.57 GB x 0.57 = 1.75 GB; layout padding spaces inflate this, so 20 percent is removed = 1.4 GB, at about 3.6 bytes per German token = 0.39B tokens. Financial share: the gazette mixes all topics (Part II also holds the customs tariff and tax treaties), and no subject index exists in the archives, so the 0.15 proxy used for other statute books in this audit is applied: 0.39B x 0.15 = 58M. About 15,000 PDFs estimated from the sample (about 0.9 MB per old issue PDF and 0.4 MB per modern one). Re-check: unique_fraction lowered from 1.0 to 0.7 for consistency with France JORF (0.5) and Spain/Netherlands (0.9): the BGBl text of amended laws is partly held in consolidated form in germany-gesetze-im-internet, though amending articles and pre-2000 acts are not. Note the OffeneGesetze site itself states it has not been maintained since 2023-01-01, so the archives end in 2021.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OffeneGesetze.de download page and API (api.offenegesetze.de)",
+      "url": "https://offenegesetze.de/daten",
+      "license": "open data",
+      "used": "yes",
+      "notes": "Archive URL pattern and the yearly split; the JSON API gives per-issue metadata."
+    },
+    {
+      "name": "bundestag/gesetze-tools (bgbl_scraper.py, banz_scraper.py)",
+      "url": "https://github.com/bundestag/gesetze-tools",
+      "license": "LGPL-3.0 (checked in repo LICENSE; earlier recorded as MIT)",
+      "used": "consulted",
+      "notes": "Scrapers for Bundesgesetzblatt and Bundesanzeiger tables of contents; not needed when the archives exist."
+    },
+    {
+      "name": "recht.bund.de Verkuendungsplattform data access page",
+      "url": "https://www.recht.bund.de/de/service/webservice/webservice_node.html",
+      "license": "official work",
+      "used": "consulted",
+      "notes": "Documents the ELI permalink pattern for 2023-onwards issues (see leads)."
+    }
+  ],
+  "prior_art_searched": "offenegesetze.de, recht.bund.de, GitHub bundestag/gesetze-tools, bgbl.de references.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = complete PDFs saved from the head of the Part I 1990 archive (sample 3 gives about 5 MB). Full run downloads every yearly archive on the page that exists (about 10.7 GB, resumable via .part files); 404 or 403 archives (2022-2026) are skipped. Run pdftotext -layout (poppler) in the parse stage; pre-1998 text is OCR."
+  },
+  "edges": [
+    {
+      "to": "germany-gesetze-im-internet",
+      "type": "complements",
+      "via": "statute abbreviation / BGBl citation",
+      "note": "gesetze-im-internet holds the current consolidated texts; the gazette holds each amending act as enacted."
+    },
+    {
+      "to": "germany-unternehmensregister",
+      "type": "governs",
+      "via": "HGB, AktG, GmbHG, WpHG amendments in BGBl I",
+      "note": "Disclosure duties filed in the Unternehmensregister stem from acts promulgated here."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive transposition (Umsetzungsgesetze)",
+      "note": "German transposition laws cite and implement EU directives."
+    },
+    {
+      "to": "france-jorf-journal-officiel",
+      "type": "complements",
+      "via": "official gazette, other jurisdiction",
+      "note": "French counterpart."
+    },
+    {
+      "to": "austria-ris-bgbl-lgbl-gazettes",
+      "type": "complements",
+      "via": "official gazette, neighbouring jurisdiction",
+      "note": "Austrian federal and provincial gazettes."
+    },
+    {
+      "to": "netherlands-officiele-bekendmakingen",
+      "type": "complements",
+      "via": "official gazette, other jurisdiction",
+      "note": "Dutch Staatsblad and Staatscourant."
+    },
+    {
+      "to": "eurlex-consolidated-legislation-all-languages",
+      "type": "complements",
+      "via": "EU act transposed by the German law (CELEX in law preamble)",
+      "note": "EU acts that BGBl laws transpose"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Bundesgesetzblatt 2022-onwards on recht.bund.de (ELI permalinks, ZIP per issue)",
+      "url": "https://www.recht.bund.de/de/service/webservice/webservice_node.html",
+      "why": "Official electronic gazette since 2023; https://www.recht.bund.de/eli/bund/BGBl-1/<year>/<nr>/?view=zipdownload and an RSS feed; XML (LegalDocML.de) announced."
+    },
+    {
+      "name": "Bundesanzeiger (federal gazette: company accounts, notices, regulatory announcements)",
+      "url": "https://www.bundesanzeiger.de/",
+      "why": "Annual accounts and notices of German companies; terms of use restrict automated retrieval, see germany-unternehmensregister."
+    },
+    {
+      "name": "Handelsregisterbekanntmachungen (commercial register announcements)",
+      "url": "https://www.handelsregisterbekanntmachungen.de/",
+      "why": "Publication portal of register announcements (formations, mergers); search interface with captcha-style limits."
+    },
+    {
+      "name": "Insolvenzbekanntmachungen (insolvency announcements portal)",
+      "url": "https://neu.insolvenzbekanntmachungen.de/",
+      "why": "Official German insolvency notices, free for 14 days only."
+    },
+    {
+      "name": "BGBl_scraper table of contents JSON (bundestag/gesetze-tools)",
+      "url": "https://github.com/bundestag/gesetze-tools",
+      "why": "Issue-level index of every Bundesgesetzblatt for joining PDFs to titles."
+    }
+  ]
+}

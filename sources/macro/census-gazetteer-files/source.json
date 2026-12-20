@@ -1,0 +1,160 @@
+{
+  "id": "census-gazetteer-files",
+  "name": "Census Gazetteer files (centroids and land/water area by geography, 2012-present)",
+  "vertical": "macro",
+  "publisher": "US Census Bureau (Geography Division)",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+  "description": "Annual national tab-delimited files giving the GEOID, land and water area and internal point latitude and longitude of every county, county subdivision, place, census tract, ZCTA, CBSA, urban area, congressional district, state legislative district, school district and AIANNH area. They are the lightweight way to geocode tract-, ZIP-, county- and metro-keyed financial data (lending, deposits, tax, housing) and to compute distances.",
+  "data_types": [
+    "geographic reference",
+    "centroids",
+    "structured"
+  ],
+  "formats": [
+    "zip of tab-delimited txt"
+  ],
+  "identifiers": [
+    "GEOID (state, county, tract, ZCTA, place, CBSA, district)",
+    "USPS state",
+    "latitude/longitude"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2012",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files",
+    "endpoints": [
+      "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/<year>_Gazetteer/<year>_Gaz_<geography>_national.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 17-20 small zips per year, 15 yearly directories, 105 MB zipped in total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Federal work."
+  },
+  "size": {
+    "records_estimate": 14000000,
+    "bytes_estimate": 470000000,
+    "tokens_estimate": 25000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed Content-Length of all national zips across 15 yearly directories = 104,843,766 bytes; unzipped expansion measured at 2.8x (2026) to 5.9x (2018), assumed 4.5x = 470 MB, divided by 2.57 bytes/token measured by ./ofd test. Yearly files repeat most rows, so real information content is far lower than the token count. Re-check: 183M tokens is the raw count for all 15 yearly editions; they repeat almost every row (centroids and areas change only with boundary changes), so distinct content is about one edition (470 MB / 15 = 31 MB, about 12M tokens) plus changes. tokens_estimate is therefore set to 25M of distinct content (unique_fraction stays 1.0); the TIGER dbf tables repeat the latest edition and carry the overlap discount instead.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census Gazetteer documentation",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Column definitions."
+    },
+    {
+      "name": "uszipcode",
+      "url": "https://github.com/MacHu-GWU/uszipcode-project",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Wrap the same ZCTA gazetteer plus GeoNames; not needed."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "No limit: reads the year index, downloads every *_national.zip for 2012 to newest, unzips each to <year>_Gaz_<geo>_national.txt; about 105 MB download, resumable. Sample mode takes only the newest year and header+N rows."
+  },
+  "edges": [
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Relationship files give overlap areas; gazetteer gives centroids for each side."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Same code universe."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "county/ZIP/tract centroid",
+      "note": "Branch addresses geocoded to tracts; gazetteer supplies tract centroids for distance-to-branch work."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract GEOID",
+      "note": "Tract centroids and areas for HMDA tract-level analysis."
+    },
+    {
+      "to": "zillow-research-data",
+      "type": "joins_on",
+      "via": "ZCTA / county / metro",
+      "note": "Places Zillow ZIP and metro series on a map."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "joins_on",
+      "via": "ZCTA5",
+      "note": "ZIP-level IRS data to coordinates."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "tract / ZCTA GEOID",
+      "note": "Land area for density calculations."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Gazetteer internal points and areas are attributes of the TIGER polygons; the TIGER dbf tables repeat them"
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "CBSA code"
+    },
+    {
+      "to": "census-population-estimates",
+      "type": "complements",
+      "via": "county / place / CBSA GEOID"
+    },
+    {
+      "to": "geonames-gazetteer",
+      "type": "complements",
+      "via": "place name / latitude-longitude",
+      "note": "Global gazetteer; Census gazetteer is the US authoritative one"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Cartographic Boundary Files",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+      "why": "Generalised boundary polygons (shp/kml) for mapping every geography."
+    },
+    {
+      "name": "Census 2020 centers of population (tract and block group)",
+      "url": "https://www2.census.gov/geo/docs/reference/cenpop2020/",
+      "why": "Population-weighted centroids, better than geometric centroids for distance work."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "arcgis-hub-finance-datasets",
+  "name": "ArcGIS Hub open-data sites: finance, budget, tax and property datasets",
+  "vertical": "public-finance",
+  "publisher": "Esri / participating governments (hub.arcgis.com)",
+  "jurisdiction": "Global",
+  "homepage": "https://hub.arcgis.com/",
+  "description": "One record per ArcGIS Hub dataset (feature layers and tables from thousands of city, county, state and agency open-data sites) matching a finance term: name, description, owner, tags, licence, row count, field names and the FeatureServer URL that serves the rows. Includes bank branch layers, budget tables, property assessments, tax parcels and capital projects.",
+  "data_types": [
+    "dataset catalogue",
+    "metadata",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ArcGIS item id",
+    "FeatureServer URL",
+    "owner"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; deep paging fails past ~page 100 (HTTP 500)",
+    "endpoints": [
+      "https://hub.arcgis.com/api/v3/datasets?q=<term>&page[size]=100&page[number]=<n>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API, but search is fuzzy (73k hits for 'bank'), deep paging is capped near 10,000 per term and returns 500s beyond."
+  },
+  "license": {
+    "name": "Per-item licences (many 'none' or custom)",
+    "url": "https://hub.arcgis.com/",
+    "redistribution": "unknown",
+    "notes": "Licence field is per item and often unspecified; treat redistribution as unknown until each owner is checked."
+  },
+  "size": {
+    "records_estimate": 285000,
+    "bytes_estimate": 380000000,
+    "tokens_estimate": 113095238,
+    "kind": "text",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "datagov-catalog-finance"
+    ],
+    "method": "Hub API reports 29k-540k hits per term (OR matching: 'property assessment' 470k, 'economic development' 541k); each term is capped at 10,000 reachable hits (100 pages). Depth sampling at pages 0, 10, 50 and 90 of all 31 terms found 98-99 percent of rows new to the union, so ~31 x 9,300 = ~285k unique records. Average record 1.2-1.4 KB (1.3 KB used) = ~380 MB; tokens = bytes / 3.36 bytes per token from ./ofd test = ~113M. The earlier 150k estimate assumed far more overlap than measured. Marked marginal: relevance is poor ('bank' returns Quarry Bank and Acorn Bank), the records describe mostly geospatial layers, and the volume would otherwise dominate the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ArcGIS Hub API v3 (observed)",
+      "url": "https://hub.arcgis.com/api/v3/datasets",
+      "license": "public",
+      "used": "yes",
+      "notes": "JSON:API-style search; no official client needed."
+    },
+    {
+      "name": "arcgis (Esri Python API)",
+      "url": "https://github.com/Esri/arcgis-python-api",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Heavy dependency; plain GET is enough."
+    }
+  ],
+  "prior_art_searched": "GitHub for Hub API clients; Esri Hub documentation.",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "Run with no limit: 100 per page, 100 pages (the reachable window) for each of 31 terms, de-duplicated by dataset id; about 3,100 requests and ~380 MB of JSONL. Deeper pages fail with HTTP 500. Matching is OR over words and relevance is poor, so select by owner, tags and field names (for example FDIC CERT, BBL) after the crawl."
+  },
+  "edges": [
+    {
+      "to": "hud-user-datasets",
+      "type": "reports_on",
+      "via": "ArcGIS item id",
+      "note": "HUD Open Data is an ArcGIS Hub site."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "reports_on",
+      "via": "ArcGIS item id",
+      "note": "PortWatch publishes on ArcGIS."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "Many bank-branch layers carry FDIC CERT."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "BBL",
+      "note": "Municipal property-assessment layers."
+    },
+    {
+      "to": "socrata-discovery-finance-datasets",
+      "type": "complements",
+      "via": "dataset metadata",
+      "note": "Other big municipal portal stack."
+    },
+    {
+      "to": "datagov-catalog-finance",
+      "type": "part_of",
+      "via": "dataset id",
+      "note": "Data.gov harvests ArcGIS Hub sites."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ArcGIS Living Atlas (finance and economy layers)",
+      "url": "https://livingatlas.arcgis.com/",
+      "why": "Curated Esri demographic and consumer-spending layers; terms are commercial."
+    }
+  ]
+}

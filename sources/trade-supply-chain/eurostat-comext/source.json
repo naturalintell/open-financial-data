@@ -1,0 +1,191 @@
+{
+  "id": "eurostat-comext",
+  "name": "Eurostat Comext: EU trade in goods by CN8 product and partner (monthly bulk)",
+  "vertical": "trade-supply-chain",
+  "publisher": "Eurostat (European Commission)",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/eurostat/web/international-trade-in-goods",
+  "description": "Monthly EU member-state and extra-EU trade in goods: one row per reporting member state, partner country, 8-digit Combined Nomenclature product, flow (import or export) and statistical procedure, with value in euro and national currency, net mass and supplementary units, cross-coded to SITC, CPA, BEC and NACE-style groupings. It is the primary source for EU customs trade and the finest public product-by-partner detail for the world's largest trading bloc.",
+  "data_types": [
+    "trade flows",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "7z",
+    "csv",
+    "tsv"
+  ],
+  "identifiers": [
+    "CN8 product code",
+    "HS6 (first 6 digits of CN8)",
+    "SITC",
+    "CPA 2.1",
+    "BEC",
+    "reporter and partner ISO2 codes"
+  ],
+  "update_frequency": "monthly (about 7 weeks after reference month)",
+  "coverage": {
+    "start": "2002-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are 25-45 MB each, fetcher throttles to ~5 requests/s",
+    "endpoints": [
+      "https://ec.europa.eu/eurostat/api/dissemination/files?file=comext%2FCOMEXT_DATA%2FPRODUCTS%2Ffull_v2_YYYYMM.7z",
+      "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/data/ds-045409/{freq}.{reporter}.{partner}.{product}.{flow}.{indicator}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless open files, one 7z per month (about 300 files). Needs a 7z extractor at parse time; downloads are trivial. Eurostat's SDMX API is also open for slices."
+  },
+  "license": {
+    "name": "Eurostat reuse policy (CC BY 4.0)",
+    "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "redistribution": "yes",
+    "notes": "Eurostat copyright notice: editorial content and data reuse authorised under CC BY 4.0 (Commission Decision 2011/833/EU) with credit and indication of changes; data originating from other sources may not be redisseminated commercially."
+  },
+  "size": {
+    "records_estimate": 1150000000,
+    "bytes_estimate": 91000000000,
+    "tokens_estimate": 44000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "un-comtrade"
+    ],
+    "method": "Probed Content-Length of 7z files: 25.6 MB (2002-01), 38.5 MB (2015-01), 45.0 MB (2026-01); mean ~36 MB x 297 monthly files (2002-01 to 2026-09) = ~10.7 GB compressed. Decompressed 2015-01 with bsdtar: 327.6 MB CSV from 38.5 MB 7z (8.5x), so ~91 GB; 79 bytes/row and 2.05 bytes/token measured on 8,856 rows of that file.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Eurostat bulk download facility and Comext user guide",
+      "url": "https://ec.europa.eu/eurostat/web/international-trade-in-goods/methodology",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "File naming full_v2_YYYYMM.7z and CSV column list taken from the Eurostat documentation and verified by decompressing one month."
+    },
+    {
+      "name": "eurostat (R package) / eurostat (PyPI)",
+      "url": "https://github.com/rOpenGov/eurostat",
+      "license": "BSD/GPL-2",
+      "used": "no",
+      "notes": "Wrappers for the main Eurostat dissemination API; they do not cover the Comext bulk files."
+    }
+  ],
+  "prior_art_searched": "Eurostat Comext bulk page, GitHub search for comext downloader, rOpenGov eurostat, PyPI eurostat",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of SDMX slices (reporter x partner, newest month, all CN levels, imports) in sample mode; the sample also saves the first 1 MB of the newest monthly 7z to prove the bulk route (not decodable alone). The full run downloads every full_v2_YYYYMM.7z from 2002-01 (~10.7 GB total, resumable) - months not yet published return 404 and are skipped. Parsing needs 7z (bsdtar and 7z both read them); each decodes to one full_YYYYMM.dat CSV."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "Comtrade carries the same EU reporters' declarations in HS form; Comext is the primary CN8 source."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "HS6, country",
+      "note": "Reconciled global flows; EU members' data come from these declarations."
+    },
+    {
+      "to": "uk-hmrc-trade-info",
+      "type": "complements",
+      "via": "CN8/commodity code",
+      "note": "UK trade with the EU and others, post-Brexit counterpart."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "CN code",
+      "note": "The Combined Nomenclature and customs tariff are set by annual Commission regulations in EUR-Lex; they define the CN8 codes used here."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "country",
+      "note": "Euro-area balance of payments and exchange rates."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "CPV/CN",
+      "note": "Public procurement notices for the same product categories."
+    },
+    {
+      "to": "oecd-tiva-icio",
+      "type": "complements",
+      "via": "ISO3",
+      "note": "Value-added decomposition of EU gross flows."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "complements",
+      "via": "HS6",
+      "note": "US counterpart tariff nomenclature."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS6",
+      "note": "First six digits of CN8 are the HS code."
+    },
+    {
+      "to": "eurostat-transport-freight-ports",
+      "type": "complements",
+      "via": "country",
+      "note": "Physical port freight vs customs value."
+    },
+    {
+      "to": "harvard-atlas-economic-complexity",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "EU flows appear in Atlas bilateral tables."
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "complements",
+      "via": "HS6, ISO3",
+      "note": "Another national or regional customs source for mirror-flow comparison."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EU TARIC consultation (tariff measures, duty rates, quotas)",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp",
+      "why": "Daily-updated EU customs tariff measures by CN10 code; downloadable XML via TARIC database files."
+    },
+    {
+      "name": "Eurostat Comext SDMX datasets DS-059xxx (trade by enterprise characteristics, BEC, SITC)",
+      "url": "https://ec.europa.eu/eurostat/api/comext/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest",
+      "why": "Pre-aggregated Comext cubes with enterprise size and invoicing currency breakdowns."
+    },
+    {
+      "name": "EU Trade Defence Instruments (anti-dumping, anti-subsidy) case files",
+      "url": "https://tron.trade.ec.europa.eu/investigations/case-search",
+      "why": "Non-confidential investigation documents and regulations; text-rich, links to CN codes."
+    },
+    {
+      "name": "EU Access2Markets trade barriers and tariffs",
+      "url": "https://trade.ec.europa.eu/access-to-markets/en/home",
+      "why": "Partner-country tariffs and rules of origin for EU exporters."
+    },
+    {
+      "name": "EU Market Access Database (MADB) trade barriers",
+      "url": "https://trade.ec.europa.eu/access-to-markets/en/barriers",
+      "why": "Catalogue of trade barriers with textual descriptions."
+    }
+  ]
+}

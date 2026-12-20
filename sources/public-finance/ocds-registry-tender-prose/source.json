@@ -1,0 +1,182 @@
+{
+  "id": "ocds-registry-tender-prose",
+  "name": "OCP Data Registry procurement prose: tender and award descriptions from national OCDS publishers (extracted)",
+  "vertical": "public-finance",
+  "publisher": "Open Contracting Partnership (republishing national procurement agencies)",
+  "jurisdiction": "Global",
+  "homepage": "https://data.open-contracting.org/",
+  "description": "Free-text of national and local procurement processes in 89 native OCDS publications (Colombia, Chile, Peru, Paraguay, Ecuador, Brazil, Honduras, Germany federal, Zambia, Rwanda and others): tender descriptions, lots, award criteria, rationale for procurement method, bidder questions and answers. Mostly Spanish, Portuguese and other non-English text.",
+  "data_types": [
+    "procurement narrative",
+    "tender descriptions",
+    "clarification Q&A"
+  ],
+  "formats": [
+    "jsonl.gz",
+    "jsonl"
+  ],
+  "identifiers": [
+    "OCDS ocid",
+    "Buyer id",
+    "CPV or UNSPSC code"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static CDN files; no key.",
+    "endpoints": [
+      "https://data.open-contracting.org/en/publication/{id}/download?name=full.jsonl.gz",
+      "https://data.open-contracting.org/en/search/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Same keyless full.jsonl.gz files as open-contracting-data-registry (22.7 GB for the 89 collected publications; Colombia 5 GB, Guatemala 2.4 GB, Chile 2.3 and 1.8 GB). The construction is a stdlib JSON pass in fetch.py: strings of at least 8 words after stripping HTML, with ids, party names, contact data and key: value metadata dumps dropped."
+  },
+  "license": {
+    "name": "Per-publisher open licences (mixed): CC BY 4.0/BY-SA 4.0, PDDL, CC0, ODbL, Mexico Libre Uso, Etalab and others; 9 publications state none",
+    "url": "https://data.open-contracting.org/",
+    "redistribution": "conditional",
+    "notes": "Read from each publication page's license field (checked for all 89 collected: 20 CC BY 4.0 or BY-SA 4.0 (Tanzania and Budeshi are share-alike), 16 PDDL, 14 Mexico Libre Uso, 5 CC0, 2 ODbL, 2 Uruguay open-data licence, about 20 others, and 9 that state no licence (1.1 GB, including Kyrgyzstan 1.0 GB)). Publications licensed CC BY-NC-SA 4.0 (Rwanda, four Mexican and Kenyan ones, 0.37 GB) are skipped by fetch.py because non-commercial. Attribution is needed; store the licence URL with each publication's output before redistributing. Natural persons are redacted by some publishers; the extractor drops ocids, ids, contact points and party legal names."
+  },
+  "size": {
+    "records_estimate": 40000000,
+    "bytes_estimate": 16000000000,
+    "tokens_estimate": 300000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "open-contracting-data-registry",
+      "eu-ted-notice-prose",
+      "australia-austender",
+      "colombia-secop-ii-contracts",
+      "brazil-compras-gov-contratacoes",
+      "france-decp-consolidated"
+    ],
+    "method": "Registry catalogue: 135 publications; 89 are collected (22.65 GB compressed) after excluding the OpenTender, TED and UK ones and Greece Diavgis (they re-process TED/UK notices) and 5 CC BY-NC-SA ones. Prose measured with the fetch.py filter (HTML stripped, ids, ocids, party names, contact data and key: value dumps dropped, strings of at least 8 words and 50 chars, repeated strings counted once per file) on the first 2 MB of compressed data of the 16 largest publications (20.3 GB of the 22.65): weighted 0.68 prose characters per compressed byte (range 0.08 Tanzania to 1.19 Germany federal). Check that the first 2 MB (oldest records) is representative: five whole files of 70 to 96 MB gave 0.0 to 1.05 against 0.0 to 1.01 for their first 2 MB, whole-file about 0.84 of the first-2MB figure; so 0.68 x 0.84 = 0.57 chars per compressed byte; unmeasured publications taken at the mean. 22.65 GB x 0.57 = 12.9G chars; / 3.8 chars per token (Spanish and Portuguese; ./ofd test measures 3.65 bytes per token on JSON lines) = 3.4B tokens of procurement text. Business share: tender and award text is mostly works, supplies and health goods, not finance; the share measured on TED notices (eu-ted-notice-prose: main CPV divisions 65, 66, 70, 75 and 79 carry 6 to 11 percent of the prose characters, mean 9 percent) is applied here as the best available proxy: 3.4B x 0.09 = 0.3B. unique_fraction 0.7: repeated strings are already removed within each publication; Chile Historical and API (4.1 GB) and Uruguay Historical and API overlap each other, and Australia, Colombia, Brazil federal and France DECP are also catalogued as their own sources. Confidence low: the business share is a proxy from another source.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "open-contracting/kingfisher-collect",
+      "url": "https://github.com/open-contracting/kingfisher-collect",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Collector for the original publisher APIs if a registry copy is stale."
+    },
+    {
+      "name": "OCP Data Registry download files",
+      "url": "https://data.open-contracting.org/",
+      "license": "per publication, see license field (CC BY 4.0, PDDL, CC0, ODbL, other)",
+      "used": "yes",
+      "notes": "Publication catalogue and download URL pattern from open-contracting-data-registry."
+    },
+    {
+      "name": "PleIAs/TEDEUTenders",
+      "url": "https://huggingface.co/datasets/PleIAs/TEDEUTenders",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Same idea for the EU: tender notice text as a text dataset."
+    }
+  ],
+  "prior_art_searched": "GitHub (open-contracting), Hugging Face datasets, OCP data registry terms and per-publication licence fields",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = publications, spread over native publications of 5 MB to 3 GB, first 2 MB compressed each (read directly with urllib through http._throttle, a plain GET truncated at 2 MB). Full: 89 publications, 22.7 GB download, one gz at a time (resumable download), deleted after parsing; finished jsonl skipped. Output about 13 GB of prose before the business-share cut. Publications are filtered by their own licence field: CC BY-NC-SA ones are skipped. Group by publication licence on output."
+  },
+  "edges": [
+    {
+      "to": "open-contracting-data-registry",
+      "type": "derived_from",
+      "via": "publication id / ocid",
+      "note": "Prose slice of the same dumps."
+    },
+    {
+      "to": "eu-ted-notice-prose",
+      "type": "complements",
+      "note": "EU-wide notices; OpenTender TED copies are excluded here to avoid double counting.",
+      "via": "OCDS ocid / TED notice number"
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "note": "UK publisher excluded here.",
+      "via": "OCDS ocid"
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "complements",
+      "note": "US federal solicitations text.",
+      "via": "OCDS ocid / notice id"
+    },
+    {
+      "to": "australia-austender",
+      "type": "complements",
+      "note": "Australian federal awards.",
+      "via": "OCDS ocid / notice id"
+    },
+    {
+      "to": "canadabuys-tenders-awards",
+      "type": "complements",
+      "note": "Canadian federal tenders.",
+      "via": "OCDS ocid / notice id"
+    },
+    {
+      "to": "colombia-secop-ii-contracts",
+      "type": "complements",
+      "via": "process / contract id",
+      "note": "The tabular SECOP II contracts that Colombia's OCDS publication also converts."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "complements",
+      "via": "PNCP process id",
+      "note": "Brazil federal publication 157 comes from the same Compras.gov.br purchases."
+    },
+    {
+      "to": "tcepi-bidcorpus-brazil-tenders",
+      "type": "complements",
+      "via": "procuring entity",
+      "note": "Tender documents (editais) versus the tender descriptions here."
+    },
+    {
+      "to": "france-decp-consolidated",
+      "type": "complements",
+      "via": "contract id",
+      "note": "French DECP is also publication 23 of the registry."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Prozorro (Ukraine) public procurement API",
+      "url": "https://prozorro.gov.ua/en",
+      "why": "Large open tender text archive; check whether registry copy covers it."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Keep prose string leaves (HTML stripped, ids and key: value metadata dropped) of OCDS contracting processes from the registry's full dumps.",
+    "inputs": [
+      "data.open-contracting.org full.jsonl.gz per native publication"
+    ],
+    "steps": [
+      "./ofd fetch ocds-registry-tender-prose (full run): downloads each gz, keeps strings of >= 8 words after HTML stripping (ocid, id, party names, contact data and key: value dumps dropped), writes publication-<id>.jsonl, deletes the gz",
+      "optional: language-detect each field and drop repeated texts across ocids of one buyer"
+    ],
+    "tools": [
+      "python3 stdlib gzip, json"
+    ],
+    "compute": "23 GB download; about 3 CPU-hours."
+  }
+}

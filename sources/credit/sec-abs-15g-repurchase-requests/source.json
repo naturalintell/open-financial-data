@@ -1,0 +1,164 @@
+{
+  "id": "sec-abs-15g-repurchase-requests",
+  "name": "SEC EDGAR Form ABS-15G: Rule 15Ga-1 repurchase request reports and Rule 15Ga-2 due-diligence findings, 2012 to present",
+  "vertical": "credit",
+  "publisher": "US Securities and Exchange Commission (EDGAR)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/rules/final/2010/34-63741.pdf",
+  "description": "Filings by securitizers of asset-backed securities (banks, finance companies, GSE-adjacent sponsors) listing, by asset class and trust, every loan for which a repurchase or replacement was demanded because representations and warranties were breached, with outcome (repurchased, replaced, pending, in dispute, withdrawn, rejected) and trustee. The ABS-15G form also carries third-party due-diligence reports on loan pools before sale (Rule 15Ga-2). It is the best open dataset on put-back risk and loan quality after securitisation.",
+  "data_types": [
+    "repurchase demand tables",
+    "due diligence reports",
+    "filing text"
+  ],
+  "formats": [
+    "txt (SGML submission with XML and HTML exhibits)",
+    "xml (Rule 15Ga-1 asset data)"
+  ],
+  "identifiers": [
+    "securitizer CIK",
+    "issuing entity CIK",
+    "trustee name",
+    "asset class",
+    "accession number",
+    "CUSIP (some tables)"
+  ],
+  "update_frequency": "quarterly (Rule 15Ga-1), per deal (Rule 15Ga-2)",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/Archives/edgar/full-index/{yyyy}/QTR{q}/form.gz",
+      "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but needs a contact email in the User-Agent. About 24,000 filings, one request each after one index per quarter (hours at SEC's rate limit). Some filings carry multi-MB diligence or loan-tape exhibits and uuencoded PDFs. 2012 Q2 to Q4 quarterly indexes are empty at SEC, so the fetcher falls back to daily-index files. The 15Ga-1 tables are XML or HTML of varying layout, so structured extraction is a later stage."
+  },
+  "license": {
+    "name": "US Government public records (SEC EDGAR)",
+    "url": "https://www.sec.gov/os/webmaster-faq#developers",
+    "redistribution": "yes",
+    "notes": "EDGAR filings are public; SEC requests fair-access compliance."
+  },
+  "size": {
+    "records_estimate": 24000,
+    "bytes_estimate": 17000000000,
+    "tokens_estimate": 1500000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Counts measured 2026-12 from EDGAR quarterly form.idx files read in a browser session (not by the scripted fetcher): ABS-15G plus ABS-15G/A rows in the Q2 index were 147 (2013), 170 (2014), 214 (2015), 296 (2016), 343 (2017), 519 (2018), 444 (2019), 398 (2020), 555 (2021), 522 (2022), 490 (2023), 578 (2024), 588 (2025), 548 (2026 Q3). Four quarters per year plus an assumed 100 for 2012 gives about 24,000 filings. Size: 14 sampled full submissions were very uneven (12 KB to 2.6 MB, one 19.7 MB outlier), trimmed mean about 700 KB, so about 17 GB. Much of it is uuencoded PDF diligence reports and HTML markup, so assume about 25 percent is usable text and tables: about 4 GB / 3 bytes per token = about 1.5B tokens (earlier assumption was 35 KB per filing, which the sample contradicts). Unique fraction 0.3 because the same files sit inside sec-edgar-filings.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com, using an email address SEC can reach you at. SEC's fair access policy requires it in the User-Agent; no account, key or signup is needed.",
+      "Run: ./ofd test sec-abs-15g-repurchase-requests --limit 5",
+      "Open .samples/sec-abs-15g-repurchase-requests/ and check the .txt files hold an SGML header (<SEC-HEADER>) and ABS-15G text.",
+      "Then replace the sampled per-filing size in size.method with what you measure."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC Rule 15Ga-1 adopting release",
+      "url": "https://www.sec.gov/rules/final/2010/34-63741.pdf",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Defines the table layout and reporting periods."
+    },
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Generic EDGAR client; no ABS-15G parser."
+    }
+  ],
+  "prior_art_searched": "GitHub (edgartools, sec-edgar-downloader), SEC developer docs, academic replication code for repurchase data (none maintained).",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit is the number of newest ABS-15G filings. Full run: every ABS-15G and ABS-15G/A from 2012 Q1 (about 24,000 filings, about 17 GB), via matching index rows cached per quarter under index/; resumable. 2012 Q2-Q4 use daily-index files because the quarterly indexes are empty. Index line format and URL patterns were checked against live EDGAR in a browser session."
+  },
+  "edges": [
+    {
+      "to": "sec-form-10-d-abs-distribution-reports",
+      "type": "complements",
+      "via": "issuing entity CIK / securitizer CIK",
+      "note": "10-D reports repurchase activity in the trust; ABS-15G lists each demand."
+    },
+    {
+      "to": "sec-abs-ee-loan-level",
+      "type": "joins_on",
+      "via": "asset number / issuing entity CIK",
+      "note": "Repurchased loans can be traced to loan-level asset data by asset number in the same trust."
+    },
+    {
+      "to": "fannie-mae-selling-and-servicing-guides",
+      "type": "complements",
+      "via": "repurchase remedies (A2-3.2)",
+      "note": "GSE repurchase rules versus private-label rep and warranty repurchases."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "via": "securitizer / lender name (fuzzy match)",
+      "note": "Enforcement actions against lenders can be read against the repurchase demands made on their securitised loans."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Securitizer and trust filing histories."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "lender name / LEI",
+      "note": "Originators of the repurchased loans appear as HMDA lenders."
+    },
+    {
+      "to": "fcic-final-report",
+      "type": "complements",
+      "via": "concept (representations and warranties failures)",
+      "note": "The FCIC report documents the origination failures that put-back demands later quantified."
+    },
+    {
+      "to": "freddie-mac-crt-deal-documents",
+      "type": "complements",
+      "via": "concept (repurchase and loss allocation in securitised mortgages)",
+      "note": "GSE reference-pool deals pass credit losses to investors; 15G shows private-label put-back activity."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Dodd-Frank Section 943 rep and warranty disclosure (Rule 17g-7) and NRSRO ABS due diligence",
+      "url": "https://www.sec.gov/rules/final/2014/34-72936.pdf",
+      "why": "Third-party due diligence services reporting (Form ABS Due Diligence-15E)."
+    },
+    {
+      "name": "Form ABS Due Diligence-15E",
+      "url": "https://www.sec.gov/divisions/corpfin/guidance/regabfaq.htm",
+      "why": "Separate EDGAR form type with due-diligence provider certifications."
+    },
+    {
+      "name": "FHFA v. banks RMBS litigation documents",
+      "url": "https://www.fhfa.gov/",
+      "why": "Court-filed analyses of loan defects in private-label RMBS."
+    }
+  ]
+}

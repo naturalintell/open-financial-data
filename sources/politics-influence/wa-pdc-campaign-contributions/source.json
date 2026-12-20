@@ -1,0 +1,152 @@
+{
+  "id": "wa-pdc-campaign-contributions",
+  "name": "Washington PDC campaign finance: contributions and expenditures (2000s-present)",
+  "vertical": "politics-influence",
+  "publisher": "Washington Public Disclosure Commission",
+  "jurisdiction": "US-WA",
+  "homepage": "https://data.wa.gov/Politics/Contributions-to-Candidates-and-Political-Committees/kv7h-kjye",
+  "description": "Itemised campaign money for Washington State and local campaigns for roughly the last ten years (rolling window set by the PDC): contributions to candidates and political committees (6.4M rows: filer, office, jurisdiction, election year, amount, date, contributor name, category, address, employer) and expenditures by candidates and committees (1.1M rows: payee, amount, date, description, code). Updated daily by the PDC.",
+  "data_types": [
+    "political contributions",
+    "campaign expenditures",
+    "tabular"
+  ],
+  "formats": [
+    "csv (via SODA .csv endpoint)",
+    "json (SODA)"
+  ],
+  "identifiers": [
+    "PDC filer ID",
+    "Committee ID",
+    "Report number",
+    "Contributor name/employer"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "rolling 10-year window (earliest election_year 2007)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata app-token-less access is throttled by IP but no hard limit is published; the fetcher pages 20-50k rows per request.",
+    "endpoints": [
+      "https://data.wa.gov/resource/kv7h-kjye.csv",
+      "https://data.wa.gov/resource/tijg-9zyp.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata CSV, 7.55M rows at 50,000 per page (about 150 requests)."
+  },
+  "license": {
+    "name": "Public Domain per portal metadata (contributions); expenditures \"See Terms of Use\"; statutory limit on commercial use of donor lists",
+    "url": "https://data.wa.gov/Politics/Contributions-to-Candidates-and-Political-Committe/kv7h-kjye",
+    "redistribution": "conditional",
+    "notes": "Contributions dataset kv7h-kjye is flagged Public Domain; expenditures tijg-9zyp says only \"See Terms of Use\". Washington public records law (RCW 42.56.070(9)) bars using lists of individuals for commercial purposes, hence conditional."
+  },
+  "size": {
+    "records_estimate": 7551993,
+    "bytes_estimate": 3240395217,
+    "tokens_estimate": 1121244019,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row counts from SoQL count(*): contributions 6,434,761, expenditures 1,117,232. ./ofd test (1,000-row CSV page per dataset, header excluded) measured the bytes/row; total bytes = rows x measured bytes/row = 3,240,395,217 bytes; at the measured 2.89 bytes/token that is 1,121,244,019 tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sodapy (Socrata SODA client)",
+      "url": "https://github.com/afeld/sodapy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirmed $limit/$offset/$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed."
+    },
+    {
+      "name": "Socrata SODA API documentation",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "documentation",
+      "used": "consulted",
+      "notes": "SoQL $select=count(*), $order=:id for stable paging, 50,000-row page ceiling."
+    }
+  ],
+  "prior_art_searched": "Socrata developer docs, GitHub (sodapy and portal-specific notebooks); the SODA CSV endpoint is simple enough to call directly.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = rows per dataset. Full run writes about 150 CSV pages of 50,000 rows (about 3.2 GB); pages already on disk are skipped."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "Contributor name / employer",
+      "note": "Federal contributions by the same donors."
+    },
+    {
+      "to": "ca-cal-access-campaign-finance",
+      "type": "complements",
+      "via": "Contribution records",
+      "note": "California state-level equivalent."
+    },
+    {
+      "to": "hawaii-campaign-finance",
+      "type": "complements",
+      "via": "Contribution records",
+      "note": "Hawaii state-level equivalent."
+    },
+    {
+      "to": "wa-pdc-lobbyist-and-financial-affairs",
+      "type": "complements",
+      "via": "PDC filer ID",
+      "note": "Lobbyist and financial-affairs filings from the same regulator, catalogued separately."
+    },
+    {
+      "to": "opensecrets-bulk-data",
+      "type": "complements",
+      "via": "Donor/committee names",
+      "note": "National aggregation of money in politics."
+    },
+    {
+      "to": "us-state-business-registries",
+      "type": "joins_on",
+      "via": "Contributor employer / entity name",
+      "note": "Name match to corporate registers."
+    },
+    {
+      "to": "irs-form-8871-8872-political-organizations",
+      "type": "complements",
+      "via": "Committee / organisation name",
+      "note": "Federal 527 political organisations that also fund state races."
+    },
+    {
+      "to": "brazil-tse-campaign-finance",
+      "type": "complements",
+      "via": "Contribution records",
+      "note": "National campaign finance disclosure abroad."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Washington PDC Lobbyist Compensation and Expenses (9nnw-c693)",
+      "url": "https://data.wa.gov/Politics/Lobbyist-Compensation-and-Expenses-by-Source/9nnw-c693",
+      "why": "343k rows; left out because the separate wa-pdc-lobbyist-and-financial-affairs claim covers the PDC lobbying files."
+    },
+    {
+      "name": "Washington PDC Campaign Finance Summary and Imaged Documents",
+      "url": "https://data.wa.gov/Politics/Campaign-Finance-Summary/3h9x-7bvm",
+      "why": "Committee-level totals and links to filed reports."
+    },
+    {
+      "name": "Texas, New York, Florida, Colorado state campaign finance bulk files",
+      "url": "https://www.ethics.state.tx.us/search/cf/",
+      "why": "State-level contribution files that are not catalogued yet."
+    }
+  ]
+}

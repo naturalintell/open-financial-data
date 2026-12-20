@@ -1,0 +1,183 @@
+{
+  "id": "senate-lda-lobbying",
+  "name": "Senate Lobbying Disclosure Act filings (LD-1, LD-2, LD-203) via the lda.gov REST API",
+  "vertical": "politics-influence",
+  "publisher": "US Senate Office of Public Records / House Clerk (hosted at lda.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://lda.gov/api/redoc/v1/",
+  "description": "Every federal lobbying registration (LD-1), quarterly activity report (LD-2) and semiannual political contribution report (LD-203) since 1999. A filing names the registrant (lobbying firm), the client, the income or expenses, the issue codes, free-text descriptions of the specific bills and rules lobbied, the named lobbyists with prior government jobs, and the agencies contacted. It is the primary public record of who paid to influence which financial legislation and regulation.",
+  "data_types": [
+    "lobbying filings",
+    "lobbyists",
+    "political contributions",
+    "entities"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "filing_uuid",
+    "registrant id / house_registrant_id",
+    "client id",
+    "lobbyist id",
+    "general issue code",
+    "bill numbers (free text)"
+  ],
+  "update_frequency": "daily (filings post as received; quarterly deadlines)",
+  "coverage": {
+    "start": "1999",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Anonymous: 25 rows per page, throttled (HTTP 429 handled by backoff in the http helper). A free API token raises limits but was not needed or requested.",
+    "endpoints": [
+      "https://lda.gov/api/v1/filings/?filing_year={y}&page={n}&page_size=25",
+      "https://lda.gov/api/v1/contributions/",
+      "https://lda.gov/api/v1/registrants/",
+      "https://lda.gov/api/v1/clients/",
+      "https://lda.gov/api/v1/lobbyists/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API but only 25 rows per page anonymously: about 2.0M filings + 0.68M contribution reports + 0.25M entity rows is roughly 115,000 requests, so the throttle decides the run time. The host moved from lda.senate.gov to lda.gov in 2025; the old host no longer resolves."
+  },
+  "license": {
+    "name": "US federal public record (no stated licence)",
+    "url": "https://lda.gov/api/redoc/v1/",
+    "redistribution": "yes",
+    "notes": "Produced under the Lobbying Disclosure Act of 1995 for public inspection. The API terms ask for fair use of the service; the statute bars use of names/addresses for solicitation (2 U.S.C. 1605(b)), so check before commercial mailing use."
+  },
+  "size": {
+    "records_estimate": 2930000,
+    "bytes_estimate": 9200000000,
+    "tokens_estimate": 2870000000,
+    "kind": "mixed",
+    "method": "count fields from the API: 2,005,131 filings, 677,139 contribution reports, 17,602 registrants, 137,832 clients, 89,201 lobbyists. Mean JSON size per row measured on page 3 of several years: filings 3.9 KB (3.3-5.6 KB), contributions 1.7 KB, entities 0.6-1.2 KB; total about 9.2 GB / 3.21 bytes per token measured by ./ofd test.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "LDA REST API v1 (official)",
+      "url": "https://lda.gov/api/redoc/v1/",
+      "license": "US government work",
+      "used": "yes",
+      "notes": "Endpoints, filters (filing_year, filing_type) and 25-row anonymous page cap taken from the official docs and verified live."
+    },
+    {
+      "name": "PublicI/ld203-loader",
+      "url": "https://github.com/PublicI/ld203-loader",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Loads LD-203 forms into Postgres; GPL so logic not copied."
+    },
+    {
+      "name": "The-Politico/scraper_senate-lobbying-disclosures",
+      "url": "https://github.com/The-Politico/scraper_senate-lobbying-disclosures",
+      "license": "none stated",
+      "used": "no",
+      "notes": "Scrapes the old HTML search; superseded by the API."
+    }
+  ],
+  "prior_art_searched": "GitHub repository search (lobbying, senate-lobbying, lda.senate.gov), official LDA API docs, OpenSecrets bulk-data pages.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts API pages (25 filings each) of the newest complete filing year plus one page of contributions. The full run walks filing_year 1999..now for filings and contributions, then registrants, clients, lobbyists, writing one jsonl per page (resumable: existing pages skipped). Expect ~115k requests; for very large years (100k+ filings) consider also filtering by filing_period if the page cap is hit."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "note": "Lobbying spend and PAC/candidate contributions are the two halves of influence money; LD-203 reports list contributions that also appear in FEC.",
+      "via": "registrant/lobbyist/employer names"
+    },
+    {
+      "to": "fara-filings",
+      "type": "complements",
+      "note": "Domestic lobbying (LDA) versus lobbying for foreign principals (FARA); firms often file under both."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "influences",
+      "note": "LD-2 activity descriptions cite specific bills (H.R./S. numbers).",
+      "via": "bill number"
+    },
+    {
+      "to": "regulations-gov",
+      "type": "influences",
+      "note": "Reports name the rulemakings and agencies lobbied; matching dockets carry the resulting comments.",
+      "via": "agency / rule titles"
+    },
+    {
+      "to": "federal-register",
+      "type": "influences",
+      "note": "Lobbied rules appear as proposed and final rules.",
+      "via": "agency, RIN in descriptions"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "LD-2 lists covered officials and government entities; legislators carry FEC/OpenSecrets ids.",
+      "via": "name"
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Lobbying clients are often federal contractors and grantees.",
+      "via": "client / recipient name"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "note": "Corporate clients map to listed issuers by name; lobbying spend shows up in 10-K risk factors.",
+      "via": "company name -> CIK"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "note": "EU counterpart of the US lobbying register."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Client and registrant names can be resolved to legal entities.",
+      "via": "entity name -> LEI"
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenSecrets bulk data (lobbying, PAC, 527)",
+      "url": "https://www.opensecrets.org/open-data/bulk-data",
+      "why": "Cleaned industry/sector coding of LDA and FEC, needs free registration and terms acceptance."
+    },
+    {
+      "name": "House Clerk lobbying disclosure bulk XML (legacy)",
+      "url": "https://disclosurespreview.house.gov/",
+      "why": "Older LD-1/LD-2 XML downloads that predate the API."
+    },
+    {
+      "name": "LobbyView (MIT) lobbying database",
+      "url": "https://www.lobbyview.org/",
+      "why": "Academic cleaned LDA data linked to Compustat firms and bills."
+    },
+    {
+      "name": "Lobbying Act registers: UK ORCL, Ireland lobbying.ie, Australia, Canada",
+      "url": "https://www.lobbying.ie/",
+      "why": "Non-US lobbyist registers; Ireland publishes returns with open exports."
+    },
+    {
+      "name": "Federal Election Commission Schedule A/B API (openFEC)",
+      "url": "https://api.open.fec.gov/developers/",
+      "why": "Filing-level API complementing the bulk zips."
+    }
+  ]
+}

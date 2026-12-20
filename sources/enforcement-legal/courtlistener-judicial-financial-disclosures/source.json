@@ -1,0 +1,151 @@
+{
+  "id": "courtlistener-judicial-financial-disclosures",
+  "name": "CourtListener judicial financial disclosures (federal judges' annual reports as tables)",
+  "vertical": "enforcement-legal",
+  "publisher": "Free Law Project (CourtListener)",
+  "jurisdiction": "US",
+  "homepage": "https://www.courtlistener.com/financial-disclosures/",
+  "description": "Structured extracts of the annual financial disclosure reports that US federal judges file: about 27 MB of report-level rows plus line items for investments (the largest table), outside positions, agreements, debts, gifts, non-investment income, reimbursements and spousal income, together with the judge identity and career tables they hang from. The only bulk, machine-readable view of what judges own, which matters for recusal in securities, banking and bankruptcy litigation.",
+  "data_types": [
+    "financial disclosures",
+    "holdings",
+    "people"
+  ],
+  "formats": [
+    "csv",
+    "bz2"
+  ],
+  "identifiers": [
+    "financial disclosure id",
+    "CourtListener person id",
+    "FJC id",
+    "reporting year"
+  ],
+  "update_frequency": "quarterly snapshots",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "S3 public bucket; no documented limit.",
+    "endpoints": [
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/financial-disclosures-<YYYY-MM-DD>.csv.bz2",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/financial-disclosure-investments-<YYYY-MM-DD>.csv.bz2",
+      "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?prefix=bulk-data/financial-disclosures (bucket listing)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static bz2 CSVs, newest snapshot found by listing the public bucket. The investments table is a 37 MB download (323 MB uncompressed)."
+  },
+  "license": {
+    "name": "Free Law Project bulk data terms (public records)",
+    "url": "https://www.courtlistener.com/help/api/bulk-data/",
+    "redistribution": "conditional",
+    "notes": "Judicial disclosures are public records of the federal judiciary; FLP releases its extracts openly and asks for attribution. Check the bulk-data page for the current wording."
+  },
+  "size": {
+    "records_estimate": 3600000,
+    "bytes_estimate": 385485129,
+    "tokens_estimate": 155000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [
+      "courtlistener"
+    ],
+    "method": "Downloaded and bzcat'ed the 2026-09-30 snapshot of the 11 tables in the fetcher: 385,485,129 bytes uncompressed (investments 322.9 MB, financial-disclosures 27.3 MB, people-db-positions 10.3 MB...); measured 2.49 bytes/token on the sample => ~155M tokens. Record count is approximate (bytes / sampled bytes per row). The courtlistener source lists these tables in its full run but counts tokens only for opinions, so nothing here is double counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "freelawproject/courtlistener (disclosure models and bulk export)",
+      "url": "https://github.com/freelawproject/courtlistener",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Source of the table schemas (not copied; AGPL). Bulk file names follow the bulk-data generation script."
+    },
+    {
+      "name": "CourtListener bulk-data documentation",
+      "url": "https://www.courtlistener.com/help/api/bulk-data/",
+      "license": "FLP",
+      "used": "yes",
+      "notes": "S3 layout and quarterly cadence."
+    },
+    {
+      "name": "freelawproject/financial-disclosure-reports",
+      "url": "https://github.com/freelawproject/financial-disclosure-reports",
+      "license": "GPL",
+      "used": "consulted",
+      "notes": "FLP's extraction code for the PDF disclosures."
+    }
+  ],
+  "prior_art_searched": "CourtListener bulk docs, GitHub freelawproject",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows kept per table (first ~1.5 MB of each bz2 is decompressed, 11 tables). Full run downloads the newest bz2 of each table (~46 MB compressed, ~385 MB uncompressed). Decode CSV with backslash escapes as in the courtlistener node."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "part_of",
+      "via": "CourtListener person id",
+      "note": "Subset of the CourtListener bulk-data bucket"
+    },
+    {
+      "to": "us-fjc-federal-judges-biographical",
+      "type": "joins_on",
+      "via": "FJC id",
+      "note": "Judge biography and appointment data"
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "court",
+      "note": "Case outcomes in courts where judges hold the disclosed assets"
+    },
+    {
+      "to": "house-financial-disclosures",
+      "type": "complements",
+      "via": "filer",
+      "note": "Legislative-branch analogue of annual disclosures"
+    },
+    {
+      "to": "senate-financial-disclosures",
+      "type": "complements",
+      "via": "filer",
+      "note": "Senate annual reports and PTRs"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "issuer name -> CIK",
+      "note": "Reported holdings name companies that can be matched to EDGAR issuers"
+    },
+    {
+      "to": "courtlistener-recap-archive",
+      "type": "complements",
+      "via": "judge / docket",
+      "note": "Dockets where recusal for these holdings could apply"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Judiciary financial disclosure portal (uscourts.gov)",
+      "url": "https://www.uscourts.gov/judges-judgeships/judicial-financial-disclosure",
+      "why": "Official release of reports and redactions."
+    },
+    {
+      "name": "CourtListener financial disclosures API",
+      "url": "https://www.courtlistener.com/help/api/rest/financial-disclosures/",
+      "why": "Token-gated API with search over the same tables."
+    }
+  ]
+}

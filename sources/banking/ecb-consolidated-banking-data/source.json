@@ -1,0 +1,105 @@
+{
+  "id": "ecb-consolidated-banking-data",
+  "name": "ECB Consolidated Banking Data (CBD2)",
+  "vertical": "banking",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/CBD2",
+  "description": "Annual and semi-annual consolidated banking-sector indicators for each EU country, built from supervisory reporting: balance-sheet structure, income, capital and solvency, asset quality, funding, by country and bank-size or sector breakdown, with ratio and value series. A harmonised long-run view of national banking systems.",
+  "data_types": [
+    "statistics",
+    "time series"
+  ],
+  "formats": [
+    "csv (SDMX csvdata)"
+  ],
+  "identifiers": [
+    "REF_AREA (country)",
+    "SDMX series key"
+  ],
+  "update_frequency": "semi-annual/annual",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; large responses are slow (8-20 s per country).",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/CBD2/<key>?format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API. Whole-dataflow requests time out, so the fetcher issues one request per reporting area (30 areas, read from the dataflow's own series keys, including the aggregates B0 and U2); each takes 5-20 s."
+  },
+  "license": {
+    "name": "ECB reuse policy (attribution)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reproduction permitted with acknowledgement of the ECB as source."
+  },
+  "size": {
+    "records_estimate": 1940000,
+    "bytes_estimate": 1470000000,
+    "tokens_estimate": 441000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API lists 66,139 series in 30 areas. Measured full history: Austria 48.9 MB / 64,549 rows (2,202 series), Germany 42.3 MB (1,427 series), aggregate B0 102.2 MB (4,026 series), GB 27.6 MB (2,038 series). U2 (4,032 series) assumed like B0 (~102 MB) and the other 26 areas at Austria's ~22 KB/series: ~1.47 GB, divided by 3.33 bytes/token from ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub/PyPI SDMX clients (sdmx1, pandaSDMX) were considered; the API is plain GETs returning CSV, so none was needed. ECB Data Portal SDMX docs (https://data.ecb.europa.eu/help/api/overview)",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = reporting areas (sample uses lastNObservations=1). Areas are discovered with detail=serieskeysonly (30 areas incl. aggregates B0 and U2). Full run: one CSV per area with full history, ~1.5 GB, resumable; set a long timeout."
+  },
+  "edges": [
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "complements",
+      "via": "REF_AREA"
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "via": "country"
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country"
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country",
+      "note": "IMF Financial Soundness Indicators cover the same ratios worldwide."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "note": "Dataset on the ECB Data Portal."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IMF Financial Soundness Indicators",
+      "url": "https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA:FSI",
+      "why": "Global analogue of CBD2 ratios for non-EU countries."
+    },
+    {
+      "name": "ECB Financial Stability Review",
+      "url": "https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html",
+      "why": "Biannual text on euro-area banking risks."
+    }
+  ]
+}

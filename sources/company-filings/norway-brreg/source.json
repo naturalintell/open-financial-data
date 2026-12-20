@@ -1,0 +1,150 @@
+{
+  "id": "norway-brreg",
+  "name": "Norway Bronnoysund Register Centre: Enhetsregisteret bulk (entities, sub-units, roles)",
+  "vertical": "company-filings",
+  "publisher": "Bronnoysundregistrene (Norwegian Register Centre)",
+  "jurisdiction": "NO",
+  "homepage": "https://data.brreg.no/enhetsregisteret/api/docs/index.html",
+  "description": "Complete bulk dumps of the Norwegian Central Coordinating Register for Legal Entities: about 1.18 million entities (name, organisation form, NACE code, address, employees, VAT and bankruptcy flags, parent unit), 876k sub-units and the roles file (board members, CEO, auditor, accountant per entity). Open under NLOD with no key, the cleanest national company register dump in Europe.",
+  "data_types": [
+    "entity register",
+    "roles and officers",
+    "industry codes",
+    "bankruptcy and liquidation flags"
+  ],
+  "formats": [
+    "json (gzip)",
+    "csv (gzip)"
+  ],
+  "identifiers": [
+    "organisasjonsnummer",
+    "NACE code",
+    "kommunenummer",
+    "role person birth date (partial)"
+  ],
+  "update_frequency": "daily (files regenerated nightly)",
+  "coverage": {
+    "start": "current register with history of names and status",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated for bulk files; the REST API has a fair-use limit (about 10 requests per second).",
+    "endpoints": [
+      "https://data.brreg.no/enhetsregisteret/api/enheter/lastned",
+      "https://data.brreg.no/enhetsregisteret/api/enheter/lastned/csv",
+      "https://data.brreg.no/enhetsregisteret/api/underenheter/lastned",
+      "https://data.brreg.no/enhetsregisteret/api/roller/totalbestand",
+      "https://data.brreg.no/enhetsregisteret/api/enheter?size=100"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static gzip files; the Accept header must name the vendor media type or the server answers 406."
+  },
+  "license": {
+    "name": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+    "url": "https://data.norge.no/nlod/en/2.0",
+    "redistribution": "yes",
+    "notes": "Attribution to Bronnoysundregistrene required; NLOD is compatible with CC BY 4.0."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 5300000000,
+    "tokens_estimate": 1200000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the three files (211 MB, 130 MB, 90 MB gz) x inflation ratios measured on the first 4 MB of each (8.9x, 22.9x capped lower to about 19x, 9.7x) = about 5.3 GB uncompressed; divided by 4.41 bytes per token measured by ./ofd test on the enheter sample. Entity counts from the API (1,181,932 enheter and 875,607 underenheter).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Brreg open data API and bulk file docs (official)",
+      "url": "https://data.brreg.no/enhetsregisteret/oppslag/api-docs",
+      "license": "NLOD 2.0",
+      "used": "yes",
+      "notes": "Bulk file names and vendor Accept headers."
+    },
+    {
+      "name": "brreg/ca_regnskapsregisteret_api",
+      "url": "https://github.com/brreg",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Publisher's own GitHub org; no separate bulk client needed."
+    }
+  ],
+  "prior_art_searched": "GitHub (brreg org, third-party wrappers) and the official API documentation; third-party wrappers only wrap the single-entity lookup.",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit counts entities read from the first 4 MB of the enheter bulk file (HTTP Range plus incremental gunzip). Full run downloads the three gzip files (about 430 MB) and skips existing files; refresh nightly if history of changes matters (the API /oppdateringer endpoints give change streams)."
+  },
+  "edges": [
+    {
+      "to": "norway-regnskapsregisteret",
+      "type": "joins_on",
+      "via": "organisasjonsnummer",
+      "note": "Annual accounts are keyed by organisation number."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "organisasjonsnummer (RA000472)",
+      "note": "GLEIF records Norwegian registration numbers."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "organisasjonsnummer",
+      "note": "Global aggregation of the register."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "reports_on",
+      "via": "company name / ISIN",
+      "note": "Norwegian listed companies owned by the oil fund."
+    },
+    {
+      "to": "norway-oslo-newsweb",
+      "type": "joins_on",
+      "via": "organisasjonsnummer",
+      "note": "Oslo Bors issuers are registered entities here."
+    },
+    {
+      "to": "denmark-cvr",
+      "type": "complements",
+      "via": "register structure",
+      "note": "Danish counterpart."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "organisasjonsnummer",
+      "note": "Norway's new beneficial-ownership register links to these entities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Norway Foretaksregisteret (Register of Business Enterprises) announcements",
+      "url": "https://w2.brreg.no/kunngjoring/",
+      "why": "Official gazette of registrations, bankruptcies and mergers."
+    },
+    {
+      "name": "Norway Konkursregisteret / Panteregisteret",
+      "url": "https://www.brreg.no/produkter-og-tjenester/",
+      "why": "Bankruptcy and secured-asset registers that join on organisation number."
+    },
+    {
+      "name": "Norwegian Mortgage and Shareholder registers (Aksjonaerregisteret, Skatteetaten)",
+      "url": "https://www.skatteetaten.no/",
+      "why": "Ownership of unlisted companies in tax data."
+    }
+  ]
+}

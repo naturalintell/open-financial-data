@@ -1,0 +1,175 @@
+{
+  "id": "elexon-bmrs",
+  "name": "Elexon BMRS Insights Solution (GB electricity market data)",
+  "vertical": "derivatives-commodities",
+  "publisher": "Elexon Ltd (GB Balancing and Settlement Code company)",
+  "jurisdiction": "GB",
+  "homepage": "https://bmrs.elexon.co.uk/",
+  "description": "Great Britain's balancing and settlement market data from the Insights Solution API: half-hourly wholesale index prices and volumes (MID), system buy/sell imbalance prices, every balancing action (bid-offer acceptances, balancing services adjustment costs and volumes), 5-minute generation by fuel type, demand outturn and wind forecasts. One record is one half-hour or 5-minute observation or one balancing action. It is the primary open dataset for GB power prices, imbalance costs and generation mix.",
+  "data_types": [
+    "power prices",
+    "balancing actions",
+    "generation",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "BM Unit ID (bmUnit / nationalGridBmUnit)",
+    "settlement date and period",
+    "fuel type code",
+    "data provider (APXMIDP, N2EXMIDP)"
+  ],
+  "update_frequency": "real time (5 minutes to half-hourly)",
+  "coverage": {
+    "start": "2016-2017 (route-dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Elexon documents 5,000 requests/minute per IP for the Insights API; fetcher throttles to 5 requests/s",
+    "endpoints": [
+      "https://data.elexon.co.uk/bmrs/api/v1/datasets/{FUELINST|MID|INDO|DISBSAD|NETBSAD|BOALF|WINDFOR}?from=&to=&format=json",
+      "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/{date}",
+      "https://bmrs.elexon.co.uk/api-documentation"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API with simple date windows; about 29,000 daily requests for eight datasets (hours at polite rates) and per-dataset parameter quirks (publish-time vs from/to filters). Unit-level datasets (PN, B1610) need per-unit or per-period calls and are excluded."
+  },
+  "license": {
+    "name": "Elexon licence to use BMRS open data (attribution required)",
+    "url": "https://www.elexon.co.uk/bsc/operations-settlement/bsc-central-services/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/",
+    "redistribution": "conditional",
+    "notes": "Read on the licence page: worldwide, royalty-free, perpetual, non-exclusive licence for non-BSC-Parties to copy, publish, distribute, adapt and exploit BMRS data including commercially, provided every use carries the statement 'Contains BMRS data (c) Elexon Limited copyright and database right [year]' and a link to the licence, passed on in any sub-licence, and without implying Elexon endorsement."
+  },
+  "size": {
+    "records_estimate": 105000000,
+    "bytes_estimate": 15100000000,
+    "tokens_estimate": 4900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Per-day JSON sizes across the 8 datasets measured at nine sample dates 2017-2026 (2.1 MB/day in 2017 rising to 7.6 MB/day in 2026, dominated by BOALF at 6.3 MB and FUELINST at 1.1 MB), integrated over about 3,850 days = about 15 GB; divided by 3.09 bytes/token measured by ./ofd test on 16 day files = 4.9B tokens. Start dates per dataset differ; days before data exist return empty.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "elexon-bmrs-api-wrapper / ElexonDataPortal",
+      "url": "https://github.com/OSUKED/ElexonDataPortal",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the retired keyed BMRS API; confirmed dataset names and settlement-period conventions. New Insights API endpoints used instead."
+    },
+    {
+      "name": "gridstatus (Elexon module)",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Open-source ISO data library with an Elexon/UK component; used to cross-check dataset codes."
+    },
+    {
+      "name": "Elexon Insights Solution API docs",
+      "url": "https://bmrs.elexon.co.uk/api-documentation",
+      "license": "Elexon open data licence",
+      "used": "yes",
+      "notes": "Endpoint patterns and parameters taken from the official OpenAPI document."
+    }
+  ],
+  "prior_art_searched": "GitHub (ElexonDataPortal, gridstatus, elexonpy), PyPI, Elexon docs.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N means the N newest days for each of 8 datasets (16 requests at N=2). Full run: every day from 2016-06-01 to yesterday per dataset, saved as compact JSON arrays at {CODE}/{YEAR}/{DAY}.json; resumable by file existence; days with no data are skipped without a file, so re-runs re-ask the API for them (cheap). About 15 GB. Today's partial day is skipped."
+  },
+  "edges": [
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "US generation and prices (EBA) as the analogue of GB generation by fuel."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "note": "US wholesale power transactions versus GB market index and imbalance prices."
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "via": "bidding zone / fuel type",
+      "note": "Pan-European generation, load and day-ahead prices including GB interconnectors."
+    },
+    {
+      "to": "entsog-transparency",
+      "type": "complements",
+      "note": "Gas flows that set marginal power prices in GB and Europe."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "note": "Electricity Act 1989 and BSC underlying the settlement arrangements."
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "note": "Energy price shocks feed UK inflation projections."
+    },
+    {
+      "to": "uk-ons",
+      "type": "complements",
+      "note": "ONS energy and inflation statistics."
+    },
+    {
+      "to": "energy-charts-api",
+      "type": "complements",
+      "via": "country / bidding zone",
+      "note": "Continental prices and generation to set beside GB."
+    },
+    {
+      "to": "open-power-system-data",
+      "type": "complements",
+      "via": "country",
+      "note": "European time series including GB."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NESO (National Energy System Operator) Data Portal",
+      "url": "https://www.neso.energy/data-portal",
+      "why": "CKAN open data for GB: day-ahead demand forecasts, balancing costs, constraint costs, capacity market, interconnector flows; keyless API."
+    },
+    {
+      "name": "Ofgem data portal and wholesale market indicators",
+      "url": "https://www.ofgem.gov.uk/energy-data-and-research",
+      "why": "Price cap calculations, supplier and wholesale reports (xlsx/pdf)."
+    },
+    {
+      "name": "Elexon BMRS unit-level datasets (PN, MEL, MIL, B1610, B1620)",
+      "url": "https://bmrs.elexon.co.uk/api-documentation",
+      "why": "Per-BM-unit physical notifications and actual generation; very large, per-unit queries."
+    },
+    {
+      "name": "EPEX SPOT and Nord Pool day-ahead results",
+      "url": "https://www.nordpoolgroup.com/en/Market-data1/",
+      "why": "European day-ahead auction prices; free delayed data, redistribution restricted."
+    },
+    {
+      "name": "EEX Transparency Platform",
+      "url": "https://www.eex-transparency.com/",
+      "why": "Fundamental data for German/EU power and gas; free registration."
+    },
+    {
+      "name": "Carbon Intensity API (NESO)",
+      "url": "https://carbonintensity.org.uk/",
+      "why": "Keyless half-hourly GB carbon intensity and generation mix forecasts."
+    }
+  ]
+}

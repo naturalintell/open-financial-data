@@ -1,0 +1,145 @@
+{
+  "id": "japan-mof-jgb-auction-results",
+  "name": "Japan MOF JGB, T-bill and Liquidity-Enhancement Auction Results (historical workbooks)",
+  "vertical": "fixed-income",
+  "publisher": "Ministry of Finance Japan (Debt Management Policy Division)",
+  "jurisdiction": "JP",
+  "homepage": "https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/index.html",
+  "description": "Three Excel workbooks with the full history of Japanese government debt auctions: coupon-bearing JGB auctions by bond number and maturity (offered and allotted amounts, average and lowest accepted prices and yields, tail, bid-to-cover), Treasury discount bill and financing bill auctions, and liquidity-enhancement auctions that buy back off-the-run JGBs. They pair with the MOF benchmark yield file to show primary-market demand for the world's second-largest sovereign bond market.",
+  "data_types": [
+    "auction results",
+    "structured"
+  ],
+  "formats": [
+    "xls"
+  ],
+  "identifiers": [
+    "JGB issue number",
+    "maturity bucket",
+    "auction date"
+  ],
+  "update_frequency": "after each auction (several per month)",
+  "coverage": {
+    "start": "JGB workbook from the 1990s per MOF page (not machine-verified, .xls needs xlrd); T-bill sheets FY2008 onward; liquidity-enhancement auctions from 2012-04",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/Auction_Results_for_JGBs.xls",
+      "https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/Auction_Results_for_T-bills.xls",
+      "https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/e-ryudousei_historical_data.xls"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three keyless direct downloads (1.2 MB). Files are legacy .xls (BIFF) so a later stage needs xlrd or LibreOffice to read cells. The workbooks are replaced in place after every auction, so the full collection is just re-downloading three files."
+  },
+  "license": {
+    "name": "Public Data License 1.0 (PDL 1.0, Japanese government; compatible with CC BY 4.0)",
+    "url": "https://www.mof.go.jp/english/about_mof/notice/index.html",
+    "redistribution": "conditional",
+    "notes": "MOF site copyright notice: content is MOF's copyright and is available under the Public Data License 1.0 unless marked otherwise (attribution required, compatible with CC BY 4.0). Earlier URL (/english/about_mof/terms/) returns 404."
+  },
+  "size": {
+    "records_estimate": 6000,
+    "bytes_estimate": 1244000,
+    "tokens_estimate": 270000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of the three workbooks: 494,592 + 358,912 + 391,168 = 1.24 MB. Legacy .xls stores a number cell in 10-14 bytes, so about 90k cells; rendered as CSV at roughly 7 characters per cell and about 2.5 bytes/token for numeric text that is about 0.27M tokens (a later check lowered the first estimate of 0.4M, which assumed 4 tokens per cell). The harness cannot measure xls text and no xls reader is installed, so this is an estimate only.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MOF Japan past auction results page",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/index.html",
+      "license": "Gov. standard terms",
+      "used": "yes",
+      "notes": "Official file links."
+    },
+    {
+      "name": "xlrd / pandas read_excel",
+      "url": "https://github.com/python-excel/xlrd",
+      "license": "BSD",
+      "used": "consulted",
+      "notes": "Needed later to parse the BIFF workbooks; not available in the stdlib-only fetcher."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for JGB auction scrapers; none maintained, MOF files are the canonical route.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Whole dataset is three files (1.2 MB); limit=N takes the first N workbooks. Re-download after each auction; no incremental mode (files are replaced in place)."
+  },
+  "edges": [
+    {
+      "to": "japan-mof-jgb-yields",
+      "type": "complements",
+      "via": "JGB maturity, date",
+      "note": "Daily benchmark par yields against primary auction yields."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "complements",
+      "via": "auction date, maturity",
+      "note": "US Treasury auction results counterpart."
+    },
+    {
+      "to": "boj-time-series-flat-files",
+      "type": "complements",
+      "via": "date",
+      "note": "BoJ JGB purchase operations and yield curve control data around auctions."
+    },
+    {
+      "to": "boj-documents",
+      "type": "influences",
+      "via": "policy decision date",
+      "note": "BoJ policy statements on JGB purchases drive auction demand and yields."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country JP",
+      "note": "Japanese government debt securities outstanding."
+    },
+    {
+      "to": "japan-e-stat",
+      "type": "complements",
+      "via": "statistics",
+      "note": "Japanese government statistics portal."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "country JP",
+      "note": "Japan sovereign rating history."
+    },
+    {
+      "to": "uk-dmo-gilt-market-data",
+      "type": "complements",
+      "via": "auction results",
+      "note": "Gilt auction results counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MOF JGB outstanding and holdings by investor type",
+      "url": "https://www.mof.go.jp/english/policy/jgbs/reference/index.html",
+      "why": "Outstanding JGBs and the issuance calendar; page paths changed so locate from the JGB reference index."
+    },
+    {
+      "name": "Japan Securities Dealers Association reference prices",
+      "url": "https://market.jsda.or.jp/en/",
+      "why": "Over-the-counter bond reference prices; registration may be needed."
+    }
+  ]
+}

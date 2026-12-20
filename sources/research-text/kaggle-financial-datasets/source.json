@@ -1,0 +1,124 @@
+{
+  "id": "kaggle-financial-datasets",
+  "name": "Kaggle catalogue of financial text, filings and market datasets",
+  "vertical": "research-text",
+  "publisher": "Kaggle (datasets by many authors)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.kaggle.com/datasets?search=financial",
+  "description": "One record per Kaggle dataset returned by 20 searches (financial news, sec filings, 10-k, earnings call, stock tweets, fomc, annual reports, bankruptcy, loans and others): ref, title, size, licence, votes, downloads, last update, tags. Kaggle hosts many of the widely reused small financial corpora (news sentiment, Reddit and Twitter, Lending Club, EDGAR extracts); this source maps them and their licences so they can be deduplicated against the primary sources.",
+  "data_types": [
+    "catalogue",
+    "metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Kaggle dataset ref (owner/slug)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Not published. Anonymous requests are throttled by a bare HTTP 404 when sent in bursts; the fetcher paces itself at about one request per 2 s and backs off 10/30/60 s on a 404.",
+    "endpoints": [
+      "https://www.kaggle.com/api/v1/datasets/list?search={q}&sortBy=votes&page={n} (20 results per page, no credentials needed)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON listing (verified live without credentials), but about 400 calls paced at one per 2 s (15 minutes) with silent 404 throttling on bursts. Only the catalogue is fetched: downloading the datasets themselves needs a Kaggle login and per-dataset rule acceptance."
+  },
+  "license": {
+    "name": "Catalogue metadata (facts); each dataset has its own licence listed in the record",
+    "url": "https://www.kaggle.com/terms",
+    "redistribution": "conditional",
+    "notes": "Catalogue metadata only. Anonymous use of the listing endpoint is not forbidden by the Kaggle terms as far as the public API goes, but check them before bulk use; dataset licences range from CC0 to unknown and each must be read before use."
+  },
+  "size": {
+    "records_estimate": 3909,
+    "bytes_estimate": 2770550,
+    "tokens_estimate": 727000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured by a full run (fetch limit=None, 20 searches x up to 20 pages, 400 calls, 15 minutes): 3,909 unique datasets, 2.77 MB of datasets.jsonl, divided by 3.81 bytes/token (./ofd test sample) = 0.73M tokens. Catalogue metadata, not dataset contents.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Kaggle API (official)",
+      "url": "https://github.com/Kaggle/kaggle-api",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "datasets list endpoint and paging taken from the client's REST calls; the Basic-auth header is optional because the endpoint also answers anonymous requests."
+    },
+    {
+      "name": "kagglehub",
+      "url": "https://github.com/Kaggle/kagglehub",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Newer download client; not needed for listing."
+    }
+  ],
+  "prior_art_searched": "Kaggle API repository and docs.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Tested end to end without credentials: sample = first N rows of page 1 for the first 3 searches; full run = 20 searches x 20 pages (400 calls, about 15 minutes, 3,909 unique datasets). Bursts get a bare HTTP 404, so the fetcher waits and retries. KAGGLE_USERNAME/KAGGLE_KEY in .env are optional and only sent if present."
+  },
+  "edges": [
+    {
+      "to": "hf-financial-nlp-datasets",
+      "type": "complements",
+      "note": "Hugging Face side of the same map."
+    },
+    {
+      "to": "github-financial-dataset-repos",
+      "type": "complements",
+      "note": "GitHub side."
+    },
+    {
+      "to": "reddit-finance-arctic-shift",
+      "type": "reports_on",
+      "note": "Kaggle hosts many Reddit and WSB extracts."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "note": "Kaggle 10-K and filing extracts are repackaged EDGAR."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "reports_on",
+      "note": "Complaint database copies on Kaggle."
+    },
+    {
+      "to": "fnspid-financial-news",
+      "type": "complements",
+      "note": "News and price datasets on Kaggle."
+    },
+    {
+      "to": "lendingclub-loan-book-2007-2018",
+      "type": "reports_on",
+      "via": "dataset ref",
+      "note": "Kaggle hosts popular copies of the Lending Club loan book."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Meta Kaggle",
+      "url": "https://www.kaggle.com/datasets/kaggle/meta-kaggle",
+      "why": "Kaggle's own bulk dataset of all public datasets and their metadata: a keyless route to this catalogue once downloaded with a Kaggle login."
+    }
+  ]
+}

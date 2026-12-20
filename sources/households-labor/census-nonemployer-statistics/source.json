@@ -1,0 +1,145 @@
+{
+  "id": "census-nonemployer-statistics",
+  "name": "Census Nonemployer Statistics (NES): businesses with no payroll by county, metro and NAICS",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/nonemployer-statistics.html",
+  "description": "Annual counts of nonemployer establishments (sole proprietors, partnerships and corporations with no paid employees) and their receipts, by NAICS industry for the US, states, counties, metro and combined statistical areas, 1997 onward. One row is a geography x industry (x legal form of organisation). Nonemployers are about 80% of US business entities; this is the only systematic view of the gig and self-employment economy by place.",
+  "data_types": [
+    "nonemployer firm counts",
+    "receipts",
+    "self-employment",
+    "legal form of organisation"
+  ],
+  "formats": [
+    "zip of quoted csv/txt"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "CBSA",
+    "CSA",
+    "NAICS",
+    "legal form code",
+    "year"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1997",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov (rapid directory listing can trigger HTTP 429, the helper retries)",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/nonemployer-statistics/datasets/{year}/historical-datasets/nonemp{yy}{us|st|co|msa|csa}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 82 zips plus 35 txt files (up to 5 MB compressed), no key. Layout differs between older and newer years (zips sit in the year folder or historical-datasets/; years 1997-2007 ship state and US as .txt). Directory listings can return HTTP 429 if hit quickly."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau open data; cite the programme and vintage."
+  },
+  "size": {
+    "records_estimate": 14000000,
+    "bytes_estimate": 1350000000,
+    "tokens_estimate": 700000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "census-business-dynamics"
+    ],
+    "method": "Directory listings of nonemployer-statistics/datasets/{1997..2024} (year folders): 82 zips = 258 MB compressed plus 35 plain .txt files = 8.7 MB (early years ship state/US as .txt). nonemp24co expands 5.2x (4.4 -> 22.9 MB), so about 258 MB x 5.2 = 1.34 GB unzipped. ./ofd test measured 1.92 bytes/token on the quoted csv state file, so 1.35 GB / 1.92 = 700 M tokens. unique_fraction 0.6 because us, state, msa and csa files aggregate the county file and BDS reports the nonemployer count too. A later check corrected the earlier 840 MB / 437 M figure (which assumed 140 files at 30 MB per year).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census NES datasets page (official)",
+      "url": "https://www.census.gov/programs-surveys/nonemployer-statistics/data/datasets.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Zip naming from the live listing."
+    },
+    {
+      "name": "Census Data API timeseries/nonemployer",
+      "url": "https://api.census.gov/data/2022/nonemp.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Keyed API for the same cells."
+    }
+  ],
+  "prior_art_searched": "Census NES page, api.census.gov, GitHub (nonemployer statistics). Static zips are the primary route.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows from the head of the newest state zip (unzipped in memory). Full run: every .zip and .txt in every year folder and its historical-datasets/ subfolder (listing depth 1), 117 files, about 270 MB compressed; sleep between listings if HTTP 429 appears. Resumable."
+  },
+  "edges": [
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "NAICS, county FIPS",
+      "note": "BDS and CBP cover employer firms; NES adds the zero-employee population."
+    },
+    {
+      "to": "census-susb",
+      "type": "complements",
+      "via": "NAICS, county FIPS",
+      "note": "SUSB covers employer firms by size; NES covers non-employers."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "derived_from",
+      "via": "NAICS, county FIPS",
+      "note": "NES is built from IRS business income tax returns (Schedule C, 1065, 1120)."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state, industry",
+      "note": "Self-employment measured in the household survey."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "NAICS, state",
+      "note": "Small-business lending against the sole-proprietor population."
+    },
+    {
+      "to": "bea-regional-bulk-downloads",
+      "type": "complements",
+      "via": "county FIPS",
+      "note": "Proprietors income and employment by county."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state",
+      "note": "Self-employment status in the monthly survey."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Annual Business Survey (ABS)",
+      "url": "https://www.census.gov/programs-surveys/abs.html",
+      "why": "Owner demographics by firm."
+    },
+    {
+      "name": "Census Data API nonemployer",
+      "url": "https://api.census.gov/data/timeseries/nonemployer.html",
+      "why": "Keyed JSON for the same cells."
+    }
+  ]
+}

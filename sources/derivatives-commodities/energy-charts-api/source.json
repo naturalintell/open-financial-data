@@ -1,0 +1,151 @@
+{
+  "id": "energy-charts-api",
+  "name": "Energy-Charts API (Fraunhofer ISE): European day-ahead prices, generation and cross-border flows",
+  "vertical": "derivatives-commodities",
+  "publisher": "Fraunhofer Institute for Solar Energy Systems ISE",
+  "jurisdiction": "EU",
+  "homepage": "https://api.energy-charts.info/",
+  "description": "Keyless JSON API with day-ahead spot prices for European bidding zones, public net electricity generation by production type, total power, installed capacity, cross-border commercial exchanges and physical flows, renewable shares and grid frequency, from 2015 onward. One record is a time series for one zone or country and period.",
+  "data_types": [
+    "power prices",
+    "generation",
+    "cross-border flows",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "bidding zone code",
+    "country code",
+    "production type",
+    "timestamp"
+  ],
+  "update_frequency": "15-minute to daily",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Fair use; fetcher throttles to 5 requests/s",
+    "endpoints": [
+      "https://api.energy-charts.info/price?bzn=&start=&end=",
+      "https://api.energy-charts.info/public_power?country=&start=&end=",
+      "https://api.energy-charts.info/cbpf?country=&start=&end=",
+      "https://api.energy-charts.info/openapi.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless REST with a documented OpenAPI file; one request per zone-year."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Fraunhofer ISE publishing notes)",
+    "url": "https://energy-charts.info/publishing-notes.html",
+    "redistribution": "conditional",
+    "notes": "Attribution required; underlying data from ENTSO-E and Bundesnetzagentur SMARD (CC BY 4.0)."
+  },
+  "size": {
+    "records_estimate": 40000000,
+    "bytes_estimate": 1200000000,
+    "tokens_estimate": 550000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "entsoe-transparency",
+      "open-power-system-data"
+    ],
+    "method": "Measured per-file sizes: price 0.15-0.27 MB per zone-year (31 zones, about 56 MB), public_power 2.4-5.5 MB per country-year for larger countries and 0.2 MB for Ukraine (30 countries, about 0.9 GB), cbpf 1.0-3.0 MB per country-year (about 0.4 GB), 12 years 2015-2026 = about 1.2-1.4 GB; 2.16 bytes/token measured by ./ofd test = about 550M tokens. Day-ahead prices (the clearly financial part) are under 5% of the bytes; generation and flows are supporting context, and most of it re-publishes ENTSO-E data (primary: entsoe-transparency) so unique_fraction 0.4.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Energy-Charts API docs",
+      "url": "https://api.energy-charts.info/",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Endpoints and parameters from openapi.json."
+    },
+    {
+      "name": "entsoe-py",
+      "url": "https://github.com/EnergieID/entsoe-py",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The ENTSO-E equivalent."
+    }
+  ],
+  "prior_art_searched": "Energy-Charts OpenAPI, PyPI, GitHub.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N is N zones and N countries for the last full year. Full run is about 31 + 60 endpoint-key pairs x 12 years of requests; resumable per file; the current year is refetched. The API returns HTTP 500 for some country-year combinations with no data (e.g. cbpf Luxembourg 2016); the fetcher skips those and lists them in the run notes."
+  },
+  "edges": [
+    {
+      "to": "entsoe-transparency",
+      "type": "derived_from",
+      "note": "Prices, generation and flows originate from ENTSO-E publications.",
+      "via": "bidding zone / timestamp"
+    },
+    {
+      "to": "open-power-system-data",
+      "type": "complements",
+      "note": "Frozen 2014-2020 compilation of the same series.",
+      "via": "country / timestamp"
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "note": "GB market data outside the API.",
+      "via": "GB"
+    },
+    {
+      "to": "entsog-transparency",
+      "type": "complements",
+      "note": "Gas flows behind power-price formation.",
+      "via": "country"
+    },
+    {
+      "to": "eu-ets-eutl",
+      "type": "complements",
+      "note": "Carbon allowances that enter power marginal cost.",
+      "via": "country"
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "note": "Gas and coal prices."
+    },
+    {
+      "to": "ember-electricity-data",
+      "type": "complements",
+      "via": "country / year generation by fuel",
+      "note": "Annual generation mix against Energy-Charts high-frequency series."
+    },
+    {
+      "to": "wri-global-power-plant-database",
+      "type": "complements",
+      "via": "country",
+      "note": "Plant register behind the generation types."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Energy-Charts yearly generation and installed capacity reports",
+      "url": "https://www.energy-charts.info/",
+      "why": "Annual reviews with commentary."
+    },
+    {
+      "name": "SMARD (Bundesnetzagentur)",
+      "url": "https://www.smard.de/en/downloadcenter/download-market-data",
+      "why": "German market data download centre."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "brazil-cvm-fund-holdings-cda",
+  "name": "Brazil CVM Investment Funds: Portfolio Holdings (CDA)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/",
+  "description": "Monthly portfolio composition (Composicao e Diversificacao das Aplicacoes) of every Brazilian investment fund: one row per fund, month and position, split into eight asset-class tables (BLC_1 to BLC_8: government bonds, repos, deposits, credit-rights, derivatives, stocks and so on) plus net assets, with ISINs and tickers where applicable. It is the Brazilian equivalent of N-PORT and the deepest open holdings dataset outside the US.",
+  "data_types": [
+    "fund holdings",
+    "positions",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_FUNDO_CLASSE",
+    "CD_ISIN",
+    "CD_ATIVO (ticker)",
+    "CNPJ of issuer"
+  ],
+  "update_frequency": "daily to monthly (files rebuilt on a daily schedule)",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to one request per 0.2 s",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/cda_fi_{yyyymm}.zip",
+      "https://dados.cvm.gov.br/dados/FI/DOC/CDA/DADOS/HIST/cda_fi_{yyyy}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless static files; yearly HIST zips (2005-2022) and monthly zips (2023 on). About 65 zips, 2.2 GB compressed."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0",
+    "url": "https://dados.cvm.gov.br/dataset/fi-doc-cda",
+    "redistribution": "conditional",
+    "notes": "The CVM CKAN portal lists license_id odc-odbl for this dataset (API: dados.cvm.gov.br/api/3/action/package_search). ODbL permits copying and redistribution with attribution to CVM and share-alike on adapted databases."
+  },
+  "size": {
+    "records_estimate": 114000000,
+    "bytes_estimate": 26900000000,
+    "tokens_estimate": 8900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit re-measure 2026-12-11: listings 1.02 GB (47 monthly zips, 2023-01 onward) + 1.13 GB (18 yearly HIST zips). Zip central directories read for 8 zips spread across each series: monthly ratio 9.9-11.0x (mean 10.4, members 143-285 MB) = 10.6 GB; HIST ratio 12.7-15.4x (mean 14.4, members 0.35-2.2 GB, growing with year) = 16.3 GB; 26.9 GB in all. Divided by 3.03 bytes/token measured by ./ofd test (462-row, 12-table sample). Earlier figure 9.47B came from 4 zips per series.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "eduresser/cvm-sqlite (PyPI cvm-sqlite)",
+      "url": "https://github.com/eduresser/cvm-sqlite",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads CVM datasets into SQLite; confirmed directory names, not adapted (the CVM files are plain static CSV/zip so no client is needed)."
+    },
+    {
+      "name": "lucasan93/dadosCVM (R)",
+      "url": "https://github.com/lucasan93/dadosCVM",
+      "license": "none declared on GitHub",
+      "used": "no",
+      "notes": "R package for fund registration data; no licence, so not adapted."
+    }
+  ],
+  "prior_art_searched": "GitHub (gh search repos 'cvm dados abertos fundos'), PyPI, and the portal's own CKAN API and directory listings. Official bulk files exist, so no scraper is needed.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads about 2.2 GB of zips (65 files), resumable. Each zip expands to ~12 CSVs (cda_fi_BLC_1..8, PL, CONFID, cda_fie). ISO-8859-1, semicolon-separated."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE"
+    },
+    {
+      "to": "brazil-cvm-fund-registry",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO_CLASSE"
+    },
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "note": "US counterpart: monthly fund holdings."
+    },
+    {
+      "to": "b3-cotahist",
+      "type": "joins_on",
+      "via": "ticker / ISIN",
+      "note": "Prices of the listed securities held."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "CNPJ",
+      "note": "Issuers of the securities held (listed companies) via CNPJ."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN to LEI of the issuer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CVM FIDC, FII, FIP monthly datasets",
+      "url": "https://dados.cvm.gov.br/dataset/",
+      "why": "Structured-credit, real-estate and private-equity fund reports with their own holdings detail."
+    },
+    {
+      "name": "ANBIMA debenture and bond pricing",
+      "url": "https://www.anbima.com.br/pt_br/informar/precos-e-indices/precos/mercado-secundario-de-titulos-publicos.htm",
+      "why": "Secondary-market prices for the fixed-income positions in CDA."
+    }
+  ]
+}

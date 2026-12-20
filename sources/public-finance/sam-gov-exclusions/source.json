@@ -1,0 +1,152 @@
+{
+  "id": "sam-gov-exclusions",
+  "name": "SAM.gov Exclusions: federal suspensions, debarments and other exclusions (public extract)",
+  "vertical": "public-finance",
+  "publisher": "US General Services Administration (SAM.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://open.gsa.gov/api/exclusions-api/",
+  "description": "The government-wide list of firms, individuals, vessels and special-entity designations that are suspended, debarred or otherwise excluded from receiving federal contracts, subcontracts and assistance: exclusion type and program, excluding agency, active and termination dates, cause code, addresses, UEI, CAGE code and NPI, and sometimes the related entities. It is the integrity filter on USAspending recipients and SAM entity registrations.",
+  "data_types": [
+    "exclusions",
+    "debarments",
+    "entity register"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "UEI",
+    "CAGE code",
+    "NPI",
+    "SAM number (record ID)",
+    "exclusion program / excluding agency"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated. The sam.gov file service lists and serves the public extracts without a key; each download redirects to a short-lived signed S3 URL.",
+    "endpoints": [
+      "https://sam.gov/api/prod/fileextractservices/v1/api/listfiles?domain=Exclusions/Public V2&privacy=Public",
+      "https://sam.gov/api/prod/fileextractservices/v1/api/download/Exclusions/Public%20V2/SAM_Exclusions_Public_Extract_V2_<yyddd>.ZIP?privacy=Public",
+      "https://sam.gov/api/prod/fileextractservices/v1/api/listfiles?domain=Exclusions/Public - Historical&privacy=Public",
+      "https://sam.gov/data-services/Exclusions"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless. One daily 12 MB zip holds the whole active list (79 MB CSV); 25 semi-annual historical snapshot zips (147 MB zipped in total) go back to 2015. The earlier needs_setup route (authenticated Exclusions API, 10 requests a day) is unnecessary: the public file service behind sam.gov/data-services serves the same records without a key (checked live)."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://sam.gov/content/home",
+    "redistribution": "yes",
+    "notes": "Public record (FOIA extract). Individual rows (about 134,000 of 169,000) carry names and city/state; SSN/TIN fields are not in the public extract. Treat as personal data when redistributing. 'All Exclusions Must be Verified by Agency POC' appears in the data."
+  },
+  "size": {
+    "records_estimate": 169239,
+    "bytes_estimate": 78762974,
+    "tokens_estimate": 26800000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.35,
+    "overlaps_with": [
+      "hhs-oig-leie-exclusions",
+      "ofac-sdn"
+    ],
+    "method": "Measured: the daily extract of 2026-12-11 (SAM_Exclusions_Public_Extract_V2_26345.ZIP) holds 169,239 active records in a 78,762,974-byte CSV; 2.94 bytes per token measured by ./ofd test on a 9.3 MB stride sample = 26.8M tokens. Historical snapshots are repeats of the same records and are not counted. Excluding agency counts in that file: HHS 70,383 (reciprocal copies of HHS-OIG LEIE exclusions), OFAC 41,712 (Special Entity Designations, the SDN list), OPM 40,936, others about 16,000. Only the non-HHS, non-OFAC remainder (about 35%) is not already in hhs-oig-leie-exclusions or ofac-sdn.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SAM.gov Data Services: Exclusions (official)",
+      "url": "https://sam.gov/data-services/Exclusions",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "The page's file list is the listfiles/download API used by the fetcher."
+    },
+    {
+      "name": "GSA Exclusions API docs (official)",
+      "url": "https://open.gsa.gov/api/exclusions-api/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Authenticated search and extract API; needs a SAM_API_KEY and is limited to 10 requests a day without a role, so not used."
+    }
+  ],
+  "prior_art_searched": "open.gsa.gov docs; no maintained community client was verified, the REST flow is short.",
+  "fetch": {
+    "sample_limit": 20000,
+    "full_fetch_notes": "limit = about N rows taken at an even stride over the newest daily extract (so Individual, Firm, Vessel and Special Entity Designation rows are all present); the 12 MB zip is downloaded to a temp file and deleted. Full run keeps the newest daily zip plus all 25 historical snapshot zips (about 160 MB), resumable. The daily folder keeps only about 60 days, so re-run to refresh; historical zips are semi-annual snapshots (CSV layout of pre-2022 files has no UEI column). The CSV is UTF-8 with embedded newlines in quoted fields."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "UEI",
+      "note": "Check recipients of federal awards against active exclusions."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "complements",
+      "via": "UEI / CAGE",
+      "note": "Excluded parties cannot win the solicitations listed there."
+    },
+    {
+      "to": "grants-gov-opportunities",
+      "type": "complements",
+      "via": "UEI",
+      "note": "Excluded parties are ineligible for the federal grants listed there."
+    },
+    {
+      "to": "hhs-oig-leie-exclusions",
+      "type": "complements",
+      "via": "NPI / name",
+      "note": "About 70,000 SAM records are reciprocal copies of HHS-OIG exclusions."
+    },
+    {
+      "to": "ofac-sdn",
+      "type": "complements",
+      "via": "name",
+      "note": "About 41,700 SAM 'Special Entity Designation' records come from OFAC."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "name / identifiers",
+      "note": "OpenSanctions republishes SAM exclusions among its debarment datasets."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "reports_on",
+      "via": "UEI",
+      "note": "Auditee and subrecipient UEIs can be matched to exclusion records."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAM.gov Entity Management public extracts (monthly and daily)",
+      "url": "https://sam.gov/data-services/Entity%20Registration/Public",
+      "why": "Every registered federal contractor and grantee with UEI, NAICS, address and size; needs the same SAM API key."
+    },
+    {
+      "name": "World Bank debarred firms list",
+      "url": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
+      "why": "Multilateral debarments; the web app uses a keyed gateway, so only the HTML list is open."
+    },
+    {
+      "name": "EU Early Detection and Exclusion System (EDES)",
+      "url": "https://commission.europa.eu/funding-tenders/procedures-guidelines-tenders/information-contractors-and-beneficiaries/exclusion-database_en",
+      "why": "EU equivalent of SAM exclusions; published list of excluded economic operators."
+    }
+  ]
+}

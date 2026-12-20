@@ -1,0 +1,119 @@
+{
+  "id": "beancounter-hf",
+  "name": "BeanCounter: 159B tokens of cleaned text from SEC EDGAR filings 1996-2023, on Hugging Face",
+  "vertical": "research-text",
+  "publisher": "Siyan Wang and Bradford Levy (University of Chicago Booth)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/bradfordlevy/BeanCounter",
+  "description": "Plain text extracted from every text and HTML attachment of every filing submitted to SEC EDGAR from 1996 to 2023, one JSON line per attachment with its accession number, form type, attachment type (main document or exhibit) and acceptance time. Four configurations: clean (159.4B tokens), default (110.5B tokens after document-level de-duplication), fraud (0.3B tokens filed during periods of fraud named in SEC enforcement releases) and sample (1 percent of default, stratified by year), plus a 2024 validation split. Numeric tables are removed and low-text documents filtered, so it is prose-heavy. Published at NeurIPS 2024 as the largest open business-text dataset; openly licensed for commercial use.",
+  "data_types": [
+    "filings",
+    "text"
+  ],
+  "formats": [
+    "jsonl",
+    "gzip"
+  ],
+  "identifiers": [
+    "accession number",
+    "form type"
+  ],
+  "update_frequency": "static (last updated 2025-03)",
+  "coverage": {
+    "start": "1996",
+    "end": "2024-02"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub plain HTTPS downloads, no token for public datasets; the Hub throttles anonymous clients at high concurrency.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/bradfordlevy/BeanCounter?blobs=true",
+      "https://huggingface.co/datasets/bradfordlevy/BeanCounter/resolve/main/{train|deduped|fraud|sample|validation}/bc-{nnn}-of-{nnn}.jsonl.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static gzipped JSON-lines shards of about 300 MB each (512 clean, 220 de-duplicated, plus small fraud, sample and validation folders; 217 GB in all), no key, no login."
+  },
+  "license": {
+    "name": "ODC-By 1.0 (Open Data Commons Attribution); underlying SEC filings are US government public records",
+    "url": "https://huggingface.co/datasets/bradfordlevy/BeanCounter",
+    "redistribution": "yes",
+    "notes": "Share and adapt with attribution to Wang and Levy (2024). The dataset card states ODC-By; the Hub metadata carries no licence tag."
+  },
+  "size": {
+    "records_estimate": 27400000,
+    "bytes_estimate": 865200000000,
+    "tokens_estimate": 159400000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings",
+      "sefd-v1-hf"
+    ],
+    "method": "Publisher figures (paper Table 1): clean 159.4B tokens in 865.2 GB of text, de-duplicated 110.5B tokens in 598.8 GB, fraud 0.3B. The Hub lists 27.4M rows and 217.2 GB gzipped (train 151.5 GB, deduped 63.7 GB). ./ofd test gunzipped the first 3 MB of two sample shards: 607 attachments, 23.2 MB of JSON lines, 4.36 bytes per token, which puts 865 GB at about 198B tokens by this project estimator against the publisher 159B (different tokenizer); the publisher figure is kept. Counted as zero unique tokens because the text is extracted from filings in sec-edgar-filings.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bradfordlynch/beancounter",
+      "url": "https://github.com/bradfordlynch/beancounter",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Analysis notebooks for the paper; the collection pipeline itself (SEC daily archives, text extraction, cleaning, de-duplication) is described in the paper appendix, not released as runnable code."
+    },
+    {
+      "name": "Hugging Face datasets library",
+      "url": "https://github.com/huggingface/datasets",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "load_dataset(\"bradfordlevy/BeanCounter\", name=\"sample\") works; the fetcher uses plain HTTPS so it needs no dependency."
+    }
+  ],
+  "prior_art_searched": "Searched the paper (arXiv 2409.17827), its GitHub repository and the Hugging Face Hub.",
+  "fetch": {
+    "sample_limit": 2,
+    "sample_limit_meaning": "N = number of sample/ shards to read (at most 2), 3 MB of gzip each, gunzipped and cut at the last full line.",
+    "full_fetch_notes": "Full run downloads deduped/, fraud/, sample/ and validation/ (about 66 GB gzipped), resumable. Add \"train\" to FOLDERS in fetch.py for the clean configuration before de-duplication (another 152 GB)."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "via": "accession number",
+      "note": "Text extracted from the SEC daily archives of the same filings."
+    },
+    {
+      "to": "sefd-v1-hf",
+      "type": "complements",
+      "via": "accession number",
+      "note": "Earlier years and an open licence here; tables and XML forms preserved there."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "via": "accession number",
+      "note": "EDGAR-CORPUS is the 10-K subset split by Item."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "joins_on",
+      "via": "company and period",
+      "note": "The fraud configuration is selected using SEC litigation and accounting enforcement releases."
+    },
+    {
+      "to": "bloomberggpt-finpile",
+      "type": "complements",
+      "via": "",
+      "note": "Open counterpart to the EDGAR part of the closed FinPile corpus."
+    }
+  ],
+  "leads": []
+}

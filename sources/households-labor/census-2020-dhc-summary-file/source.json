@@ -1,0 +1,163 @@
+{
+  "id": "census-2020-dhc-summary-file",
+  "name": "2020 Census Demographic and Housing Characteristics (DHC) summary file",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/data/datasets/2020/dec/2020-census-demographic-and-housing-characteristics-file-dhc.html",
+  "description": "Complete-count 2020 Census tables down to the census block: population by age, sex, race and Hispanic origin, household and family type, household size, tenure (owner, renter), vacancy, group quarters, in about 44 pipe-delimited segment files per state plus a geographic header. One row is a geographic entity (nation to block) keyed by LOGRECNO. It is the denominator for every small-area household, housing and lending statistic and is protected by differential privacy.",
+  "data_types": [
+    "population counts",
+    "housing tenure and vacancy",
+    "household composition",
+    "small-area geography"
+  ],
+  "formats": [
+    "dhc (pipe delimited text)",
+    "zip"
+  ],
+  "identifiers": [
+    "LOGRECNO",
+    "GEOID (state, county, tract, block group, block)",
+    "state FIPS",
+    "table id (P1, H1, PCT12...)"
+  ],
+  "update_frequency": "static (2020 Census); released in 2023",
+  "coverage": {
+    "start": "2020 (reference date April 1, 2020)",
+    "end": "2020"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/decennial/2020/data/demographic-and-housing-characteristics-file/{State_Name}/{xx}2020.dhc.zip",
+      "https://www2.census.gov/programs-surveys/decennial/2020/data/demographic-and-housing-characteristics-file/2023-05-25_README.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "55 state/territory zips (13.5 GB), no key, one directory listing. Segment files have no headers; table-to-segment mapping comes from the technical documentation (a lead). Zips are 10x compressed."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Differentially private: block-level counts are noisy by design."
+  },
+  "size": {
+    "records_estimate": 110000000.0,
+    "bytes_estimate": 135000000000.0,
+    "tokens_estimate": 64500000000.0,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Directory listings: 55 state zips total 13.47 GB. Zip directory read live for Alabama: 2.126 GB raw from 0.213 GB (10.0x), so about 135 GB raw. ./ofd test measured 2.09 bytes per token on the RI geo header and two data segments, giving 64.5 B tokens. The Detailed DHC-A/B and PPMF products are excluded (the PPMF microdata is the source of these tables).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census DHC data and technical documentation (official)",
+      "url": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/summary-files.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Folder layout and segment file naming from the live listing."
+    },
+    {
+      "name": "censusdis/censusdis",
+      "url": "https://github.com/censusdis/censusdis",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Python client for the Census API (dec/dhc dataset); API route needs a key and is table by geography, so bulk files are used."
+    }
+  ],
+  "prior_art_searched": "GitHub (census dhc), Census documentation.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows of the Rhode Island geo header and first two segments, read via Range from inside the state zip. Full run downloads 55 zips (13.5 GB), resumable. The national and noisy-measurement folders are skipped."
+  },
+  "edges": [
+    {
+      "to": "census-acs-summary-file",
+      "type": "complements",
+      "via": "GEOID (tract, block group)",
+      "note": "Complete-count 2020 baseline vs survey estimates."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "state, PUMA",
+      "note": "Controls for ACS weights."
+    },
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "census block GEOID",
+      "note": "Residents vs jobs at block level."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract",
+      "note": "Denominator for lending by neighbourhood."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "tract/county FIPS",
+      "note": "Housing tenure and vacancy."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "county/ZCTA",
+      "note": "Owner-occupied shares."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "complements",
+      "via": "county/place FIPS",
+      "note": "New housing vs 2020 stock."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "complements",
+      "via": "county/tract",
+      "note": "Bank branches vs population."
+    }
+  ],
+  "leads": [
+    {
+      "name": "2020 Census Privacy-Protected Microdata File (PPMF)",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/privacy-protected-microdata-file/",
+      "why": "Person and housing-unit level synthetic microdata (6.9 GB zip) from which DHC tables are tabulated."
+    },
+    {
+      "name": "2020 Detailed DHC-A and DHC-B",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/detailed-dhc-a/",
+      "why": "Detailed race/ethnic and household tables."
+    },
+    {
+      "name": "2010 Census Summary File 1 and 2",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2010/data/",
+      "why": "Previous decennial comparison base."
+    },
+    {
+      "name": "Census Gazetteer and TIGER/Line boundary files",
+      "url": "https://www2.census.gov/geo/tiger/",
+      "why": "Geometry for GEOIDs."
+    },
+    {
+      "name": "UN Statistics Division census microdata and IPUMS International",
+      "url": "https://international.ipums.org/international/",
+      "why": "Harmonised census microdata for 100+ countries; registration."
+    }
+  ]
+}

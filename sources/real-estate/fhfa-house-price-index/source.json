@@ -1,0 +1,182 @@
+{
+  "id": "fhfa-house-price-index",
+  "name": "FHFA House Price Index (all published datasets)",
+  "vertical": "real-estate",
+  "publisher": "Federal Housing Finance Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.fhfa.gov/data/hpi/datasets",
+  "description": "Repeat-sales house price indexes built from Fannie Mae and Freddie Mac mortgage transactions, at national, Census division, state, CBSA/metro, county, ZIP3, ZIP5 and census tract level, purchase-only and all-transactions, plus expanded-data, distress-free and manufactured-housing variants. One row is an index value for a place and period. It is the official benchmark for US house price appreciation and a key input to mortgage credit and collateral models.",
+  "data_types": [
+    "price index",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "txt",
+    "xlsx"
+  ],
+  "identifiers": [
+    "FIPS (state, county, tract)",
+    "CBSA code",
+    "ZIP3",
+    "ZIP5",
+    "Census division"
+  ],
+  "update_frequency": "monthly (monthly index), quarterly (most files), annual (county/ZIP/tract)",
+  "coverage": {
+    "start": "1975",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are static downloads",
+    "endpoints": [
+      "https://www.fhfa.gov/data/hpi/datasets",
+      "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+      "https://www.fhfa.gov/hpi/download/annual/hpi_at_tract.csv",
+      "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_at_state.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 52 static files on one page (csv 5, txt 12, xlsx 35), no auth. Fetcher scrapes the page for links, so new files are picked up automatically. The txt files are duplicates of csv files; many xlsx are twins of csv files but zip5, county, 3zip and cbsa exist only as xlsx (needs an xlsx parser later)."
+  },
+  "license": {
+    "name": "US Government work (public domain); FHFA trademark and endorsement notice applies",
+    "url": "https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy",
+    "redistribution": "yes",
+    "notes": "Section 10 of the FHFA website policy: material produced by federal agencies is generally in the public domain. 'FHFA House Price Index' and 'FHFA HPI' are registered trademarks; cite as 'Source: FHFA HPI' and services using the data must state 'This product uses FHFA data but is neither endorsed nor certified by FHFA' (https://www.fhfa.gov/faqs/hpi, Q32)."
+  },
+  "size": {
+    "records_estimate": 6500000,
+    "bytes_estimate": 300000000,
+    "tokens_estimate": 110000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.6,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Measured file sizes via HEAD on the 52 links: csv 111.6 MB (hpi_at_tract.csv 89.9 MB, hpi_master.csv 17.3 MB), txt 9.6 MB (duplicates of the csv files), xlsx 63.9 MB compressed (hpi_at_zip5 39.8 MB, county 5.3 MB, ...). About 275 MB of unique tabular content (csv plus xlsx taken at ~3x expansion to cell text, which needs an xlsx parse stage) / 2.7 bytes per token (./ofd test) = ~100 M; 110 M kept. xlsx twins of csv files and txt duplicates are why unique_fraction is 0.6.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FHFA HPI downloads page (official)",
+      "url": "https://www.fhfa.gov/data/hpi/datasets",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official static files; fetcher scrapes the download links from this page."
+    },
+    {
+      "name": "FRED series USSTHPI and state HPI",
+      "url": "https://fred.stlouisfed.org/series/USSTHPI",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "FRED mirrors headline FHFA series; the FHFA files are the more complete source."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of files (CSV/TXT first), each capped at 1 MB in sample mode. Full run: 52 files, ~185 MB, a few minutes. xlsx files need a later parser (zip of XML); CSV/TXT cover most content."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "FIPS tract / county",
+      "note": "Tract and county HPI join to HMDA lending by census geography."
+    },
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "derived_from",
+      "note": "HPI is built from Fannie Mae and Freddie Mac mortgage transactions."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "derived_from",
+      "note": "Same GSE transaction base; Freddie loan data carries MSA and ZIP3."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "complements",
+      "note": "FHFA's GSE public use database for loan-level mortgage characteristics."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "FRED republishes headline FHFA HPI series."
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "complements",
+      "note": "Cross-country residential property price index including the US."
+    },
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "note": "Alternative US home value index (ZHVI) from listing/AVM data."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "joins_on",
+      "via": "FIPS",
+      "note": "Demographic context for the same geographies."
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "joins_on",
+      "via": "FIPS / CBSA",
+      "note": "County, tract and CBSA codes used in the annual and metro files."
+    },
+    {
+      "to": "fhfa-conforming-loan-limits",
+      "type": "complements",
+      "via": "FIPS county",
+      "note": "Loan limits are indexed to HPI changes."
+    },
+    {
+      "to": "fhfa-mirs-interest-rate-survey",
+      "type": "complements",
+      "via": "FIPS / date",
+      "note": "Mortgage rates against house price growth."
+    },
+    {
+      "to": "fhfa-uad-puf",
+      "type": "complements",
+      "via": "FIPS tract",
+      "note": "Appraised values behind HPI repeat-sales data."
+    },
+    {
+      "to": "fhfa-nmdb-aggregate-statistics",
+      "type": "complements",
+      "via": "FIPS",
+      "note": "National Mortgage Database uses HPI to update values."
+    }
+  ],
+  "leads": [
+    {
+      "name": "S&P CoreLogic Case-Shiller indexes (via FRED)",
+      "url": "https://fred.stlouisfed.org/release?rid=199",
+      "why": "The other headline US house price index; series are in FRED."
+    },
+    {
+      "name": "FHFA conforming loan limits",
+      "url": "https://www.fhfa.gov/data/conforming-loan-limit",
+      "why": "County-level loan limits keyed by FIPS; drives GSE eligibility."
+    },
+    {
+      "name": "FHFA Duty to Serve / Housing Goals data",
+      "url": "https://www.fhfa.gov/data/housing-goals",
+      "why": "Affordability-related GSE reporting."
+    }
+  ]
+}

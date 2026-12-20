@@ -1,0 +1,144 @@
+{
+  "id": "slovakia-registeruz-annual-reports",
+  "name": "Slovakia Register of Financial Statements: annual reports (vyrocne spravy) as PDF/DOC documents",
+  "vertical": "company-filings",
+  "publisher": "Ministry of Finance of the Slovak Republic / Register uctovnych zavierok (registeruz.sk)",
+  "jurisdiction": "SK",
+  "homepage": "https://www.registeruz.sk/cruz-public/home/api",
+  "description": "The narrative annual reports (individual and consolidated vyrocne spravy) that Slovak companies, cooperatives, associations and public bodies file with the Register of Financial Statements: management report, business review, outlook, governance and notes in Slovak, as PDF, Word or zipped attachments. One record is a report header (entity id, period, filing date, type) with its attachments. The structured statements are a separate source; this adds the prose.",
+  "data_types": [
+    "annual reports",
+    "management reports",
+    "report metadata"
+  ],
+  "formats": [
+    "pdf",
+    "doc",
+    "docx",
+    "zip",
+    "jsonl (metadata)"
+  ],
+  "identifiers": [
+    "idUJ (accounting unit id)",
+    "ICO (via the statements source)",
+    "report id",
+    "attachment id"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; the fetcher uses the shared host throttle (a few requests per second).",
+    "endpoints": [
+      "https://www.registeruz.sk/cruz-public/api/vyrocne-spravy?zmenene-od=2000-01-01&max-zaznamov=10000&pokracovat-za-id={id}",
+      "https://www.registeruz.sk/cruz-public/api/vyrocna-sprava?id={id}",
+      "https://www.registeruz.sk/cruz-public/domain/financialreport/attachment/{attachmentId}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, documented paging; about 155,000 reports means about 155k detail requests plus about 160k attachment downloads (about 400 GB), no per-document limits found. Some attachments are scans or Word files and need OCR or conversion."
+  },
+  "license": {
+    "name": "CC0 1.0 (open data of the Register of Financial Statements)",
+    "url": "https://www.registeruz.sk/cruz-public/home/api",
+    "redistribution": "yes",
+    "notes": "The API documentation and data portal state the data are published as open data under CC0; the reports themselves are the filers' documents."
+  },
+  "size": {
+    "records_estimate": 155005,
+    "bytes_estimate": 397000000000,
+    "tokens_estimate": 1080000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Count: the id list endpoint was paged to the end (cursor 0 to 7,204,621): 155,005 report ids. Mean: 70 random ids from that list, all active, 74 attachments (66 PDF, 4 DOC, 3 DOCX, 1 ZIP), filed 2014-2026; PDF through pdftotext, Word through macOS textutil, whitespace-normalised: 1.53M characters = 488k tokens by the repo estimator (3.13 characters per token for Slovak) = 6,977 tokens per report, 27 of 73 attachments yielded under 200 characters (scans) and count as zero; mean attachment 2.4 MB so 2.56 MB per report. 155,005 x 6,977 = 1.08B tokens, 397 GB. Heavy tail, small sample.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "RegisterUZ open API (official)",
+      "url": "https://www.registeruz.sk/cruz-public/home/api",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "vyrocne-spravy list and vyrocna-sprava detail endpoints; attachment URL found from the portal's download links (/domain/financialreport/attachment/{id}) and verified."
+    },
+    {
+      "name": "slovakia-registeruz (this repo)",
+      "url": "https://www.registeruz.sk/cruz-public/home/api",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Structured statements from the same API; its leads named the annual-reports endpoints."
+    }
+  ],
+  "prior_art_searched": "GitHub for registeruz scrapers (several small community clients for the uctovne-zavierky endpoints, none for attachments), the API help page.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of reports (from the recent end of the id range, deleted ones skipped). Full run pages the id list from 0 (10,000 per call, cursor pokracovat-za-id kept in state.json), writes reports.jsonl and downloads every attachment to attachments/<reportId>_<attachmentId>.<ext> (resumable). About 155k reports, 400 GB; budget days at a polite rate. Skip records with stav ZMAZANE."
+  },
+  "edges": [
+    {
+      "to": "slovakia-registeruz",
+      "type": "complements",
+      "via": "idUJ / report period",
+      "note": "Structured statements of the same entities and periods."
+    },
+    {
+      "to": "slovakia-rpvs-open-data",
+      "type": "joins_on",
+      "via": "ICO",
+      "note": "Public-sector partner register for the same companies."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI / company",
+      "note": "Slovak listed issuers also file ESEF reports."
+    },
+    {
+      "to": "czech-obchodni-rejstrik-open-data",
+      "type": "complements",
+      "via": "company",
+      "note": "Czech counterpart register (shared former state)."
+    },
+    {
+      "to": "denmark-cvr",
+      "type": "complements",
+      "via": "company",
+      "note": "Another national annual-report archive."
+    },
+    {
+      "to": "norway-regnskapsregisteret",
+      "type": "complements",
+      "via": "company",
+      "note": "Another national accounts register."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Accounting Directive 2013/34/EU requires annual reports to be published."
+    }
+  ],
+  "leads": [
+    {
+      "name": "RegisterUZ auditor reports and statements attachments",
+      "url": "https://www.registeruz.sk/cruz-public/home/api",
+      "why": "Auditor reports (spravy audítora) and statement attachments from the same API."
+    },
+    {
+      "name": "Slovak Commercial Bulletin and ORSR",
+      "url": "https://www.orsr.sk/",
+      "why": "Register extracts and company notices."
+    }
+  ]
+}

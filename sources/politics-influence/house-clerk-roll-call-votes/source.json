@@ -1,0 +1,170 @@
+{
+  "id": "house-clerk-roll-call-votes",
+  "name": "US House of Representatives roll-call votes (Clerk official XML, per-member votes with bill numbers)",
+  "vertical": "politics-influence",
+  "publisher": "Office of the Clerk, US House of Representatives",
+  "jurisdiction": "US",
+  "homepage": "https://clerk.house.gov/Votes",
+  "description": "One XML document per House roll call since 1990: Congress, session, legis-num (e.g. H R 7023), vote question, result, timestamp, party totals and every member's recorded vote keyed by bioguide id. It is the official source behind secondary vote datasets and ties each recorded vote to a specific bill number, which makes it the join between sponsorship, lobbying on a bill and how each member voted on financial legislation.",
+  "data_types": [
+    "roll-call votes",
+    "member votes",
+    "vote metadata"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "bioguide id (name-id)",
+    "congress+session+rollcall-num",
+    "legis-num (bill number)"
+  ],
+  "update_frequency": "same day as each vote",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; helper throttles per host. Past the last roll of a year the server returns HTTP 200 with an <xml>Error sanitizing file</xml> stub, which the fetcher treats as end of year.",
+    "endpoints": [
+      "https://clerk.house.gov/evs/{year}/roll{NNN}.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static files but one request per roll call (about 22,000 requests for the full history); simple loop with resume."
+  },
+  "license": {
+    "name": "US Government work (House Clerk), no licence stated",
+    "url": "https://clerk.house.gov/Votes",
+    "redistribution": "yes",
+    "notes": "Official legislative data published by the House Clerk; US federal government works are not subject to copyright in the US, but the site states no explicit licence."
+  },
+  "size": {
+    "records_estimate": 22000,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 500000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.25,
+    "overlaps_with": [
+      "voteview"
+    ],
+    "method": "Roll counts probed by bisection for 13 years (about 360-950 per year, mean ~600) x 37 years = ~22,000 files; mean file 65 KB for 1990-2004 and 94 KB from 2005 (sampled) = ~1.8 GB; 3.6 bytes per token measured by ./ofd test on 12 files. Voteview already holds the per-member votes, so only bill numbers, questions, timestamps and party totals are new.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "unitedstates/congress (votes task)",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Python scrapers that read the same Clerk XML (and Senate LIS XML) into JSON; URL pattern confirmed against it."
+    },
+    {
+      "name": "govtrack bulk votes",
+      "url": "https://www.govtrack.us/developers/data",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Derived JSON of the same votes; GovTrack returned HTTP 403 to automated clients during testing."
+    }
+  ],
+  "prior_art_searched": "GitHub unitedstates/congress, GovTrack developer data, clerk.house.gov/Votes.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of roll calls fetched from the latest full calendar year. Full run loops years 1990..now and roll numbers until three consecutive misses; ~22,000 small requests, resumable by skipping existing files."
+  },
+  "edges": [
+    {
+      "to": "voteview",
+      "type": "complements",
+      "via": "congress + chamber + rollnumber",
+      "note": "Same roll calls; Clerk XML is the official primary with legis-num and timestamps, Voteview adds ideology scores."
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "via": "bioguide id",
+      "note": "Each recorded-vote legislator name-id is the bioguide id."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "legis-num (bill type + number) + congress",
+      "note": "Each roll call is a vote on a numbered bill or resolution."
+    },
+    {
+      "to": "congressional-record",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Floor debate preceding the recorded vote."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "bill number (free text in LD-2 issue descriptions)",
+      "note": "Lobbying on a bill versus how members voted on it."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "bioguide id -> FEC candidate id (congress-legislators)",
+      "note": "Donors versus votes."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "influences",
+      "via": "bill number",
+      "note": "Passage votes lead to enacted public laws."
+    },
+    {
+      "to": "congress-gov-api",
+      "type": "complements",
+      "via": "legis-num (bill type + number) + congress",
+      "note": "Congress.gov API carries the bill record and actions behind each roll call."
+    },
+    {
+      "to": "comparative-agendas-project-us",
+      "type": "complements",
+      "via": "bill_id (congress, type, number)",
+      "note": "CAP gives policy-topic codes (e.g. Banking, Finance and Domestic Commerce) for the bills voted on."
+    },
+    {
+      "to": "legislative-effectiveness-scores",
+      "type": "complements",
+      "via": "bioguide / ICPSR member id",
+      "note": "Member-level legislative effectiveness alongside the votes cast."
+    },
+    {
+      "to": "house-docs-committee-repository",
+      "type": "complements",
+      "via": "bill number in measures considered",
+      "note": "Committee hearings and markups that precede floor votes."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "recipient -> bioguide id",
+      "note": "Campaign money received by the members whose votes are recorded."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Senate roll call vote XML (senate.gov LIS)",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/",
+      "why": "Senate counterpart; returned HTTP 403 to automated clients here, needs a different route (mirror or govinfo)."
+    },
+    {
+      "name": "House Clerk electronic voting archive pre-1990",
+      "url": "https://clerk.house.gov/Votes",
+      "why": "Older votes exist only via Voteview/Congressional Record."
+    }
+  ]
+}

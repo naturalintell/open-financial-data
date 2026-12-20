@@ -1,0 +1,144 @@
+{
+  "id": "direxion-etf-holdings",
+  "name": "Direxion ETF daily holdings (leveraged and thematic, including swaps)",
+  "vertical": "funds",
+  "publisher": "Direxion (Rafferty Asset Management)",
+  "jurisdiction": "US",
+  "homepage": "https://www.direxion.com/etfs",
+  "description": "One keyless CSV per Direxion ETF (about 50 funds such as SOXL, SPXL, TNA, LABU, FAS, TMF) with every position at the latest trade date: equity, swap and futures lines, shares, price, market value, CUSIP and weight. Leveraged and inverse ETFs hold a large share of their exposure in swaps, so this is a window into leveraged retail exposure that fund-level N-PORT shows only quarterly.",
+  "data_types": [
+    "holdings",
+    "derivative exposure"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker",
+    "CUSIP"
+  ],
+  "update_frequency": "daily (trading days)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; robots.txt allows all agents",
+    "endpoints": [
+      "https://www.direxion.com/holdings/<TICKER>.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless CSVs. The fund list page is behind a Cloudflare challenge so the ticker list is hard-coded and verified; new funds need adding. Only the latest day is served."
+  },
+  "license": {
+    "name": "Direxion website terms",
+    "url": "https://www.direxion.com/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "Holdings are published for transparency; no redistribution licence found. Confirm before republishing."
+  },
+  "size": {
+    "records_estimate": 2580,
+    "bytes_estimate": 328600,
+    "tokens_estimate": 136000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Fetched all 50 live CSVs once: 328,642 bytes, 2,581 rows; divided by 2.41 bytes/token measured by ./ofd test on 20 files. ONE daily snapshot; unique_fraction 0.4 given lagged N-PORT overlap.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "direxion.com holdings CSV links",
+      "url": "https://www.direxion.com/etfs",
+      "license": "Direxion terms",
+      "used": "yes",
+      "notes": "CSV pattern taken from the fund pages Download Holdings link and verified."
+    },
+    {
+      "name": "GitHub search direxion holdings csv",
+      "url": "https://github.com/search?q=direxion.com%2Fholdings&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Personal scripts only."
+    }
+  ],
+  "prior_art_searched": "GitHub code search, PyPI, direxion.com.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of tickers (50 known). Full run 50 requests, 330 KB, under a minute. Re-run daily, files are dated by trade date."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP / series",
+      "note": "Daily holdings vs quarterly N-PORT, including swap lines."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Fund ticker to series/class."
+    },
+    {
+      "to": "ssga-spdr-etf-holdings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Underlying names also held by unlevered ETFs."
+    },
+    {
+      "to": "invesco-etf-holdings",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Cross-issuer aggregation of ETF ownership."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ticker",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "via": "swap counterparties",
+      "note": "Swap exposures of leveraged funds appear in public swap dissemination."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Equity lines to issuer CIK."
+    },
+    {
+      "to": "proshares-etf-holdings-nav",
+      "type": "complements",
+      "via": "ticker / CUSIP",
+      "note": "Leveraged ETF peer: ProShares daily holdings and NAV."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ProShares and other leveraged-ETF holdings",
+      "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse",
+      "why": "Largest leveraged family; holdings downloads exist but file URLs need discovery."
+    },
+    {
+      "name": "Direxion fact sheets, NAV history",
+      "url": "https://www.direxion.com/etfs",
+      "why": "Historic NAV and distribution files per fund."
+    }
+  ]
+}

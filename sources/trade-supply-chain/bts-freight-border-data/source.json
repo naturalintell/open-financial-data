@@ -1,0 +1,164 @@
+{
+  "id": "bts-freight-border-data",
+  "name": "BTS freight, port and border datasets (data.bts.gov)",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Department of Transportation, Bureau of Transportation Statistics (with CBP for border data)",
+  "jurisdiction": "US",
+  "homepage": "https://data.bts.gov/",
+  "description": "Open Socrata datasets on US physical trade logistics: monthly inbound border crossings by port and measure (trucks, containers, trains, passengers) at the Canada and Mexico borders back to 1996, the Supply Chain and Freight Indicators panel (container ship capacity calling at US ports, port congestion, freight rail and truck indicators), monthly TEU throughput at the largest container ports, and port-level facility data. Useful as high-frequency real-economy indicators that lead customs and GDP releases.",
+  "data_types": [
+    "time series",
+    "structured",
+    "logistics indicators"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "port code (CBP)",
+    "port name",
+    "state",
+    "border",
+    "indicator id"
+  ],
+  "update_frequency": "monthly (indicators weekly)",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling applies (unauthenticated requests share a pool); 50k rows per page",
+    "endpoints": [
+      "https://data.bts.gov/resource/keg4-3bc2.json",
+      "https://data.bts.gov/resource/y5ut-ibwt.json",
+      "https://data.bts.gov/resource/rd72-aq8r.json",
+      "https://data.bts.gov/api/views/{id}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Socrata JSON, a handful of requests."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bts.gov/privacy-policy",
+    "redistribution": "yes",
+    "notes": "BTS data are published as open government data."
+  },
+  "size": {
+    "records_estimate": 317000,
+    "bytes_estimate": 107000000,
+    "tokens_estimate": 35000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Socrata count(*) per dataset: border crossings 277,772 rows x ~300 B, supply chain indicators 27,521 x ~750 B, port data 8,386 x ~280 B, vehicles 3,228 x ~170 B, TEU 46, top-25 ports 25: ~107 MB; 3.06 bytes/token measured by ./ofd test = ~35M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API docs",
+      "url": "https://dev.socrata.com/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "$limit/$offset/$order paging."
+    },
+    {
+      "name": "sodapy (PyPI)",
+      "url": "https://github.com/xmunoz/sodapy",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Generic Socrata client; plain GETs suffice."
+    }
+  ],
+  "prior_art_searched": "data.bts.gov catalogue via the Socrata discovery API, GitHub search for BTS border crossing downloaders",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = rows per dataset. Full run: ~7 requests, 107 MB. The BTS TransBorder Freight (surface trade by commodity and mode, joined to the Census trade data) is only a web table at bts.gov and not on Socrata; see leads."
+  },
+  "edges": [
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "port/state",
+      "note": "Land-border flows versus recorded merchandise trade."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "ports",
+      "note": "Container ship calls and TEU throughput at US ports."
+    },
+    {
+      "to": "noaa-marinecadastre-ais",
+      "type": "complements",
+      "via": "ports",
+      "note": "AIS arrivals at the same container ports."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series",
+      "note": "BTS Transportation Services Index is on FRED."
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "complements",
+      "via": "Canada-US trade",
+      "note": "Canadian side of border flows."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "fuel and freight",
+      "note": "Energy shipments."
+    },
+    {
+      "to": "fhwa-faf5-freight-flows",
+      "type": "complements",
+      "via": "state, port, mode",
+      "note": "Physical freight volumes behind border and port indicators."
+    },
+    {
+      "to": "usda-ams-ag-transport-data",
+      "type": "complements",
+      "via": "port, mode",
+      "note": "Agricultural freight rates and flows alongside border and port statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BTS TransBorder Freight Data (surface trade by commodity, mode, state)",
+      "url": "https://www.bts.gov/transborder",
+      "why": "Value and weight of US-Canada and US-Mexico freight by mode, commodity and state; downloadable tables."
+    },
+    {
+      "name": "FHWA Freight Analysis Framework FAF5 (origin-destination tonnage and value)",
+      "url": "https://www.bts.gov/faf",
+      "why": "Domestic and international freight flows by commodity, mode, zone; CSV downloads."
+    },
+    {
+      "name": "US Army Corps of Engineers Waterborne Commerce statistics",
+      "url": "https://www.iwr.usace.army.mil/About/Technical-Centers/WCSC-Waterborne-Commerce-Statistics-Center-2/",
+      "why": "Tonnage by port and commodity."
+    },
+    {
+      "name": "Port of Los Angeles and Long Beach container statistics",
+      "url": "https://www.portoflosangeles.org/business/statistics/container-statistics",
+      "why": "Monthly TEU data from the largest US gateway."
+    },
+    {
+      "name": "NY Fed Global Supply Chain Pressure Index",
+      "url": "https://www.newyorkfed.org/research/policy/gscpi",
+      "why": "Monthly index and components; small csv/xlsx."
+    }
+  ]
+}

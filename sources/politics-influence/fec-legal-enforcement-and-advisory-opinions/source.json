@@ -1,0 +1,143 @@
+{
+  "id": "fec-legal-enforcement-and-advisory-opinions",
+  "name": "FEC legal resources: enforcement cases (MURs, ADRs, administrative fines) and advisory opinions with full document PDFs",
+  "vertical": "politics-influence",
+  "publisher": "US Federal Election Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.fec.gov/data/legal/",
+  "description": "The FEC's case files: about 7,670 Matters Under Review, 1,090 ADR cases, 4,470 administrative fines and 2,100 advisory opinions, each with its general counsel's reports, conciliation agreements, statements of reasons and commission votes. Prose on campaign-finance law applied to PACs, super PACs, corporations and individuals; the legal counterpart of the contribution and expenditure bulk data.",
+  "data_types": [
+    "enforcement actions",
+    "legal text",
+    "advisory opinions"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "MUR number",
+    "AO number",
+    "ADR number",
+    "FEC committee ID in text",
+    "respondent names"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1975",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "api.data.gov: 1,000 requests per hour with a free key; DEMO_KEY about 30 per hour. PDFs on www.fec.gov are static files.",
+    "endpoints": [
+      "https://api.open.fec.gov/v1/legal/search/?type={murs|adrs|admin_fines|advisory_opinions}&hits_returned=100&from_hit={n}&api_key=KEY",
+      "https://www.fec.gov/files/legal/murs/{no}/{file}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Documented paged JSON API with a free key, then about 100,000 static PDFs (roughly 11 per MUR, 9 per ADR). Needs only polite throttling. Not live-tested end to end: DEMO_KEY was rate limited after the first calls."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fec.gov/updates/sale-or-use-contributor-information/",
+    "redistribution": "yes",
+    "notes": "Case files are public. Do not use contributor names/addresses from FEC reports for solicitation (52 U.S.C. 30111(a)(4)); that restriction concerns contribution data, not the legal text."
+  },
+  "size": {
+    "records_estimate": 15300,
+    "bytes_estimate": 1100000000,
+    "tokens_estimate": 250000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts from the live API (total_murs 7,670; total_adrs 1,086; total_admin_fines 4,469; total_advisory_opinions 2,097). Live sample: 20 MURs averaged 11.1 documents and 20 ADRs 8.75 documents each. pdftotext on 18 first general counsel's reports (the longest document type in a case, biased upward) averaged 107 KB text. ASSUMED per case: one long report about 100 KB plus ten short documents of 5 KB = about 150 KB per MUR, 80 KB per ADR, 15 KB per administrative fine, 25 KB per AO: 1.15 GB + 87 MB + 67 MB + 52 MB = 1.36 GB; older pre-2000 PDFs are partly scans that yield no text, so x0.8 = 1.1 GB / 4.3 bytes per token = about 250M tokens. Counted as supporting: it is campaign-finance law, finance-adjacent rather than securities or banking. Re-check: per-case text sizes are assumptions from 18 biased-high reports; treat as order-of-magnitude. Counted only if difficulty<=2 text; campaign-finance law is supporting, not core finance.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FEC_API_KEY"
+    ],
+    "steps": [
+      "Open https://api.data.gov/signup/ and request a free key (the form asks for a name and email; do it yourself, the fetcher never does).",
+      "Copy the key from the confirmation email.",
+      "Add the line FEC_API_KEY=<your key> to .env in the repo root.",
+      "Run ./ofd test fec-legal-enforcement-and-advisory-opinions and open .samples/fec-legal-enforcement-and-advisory-opinions/murs.jsonl and pdf/ to confirm records and PDFs. If the PDF dictionary key is not 'url', adjust the doc.get('url') line in fetch.py."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "OpenFEC API documentation (legal search)",
+      "url": "https://api.open.fec.gov/developers/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Endpoint, parameters (type, hits_returned, offset) and response fields taken from the docs and live calls."
+    },
+    {
+      "name": "fecgov/openFEC",
+      "url": "https://github.com/fecgov/openFEC",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Server source; shows the legal document schema."
+    }
+  ],
+  "prior_art_searched": "OpenFEC GitHub, PyPI (python-fec clients, none for legal search), the FEC site legal pages.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "Sample mode takes the first N MURs and their PDFs. Full run pages four case types 100 at a time with from_hit (about 155 API calls) then downloads about 100,000 PDFs, about 1.5 GB; resumable by skipping existing files. Parameter names (from_hit, hits_returned) follow the OpenFEC source, but the sample was NOT live-verified (DEMO_KEY rate limited at a later check): confirm paging with the first test run once a key is set."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "reports_on",
+      "via": "committee ID / respondent name",
+      "note": "Enforcement cases concern the committees and donors in the contribution data."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "52 U.S.C. / 11 CFR",
+      "note": "FEC rulemakings and policy statements cite the same law."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "complements",
+      "via": "docket (FEC rulemakings)",
+      "note": "Public comments on FEC rules."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "52 U.S.C. 30101 et seq.",
+      "note": "Federal Election Campaign Act."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "via": "respondent",
+      "note": "Criminal referrals of campaign finance violations."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "respondent / case name",
+      "note": "Court challenges and FEC enforcement suits."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenFEC /legal/docs and /legal/citation endpoints",
+      "url": "https://api.open.fec.gov/developers/",
+      "why": "Single-document and citation lookups; useful for linking AOs to statutes."
+    },
+    {
+      "name": "FEC Federal Register notices and policy statements",
+      "url": "https://www.fec.gov/legal-resources/federal-register-notices/",
+      "why": "Rulemaking text outside the case files."
+    }
+  ]
+}

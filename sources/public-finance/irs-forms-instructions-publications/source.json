@@ -1,0 +1,150 @@
+{
+  "id": "irs-forms-instructions-publications",
+  "name": "IRS forms, instructions and publications (current and prior years, 1970s-present, PDF)",
+  "vertical": "public-finance",
+  "publisher": "US Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/forms-instructions",
+  "description": "Every IRS tax form (1040, 1120, 1065, 5471, 8858, 8990, Schedule M-3, 990 and hundreds more), its line-by-line instructions, the numbered publications (Pub 15, 334, 535, 542, 550, 970...) and notices, as PDFs, plus the archive of prior-year editions back to the 1970s. The instructions are the plain-language statement of what each tax rule requires and where the numbers on a return come from, so they explain the meaning of every SOI, 990 and corporate return field.",
+  "data_types": [
+    "tax forms",
+    "tax instructions",
+    "tax publications"
+  ],
+  "formats": [
+    "pdf"
+  ],
+  "identifiers": [
+    "form number (e.g. 1120, 5471)",
+    "publication number",
+    "revision date",
+    "tax year",
+    "IRC section references"
+  ],
+  "update_frequency": "continuous (each form revised annually; new year editions in autumn)",
+  "coverage": {
+    "start": "1970s (prior-year archive; many instructions from 1990)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No documented limit; shared helper throttles to 5 req/s. www.irs.gov (Akamai) refuses some paths such as /downloads/irs-pdf, use the sitemap-listed /pub/ paths.",
+    "endpoints": [
+      "https://www.irs.gov/sitemap.xml?page={1..12}",
+      "https://www.irs.gov/pub/irs-pdf/{f|i|p|n}{number}.pdf",
+      "https://www.irs.gov/pub/irs-prior/{f|i|p}{number}--{year}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Static PDFs listed in the sitemap, no auth, but 27.6k downloads (about 11 GB, roughly 2 hours at 5 req/s) and PDF text extraction needed afterwards; some old prior-year PDFs (about 15 percent in the re-check sample) are scans with no text layer."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.law.cornell.edu/uscode/text/17/105",
+    "redistribution": "yes",
+    "notes": "IRS publications are works of the US government (17 USC 105). The irs.gov site-terms URL cited earlier now returns 404, hence the statute link."
+  },
+  "size": {
+    "records_estimate": 27634,
+    "bytes_estimate": 11000000000,
+    "tokens_estimate": 240000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sitemap lists 3,144 current and 24,490 prior-year PDFs (counted). pdftotext on random PDFs, pooling three independent samples (first pass 24+24, re-checks 14+14 and 20+50): current mean about 21k characters, prior mean about 38k characters (scans count as 0; about 15 percent of prior PDFs had no text). 3,144 x 21k + 24,490 x 38k = about 1.0B characters / about 4.0 chars per token = about 240M tokens. The first estimate was 150M; the spread between samples is large (prior-year standard error about 17 percent), so treat as 200-280M. Year-over-year editions of the same form share much text; they are counted as separate documents.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub search for IRS forms scrapers; IRS 'Forms and instructions' page and sitemap used instead. Existing GitHub projects mostly fetch single forms.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit counts current PDFs in name order. Full run downloads 3,144 current files into current/ then 24,490 prior-year files into prior/ (about 11 GB, around 2 hours at 5 req/s), resumable by skipping existing files; 403/404 are skipped. manifest.jsonl lists every URL. Text extraction (pdftotext) is a later stage. A /forms-pubs/ listing page also exists but is disallowed for crawling in robots.txt, so the sitemap is used."
+  },
+  "edges": [
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "form numbers",
+      "note": "IRM parts 3 and 4 describe how each form is processed and examined."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "via": "IRC section references in instructions",
+      "note": "Instructions explain the statutory duty behind each line."
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "Treas. Reg. citations",
+      "note": "Instructions cite regulations."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "governs",
+      "via": "Form 990 series instructions",
+      "note": "The instructions define each field of the 990 e-file XML."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "governs",
+      "via": "form line items",
+      "note": "SOI tables aggregate form line items defined by these instructions."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "via": "form numbers, IRC sections",
+      "note": "Rulings interpret the rules the forms implement."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "OMB control number, form number in Paperwork Reduction Act notices",
+      "note": "PRA notices and Treasury Decisions in the Federal Register announce form and regulation changes; the forms are not derived from them."
+    },
+    {
+      "to": "taxcalc-policy-parameters",
+      "type": "complements",
+      "via": "tax year, form line items (standard deduction, brackets)",
+      "note": "Tax-Calculator encodes the numbers that the form instructions print each year."
+    },
+    {
+      "to": "irs-form-8871-8872-political-organizations",
+      "type": "governs",
+      "via": "Form 8871 / 8872 instructions",
+      "note": "Instructions for the political-organisation disclosure forms."
+    },
+    {
+      "to": "irs-form-990n-epostcard",
+      "type": "governs",
+      "via": "Form 990-N instructions",
+      "note": "Instructions for the e-Postcard filing."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS Publication 1220 and IRS e-file schemas (MeF Business Return schemas)",
+      "url": "https://www.irs.gov/e-file-providers/modernized-e-file-mef-schemas-and-business-rules",
+      "why": "XML schemas and business rules for corporate/partnership returns; machine-readable definition of every return field."
+    },
+    {
+      "name": "IRS Internal Revenue Bulletin Cumulative Bulletins",
+      "url": "https://www.irs.gov/pub/irs-irbs/",
+      "why": "Already covered by irs-written-determinations at the weekly level."
+    },
+    {
+      "name": "IRS Tax Treaty documents",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/tax-treaty-documents",
+      "why": "Treaty texts and technical explanations (see us-income-tax-treaties if built)."
+    }
+  ]
+}

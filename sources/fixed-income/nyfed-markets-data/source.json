@@ -1,0 +1,179 @@
+{
+  "id": "nyfed-markets-data",
+  "vertical": "fixed-income",
+  "name": "NY Fed Markets Data API (reference rates, SOMA, repo, primary dealers)",
+  "publisher": "Federal Reserve Bank of New York",
+  "jurisdiction": "US",
+  "homepage": "https://markets.newyorkfed.org/static/docs/markets-api.html",
+  "description": "Keyless JSON API with the New York Fed's market data: SOFR/EFFR/OBFR/TGCR/BGCR reference rates with percentiles and volumes, security-level SOMA holdings (Treasury, agency, MBS) for every as-of date since 2003, repo and reverse-repo, Treasury, agency MBS and securities-lending operation results, FR 2004 primary dealer positions, financing and transactions (1,500+ series), and dealer market share. This is the operation- and CUSIP-level data under the daily rate series everyone else republishes.",
+  "data_types": [
+    "reference rates",
+    "holdings",
+    "operations",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "CUSIP",
+    "operation id",
+    "primary dealer keyid",
+    "date"
+  ],
+  "update_frequency": "daily (rates, operations); weekly (SOMA, primary dealers)",
+  "coverage": {
+    "start": "2000 (rates); 2003 (SOMA); 2013 (primary dealers series break SBN2013+)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; one request per 0.2 s used",
+    "endpoints": [
+      "https://markets.newyorkfed.org/api/rates/all/search.json?startDate=&endDate=",
+      "https://markets.newyorkfed.org/api/soma/asofdates/list.json",
+      "https://markets.newyorkfed.org/api/soma/{tsy|agency}/get/asof/{date}.json",
+      "https://markets.newyorkfed.org/api/pd/list/timeseries.json",
+      "https://markets.newyorkfed.org/api/pd/get/{keyid}.json",
+      "https://markets.newyorkfed.org/api/rp/results/search.json",
+      "https://markets.newyorkfed.org/api/{tsy|ambs|seclending}/all/results/details/search.json",
+      "https://markets.newyorkfed.org/static/docs/markets-api.yml"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON with simple date-range and as-of-date URLs; about 3,000 requests for everything, no auth."
+  },
+  "license": {
+    "name": "NY Fed Terms of Use",
+    "url": "https://www.newyorkfed.org/privacy/termsofuse",
+    "redistribution": "conditional",
+    "notes": "Terms allow copying, distribution and derivative works for personal or business purposes if NY Fed copyright notices and source are kept, modifications are labelled, and no more restrictive terms are imposed. Automated access is allowed if it does not interfere with the site; the Markets API pages may add rules."
+  },
+  "size": {
+    "records_estimate": 3000000,
+    "bytes_estimate": 6350000000,
+    "tokens_estimate": 1620000000,
+    "kind": "tabular",
+    "method": "Later re-measure: 1,223 SOMA as-of dates. The agency endpoint returns agency debt plus all MBS rows (identical to /soma/mbs), so only tsy and agency are fetched (the earlier plan double counted MBS). Summed 49 sampled agency files (every 25th date) = 5.9 GB for all dates; tsy 0.115 GB (sampled); securities lending about 0.17 GB, primary dealer about 0.08 GB, repo/ops about 0.05 GB: about 6.35 GB at 3.92 bytes/token from ./ofd test = 1.62B tokens. Weekly SOMA snapshots repeat most CUSIPs, so the information content is lower than the token count.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "prior_art": [
+    {
+      "name": "Jaldekoa/nyfedapi",
+      "url": "https://github.com/Jaldekoa/nyfedapi",
+      "license": "MIT (per PyPI)",
+      "used": "consulted",
+      "notes": "Wrapper listing all ten endpoint families; used to cross-check endpoint paths."
+    },
+    {
+      "name": "alejandroBallesterosC/nyfed-markets-client",
+      "url": "https://github.com/alejandroBallesterosC/nyfed-markets-client",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Another client around the same REST paths."
+    },
+    {
+      "name": "NY Fed Markets API swagger spec",
+      "url": "https://markets.newyorkfed.org/static/docs/markets-api.yml",
+      "license": "publisher docs",
+      "used": "yes",
+      "notes": "Official OpenAPI file; endpoint paths follow it."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit=N takes N tasks round-robin over five groups (rates by year, soma, pd, ops, other), newest first. Full run: about 27 rates years, 1,223 x 2 SOMA snapshot requests (tsy and agency; the agency file already holds the MBS rows, so /soma/mbs is skipped), 1,540 primary dealer series, about 60 ops files; roughly 6 GB and 30-40 minutes at 5 requests/s. Resumable (existing files skipped). SOMA agency/mbs holdings before 2009 are tiny or empty."
+  },
+  "edges": [
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "SOMA Treasury holdings are part of Treasury debt outstanding."
+    },
+    {
+      "to": "treasurydirect-auctions",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Securities bought by the Fed are the ones auctioned here."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "date",
+      "note": "Policy and repo rates versus the par curve."
+    },
+    {
+      "to": "ofr-short-term-funding-monitor",
+      "type": "complements",
+      "via": "series",
+      "note": "OFR republishes NY Fed rates and primary dealer data (NYPD, FNYR datasets)."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "note": "SOMA and repo operations carry out FOMC directives."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series",
+      "note": "FRED carries SOFR, EFFR and WALCL derived from these."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "note": "Flow-of-funds holdings versus SOMA detail."
+    },
+    {
+      "to": "sec-nmfp-data-sets",
+      "type": "complements",
+      "note": "Money funds are the main reverse-repo counterparties."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Map SOMA CUSIPs to FIGIs."
+    },
+    {
+      "to": "fed-h41-weekly-release-archive",
+      "type": "complements",
+      "via": "SOMA holdings",
+      "note": "H.4.1 reports the SOMA holdings in the NY Fed API"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Fed H.4.1 weekly balance sheet release",
+      "url": "https://www.federalreserve.gov/releases/h41/",
+      "why": "Weekly Fed balance sheet and factors affecting reserves; text and tables."
+    },
+    {
+      "name": "NY Fed Guide Sheets (operation schedules)",
+      "url": "https://markets.newyorkfed.org/api/guidesheets/",
+      "why": "Endpoint exists (needs a type argument); pre-announced open market operations."
+    },
+    {
+      "name": "FRBNY Central bank liquidity swap operations",
+      "url": "https://markets.newyorkfed.org/api/fxs/all/latest.json",
+      "why": "Empty at test time, historic operations 2008-; small."
+    },
+    {
+      "name": "Fed SOMA annual report PDFs",
+      "url": "https://www.newyorkfed.org/markets/annual-reports",
+      "why": "Text on balance sheet operations."
+    }
+  ],
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

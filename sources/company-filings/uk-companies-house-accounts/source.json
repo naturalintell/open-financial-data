@@ -1,0 +1,160 @@
+{
+  "id": "uk-companies-house-accounts",
+  "name": "Companies House Free Accounts Data Product (iXBRL/XBRL annual accounts)",
+  "vertical": "company-filings",
+  "publisher": "Companies House (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://download.companieshouse.gov.uk/en_accountsdata.html",
+  "description": "Daily zip files holding the machine-readable annual accounts (inline XBRL .html, legacy XBRL .xml and iXBRL packages) that UK companies filed electronically the previous working day: about 15,000 account files per daily zip, covering roughly 75% of the ~5 million accounts filed each year. Contains balance sheets, profit and loss, notes, directors' reports and auditors' reports of every size of company, tagged to the FRC taxonomies.",
+  "data_types": [
+    "annual accounts",
+    "iXBRL financial statements",
+    "notes to accounts",
+    "directors reports"
+  ],
+  "formats": [
+    "ixbrl (xhtml)",
+    "xbrl",
+    "zip"
+  ],
+  "identifiers": [
+    "Companies House company number",
+    "balance sheet date",
+    "FRC taxonomy concepts",
+    "LEI (where tagged)"
+  ],
+  "update_frequency": "daily (Tuesday-Saturday)",
+  "coverage": {
+    "start": "rolling window only (7 days since 8 Dec 2026); full history is no longer online",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are 90-140 MB each and can take minutes to download.",
+    "endpoints": [
+      "https://download.companieshouse.gov.uk/en_accountsdata.html",
+      "https://download.companieshouse.gov.uk/Accounts_Bulk_Data-{yyyy-mm-dd}.zip",
+      "https://download.companieshouse.gov.uk/en_monthlyaccountsdata.html"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless static zips, but Companies House removed older files: from 8 Dec 2026 each daily file stays up for only 7 days, so history can only be accumulated by running the fetcher at least weekly (daily is safest). Parsing iXBRL needs a third-party library. Re-check 2026-12-11: the monthly-archive page lists no file at present and the historic archive page (historicmonthlyaccountsdata.html) returned 503, so only the 7-day daily window is retrievable; guessed monthly names (Accounts_Monthly_Data-<Month><Year>.zip) return 404."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 (as for Companies House open data)",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "redistribution": "conditional",
+    "notes": "Companies House states the files are provided free of charge and not supported; check the terms on the product page before redistributing the raw accounts. Attribution required."
+  },
+  "size": {
+    "records_estimate": 110000,
+    "bytes_estimate": 8000000000,
+    "tokens_estimate": 115000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit re-derivation of what is actually collectable. Only 7 daily zips are online (Companies House keeps each for 7 days; older monthly archives are no longer served), listed 2026-12-11: about 16,000 account files each (newest zip 16,069 files, 65 KB mean uncompressed), about 110k files, about 7 GB. Visible-text tokens measured on 120 files drawn at random across the newest zip (ix:header removed, tags stripped, repo estimator): mean 1,062 tokens per file (76 KB mean raw, 72 bytes per token, in line with the 75.7 harness figure); 110k x 1,062 = about 115M tokens. The previous 3.4B counted one year of future flow (about 3.9M files a year x about 870 tokens) that cannot be fetched now; if the fetcher is scheduled at least weekly the flow adds roughly 3.5-4B tokens a year. Counts the standing window only.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "uktrade/stream-read-xbrl",
+      "url": "https://github.com/uktrade/stream-read-xbrl",
+      "license": "MIT (per repository)",
+      "used": "consulted",
+      "notes": "Streaming parser for these exact daily zips; parsing is a later stage, the fetcher saves the raw files."
+    },
+    {
+      "name": "drkane/ixbrl-parse",
+      "url": "https://github.com/drkane/ixbrl-parse",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "iXBRL parser mentioned in community write-ups of this product."
+    },
+    {
+      "name": "ONSBigData/parsing_company_accounts",
+      "url": "https://github.com/ONSBigData/parsing_company_accounts",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "ONS parser for the older XBRL and iXBRL files."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for Companies House accounts bulk downloaders and iXBRL parsers; the listing-page + Range approach follows the official page.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts account files streamed out of the newest daily zip by HTTP Range. Full run downloads every zip listed on the daily and monthly pages (about 7 x 100 MB now). Companies House keeps only 7 days online, so run it at least weekly and keep the zips; the archive of 2008-2026 monthly files that used to be linked is no longer served."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "File names embed the company number."
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "complements",
+      "via": "company number",
+      "note": "Filing history in the API lists the same accounts as PDFs and metadata."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI / XBRL taxonomy",
+      "note": "Listed-company iXBRL annual reports in ESEF format, same Inline XBRL technology."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Control structure for the same companies."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Companies Act 2006 requires filing of these accounts."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "complements",
+      "via": "XBRL concepts",
+      "note": "US counterpart: structured financial facts from XBRL filings."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Some accounts tag the LEI of the reporting entity."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Companies House historic accounts archive (monthly zips 2008-2025)",
+      "url": "https://download.companieshouse.gov.uk/en_historicaccountsdata.html",
+      "why": "Used to hold years of monthly bulk accounts; no longer served, so ask Companies House or check web archives."
+    },
+    {
+      "name": "Companies House Document API (PDF/XHTML accounts per filing)",
+      "url": "https://developer-specs.company-information.service.gov.uk/document-api/reference",
+      "why": "Per-filing accounts including non-electronic ones; needs the free API key."
+    },
+    {
+      "name": "FRC UK Accounting Taxonomy",
+      "url": "https://www.frc.org.uk/library/standards-codes-policy/accounting-and-reporting-policy/frc-taxonomies/",
+      "why": "Concept definitions needed to interpret the tagged facts."
+    },
+    {
+      "name": "Companies House Accounts data on archive.org / third-party mirrors",
+      "url": "https://archive.org/search?query=companies+house+accounts+bulk",
+      "why": "The pre-2026 monthly accounts archive is no longer hosted by Companies House; mirrors may exist."
+    }
+  ]
+}

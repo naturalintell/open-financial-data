@@ -1,0 +1,139 @@
+{
+  "id": "redfin-data-center",
+  "name": "Redfin Data Center (housing market, price drops, cancellations, investors, luxury, affordability)",
+  "vertical": "real-estate",
+  "publisher": "Redfin Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://www.redfin.com/news/data-center/",
+  "description": "Redfin's free downloadable housing market statistics, built from MLS listings and its own brokerage: median sale and list prices, homes sold, new listings, inventory, days on market, sale-to-list ratios, price drops, delistings, contract cancellations, buyer/seller balance, investor purchases, luxury versus non-luxury, all-cash and loan-type shares, starter homes and affordability. One row is a region, property type and period, at monthly or weekly frequency, from country down to ZIP code and neighborhood.",
+  "data_types": [
+    "listings statistics",
+    "price statistics",
+    "time series"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Redfin region id",
+    "FIPS / county name",
+    "CBSA (metro)",
+    "ZIP5",
+    "state"
+  ],
+  "update_frequency": "weekly (Thursdays) and monthly",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented for the S3 bucket; the downloads page itself serves a bot challenge to repeated requests, so the fetcher falls back to a built-in path list.",
+    "endpoints": [
+      "https://www.redfin.com/news/data-center/downloads/",
+      "https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_data_center/{dataset}/{frequency}/{geography}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "106 public CSVs on S3, no auth. The previous redfin_market_tracker/*.tsv000.gz files now return 403, so the new redfin_data_center layout is used. The download page throws a robot challenge after a few hits; do not bypass, use the embedded path list. Large (about 40 GB) but a handful of requests."
+  },
+  "license": {
+    "name": "Redfin Data Center: non-commercial use only, with attribution to Redfin",
+    "url": "https://www.redfin.com/news/data-center/downloads/",
+    "redistribution": "conditional",
+    "notes": "The Data Center downloads page states: 'Data may be used for non-commercial purposes only, with attribution to Redfin' (questions: economics@rocket.com). Redfin's general Terms of Use also forbid automated crawling of the Sites, but the CSVs are published for download on a public S3 bucket. All rights reserved otherwise; commercial corpus use needs Redfin's permission."
+  },
+  "size": {
+    "records_estimate": 160000000,
+    "bytes_estimate": 39765000000,
+    "tokens_estimate": 16500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "zillow-research-data"
+    ],
+    "method": "Summed Content-Length of all 106 files via ranged requests: 39.77 GB, of which 8.2 GB are top-50 subsets of the all-regions files (duplicates). 39.77 GB / 2.41 bytes per token measured by ./ofd test on a 5-file sample of country-level files (zip-level files have longer region strings so the ratio may be a bit better). unique_fraction 0.75 for subset files and statistical overlap with other listing-derived series.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Redfin Data Center downloads (official)",
+      "url": "https://www.redfin.com/news/data-center/downloads/",
+      "license": "Redfin terms",
+      "used": "yes",
+      "notes": "The page's own JavaScript lists every file path and the S3 base URL; fetcher reuses them."
+    },
+    {
+      "name": "reteps/redfin",
+      "url": "https://github.com/reteps/redfin",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Wrapper over Redfin's unofficial listing API (property level); not used because the bulk CSVs exist and the unofficial API discourages heavy use."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = number of files (country/state/metro first), capped at 1 MB each. Full run: 106 files, ~40 GB, resumable; zip_code and neighborhood files are the largest (multi-GB). Paths come from KNOWN in fetch.py, merged with the page's list when it is reachable."
+  },
+  "edges": [
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "note": "Competing listing-derived housing indicators at similar geographies."
+    },
+    {
+      "to": "realtor-com-research-data",
+      "type": "complements",
+      "note": "Same MLS-derived inventory and pricing metrics from another portal."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "note": "Official repeat-sales index to compare against Redfin sale prices."
+    },
+    {
+      "to": "census-building-permits",
+      "type": "joins_on",
+      "via": "FIPS / CBSA",
+      "note": "Supply pipeline for the same counties and metros."
+    },
+    {
+      "to": "freddie-mac-pmms",
+      "type": "complements",
+      "note": "Mortgage rates (PMMS) drive Redfin affordability, cancellations and price-drop series."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "FIPS county / CBSA",
+      "note": "Loan type and all-cash shares correspond to HMDA lending by geography."
+    },
+    {
+      "to": "inside-airbnb",
+      "type": "complements",
+      "via": "city / metro",
+      "note": "Short-term rental supply against home sales and listings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Redfin Housing Market News articles",
+      "url": "https://www.redfin.com/news/",
+      "why": "Prose market commentary built on this data; a text source."
+    },
+    {
+      "name": "Redfin market tracker (legacy tsv000.gz)",
+      "url": "https://redfin-public-data.s3.us-west-2.amazonaws.com/redfin_market_tracker/city_market_tracker.tsv000.gz",
+      "why": "Previous bulk layout, now 403; documents what the older files held."
+    }
+  ]
+}

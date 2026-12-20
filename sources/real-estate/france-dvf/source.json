@@ -1,0 +1,157 @@
+{
+  "id": "france-dvf",
+  "name": "France DVF (Demandes de valeurs foncières géolocalisées)",
+  "vertical": "real-estate",
+  "publisher": "DGFiP / Etalab (data.gouv.fr)",
+  "jurisdiction": "FR",
+  "homepage": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+  "description": "Every property sale notarised in France (except Alsace-Moselle and Mayotte) in a rolling five-year window, one row per mutation line: date, nature, price, address, INSEE commune, cadastral parcel id, property type, built area, rooms, land area and coordinates. It is the open reference for French house prices and a join key to cadastre and census data.",
+  "data_types": [
+    "property transactions",
+    "geolocated",
+    "structured"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "id_mutation",
+    "cadastral parcel id (id_parcelle)",
+    "INSEE commune code",
+    "code postal",
+    "département"
+  ],
+  "update_frequency": "semi-annual",
+  "coverage": {
+    "start": "2021-07",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on static.data.gouv.fr",
+    "endpoints": [
+      "https://www.data.gouv.fr/api/1/datasets/5cc1b94a634f4165e96436c1/",
+      "https://static.data.gouv.fr/resources/demandes-de-valeurs-foncieres-geolocalisees/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open gzipped CSVs listed by the data.gouv.fr API; no auth. The previous 2014-2020 files and the per-department archive are being deleted (31 Nov 2026 per the dataset page), so older years need the DGFiP original (lead)."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence 2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Free reuse with attribution. Personal-data caution: addresses of individuals' sales."
+  },
+  "size": {
+    "records_estimate": 21000000,
+    "bytes_estimate": 3950000000,
+    "tokens_estimate": 1670000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API filesize of the six yearly/semester gz files totals 609 MB (matches the combined dvf.csv.gz of 609 MB). ./ofd test measured 19.5 MB of CSV from 3 MB of gz (6.5x expansion), so ~3.95 GB raw, divided by 2.36 bytes per token measured. Rows: 103,459 in 19.5 MB sample => ~21 million.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.gouv.fr DVF geolocated dataset (official)",
+      "url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "Resource list via the data.gouv.fr API."
+    },
+    {
+      "name": "cquest/dvf_as_api",
+      "url": "https://github.com/cquest/dvf_as_api",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Proof-of-concept micro API over the same DVF data; not needed for bulk."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI, publisher developer pages, web search",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = megabytes of the newest gz file, gunzipped from the truncated download. Full run downloads the 6 yearly/semester .csv.gz files (609 MB total, resumable) and leaves the combined dvf.csv.gz alone to avoid duplication."
+  },
+  "edges": [
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "complements",
+      "note": "UK transaction register."
+    },
+    {
+      "to": "nyc-acris",
+      "type": "complements",
+      "note": "New York transaction register."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN / commune",
+      "note": "Company registry; corporate sellers and buyers (SCI) in DVF can be matched by address."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "reports_on",
+      "note": "Property disputes and tax case law concern these transactions."
+    },
+    {
+      "to": "bis-property-prices",
+      "type": "complements",
+      "note": "French residential price index in BIS statistics."
+    },
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "note": "Eurostat house price index for France built on notarial data."
+    },
+    {
+      "to": "nsw-property-sales-information",
+      "type": "complements",
+      "via": null,
+      "note": "Australian (New South Wales) transaction register."
+    },
+    {
+      "to": "france-ban-base-adresse-nationale",
+      "type": "joins_on",
+      "via": "address / coordinates",
+      "note": "BAN gives the geocoded address of each DVF sale (shared address key)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DVF original files 2014-2020 (DGFiP)",
+      "url": "https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres",
+      "why": "Pre-2021 transactions in the original pipe-delimited format."
+    },
+    {
+      "name": "Cadastre Etalab (parcel geometry)",
+      "url": "https://cadastre.data.gouv.fr/datasets/cadastre-etalab",
+      "why": "Parcel polygons keyed by id_parcelle."
+    },
+    {
+      "name": "BAN Base adresse nationale",
+      "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/",
+      "why": "National address database for geocoding."
+    },
+    {
+      "name": "Notaires de France / Perval price database",
+      "url": "https://www.notaires.fr/fr/immobilier-fiscalite/prix-et-tendances-de-limmobilier",
+      "why": "Notaire-reported price statistics; commercial licence."
+    },
+    {
+      "name": "Observatoire des loyers",
+      "url": "https://www.observatoires-des-loyers.org/",
+      "why": "Rent observatory data by agglomeration."
+    }
+  ]
+}

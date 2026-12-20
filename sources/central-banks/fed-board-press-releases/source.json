@@ -1,0 +1,205 @@
+{
+  "id": "fed-board-press-releases",
+  "name": "Federal Reserve Board press releases 2006-present (FOMC statements, rule actions, enforcement, facilities) with release times",
+  "vertical": "central-banks",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+  "description": "Every Federal Reserve Board press release since 2006: FOMC statements and implementation notes, discount-rate and facility announcements, swap-line actions, stress-test results, capital and supervisory rule proposals and finals, interagency announcements, and enforcement actions. Each page states the date and the release time ('For release at 2:00 p.m. EDT') and full text, so each is a timestamped regulatory or monetary event to line up with yields, bank stocks and credit spreads.",
+  "data_types": [
+    "press releases",
+    "regulatory announcements",
+    "FOMC statements",
+    "event timestamps"
+  ],
+  "formats": [
+    "html"
+  ],
+  "identifiers": [
+    "release id (category + date + letter)",
+    "FOMC meeting date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No documented limit; the harness throttles to 5 requests/second per host.",
+    "endpoints": [
+      "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/{YYYY}-press.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/{YYYY}all.htm",
+      "https://www.federalreserve.gov/newsevents/pressreleases/{category}{YYYYMMDD}{a}.htm",
+      "https://www.federalreserve.gov/feeds/press_all.xml"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTML with year index pages; about 5,000 to 6,000 page requests. Release time must be parsed from the 'For release at' line."
+  },
+  "license": {
+    "name": "U.S. government work; Federal Reserve Board website policy",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are public; some linked third-party material may carry its own rights."
+  },
+  "size": {
+    "records_estimate": 5500,
+    "bytes_estimate": 45000000,
+    "tokens_estimate": 3300000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "fomc-documents",
+      "fed-enforcement-actions"
+    ],
+    "method": "The 2020 year index lists 220 releases; assumed about 250 per year over 21 years = 5,500 releases. The saved article block is about 8 KB html per release (sample: 12 releases, 276 KB incl. index), about 600 tokens of visible text each (8 KB / 14 bytes per token as for pdf-like extracted text) = about 3.3M tokens. Monetary-policy statements also exist in fomc-documents and enforcement releases in fed-enforcement-actions, hence 0.8.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve Board RSS feeds",
+      "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "press_all.xml covers only the most recent items."
+    },
+    {
+      "name": "Fed press release archive pages",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Year index structure."
+    }
+  ],
+  "prior_art_searched": "Fed developer pages, GitHub (federalreserve press release scraper).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts release pages, newest first. Full run walks every year index since 2006 (2006-2015 use YYYYall.htm, 2016+ YYYY-press.htm) and downloads every linked release, keeping only the <div id=\"article\"> block. Pre-2006 releases are on separate archive pages (lead)."
+  },
+  "edges": [
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "FOMC meeting date",
+      "note": "The monetary-policy press release for each meeting is the statement."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "reports_on",
+      "via": "action date and institution",
+      "note": "Enforcement releases link to the orders."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "rule and docket",
+      "note": "Release announces rules later published in the Federal Register."
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "reports_on",
+      "via": "stress test year",
+      "note": "Annual result releases."
+    },
+    {
+      "to": "fed-sr-letters",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Supervisory letters announced in releases."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "influences",
+      "via": "release date and time",
+      "note": "Yield reaction to 2:00 pm statements."
+    },
+    {
+      "to": "frbsf-monetary-policy-surprises",
+      "type": "reports_on",
+      "via": "FOMC announcement date",
+      "note": "Statement time is the event time for the surprise window."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "reports_on",
+      "via": "institution",
+      "note": "Enforcement and merger approvals concern these banks."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD",
+      "note": "Bank holding company approvals and enforcement."
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "reports_on",
+      "via": "rule",
+      "note": "Capital rule announcements implement Basel standards."
+    },
+    {
+      "to": "fed-pandemic-facilities-documents",
+      "type": "reports_on",
+      "via": "facility announcement date",
+      "note": "Emergency facility announcements."
+    },
+    {
+      "to": "nyfed-crisis-programs-archive",
+      "type": "reports_on",
+      "via": "facility announcement date",
+      "note": "Crisis programme launches announced here."
+    },
+    {
+      "to": "atlanta-fed-market-probability-tracker",
+      "type": "influences",
+      "via": "FOMC meeting date",
+      "note": "Decisions resolve implied probabilities."
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "influences",
+      "via": "FOMC decision timestamp",
+      "note": "Decisions resolve prediction-market contracts."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "influences",
+      "via": "release date and time",
+      "note": "Volatility reaction to FOMC releases."
+    },
+    {
+      "to": "fed-resolution-plans",
+      "type": "reports_on",
+      "via": "institution and date",
+      "note": "Resolution-plan announcements."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "via": "date",
+      "note": "Speeches and testimony by the same officials."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Federal Reserve press releases 1996-2005 archive",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/2005all.htm",
+      "why": "Earlier years (including 2001 and 2003 policy shifts)."
+    },
+    {
+      "name": "FOMC implementation notes and PDF originals",
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/",
+      "why": "Original PDF statements with release time."
+    }
+  ]
+}

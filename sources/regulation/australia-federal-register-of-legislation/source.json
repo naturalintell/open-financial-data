@@ -1,0 +1,165 @@
+{
+  "id": "australia-federal-register-of-legislation",
+  "name": "Australia Federal Register of Legislation: in-force Acts, legislative and notifiable instruments (OData API + EPUB)",
+  "vertical": "regulation",
+  "publisher": "Office of Parliamentary Counsel, Australia",
+  "jurisdiction": "AU",
+  "homepage": "https://www.legislation.gov.au/",
+  "description": "Official register of Commonwealth legislation: about 51,700 in-force titles (4,800 Acts incl. the Corporations Act 2001, Banking Act 1959, ASIC Act; 24,000 legislative instruments incl. ASIC, APRA and Treasury instruments; notifiable instruments, gazettes), each with versions history and authorised EPUB text of the current compilation. English.",
+  "data_types": [
+    "statutes",
+    "legislative instruments",
+    "version histories",
+    "epub text"
+  ],
+  "formats": [
+    "json",
+    "epub"
+  ],
+  "identifiers": [
+    "titleId (e.g. C2004A00818)",
+    "registerId",
+    "compilation number",
+    "title name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1901",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; throttled 0.2 s per request, $top max 500",
+    "endpoints": [
+      "https://api.prod.legislation.gov.au/v1/versions",
+      "https://api.prod.legislation.gov.au/v1/titles",
+      "https://api.prod.legislation.gov.au/v1/documents(titleId='..',start=..,retrospectiveStart=..,rectificationVersionNumber=0,type='Primary',uniqueTypeNumber=0,volumeNumber=0,format='Epub')"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless OData API, but about 104 metadata pages plus about 50,000 EPUB downloads (about 6 GB); very new compilations return 404 until their EPUB is built and are listed in epub_missing.txt."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (Federal Register of Legislation terms of use)",
+    "url": "https://www.legislation.gov.au/terms-of-use",
+    "redistribution": "conditional",
+    "notes": "Register content is CC BY 4.0 with an attribution wording; check the terms page for third-party material."
+  },
+  "size": {
+    "records_estimate": 51700,
+    "bytes_estimate": 1100000000,
+    "tokens_estimate": 250000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Metadata count 51,706 current in-force versions (API). Sample of 9 EPUBs = 200 KB zipped, 74 KB visible text, but these are small notifiable instruments; large Acts (Corporations Act epub 2.3 MB) are far longer. Assumed mean 5,000 tokens per title (derived from the Open Australian Legal Corpus README: 32,356 federal documents inside a 1.47B-token corpus) = about 250M tokens, 1 GB of text, 6 GB of EPUB uncompressed. Overlap: australia-open-legal-corpus holds a derived text extract of Commonwealth legislation; per the primary-source rule this source keeps 1.0 and the derived one carries the deduction. The 5,000-tokens-per-title mean is an assumption (many notifiable instruments are tiny, Acts are large).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Register of Legislation API (OData metadata)",
+      "url": "https://api.prod.legislation.gov.au/v1/$metadata",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Entity sets and document key format used directly."
+    },
+    {
+      "name": "Open Australian Legal Corpus creator (isaacus-dev)",
+      "url": "https://github.com/isaacus-dev/open-australian-legal-corpus-creator",
+      "license": "MIT (see repo)",
+      "used": "consulted",
+      "notes": "Scrapes the same register plus state sites and courts; not used because the API gives authorised EPUB."
+    }
+  ],
+  "prior_art_searched": "GitHub search for legislation.gov.au scrapers; API metadata.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = in-force versions (newest start first). Full run: 104 metadata pages then about 50k EPUB downloads (about 6 GB zipped); 5 requests per second means roughly 3 hours; resumable via epub/ files. Documents of type 'ES' (explanatory statements) also exist per title and are not fetched here. Paging now orders by start desc,titleId (stable under $skip); an EPUB 404 falls back to listing /documents for rectified variants."
+  },
+  "edges": [
+    {
+      "to": "asic-news-centre",
+      "type": "governs",
+      "via": "Corporations Act and ASIC Act sections cited in ASIC releases",
+      "note": "Enforcement releases cite sections of these Acts."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "governs",
+      "via": "Corporations Act 2001 registers",
+      "note": "Statute mandating ASIC registers."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "governs",
+      "via": "Corporations Act continuous disclosure (s674) and ASX listing rules",
+      "note": "Law behind ASX announcements."
+    },
+    {
+      "to": "apra-adi-statistics",
+      "type": "governs",
+      "via": "Banking Act 1959",
+      "note": "Statute behind APRA ADI statistics."
+    },
+    {
+      "to": "apra-superannuation-statistics",
+      "type": "governs",
+      "via": "Superannuation Industry (Supervision) Act 1993",
+      "note": "Statute behind APRA super statistics."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US statutes."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "UK legislation."
+    },
+    {
+      "to": "japan-egov-laws",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "Japan statutes."
+    },
+    {
+      "to": "australia-open-legal-corpus",
+      "type": "complements",
+      "via": "Act and instrument titles",
+      "note": "OALC holds a cleaned text extract of the Commonwealth legislation here; it already deducts this overlap (unique_fraction 0.88), so this primary source keeps 1.0"
+    }
+  ],
+  "leads": [
+    {
+      "name": "State and territory legislation (NSW, Qld, WA, SA, Tas, Vic, ACT)",
+      "url": "https://legislation.nsw.gov.au/",
+      "why": "State statutes; the Open Australian Legal Corpus bundles several."
+    },
+    {
+      "name": "Federal Register of Legislation explanatory statements and as-made PDFs",
+      "url": "https://www.legislation.gov.au/",
+      "why": "Primary vs ES document types per title."
+    },
+    {
+      "name": "Hansard and bills (parlinfo.aph.gov.au)",
+      "url": "https://parlinfo.aph.gov.au/",
+      "why": "Parliamentary record for Australia."
+    },
+    {
+      "name": "Commonwealth Gazette",
+      "url": "https://www.legislation.gov.au/",
+      "why": "Gazette notices are in the same register."
+    }
+  ]
+}

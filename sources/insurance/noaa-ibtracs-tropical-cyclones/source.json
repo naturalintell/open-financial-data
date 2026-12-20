@@ -1,0 +1,151 @@
+{
+  "id": "noaa-ibtracs-tropical-cyclones",
+  "name": "IBTrACS v04r01 global tropical cyclone best tracks (all agencies, 1842-present)",
+  "vertical": "insurance",
+  "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+  "description": "International Best Track Archive for Climate Stewardship: one row per 3- or 6-hourly track point for every tropical cyclone worldwide since 1842, with the position, wind, pressure and radii reported by each forecast agency (WMO, USA/NHC/JTWC, Tokyo, CMA, Bureau of Meteorology, IMD and others) side by side, plus distance to land and landfall flags. It is the global event set behind typhoon, cyclone and hurricane catastrophe models and reinsurance pricing for Asia-Pacific and the Atlantic.",
+  "data_types": [
+    "tropical cyclone tracks",
+    "hazard events",
+    "geospatial"
+  ],
+  "formats": [
+    "csv",
+    "netcdf"
+  ],
+  "identifiers": [
+    "IBTrACS SID",
+    "ATCF storm id",
+    "storm name",
+    "season",
+    "basin",
+    "lat/lon"
+  ],
+  "update_frequency": "weekly (provisional) with annual final updates",
+  "coverage": {
+    "start": "1842",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published. One 333 MB CSV; per-basin and since-1980 subsets also exist.",
+    "endpoints": [
+      "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
+      "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/netcdf/IBTrACS.ALL.v04r01.nc"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Single open CSV on NCEI's HTTPS server; resumable download."
+  },
+  "license": {
+    "name": "NOAA open data; IBTrACS use policy (per-agency terms)",
+    "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+    "redistribution": "conditional",
+    "notes": "NCEI states IBTrACS may be used freely with citation of Knapp et al. 2010. Several contributing agencies (e.g. JMA, CMA, IMD) ask that their fields be credited; check agency terms before commercial redistribution."
+  },
+  "size": {
+    "records_estimate": 761000,
+    "bytes_estimate": 333343889,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "nhc-hurdat2-hurricane-tracks"
+    ],
+    "method": "Real total: content-length 333,343,889 B of ibtracs.ALL.list.v04r01.csv. 438 B per row measured on 470 sample rows (about 761k rows); bytes_per_token 2.85 measured by ./ofd test. The USA_* columns restate NHC/HURDAT2 data for the Atlantic and east Pacific, so 0.7 is kept unique. Marked marginal in a later check: 174 columns of which about 88% of cells are blank on the sample (agency-specific fields), so most tokens are separators and per-agency telemetry rather than financial content; the essential US tracks are already in nhc-hurdat2-hurricane-tracks.",
+    "confidence": "medium",
+    "tokens_estimate": 116962000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "tropycal",
+      "url": "https://github.com/tropycal/tropycal",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reads IBTrACS CSV/netCDF; used to confirm the two-row header (names, units) and the list file layout."
+    },
+    {
+      "name": "CLIMADA tc_tracks",
+      "url": "https://github.com/CLIMADA-project/climada_python",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "Loads IBTrACS for catastrophe-risk modelling; GPL so not copied."
+    },
+    {
+      "name": "levicowan-noaa/ibtracs",
+      "url": "https://github.com/levicowan-noaa/ibtracs",
+      "license": "no licence stated",
+      "used": "no",
+      "notes": "Python API over the CSV."
+    }
+  ],
+  "prior_art_searched": "GitHub (ibtracs), NCEI product page, tropycal and CLIMADA docs.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit counts rows (byte range of the same CSV cut at a whole line; two header rows are included in the file). Full run is one 333 MB resumable download. The list CSV is rewritten weekly; re-fetch yearly for the final season."
+  },
+  "edges": [
+    {
+      "to": "nhc-hurdat2-hurricane-tracks",
+      "type": "complements",
+      "via": "storm id / date-time",
+      "note": "IBTrACS contains the HURDAT2 tracks as its USA agency columns; HURDAT2 is the primary Atlantic/Pacific source."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "reports_on",
+      "via": "date, location",
+      "note": "US landfall impacts recorded in Storm Events for storms in the track table."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "hazard type = hurricane / coastal flooding",
+      "note": "Global frequency and intensity data behind the hurricane component of expected annual loss."
+    },
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "influences",
+      "via": "catastrophe losses by country",
+      "note": "Tropical cyclone and windstorm catastrophes show up in European insurers' non-life claims."
+    },
+    {
+      "to": "au-apra-insurance-statistics",
+      "type": "influences",
+      "via": "catastrophe claims",
+      "note": "Australian cyclone events (Yasi, Debbie, Alfred) appear in general insurers' claims and reinsurance recoveries."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "influences",
+      "via": "insurer / reinsurer catastrophe loss disclosures",
+      "note": "Named storms are the main item in property-catastrophe reserve disclosures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "STORM synthetic tropical cyclone dataset",
+      "url": "https://data.4tu.nl/articles/dataset/STORM_tropical_cyclone_wind_speed_return_periods/12706085",
+      "why": "Synthetic 10,000-year event sets used for return-period loss estimates."
+    },
+    {
+      "name": "JTWC best track archive",
+      "url": "https://www.metoc.navy.mil/jtwc/jtwc.html?best-tracks",
+      "why": "US Navy best tracks for the Western Pacific, Indian Ocean and Southern Hemisphere."
+    },
+    {
+      "name": "Bureau of Meteorology Australian tropical cyclone database",
+      "url": "http://www.bom.gov.au/cyclone/history/tracks/",
+      "why": "Official Australian tracks behind insured cyclone losses."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "brazil-tse-campaign-finance",
+  "name": "Brazil TSE electoral finance: campaign accounts 2002-2016 and 2018+ party organs, bank statements and party annual accounts",
+  "vertical": "politics-influence",
+  "publisher": "Tribunal Superior Eleitoral (TSE)",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.tse.jus.br/dataset/?q=presta%C3%A7%C3%A3o+de+contas",
+  "description": "The electoral court's account-rendering files: for every election from 2002 the receipts (donations with donor CPF/CNPJ and amount) and expenses (supplier CNPJ, amount, description) of candidates and, from 2012, of party organs; bank statements of candidates and parties; the public-money funds (Fundo Partidario, FEFC); and the annual accounts, invoices and bank statements of the parties 2014 onward. CSV in zips, Portuguese, latin-1. It maps who pays for Brazilian politics and which companies are paid. The 2018+ candidate-account zips belong to brazil-tse-candidates-assets-donations and are excluded here.",
+  "data_types": [
+    "campaign contributions",
+    "campaign expenses",
+    "bank statements",
+    "party accounts"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "CPF/CNPJ of donor",
+    "CNPJ of supplier",
+    "SQ_CANDIDATO (sequential candidate id)",
+    "NR_CPF_CANDIDATO",
+    "party number/sigla",
+    "electoral year"
+  ],
+  "update_frequency": "per election cycle, with continuing amendments (files restamped within days)",
+  "coverage": {
+    "start": "2002",
+    "end": "present (2026 cycle in progress)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "CDN; none documented",
+    "endpoints": [
+      "https://dadosabertos.tse.jus.br/api/3/action/package_show?id=prestacao-de-contas-eleitorais-YYYY",
+      "https://dadosabertos.tse.jus.br/api/3/action/package_show?id=prestacao-de-contas-partidarias-YYYY",
+      "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_orgaos_partidarios_YYYY.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "CKAN catalogue gives direct zip URLs on a CDN; 102 distinct zips (7.5 GB compressed) after exclusions. The 2022 package slug differs (dadosabertos-tse-jus-br-dataset-prestacao-de-contas-eleitorais-2022). Files are latin-1, semicolon-separated (older years .txt, some zips use subfolders)."
+  },
+  "license": {
+    "name": "CC BY (as declared on the CKAN dataset)",
+    "url": "https://dadosabertos.tse.jus.br/",
+    "redistribution": "yes",
+    "notes": "CKAN metadata for prestacao-de-contas-eleitorais-2024 and partidarias-2024 declares license_id cc-by. Donor CPFs are partially masked by TSE in recent years."
+  },
+  "size": {
+    "records_estimate": 500000000,
+    "bytes_estimate": 74600000000,
+    "tokens_estimate": 24500000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "brazil-tse-candidates-assets-donations"
+    ],
+    "method": "CKAN lists 108 zip resources after excluding the 2018+ candidate-account zips; 6 are listed under two packages (extrato_bancario_partido), leaving 102 distinct URLs whose Content-Length sums to 7.46 GB compressed (HEAD requests). Compression ratio about 10x (member headers read via Range: 2016 final 8.5 GB uncompressed for 1.1 GB zip, 2022 party-organ 246 MB for 210 MB zip, 2010 5.3 GB), so about 74.6 GB of CSV/TXT; ./ofd test measured 3.04 bytes/token on a 2002 expenses sample: 74.6 GB / 3.04 = 24.5B tokens. unique_fraction 0.75: the 2016 package ships four snapshots of the same candidate accounts (prestacao_contas_2016, _final_2016, _parcial_2016, _relatorio_financeiro_2016: 8.5+8.5+3.0+4.8 GB uncompressed) and 2012 and 2014 add first/second partial and final snapshots, about 19 GB of restated rows; party-organ archives also repeat per-state rows inside the BRASIL file.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "TSE Dados Abertos (CKAN)",
+      "url": "https://dadosabertos.tse.jus.br/",
+      "license": "CC BY",
+      "used": "yes",
+      "notes": "Catalogue API and CDN URLs."
+    },
+    {
+      "name": "electionsBR (R package)",
+      "url": "https://github.com/silvadenisson/electionsBR",
+      "license": "GPL",
+      "used": "consulted",
+      "notes": "Downloads TSE candidate and result files; not copied (GPL)."
+    },
+    {
+      "name": "basedosdados.org TSE tables",
+      "url": "https://basedosdados.org/dataset/br-tse-eleicoes",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Cleaned BigQuery version of the same files."
+    }
+  ],
+  "prior_art_searched": "TSE CKAN, GitHub (electionsBR), Base dos Dados.",
+  "fetch": {
+    "sample_limit": 512,
+    "full_fetch_notes": "limit=N reads the first N KiB of the first CSV in the 2002 expenses zip through HTTP Range. Full run downloads 102 distinct zips (7.5 GB) with http.download, resumable; unzip and parse in the corpus stage. Encoding is latin-1, delimiter ';'. 2012-2016 packages contain partial/interim snapshots that the final files restate: prefer the *final* files when parsing. The 2018+ candidate accounts are covered by brazil-tse-candidates-assets-donations."
+  },
+  "edges": [
+    {
+      "to": "brazil-tse-candidates-assets-donations",
+      "type": "complements",
+      "via": "SQ_CANDIDATO, CPF of candidate",
+      "note": "Same candidates: registrations, declared assets and 2018+ receipts; this source adds 2002-2016 and party-level accounts."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ of donor or supplier",
+      "note": "Resolves corporate donors and campaign suppliers to registry records (activity, size, partners)."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "CNPJ of listed company",
+      "note": "Corporate donations (legal until 2015) and supplier payments by listed groups."
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Donors and campaign suppliers that also hold federal contracts and amendments."
+    },
+    {
+      "to": "brazil-compras-gov-contratacoes",
+      "type": "joins_on",
+      "via": "CNPJ",
+      "note": "Public-procurement winners that fund campaigns."
+    },
+    {
+      "to": "brazil-camara-dados-abertos",
+      "type": "influences",
+      "via": "elected deputy (name, party, UF)",
+      "note": "Money behind the legislators whose bills and votes are recorded."
+    },
+    {
+      "to": "brazil-senado-dados-abertos",
+      "type": "influences",
+      "via": "elected senator (name, party, UF)",
+      "note": "Money behind the senators whose votes are recorded."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "contribution record",
+      "note": "US counterpart campaign-finance bulk data."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "donor and recipient",
+      "note": "Cross-country-style ideology scores built on campaign money (US)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TSE consulta_cand and bem_candidato (candidates and declared assets)",
+      "url": "https://dadosabertos.tse.jus.br/dataset/candidatos-2022",
+      "why": "Owned by brazil-tse-candidates-assets-donations."
+    },
+    {
+      "name": "TSE resultados (votes per candidate and polling place) 1933-2026",
+      "url": "https://dadosabertos.tse.jus.br/dataset/resultados-2024",
+      "why": "Election outcomes to join with donations; large (boletim de urna files)."
+    },
+    {
+      "name": "TSE pesquisas-eleitorais (registered opinion polls)",
+      "url": "https://dadosabertos.tse.jus.br/dataset/pesquisas-eleitorais-2022",
+      "why": "Public-opinion measurements commissioned and registered per election; a link in the lobbying-to-opinion chain."
+    }
+  ]
+}

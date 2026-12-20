@@ -1,0 +1,125 @@
+{
+  "id": "brazil-cvm-fund-registry",
+  "name": "Brazil CVM Investment Funds: Registry (Cadastro)",
+  "vertical": "funds",
+  "publisher": "Comissao de Valores Mobiliarios (CVM)",
+  "jurisdiction": "BR",
+  "homepage": "https://dados.cvm.gov.br/dataset/",
+  "description": "The master registry of every Brazilian investment fund and share class, active and cancelled: CNPJ, name, type, status, manager (gestor), administrator, custodian, auditor, fees, target audience, benchmark and net assets, with a dated history of changes (cad_fi_hist) and the post-CVM-175 fund / class / subclass registry. It is the entity table that joins the other Brazilian fund datasets.",
+  "data_types": [
+    "entity master",
+    "fund registry",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CNPJ_FUNDO",
+    "CNPJ_Administrador",
+    "CPF_CNPJ_Gestor",
+    "Codigo_CVM"
+  ],
+  "update_frequency": "daily to monthly (files rebuilt on a daily schedule)",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to one request per 0.2 s",
+    "endpoints": [
+      "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/cad_fi.csv",
+      "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/cad_fi_hist.zip",
+      "https://dados.cvm.gov.br/dados/FI/CAD/DADOS/registro_fundo_classe.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static files, about 43 MB."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0",
+    "url": "https://dados.cvm.gov.br/dataset/fi-cad",
+    "redistribution": "conditional",
+    "notes": "The CVM CKAN portal lists license_id odc-odbl for this dataset (API: dados.cvm.gov.br/api/3/action/package_search). ODbL permits copying and redistribution with attribution to CVM and share-alike on adapted databases."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 219000000,
+    "tokens_estimate": 82000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: cad_fi.csv 17.9 MB; cad_fi_hist.zip 18.8 MB compressed = 155.4 MB uncompressed; registro_fundo_classe.zip 6.9 MB = 45.7 MB (zip central directories). Total 219 MB, divided by 2.68 bytes/token from ./ofd test. Row count is approximate.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "eduresser/cvm-sqlite (PyPI cvm-sqlite)",
+      "url": "https://github.com/eduresser/cvm-sqlite",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads CVM datasets into SQLite; confirmed directory names, not adapted (the CVM files are plain static CSV/zip so no client is needed)."
+    },
+    {
+      "name": "lucasan93/dadosCVM (R)",
+      "url": "https://github.com/lucasan93/dadosCVM",
+      "license": "none declared on GitHub",
+      "used": "no",
+      "notes": "R package for fund registration data; no licence, so not adapted."
+    }
+  ],
+  "prior_art_searched": "GitHub (gh search repos 'cvm dados abertos fundos'), PyPI, and the portal's own CKAN API and directory listings. Official bulk files exist, so no scraper is needed.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Three files, about 43 MB in total; re-run weekly (files are rebuilt daily)."
+  },
+  "edges": [
+    {
+      "to": "brazil-cvm-fund-daily-nav",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO"
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "joins_on",
+      "via": "CNPJ_FUNDO"
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "part_of",
+      "note": "CVM open-data portal."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "note": "Brazilian managers and administrators carry LEIs in GLEIF; join via CNPJ-bearing names/registration numbers."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "Fund registry for the EU."
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ANBIMA fund classification and administrator/manager rankings",
+      "url": "https://www.anbima.com.br/pt_br/informar/estatisticas/fundos-de-investimento/fundos-de-investimento.htm",
+      "why": "Industry classification, flows and rankings at manager level."
+    }
+  ]
+}

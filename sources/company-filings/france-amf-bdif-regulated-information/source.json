@@ -1,0 +1,162 @@
+{
+  "id": "france-amf-bdif-regulated-information",
+  "name": "AMF / DILA Information financiere (BDIF): French regulated information of listed issuers",
+  "vertical": "company-filings",
+  "publisher": "Autorite des marches financiers (AMF) / DILA",
+  "jurisdiction": "FR",
+  "homepage": "https://info-financiere.gouv.fr/",
+  "description": "The French officially appointed mechanism for regulated information: about 542,000 filings by issuers on Euronext Paris and other French venues since 1996 (annual and half-year financial reports, universal registration documents, inside information, voting-rights and share-buyback notices, major-holding notifications, prospectus final terms), each with LEI, ISIN, ticker, issuer, publication time and a link to the document, mostly PDF.",
+  "data_types": [
+    "regulated information",
+    "annual financial reports",
+    "issuer announcements",
+    "filing metadata"
+  ],
+  "formats": [
+    "jsonl (metadata)",
+    "pdf",
+    "xhtml (ESEF)"
+  ],
+  "identifiers": [
+    "LEI",
+    "ISIN",
+    "AMF issuer code",
+    "ticker",
+    "filing id (uin_idt_uin)"
+  ],
+  "update_frequency": "continuous (several hundred filings per day)",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Opendatasoft anonymous quotas: the records API is capped at offset+limit 10,000, the export endpoint is not; documents are static files on the DILA FTP mirror.",
+    "endpoints": [
+      "https://info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/exports/jsonl",
+      "https://info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/records",
+      "https://fr.ftp.opendatasoft.com/datadila/INFOFI/{code}/{yyyy}/{mm}/{file}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless metadata export plus about 542k static document downloads (hundreds of GB); old filings are scanned or mixed-quality PDFs that need extraction later. Audit re-rating from 2: the full collection is about 526k individual document downloads (about 260 GB) plus per-year metadata exports, which is per-entity crawling scale."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "conditional",
+    "notes": "Metadata is under Open Licence with attribution to AMF/DILA; the filed documents remain the issuers' publications, so check the DILA re-use conditions before redistributing the PDFs."
+  },
+  "size": {
+    "records_estimate": 542300,
+    "bytes_estimate": 260000000000,
+    "tokens_estimate": 3500000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "esef-filings-xbrl-org"
+    ],
+    "method": "Dataset record count 542,300 (API; 2007-2026 by emission date 526k, the rest null or odd dates). Audit re-measurement: 59 documents (3 per year, random offsets, 2007-2026) downloaded and run through pdftotext; mean 20.6k characters (median 3.8k; a few annual reports run to 130-340k characters) and 427 KB of file per document. Per-year means weighted by the API per-year record counts give 12.4G characters = 3.44B tokens at 3.6 chars/token, plus the ~16k undated records, about 3.5B. Whole archive about 260 GB. The earlier 6B came from a 28-document sample; the heavy tail makes either figure uncertain (low confidence). Metadata adds about 0.17B tokens. Scanned filings would add nothing without OCR.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "info-financiere.gouv.fr Opendatasoft API (official)",
+      "url": "https://info-financiere.gouv.fr/explore/dataset/flux-amf-new-prod/api/",
+      "license": "Etalab Open Licence",
+      "used": "yes",
+      "notes": "Export endpoint, ODSQL where clause and document URL field url_de_recuperation."
+    },
+    {
+      "name": "AMF BDIF site",
+      "url": "https://bdif.amf-france.org/",
+      "license": "n/a",
+      "used": "no",
+      "notes": "HTML search front end; the open dataset is the better route."
+    }
+  ],
+  "prior_art_searched": "GitHub for AMF/info-financiere/BDIF scrapers (none maintained), data.gouv.fr and the Opendatasoft portal.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts the newest filings and downloads their documents (15 MB cap each; sample took 28 s for 20). Full run exports one metadata file per year, then downloads every document into docs/ (path with / replaced by _); resumable because existing files are skipped. About 285 GB expected; the cap of 15 MB truncates a few very large reports, raise it if needed. Audit fix: the full run now partitions by emission date (informationdeposee_inf_dat_emt) with an 'other' file, because uin_dat_amf is null on 86,567 records that the earlier per-year export would have skipped."
+  },
+  "edges": [
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "French annual reports in ESEF format are also in the XBRL International repository."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Issuer LEI in each record."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN maps to FIGI identifiers."
+    },
+    {
+      "to": "esma-registers",
+      "type": "joins_on",
+      "via": "LEI / ISIN",
+      "note": "ESMA registers include French issuers, prospectuses and the OAM list."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "SIREN / issuer name",
+      "note": "Register events (BODACC) for the same companies."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Transparency Directive 2004/109/EC and Market Abuse Regulation require this filing."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "issuer",
+      "note": "US counterpart of current reports and inside information."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Registered entity behind each issuer."
+    }
+  ],
+  "leads": [
+    {
+      "name": "AMF prospectus approvals (BDIF prospectus database)",
+      "url": "https://bdif.amf-france.org/",
+      "why": "Prospectuses and URDs approved by the AMF with structured metadata."
+    },
+    {
+      "name": "AMF sanctions commission decisions",
+      "url": "https://www.amf-france.org/en/sanctions-settlements",
+      "why": "Enforcement decisions against the issuers and individuals listed here."
+    },
+    {
+      "name": "BALO (Bulletin des annonces legales obligatoires)",
+      "url": "https://www.data.gouv.fr/datasets/balo/",
+      "why": "Mandatory legal notices of listed companies published beside BDIF."
+    },
+    {
+      "name": "Euronext Paris company news",
+      "url": "https://live.euronext.com/",
+      "why": "Exchange-side company announcements."
+    }
+  ]
+}

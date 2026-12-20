@@ -1,0 +1,162 @@
+{
+  "id": "eiopa-risk-free-rates",
+  "name": "EIOPA risk-free interest rate term structures (Solvency II)",
+  "vertical": "insurance",
+  "publisher": "European Insurance and Occupational Pensions Authority (EIOPA)",
+  "jurisdiction": "EU",
+  "homepage": "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+  "description": "Month-end zero-coupon risk-free curves for about 30 currencies, with and without volatility adjustment and symmetric adjustment, used by every European insurer to discount technical provisions under Solvency II, plus the underlying parameters (ultimate forward rate, last liquid point, credit risk adjustment, VA portfolios and country-specific VA). The curves move insurer own funds and solvency ratios directly, so they are a first-order input to European life insurer results.",
+  "data_types": [
+    "yield curves",
+    "regulatory parameters",
+    "time series"
+  ],
+  "formats": [
+    "zip (xlsx)",
+    "xlsx",
+    "pdf"
+  ],
+  "identifiers": [
+    "currency (ISO 4217)",
+    "reference date",
+    "maturity (years)"
+  ],
+  "update_frequency": "monthly (published about 5 working days after month end)",
+  "coverage": {
+    "start": "2023 monthly zips linked on the page; some 2020-2022 dual-run and ad-hoc archives are linked as separate files",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key; static downloads from eiopa.europa.eu/document/download.",
+    "endpoints": [
+      "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+      "https://www.eiopa.europa.eu/document/download/{uuid}_en?filename=EIOPA_RFR_{yyyymmdd}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Monthly zips (47, about 155 MB) are direct links on one page. File names carry a UUID so the page must be parsed. Needs an xlsx reader later."
+  },
+  "license": {
+    "name": "EIOPA legal notice (reuse with attribution)",
+    "url": "https://www.eiopa.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "Reuse with acknowledgement of EIOPA as source; do not distort content."
+  },
+  "size": {
+    "records_estimate": 6100000,
+    "bytes_estimate": 64000000,
+    "tokens_estimate": 26000000,
+    "kind": "tabular",
+    "method": "Correction: monthly zips are 3.3-4.3 MB each (sample files 3.28 MB), so the 47 monthly zips are about 155 MB compressed, not 24 MB (the earlier sum treated missing content-length headers as 0). Opening the 2026-11 sample, the four workbooks hold 129,270 cell values totalling 1.36 MB of cell text; x 47 months = 64 MB, 6.1M cells. At about 2.5 bytes per token for long decimal values that is about 26M tokens. Extraction estimate (xlsx is not directly tokenizable); the earlier months have fewer currencies so it may be lower.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "open-source-modelling/insurance_jupyter",
+      "url": "https://github.com/open-source-modelling/insurance_jupyter",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Recalculates EIOPA's monthly risk-free curve with Smith-Wilson; useful for validating parsed curves, not for downloading."
+    },
+    {
+      "name": "open-source-modelling/EIOPA_constant_forward_methodology",
+      "url": "https://github.com/open-source-modelling/EIOPA_constant_forward_methodology",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Reference code for the new extrapolation method from 2027."
+    },
+    {
+      "name": "EIOPA RFR page and technical documentation (official)",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+      "license": "EIOPA legal notice",
+      "used": "yes",
+      "notes": "Source of all links; the fetcher parses the download hrefs."
+    }
+  ],
+  "prior_art_searched": "GitHub (eiopa, solvency II risk free rate), EIOPA site; no existing downloader found.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts monthly zips, newest first. Full run downloads all monthly zips (about 155 MB) plus every linked non-monthly file: dual-run and PrepPhase zips, parameter and calculation workbooks (xlsx/xlsm/xlsb) and technical documentation PDFs. Older vintages before 2023 are reachable only as the dual-run/ad-hoc archive zips linked on the same page. Workbooks need an xlsx parser (not in stdlib) in the parsing stage."
+  },
+  "edges": [
+    {
+      "to": "eiopa-insurance-statistics",
+      "type": "influences",
+      "via": "reference date",
+      "note": "Own funds and technical provisions in the statistics move with these curves."
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "derived_from",
+      "via": "currency EUR, maturity",
+      "note": "EUR swap curve inputs and euro area government yields underlie the EUR curve."
+    },
+    {
+      "to": "boe-gilt-yield-curves",
+      "type": "complements",
+      "via": "currency GBP, maturity",
+      "note": "UK gilt and swap curves versus the EIOPA GBP curve."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "currency EUR, maturity",
+      "note": "German government curve from another source."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "currency USD, maturity",
+      "note": "US Treasury curve versus the EIOPA USD curve."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "via": "Delegated Regulation (EU) 2015/35 art. 43-47",
+      "note": "The Solvency II delegated act defines how the curves are constructed and used."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "maturity, date",
+      "note": "Swap and Treasury rates that drive USD and other curves."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EIOPA UFR and extrapolation methodology reports",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+      "why": "Annual reports explaining ultimate forward rate calculation (PDF text)."
+    },
+    {
+      "name": "EIOPA volatility adjustment and matching adjustment data",
+      "url": "https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en",
+      "why": "Reference portfolios and spreads for VA by currency."
+    },
+    {
+      "name": "Bank of England PRA matching adjustment and Solvency UK data",
+      "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2024/solvency-uk",
+      "why": "UK replaced the EIOPA curves with PRA-set parameters."
+    },
+    {
+      "name": "ECB euro area yield curves",
+      "url": "https://data.ecb.europa.eu/data/datasets/YC",
+      "why": "Daily AAA curve underlying euro risk-free inputs."
+    },
+    {
+      "name": "NAIC Generator of Economic Scenarios",
+      "url": "https://content.naic.org/",
+      "why": "US counterpart for interest-rate scenarios used in insurer reserving (public page, large files)."
+    }
+  ]
+}

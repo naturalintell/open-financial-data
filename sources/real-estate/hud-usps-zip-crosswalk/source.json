@@ -1,0 +1,190 @@
+{
+  "id": "hud-usps-zip-crosswalk",
+  "name": "HUD-USPS ZIP Code Crosswalk Files (ZIP to tract, county, CBSA, congressional district, county subdivision, and back)",
+  "vertical": "real-estate",
+  "publisher": "US Department of Housing and Urban Development (HUD USER), from USPS address data",
+  "jurisdiction": "US",
+  "homepage": "https://www.huduser.gov/portal/dataset/uspszip-api.html",
+  "description": "Quarterly crosswalks built from USPS delivery-address counts that split every ZIP code across census tracts, counties, CBSAs and metropolitan divisions, 119th-Congress districts and county subdivisions (and the reverse), giving residential, business, other and total address ratios for each pairing. Because they weight by addresses rather than area, they are the de facto standard for moving ZIP-level data (IRS ZIP income, bank branch ZIPs, credit-bureau and loan ZIPs) onto tracts, counties, metros and districts.",
+  "data_types": [
+    "crosswalk",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "json (API)",
+    "xlsx (portal)"
+  ],
+  "identifiers": [
+    "ZIP code",
+    "census tract GEOID",
+    "county FIPS",
+    "CBSA code",
+    "CBSA division",
+    "congressional district",
+    "county subdivision",
+    "address ratios (RES/BUS/OTH/TOT)"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "HUD documents a limit of 60 queries per minute per token",
+    "endpoints": [
+      "https://www.huduser.gov/hudapi/public/usps?type=<1-12>&query=<zip|All>&year=<YYYY>&quarter=<Q>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free bearer token needed (registration). The huduser.gov file downloads sit behind a bot challenge (HTTP 202), so the API is the route. The fetcher was written against the documented API and could not be run live without a token."
+  },
+  "license": {
+    "name": "US Government work (public domain); HUD USER terms of use",
+    "url": "https://www.huduser.gov/portal/datasets/usps_crosswalk.html",
+    "redistribution": "yes",
+    "notes": "Federal work; HUD asks for citation. The token is personal and must not be shared or committed."
+  },
+  "size": {
+    "records_estimate": 1200000,
+    "bytes_estimate": 180000000,
+    "tokens_estimate": 60000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured live (token required). Estimate: the 12 crosswalk types for one quarter hold roughly 1.2M rows (zip-tract about 200k, zip-county 55k, zip-cd 50k, zip-countysub 60k, plus the reverse directions) at about 150 bytes of JSON per row = 180 MB, 3 bytes/token = 60M tokens for the latest quarter only. Each historical quarter back to 2010 repeats most pairings.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://www.huduser.gov/hudapi/public/register?comingfrom=1 and sign up for a free HUD USER account (name, email, password; confirm the email link).",
+      "After logging in, go to https://www.huduser.gov/hudapi/public/login (or Dashboard > API) and choose 'Create New Token' under Access Tokens.",
+      "Copy the token (a long JWT string) shown once on the page.",
+      "In the open-financial-data repo root, create .env if missing and add the line HUD_USER_TOKEN=<paste token> (the file is git-ignored).",
+      "Verify with ./ofd test hud-usps-zip-crosswalk --limit 3 ; the sample should list ZIP-tract rows with RES_RATIO values."
+    ],
+    "env": [
+      "HUD_USER_TOKEN"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "hud-usps-crosswalk style clients (R: zipcodeR, python: hud-api wrappers)",
+      "url": "https://www.huduser.gov/portal/dataset/uspszip-api.html",
+      "license": "public domain docs",
+      "used": "consulted",
+      "notes": "Official API documentation for type codes and query parameters."
+    },
+    {
+      "name": "hantswilliams/hud_usps_crosswalk_files (community copy of HUD files)",
+      "url": "https://github.com/hantswilliams/hud_usps_crosswalk_files",
+      "license": "none stated",
+      "used": "consulted",
+      "notes": "Several repos re-host older quarterly xlsx; not used (redistribution unclear)."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "No limit: calls type 1-12 with query=All for the latest quarter, one JSONL per type. If query=All is not accepted for a type, loop the 5-digit ZIPs, tracts or states (about 41,000 requests at 60 per minute). Add year/quarter parameters to pull back-quarters."
+  },
+  "edges": [
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "joins_on",
+      "via": "ZIP code",
+      "note": "Moves IRS ZIP income aggregates to county, tract, CBSA and congressional district by address share."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "ZIP code",
+      "note": "Branch ZIPs to tracts and CBSAs."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "ZIP code",
+      "note": "Branch-level SOD to tract geography."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract / county / CBSA",
+      "note": "Tract-keyed lending to ZIPs and back."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "ZIP / ZCTA",
+      "note": "Area-based Census ZCTA relationship files; HUD weights by USPS addresses instead."
+    },
+    {
+      "to": "census-relationship-files-legislative",
+      "type": "complements",
+      "via": "ZIP to congressional district",
+      "note": "Census area-based district files versus HUD's address-weighted ZIP-CD."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "part_of",
+      "via": "HUD USER",
+      "note": "HUD USER API alongside the HUD Open Data feature services."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "joins_on",
+      "via": "borrower ZIP",
+      "note": "PPP borrower ZIP to tract/CD."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "complements",
+      "via": "postal code",
+      "note": "UK equivalent of postal-code-to-area lookup."
+    },
+    {
+      "to": "census-geocoder-api",
+      "type": "complements",
+      "via": "address to tract / ZIP"
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "CBSA code"
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "ZCTA vs ZIP; tract GEOID"
+    },
+    {
+      "to": "hud-user-fmr-income-limits-api",
+      "type": "complements",
+      "via": "ZIP / FIPS",
+      "note": "Fair market rents by county, used with ZIP crosswalk."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HUD USER Fair Market Rents and Income Limits API",
+      "url": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+      "why": "Same token; FMR/IL by county and ZIP."
+    },
+    {
+      "name": "HUD USER CHAS API",
+      "url": "https://www.huduser.gov/portal/dataset/chas-api.html",
+      "why": "Housing-cost burden by tract, place and county."
+    },
+    {
+      "name": "USPS ZIP Code database / TIGER ZCTA",
+      "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+      "why": "ZCTAs are Census approximations of ZIP delivery areas."
+    }
+  ]
+}

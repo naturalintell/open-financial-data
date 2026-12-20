@@ -1,0 +1,181 @@
+{
+  "id": "jct-committee-prints",
+  "name": "Joint Committee on Taxation prints: Blue Books, tax expenditure estimates, present-law analyses, treaty explanations (GovInfo CPRT)",
+  "vertical": "public-finance",
+  "publisher": "US Congress Joint Committee on Taxation (via US GPO GovInfo)",
+  "jurisdiction": "US",
+  "homepage": "https://www.govinfo.gov/app/collection/cprt",
+  "description": "The nonpartisan JCT staff's published analysis of US tax law as joint committee prints: the 'General Explanation of Tax Legislation Enacted in the Nth Congress' (Blue Books, which explain every provision of each tax act and its reasons), annual 'Estimates of Federal Tax Expenditures', 'Present Law and Background' pamphlets prepared for hearings, explanations of proposed tax treaties, and studies of penalties, shelters and simplification. About 220 titles from 1956 to 2025, as GovInfo HTML or PDF. They are the legislative history that links lobbying and bills to the code sections later enacted.",
+  "data_types": [
+    "legislative analysis",
+    "tax law explanations",
+    "revenue estimates"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "GovInfo package id (CPRT-117JPRT53965)",
+    "JCS/JCX/JCP series number",
+    "public law numbers",
+    "IRC section citations",
+    "Congress number"
+  ],
+  "update_frequency": "irregular (a few new titles per year; GovInfo coverage of newer JCT titles is incomplete)",
+  "coverage": {
+    "start": "1956",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GovInfo sitemaps, mods.xml and content files are keyless; shared helper throttles to 5 req/s. jct.gov itself returns a Cloudflare challenge page (403) and was not used.",
+    "endpoints": [
+      "https://www.govinfo.gov/sitemap/CPRT_sitemap_index.xml",
+      "https://www.govinfo.gov/metadata/pkg/{id}/mods.xml",
+      "https://www.govinfo.gov/content/pkg/{id}/html/{id}.htm",
+      "https://www.govinfo.gov/content/pkg/{id}/pdf/{id}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static GovInfo files discovered from sitemaps, keyless: about 1,200 requests (74 yearly sitemaps, 974 mods.xml for title filtering, 217 content downloads). 165 of 217 prints exist only as PDF, about 2.9 GB, with an OCR text layer of uneven quality; text extraction is a later stage."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.govinfo.gov/about/policies",
+    "redistribution": "yes",
+    "notes": "Congressional publications are US government works; GovInfo asks for attribution to GPO."
+  },
+  "size": {
+    "records_estimate": 217,
+    "bytes_estimate": 2900000000,
+    "tokens_estimate": 14100000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "govinfo-cprt-committee-prints"
+    ],
+    "method": "Later split of the 217 tax-titled joint prints (mods.xml and HTML probe of every one): 52 have a real HTML text rendering (10,017 pages, 29.6 MB, 6.59M tokens by tokens.estimate_text on the downloaded HTML, measured); the other 165 (16,360 pages, 2.87 GB of PDF by Content-Length) have no HTML (141 return an HTTP 200 'Page Not Found' page, 24 a short stub), so the PDF is the text source. pdftotext on 12 of those PDFs gave about 1.9k characters per page (one image-only scan gave none), so 16,360 x 1.9k / 4.1 = about 7.5M tokens (assumed, needs PDF extraction). Total about 14.1M. The HTML prints are also collected by govinfo-cprt-committee-prints (which skips PDFs), so only the PDF-text share, about 0.5, counts as unique here.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GovInfo bulk sitemaps and mods metadata (official)",
+      "url": "https://www.govinfo.gov/developers",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official keyless route; the GovInfo API proper needs an api.data.gov key so was avoided."
+    },
+    {
+      "name": "usgpo/bulk-data",
+      "url": "https://github.com/usgpo/bulk-data",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Documents GovInfo bulk collections; CPRT is not offered as bulk XML, hence sitemap discovery."
+    }
+  ],
+  "prior_art_searched": "GitHub (usgpo, govinfo scrapers), GovInfo developer docs; jct.gov direct crawl rejected because of its Cloudflare challenge.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts tax-related prints, newest first (8 shows both HTML and PDF-only prints). Full run reads 74 yearly sitemaps, one mods.xml request for each of the 974 joint prints (to filter by title), then downloads the HTML text where GovInfo has it (52 prints, about 30 MB) and the PDF otherwise (165 prints, about 2.9 GB; the original code saved a 44 kB 'Page Not Found' page as HTML for 141 of them, now detected and replaced by the PDF). Resumable via prints.jsonl. jct.gov has more recent JCX/JCP documents than GovInfo but sits behind a Cloudflare challenge and bars AI crawlers in robots.txt."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "IRC section citations",
+      "note": "Blue Books explain each change to Title 26 provision by provision."
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "reports_on",
+      "via": "public law number",
+      "note": "General explanations are organised by enacted public law."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "bill number (H.R./S.)",
+      "note": "Present-law pamphlets and scores analyse pending bills."
+    },
+    {
+      "to": "cbo-publications",
+      "type": "complements",
+      "via": "bill, fiscal year",
+      "note": "CBO and JCT jointly score tax bills; JCT does the revenue side."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "derived_from",
+      "via": "SOI return aggregates",
+      "note": "Tax expenditure estimates use IRS SOI data and Treasury models."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "hearing date, committee",
+      "note": "Many prints are prepared for Ways and Means or Finance hearings."
+    },
+    {
+      "to": "crs-reports",
+      "type": "complements",
+      "via": "IRC section, public law",
+      "note": "CRS gives the plain-English counterpart."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "via": "bill number and tax issue codes (TAX)",
+      "note": "Lobbying on tax bills precedes the provisions JCT explains."
+    },
+    {
+      "to": "us-income-tax-treaties",
+      "type": "reports_on",
+      "via": "treaty country",
+      "note": "JCT publishes explanations of each proposed treaty for Senate Foreign Relations hearings."
+    },
+    {
+      "to": "govinfo-cprt-committee-prints",
+      "type": "part_of",
+      "via": "GovInfo CPRT package id",
+      "note": "Joint prints are a subset of the GovInfo committee-print collection; that source keeps the HTML text, this one adds tax filtering and the PDF-only prints."
+    },
+    {
+      "to": "us-budget-of-the-us-government",
+      "type": "complements",
+      "via": "fiscal year, tax expenditure estimates",
+      "note": "JCT tax-expenditure estimates and budget-proposal descriptions parallel the Analytical Perspectives tax expenditure tables."
+    },
+    {
+      "to": "treasury-tax-policy-documents",
+      "type": "complements",
+      "via": "fiscal year, revenue proposals",
+      "note": "Treasury Greenbook explanations and JCT descriptions of the same proposals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "jct.gov publications (JCX, JCP, JCS) and revenue estimates",
+      "url": "https://www.jct.gov/publications/",
+      "why": "Complete and current JCT output including revenue estimate tables; behind a Cloudflare challenge so needs a browser-based or manual download, or a written request."
+    },
+    {
+      "name": "House Ways and Means and Senate Finance committee hearing transcripts and prints (GovInfo CHRG/CPRT HPRT SPRT)",
+      "url": "https://www.govinfo.gov/app/collection/cprt",
+      "why": "House and Senate committee prints on tax policy sit under the same CPRT collection."
+    },
+    {
+      "name": "Treasury Office of Tax Analysis tax expenditure and distribution tables",
+      "url": "https://home.treasury.gov/policy-issues/tax-policy/tax-expenditures",
+      "why": "Executive-branch counterpart of JCT's tax expenditure estimates."
+    }
+  ]
+}

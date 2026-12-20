@@ -1,0 +1,165 @@
+{
+  "id": "eurostat-transport-freight-ports",
+  "name": "Eurostat transport statistics: maritime ports, road, rail, inland waterway and air freight",
+  "vertical": "trade-supply-chain",
+  "publisher": "Eurostat (European Commission)",
+  "jurisdiction": "EU",
+  "homepage": "https://ec.europa.eu/eurostat/web/transport/database",
+  "description": "About 280 Eurostat datasets in the maritime (mar_*), road freight (road_go_*), rail freight (rail_go_*), inland waterway (iww_go_*) and air freight (avia_go*) families: tonnes and TEU handled by every main EU port, by direction and type of cargo and traffic, vessel calls, goods by commodity group and country pair, tonne-kilometres by mode and air cargo by airport. It is the open physical-volume counterpart to EU trade values in Comext, and the main European port throughput series for logistics and shipping equities.",
+  "data_types": [
+    "time series",
+    "freight volumes",
+    "port statistics"
+  ],
+  "formats": [
+    "tsv",
+    "gzip"
+  ],
+  "identifiers": [
+    "Eurostat dataset code",
+    "NUTS region",
+    "port code (rep_mar)",
+    "NST 2007 commodity",
+    "ISO country code",
+    "ICAO airport code"
+  ],
+  "update_frequency": "quarterly to annual, varies by dataset",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "none documented; large datasets take several seconds to generate",
+    "endpoints": [
+      "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/<code>?format=TSV&compressed=true",
+      "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless SDMX dissemination API but about 280 datasets; the avia_* families are very large (171M values) and can time out server-side, so a full run needs retries and possibly time-window slicing."
+  },
+  "license": {
+    "name": "CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)",
+    "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "redistribution": "yes",
+    "notes": "Free reuse with source acknowledgement."
+  },
+  "size": {
+    "records_estimate": 305000000,
+    "bytes_estimate": 2700000000,
+    "tokens_estimate": 640000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Eurostat table of contents gives observation counts: mar_ 101.4M, road_go 17.5M, iww_go 14.7M, rail_go 0.5M, avia_go 171.2M = 305M values. mar_go_qm measured 11.998 MB of TSV for 1.356M values (8.85 bytes per value), so about 2.7 GB; the repo estimator gave 4.2 bytes per token on 3 MB of it, so about 640M tokens. The generic 'eurostat' source in this directory has no estimate of its own, so no overlap is claimed.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Eurostat SDMX 2.1 dissemination API and catalogue TOC",
+      "url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "TSV and compressed parameters; the older bulk file endpoint (files?file=data/X.tsv.gz) now returns HTTP 410."
+    },
+    {
+      "name": "eurostat R package and pandasdmx",
+      "url": "https://github.com/ropengov/eurostat",
+      "license": "BSD",
+      "used": "consulted",
+      "notes": "Clients that call the same API; not usable without third-party installs."
+    }
+  ],
+  "prior_art_searched": "GitHub search for eurostat SDMX python clients, Eurostat API getting-started pages, Eurostat bulk download page.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of datasets (priority order starting with mar_go_qm, mar_pa_qm, road_go_ta_tott), each capped at 6 MB of gzip. Full run: about 280 datasets as .tsv.gz; existing files skipped. Datasets over a few hundred MB (avia) may need retries."
+  },
+  "edges": [
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "country / CN product group",
+      "note": "Trade values in Comext versus physical tonnes in the transport tables."
+    },
+    {
+      "to": "eurostat",
+      "type": "part_of",
+      "via": "Eurostat dissemination API",
+      "note": "Transport subset of the Eurostat database."
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "port",
+      "note": "Daily port calls and trade estimates for the same European ports."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "port code (UN/LOCODE in rep_mar)",
+      "note": "Eurostat port codes are UN/LOCODE-based."
+    },
+    {
+      "to": "ourairports-airports",
+      "type": "joins_on",
+      "via": "ICAO airport code",
+      "note": "Airport reference for avia_* tables."
+    },
+    {
+      "to": "noaa-marinecadastre-ais",
+      "type": "complements",
+      "via": "port / vessel traffic",
+      "note": "US counterpart of European port throughput."
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "joins_on",
+      "via": "NUTS region",
+      "note": "Regional geography for road freight and port regions."
+    },
+    {
+      "to": "nyfed-gscpi",
+      "type": "complements",
+      "via": "date",
+      "note": "Supply chain pressure versus European throughput."
+    },
+    {
+      "to": "uk-hmrc-trade-info",
+      "type": "complements",
+      "via": "port / commodity",
+      "note": "UK side of cross-Channel flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Eurostat PRODCOM (EU manufacturing production by product)",
+      "url": "https://ec.europa.eu/eurostat/web/prodcom",
+      "why": "Production volumes and values by 8-digit product, the supply side of the chain; DS-056120 family."
+    },
+    {
+      "name": "Eurostat international trade in services (BoP)",
+      "url": "https://ec.europa.eu/eurostat/web/international-trade-in-services/database",
+      "why": "Services trade by partner and EBOPS category."
+    },
+    {
+      "name": "EU TARIC tariff measures",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp",
+      "why": "Duties, quotas and trade defence measures by CN code; no open bulk found."
+    },
+    {
+      "name": "EU Binding Tariff Information (EBTI)",
+      "url": "https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp",
+      "why": "Customs classification rulings, the EU counterpart of CBP CROSS."
+    }
+  ]
+}

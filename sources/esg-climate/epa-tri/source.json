@@ -1,0 +1,163 @@
+{
+  "id": "epa-tri",
+  "name": "EPA Toxics Release Inventory (TRI) basic data files, 1987-present",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.epa.gov/toxics-release-inventory-tri-program",
+  "description": "One row per chemical per facility per year from Form R / Form A reports: on-site releases by medium (air, water, land, underground), transfers off-site, waste management and source reduction, with the facility's parent company, industry codes, FRS id and flags for carcinogens, PBTs and PFAS. A 39-year panel of industrial toxic emissions tied to named parent companies.",
+  "data_types": [
+    "toxic chemical releases",
+    "waste management",
+    "facility registry",
+    "parent company"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "TRIFD facility id",
+    "FRS id",
+    "parent company name and D&B number",
+    "CAS number",
+    "NAICS",
+    "SIC",
+    "county/ZIP"
+  ],
+  "update_frequency": "annual (preliminary data in summer, final in autumn for the prior year)",
+  "coverage": {
+    "start": "1987",
+    "end": "2025 (preliminary)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Each year file is generated on demand (about 30 s, 60-70 MB) and the server ignores Range requests.",
+    "endpoints": [
+      "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/{year}_US/csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "39 keyless CSV downloads (one per year); only wrinkle is slow on-demand generation."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/web-policies-and-notices",
+    "redistribution": "yes",
+    "notes": "EPA publishes these data without restriction; facility and company names are public regulatory records."
+  },
+  "size": {
+    "records_estimate": 3300000,
+    "bytes_estimate": 2520000000,
+    "tokens_estimate": 1054000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Three full year files downloaded for measurement: 1987 = 61.1 MB, 2005 = 70.8 MB, 2023 = 61.8 MB (mean 64.6 MB; about 80-92k rows each). x 39 years (1987-2025) = 2.52 GB; / 2.39 bytes per token measured by ./ofd test on the 2024 and 2025 files. Row total matches Envirofacts tri_reporting_form (3.30M).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA TRI basic data files (official)",
+      "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "The data.epa.gov download URL pattern is the one behind the official page's year links."
+    },
+    {
+      "name": "EPA Envirofacts TRI tables (official API)",
+      "url": "https://www.epa.gov/enviro/envirofacts-data-service-api",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Alternative normalised tables (tri_facility, tri_reporting_form 3.3M rows, tri_chem_info)."
+    },
+    {
+      "name": "cyanheads/epa-mcp-server",
+      "url": "https://github.com/cyanheads/epa-mcp-server",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Shows the TRI and ECHO endpoints used for per-facility search."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for TRI downloaders; EPA TRI pages.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = number of newest years; in sample mode each file is cut at 2 MB (complete rows from the top). Full run is 39 files of 60-70 MB, about 20 minutes, resumable per year."
+  },
+  "edges": [
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "FRS ID column links TRI facilities to all EPA programs.",
+      "via": "FRS ID"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Same facilities report greenhouse gases to GHGRP.",
+      "via": "FRS ID / parent company"
+    },
+    {
+      "to": "epa-echo",
+      "type": "complements",
+      "note": "ECHO lists each TRI facility's inspections, violations and penalties; POLL_RPT_COMBINED_EMISSIONS re-publishes TRI releases.",
+      "via": "FRS ID / TRIFD"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "note": "Parent company name and D&B number allow roll-up to SEC registrants (Item 103 environmental proceedings).",
+      "via": "parent company"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Standard parent company names can be matched to LEI records.",
+      "via": "parent company name"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "40 CFR Part 372 (EPCRA section 313) mandates TRI reporting."
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "note": "Chemical list additions (e.g. PFAS) arrive by rulemaking."
+    },
+    {
+      "to": "canada-eccc-npri-ghgrp",
+      "type": "complements",
+      "note": "Canadian NPRI is the sister pollutant release register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "TRI Toxics Tracker / RSEI (Risk-Screening Environmental Indicators)",
+      "url": "https://www.epa.gov/rsei",
+      "why": "Toxicity-weighted exposure scores per facility, built on TRI."
+    },
+    {
+      "name": "TRI Pollution Prevention (P2) data",
+      "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-pollution-prevention-p2-data",
+      "why": "Source reduction activity text for each form."
+    },
+    {
+      "name": "TRI Envirofacts tables (tri_reporting_form, tri_form_r_ez)",
+      "url": "https://data.epa.gov/efservice/tri_reporting_form/count/JSON",
+      "why": "Normalised alternative with certifying official names and one-time release data."
+    },
+    {
+      "name": "EEA E-PRTR / Industrial Emissions Portal",
+      "url": "https://industry.eea.europa.eu/",
+      "why": "European pollutant release register; portal returned HTTP 503 during cataloguing, retry later."
+    }
+  ]
+}

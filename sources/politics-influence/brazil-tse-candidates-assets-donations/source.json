@@ -1,0 +1,170 @@
+{
+  "id": "brazil-tse-candidates-assets-donations",
+  "name": "Brazil TSE open data: candidates, declared assets and campaign accounts (revenues and expenses) 2002-2026",
+  "vertical": "politics-influence",
+  "publisher": "Tribunal Superior Eleitoral (TSE), Brazil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.tse.jus.br/",
+  "description": "The Brazilian electoral court's open data for every election since 2002: candidate registrations (name, CPF, party, office, declared occupation, education, outcome), each asset a candidate declared with its BRL value, and from 2018 the full candidate campaign accounts with receipts (donor name, donor CPF or CNPJ, CNAE sector of corporate donors, amount, date) and expenses (supplier, amount, purpose). A rare national dataset that ties named politicians to personal wealth, donors and the companies that fund them.",
+  "data_types": [
+    "candidates",
+    "declared assets",
+    "campaign revenues and expenses",
+    "people"
+  ],
+  "formats": [
+    "csv (latin-1, semicolon separated)",
+    "zip"
+  ],
+  "identifiers": [
+    "CPF (candidate and individual donors)",
+    "CNPJ (corporate donors and suppliers)",
+    "SQ_CANDIDATO (candidate sequence number)",
+    "party number",
+    "TSE election code",
+    "CNAE"
+  ],
+  "update_frequency": "per election cycle, with continuous updates during accounts review",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static CDN files; no limit documented.",
+    "endpoints": [
+      "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_{year}.zip",
+      "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_{year}.zip",
+      "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_{year}.zip (2018 onward)",
+      "https://dadosabertos.tse.jus.br/api/3/action/package_show?id=prestacao-de-contas-eleitorais-{year} (CKAN catalogue) (note: the 2022 package slug is dadosabertos-tse-jus-br-dataset-prestacao-de-contas-eleitorais-2022; pre-2018 accounts exist as prestacao-de-contas-eleitorais-2002..2016 but are not fetched)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain zip files from a CDN, but large: the 2018-2026 account archives alone are 3.5 GB compressed."
+  },
+  "license": {
+    "name": "Creative Commons Attribution (CC-BY, per the TSE CKAN catalogue)",
+    "url": "https://dadosabertos.tse.jus.br/",
+    "redistribution": "conditional",
+    "notes": "CKAN metadata gives license cc-by. The files contain full CPF numbers of candidates and individual donors and names of private donors; they are official public electoral records, but Brazilian data-protection law (LGPD) makes it advisable to hash or drop CPFs before any redistribution."
+  },
+  "size": {
+    "records_estimate": 69000000,
+    "bytes_estimate": 20600000000,
+    "tokens_estimate": 6120000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Central directories of the remote zips (read with Range): BRASIL aggregate CSVs (each archive also repeats the same rows per state, counted once) = 17.5 GB uncompressed for the 2018, 2020, 2022, 2024 and 2026 account archives (receitas 3.0 GB, the rest despesas) plus 3.1 GB for 2002-2026 candidate and asset archives = ~20.6 GB; measured 2.85 bytes/token (latin-1 Portuguese CSV, 2022 sample) => ~7.2B tokens. Unique fraction 0.85 because despesas_pagas rows largely repeat despesas_contratadas. Pre-2018 account files (prestacao_final_*.zip) are not in the fetcher and not counted. Record count is rough. The 15% haircut for expense rows repeated inside this dataset (despesas_pagas repeating despesas_contratadas) is now taken out of tokens_estimate (7.2B x 0.85 = 6.12B) instead of unique_fraction, because the validator reserves unique_fraction below 1 for overlap with another source. brazil-tse-campaign-finance is a partition, not a duplicate: it holds the 2002-2016 candidate accounts and the party-organ and party annual accounts and explicitly excludes the 2018+ candidate-account zips counted here, so overlaps_with is empty.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "rmhirota/eleicoesmun2020",
+      "url": "https://github.com/rmhirota/eleicoesmun2020",
+      "license": "other",
+      "used": "consulted",
+      "notes": "R code downloading the 2020 TSE files."
+    },
+    {
+      "name": "TSE CKAN API (dadosabertos.tse.jus.br)",
+      "url": "https://dadosabertos.tse.jus.br/api/3/action/package_list",
+      "license": "CC-BY",
+      "used": "yes",
+      "notes": "Package names and zip URL patterns."
+    },
+    {
+      "name": "Base dos Dados (basedosdados.org) TSE tables",
+      "url": "https://basedosdados.org/",
+      "license": "CC-BY",
+      "used": "consulted",
+      "notes": "Cleaned BigQuery version of the same files; derivative of this dataset."
+    }
+  ],
+  "prior_art_searched": "TSE CKAN, GitHub (tse eleicoes), Base dos Dados",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = lines per file for the 2022 election (candidates, assets, one state's receipts), read from remote zips with Range requests. Full run downloads every even year 2002-2026 for candidates and 2006+ for assets plus the 2018+ accounts zips as zips (about 5 GB compressed). Files are latin-1 CSV with ';' separators. brazil-tse-campaign-finance (a separate empty scaffold) overlaps this scope."
+  },
+  "edges": [
+    {
+      "to": "brazil-camara-dados-abertos",
+      "type": "joins_on",
+      "via": "candidate name / CPF / TSE sequence number",
+      "note": "Deputies' votes and bills for the candidates who won"
+    },
+    {
+      "to": "brazil-senado-dados-abertos",
+      "type": "joins_on",
+      "via": "candidate name",
+      "note": "Senators' mandates and votes"
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "joins_on",
+      "via": "CNPJ of corporate donors",
+      "note": "Listed companies that donate to campaigns"
+    },
+    {
+      "to": "brazil-portal-transparencia",
+      "type": "joins_on",
+      "via": "CNPJ / CPF",
+      "note": "Federal contracts and payments to the donor companies"
+    },
+    {
+      "to": "brazil-tse-campaign-finance",
+      "type": "complements",
+      "via": "same TSE data",
+      "note": "Parallel scaffold catalogued separately; reconcile when it is built"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "name / CPF",
+      "note": "PEP records of Brazilian politicians"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "CNPJ via LEI registrations",
+      "note": "Corporate donors that hold LEIs"
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "TSE candidate id on Wikidata",
+      "note": "Politician identifiers"
+    },
+    {
+      "to": "brazil-receita-cnpj-open-data",
+      "type": "joins_on",
+      "via": "CNPJ of corporate donors / donor CNAE",
+      "note": "Corporate donors and party committees resolve to Receita Federal company records"
+    }
+  ],
+  "leads": [
+    {
+      "name": "TSE pre-2018 campaign accounts (prestacao_final_*.zip, prestacao_contas_*.zip)",
+      "url": "https://dadosabertos.tse.jus.br/dataset/prestacao-de-contas-eleitorais-2014",
+      "why": "Receipts and expenses for 2004-2016 under different file names; fetcher not extended to them."
+    },
+    {
+      "name": "TSE DivulgaCandContas portal",
+      "url": "https://divulgacandcontas.tse.jus.br/",
+      "why": "Per-candidate web portal with the candidate documents and PDFs; API behind it is undocumented."
+    },
+    {
+      "name": "Brazil Receita Federal CNPJ open data",
+      "url": "https://dadosabertos.rfb.gov.br/CNPJ/",
+      "why": "Company registry with partners (socios); links CNPJ donors to their owners."
+    }
+  ]
+}

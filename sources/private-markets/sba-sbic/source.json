@@ -1,0 +1,146 @@
+{
+  "id": "sba-sbic",
+  "name": "SBA SBIC directory (licensed Small Business Investment Companies)",
+  "vertical": "private-markets",
+  "publisher": "US Small Business Administration, Office of Investment and Innovation",
+  "jurisdiction": "US",
+  "homepage": "https://www.sba.gov/funding-programs/investment-capital/sbic-directory",
+  "description": "Public directory of every SBIC fund the SBA has licensed: fund name, manager, city and state, vintage year, fund size, average investment, strategy (buyout, mezzanine, direct lending, growth equity, venture) and whether it is still making new investments. SBICs are government-leveraged private equity and private credit funds and the largest public listing of small-cap fund managers with their fund sizes.",
+  "data_types": [
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "html",
+    "jsonl"
+  ],
+  "identifiers": [
+    "fund name",
+    "manager name",
+    "city/state"
+  ],
+  "update_frequency": "continuously (directory page)",
+  "coverage": {
+    "start": "1958 (vintage years)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none published; fetcher waits 0.2 s per request",
+    "endpoints": [
+      "https://legacy.sba.gov/funding-programs/investment-capital/sbic-directory?page={n}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain server-rendered HTML table, 32 pages of 10-12 rows. Quirk: www.sba.gov returns 404 for ?page=N while legacy.sba.gov serves the identical view, and the page's CSV export button (/export/contacts/sbic) returns 404. About 33 requests in total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sba.gov/about-sba/open-government/about-sbagov-website/disclaimer",
+    "redistribution": "yes",
+    "notes": "SBA.gov states government information on the site is in the public domain and asks users to credit SBA; third-party material on the site may be copyrighted. The fetcher drops the named investor-relations contacts, phone numbers and emails shown in the directory."
+  },
+  "size": {
+    "records_estimate": 376,
+    "bytes_estimate": 114000,
+    "tokens_estimate": 35000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "MEASURED: full run returned 376 funds over 32 pages; the 25-record sample parsed to 2,293 estimated tokens (92 per record), so 376 x 92 = about 35k tokens. Raw HTML pages (about 3.4 MB) are kept but not counted.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "Web search for SBIC directory scrapers on GitHub/PyPI and SBA open data (data.sba.gov lists no SBIC directory dataset); none found.",
+  "fetch": {
+    "sample_limit": 25,
+    "sample_limit_meaning": "N = funds parsed (pages are 10-12 rows each); sample value 25 reads 3 pages.",
+    "full_fetch_notes": "32 pages, about 7 seconds. Raw HTML saved in html/, parsed rows in funds.jsonl. Re-run quarterly; the directory page shows 'FY15-FY24 as of' averages, so record the capture date."
+  },
+  "edges": [
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "note": "SBA's other small business finance programmes; SBIC debentures are the investment-fund arm."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "company name",
+      "note": "Venture funds and SBIR awardees invest in the same startups."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "manager name",
+      "note": "SBIC managers file Form ADV as registered or exempt reporting advisers."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "fund name",
+      "note": "SBIC funds raise private capital under Reg D."
+    },
+    {
+      "to": "sec-bdc-data-sets",
+      "type": "complements",
+      "via": "manager name",
+      "note": "Some BDCs hold SBIC subsidiaries."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "Small Business Investment Act, 15 U.S.C. 661 and 13 CFR Part 107."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "SBA obligations and guaranteed leverage appear in federal spending data."
+    },
+    {
+      "to": "sba-sbic-program-reports",
+      "type": "complements",
+      "via": "licensee name",
+      "note": "Related private-markets source (audit)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SBIC Program Overview Report (XLSX)",
+      "url": "https://www.sba.gov/document/report-small-business-investment-company-sbic-program-overview-report",
+      "why": "Program composition, financings, licensing, leverage and liquidation by quarter."
+    },
+    {
+      "name": "SBIC Program Financing to Businesses by State (PDF/XLSX)",
+      "url": "https://www.sba.gov/document/report-sbic-state-state-financing-report",
+      "why": "Financings by state and fiscal year."
+    },
+    {
+      "name": "SBIC quarterly reports",
+      "url": "https://www.sba.gov/funding-programs/investment-capital/sbic-program-reports",
+      "why": "Portfolio financing statistics per quarter."
+    },
+    {
+      "name": "SSBCI Transactions Dataset (Treasury)",
+      "url": "https://catalog.data.gov/dataset/state-small-business-credit-initiative-ssbci-transactions-dataset",
+      "why": "Transaction-level data from state venture and credit programmes 2011-2016."
+    },
+    {
+      "name": "Treasury SSBCI 2.0 quarterly and annual reports",
+      "url": "https://home.treasury.gov/policy-issues/small-business-programs/state-small-business-credit-initiative-ssbci/ssbci-2-program-reports",
+      "why": "State capital programmes including venture funds, PDF and Excel."
+    },
+    {
+      "name": "SBA Federal Register notices on SBIC rule changes",
+      "url": "https://www.federalregister.gov/agencies/small-business-administration",
+      "why": "Rulemaking history for 13 CFR 107."
+    }
+  ]
+}

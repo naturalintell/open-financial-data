@@ -1,0 +1,188 @@
+{
+  "id": "sec-13f-data-sets",
+  "name": "SEC Form 13F Data Sets",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets",
+  "description": "Structured extracts of every Form 13F-HR filing: the quarter-end US equity, option and ETF holdings (CUSIP, shares, value, put/call, voting authority) of every institutional investment manager with over $100 million under management, plus cover page, summary page, other-manager and signature tables. 2013 Q2 to now; the core open dataset for institutional ownership.",
+  "data_types": [
+    "holdings",
+    "institutional ownership",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "CUSIP",
+    "accession number",
+    "FILE_NUMBER (028-)",
+    "manager name"
+  ],
+  "update_frequency": "quarterly (from 2024 in rolling multi-month windows)",
+  "coverage": {
+    "start": "2013-04",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/structureddata/data/form-13f-data-sets/{yyyy}q{q}_form13f.zip",
+      "https://www.sec.gov/files/structureddata/data/form-13f-data-sets/{ddMonyyyy}-{ddMonyyyy}_form13f.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "54 static zip files (2013 Q2 onward); the only requirement is a contact email in the User-Agent. SEC changed the path for the newest multi-month file, so the fetcher scrapes the page rather than building names."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 230000000,
+    "bytes_estimate": 20368879999,
+    "tokens_estimate": 6789626666,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes read from the SEC download page: 2910 MB compressed in total. Assumed 7x expansion for tab-separated tables with repeated issuer names (typical zip of INFOTABLE.tsv; unmeasured).  Divided by 3.0 bytes/token (assumed typical TSV; not measured on a sample). The page lists 54 files totalling 2,909.8 MB. AUDIT 2026-12-11: unique_fraction 1.0 -> 0.1: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-13f-data-sets. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    },
+    {
+      "name": "holdingsparser (PyPI)",
+      "url": "https://pypi.org/project/holdingsparser/",
+      "license": "unverified",
+      "used": "consulted",
+      "notes": "Per-filer 13F downloader; unnecessary because SEC publishes the extracts in bulk."
+    },
+    {
+      "name": "Edgar13F (PyPI)",
+      "url": "https://pypi.org/project/Edgar13F",
+      "license": "unverified",
+      "used": "no",
+      "notes": "Per-CIK scraper."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every zip listed on the SEC data set page (about 2.9 GB compressed) and keeps them zipped; resumable. In sample mode the newest zip is read through HTTP Range requests. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-13d-13g",
+      "type": "complements",
+      "note": "Beneficial ownership above 5% vs quarterly 13F positions."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "part_of",
+      "note": "Parsed extract of 13F-HR filings in the EDGAR archive."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK / CUSIP issuers"
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP",
+      "note": "Map CUSIP to FIGI/ticker."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "CIK / SEC file number",
+      "note": "13F managers are mostly registered advisers."
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "note": "Insider vs institutional ownership."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "note": "Another large investor's holdings."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "note": "Short positions against 13F long positions."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Manager and issuer entity matching."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Reporting form and filing rules sit in 17 CFR (Parts 249, 274)."
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "complements",
+      "via": "CIK"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Official List of Section 13(f) Securities",
+      "url": "https://www.sec.gov/divisions/investment/13flists.htm",
+      "why": "Quarterly list of eligible CUSIPs; needed to resolve 13F positions."
+    },
+    {
+      "name": "SEC Form 13F filing XML on EDGAR",
+      "url": "https://www.sec.gov/Archives/edgar/",
+      "why": "Raw 13F-HR primary_doc.xml and infotable.xml for filings predating or not captured in the data sets."
+    },
+    {
+      "name": "SEC Form 13F notice and combination reports",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets",
+      "why": "13F-NT / 13F-CTR cover filings that tie manager groups together."
+    },
+    {
+      "name": "13F confidential treatment orders / FOIA requests",
+      "url": "https://www.sec.gov/foia",
+      "why": "Positions withheld under confidential treatment."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "census-economic-indicators",
+  "name": "Census Bureau Economic Indicators time series (retail sales, trade, construction, manufacturing, business formation, quarterly financials)",
+  "vertical": "macro",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/econ_datasets/",
+  "description": "Bulk files for 21 monthly and quarterly Census economic indicator programmes: advance and monthly retail and wholesale sales and inventories, durable goods (M3), international goods trade, new residential construction and sales, construction spending, housing vacancies, business formation statistics, manufactured housing, the Quarterly Financial Report and the Quarterly Services and Tax surveys. One record is a category, data type, geography and period value with its sampling error. These are the first-release series that move markets on release day.",
+  "data_types": [
+    "time series",
+    "surveys"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "programme code",
+    "NAICS-based category code",
+    "data type code",
+    "geography code"
+  ],
+  "update_frequency": "monthly and quarterly",
+  "coverage": {
+    "start": "1947",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.census.gov/econ_datasets/",
+      "https://www.census.gov/econ_getzippedfile/?programCode={CODE}",
+      "https://api.census.gov/data/timeseries/eits/{program} (now requires a key)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "21 small keyless zips (11 MB compressed). The EITS API on api.census.gov now redirects to a missing-key page without a key, so the bulk files are the keyless route."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Census Bureau data are federal works, free to reuse with citation."
+  },
+  "size": {
+    "records_estimate": 2593477,
+    "bytes_estimate": 50202640,
+    "tokens_estimate": 21500000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Summed uncompressed sizes of the 21 zips (50.2 MB, 2.59M csv lines) read from the zip directories; 2.34 bytes/token measured on the MARTS-mf.csv sample. unique_fraction 0.9 because FRED republishes the headline series.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Census Economic Indicators time-series datasets page",
+      "url": "https://www.census.gov/econ_datasets/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official page listing the econ_getzippedfile endpoint per programme; fetcher scrapes it."
+    },
+    {
+      "name": "census (PyPI) / censusdata",
+      "url": "https://github.com/datamade/census",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Wrappers for the keyed Census API (ACS/decennial); do not cover the econ_getzippedfile bulk route."
+    },
+    {
+      "name": "Census API discovery (data.json)",
+      "url": "https://api.census.gov/data.json",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Lists the timeseries/eits datasets that map to these programmes."
+    }
+  ],
+  "prior_art_searched": "Census developer pages, GitHub, PyPI, api.census.gov data.json",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of programmes. Full run: 21 downloads, 11 MB compressed, 50 MB uncompressed, resumable. Each zip is {CODE}-mf.csv (long format with coded dimensions) plus lookup sections (categories, data types, error types) inside the same file and a README. The files are overwritten each release, so date-stamp copies."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "joins_on",
+      "via": "series",
+      "note": "FRED republishes Census retail sales (RSAFS), housing starts, durable goods orders."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "FT-900 goods trade",
+      "note": "FTD programme is the headline monthly goods trade report; foreign-trade API adds commodity detail."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "influences",
+      "via": "GDP source data",
+      "note": "Retail sales, construction spending and trade feed BEA's GDP estimates."
+    },
+    {
+      "to": "census-business-dynamics",
+      "type": "complements",
+      "via": "business formation",
+      "note": "BFS sits beside BDS/CBP."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "consumer sector",
+      "note": "Retail activity vs complaint volumes (weak link, cross-vertical)."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "housing market",
+      "note": "New home sales and starts alongside house prices."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "Census public sector",
+      "note": "Same agency; public finance data."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "industrial production and credit",
+      "note": "G.17 and G.19 cover the same cycle from the Fed side."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Economic Census (EC2022) datasets via API",
+      "url": "https://www.census.gov/programs-surveys/economic-census.html",
+      "why": "Five-yearly establishment counts, sales and payroll by NAICS and geography; needs a free API key."
+    },
+    {
+      "name": "Census County Business Patterns and Nonemployer Statistics",
+      "url": "https://www.census.gov/programs-surveys/cbp.html",
+      "why": "Annual establishments, employment, payroll by county and NAICS."
+    },
+    {
+      "name": "Census Annual Business Survey and Annual Capital Expenditures Survey",
+      "url": "https://www.census.gov/programs-surveys/abs.html",
+      "why": "Firm characteristics, R&D and capex."
+    },
+    {
+      "name": "Census Building Permits Survey bulk files",
+      "url": "https://www.census.gov/construction/bps/",
+      "why": "Monthly permits by place; leading housing indicator."
+    },
+    {
+      "name": "Census Quarterly Workforce Indicators",
+      "url": "https://lehd.ces.census.gov/data/",
+      "why": "Employment flows by county and industry."
+    },
+    {
+      "name": "Census Annual Survey of State and Local Government Finances",
+      "url": "https://www.census.gov/programs-surveys/gov-finances.html",
+      "why": "Public finance counterpart."
+    },
+    {
+      "name": "Census API key signup (unlocks EITS API with date filters)",
+      "url": "https://api.census.gov/data/key_signup.html",
+      "why": "Needed for the timeseries API and the Economic Census and ABS datasets."
+    }
+  ]
+}

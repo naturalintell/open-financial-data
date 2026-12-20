@@ -1,0 +1,170 @@
+{
+  "id": "brazil-tesouro-transparente-public-debt",
+  "name": "Brazil Tesouro Transparente: federal and state public debt (stock, issuance, redemptions, drivers, debt service)",
+  "vertical": "fixed-income",
+  "publisher": "Secretaria do Tesouro Nacional (Brazil National Treasury)",
+  "jurisdiction": "BR",
+  "homepage": "https://www.tesourotransparente.gov.br/temas/divida-publica-federal",
+  "description": "Six Tesouro Transparente CKAN datasets on Brazilian public debt: the monthly stock of the federal public debt (DPF) by security/contract, maturity, portfolio class and domestic/external debt; DPF issuance and redemptions; the factors that move the stock (issuance, interest, FX); and state and Federal District debt stock, consolidated debt and debt service. Rows are security-level or state-year, in Portuguese with Brazilian number formats; they complement Tesouro Direto retail data with the whole sovereign and sub-sovereign debt picture.",
+  "data_types": [
+    "debt stock",
+    "issuance and redemptions",
+    "debt service",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "security/contract code (e.g. TDA27070200)",
+    "UF (state code)",
+    "month"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2017 (federal stock CSV, 166,082 rows to 2026); XLSX tables and state tables go further back",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=estoque-da-divida-publica-federal",
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=emissoes-e-resgates-divida-publica-federal",
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=fatores-de-variacao-da-divida-publica-federal",
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=estoque-da-divida-de-estados-e-do-distrito-federal",
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=servico-da-divida-de-estados-e-do-distrito-federal",
+      "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=divida-consolidada-estados"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API pointing to direct CSV/XLSX files; one note: the host returns 416 for Range requests past a file's end, so downloads are plain GETs."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) per CKAN metadata",
+    "url": "https://opendatacommons.org/licenses/odbl/",
+    "redistribution": "conditional",
+    "notes": "Most packages declare odc-odbl (attribution and share-alike); two older packages are marked unspecified. Cite Tesouro Transparente / STN."
+  },
+  "size": {
+    "records_estimate": 170000,
+    "bytes_estimate": 14200000,
+    "tokens_estimate": 6500000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "brazil-tesouro-direto"
+    ],
+    "method": "CKAN resource sizes: stock CSV 12.22 MB, state stock CSV 0.58 MB, state service CSV 0.93 MB, consolidated 6 KB, plus three XLSX files 0.46 MB = about 14.2 MB. ./ofd test measured 2.32 bytes/token on the sample CSVs (numeric with long identifiers): 13.74 MB CSV / 2.32 = 5.9M tokens plus about 0.6M for the XLSX content. Rows estimated at about 70 bytes per CSV row. unique_fraction 0.9 since the retail Tesouro Direto stock is a subset of the DPF stock.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Tesouro Transparente CKAN API",
+      "url": "https://www.tesourotransparente.gov.br/ckan/api/3/action/package_list",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Official CKAN endpoints; fetcher walks package_show for each package."
+    },
+    {
+      "name": "Tesouro Transparente open data portal",
+      "url": "https://www.tesourotransparente.gov.br/ckan/dataset",
+      "license": "ODbL",
+      "used": "consulted",
+      "notes": "Package list and documentation (in Portuguese)."
+    }
+  ],
+  "prior_art_searched": "GitHub/PyPI for 'tesouro transparente', 'dívida pública federal' scrapers; found only ad hoc notebooks and the CKAN API.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N takes the first N of six packages and caps files over 1 MB. Full run is about 15 MB across about 10 resources; the XLSX files are saved raw and need an XLSX parser. Re-run monthly."
+  },
+  "edges": [
+    {
+      "to": "brazil-tesouro-direto",
+      "type": "complements",
+      "via": "security/contract code, maturity",
+      "note": "Retail Tesouro Direto prices and sales are a slice of the federal debt stock and issuance here."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country BR",
+      "note": "BIS domestic debt securities for Brazil against the national statistics."
+    },
+    {
+      "to": "world-bank-international-debt-statistics",
+      "type": "complements",
+      "via": "country BR",
+      "note": "External debt of Brazil in IDS versus the DPF external component."
+    },
+    {
+      "to": "bcb-sgs",
+      "type": "complements",
+      "via": "month",
+      "note": "Selic and inflation series that drive the debt stock (Banco Central do Brasil)."
+    },
+    {
+      "to": "brazil-cvm-open-data",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Corporate issuers whose bonds compete with sovereign paper."
+    },
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "debt stock",
+      "note": "US counterpart: debt to the penny and MSPD."
+    },
+    {
+      "to": "brazil-cvm-fund-holdings-cda",
+      "type": "reports_on",
+      "via": "security code",
+      "note": "Funds hold federal securities (LFT, NTN-B) reported in CDA."
+    },
+    {
+      "to": "sovereign-credit-ratings-history",
+      "type": "complements",
+      "via": "country BR",
+      "note": "Brazil rating history against debt stock."
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "complements",
+      "via": "country BR, quarter",
+      "note": "Brazil government and private credit aggregates against the Treasury's own debt stock."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country, period",
+      "note": "Public debt statistics cross-check"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Relatório Mensal da Dívida (RMD) and Plano Anual de Financiamento",
+      "url": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd",
+      "why": "Prose and tables on debt strategy and issuance plans."
+    },
+    {
+      "name": "Resultado do Tesouro Nacional (fiscal results) series",
+      "url": "https://www.tesourotransparente.gov.br/temas/resultado-do-tesouro-nacional",
+      "why": "Primary balance and fiscal results that drive debt dynamics."
+    },
+    {
+      "name": "Brazilian debentures secondary prices (ANBIMA)",
+      "url": "https://data.anbima.com.br/",
+      "why": "Corporate bond prices; ANBIMA data portal needs registration."
+    }
+  ]
+}

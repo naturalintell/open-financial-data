@@ -1,0 +1,161 @@
+{
+  "id": "ofac-sdn",
+  "name": "OFAC SDN and Consolidated Sanctions Lists (Sanctions List Service)",
+  "vertical": "enforcement-legal",
+  "publisher": "US Treasury Office of Foreign Assets Control",
+  "jurisdiction": "US",
+  "homepage": "https://ofac.treasury.gov/sanctions-list-service",
+  "description": "The Specially Designated Nationals and Blocked Persons list plus the non-SDN consolidated lists (SSI, FSE, NS-MBS etc.): ~18,000 sanctioned persons, vessels and aircraft with aliases, addresses, IDs, programs and linked entities. It is the screening list every US financial institution must check against, and the join key for sanctions-evasion enforcement and trade data.",
+  "data_types": [
+    "sanctions list",
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "xml",
+    "csv"
+  ],
+  "identifiers": [
+    "OFAC UID",
+    "SDN program tags",
+    "passport / national ID numbers",
+    "LEI (sometimes)",
+    "IMO vessel number",
+    "digital currency addresses",
+    "registration numbers"
+  ],
+  "update_frequency": "several times a week (ad hoc)",
+  "coverage": {
+    "start": "1990s (current listings)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static export endpoints.",
+    "endpoints": [
+      "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.xml",
+      "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn_advanced.xml",
+      "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/cons_advanced.xml",
+      "https://sanctionslistservice.ofac.treas.gov/api/publicationpreview/exports/sdn.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Seven keyless file downloads (~173 MB total); the old treasury.gov/ofac/downloads URLs redirect here."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://ofac.treasury.gov/faqs/topic/1601",
+    "redistribution": "yes",
+    "notes": "Public domain; OFAC asks users to check the list for currency and not rely on stale copies."
+  },
+  "size": {
+    "records_estimate": 18000,
+    "bytes_estimate": 134000000,
+    "tokens_estimate": 29000000,
+    "kind": "mixed",
+    "method": "Advanced XML exports are a superset of the other formats: sdn_advanced.xml 129.2 MB + cons_advanced.xml 4.6 MB = 134 MB at 4.66 bytes/token (./ofd test, first 3 MB of three files) = ~29M tokens. The other 5 files (sdn.xml, consolidated.xml and CSVs, 39 MB) repeat the same listings and are not counted. Re-check: live download sizes re-measured (sdn.xml 29.7 MB, sdn_advanced.xml 129.2 MB, consolidated.xml 1.1 MB, cons_advanced.xml 4.6 MB, sdn.csv 5.9 MB, add.csv 1.7 MB, alt.csv 1.1 MB = 173 MB).",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OFAC Sanctions List Service docs",
+      "url": "https://ofac.treasury.gov/sanctions-list-service",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official export URLs used directly."
+    },
+    {
+      "name": "OpenSanctions us_ofac_sdn crawler",
+      "url": "https://github.com/opensanctions/opensanctions/tree/main/datasets/us/ofac",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Shows ADVANCED_XML parsing into a graph; use in the parsing stage."
+    },
+    {
+      "name": "0xB10C/ofac-sdn-parser style repos / sdnparser (PyPI)",
+      "url": "https://pypi.org/project/sdnparser/",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Parsers only; not needed for raw collection."
+    }
+  ],
+  "prior_art_searched": "OFAC SLS docs, GitHub (opensanctions, sdn parsers), PyPI",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts files (3 MB cap each in sample). Full run downloads all 7 files (~173 MB); re-run daily/weekly for history since OFAC keeps no archive here (Wayback or the treasury 'sdn_archive' pages for older versions)."
+  },
+  "edges": [
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "via": "entity names / IDs",
+      "note": "Parallel multilateral lists; many entities appear on several."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "reports_on",
+      "via": "entity name",
+      "note": "Prosecutions for sanctions evasion name listed parties."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI / entity name",
+      "note": "Listed companies increasingly carry LEIs; match to LEI registry for ownership trees."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "influences",
+      "note": "Sanctions regimes reshape trade flows by country and commodity."
+    },
+    {
+      "to": "bis-entity-list",
+      "type": "complements",
+      "note": "Commerce export-control list covers different but overlapping parties."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "joins_on",
+      "via": "entity / officer name",
+      "note": "Offshore structures of sanctioned persons."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "OFAC UID",
+      "note": "OpenSanctions re-publishes and normalises this list (its source records the derived_from edge)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OFAC civil penalties and enforcement information",
+      "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
+      "why": "Enforcement releases and settlement PDFs naming banks and companies with penalty amounts."
+    },
+    {
+      "name": "OFAC recent actions feed",
+      "url": "https://ofac.treasury.gov/recent-actions",
+      "why": "Dated designation notices, general licenses and FAQs."
+    },
+    {
+      "name": "OFAC historical SDN archive",
+      "url": "https://ofac.treasury.gov/sanctions-list-service/historical-lists",
+      "why": "Point-in-time lists for event studies."
+    },
+    {
+      "name": "State Department sanctions and CAATSA lists",
+      "url": "https://www.state.gov/",
+      "why": "Parallel designations."
+    }
+  ]
+}

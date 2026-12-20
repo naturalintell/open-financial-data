@@ -1,0 +1,136 @@
+{
+  "id": "acnc-charity-register",
+  "name": "ACNC Register of Australian charities and Annual Information Statements (AIS)",
+  "vertical": "public-finance",
+  "publisher": "Australian Charities and Not-for-profits Commission (ACNC), via data.gov.au",
+  "jurisdiction": "AU",
+  "homepage": "https://data.gov.au/data/organization/acnc",
+  "description": "The register of every ACNC-registered Australian charity (ABN, name, size, subtypes, beneficiaries, operating states) and the per-year Annual Information Statement datasets: revenue split by source (government grants, donations, goods and services), expenses, assets, liabilities, staff and volunteers, overseas activities and programme descriptions. It is the Australian analogue of IRS Form 990 data and the recipient-side view of Australian government grants.",
+  "data_types": [
+    "charity register",
+    "nonprofit annual returns",
+    "financial statements (summary)"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ABN"
+  ],
+  "update_frequency": "register weekly; AIS annually",
+  "coverage": {
+    "start": "2019",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None stated; CKAN API and static CSVs on data.gov.au.",
+    "endpoints": [
+      "https://data.gov.au/data/api/3/action/package_search?q=acnc",
+      "https://data.gov.au/data/dataset/acnc-register"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API lists the CSVs; 12 files, 15 to 45 MB each (364 MB total, verified by Content-Length). The 2013-2018 AIS years are XLSX only and are not fetched (see leads)."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 3.0 Australia (register, AIS 2023-2024); CC BY 2.5 Australia (AIS 2019-2022)",
+    "url": "https://creativecommons.org/licenses/by/3.0/au/",
+    "redistribution": "yes",
+    "notes": "Per the data.gov.au CKAN licence_id of each package (checked 2026-12): cc-by 3.0 AU for acnc-register and AIS 2023/2024, cc-by-2.5 for AIS 2019-2022. Attribute ACNC. Earlier text said 4.0, which the packages do not state."
+  },
+  "size": {
+    "records_estimate": 700000,
+    "bytes_estimate": 365000000,
+    "tokens_estimate": 144000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sum of CKAN resource sizes for the CSVs (Content-Length of all 12 CSVs summed to 364.5 MB: register 15.2 MB, AIS 2019-2024 incl. programme files 349 MB) = 364 MB / 2.54 bytes per token measured by ./ofd test on 4.2 MB across four files. Row count is a rough estimate (about 60k charities per year plus programme rows).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ACNC data.gov.au datasets (official)",
+      "url": "https://data.gov.au/data/organization/acnc",
+      "license": "CC BY",
+      "used": "yes",
+      "notes": "CKAN package list drives the fetcher."
+    },
+    {
+      "name": "ACNC Register dataset on data.gov.au (data dictionary resource)",
+      "url": "https://data.gov.au/data/dataset/acnc-register",
+      "license": "CC BY 3.0 AU",
+      "used": "consulted",
+      "notes": "Field definitions. The ACNC's own data guide page did not respond when checked."
+    }
+  ],
+  "prior_art_searched": "data.gov.au CKAN, GitHub (acnc), ACNC site.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of CSV resources (register first, then newest AIS year), first 1 MB each. Full run downloads every CSV resource of the register and AIS packages (about 365 MB), skipping existing files. AIS 2013-2018 packages publish XLSX only: add an XLSX path if the older years are wanted."
+  },
+  "edges": [
+    {
+      "to": "australia-abn-bulk-extract",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Entity details for every charity ABN."
+    },
+    {
+      "to": "australia-austender",
+      "type": "joins_on",
+      "via": "ABN",
+      "note": "Charities that hold Commonwealth contracts."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "complements",
+      "via": "concept",
+      "note": "US equivalent annual returns for charities."
+    },
+    {
+      "to": "360giving-grants-uk",
+      "type": "complements",
+      "via": "concept",
+      "note": "UK grant-making and recipient data."
+    },
+    {
+      "to": "uk-charity-commission-register",
+      "type": "complements",
+      "via": "concept",
+      "note": "England and Wales charity register and returns."
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "ABN",
+      "note": "Charities that are companies limited by guarantee also appear in ASIC registers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ACNC AIS 2013-2018 (XLSX)",
+      "url": "https://data.gov.au/data/dataset/acnc-2018-annual-information-statement-data",
+      "why": "Older years exist as XLSX only, needing a parser."
+    },
+    {
+      "name": "ACNC charity financial reports (PDF)",
+      "url": "https://www.acnc.gov.au/charity/charities",
+      "why": "Per-charity PDF statements for large charities, via the register site."
+    },
+    {
+      "name": "AusTender / GrantConnect grant awards",
+      "url": "https://www.grants.gov.au/Go/List",
+      "why": "Commonwealth grant awards to match against charity ABNs."
+    }
+  ]
+}

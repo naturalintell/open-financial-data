@@ -1,0 +1,163 @@
+{
+  "id": "cboe-historical-data",
+  "name": "Cboe Historical Index Data, Index Definitions and Options Put/Call Ratios",
+  "vertical": "public-markets",
+  "publisher": "Cboe Global Markets",
+  "jurisdiction": "US",
+  "homepage": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+  "description": "Daily history files for Cboe's volatility and strategy indices (VIX and its term-structure family, VVIX, SKEW, PUT, BXM, BFLY, correlation indices and hundreds of option-strategy benchmarks), the definitions and methodology blurbs of 2,500+ Cboe indices, and daily options volume with put/call ratios by product group since 2006. Volatility indices and put/call ratios are the most-used market sentiment series.",
+  "data_types": [
+    "index levels",
+    "volatility indices",
+    "options volume",
+    "put/call ratios",
+    "index definitions"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "Cboe index symbol"
+  ],
+  "update_frequency": "daily after the close",
+  "coverage": {
+    "start": "1986 (BFLY) / 1990 (VIX); put/call 2006",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Static CDN files, no documented limit. The default helper User-Agent is answered with 403, so fetch.py sends a plain 'open-financial-data/0.1'.",
+    "endpoints": [
+      "https://cdn.cboe.com/api/global/us_indices/daily_prices/{SYMBOL}_History.csv",
+      "https://cdn.cboe.com/api/global/us_indices/definitions/all_indices.json",
+      "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/{total|equity|index|vix|spx|etp}pc.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static CSV files at predictable URLs. About 900 of the 2,573 defined indices have a history file (the rest answer 403); no key."
+  },
+  "license": {
+    "name": "Cboe Website Terms and Conditions (personal non-commercial use only)",
+    "url": "https://www.cboe.com/terms",
+    "redistribution": "no",
+    "notes": "Cboe's terms allow viewing, printing and downloading one copy for personal non-commercial use and forbid copying, storing, redistributing, deriving products from, or using the Materials to verify other data without written consent (request process: https://www.cboe.com/use-of-content/, which leads to a licence agreement). The put/call files repeat that use is 'subject to the Terms and Conditions of Cboe Websites'. Earlier 'unknown' undersold this: redistribution is not permitted."
+  },
+  "size": {
+    "records_estimate": 4500000,
+    "bytes_estimate": 78000000,
+    "tokens_estimate": 28000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Hit rate 28 of 80 random index symbols have a history file (about 900 of 2,573), mean file 84 KB = 76 MB; plus definitions 1.5 MB and put/call 0.8 MB = 78 MB. ./ofd test measured 2.82 bytes per token on 8 files (4.0 MB = 1.07M tokens) so about 28M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Cboe VIX historical data page (official)",
+      "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+      "license": "Cboe terms",
+      "used": "yes",
+      "notes": "CSV URL pattern for the daily_prices files, confirmed live."
+    },
+    {
+      "name": "GitHub: pandas-datareader / yfinance community notes on cdn.cboe.com",
+      "url": "https://github.com/search?q=cdn.cboe.com+_History.csv&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many scripts download the same _History.csv files; the all_indices.json listing is the improvement used here to enumerate them."
+    }
+  ],
+  "prior_art_searched": "Cboe site, GitHub code search for cdn.cboe.com/api/global/us_indices/daily_prices, PyPI pandas-datareader.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit counts index history files (VIX family first). Full run requests all 2,573 defined symbols (about 900 return a file, the rest 403) plus 6 put/call files and the definitions JSON; about 3,000 requests, 80 MB; resumable. Cboe options statistics for equity options by symbol and the delayed-quotes API (HTTP 403) are leads."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "index symbol",
+      "note": "FRED mirrors VIXCLS and other Cboe volatility indices."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "complements",
+      "via": "options root",
+      "note": "Listed options roots and underlyings."
+    },
+    {
+      "to": "occ-options-volume",
+      "type": "complements",
+      "via": "underlying symbol",
+      "note": "Cleared options volume from the OCC versus Cboe-reported volume."
+    },
+    {
+      "to": "fama-french-data-library",
+      "type": "complements",
+      "note": "Volatility regimes alongside factor returns."
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "complements",
+      "note": "Exchange-level market statistics."
+    },
+    {
+      "to": "cftc-commitments-of-traders",
+      "type": "complements",
+      "note": "Futures positioning including VIX futures positions."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "influences",
+      "note": "VIX and SKEW react around FOMC announcements."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "note": "Exchange-published futures statistics next to Cboe index and options statistics"
+    },
+    {
+      "to": "cboe-cfe-futures-statistics",
+      "type": "complements",
+      "via": "VIX futures",
+      "note": "Audit: same subject from another angle or jurisdiction as cboe-cfe-futures-statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Cboe options volume statistics by symbol",
+      "url": "https://www.cboe.com/us/options/market_statistics/",
+      "why": "Daily and historical options volume by symbol; pages are JS-driven but back onto CSV endpoints."
+    },
+    {
+      "name": "Cboe US equities market volume summary",
+      "url": "https://www.cboe.com/us/equities/market_statistics/",
+      "why": "Market volume history by Cboe exchange (BZX, BYX, EDGX, EDGA); the old CSV link now returns a 404 page."
+    },
+    {
+      "name": "Cboe delayed quotes API",
+      "url": "https://cdn.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+      "why": "Full delayed option chains, returned HTTP 403; may work with a browser-like session, which this project does not emulate."
+    },
+    {
+      "name": "Cboe Europe equities (CXE/BXE) market data",
+      "url": "https://www.cboe.com/europe/equities/market_statistics/",
+      "why": "European venue volume statistics for non-US coverage."
+    },
+    {
+      "name": "Cboe Futures Exchange (CFE) daily settlement and volume",
+      "url": "https://www.cboe.com/us/futures/market_statistics/",
+      "why": "VIX futures history; belongs to derivatives slice."
+    }
+  ]
+}

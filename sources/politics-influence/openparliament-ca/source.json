@@ -1,0 +1,163 @@
+{
+  "id": "openparliament-ca",
+  "name": "openparliament.ca: Canadian House of Commons Hansard, bills, votes and MPs (Postgres dump and API)",
+  "vertical": "politics-influence",
+  "publisher": "openparliament.ca (Michael Mulley), data from the House of Commons of Canada and LEGISinfo",
+  "jurisdiction": "CA",
+  "homepage": "https://openparliament.ca/data-download/",
+  "description": "A monthly pg_dump of the openparliament.ca database: every Hansard speech since 1994 with speaker, party and riding, bills and bill texts, recorded votes and individual MP ballots, politicians, ridings and committees. It is the full-text and vote-level record of how Canadian federal lawmakers debated and voted on banking, securities and tax measures.",
+  "data_types": [
+    "parliamentary speeches",
+    "bills and bill texts",
+    "roll-call votes and ballots",
+    "politicians"
+  ],
+  "formats": [
+    "sql (pg_dump text, bz2)",
+    "json"
+  ],
+  "identifiers": [
+    "bill number and session (45-1 C-44)",
+    "politician slug",
+    "vote id",
+    "riding id",
+    "legisinfo_id"
+  ],
+  "update_frequency": "monthly (dump regenerated on the 1st); API live",
+  "coverage": {
+    "start": "1994",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Dump: single file. API: undisclosed rate limit with HTTP 429; site asks for a contact in User-Agent and light use.",
+    "endpoints": [
+      "https://openparliament.ca/media/openparliament.public.sql.bz2",
+      "https://openparliament.ca/speeches/?format=json&limit=500",
+      "https://openparliament.ca/votes/ballots/?format=json",
+      "https://openparliament.ca/bills/?format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 1.49 GB file with resumable download. Needs a Postgres load or a COPY-block parser afterwards (parsing is a later stage). The dump is labelled public, but the schema includes accounts_* tables: drop them and never ingest them."
+  },
+  "license": {
+    "name": "Open Government Licence - Canada (Hansard content); site code AGPL",
+    "url": "https://openparliament.ca/about/",
+    "redistribution": "conditional",
+    "notes": "Parliamentary text is published by the House of Commons under the Open Government Licence - Canada (attribution). The site publishes the database dump for reuse; keep attribution to openparliament.ca and the House of Commons."
+  },
+  "size": {
+    "records_estimate": 3500000,
+    "bytes_estimate": 7500000000,
+    "tokens_estimate": 180000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "canada-legisinfo-bills"
+    ],
+    "method": "Dump is 1.49 GB bz2 (Content-Length), about 7.5 GB of SQL at the site's stated 5x. Most of it is the hansards statement table: the API offset search shows about 3.93M statements (offset 3.9M returns rows, 6M none). 480 statements sampled from 60 random offsets: mean English html 626 bytes (500 bytes of visible text, 86 words) and French html 674 bytes (about 560 bytes of text), so 1.96 GB English + 2.2 GB French (the French is the official translation, counted because it is separate text) = about 0.44B + 0.55B = 1.0B tokens of speech text at 4.5 and 4.0 bytes per token. The rest of the dump (ballots, votes, bills, politicians, committees) is tabular metadata and is not counted; the earlier 1.9B treated the whole SQL as text. Parliamentary debate covers all subjects, so only the finance share counts: statements scored with the 40-term finance lexicon; 18% of text bytes (22% at 3 hits per statement, 26% at 2, 17% by density) -> 1.0B x 0.18 = 180M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "openparliament.ca database dump",
+      "url": "https://openparliament.ca/data-download/",
+      "license": "OGL-Canada content",
+      "used": "yes",
+      "notes": "Official monthly dump; Range-prefix sampling verified."
+    },
+    {
+      "name": "michaelmulley/openparliament",
+      "url": "https://github.com/michaelmulley/openparliament",
+      "license": "AGPL-3.0",
+      "used": "consulted",
+      "notes": "Site source with the scrapers for ourcommons.ca; AGPL so only referenced."
+    }
+  ],
+  "prior_art_searched": "GitHub openparliament repo, site API and data-download pages.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = MB of compressed dump prefix to decompress (SQL capped at 16 MB) plus one API page. Full run downloads the whole 1.5 GB file (resumable). A JSON API route exists but the site recommends the dump for bulk."
+  },
+  "edges": [
+    {
+      "to": "canada-legisinfo-bills",
+      "type": "joins_on",
+      "note": "Bills and stages in LEGISinfo; openparliament adds text and Hansard debate.",
+      "via": "bill number and session"
+    },
+    {
+      "to": "canada-lobbying-registry",
+      "type": "complements",
+      "note": "Lobbying registrations against the debate and votes on the same bills.",
+      "via": "organisation / MP name"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "note": "Westminster counterpart for cross-country debate text."
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "US roll-call counterpart."
+    },
+    {
+      "to": "canada-elections-political-contributions",
+      "type": "complements",
+      "via": "party, riding, candidate name",
+      "note": "Donors to the parties and candidates whose MPs are recorded here."
+    },
+    {
+      "to": "canada-a2aj-legislation",
+      "type": "influences",
+      "via": "bill -> Act",
+      "note": "Bills debated and voted here become the statutes in the A2AJ legislation corpus."
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "party",
+      "note": "Party family and cabinet context."
+    },
+    {
+      "to": "france-assemblee-nationale-open-data",
+      "type": "complements",
+      "via": "roll-call vote, debate",
+      "note": "French counterpart: scrutins and plenary verbatim."
+    },
+    {
+      "to": "uk-commons-votes",
+      "type": "complements",
+      "via": "roll-call vote",
+      "note": "UK counterpart with member-level votes."
+    },
+    {
+      "to": "canada-gazette-regulations",
+      "type": "influences",
+      "note": "Debate on enabling acts shapes the regulations published in the Gazette.",
+      "via": "statute, bill number"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ourcommons.ca XML publications",
+      "url": "https://www.ourcommons.ca/en/open-data",
+      "why": "House of Commons official open data: votes, petitions, committee evidence, member expenses."
+    },
+    {
+      "name": "Elections Canada political financing data",
+      "url": "https://www.elections.ca/content.aspx?section=fin&dir=oth&document=index&lang=e",
+      "why": "Contributions to parties and candidates; the FEC counterpart."
+    }
+  ]
+}

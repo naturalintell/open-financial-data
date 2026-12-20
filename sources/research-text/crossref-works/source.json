@@ -1,0 +1,172 @@
+{
+  "name": "Crossref works metadata with abstracts (REST API)",
+  "publisher": "Crossref",
+  "jurisdiction": "Global",
+  "homepage": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  "description": "Metadata of scholarly DOIs deposited by 20,000+ publishers: title, container (journal), authors with ORCID and affiliations, abstract (JATS), funders and grant numbers, licence, reference list size, subject, citation count. About 190M works; 47M carry an abstract. The registry that every other scholarly index joins on, and the only open link from papers to funders and licences.",
+  "data_types": [
+    "metadata",
+    "abstracts",
+    "funders",
+    "licences"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "DOI",
+    "ORCID",
+    "ISSN",
+    "ISBN",
+    "funder DOI (Funder Registry)",
+    "ROR (newer records)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1600s (mostly 1950s-)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Public pool is rate-limited and slower than the 'polite' pool, which requires a contact email in the request; this repo never sends one, so the public pool is used (about 5 requests/s, 1 concurrent for list queries per Crossref's published limits).",
+    "endpoints": [
+      "https://api.crossref.org/works?filter=has-abstract:true&rows=1000&cursor=*",
+      "https://api.crossref.org/works/{doi}",
+      "https://api.crossref.org/funders",
+      "https://api.crossref.org/journals"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless cursor pagination, 1000 per call, but 47,000 calls (about 2-3 s each on the public pool) for the abstracts subset and 190,000 for everything: days of runtime. The annual public data file (torrent / Metadata Plus) is the efficient route for the whole registry."
+  },
+  "license": {
+    "name": "Crossref metadata is free to reuse (CC0 for the facts); abstracts may carry publisher licences",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/",
+    "redistribution": "conditional",
+    "notes": "Crossref states metadata can be used without restriction; abstracts and some fields are supplied by publishers and should be treated per their licence (the 'license' field is included in each record)."
+  },
+  "size": {
+    "records_estimate": 46967369,
+    "bytes_estimate": 127000000000,
+    "tokens_estimate": 35500000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "API total-results with filter has-abstract:true = 46,967,369 works (all works = 189.8M). ./ofd test on 500 records of this filter: 1.36 MB (2.7 KB each, with the select list restricting fields), 3.59 bytes/token = ~755 tokens per record: 46.97M x 755 = 35.5B tokens. Sample is the first cursor page (not random), so +/-30%. Only ~3-4% of works are economics or finance (workable by container ISSN or subject).",
+    "confidence": "medium"
+  },
+  "prior_art": [
+    {
+      "name": "Crossref REST API (official)",
+      "url": "https://api.crossref.org/swagger-ui/index.html",
+      "license": "metadata CC0",
+      "used": "yes",
+      "notes": "cursor deep paging, filter=has-abstract:true, select= field list."
+    },
+    {
+      "name": "Crossref public data file (official)",
+      "url": "https://www.crossref.org/learning/public-data-file/",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Annual tar of all works records (hundreds of GB) via torrent; the efficient full-registry route, not scriptable from here."
+    },
+    {
+      "name": "habanero",
+      "url": "https://github.com/sckott/habanero",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the same API; its cursor and filter handling matches this fetcher."
+    },
+    {
+      "name": "crossref-commons",
+      "url": "https://gitlab.com/crossref/crossref_commons_py",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Official Python helper for single DOI lookups."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit = works (rows<=1000 per page). Full run pages cursor=* until empty: 47k pages into works-NNNNNN.jsonl, resumable via cursor.txt (Crossref cursors are valid for a short time; if a restart gets a 400 delete cursor.txt and resume by date filter from-index-date). Narrow to finance via FILTER (e.g. add 'issn:0022-1082' per journal, or 'type:posted-content' for working papers)."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "OpenAlex is built on Crossref plus other sources."
+    },
+    {
+      "to": "arxiv-qfin-econ",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "Preprints that became articles."
+    },
+    {
+      "to": "repec",
+      "type": "joins_on",
+      "via": "DOI",
+      "note": "RePEc items carry DOIs."
+    },
+    {
+      "to": "nber-working-papers",
+      "type": "joins_on",
+      "via": "DOI 10.3386",
+      "note": "NBER registers DOIs with Crossref."
+    },
+    {
+      "to": "nsf-awards",
+      "type": "joins_on",
+      "via": "funder id / award number",
+      "note": "Funder Registry and award ids tie papers to NSF grants."
+    },
+    {
+      "to": "nih-reporter",
+      "type": "joins_on",
+      "via": "funder id / award number",
+      "note": "Grant ids in Crossref funder data match NIH project numbers."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "DOI in non-patent citations",
+      "note": "Patent literature citations point to DOIs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Crossref Event Data API",
+      "url": "https://www.crossref.org/documentation/event-data/",
+      "why": "Mentions of DOIs on Wikipedia, Reddit, news and social media, links research to public attention."
+    },
+    {
+      "name": "Crossref Funder Registry",
+      "url": "https://www.crossref.org/documentation/funder-registration/funder-registry/",
+      "why": "Open CC0 list of ~30k funders and their ids (joins to grants datasets)."
+    },
+    {
+      "name": "DataCite REST API and public data file",
+      "url": "https://support.datacite.org/docs/api",
+      "why": "DOIs for datasets and preprints incl. Zenodo, SSRN-adjacent repositories."
+    },
+    {
+      "name": "OpenCitations COCI",
+      "url": "https://opencitations.net/index/coci",
+      "why": "Open citation links between DOIs (CC0)."
+    },
+    {
+      "name": "Retraction Watch database (via Crossref)",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+      "why": "Retraction metadata now open in Crossref; quality signal for finance literature."
+    }
+  ],
+  "vertical": "research-text",
+  "id": "crossref-works",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  }
+}

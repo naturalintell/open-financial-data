@@ -1,0 +1,157 @@
+{
+  "id": "cpsc-saferproducts-recalls",
+  "name": "US CPSC product recalls (SaferProducts.gov Recall REST service, 1973-present)",
+  "vertical": "esg-climate",
+  "publisher": "US Consumer Product Safety Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.cpsc.gov/Recalls",
+  "description": "Every consumer product recall announced by the CPSC since 1973: title, hazard description, remedy, manufacturers, importers, distributors, retailers, units sold, injuries and incidents, and links to the full notice. It is the main open record of product-safety liabilities that become costs, litigation and reputational events for listed consumer-goods companies.",
+  "data_types": [
+    "product recalls",
+    "product safety hazards",
+    "manufacturers and retailers"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "RecallID",
+    "RecallNumber",
+    "manufacturer / retailer names",
+    "UPC",
+    "product category"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1973",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key and no stated limit; one call with a date range returns the full records (the complete history is one 28 MB response, so the fetcher pages by year).",
+    "endpoints": [
+      "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=YYYY-MM-DD&RecallDateEnd=YYYY-MM-DD"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON service; 54 yearly requests cover everything."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cpsc.gov/About-CPSC/Agency-Information/Web-Site-Policies",
+    "redistribution": "yes",
+    "notes": "CPSC recall notices are federal government publications. The API terms ask users not to imply CPSC endorsement."
+  },
+  "size": {
+    "records_estimate": 10126,
+    "bytes_estimate": 28000000,
+    "tokens_estimate": 4200000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Live count of the full history: 10,126 recalls, 27,976,443 bytes in one response (1973-06-08 to 2026-12-10). Audit re-measure: all recalls of 1985, 1995, 2005, 2012, 2018, 2023 and 2026 (1,631 records) fetched by year; raw JSON is about 760-820 tokens per recall (matches the earlier 7.5M), but about 40% is wrappers (image and notice URLs, ids, UPCs, dates, country codes, empty fields). Title, description, hazards, remedies, injuries and the named firms and products average about 415 tokens per recall (395-520 by year). 10,126 x 415 = 4.2M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CPSC Recalls Retrieval Web Services programmers guide",
+      "url": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official parameter list (RecallDateStart, RecallDateEnd, format=json) used directly."
+    },
+    {
+      "name": "saferproducts.gov REST service",
+      "url": "https://www.saferproducts.gov/RestWebServices/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Companion SaferProducts incident-report service needs a separate request process and is not used."
+    }
+  ],
+  "prior_art_searched": "CPSC developer pages and GitHub search for saferproducts clients.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = number of recalls (200 = about 0.6 MB). Full run is 54 requests, one JSON file per recall year, under a minute. Includes company names, product descriptions and consumer contact lines exactly as published."
+  },
+  "edges": [
+    {
+      "to": "nhtsa-complaints-recalls",
+      "type": "complements",
+      "note": "Vehicle recalls are NHTSA's; CPSC covers the rest of consumer products. Same manufacturers appear in both.",
+      "via": "manufacturer name"
+    },
+    {
+      "to": "openfda-drug-bulk",
+      "type": "complements",
+      "note": "FDA recalls cover drugs, CPSC covers non-food, non-drug consumer products.",
+      "via": "firm name"
+    },
+    {
+      "to": "openfda-device-bulk",
+      "type": "complements",
+      "note": "Medical device recalls sit with FDA; CPSC covers consumer products.",
+      "via": "firm name"
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "note": "Material recalls surface in 8-K Item 8.01 and 7.01 filings and in 10-K contingencies.",
+      "via": "company name"
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "note": "Product-liability and recall provisions are disclosed in the legal proceedings and risk-factor items.",
+      "via": "company name"
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "note": "Recalls precede product-liability and class-action dockets.",
+      "via": "company name, product"
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "Workplace and product safety records for the same manufacturers.",
+      "via": "employer name"
+    },
+    {
+      "to": "us-ftc-consumer-sentinel-data-book",
+      "type": "complements",
+      "via": "consumer harm by product category",
+      "note": "Consumer-protection view of the same product-safety and fraud problems."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "company name",
+      "note": "Complaints about the same firms from the financial-products side."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CPSC SaferProducts.gov incident reports",
+      "url": "https://www.saferproducts.gov/PublicSearch",
+      "why": "Consumer-submitted harm reports by product and manufacturer; access via the public search or the CPSC data request process."
+    },
+    {
+      "name": "CPSC Injury Information Clearinghouse (NEISS)",
+      "url": "https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data",
+      "why": "Sample-based emergency-room injury data by product code."
+    },
+    {
+      "name": "CPSC civil penalties and violations",
+      "url": "https://www.cpsc.gov/Recalls/Violations",
+      "why": "Letters of advice and civil penalty settlements by company."
+    }
+  ]
+}

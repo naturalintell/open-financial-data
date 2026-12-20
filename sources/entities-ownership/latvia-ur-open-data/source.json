@@ -1,0 +1,138 @@
+{
+  "id": "latvia-ur-open-data",
+  "name": "Latvia Register of Enterprises open data (entities, beneficial owners, members, officers, financial statements)",
+  "vertical": "entities-ownership",
+  "publisher": "Register of Enterprises of the Republic of Latvia (Uzņēmumu reģistrs)",
+  "jurisdiction": "LV",
+  "homepage": "https://data.gov.lv/dati/lv/organization/ur",
+  "description": "29 CC0 datasets from the Latvian company register: every legal entity (register.csv), beneficial owners, members/shareholders of LLCs, board members and representatives, share capital, activity purposes, liquidations, reorganisations, insolvency, securing measures and, importantly, annual-report data (balance sheets, income statements, cash-flow statements) for all filers. National ID numbers are masked.",
+  "data_types": [
+    "company register",
+    "beneficial ownership",
+    "shareholders",
+    "financial statements"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "legal entity registration number (regcode)",
+    "SEPA creditor id",
+    "ATVK territorial code",
+    "LEI (via regcode)"
+  ],
+  "update_frequency": "daily to monthly depending on dataset",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented (CKAN API and static files).",
+    "endpoints": [
+      "https://data.gov.lv/dati/api/3/action/package_search?fq=organization:ur&rows=100",
+      "https://data.gov.lv/dati/dataset/{package_id}/resource/{resource_id}/download/{file}.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless CKAN API lists the datasets; each resource is one static CSV (largest 206 MB)."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://data.gov.lv/dati/lv/organization/ur",
+    "redistribution": "yes",
+    "notes": "All Register of Enterprises datasets are tagged CC0-1.0 in CKAN. Contains names of natural persons (owners, officers) with masked ID numbers: GDPR applies to reuse."
+  },
+  "size": {
+    "records_estimate": 9000000,
+    "bytes_estimate": 785000000,
+    "tokens_estimate": 279359430,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sum of the CKAN resource sizes for the 29 datasets = 818 MB, minus about 33 MB of CSV/JSON duplicates = about 785 MB; 2.81 bytes/token measured by ./ofd test (29 files, 19k rows). Record count rough (register 480k entities, financial statements ~2M, officers/members/BOs ~1.5M, other tables).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.gov.lv CKAN API (official)",
+      "url": "https://data.gov.lv/dati/lv/api/3",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Standard CKAN package_search and resource URLs."
+    },
+    {
+      "name": "ckanapi / ckan-bulk tools",
+      "url": "https://github.com/ckan/ckanapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Generic CKAN clients; the fetcher uses the same endpoints directly."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for Latvian UR open data scrapers; only generic CKAN clients exist.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset (first CSV resource, Range-limited). Full run downloads every CSV/XLSX resource of all 29 datasets (about 0.8 GB); files are replaced daily, so take dated snapshots. Semicolon-delimited CSV, UTF-8."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "regcode (RA000423)",
+      "note": "Latvian LEIs carry the registration number."
+    },
+    {
+      "to": "estonia-ariregister-open-data",
+      "type": "complements",
+      "note": "Baltic neighbour with comparable register data."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "note": "Same disclosure regime (beneficial owners) elsewhere."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "regcode",
+      "note": "Latvian beneficial owners are not in the BODS conversions."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "regcode / name",
+      "note": "Latvian suppliers in EU tenders."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "regcode / name",
+      "note": "Screening of owners and officers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Latvia State Revenue Service open data (taxes paid per company)",
+      "url": "https://data.gov.lv/dati/lv/organization/vid",
+      "why": "Tax and payroll data per registration number."
+    },
+    {
+      "name": "Latvia public procurement monitoring (IUB) open data",
+      "url": "https://data.gov.lv/dati/lv/organization/iub",
+      "why": "Contracts by registration number."
+    },
+    {
+      "name": "Latvia Financial and Capital Market Commission register data",
+      "url": "https://www.fktk.lv/en/",
+      "why": "Regulated entity registers."
+    }
+  ]
+}

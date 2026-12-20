@@ -1,0 +1,176 @@
+{
+  "id": "france-boamp-procurement",
+  "name": "BOAMP: French public procurement notices (DILA open data)",
+  "vertical": "public-finance",
+  "publisher": "DILA (Direction de l'information legale et administrative)",
+  "jurisdiction": "FR",
+  "homepage": "https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
+  "description": "The complete Bulletin officiel des annonces des marches publics: 1.7 million notices since March 2015 (calls for tender, award notices with winner and amount, corrections, concessions, JOUE-linked notices), each with buyer, department, CPV descriptors, procedure, deadlines, selection criteria and the full structured notice body in French. It covers French central, local and hospital buyers, who together award around EUR 150 billion of contracts a year.",
+  "data_types": [
+    "procurement notices",
+    "contract awards",
+    "free text",
+    "structured"
+  ],
+  "formats": [
+    "jsonl",
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "IDWEB notice id",
+    "SIRET / SIREN of buyer and winner (in notice body)",
+    "CPV code",
+    "Department code",
+    "JOUE reference",
+    "contractfolderid (eForms)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2015-03",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. OpenDataSoft anonymous quotas apply to the records API; the exports endpoint streams the full result.",
+    "endpoints": [
+      "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/exports/jsonl",
+      "https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records",
+      "https://echanges.dila.gouv.fr/OPENDATA/BOAMP/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless streaming JSONL export per year (11 files, up to about 3 GB each, about 20 GB total). The DILA file tree at echanges.dila.gouv.fr/OPENDATA/BOAMP holds the same notices as hundreds of thousands of small XML files and is the harder route."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence Etalab 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Free reuse with attribution to DILA and date of last update."
+  },
+  "size": {
+    "records_estimate": 1735803,
+    "bytes_estimate": 20000000000,
+    "tokens_estimate": 6500000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "eu-ted-procurement"
+    ],
+    "method": "total_count of the dataset = 1,735,803 notices (re-check; per year about 144k in 2015, 134k in 2020, 137k in 2024, 115k so far in 2026). A later check exported 300 notices from June of each of 8 years: 8.5-9.4 KB each for 2015-2023, 24.8 KB in 2024, 11.2 KB in 2025, 16.1 KB in 2026. So about 1.2M notices x 8.8 KB (2015-2023) + 0.5M x 17 KB (2024-2026) = about 20 GB; / 3.1 bytes per token measured by ./ofd test on the 300-notice sample = about 6.5B tokens. The first-pass 24 GB used two point samples. About 15% of above-threshold notices also appear in TED, so unique_fraction 0.85.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BOAMP OpenDataSoft dataset (official)",
+      "url": "https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "Export API."
+    },
+    {
+      "name": "DILA OPENDATA BOAMP file tree",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BOAMP/",
+      "license": "Licence Ouverte 2.0",
+      "used": "consulted",
+      "notes": "Raw XML per notice with schemas; heavier route."
+    },
+    {
+      "name": "open-contracting/kingfisher-collect (France spiders)",
+      "url": "https://github.com/open-contracting/kingfisher-collect",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "OCDS conversion for French data (DECP)."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit counts notices (most recent first). Full run downloads one JSONL export per year 2015-present (11 files, up to about 3 GB each, about 20 GB total), resumable per finished year; the current year is re-downloaded each run. The donnees and gestion fields are JSON-encoded strings of the notice body."
+  },
+  "edges": [
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "JOUE reference",
+      "note": "Above-threshold French notices are also published in TED."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN / SIRET",
+      "note": "Buyers and winners resolve to the company register."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "SIREN (LEI registration authority RA000189)",
+      "note": "French entities carry SIREN in LEI records."
+    },
+    {
+      "to": "open-contracting-data-registry",
+      "type": "complements",
+      "note": "French DECP data also published in OCDS."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU procurement directives, implemented by the Code de la commande publique, mandate these notices."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "US counterpart."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "note": "Public works and land transactions in the same communes."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DECP: Donnees essentielles de la commande publique (consolidated awards)",
+      "url": "https://www.data.gouv.fr/fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/",
+      "why": "Consolidated French public contract award data (amounts, winners) as CSV/JSON, updated daily."
+    },
+    {
+      "name": "PLACE (Plateforme des achats de l'Etat) open data",
+      "url": "https://www.marches-publics.gouv.fr/",
+      "why": "State procurement platform; some bulk exports."
+    },
+    {
+      "name": "Comptes des collectivites locales (DGFiP / DGCL)",
+      "url": "https://data.economie.gouv.fr/explore/dataset/balances-comptables-des-communes-en-2022/",
+      "why": "Municipal accounts: budget execution of every commune, keyless OpenDataSoft."
+    },
+    {
+      "name": "Journal Officiel / BALO (Bulletin des annonces legales obligatoires)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/BALO/",
+      "why": "DILA bulk of listed-company financial notices, a financial text corpus."
+    },
+    {
+      "name": "JORF / LEGI / CASS open data (DILA)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/",
+      "why": "Official journal, codes and case law bulk in XML."
+    },
+    {
+      "name": "Spain PLACSP open data (Plataforma de Contratacion del Sector Publico)",
+      "url": "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx",
+      "why": "Monthly zipped ATOM of Spanish public tenders; host presents a private CA certificate chain so it was not fetched."
+    },
+    {
+      "name": "Italy ANAC open data",
+      "url": "https://dati.anticorruzione.it/opendata",
+      "why": "Italian public contracts CSV/JSON by year (Banca dati contratti pubblici)."
+    }
+  ]
+}

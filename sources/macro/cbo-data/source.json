@@ -1,0 +1,173 @@
+{
+  "id": "cbo-data",
+  "name": "CBO Open Data: Budget and Economic Outlook, historical budget, baseline detail (GitHub)",
+  "vertical": "macro",
+  "publisher": "Congressional Budget Office",
+  "jurisdiction": "US",
+  "homepage": "https://github.com/US-CBO/cbo-data",
+  "description": "CBO's official machine-readable repositories: every vintage of the ten-year budget and economic projections, long-term budget outlook, historical budget data, revenue and spending detail by account, tax parameters, trust funds, demographic and economic projections, and a second repository of programme-level baselines (Medicare, Medicaid, Social Security, SNAP, student aid and others). One record is a date, variable and value, with schema.json describing each variable. It is the authoritative projection source for US fiscal and macro forecasts.",
+  "data_types": [
+    "time series",
+    "projections",
+    "budget"
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "yaml"
+  ],
+  "identifiers": [
+    "CBO variable name (schema.json)",
+    "Treasury Identification Number (TIN)",
+    "budget function code"
+  ],
+  "update_frequency": "several times a year (each baseline and update)",
+  "coverage": {
+    "start": "1949",
+    "end": "present (projections to 2056)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "GitHub API 60 requests/hour unauthenticated; raw files unlimited in practice",
+    "endpoints": [
+      "https://github.com/US-CBO/cbo-data",
+      "https://github.com/US-CBO/cbo-data-baseline-detail",
+      "https://raw.githubusercontent.com/US-CBO/{repo}/HEAD/{path}",
+      "https://www.cbo.gov/data/budget-economic-data (canonical, blocked by DataDome)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain git repos: 2 tree listings and about 765 raw file GETs, 98 MB total. cbo.gov itself returns 403 (DataDome bot protection) so the GitHub mirror is the only automatable route."
+  },
+  "license": {
+    "name": "US Government work (public domain, 17 U.S.C. 105)",
+    "url": "https://github.com/US-CBO/cbo-data/blob/main/LICENSE.md",
+    "redistribution": "yes",
+    "notes": "LICENSE.md in the repo: public domain in the US, other rights waived worldwide; CBO asks modified versions to be labelled."
+  },
+  "size": {
+    "records_estimate": 3500000,
+    "bytes_estimate": 98000000,
+    "tokens_estimate": 35000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "treasury-fiscal-data"
+    ],
+    "method": "git trees API sizes: cbo-data 43.2 MB + cbo-data-baseline-detail 54.8 MB = 98 MB (csv/json/yaml); 2.81 bytes/token measured by ./ofd test on 6 sample CSVs. Several vintages of the same table are kept, which is intended.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "US-CBO/cbo-data",
+      "url": "https://github.com/US-CBO/cbo-data",
+      "license": "Public domain (US Gov)",
+      "used": "yes",
+      "notes": "The official repo is the data; the fetcher mirrors it through the trees API."
+    },
+    {
+      "name": "US-CBO/cbo-data-baseline-detail",
+      "url": "https://github.com/US-CBO/cbo-data-baseline-detail",
+      "license": "Public domain (US Gov)",
+      "used": "yes",
+      "notes": "Programme-level baselines with parse plans."
+    },
+    {
+      "name": "US-CBO/eval-projections",
+      "url": "https://github.com/US-CBO/eval-projections",
+      "license": "Public domain (US Gov)",
+      "used": "consulted",
+      "notes": "CBO's projection-evaluation data; listed as a lead."
+    }
+  ],
+  "prior_art_searched": "GitHub US-CBO org, cbo.gov data pages (blocked), PyPI",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit = number of CSV files per repo (smallest first). Full run: about 765 raw GETs, 98 MB; GitHub tree API is rate limited to 60 requests/hour unauthenticated, only 2 are used. Re-run quarterly to pick up new vintages. The other US-CBO repositories are model code, not data, except eval-projections and discount-factors (leads)."
+  },
+  "edges": [
+    {
+      "to": "treasury-fiscal-data",
+      "type": "complements",
+      "via": "federal receipts, outlays, debt",
+      "note": "CBO projects the series Treasury reports as actuals."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "via": "budget function, agency",
+      "note": "Budget account detail vs award-level outlays."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "NIPA-basis economic projections",
+      "note": "CBO projections use NIPA definitions."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "economic variables",
+      "note": "CBO economic forecast variables mirror FRED series."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "influences",
+      "via": "cost estimates",
+      "note": "CBO scores bills; baselines set the budget scoring benchmark."
+    },
+    {
+      "to": "treasury-yield-curves",
+      "type": "complements",
+      "via": "interest rate projections",
+      "note": "CBO projects Treasury rates used in debt-service costs."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "tax parameters, revenue detail",
+      "note": "Revenue detail and tax parameters vs IRS statistics."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "forecast vs actual",
+      "note": "Forecast evaluation counterpart to SPF."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CBO publications and cost estimates (reports, testimony, cost estimates, blog)",
+      "url": "https://www.cbo.gov/about/products",
+      "why": "Large unique macro and budget text corpus (about 25,000 documents) but cbo.gov is behind DataDome; check for a govinfo or API route."
+    },
+    {
+      "name": "US-CBO/eval-projections",
+      "url": "https://github.com/US-CBO/eval-projections",
+      "why": "CBO's historical forecasts vs outcomes for evaluating projection accuracy."
+    },
+    {
+      "name": "US-CBO/discount-factors",
+      "url": "https://github.com/US-CBO/discount-factors",
+      "why": "Discount-factor data used in budget scoring."
+    },
+    {
+      "name": "Joint Committee on Taxation publications",
+      "url": "https://www.jct.gov/publications/",
+      "why": "Companion to CBO for tax scoring; text corpus."
+    },
+    {
+      "name": "OMB Historical Tables and Budget of the US Government (govinfo BUDGET)",
+      "url": "https://www.govinfo.gov/app/collection/budget",
+      "why": "President's budget text and historical tables; public-finance vertical."
+    }
+  ]
+}

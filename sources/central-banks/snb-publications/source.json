@@ -1,0 +1,184 @@
+{
+  "id": "snb-publications",
+  "name": "Swiss National Bank: monetary policy assessments, speeches and Quarterly Bulletin (PDF)",
+  "vertical": "central-banks",
+  "publisher": "Swiss National Bank",
+  "jurisdiction": "CH",
+  "homepage": "https://www.snb.ch/en/news-publications",
+  "description": "Text from the Swiss National Bank's own site: the quarterly monetary policy assessments (press releases with the policy-rate decision and conditional inflation forecast, 2000 onward), speeches and presentations by Governing Board members since 1997, and the Quarterly Bulletin (1983 onward, with the monetary policy report). One record is a PDF. Complements the SNB data portal cubes with the decision text behind the SNB policy rate, SARON and franc moves.",
+  "data_types": [
+    "policy statements",
+    "speeches",
+    "periodic reports",
+    "pdf documents"
+  ],
+  "formats": [
+    "pdf",
+    "json"
+  ],
+  "identifiers": [
+    "document id (pre_YYYYMMDD, ref_YYYYMMDD_*, quartbul_YYYY_Q)",
+    "date"
+  ],
+  "update_frequency": "quarterly (assessments, bulletin); speeches irregular",
+  "coverage": {
+    "start": "1983",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host.",
+    "endpoints": [
+      "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions",
+      "https://www.snb.ch/en/news-publications/speeches~page-0=<N>~",
+      "https://www.snb.ch/en/news-publications/economy/quarterly-bulletin/quarterly-bulletin~page-1=<N>~",
+      "https://www.snb.ch/public/asset/en/www-snb-ch/publications/<path>/publications0_<lang>/<name>.<lang>.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Server-rendered list pages with a '~page-0=N~' pagination idiom, then a predictable PDF asset URL; some speeches have no English PDF (German/French fallback) and a few have none. Several hundred PDFs."
+  },
+  "license": {
+    "name": "SNB copyright notice (non-commercial reuse with source named; commercial use needs prior written consent)",
+    "url": "https://www.snb.ch/en/srv/disclaimer_copyright",
+    "redistribution": "conditional",
+    "notes": "SNB publications bearing a copyright notice may be reproduced or used online for non-commercial purposes with the source named; commercial use requires the SNB's prior written consent. Third-party content is excluded. (Checked via search result summary of the notice.)"
+  },
+  "size": {
+    "records_estimate": 961,
+    "bytes_estimate": 1500000000,
+    "tokens_estimate": 2900000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "bis-central-bank-speeches"
+    ],
+    "method": "Counted list items live: 125 monetary policy assessments (~700 words, measured), 721 speeches on 37 pages (English PDFs 255-1,400 words, assumed ~1,200 incl. some German/French and slide decks), 115 Quarterly Bulletin issues (recent 17-18k words, older assumed ~10k). About 2.1M words x 1.35 = 2.9M tokens. Speeches (about 40% of tokens) largely also sit in the BIS speeches archive, hence unique_fraction 0.7.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SNB data portal (data.snb.ch)",
+      "url": "https://data.snb.ch/en",
+      "license": "SNB terms",
+      "used": "no",
+      "notes": "Numeric cubes, catalogued separately as snb-data-portal."
+    },
+    {
+      "name": "BIS central bankers' speeches archive",
+      "url": "https://www.bis.org/cbspeeches/",
+      "license": "BIS terms",
+      "used": "consulted",
+      "notes": "Carries the SNB speeches as a second route; this source holds the SNB's own PDFs and the assessments and bulletin."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for SNB publication scrapers; snb.ch site structure.",
+  "fetch": {
+    "sample_limit": 9,
+    "full_fetch_notes": "limit = about N PDF documents split across assessments, speeches and bulletins (newest first). Full run: ~960 items (125 assessments, 721 speeches, 115 bulletins), about 1.5 GB, an hour with throttling (one extra HTML page request per item to read its PDF links); resumable. PDF links are read from each item page (speeches may have _1 text and _2 slides); the guessed asset URL is only a fallback. Items with no PDF in any language are listed in index.jsonl with file=null. The site was redesigned in 2026 so re-check list URLs if it fails."
+  },
+  "edges": [
+    {
+      "to": "snb-data-portal",
+      "type": "complements",
+      "via": "policy rate, SARON, date",
+      "note": "Numeric SNB series that the assessments explain."
+    },
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "reports_on",
+      "via": "central bank=CH",
+      "note": "Policy rate decisions."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "via": "speaker, date",
+      "note": "SNB speeches duplicated in the BIS archive."
+    },
+    {
+      "to": "ecb-monetary-policy-communications",
+      "type": "complements",
+      "via": "EUR/CHF",
+      "note": "Euro-area decisions drive the franc."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "complements",
+      "via": "central bank",
+      "note": "US counterpart documents."
+    },
+    {
+      "to": "boe-mpc-documents",
+      "type": "complements",
+      "via": "central bank",
+      "note": "UK counterpart documents."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=CH",
+      "note": "Same country statistics."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country=CH",
+      "note": "SNB runs SIC payment system."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "EUR/CHF",
+      "note": "EUR/CHF reference rate."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series",
+      "note": "FRED carries Swiss series."
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "complements",
+      "via": "speaker, date",
+      "note": "Speeches by central bank governors"
+    },
+    {
+      "to": "boe-publications-corpus",
+      "type": "complements",
+      "via": "topic",
+      "note": "Peer central-bank publications"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SNB Financial Stability Report",
+      "url": "https://www.snb.ch/en/news-publications/economy/financial-stability-report",
+      "why": "Annual report on banks and systemic risk; the list page did not expose item links to a plain client."
+    },
+    {
+      "name": "SNB Working Papers and Economic Studies",
+      "url": "https://www.snb.ch/en/news-publications/research",
+      "why": "Research series; JS-rendered list."
+    },
+    {
+      "name": "SNB Annual Report and Accountability report",
+      "url": "https://www.snb.ch/en/news-publications/annual-report",
+      "why": "Balance sheet, gold and FX reserves, profit distribution."
+    },
+    {
+      "name": "SNB press releases (non-policy: gold, FX interventions, banknotes)",
+      "url": "https://www.snb.ch/en/news-publications/communication",
+      "why": "Wider press corpus."
+    }
+  ]
+}

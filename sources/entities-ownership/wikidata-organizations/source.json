@@ -1,0 +1,167 @@
+{
+  "id": "wikidata-organizations",
+  "name": "Wikidata companies and organisations (ownership, identifiers, industry)",
+  "vertical": "entities-ownership",
+  "publisher": "Wikimedia Foundation (Wikidata)",
+  "jurisdiction": "Global",
+  "homepage": "https://www.wikidata.org/",
+  "description": "Company and organisation items from Wikidata reduced to a slim record: names, aliases, English description, parent organisation, owner, subsidiaries, industry, headquarters, country, inception/dissolution, leadership and board, revenue, employees, market cap, and finance identifiers (LEI, ISIN, CIK, ticker, stock exchange, OpenCorporates id). An open crosswalk between company identifiers and a general knowledge graph, with ownership edges that registers do not carry.",
+  "data_types": [
+    "entity reference",
+    "ownership links",
+    "identifier crosswalk"
+  ],
+  "formats": [
+    "jsonl",
+    "json",
+    "bz2"
+  ],
+  "identifiers": [
+    "Wikidata QID",
+    "LEI (P1278)",
+    "ISIN (P946)",
+    "CIK (P5531)",
+    "OpenCorporates id (P1320)",
+    "ticker (P249)",
+    "stock exchange (P414)"
+  ],
+  "update_frequency": "weekly dumps",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Dump servers allow a couple of connections; the query.wikidata.org SPARQL service has a 60 s timeout and times out on class scans, so it is not used.",
+    "endpoints": [
+      "https://dumps.wikimedia.org/wikidatawiki/entities/latest-all.json.bz2",
+      "https://www.wikidata.org/wiki/Special:EntityData/{QID}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The dump is a single 104 GB bz2 stream (no random access, single-threaded decompression about 2-4 hours); filtering logic is simple. No key."
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "redistribution": "yes",
+    "notes": "Wikidata structured data is CC0."
+  },
+  "size": {
+    "records_estimate": 1300000,
+    "bytes_estimate": 910000000,
+    "tokens_estimate": 379166666,
+    "kind": "tabular",
+    "method": "SPARQL counts of matching items (OpenCorporates id 583k, instance of business 283k, enterprise 69k, company 30k, public company 15k, bank 4.7k, organization 538k, with overlaps) give about 1.3M after union; ~700 bytes per slim record (the sample mean is 600 B but early QIDs are larger) / 2.4 bytes per token measured by ./ofd test.",
+    "confidence": "low",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Wikidata JSON dump (official)",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Database_download",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Official dump format and line-per-entity layout."
+    },
+    {
+      "name": "maxlath/wikibase-dump-filter",
+      "url": "https://github.com/maxlath/wikibase-dump-filter",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Node CLI that filters the dump by claims; the same filter logic is reimplemented in Python here."
+    },
+    {
+      "name": "Wikidata Toolkit",
+      "url": "https://github.com/Wikidata/Wikidata-Toolkit",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Java toolkit."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "limit = matching organisations (the sample scans the dump prefix by Range, about 30-60 MB compressed). Full run downloads the 104 GB bz2 to disk (resumable), then filters it in one pass (restarts from the start if interrupted). The raw dump is also the wikidata-entity-dump source: run both from the same download. Output shards of 200k records. Class set and ID properties are at the top of fetch.py and can be widened."
+  },
+  "edges": [
+    {
+      "to": "wikidata-entity-dump",
+      "type": "part_of",
+      "note": "Subset of the full dump."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI (P1278)",
+      "note": "About 54k Wikidata items carry an LEI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK (P5531) / ticker (P249)",
+      "note": "Ticker and CIK crosswalk."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "OpenCorporates id (P1320)",
+      "note": "About 580k Wikidata items link to OpenCorporates."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN / ticker",
+      "note": "Security identifiers."
+    },
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "via": "enwiki title",
+      "note": "Article text for the same companies."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "QID",
+      "note": "OpenSanctions entities carry Wikidata ids."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "UK company numbers via OpenCorporates id."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wikidata truthy N-Triples",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/latest-truthy.nt.bz2",
+      "why": "44 GB; simpler to filter than the full JSON for plain claim values."
+    },
+    {
+      "name": "Wikidata SPARQL (per-identifier queries)",
+      "url": "https://query.wikidata.org/",
+      "why": "Narrow queries like \"all items with an LEI\" (54k rows) run within the timeout."
+    },
+    {
+      "name": "DBpedia infobox company data",
+      "url": "https://www.dbpedia.org/",
+      "why": "Infobox-extracted company facts (revenue, subsidiaries) from Wikipedia."
+    },
+    {
+      "name": "Wikimedia Enterprise Wikidata snapshots",
+      "url": "https://enterprise.wikimedia.com/",
+      "why": "Pre-split snapshots; account needed."
+    }
+  ]
+}

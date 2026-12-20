@@ -1,0 +1,158 @@
+{
+  "id": "world-bank-global-financial-development",
+  "name": "World Bank Global Financial Development Database (GFDD): banking and financial-market indicators for ~214 economies, 1960-2021",
+  "vertical": "banking",
+  "publisher": "World Bank",
+  "jurisdiction": "Global",
+  "homepage": "https://www.worldbank.org/en/publication/gfdr/data/global-financial-development-database",
+  "description": "108 country-year indicators on the depth, access, efficiency and stability of financial systems: private credit and deposits to GDP, bank branches and accounts, net interest margin, overhead costs, non-performing loans, bank capital and liquid assets ratios, Z-scores, bank concentration, stock and bond market capitalisation and turnover, insurance penetration. The standard cross-country panel for banking-system structure and a join key (ISO3 + year) to macro, trade and credit data.",
+  "data_types": [
+    "country-year panel",
+    "indicators",
+    "time series"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ISO3 country code",
+    "Indicator code (GFDD.*)",
+    "Year"
+  ],
+  "update_frequency": "irregular (last updated 2022-09-23)",
+  "coverage": {
+    "start": "1960",
+    "end": "2021"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None enforced for modest use; one request per indicator at per_page=20000.",
+    "endpoints": [
+      "https://api.worldbank.org/v2/sources/32/indicators?format=json&per_page=500",
+      "https://api.worldbank.org/v2/country/all/indicator/<GFDD id>?format=json&source=32&per_page=20000"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 109 requests for the whole database. Each indicator returns 13,950 country-year rows of which about 1-60% are non-null; the fetcher keeps only non-null observations. data.worldbank.org catalog pages return 403, so the API is the route."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "redistribution": "conditional",
+    "notes": "World Bank Open Data terms: CC BY 4.0, attribute the World Bank; some third-party series (for example market data) carry their own terms."
+  },
+  "size": {
+    "records_estimate": 264000,
+    "bytes_estimate": 33000000,
+    "tokens_estimate": 11300000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "world-bank-wdi"
+    ],
+    "method": "108 indicators; ten randomly chosen indicators had 2,445 non-null country-years on average (range 166-8,884), so about 264,000 rows. Sample rows (JSON lines) average 125 bytes (588,695 B / 4,720 rows) = 33 MB; 2.92 bytes/token from ./ofd test = 11.3M tokens. A few series (domestic credit to private sector) also appear in WDI, so unique_fraction 0.8.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "wbgapi (PyPI)",
+      "url": "https://github.com/tgherzog/wbgapi",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python client for the same Indicators API; confirmed source=32 selector and paging parameters."
+    },
+    {
+      "name": "World Bank Indicators API documentation",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Official API; v2 sources/indicators endpoints."
+    }
+  ],
+  "prior_art_searched": "PyPI and GitHub for World Bank API clients (wbgapi, wbdata) and GFDD downloaders; plain GETs suffice.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of indicators (each full history, non-null only). Full run: 109 requests, about 5-8 minutes, 33 MB. Rebuild only if the database is updated (lastupdated in the API metadata)."
+  },
+  "edges": [
+    {
+      "to": "world-bank-wdi",
+      "type": "complements",
+      "via": "ISO3 country, year",
+      "note": "Same Indicators API; WDI carries the macro denominators (GDP) for the ratios."
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "part_of",
+      "via": "WDI source id 32",
+      "note": "One of the sources in the indicator catalogue."
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "ISO3 country, year",
+      "note": "Findex survey data on account ownership feeds GFDD access indicators."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "BIS cross-border bank claims versus domestic banking depth."
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "complements",
+      "via": "ISO3 country, year",
+      "note": "Private credit to GDP series from a different compiler."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country, year",
+      "note": "IMF Financial Soundness Indicators cover the same stability concepts."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "country",
+      "note": "Euro-area bank-level ratios behind national aggregates."
+    },
+    {
+      "to": "fdic-bankfind-summary",
+      "type": "complements",
+      "via": "country=US, year",
+      "note": "US bank aggregates that feed the GFDD US row."
+    },
+    {
+      "to": "osfi-open-government-financial-data",
+      "type": "complements",
+      "via": "ISO3 country CA, year",
+      "note": "Institution-level Canadian returns behind the national GFDD ratios."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IMF Financial Soundness Indicators (FSI)",
+      "url": "https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA:FSI",
+      "why": "Quarterly bank capital and asset quality indicators by country."
+    },
+    {
+      "name": "World Bank Global Financial Development Report",
+      "url": "https://www.worldbank.org/en/publication/gfdr",
+      "why": "Narrative reports that interpret the database."
+    },
+    {
+      "name": "World Bank Bank Regulation and Supervision Survey",
+      "url": "https://www.worldbank.org/en/research/brief/BRSS",
+      "why": "Survey of national banking regulation (Barth, Caprio, Levine) across 160+ countries."
+    }
+  ]
+}

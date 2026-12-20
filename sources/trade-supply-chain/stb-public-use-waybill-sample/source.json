@@ -1,0 +1,157 @@
+{
+  "id": "stb-public-use-waybill-sample",
+  "name": "STB Public Use Carload Waybill Sample (US railroad shipments, 1996-present)",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Surface Transportation Board",
+  "jurisdiction": "US",
+  "homepage": "https://www.stb.gov/reports-data/waybill/",
+  "description": "A stratified annual sample of about two million terminated rail carload waybills from Class I railroads: origin and destination BEA economic area and state, STCC commodity code, car type, tons, miles, number of cars, railroad revenue, and masked carrier and interchange details. It is the primary open record of rail freight volumes and revenue per commodity and lane, used for rate cases and for linking commodity flows (coal, grain, chemicals, autos, intermodal) to railroad earnings.",
+  "data_types": [
+    "transaction records",
+    "freight shipments"
+  ],
+  "formats": [
+    "zip",
+    "fixed-width txt",
+    "docx"
+  ],
+  "identifiers": [
+    "STCC commodity code",
+    "BEA economic area",
+    "FIPS state",
+    "railroad reporting mark (masked)"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://www.stb.gov/wp-content/uploads/PublicUseWaybillSample<YEAR>.zip",
+      "https://www.stb.gov/reports-data/waybill/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "29 yearly zips on a static page; the file names carry revision suffixes so links are scraped. Parsing the fixed-width layout from the yearly PUB*.docx guides is a later step."
+  },
+  "license": {
+    "name": "US federal government work (public use file, carrier identities masked)",
+    "url": "https://www.stb.gov/reports-data/waybill/",
+    "redistribution": "yes",
+    "notes": "Public use sample is released for open use; the full confidential waybill sample is restricted and not offered here."
+  },
+  "size": {
+    "records_estimate": 24000000,
+    "bytes_estimate": 6000000000,
+    "tokens_estimate": 1760000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sum of the 29 yearly zip Content-Length values is 758 MB; the 2024 zip expands 7.9x (68.2 MB to 541 MB, 2,166,913 rows), so about 6.0 GB and about 24M rows in all. ./ofd test measured 3.41 bytes per token on the 2024 head, so about 1.76B tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "STB waybill reference guides (yearly PDF)",
+      "url": "https://www.stb.gov/reports-data/waybill/",
+      "license": "public",
+      "used": "consulted",
+      "notes": "Record layout; each zip also carries PUB*.docx layout files."
+    },
+    {
+      "name": "Public GitHub code for STB waybill parsing",
+      "url": "https://github.com/search?q=stb+waybill",
+      "license": "varies",
+      "used": "no",
+      "notes": "Only small analysis scripts found, no maintained parser to adapt."
+    }
+  ],
+  "prior_art_searched": "GitHub repository search (waybill sample railroad), STB reports-data page, STB reference guides.",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = waybill lines read through an HTTP Range request from the newest yearly zip (no full download). Full run downloads all 29 zips (758 MB); resumable. Layouts differ slightly by year; use that year's PUB docx."
+  },
+  "edges": [
+    {
+      "to": "bts-freight-border-data",
+      "type": "complements",
+      "via": "commodity / mode",
+      "note": "BTS freight statistics for the same commodities across modes."
+    },
+    {
+      "to": "fhwa-faf5-freight-flows",
+      "type": "complements",
+      "via": "SCTG/STCC commodity, state",
+      "note": "FAF5 rail tonnage and ton-miles are benchmarked to the waybill sample."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "complements",
+      "via": "commodity / state",
+      "note": "Rail carries a share of imports and exports by commodity."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "railroad company",
+      "note": "Class I railroad 10-Ks (UNP, CSX, NSC, BNSF) report the same revenue and volumes."
+    },
+    {
+      "to": "usda-ams-ag-transport-data",
+      "type": "complements",
+      "via": "commodity / rail rates",
+      "note": "USDA rail tariff and grain rate series."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "via": "grain commodity",
+      "note": "Crop supply drives rail grain carloads."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "coal / energy commodity",
+      "note": "Coal and crude by rail volumes versus energy statistics."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "joins_on",
+      "via": "FIPS state",
+      "note": "State geography for origin and destination."
+    }
+  ],
+  "leads": [
+    {
+      "name": "STB railroad annual reports (Form R-1) and quarterly financials",
+      "url": "https://www.stb.gov/reports-data/economic-data/annual-report-financial-data/",
+      "why": "Class I railroad operating and financial statements."
+    },
+    {
+      "name": "STB EP 724 rail service data (weekly cars online, dwell, velocity)",
+      "url": "https://www.stb.gov/reports-data/rail-service-data/",
+      "why": "Weekly operational metrics for every Class I railroad."
+    },
+    {
+      "name": "AAR weekly rail traffic reports",
+      "url": "https://www.aar.org/data-center/rail-traffic-data/",
+      "why": "Weekly carloads and intermodal units by commodity group; press-release PDFs."
+    },
+    {
+      "name": "Federal Railroad Administration safety data",
+      "url": "https://safetydata.fra.dot.gov/",
+      "why": "Accident and inventory data for the same railroads."
+    }
+  ]
+}

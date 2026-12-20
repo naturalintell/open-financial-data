@@ -1,0 +1,158 @@
+{
+  "id": "esma-sanctions-register",
+  "name": "ESMA register of sanctions and measures imposed by national authorities",
+  "vertical": "enforcement-legal",
+  "publisher": "ESMA",
+  "jurisdiction": "EU",
+  "homepage": "https://registers.esma.europa.eu/",
+  "description": "ESMA's register of administrative sanctions and measures imposed by national competent authorities under MiFID, UCITS, EMIR, MAR and MAD, about 1,350 decisions from 28 countries. One record carries the sanctioned entity (linked to the ESMA entity register, LEI for some), the national authority, date, nature, the original decision text and often an English translation. It is the EU-wide enforcement layer that ties national regulators' decisions to EU law and to the entities in the fund and firm registers.",
+  "data_types": [
+    "sanctions",
+    "administrative measures",
+    "enforcement decisions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "LEI",
+    "ESMA entity ID",
+    "ESMA sanction ID",
+    "national authority code",
+    "legal framework"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2013",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. Solr query endpoint, one request of 500 rows takes about 1 s.",
+    "endpoints": [
+      "https://registers.esma.europa.eu/solr/esma_registers_sanctions/select?q=*:*&sort=sn_sanctionEsmaID asc&start={n}&rows=500&wt=json",
+      "https://registers.esma.europa.eu/publication/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless Solr index, three requests for the full set. Decision text is in the original language of the national authority; an English translation exists for only part of the records."
+  },
+  "license": {
+    "name": "ESMA legal notice (reuse with acknowledgement)",
+    "url": "https://www.esma.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "ESMA's legal notice permits reuse with acknowledgement of source, unless stated otherwise; check for third-party national authority text. Not verified as CC BY."
+  },
+  "size": {
+    "records_estimate": 1348,
+    "bytes_estimate": 3148908,
+    "tokens_estimate": 930000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Fetched the entire index: 1,349 Solr documents, of which 1,348 are sanctions (one is a lastModification stub, now excluded by fq=entity_type:sn); 3,148,908 bytes of JSON; harness sample measured 3.38 bytes per token, so ~930k tokens. Many texts are non-English (original-language decision text).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ESMA Registers publication portal",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "license": "ESMA legal notice",
+      "used": "yes",
+      "notes": "The portal front-end calls the Solr core used here; same pattern as the esma-registers node."
+    }
+  ],
+  "prior_art_searched": "GitHub 'esma registers sanctions' and 'registers.esma.europa.eu solr'; ESMA open data pages; found no maintained scraper.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = documents. Full run is three Solr pages of 500 rows (about 3 MB), resumable by page files. sn_entityName is an HTML anchor to the entity register: parse docId=ae<ID> from it to join to the esma-registers upreg core. sn_entityLEI is filled for about 7% of records."
+  },
+  "edges": [
+    {
+      "to": "esma-registers",
+      "type": "joins_on",
+      "via": "ESMA entity ID (docId=ae<ID>) / LEI",
+      "note": "Sanctioned entities are records of the ESMA unified register (upreg core) and fund registers."
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "legal framework (MiFID, MAR, EMIR, UCITS) / CELEX",
+      "note": "Each sanction cites breaches of provisions in EU acts held in EUR-Lex."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "Sanctioned firms issue or trade instruments in FIRDS."
+    },
+    {
+      "to": "esma-mica-register",
+      "type": "complements",
+      "via": "entity name / LEI where present",
+      "note": "MiCA register entities can also be sanctioned by national authorities."
+    },
+    {
+      "to": "eu-un-uk-sanctions",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "Different regime: markets-conduct sanctions vs. financial asset-freeze sanctions."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "French regulated information of issuers; AMF sanctions flow into this register."
+    },
+    {
+      "to": "fca-enforcement-notices",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "UK equivalent of national enforcement notices."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "US equivalent: enforcement actions against market participants."
+    },
+    {
+      "to": "bafin-directors-dealings-mar",
+      "type": "complements",
+      "via": "ISIN / issuer (MAR Art. 19)",
+      "note": "Insider-dealing sanctions under MAR relate to the managers' transactions notified in this database."
+    },
+    {
+      "to": "uk-fca-final-notices",
+      "type": "complements",
+      "via": "none (shared subject only)",
+      "note": "UK counterpart: individual enforcement decisions."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CELEX of the directive/regulation applied",
+      "note": "Court rulings on national sanctions under the EU financial directives."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ESMA Registers: saris_new (sanctions admin register) and prospectus documents",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "why": "Further Solr cores: esma_registers_saris_new and esma_registers_priii_documents (approved prospectuses)."
+    },
+    {
+      "name": "ESMA Q&A on MiFID II, MAR, EMIR, UCITS",
+      "url": "https://www.esma.europa.eu/databases-library/qa",
+      "why": "Supervisory convergence answers tied to the same legal framework."
+    }
+  ]
+}

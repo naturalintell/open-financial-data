@@ -1,0 +1,151 @@
+{
+  "id": "cms-open-payments-general",
+  "name": "CMS Open Payments: general payments from drug and device makers to physicians and teaching hospitals (program years 2019-2025)",
+  "vertical": "insurance",
+  "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+  "jurisdiction": "US",
+  "homepage": "https://openpaymentsdata.cms.gov/",
+  "description": "Every general (non-research, non-ownership) payment or transfer of value reported by applicable manufacturers and GPOs under the Sunshine Act: one row per payment with the paying company and its ID, the covered recipient (physician NPI, license state, specialty, or teaching hospital CCN), amount, date, form (cash, food and beverage, travel, consulting, speaking fees), nature of payment, and the drug, device or biological involved with NDC and product category. It is the transaction-level record of what pharma and medtech companies pay clinicians, joinable by NPI to Medicare prescribing and billing and by company to SEC issuers.",
+  "data_types": [
+    "payment transactions",
+    "entity identifiers",
+    "tabular"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Physician NPI",
+    "Covered Recipient Profile ID",
+    "Teaching hospital CCN",
+    "Applicable manufacturer/GPO making payment ID",
+    "NDC",
+    "Record ID"
+  ],
+  "update_frequency": "annual (June publication), with periodic corrections",
+  "coverage": {
+    "start": "2019 (program years 2013-2018 are separate files under older release stamps)",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published for download.cms.gov (Akamai CDN). The openpaymentsdata.cms.gov portal and its API reject non-browser clients with a 403, so only the bulk host is used.",
+    "endpoints": [
+      "https://download.cms.gov/openpayments/PGYR{year}_P06302026_06032026/OP_DTL_GNRL_PGYR{year}_P06302026_06032026.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Seven keyless CSV downloads, 3.3 to 9.2 GB each (49.6 GB in all), resumable. The openpaymentsdata.cms.gov portal is behind a bot wall, so the fetcher uses download.cms.gov directly; the file URLs carry a refresh stamp (P06302026_06032026 now) that changes with each publication and must be updated in PUBLISH_STAMPS by hand when it does, so a future run can fail until that is edited."
+  },
+  "license": {
+    "name": "US Government work (CMS Open Payments)",
+    "url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data",
+    "redistribution": "yes",
+    "notes": "Federal data, no copyright. The acceptable-use page asks automated clients to send a descriptive User-Agent, which the http helper does. Rows name individual physicians and carry their business addresses."
+  },
+  "size": {
+    "records_estimate": 84586050,
+    "bytes_estimate": 49567425711,
+    "tokens_estimate": 16251614987,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Range totals of the seven CSVs (2019-2025) = 49,567,425,411 bytes. A 3 MB sample of the 2025 file measured 3.05 bytes/token and 586 bytes/row (91 columns), so 49.57 GB / 3.05 = 16.3B tokens and about 85M rows. Program years 2013-2018 are not included.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CMS Open Payments data download page",
+      "url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official list of the yearly zips; the per-year CSV URLs were confirmed from the data.gov catalogue entries (catalog.data.gov/dataset/2024-general-payment-data)."
+    }
+  ],
+  "prior_art_searched": "CMS developer pages, data.gov catalogue, GitHub (sodapy-based Open Payments scripts all target the blocked portal API).",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit is the number of MB taken from the newest year. Full run is 49.6 GB across seven files, each resumable via .part files; allow several hours on a good link. Years 2013-2018 sit under older release stamps; add them to PUBLISH_STAMPS if the stamp pattern is found."
+  },
+  "edges": [
+    {
+      "to": "cms-medicare-physician-provider-service",
+      "type": "joins_on",
+      "via": "Physician NPI",
+      "note": "Same clinician: what industry pays them vs what Medicare pays them per service."
+    },
+    {
+      "to": "cms-medicare-part-d-prescribers-provider-drug",
+      "type": "joins_on",
+      "via": "Physician NPI / brand name",
+      "note": "Classic research join: payments received vs brand drugs prescribed."
+    },
+    {
+      "to": "cms-medicaid-state-drug-utilization",
+      "type": "complements",
+      "via": "NDC",
+      "note": "Open Payments carries the NDC of the drug promoted; Medicaid SDUD gives state reimbursement by NDC."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "reports_on",
+      "via": "Paying manufacturer name",
+      "note": "Payers are mostly SEC registrants (pharma, medtech); payments appear as selling expense in their 10-Ks. Name match, no CIK in the file."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "Paying manufacturer name",
+      "note": "Resolve payer parents and subsidiaries to LEIs by name."
+    },
+    {
+      "to": "openfda-drug-bulk",
+      "type": "joins_on",
+      "via": "NDC",
+      "note": "Drug and device product identifiers in the payment record."
+    },
+    {
+      "to": "fda-orange-book",
+      "type": "joins_on",
+      "via": "Brand name / application number",
+      "note": "Brand drugs behind the marketed-product payments."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "Company name",
+      "note": "Same companies lobby Congress; payments to clinicians and lobbying spend are two influence channels."
+    },
+    {
+      "to": "hhs-oig-leie-exclusions",
+      "type": "joins_on",
+      "via": "NPI",
+      "note": "Excluded individuals who still appear as payment recipients."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CMS Open Payments research payments (OP_DTL_RSRCH) and ownership interests (OP_DTL_OWNRSHP)",
+      "url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data/dataset-downloads",
+      "why": "Sibling files in the same release folder: research payments and physician ownership stakes in manufacturers."
+    },
+    {
+      "name": "NPPES NPI Registry full replacement file",
+      "url": "https://download.cms.gov/nppes/NPI_Files.html",
+      "why": "Identity and taxonomy for every NPI that keys Open Payments, Medicare and Part D."
+    },
+    {
+      "name": "CMS Open Payments program years 2013-2018",
+      "url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data/dataset-downloads",
+      "why": "Earlier years not reached by the 2026 release stamp."
+    }
+  ]
+}

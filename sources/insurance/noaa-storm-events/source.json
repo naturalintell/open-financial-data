@@ -1,0 +1,179 @@
+{
+  "id": "noaa-storm-events",
+  "name": "NOAA NCEI Storm Events Database",
+  "vertical": "insurance",
+  "publisher": "NOAA National Centers for Environmental Information / National Weather Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.ncei.noaa.gov/stormevents/",
+  "description": "One row per US storm event since 1950 (tornado, hail, flood, hurricane, winter storm and 40+ other types) with state and county FIPS, begin/end time, deaths, injuries, property and crop damage in dollars, magnitude, and NWS-written episode and event narratives. Companion files hold fatalities and event locations. It is the standard public record of insured-loss-relevant weather and is used to calibrate catastrophe models and to explain loss spikes in P&C results.",
+  "data_types": [
+    "weather events",
+    "damage estimates",
+    "narratives",
+    "geospatial"
+  ],
+  "formats": [
+    "csv.gz"
+  ],
+  "identifiers": [
+    "EVENT_ID",
+    "EPISODE_ID",
+    "state FIPS",
+    "county/zone FIPS",
+    "WFO",
+    "lat/lon"
+  ],
+  "update_frequency": "monthly (about 75-90 day lag)",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key and no documented limit; the fetcher goes through the shared per-host throttle.",
+    "endpoints": [
+      "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+      "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d{year}_c{revdate}.csv.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open directory of gzip CSVs, one per year and family, about 400 MB total. The revision date in each file name changes, so the fetcher lists the directory instead of guessing."
+  },
+  "license": {
+    "name": "US Government work (NOAA open data)",
+    "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README",
+    "redistribution": "yes",
+    "notes": "Public domain NOAA data. NOAA states the damage values are estimates and that data before 1996 only covers some event types. US federal government work (17 USC 105); no copyright restriction."
+  },
+  "size": {
+    "records_estimate": 3200000,
+    "bytes_estimate": 2080000000,
+    "tokens_estimate": 485000000,
+    "kind": "mixed",
+    "method": "Directory index lists the current revision of 231 files totalling 402 MB gzip (details 363.8 MB, locations 38.1 MB, fatalities 0.3 MB; re-summed from the live index, latest revision per year and family). AUDIT re-measure across years (details files 1996, 2005, 2012, 2019, 2024, repo estimator over every 10th row): 1.18, 1.44, 1.14, 1.14, 1.13 tokens per gzip byte (expansion 3.9-5.0x, not the 5.35x of the partial 2026 file the first estimate used). Weighted by gzip size per decade (1990s 37.8 MB, 2000s 87.9, 2010s 130.8, 2020s 101.9) details = about 434M tokens; locations 38.1 MB x 3.4 / 2.5 bytes per token = about 52M. Total about 485M. Event and episode narratives are 60-75 percent of the characters in the details rows and about 60 percent of their tokens, so about half of the whole is prose: kind stays mixed.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "georgew330/storm-pipeline",
+      "url": "https://github.com/georgew330/storm-pipeline",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads the same NCEI csvfiles directory; confirmed the file-name pattern."
+    },
+    {
+      "name": "martin-international/noaa-storm-events-merge",
+      "url": "https://github.com/martin-international/noaa-storm-events-merge",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Merges per-year files into one CSV, which is the later parsing stage."
+    },
+    {
+      "name": "NCEI Storm Events bulk README and format PDF",
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "Official file families and field definitions."
+    }
+  ],
+  "prior_art_searched": "GitHub (noaa storm events), NCEI bulk directory and its README.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit counts years (all three file families per year). Full run is 231 gzip files, about 0.4 GB, resumable by skipping existing files. Parsing the narratives is a later stage. Older yearly revisions (c-date suffixes) are ignored: the fetcher keeps the latest listed per year and family."
+  },
+  "edges": [
+    {
+      "to": "fema-nfip-claims-policies",
+      "type": "reports_on",
+      "via": "county FIPS, date",
+      "note": "Flood and hurricane events here drive NFIP claims in the same counties and dates."
+    },
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "reports_on",
+      "via": "state/county FIPS, date",
+      "note": "Drought, hail and freeze events match crop insurance causes of loss and indemnities."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "influences",
+      "via": "county FIPS, hazard type",
+      "note": "Storm Events loss history is one input to the NRI hazard frequency and loss-ratio scores (NRI is derived from it, not the reverse)."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "via": "state/county FIPS",
+      "note": "Crop yields and acreage against crop damage estimates."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "state",
+      "note": "Storm outages against electricity demand and prices."
+    },
+    {
+      "to": "fred",
+      "type": "influences",
+      "via": "state/date",
+      "note": "Large events show up in regional macro series such as employment and construction."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "influences",
+      "via": "date, geography",
+      "note": "Insurers and utilities report catastrophe losses in 8-Ks and quarterly results after major events."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NOAA NCEI Billion-Dollar Weather and Climate Disasters",
+      "url": "https://www.ncei.noaa.gov/access/billions/",
+      "why": "Event-level loss totals since 1980 (programme ended 2025, archive remains)."
+    },
+    {
+      "name": "NOAA IBTrACS tropical cyclone best tracks",
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "why": "Global hurricane tracks and intensity for catastrophe risk."
+    },
+    {
+      "name": "NHC HURDAT2 Atlantic and Pacific hurricane database",
+      "url": "https://www.nhc.noaa.gov/data/#hurdat",
+      "why": "Official US hurricane best-track records back to 1851."
+    },
+    {
+      "name": "NOAA Storm Prediction Center severe weather database (SVRGIS)",
+      "url": "https://www.spc.noaa.gov/gis/svrgis/",
+      "why": "Tornado, hail and wind reports with geometry."
+    },
+    {
+      "name": "USGS earthquake catalog (ComCat)",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "why": "Keyless API for earthquake peril data."
+    },
+    {
+      "name": "NOAA SWDI (Severe Weather Data Inventory)",
+      "url": "https://www.ncei.noaa.gov/products/severe-weather-data-inventory",
+      "why": "Radar-derived hail and storm cells."
+    },
+    {
+      "name": "CAL FIRE Damage Inspection (DINS) data",
+      "url": "https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data",
+      "why": "Structure-level wildfire damage, the peril driving California homeowners insurance withdrawals."
+    },
+    {
+      "name": "EM-DAT international disaster database",
+      "url": "https://www.emdat.be/",
+      "why": "Global disaster losses incl. insured loss; free registration needed."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "wikipedia-multilingual-dumps",
+  "name": "Wikipedia non-English editions (38 languages), finance and economics share",
+  "vertical": "research-text",
+  "publisher": "Wikimedia Foundation",
+  "jurisdiction": "Global",
+  "homepage": "https://dumps.wikimedia.org/",
+  "description": "Wikitext dumps of the 38 largest non-English Wikipedias (German, French, Japanese, Spanish, Russian, Portuguese, Italian, Chinese, Arabic...). One page is an encyclopedia article; the finance and economics categories give company histories, instrument and institution definitions, regional regulation and central-bank pages in the language of the home market, linked to Wikidata QIDs.",
+  "data_types": [
+    "encyclopedia articles",
+    "wikitext"
+  ],
+  "formats": [
+    "xml.bz2"
+  ],
+  "identifiers": [
+    "page id",
+    "Wikidata QID (interwiki)",
+    "category"
+  ],
+  "update_frequency": "twice monthly",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Keyless; at most two parallel connections.",
+    "endpoints": [
+      "https://dumps.wikimedia.org/{lang}wiki/latest/{lang}wiki-latest-pages-articles.xml.bz2"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Open bz2 per language; 38 languages total 73.6 GB compressed."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 and GFDL",
+    "url": "https://dumps.wikimedia.org/legal.html",
+    "redistribution": "conditional",
+    "notes": "Attribution and share-alike; images excluded."
+  },
+  "size": {
+    "records_estimate": 450000,
+    "bytes_estimate": 21000000000,
+    "tokens_estimate": 520000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "wikipedia-dumps"
+    ],
+    "method": "Finance and economics share of clean prose only. HEAD sizes of the 38 non-English dumps = 73.6 GB compressed; sample 9 MB bz2 over 3 languages expanded 3.6x (789 pages); x3.6 = 265 GB wikitext / 3.94 bytes per token (measured by ./ofd test) = 6.7e10 tokens of raw wikitext. Raw wikitext is about 3.8x the clean prose (English: 27B raw tokens vs 7.1B clean from the live 5.34B article words), so clean prose is about 1.7e10 tokens. Finance share 3% (measured on English via WikiProject tag categories, see wikipedia-dumps; other languages assumed similar) => 0.52B tokens. The earlier 2.7B applied 4% to the raw wikitext including markup. unique_fraction 0.95 as English is held in wikipedia-dumps and these are different language texts.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Wikimedia dumps",
+      "url": "https://dumps.wikimedia.org/",
+      "license": "CC BY-SA",
+      "used": "yes",
+      "notes": "URL scheme and latest layout."
+    },
+    {
+      "name": "HF wikimedia/wikipedia",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "license": "CC BY-SA 4.0",
+      "used": "consulted",
+      "notes": "Pre-cleaned Parquet of the same dumps (20231101), a convenient alternative to parsing wikitext."
+    }
+  ],
+  "prior_art_searched": "dumps.wikimedia.org, HuggingFace wikimedia/wikipedia, GitHub mwparserfromhell.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = languages sampled (max 3: de, fr, ja), each cut to 3 MB compressed. Full run downloads 38 .bz2 dumps (73.6 GB). Cut finance pages by category tree (Category:Finance, Economics, Banking, Companies by sector, in each language) or via Wikidata instance-of."
+  },
+  "edges": [
+    {
+      "to": "wikipedia-dumps",
+      "type": "complements",
+      "via": "interwiki",
+      "note": "English edition; same schema, different languages."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "Wikidata QID",
+      "note": "Sitelinks tie articles to company QIDs."
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "Wikidata QID"
+    },
+    {
+      "to": "wikinews-dumps",
+      "type": "complements",
+      "note": "Same foundation, news side."
+    },
+    {
+      "to": "wikipedia-index-constituent-changes",
+      "type": "complements",
+      "note": "Index composition changes are recorded in Wikipedia articles."
+    },
+    {
+      "to": "wikimedia-pageviews-finance-articles",
+      "type": "complements",
+      "via": "article title",
+      "note": "Attention series for the English counterparts of these articles."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HF wikimedia/wikipedia (clean Parquet, 300+ languages)",
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "why": "Skip wikitext parsing: pre-cleaned text per language."
+    },
+    {
+      "name": "Wikipedia Enterprise structured contents",
+      "url": "https://enterprise.wikimedia.com/docs/data-dictionary/",
+      "why": "Pre-parsed JSON with infoboxes (company infobox: revenue, assets); account needed."
+    }
+  ]
+}

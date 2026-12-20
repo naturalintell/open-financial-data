@@ -1,0 +1,160 @@
+{
+  "id": "bls-consumer-expenditure-pumd",
+  "name": "BLS Consumer Expenditure Surveys public-use microdata (Interview and Diary)",
+  "vertical": "households-labor",
+  "publisher": "US Bureau of Labor Statistics (collected by the Census Bureau)",
+  "jurisdiction": "US",
+  "homepage": "https://www.bls.gov/cex/pumd_data.htm",
+  "description": "Household (consumer unit) microdata on spending, income, assets and liabilities, and demographics from the quarterly Interview Survey and the two-week Diary Survey, with detailed UCC expenditure categories, member files and expense files, 1980-2025. One row is a consumer unit-quarter (FMLI), member, income (ITBI/ITII) or itemised expense (MTBI) record. It is the only public source linking household spending categories to income and demographics, and underlies the CPI weights.",
+  "data_types": [
+    "household microdata",
+    "expenditures",
+    "income",
+    "assets and liabilities"
+  ],
+  "formats": [
+    "csv zip",
+    "sas zip",
+    "stata zip"
+  ],
+  "identifiers": [
+    "NEWID (consumer unit)",
+    "UCC (universal classification code)",
+    "state FIPS (2008+ restricted)",
+    "survey year/quarter"
+  ],
+  "update_frequency": "annual (released each September-October)",
+  "coverage": {
+    "start": "1980",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Not applicable: www.bls.gov returns HTTP 403 (Akamai) to scripted clients identifying themselves honestly, including this directory's fetcher.",
+    "endpoints": [
+      "https://www.bls.gov/cex/pumd_data.htm (page listing the zips)",
+      "https://www.bls.gov/cex/pumd/data/comma/intrvw{yy}.zip (Interview, CSV; pattern from BLS page naming, not verified live)",
+      "https://www.bls.gov/cex/pumd/data/comma/diary{yy}.zip (Diary, CSV)"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The files are free and public but www.bls.gov and download.bls.gov answer scripted requests with 403 Access Denied (checked live with the directory's honest User-Agent). Spoofing a browser is not allowed by the guide, so the fetch is declared blocked. A person can download 44 Interview and 38 Diary CSV zips (2.7 GB) in a browser in about 20 minutes; mirror: DataLumos project 247731 (CC BY 4.0, 2024 file) needs a login."
+  },
+  "license": {
+    "name": "US Government work (public domain); BLS data may be reused with citation",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "redistribution": "yes",
+    "notes": "BLS states its publications and data are in the public domain. The copyright page itself returned 403, so this was confirmed from BLS site summaries rather than the live page."
+  },
+  "size": {
+    "records_estimate": 60000000.0,
+    "bytes_estimate": 16000000000.0,
+    "tokens_estimate": 5500000000.0,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sizes from the BLS PUMD page (read via search index): 44 Interview CSV zips total 2.33 GB and 38 Diary CSV zips 0.33 GB = 2.67 GB. Expansion ratio is an assumption of 6x (CSV text with many repeated codes, not measured because the files cannot be fetched), giving 16 GB, and 2.9 bytes per token from ofd.tokens CSV convention gives 5.5 B tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "Open https://www.bls.gov/cex/pumd_data.htm in a normal browser.",
+      "Under 'Interview' and 'Diary' choose the CSV column and save every year's zip (intrvw{yy}.zip, diary{yy}.zip).",
+      "Place them in .cache/bls-consumer-expenditure-pumd/ (no env var needed).",
+      "Alternatively email cexinfo@bls.gov asking for bulk access."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "arcenis-r/cepumd",
+      "url": "https://github.com/arcenis-r/cepumd",
+      "license": "see repo (CRAN package)",
+      "used": "consulted",
+      "notes": "R package that downloads and tabulates CE PUMD; it fetches the same BLS zips, so it hits the same bot filter outside a browser-like client."
+    },
+    {
+      "name": "BLS CE PUMD Getting Started Guide",
+      "url": "https://www.bls.gov/cex/pumd-getting-started-guide.htm",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "File structure and naming conventions."
+    }
+  ],
+  "prior_art_searched": "GitHub (cepumd), BLS CE pages via web search.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "No fetch.py. Once zips are in place, parse FMLI/MEMI/MTBI/ITBI/ITII/NTAXI files per year; files are keyed by NEWID and UCC.",
+    "declared": "blocked",
+    "blocked_reason": "www.bls.gov returns 403 Access Denied to non-browser clients (confirmed with curl and with the directory's honest User-Agent). Human route: open https://www.bls.gov/cex/pumd_data.htm in a browser, download the CSV 'Interview' and 'Diary' zip for each year into .cache/, then unzip. Alternatively ask BLS CE staff (cexinfo@bls.gov) for bulk access. Do not spoof a browser User-Agent. Re-checked on 2026-12-11: www.bls.gov, download.bls.gov and data.bls.gov/cex all return 403 or redirect to the blocked www.bls.gov; no keyless mirror found (searched GitHub/CRAN cepumd, no third-party copy of the zips)."
+  },
+  "edges": [
+    {
+      "to": "bls-timeseries",
+      "type": "complements",
+      "via": "CPI expenditure categories (UCC to CPI item)",
+      "note": "CE expenditure weights drive the CPI basket published in LABSTAT."
+    },
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "household income and debts",
+      "note": "Spending side vs balance sheet side of the same households (SCF 2022 even includes CE-style spending items)."
+    },
+    {
+      "to": "census-acs-pums",
+      "type": "complements",
+      "via": "household demographics",
+      "note": "Spending patterns by demographic group vs ACS income distributions."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "via": "consumer credit",
+      "note": "Household debt payments."
+    },
+    {
+      "to": "bea-api",
+      "type": "complements",
+      "via": "personal consumption expenditure categories",
+      "note": "Survey-based household spending vs national accounts PCE."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "household composition and income",
+      "note": "Same Census field staff, different content."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BLS CE published tables and midyear/annual releases",
+      "url": "https://www.bls.gov/cex/tables.htm",
+      "why": "Aggregate expenditure tables by income, age and region; also bot-blocked."
+    },
+    {
+      "name": "CE Survey Diary/Interview data dictionary XLSX",
+      "url": "https://www.bls.gov/cex/pumd-data-dictionary.xlsx",
+      "why": "Variable layout for decoding the files."
+    },
+    {
+      "name": "DataLumos CE mirror (ICPSR)",
+      "url": "https://www.datalumos.org/datalumos/project/247731",
+      "why": "CC BY 4.0 mirror of the 2024 PUMD; login required."
+    },
+    {
+      "name": "UK ONS Living Costs and Food Survey",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure",
+      "why": "UK household expenditure survey (microdata via UK Data Service, registration)."
+    },
+    {
+      "name": "Eurostat Household Budget Survey (HBS)",
+      "url": "https://ec.europa.eu/eurostat/web/household-budget-surveys",
+      "why": "EU spending survey; aggregates open, microdata on application."
+    }
+  ]
+}

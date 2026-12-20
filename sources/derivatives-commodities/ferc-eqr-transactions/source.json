@@ -1,0 +1,199 @@
+{
+  "id": "ferc-eqr-transactions",
+  "name": "FERC Electric Quarterly Report (EQR): wholesale power transactions and contracts",
+  "vertical": "derivatives-commodities",
+  "publisher": "Federal Energy Regulatory Commission (conversion by Catalyst Cooperative / PUDL)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr",
+  "description": "Every FERC-jurisdictional wholesale power sale reported quarterly since 2013Q3: contract terms and one row per transaction with seller, buyer, product (energy, capacity, ancillary), term, increment, point of delivery, quantity, price and total charge. At about 5.4 billion transaction rows it is the largest open record of physical electricity trading and the basis of US power price discovery outside the ISO day-ahead markets.",
+  "data_types": [
+    "transactions",
+    "contracts",
+    "energy prices"
+  ],
+  "formats": [
+    "parquet",
+    "json"
+  ],
+  "identifiers": [
+    "FERC company ID (seller_company_id_ferc)",
+    "transaction_unique_id",
+    "contract_unique_id",
+    "balancing authority",
+    "point of delivery"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2013-Q3",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; public S3 bucket",
+    "endpoints": [
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/ferceqr/core_ferceqr__transactions/{YYYY}q{N}.parquet",
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/ferceqr/core_ferceqr__{contracts|quarterly_identity|quarterly_index_pub}/{YYYY}q{N}.parquet",
+      "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/ferceqr/datapackage.json",
+      "https://eqrreportviewer.ferc.gov/ (FERC's own session-based viewer)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless S3 bucket with one Parquet file per quarter per table (53 quarters), no key, no limits. Rated 2 rather than 1 for volume: the transactions table is 114 GB of Parquet (5.2B rows) and reading Parquet needs pyarrow/duckdb in the later stage. FERC's own viewer is session-based, which is why the PUDL archive is used."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (PUDL conversion of public FERC filings)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "redistribution": "yes",
+    "notes": "PUDL datapackage declares CC-BY-4.0, attribution to Catalyst Cooperative; underlying EQR filings are public. Filer contact names in quarterly_identity are personal data to handle with care."
+  },
+  "size": {
+    "records_estimate": 5456000000,
+    "bytes_estimate": 1364000000000,
+    "tokens_estimate": 454000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Parquet footers give 5,445,795,910 transaction rows over 53 quarters (114 GB Parquet, about 20 bytes/row) plus about 10M contract rows. No Parquet reader is available here so text size is assumed: 28 columns of ids, names, ISO timestamps and decimals is about 250 bytes of CSV per row (1.36 TB), divided by 3.0 bytes/token for numeric-heavy CSV = 454B tokens. Low confidence: a real CSV export could be 150-350 bytes/row, i.e. 270B to 630B tokens. Audit 2026-12-11: kind (tabular) and corpus_value (core) re-checked and kept: every row is a priced power transaction. Bytes per row is still an assumption (no Parquet reader here); listing the 28 schema fields with typical widths gives about 250 to 320 bytes per CSV row, i.e. 450B to 550B tokens, so 454B stays within the stated range. Replace with a measured figure on the first real run.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "catalyst-cooperative/pudl (ferceqr)",
+      "url": "https://github.com/catalyst-cooperative/pudl",
+      "license": "MIT (code), CC-BY-4.0 (data)",
+      "used": "yes",
+      "notes": "PUDL ingests the raw EQR CSVs from FERC and publishes cleaned Parquet on S3; the fetcher lists and downloads those files."
+    },
+    {
+      "name": "FERC EQR data dictionary and viewer",
+      "url": "https://eqrreportviewer.ferc.gov/",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official viewer requires a browser session; not scraped."
+    },
+    {
+      "name": "FERC EQR Users Guide",
+      "url": "https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Field definitions and filing requirements."
+    }
+  ],
+  "prior_art_searched": "GitHub (PUDL, pudl-archiver, EQR scrapers), PyPI, Zenodo, FERC EQR pages and viewer.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit=N means: datapackage.json, a manifest.json of every file in the bucket with row counts read from the Parquet footers (N newest transactions files), and the contracts, identity and index_pub Parquet files of the N newest quarters (about 3 MB each); the 114 GB transactions files are only downloaded by the full run (limit=None, 53 files of 0.3 to 3.7 GB, resumable, about 1.5 hours at 25 MB/s). Quarters are published about 3 months in arrears. Parquet reading needs pyarrow or duckdb. The sample tests as 'passed' on listing and Parquet magic bytes only; no row text was read here."
+  },
+  "edges": [
+    {
+      "to": "ferc-forms",
+      "type": "joins_on",
+      "via": "FERC company/respondent ID",
+      "note": "Sellers in EQR are the same utilities and marketers filing Form 1."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Wholesale transaction prices vs EIA retail prices and generation by region."
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "note": "GB wholesale/balancing power market data."
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "via": "balancing authority / point of delivery",
+      "note": "ISO locational marginal prices against bilateral EQR transactions."
+    },
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "via": "balancing authority / point of delivery",
+      "note": "ISO prices against bilateral EQR transactions."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "company name",
+      "note": "Seller and buyer names map to SEC registrants (no shared ID; fuzzy match through legal entity names / LEI)."
+    },
+    {
+      "to": "ferc-enforcement-actions",
+      "type": "complements",
+      "note": "FERC market-manipulation cases cite EQR data."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "18 CFR Part 35.10b",
+      "note": "The rule text mandating EQR filing (the ecfr source governs this dataset)."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Joint FERC/CFTC energy manipulation oversight."
+    },
+    {
+      "to": "ferc-elibrary-filings",
+      "type": "complements",
+      "via": "FERC docket / company",
+      "note": "EQR filers and the dockets in which their market-based rate authority and complaints are decided."
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "via": "utility / plant name",
+      "note": "EIA-861 and EIA-923 give the sellers and plants behind EQR transactions."
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "via": "trading hub / balancing authority",
+      "note": "Wholesale prices cleared in the ISO markets that EQR bilateral trades reference."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "via": "trading hub / balancing authority",
+      "note": "PJM LMPs against EQR bilateral prices."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "via": "trading hub",
+      "note": "ERCOT settlement point prices against bilateral prices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FERC EQR raw quarterly CSV zips",
+      "url": "https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr",
+      "why": "Upstream raw CSV files; would make token measurement exact and avoid the Parquet dependency."
+    },
+    {
+      "name": "FERC Form 552 / natural gas transaction reports",
+      "url": "https://www.ferc.gov/industries-data/natural-gas/overview/general-information/natural-gas-industry-forms",
+      "why": "Annual gas transaction reports; gas analogue of EQR."
+    },
+    {
+      "name": "PJM / ERCOT / ISO-NE / SPP / CAISO public market data",
+      "url": "https://dataminer2.pjm.com/",
+      "why": "Other US ISO price and load data (some need free accounts); extends the power market side."
+    },
+    {
+      "name": "LBNL Queued Up interconnection data",
+      "url": "https://emp.lbl.gov/queues",
+      "why": "Generation project queues, links power markets to infrastructure."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "fdic-bankfind-institutions",
+  "name": "FDIC BankFind: Institutions",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "One record per FDIC-insured bank or thrift, active and inactive, back to 1934: name, charter, regulator, location, holding company, assets, deposits, and the CERT, RSSD and holding-company identifiers that key every other US banking dataset.",
+  "data_types": [
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FDIC CERT",
+    "RSSD ID (FED_RSSD)",
+    "RSSDHCR (holding company)",
+    "OCC charter",
+    "FIPS"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "1934",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; 10,000 rows per request",
+    "endpoints": [
+      "https://api.fdic.gov/banks/institutions"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 10,000 rows per page, three requests for everything."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work, not subject to copyright in the US."
+  },
+  "size": {
+    "records_estimate": 27839,
+    "bytes_estimate": 64786920,
+    "tokens_estimate": 23818720,
+    "kind": "tabular",
+    "method": "API meta.total = 27,839 institutions x 2.33 KB of JSON per record in the 20-record sample, divided by the 2.72 bytes/token measured by ./ofd test.",
+    "confidence": "high",
+    "corpus_value": "supporting",
+    "overlaps_with": [],
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Thin Python wrapper around the same BankFind endpoints; confirmed endpoint names and paging parameters. Not needed: the API is three plain GETs."
+    },
+    {
+      "name": "fdic (PyPI)",
+      "url": "http://github.com/aocks/fdic",
+      "license": "AGPL-3.0",
+      "used": "no",
+      "notes": "AGPL licence, so not adapted."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Run with no limit: 3 requests, about 75 MB of JSON lines."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Quarterly financials for each institution."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Call Report filers are these institutions."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "joins_on",
+      "via": "FDIC CERT"
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "FDIC CERT"
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Holding-company structure for the same entities."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "HMDA reporters panel carries RSSD."
+    }
+  ],
+  "leads": []
+}

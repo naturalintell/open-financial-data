@@ -1,0 +1,177 @@
+{
+  "id": "occ-cra-performance-evaluations",
+  "name": "OCC Community Reinvestment Act performance evaluations (national banks and federal savings associations, PDF)",
+  "vertical": "banking",
+  "publisher": "Office of the Comptroller of the Currency",
+  "jurisdiction": "US",
+  "homepage": "https://www.occ.gov/topics/consumers-and-communities/cra/perfomance-evaluations-by-month/index-cra-ratings-and-performance-evaluations.html",
+  "description": "One record per public CRA performance evaluation of an OCC-supervised bank: an examiner-written report (typically 15-40 pages) scoring lending, investment and service tests, describing each assessment area, local credit needs, community-development loans and the bank's strategy. A very large body of examiner prose on how banks serve communities, keyed by OCC charter number.",
+  "data_types": [
+    "examiner report text",
+    "ratings",
+    "PDF"
+  ],
+  "formats": [
+    "pdf",
+    "html"
+  ],
+  "identifiers": [
+    "OCC charter number",
+    "bank name",
+    "city/state",
+    "assessment area (MSA, county)"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher keeps the shared 0.2 s per-host throttle",
+    "endpoints": [
+      "https://www.occ.gov/topics/consumers-and-communities/cra/perfomance-evaluations-by-month/index-cra-ratings-and-performance-evaluations.html",
+      "https://www.occ.gov/topics/consumers-and-communities/cra/perfomance-evaluations-by-month/<YYYY>/cra-performance-evaluations-<mon>-<YYYY>.html",
+      "https://www.occ.gov/static/cra/craeval/<MonYY>/<charter>.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain HTML index -> year pages -> month pages -> PDFs, about 6,400 PDFs. No auth, but 6,000+ small downloads and PDF text extraction are needed; pre-2005 evaluations are not on the monthly pages (apps.occ.gov/crasearch is a separate search app). www.occ.gov AAAA records stall some networks, so the fetcher prefers IPv4 for that host."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.occ.gov/about/connect-with-us/foia/index-foia.html",
+    "redistribution": "yes",
+    "notes": "Published by a US federal agency; evaluations are public records under 12 CFR 25.43 and the CRA. No copyright restriction asserted. US government work (17 U.S.C. 105)."
+  },
+  "size": {
+    "records_estimate": 6397,
+    "bytes_estimate": 1800000000,
+    "tokens_estimate": 90000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Audit re-count by walking the fetcher's own route (index -> year pages 2005-2026 -> month pages / news releases -> PDF links): 6,397 distinct PDFs. The earlier 10,529 count and the 1996 start were wrong: the index lists years 2005-2026 only and the 1996-2004 year pages do not exist, so the fetcher cannot reach pre-2005 evaluations. Measured 66 PDFs (3 random per year) with pdftotext, whitespace collapsed: year-stratified mean 59.0 KB of text per PDF (median about 35 KB, heavy tail: one 599 KB report) x 6,397 = 378 MB at 4.2 bytes/token = about 90M tokens. Mean PDF 282 KB on disk, about 1.8 GB.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Jaypatel1511/cra-scraper",
+      "url": "https://github.com/jaypatel1511/cra-scraper",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scrapes the FFIEC ratings search (Cloudflare-blocked from datacenter IPs) and parses PE PDFs; confirmed the OCC/FDIC/Fed PE sources. This fetcher goes straight to the OCC monthly pages instead."
+    },
+    {
+      "name": "kevinw26/bk-community-reinvestment-act",
+      "url": "https://github.com/kevinw26/bk-community-reinvestment-act",
+      "license": "not stated",
+      "used": "no",
+      "notes": "Parses FFIEC CRA flat files, not the evaluation PDFs."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for CRA performance evaluation scrapers; OCC developer pages",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit = number of evaluation PDFs, newest first. Full run: about 6,400 PDFs (~1.8 GB) plus ~370 monthly index pages; resumable (existing files skipped). From some networks www.occ.gov times out over IPv6; the fetcher forces IPv4 for that host."
+  },
+  "edges": [
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "OCC charter number / RSSD via NIC",
+      "note": "Each evaluated bank files Call Reports; map charter number to RSSD through FDIC institutions or NIC."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "OCC charter (CHARTER / docket) and CERT",
+      "note": "BankFind carries the OCC charter number for national banks."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "OCC charter number to RSSD",
+      "note": "NIC attributes carry the OCC charter number."
+    },
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "complements",
+      "via": "respondent id (agency 1 = OCC) and charter",
+      "note": "CRA small-business and community-development lending data for the same banks; the PE explains the performance behind the numbers."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "reports_on",
+      "via": "bank identity (RSSD/respondent id), assessment-area MSA",
+      "note": "Evaluations analyse HMDA lending in each assessment area."
+    },
+    {
+      "to": "occ-interpretations-and-decisions",
+      "type": "influences",
+      "via": "bank name, charter number",
+      "note": "CRA ratings and evaluations feed merger and branch decisions (the OCC lists CRA decisions)."
+    },
+    {
+      "to": "occ-enforcement-actions",
+      "type": "complements",
+      "via": "bank name, charter number",
+      "note": "Ratings and enforcement orders for the same banks."
+    },
+    {
+      "to": "fed-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for Federal Reserve supervised state member banks."
+    },
+    {
+      "to": "fdic-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for FDIC supervised state nonmember banks."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "12 CFR part 25",
+      "note": "12 CFR 25 is the CRA regulation under which evaluations are conducted and published."
+    },
+    {
+      "to": "occ-bulletins",
+      "type": "complements",
+      "via": "CRA regulation changes",
+      "note": "OCC bulletins announce CRA rule and procedure changes that shape the evaluations."
+    },
+    {
+      "to": "occ-comptrollers-handbook",
+      "type": "complements",
+      "via": "CRA examination procedures",
+      "note": "Comptroller's Handbook booklet on CRA examinations."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OCC CRA ratings list (apps.occ.gov CRA search)",
+      "url": "https://www.occ.gov/publications-and-resources/tools/index-cra-search.html",
+      "why": "Searchable rating table with asset size; the monthly pages already cover the same ratings."
+    },
+    {
+      "name": "OCC Community Development Investment letters / Community Affairs publications",
+      "url": "https://www.occ.gov/topics/consumers-and-communities/community-affairs/index-community-affairs.html",
+      "why": "Public-welfare investment letters complementary to CRA evaluations."
+    },
+    {
+      "name": "CRA evaluations before April 1996",
+      "url": "https://www.occ.gov/about/connect-with-us/foia/index-foia.html",
+      "why": "Only available by FOIA request."
+    }
+  ]
+}

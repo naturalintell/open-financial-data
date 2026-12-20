@@ -1,0 +1,174 @@
+{
+  "id": "france-jorf-journal-officiel",
+  "name": "JORF: Journal officiel de la Republique francaise, Lois et Decrets (DILA open data, XML, full archive plus daily increments)",
+  "vertical": "regulation",
+  "publisher": "Direction de l'information legale et administrative (DILA)",
+  "jurisdiction": "FR",
+  "homepage": "https://echanges.dila.gouv.fr/OPENDATA/JORF/",
+  "description": "Every text published in the French official gazette: laws, ordinances, decrees, arretes, decisions of independent authorities (AMF, ACPR, Autorite de la concurrence, Banque de France), circulars and appointments, as one XML text record (JORFTEXT) plus its articles (JORFARTI), sections and the issue table of contents (JORFCONT). The original as-promulgated texts are the primary source behind the consolidated codes in LEGI and carry the financial, tax, banking and company-law instruments the day they enter force.",
+  "data_types": [
+    "legal text",
+    "laws",
+    "decrees",
+    "arretes",
+    "authority decisions",
+    "appointments"
+  ],
+  "formats": [
+    "xml",
+    "tar.gz"
+  ],
+  "identifiers": [
+    "JORFTEXT id",
+    "JORFARTI id",
+    "NOR",
+    "ELI",
+    "NOR ministry code",
+    "JO number and date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1947",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; static file server, one archive plus about one increment a day.",
+    "endpoints": [
+      "https://echanges.dila.gouv.fr/OPENDATA/JORF/Freemium_jorf_global_<stamp>.tar.gz",
+      "https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_<stamp>.tar.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 1.6 GB archive from a static directory plus small daily increments; no key, no pagination. Parsing the XML (text, article and container records) is the only work."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "DILA publishes the Legifrance data sets under the Licence Ouverte; reuse requires attribution of DILA as source and the date of last update. Only the Journal officiel itself is authentic."
+  },
+  "size": {
+    "records_estimate": 2400000,
+    "bytes_estimate": 17300000000,
+    "tokens_estimate": 200000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "france-legifrance-legi"
+    ],
+    "method": "Archive Freemium_jorf_global_20261108 is 1.6 GB (directory listing). Measured on 10 randomly drawn daily increments of Nov-Dec 2026 (43.4 MB gz): XML expands 10.4x (450 MB) and the tag-stripped text of JORFTEXT and JORFARTI records is 22.7 percent of the XML bytes, so the whole archive is about 17.3 GB of XML and 3.8 GB of text = 0.99B tokens at about 3.8 bytes per French token. Financial share: the same 10 increments, text records classified by regex on their official titles (finance, budget, tax, customs, banking, credit, insurance, securities, company, commerce, competition, accounting, payment, treasury, economy) give 29 percent of text bytes, but those weeks are budget season and the regex is generous, so 0.20 is used: 0.99B x 0.20 = about 200M tokens. The JORF text of laws and decrees also lives in consolidated form in LEGI, which is already counted at its own 15 percent financial share; about half of JORF's financial text is promulgation text with consolidated copies in LEGI, so unique_fraction is 0.5.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "DILA OPENDATA JORF documentation (DILA_JORF_Presentation_20170824.pdf, AVERTISSEMENT metadata PDF)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/JORF/",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "Archive and increment naming, XML record types."
+    },
+    {
+      "name": "Legilibre / legi.py (Legilibre project)",
+      "url": "https://github.com/Legilibre/legi.py",
+      "license": "CC0-1.0",
+      "used": "consulted",
+      "notes": "Reads DILA archives into SQLite; the same tar layout applies to JORF."
+    },
+    {
+      "name": "Legilibre/archeo-lex (JORF/LEGI parsers; the SocialGouv/legi-data URL in an earlier version returns 404)",
+      "url": "https://github.com/Legilibre/archeo-lex",
+      "license": "WTFPL",
+      "used": "consulted",
+      "notes": "Parser of the DILA LEGI/JORF XML into git; referenced only."
+    }
+  ],
+  "prior_art_searched": "DILA OPENDATA index, GitHub for Legilibre/DILA parsers, data.gouv.fr dataset pages.",
+  "fetch": {
+    "sample_limit": 300,
+    "full_fetch_notes": "limit = XML members extracted from the newest small increments (sample 300 gives about 1 MB). Full run downloads the 1.6 GB Freemium archive plus the roughly 66 increments published after it (8.9 KB to 9 MB each, about 0.2 GB in all) and leaves extraction to the parse stage: tar xzf the archive, then apply increments in timestamp order; JORFCONT records are issue tables of contents (links, no text) and are about 5 percent of the bytes."
+  },
+  "edges": [
+    {
+      "to": "france-legifrance-legi",
+      "type": "complements",
+      "via": "JORFTEXT id / LEGITEXT id",
+      "note": "LEGI holds the consolidated versions of the texts first published in JORF."
+    },
+    {
+      "to": "france-balo",
+      "type": "complements",
+      "via": "DILA open-data family",
+      "note": "BALO (issuer notices) is the other DILA journal in the same publishing chain."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "DILA open-data family",
+      "note": "BODACC carries commercial register notices; JORF carries the laws and decrees that define them."
+    },
+    {
+      "to": "france-dila-caselaw",
+      "type": "complements",
+      "via": "article references to codes and decrees",
+      "note": "Court decisions cite JORF decrees and laws."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directive transposition (ordonnances, decrees)",
+      "note": "French transposition acts of EU directives are published in JORF."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "governs",
+      "via": "AMF general regulation and homologation arretes",
+      "note": "The AMF Reglement general and its homologation arretes are published in JORF and govern BDIF disclosures."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DILA KALI: collective bargaining agreements (Freemium_kali_global, 184 MB gz)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/KALI/",
+      "why": "About 2 GB of XML of national and branch agreements including banking, insurance and financial-market conventions; labour law, small financial share."
+    },
+    {
+      "name": "DILA ACCO: company-level agreements (59 GB archive)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/ACCO/",
+      "why": "Very large body of French company agreements (profit sharing, savings plans); mostly labour text."
+    },
+    {
+      "name": "DILA RAPPORTS_PUBLICS and DISCOURS_PUBLICS (vp_rapports.json 79 MB, vp_discours.json 231 MB)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/RAPPORTS_PUBLICS/",
+      "why": "Public reports (Cour des comptes, inspections, ministries) and speeches of the Executive as JSON with text."
+    },
+    {
+      "name": "DILA Debats: Journal officiel Debats AN and Senat",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/Debats/",
+      "why": "Full verbatim parliamentary debates on finance bills."
+    },
+    {
+      "name": "DILA Questions-Reponses (AN and Senat)",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/Questions-Reponses/",
+      "why": "Written parliamentary questions and ministerial answers on tax and economy."
+    },
+    {
+      "name": "DILA CIRCULAIRES",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/CIRCULAIRES/",
+      "why": "Ministerial circulars including tax and customs doctrine."
+    },
+    {
+      "name": "DILA DOLE: legislative dossiers",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/DOLE/",
+      "why": "Preparatory documents of laws (19 MB archive)."
+    }
+  ]
+}

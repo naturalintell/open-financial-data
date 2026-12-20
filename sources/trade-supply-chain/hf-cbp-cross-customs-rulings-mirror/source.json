@@ -1,0 +1,154 @@
+{
+  "id": "hf-cbp-cross-customs-rulings-mirror",
+  "name": "US Customs (CBP) CROSS binding rulings: full text of 54,558 rulings 2000-2025 (Hugging Face mirror)",
+  "vertical": "trade-supply-chain",
+  "publisher": "orlandowhite on Hugging Face (copy of US Customs and Border Protection rulings; third-party, unofficial)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/orlandowhite/hts-cross-rulings",
+  "description": "The verbatim text of 54,558 CBP binding rulings (New York 'NY' tariff-classification letters and Headquarters 'HQ' rulings) from 2000 to 2025: each letter describes an imported product or customs transaction and states the HTSUS classification, duty rate, valuation or country-of-origin treatment with the reasoning. A route to customs-ruling text that does not touch the reCAPTCHA-protected official CROSS search. The dataset also holds LLM-written summaries, which are dropped and not counted.",
+  "data_types": [
+    "customs rulings",
+    "tariff classification",
+    "duty rates",
+    "valuation and origin"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ruling id (NY I84264, HQ H...)",
+    "HTS code",
+    "date"
+  ],
+  "update_frequency": "one-off snapshot (Feb 2026)",
+  "coverage": {
+    "start": "2000",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face resolve URL, no key.",
+    "endpoints": [
+      "https://huggingface.co/datasets/orlandowhite/hts-cross-rulings/resolve/main/cross_rulings.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 292 MB JSON file, keyless. The official CROSS site needs a browser reCAPTCHA token and is not touched. Coverage is partial (54,558 rulings; the official database holds roughly four times as many, including pre-2000 rulings)."
+  },
+  "license": {
+    "name": "No licence on the Hugging Face repository; underlying rulings are US federal government works",
+    "url": "https://huggingface.co/datasets/orlandowhite/hts-cross-rulings",
+    "redistribution": "unknown",
+    "notes": "CBP rulings are public records of a US federal agency (17 U.S.C. 105: no copyright). The repository carries no licence or datasheet and does not say how the copy was collected, so its own terms are unknown; the LLM-written fields are the uploader's and are excluded. If redistribution matters, re-derive from the Customs Bulletin PDFs on cbp.gov (weekly, open) instead."
+  },
+  "size": {
+    "records_estimate": 54558,
+    "bytes_estimate": 221408081,
+    "tokens_estimate": 52600000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "cbp-cross-rulings"
+    ],
+    "method": "Downloaded the whole 292 MB file and parsed it: 54,558 distinct ruling ids (46,991 NY, 7,567 HQ), 2000-2025, none shorter than 200 characters. original_ruling_text totals 221.4 MB, 52.6M tokens by tokens.estimate_text (mean 964 tokens per ruling). The LLM fields (short_product_description, full_description, reasoning, ruling_info) are not counted. Customs classification is trade law rather than finance proper, so corpus_value is supporting, but it is customs-ruling text in the assignment scope and counted whole. Overlaps cbp-cross-rulings (blocked, d5): that source should be set to zero and this source carries its 52.6M tokens. Re-check: unique_fraction set to 0 because this is a subset copy of the CROSS database catalogued as cbp-cross-rulings; if that source stays blocked, the 52.6M tokens are the only reachable part and could be restored. The text is product classification and duty letters addressed to named importers and customs brokers: trade law, not core finance.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "orlandowhite/hts-cross-rulings (Hugging Face)",
+      "url": "https://huggingface.co/datasets/orlandowhite/hts-cross-rulings",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "fetch.py downloads cross_rulings.json and keeps only the verbatim fields."
+    },
+    {
+      "name": "ATLAS: Benchmarking and Adapting LLMs for Global Trade via HTS Classification (Flexify.AI)",
+      "url": "https://huggingface.co/papers/2509.18400",
+      "license": "paper; dataset Dayanand314Krishna/cross_rulings_hts_dataset_for_tariffs is Apache-2.0",
+      "used": "consulted",
+      "notes": "Built an 18,731-ruling benchmark from CROSS; shows rulings were collected from the CROSS site by the authors. Its structured JSONL is a smaller derivative and is not used."
+    },
+    {
+      "name": "CBP CROSS rulings online search",
+      "url": "https://rulings.cbp.gov/",
+      "license": "US government work",
+      "used": "no",
+      "notes": "Search and bulk APIs require a reCAPTCHA token; not used."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search for CROSS and customs rulings, GitHub, the CBP Customs Bulletin page.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "Sample mode (limit=100): 100 rulings (a byte-range of cross_rulings.json parsed incrementally). One 292 MB download, then cross_rulings.jsonl (54,558 lines, verbatim fields only). A second file cross_rulings_filtered.json (32 MB) is a subset and is not fetched."
+  },
+  "edges": [
+    {
+      "to": "cbp-cross-rulings",
+      "type": "derived_from",
+      "via": "ruling id (NY/HQ numbers)",
+      "note": "Copy of a subset of the official CROSS rulings, reached without the CAPTCHA-protected search."
+    },
+    {
+      "to": "usitc-hts-schedule",
+      "type": "reports_on",
+      "via": "HTS code in each ruling",
+      "note": "Rulings classify goods under the HTSUS lines held in the tariff schedule."
+    },
+    {
+      "to": "un-hs-classification",
+      "type": "joins_on",
+      "via": "HS 6-digit prefix of the HTS code",
+      "note": "HS chapters and headings behind the classification."
+    },
+    {
+      "to": "world-bank-wits",
+      "type": "complements",
+      "via": "HS code, tariff rates",
+      "note": "Tariff and trade statistics for the classified goods."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "HS code",
+      "note": "Trade flows by commodity code."
+    },
+    {
+      "to": "us-cit-slip-opinions",
+      "type": "complements",
+      "via": "ruling numbers cited in Court of International Trade opinions",
+      "note": "CIT reviews CBP classification rulings."
+    },
+    {
+      "to": "usitc-dataweb",
+      "type": "complements",
+      "via": "HTS code",
+      "note": "US import data and duties by HTS line."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "proposed and final ruling notices (19 CFR 177)",
+      "note": "Revocations and modifications of rulings are noticed in the Federal Register."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CBP Customs Bulletin and Decisions (weekly PDFs)",
+      "url": "https://www.cbp.gov/trade/rulings/bulletin-decisions",
+      "why": "Open weekly PDFs with the HQ rulings and court decisions; an official, licence-clean substitute for the CAPTCHA-protected CROSS."
+    },
+    {
+      "name": "UK HMRC Tariff classification rulings (BTI)",
+      "url": "https://www.gov.uk/guidance/search-for-advance-tariff-rulings",
+      "why": "Binding Tariff Information rulings, searchable on the UK Trade Tariff API; not tested."
+    }
+  ]
+}

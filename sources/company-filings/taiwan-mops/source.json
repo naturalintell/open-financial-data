@@ -1,0 +1,184 @@
+{
+  "id": "taiwan-mops",
+  "vertical": "company-filings",
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "leads": [
+    {
+      "name": "MOPS portal historical filings (mops.twse.com.tw)",
+      "url": "https://mops.twse.com.tw/mops/web/index",
+      "why": "Full history of announcements, annual reports (PDF), XBRL financials, meeting handbooks; JS/session portal, strict rate limits."
+    },
+    {
+      "name": "MOPS annual report and ESG report download (doc.twse.com.tw)",
+      "url": "https://doc.twse.com.tw/",
+      "why": "PDF annual and sustainability reports for all listed companies."
+    },
+    {
+      "name": "TWSE/TPEx daily trading statistics (the market-data endpoints in the same swagger)",
+      "url": "https://openapi.twse.com.tw/",
+      "why": "Prices, margin, short interest for the public-markets slice."
+    },
+    {
+      "name": "Taiwan Financial Supervisory Commission open data",
+      "url": "https://www.fsc.gov.tw/en/home.jsp?id=54&parentpath=0",
+      "why": "Regulator statistics and penalties."
+    },
+    {
+      "name": "Taiwan Company registry (GCIS, Ministry of Economic Affairs) open data API",
+      "url": "https://data.gcis.nat.gov.tw/",
+      "why": "Registered company master by unified business number; API open."
+    },
+    {
+      "name": "Taiwan Central Bank (CBC) statistics",
+      "url": "https://www.cbc.gov.tw/en/np-1086-2.html",
+      "why": "Macro and banking series."
+    }
+  ],
+  "name": "Taiwan MOPS: listed-company disclosure data via TWSE and TPEx OpenAPI",
+  "publisher": "Taiwan Stock Exchange (TWSE) and Taipei Exchange (TPEx), Market Observation Post System",
+  "jurisdiction": "TW",
+  "homepage": "https://mops.twse.com.tw/",
+  "description": "Keyless JSON republication of the MOPS data sets for all listed and OTC companies: daily material information announcements with full Chinese text, monthly revenue, quarterly income statements and balance sheets by industry type, dividends, director/supervisor pay and holdings, insider share-transfer filings, ESG disclosure tables, governance, shareholder meeting notices and regulatory penalties. 368 endpoints; each returns the current snapshot of one data set. The interactive MOPS portal itself (historical filings, XBRL, PDFs) is JavaScript/session based and is only referenced here.",
+  "data_types": [
+    "announcements",
+    "financial statements",
+    "monthly revenue",
+    "executive compensation",
+    "insider holdings",
+    "ESG disclosures",
+    "entity master",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Taiwan stock code (公司代號)",
+    "company name",
+    "unified business number (統一編號) in company profile"
+  ],
+  "update_frequency": "daily (snapshots overwritten)",
+  "coverage": {
+    "start": "current snapshot (financials: latest reporting period; history by repeated runs)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to ~5 req/s. TWSE OpenAPI documents 'no heavy use'.",
+    "endpoints": [
+      "https://openapi.twse.com.tw/v1/swagger.json",
+      "https://openapi.twse.com.tw/v1/opendata/t187ap04_L",
+      "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+      "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci",
+      "https://www.tpex.org.tw/openapi/swagger.json",
+      "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON endpoints listed in two swagger files; 368 GETs (~280 MB) for everything. Snapshot-only: history must be built by scheduled runs, and the older MOPS portal (JS, session, per-company queries) would be difficulty 4 (see leads). Note the full set is only today's snapshot, ~85M tokens; no history."
+  },
+  "license": {
+    "name": "Taiwan Government Open Data License v1.0 (TWSE/TPEx open data)",
+    "url": "https://data.gov.tw/license",
+    "redistribution": "conditional",
+    "notes": "Taiwan Government Open Data License v1.0: attribution required, commercial use allowed. Per-endpoint terms on the TWSE/TPEx OpenAPI pages were not individually checked."
+  },
+  "size": {
+    "records_estimate": 776517,
+    "bytes_estimate": 281000000,
+    "tokens_estimate": 85000000,
+    "kind": "mixed",
+    "method": "Ran the full fetch of all 143 TWSE and 225 TPEx GET endpoints on 2026-12-11: 281 MB of JSON, 776,517 records (of which ~250 MB are in the MOPS-style opendata/mopsfin endpoints; the rest daily market statistics). 3.31 bytes/token measured by ./ofd test on a 12-endpoint sample => ~85M tokens per snapshot.",
+    "confidence": "high",
+    "corpus_value": "supporting"
+  },
+  "prior_art": [
+    {
+      "name": "TWSE OpenAPI (official swagger)",
+      "url": "https://openapi.twse.com.tw/",
+      "license": "Taiwan Government Open Data License",
+      "used": "yes",
+      "notes": "Official API; fetcher walks the swagger paths."
+    },
+    {
+      "name": "TPEx OpenAPI (official swagger)",
+      "url": "https://www.tpex.org.tw/openapi/",
+      "license": "Taiwan Government Open Data License",
+      "used": "yes",
+      "notes": "OTC market counterpart."
+    },
+    {
+      "name": "twstock / FinMind (GitHub)",
+      "url": "https://github.com/FinMind/FinMind",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Community Taiwan market data library that proxies MOPS and TWSE; confirms dataset coverage (needs registration for full use)."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "Sample mode: N = number of endpoints (MOPS-style opendata first); sample 12 gives ~4 MB. All 368 GET endpoints, 281 MB, about 4-6 minutes. One JSON file per endpoint, resumable. Run daily or monthly and keep dated directories: the publisher overwrites snapshots. Some big files (t187ap37_L warrants 50 MB) are market data of little filing value. Fields are Chinese; files may start with a UTF-8 BOM."
+  },
+  "edges": [
+    {
+      "to": "hkex-news",
+      "type": "complements",
+      "via": "",
+      "note": "Greater-China issuer disclosure."
+    },
+    {
+      "to": "china-cninfo-announcements",
+      "type": "complements",
+      "via": "",
+      "note": "Mainland counterpart."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "unified business number",
+      "note": "LEI registration authority for Taiwanese entities."
+    },
+    {
+      "to": "sec-foreign-private-issuer-filings",
+      "type": "complements",
+      "via": "",
+      "note": "Taiwanese ADR issuers (TSMC, ASE) file 20-F."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "TWSE code (P414)",
+      "note": "Wikidata company items."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "stock code",
+      "note": "Price history for the same tickers."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "complements",
+      "via": "",
+      "note": "Asian statutory disclosure systems."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "issuer/market context",
+      "note": "Taiwan macro (via IMF/other)"
+    },
+    {
+      "to": "tdnet-japan-timely-disclosure",
+      "type": "complements",
+      "note": "Asian timely-disclosure systems."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI searches for existing scrapers and clients; publisher developer/open-data pages (review 2026-12)"
+}

@@ -1,0 +1,176 @@
+{
+  "id": "census-acs-pums",
+  "name": "Census American Community Survey (ACS) PUMS",
+  "vertical": "households-labor",
+  "publisher": "US Census Bureau",
+  "jurisdiction": "US",
+  "homepage": "https://www.census.gov/programs-surveys/acs/microdata.html",
+  "description": "Anonymised person- and household-level records from the American Community Survey (about 1% of US households per year): age, race, education, occupation and industry, wages, self-employment, interest/dividend/rental/retirement income, benefits, rent, mortgage payments, home value, health insurance, commuting and disability. One row is a person or a housing unit with replicate weights. It is the main public source for household income, housing cost burden and labour supply microdata by PUMA.",
+  "data_types": [
+    "household microdata",
+    "income",
+    "housing costs",
+    "labour force",
+    "demographics"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "SERIALNO (household)",
+    "PUMA",
+    "state FIPS",
+    "NAICSP industry",
+    "SOCP occupation",
+    "ST"
+  ],
+  "update_frequency": "annual (1-Year each September, 5-Year each December)",
+  "coverage": {
+    "start": "2007 (1-Year), 2005-2009 (first 5-Year)",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static files on www2.census.gov",
+    "endpoints": [
+      "https://www2.census.gov/programs-surveys/acs/data/pums/{year}/1-Year/csv_pus.zip",
+      "https://www2.census.gov/programs-surveys/acs/data/pums/{year}/1-Year/csv_hus.zip",
+      "https://www2.census.gov/programs-surveys/acs/data/pums/{year}/5-Year/csv_pus.zip",
+      "https://api.census.gov/data/{year}/acs/acs1/pums (key needed)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "66.5 GB of national csv zips (34 vintages x person + housing), static, no key. Members are up to 1.2 GB CSVs, so stream-parse. Cross-vintage variable names and codes change; data dictionaries are in PUMS_Data_Dictionary_*.csv beside each file."
+  },
+  "license": {
+    "name": "US Government work (public domain); Census open data",
+    "url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "redistribution": "yes",
+    "notes": "Public use files are disclosure-protected; do not attempt re-identification."
+  },
+  "size": {
+    "records_estimate": 1100000000.0,
+    "bytes_estimate": 280000000000.0,
+    "tokens_estimate": 33000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed content-length of csv_pus.zip + csv_hus.zip: 1-Year 14.3 GB (2007-2024), 5-Year 52.2 GB (2009-2024). Measured zip expansion 4.1-4.4x (2023 1-Year person 2.40 GB from 0.60 GB; 2019-2023 5-Year housing 4.17 GB from 0.94 GB) gives about 280 GB csv, and ./ofd test measured 1.97 bytes per token, so 142 B tokens raw for everything the fetcher downloads. The 5-Year files pool the same ~1% per year samples as the 1-Year files and overlapping windows share 4 of 5 years, so only distinct years are counted: about 1-Year total (60 GB, 30 B tokens) plus 2005-2008 only present in the first 5-Year files, about 33 B tokens. Audit: kept as the distinct-years figure (33 B) with unique_fraction 1.0 because the validator requires overlaps_with whenever unique_fraction is below 1 and the duplicated years are inside this source; the download itself is 142 B tokens raw.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "walkerke/tidycensus (get_pums)",
+      "url": "https://github.com/walkerke/tidycensus",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "R client that pulls PUMS through the Census API; confirms vintages and variable names. Bulk zips are simpler for a full pull."
+    },
+    {
+      "name": "censusdis/censusdis",
+      "url": "https://github.com/censusdis/censusdis",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Python client for Census data including PUMS."
+    },
+    {
+      "name": "Census PUMS documentation and FTP directory (official)",
+      "url": "https://www2.census.gov/programs-surveys/acs/data/pums/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File layout taken from the live directory listings."
+    }
+  ],
+  "prior_art_searched": "GitHub (tidycensus, censusdis), Census PUMS documentation page.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = rows per CSV from the newest 1-Year person and housing zips, read by HTTP Range from inside the zip. Full run downloads 68 zips (about 66 GB) skipping existing; vintages are discovered from the directory listings. Per-state zips are skipped because they duplicate the national files."
+  },
+  "edges": [
+    {
+      "to": "census-lehd-lodes",
+      "type": "complements",
+      "via": "state, PUMA/county",
+      "note": "ACS commuting and earnings vs block-level jobs."
+    },
+    {
+      "to": "census-cps-basic-monthly",
+      "type": "complements",
+      "via": "state FIPS, occupation/industry codes",
+      "note": "Monthly labour-force microdata vs annual ACS income and housing detail."
+    },
+    {
+      "to": "fed-survey-of-consumer-finances",
+      "type": "complements",
+      "via": "household demographics",
+      "note": "ACS income and housing vs SCF balance sheets."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "state/county/tract FIPS",
+      "note": "Applicant income and local housing costs in HMDA match ACS geography."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "PUMA/county FIPS",
+      "note": "Rent and housing cost burden vs HUD fair market rents."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "state, CBSA",
+      "note": "Reported home values vs index."
+    },
+    {
+      "to": "irs-soi-tax-stats",
+      "type": "complements",
+      "via": "ZIP/state",
+      "note": "Survey income vs tax-return income."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "state, NAICS",
+      "note": "Worker-reported industry/wages vs establishment payrolls."
+    },
+    {
+      "to": "census-american-housing-survey",
+      "type": "complements",
+      "via": "housing unit, metro",
+      "note": "Housing-unit survey from the same agency covering costs and conditions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IPUMS USA harmonised ACS/Census microdata",
+      "url": "https://usa.ipums.org/usa/",
+      "why": "Harmonised 1850-present; free account needed (API key), so a needs_setup candidate."
+    },
+    {
+      "name": "ACS summary tables (API and bulk 'Summary File')",
+      "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "why": "Block-group to national tables, the aggregated counterpart; huge table-per-geography structure."
+    },
+    {
+      "name": "Census Public Use Microdata Areas geography files",
+      "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/pumas.html",
+      "why": "PUMA boundaries needed to place PUMS records."
+    },
+    {
+      "name": "ACS Migration Flows",
+      "url": "https://www.census.gov/topics/population/migration/guidance/county-to-county-migration-flows.html",
+      "why": "County-to-county flows."
+    }
+  ]
+}

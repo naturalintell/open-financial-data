@@ -1,0 +1,166 @@
+{
+  "id": "uk-hmlr-ccod-ocod-title-ownership",
+  "name": "HM Land Registry UK company and overseas company property ownership data (CCOD and OCOD)",
+  "vertical": "real-estate",
+  "publisher": "HM Land Registry",
+  "jurisdiction": "GB",
+  "homepage": "https://use-land-property-data.service.gov.uk/datasets/ccod",
+  "description": "HM Land Registry's monthly lists of every property title in England and Wales owned by a UK company (CCOD) or an overseas company (OCOD): title number, tenure, address, postcode, price paid where recorded, proprietor name, company registration number, proprietorship category and proprietor addresses. One row is a title. It links property to corporate owners and, via company numbers, to the Companies House and beneficial ownership registers.",
+  "data_types": [
+    "land titles",
+    "corporate property ownership",
+    "price paid"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "title number",
+    "company registration number",
+    "postcode",
+    "proprietor name"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2017",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "None documented; one zip per dataset per month.",
+    "endpoints": [
+      "https://use-land-property-data.service.gov.uk/api/v1/datasets/ccod",
+      "https://use-land-property-data.service.gov.uk/api/v1/datasets/ocod",
+      "https://use-land-property-data.service.gov.uk/datasets/ccod"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free but needs an account, acceptance of each licence and an API key; then two requests per month. Anonymous API calls answer 'Access denied: You need to provide your API Key'."
+  },
+  "license": {
+    "name": "HMLR licence for CCOD and OCOD (Open Government Licence v3.0 with the data licence terms)",
+    "url": "https://use-land-property-data.service.gov.uk/datasets/ccod/licence/view",
+    "redistribution": "conditional",
+    "notes": "Available free after registration and agreement to the dataset licence; redistribution terms are in that licence and were not readable without an account. The service pages are under OGL v3.0. The licence page returns 403 to automated requests and could not be read; terms must be checked after account creation."
+  },
+  "size": {
+    "records_estimate": 4500000,
+    "bytes_estimate": 1400000000,
+    "tokens_estimate": 470000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured (key required). Assumed from published release notes of the monthly files: about 4.4 M CCOD titles and about 0.1 M OCOD titles, roughly 300 bytes of CSV per row; divided by 3.0 bytes per token. Latest snapshot only, not the monthly history.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://use-land-property-data.service.gov.uk/ and choose 'Create an account'; enter your details and confirm the email the service sends.",
+      "Sign in, open Datasets, then 'UK companies that own property in England and Wales (CCOD)' and 'Overseas companies that own property in England and Wales (OCOD)', and agree to each licence.",
+      "Open your account's API information page and copy your API key.",
+      "In the repo root create or open the git-ignored file .env and add the line HMLR_API_KEY=<the key> .",
+      "Run ./ofd test uk-hmlr-ccod-ocod-title-ownership. If HMLR expects the key in a different header form than 'Authorization: <key>' (see the API technical documentation linked from https://use-land-property-data.service.gov.uk/api-information), adjust the headers dict in fetch.py."
+    ],
+    "env": [
+      "HMLR_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Use land and property data API (HMLR)",
+      "url": "https://use-land-property-data.service.gov.uk/api-information",
+      "license": "OGL v3.0 (service pages)",
+      "used": "yes",
+      "notes": "Base URL and dataset list (CCOD, OCOD, NPS, restrictive covenants, leases); technical docs sit behind a Cloudflare challenge so exact response keys were not verified."
+    }
+  ],
+  "prior_art_searched": "GitHub repository search for CCOD/OCOD (no maintained public fetcher found), HMLR use-land-property-data service API information page",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = CSV rows from the newest zip per dataset (Range read). Full run downloads the newest monthly zip of each of ccod and ocod. Untested without a key: verify response keys (result.resources[].file_name, result.download_url) on first run; the service also offers National Polygon Service, Restrictive Covenants and Registered Leases datasets."
+  },
+  "edges": [
+    {
+      "to": "uk-land-registry-price-paid",
+      "type": "joins_on",
+      "via": "title / address / postcode",
+      "note": "Price Paid transactions for the same properties; CCOD adds company ownership."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Proprietor companies' register entries."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Beneficial owners of companies that own property."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Accounts of property-owning companies."
+    },
+    {
+      "to": "uk-epc-register",
+      "type": "joins_on",
+      "via": "address / postcode",
+      "note": "Energy performance of company-owned stock."
+    },
+    {
+      "to": "uk-house-price-index",
+      "type": "complements",
+      "via": "local authority",
+      "note": "Price context for owned titles."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "company name / number",
+      "note": "Sanctioned or politically exposed owners of UK property via overseas companies."
+    },
+    {
+      "to": "uk-ofsi-publications",
+      "type": "complements",
+      "via": "company name",
+      "note": "UK sanctions designations vs overseas property holdings."
+    },
+    {
+      "to": "open-ownership-register",
+      "type": "complements",
+      "via": "company registration number",
+      "note": "Beneficial ownership records for the same UK companies."
+    },
+    {
+      "to": "icij-offshore-leaks",
+      "type": "complements",
+      "via": "overseas company name / jurisdiction",
+      "note": "OCOD overseas owners often appear in offshore leak entity lists."
+    }
+  ],
+  "leads": [
+    {
+      "name": "HMLR National Polygon Service, Restrictive Covenants and Registered Leases",
+      "url": "https://use-land-property-data.service.gov.uk/datasets",
+      "why": "Further registered datasets from the same service and key (INSPIRE polygons are open separately)."
+    },
+    {
+      "name": "INSPIRE Index Polygons",
+      "url": "https://use-land-property-data.service.gov.uk/datasets/inspire",
+      "why": "Registered freehold parcel polygons, free."
+    },
+    {
+      "name": "Scottish Land Register / Registers of Scotland data",
+      "url": "https://www.ros.gov.uk/data-and-statistics",
+      "why": "Scottish property price and title statistics."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "eba-psd2-payment-institutions-register",
+  "name": "EBA Register of Payment and Electronic Money Institutions (PSD2 golden copy)",
+  "vertical": "banking",
+  "publisher": "European Banking Authority (EUCLID register)",
+  "jurisdiction": "EU",
+  "homepage": "https://euclid.eba.europa.eu/register/pir/search",
+  "description": "The EBA register of authorised payment institutions, electronic money institutions, account information service providers, exempt institutions, branches and agents in the EEA, as notified by national competent authorities under PSD2. Each record carries the institution code, home authority, name, address, authorisation date, passported services by host country and its agents. It is the authoritative map of who is licensed to move money in Europe.",
+  "data_types": [
+    "register",
+    "licensed entities",
+    "passporting"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "EntityCode",
+    "national reference code (ENT_NAT_REF_COD)",
+    "competent authority code (CA_OwnerID)",
+    "PSD2 service codes (PS_xxx)"
+  ],
+  "update_frequency": "daily (nightly golden copy)",
+  "coverage": {
+    "start": "2018",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://euclid.eba.europa.eu/register/api/filemetadata",
+      "https://euclid.eba.europa.eu/register/downloads/PSDMD/{YYYYMMDD}/download-PSDMD-{YYYYMMDDHHMM}.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Single 20 MB zip whose current path is given by the keyless filemetadata endpoint."
+  },
+  "license": {
+    "name": "EBA legal notice (reuse with attribution)",
+    "url": "https://www.eba.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "EBA register has no legal significance and carries a data-protection notice; reuse with attribution. Agents may include natural persons: handle under GDPR."
+  },
+  "size": {
+    "records_estimate": 309000,
+    "bytes_estimate": 221609368,
+    "tokens_estimate": 56000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "fca-financial-services-register"
+    ],
+    "method": "Golden copy JSON member is 221,609,368 bytes uncompressed (zip header). A 30 MB prefix held 41,925 entities (35,184 agents, 2,776 EMIs, 1,669 exempt, 1,049 PIs...), so about 309k entities in total. 221.6 MB / 3.94 bytes/token measured by ./ofd test = 56M tokens. UK entities still in the file overlap the FCA register.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EBA EUCLID register download page",
+      "url": "https://euclid.eba.europa.eu/register/pir/download",
+      "license": "EBA legal notice",
+      "used": "yes",
+      "notes": "The page itself calls /register/api/filemetadata and builds the zip URL; the fetcher does the same."
+    }
+  ],
+  "prior_art_searched": "GitHub search for EBA EUCLID/PSD2 register scrapers; none maintained.",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit=N reads the first N*100 kB of the JSON member via HTTP Range on the remote zip (truncated mid-record). Full run downloads the whole 20 MB zip; unzip it to get one pretty-printed JSON array-of-arrays (first element is the disclaimer)."
+  },
+  "edges": [
+    {
+      "to": "fca-financial-services-register",
+      "type": "complements",
+      "via": "firm name, country",
+      "note": "UK authorised payment and e-money institutions; UK data is being removed from the EBA file."
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "Directive (EU) 2015/2366 (PSD2), Directive 2009/110/EC (EMD2)",
+      "note": "The register is mandated by PSD2 Article 15."
+    },
+    {
+      "to": "ecb-payments-statistics",
+      "type": "complements",
+      "via": "country of establishment",
+      "note": "Activity statistics reported by these PSPs."
+    },
+    {
+      "to": "eba-transparency-exercise",
+      "type": "complements",
+      "via": "EBA",
+      "note": "Credit-institution counterpart from the same regulator."
+    },
+    {
+      "to": "fincen-msb-registrants",
+      "type": "complements",
+      "via": "licensed money transmitters",
+      "note": "US counterpart register of money services businesses."
+    },
+    {
+      "to": "hkma-svf-licensees-register",
+      "type": "complements",
+      "via": "licensed payment/stored value entities",
+      "note": "Hong Kong counterpart register."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name, country (LEI where present)",
+      "note": "Entity resolution to LEI for larger institutions."
+    },
+    {
+      "to": "opensanctions",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Screening of licensed payment entities against sanctions lists."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EBA Register of credit institutions (CIR) golden copy",
+      "url": "https://euclid.eba.europa.eu/register/cir/search",
+      "why": "Companion register of credit institutions; the CIR file path was not exposed by the same API."
+    },
+    {
+      "name": "EBA PSD2 RTS and Guidelines on fraud reporting",
+      "url": "https://www.eba.europa.eu/regulation-and-policy/payment-services-and-electronic-money",
+      "why": "Rules text and Q&A tying the register to payments law."
+    },
+    {
+      "name": "Bank of Lithuania register of payment and e-money institutions",
+      "url": "https://www.lb.lt/en/sfi-financial-market-participants",
+      "why": "Lithuania hosts many fintech licences; the national register is richer than the EBA copy."
+    }
+  ]
+}

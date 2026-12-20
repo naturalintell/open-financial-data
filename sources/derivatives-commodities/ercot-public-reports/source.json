@@ -1,0 +1,144 @@
+{
+  "id": "ercot-public-reports",
+  "name": "ERCOT public market reports (Texas): settlement point prices and system data",
+  "vertical": "derivatives-commodities",
+  "publisher": "Electric Reliability Council of Texas (ERCOT)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ercot.com/mp/data-products",
+  "description": "Keyless MIS document service for the Texas power market: annual historical day-ahead and real-time load zone and hub prices from 2010, daily day-ahead settlement point prices, 15-minute real-time settlement point prices at all resource nodes, hubs and zones, system demand and short-term system adequacy, and the settlement point list. One document is one report file.",
+  "data_types": [
+    "power prices",
+    "settlement point prices",
+    "demand",
+    "adequacy"
+  ],
+  "formats": [
+    "zip",
+    "csv",
+    "xlsx"
+  ],
+  "identifiers": [
+    "settlement point name",
+    "report type id",
+    "delivery date / hour / interval"
+  ],
+  "update_frequency": "15 minutes to annual",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=<id>",
+      "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=<DocID>"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless list-and-download. Rolling reports expire after 7 to 60 days, so history needs scheduled runs; annual historical zips hold xlsx."
+  },
+  "license": {
+    "name": "ERCOT website terms (reuse and redistribution allowed)",
+    "url": "https://www.ercot.com/help/terms",
+    "redistribution": "yes",
+    "notes": "Read 2026-12: publicly available website contents may be used, reproduced and redistributed provided they are not modified and ERCOT notices are kept; raw data in public portions may be used and redistributed in compilations, charts and analyses without keeping the notices. No accuracy guarantee."
+  },
+  "size": {
+    "records_estimate": 20000000,
+    "bytes_estimate": 610000000,
+    "tokens_estimate": 190000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Summed ContentSize of listed csv documents: historical DAM 30.8 MB + RTM 212 MB (xlsx zips; text about 1.4 x zip bytes), rolling DAM SPP 5.9 MB, RTM SPP 6.0 MB, adequacy 10.6 MB (csv zips about 5x) = about 475 MB of text at an assumed 2.5 bytes/token. Re-check 2026-12-11 of the live document lists: 17 + 17 annual history zips (30.8 MB and 212 MB), 32 DAM SPP, 752 RTM SPP, 188 system demand, 764 adequacy and 4 settlement point list documents = 1,774 csv-side documents.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "gridstatus",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "ERCOT module uses the MIS document lists."
+    },
+    {
+      "name": "ERCOT Public API",
+      "url": "https://apiexplorer.ercot.com/",
+      "license": "ERCOT",
+      "used": "no",
+      "notes": "Needs registered account."
+    }
+  ],
+  "prior_art_searched": "gridstatus, ERCOT docs.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit=N newest N documents per report type (annual zips are 2-14 MB). Full run about 1,774 documents (17+17 annual history, then rolling windows of 7 to 60 days); rerun daily to build history. The annual DAM/RTM history zips hold xlsx."
+  },
+  "edges": [
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "nyiso-market-data",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "note": "Another ISO."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "joins_on",
+      "note": "EIA-930 data for Texas.",
+      "via": "balancing authority ERCO"
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "note": "Bilateral sales at ERCOT hubs.",
+      "via": "hub"
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "note": "Weather events behind price spikes (Uri 2021).",
+      "via": "date / county"
+    },
+    {
+      "to": "eia-electricity-survey-forms",
+      "type": "joins_on",
+      "note": "Texas generators.",
+      "via": "plant"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ERCOT Public API data products",
+      "url": "https://apiexplorer.ercot.com/",
+      "why": "Full archives, account required."
+    },
+    {
+      "name": "ERCOT Monthly Outlook for Resource Adequacy",
+      "url": "https://www.ercot.com/gridinfo/resource",
+      "why": "Reserve margins."
+    }
+  ]
+}

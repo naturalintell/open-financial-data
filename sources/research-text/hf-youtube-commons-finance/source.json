@@ -1,0 +1,175 @@
+{
+  "id": "hf-youtube-commons-finance",
+  "name": "YouTube-Commons (PleIAs): transcripts of CC-BY YouTube videos, finance, economics and business share",
+  "vertical": "research-text",
+  "publisher": "PleIAs (Hugging Face)",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/PleIAs/YouTube-Commons",
+  "description": "One record is the transcript of one CC-BY-licensed YouTube video (title, channel, date, original-language flag, text) from 2.06 million videos and 721,000 channels. It is speech turned into text by YouTube's own captions: central bank and ministry channels, university lectures, investor and trading channels, accounting classes and conference panels. The finance share is the part about markets, investing, banking, accounting, economics and tax, selected by keyword density.",
+  "data_types": [
+    "text",
+    "speech-transcripts"
+  ],
+  "formats": [
+    "parquet"
+  ],
+  "identifiers": [
+    "YouTube video id",
+    "channel id"
+  ],
+  "update_frequency": "static (2024 release)",
+  "coverage": {
+    "start": "2006",
+    "end": "2024"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; the file tree is keyless. Anonymous API calls were rate-limited once (HTTP 429) during research, so keep a pause between shard requests.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/PleIAs/YouTube-Commons/tree/main",
+      "https://huggingface.co/datasets/PleIAs/YouTube-Commons/resolve/main/cctube_{n}.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "439 plain parquet shards, 163 GB, no key. The datasets-server viewer does not index this repo, so selecting the finance share needs a local parquet reader (pyarrow or DuckDB) and a full pass over the 163 GB. Construction adds a keyword-density filter."
+  },
+  "license": {
+    "name": "CC BY 4.0 (dataset card); each transcript belongs to a video its channel published under CC BY",
+    "url": "https://huggingface.co/datasets/PleIAs/YouTube-Commons",
+    "redistribution": "conditional",
+    "notes": "Attribution required: keep channel, channel_id, video_link and date with every record. Card states the transcripts can be used for model training and republished. The transcript is auto-generated captions or uploader subtitles; YouTube's own terms are not part of the card. Privacy: many CC-BY channels are individuals' vlogs; the finance density filter keeps mostly lectures, institutional channels and investing commentary, but drop any transcript that is a personal or family vlog and keep the channel attribution only."
+  },
+  "size": {
+    "records_estimate": 150000,
+    "bytes_estimate": 520000000,
+    "tokens_estimate": 120000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.35,
+    "overlaps_with": [
+      "common-pile-youtube-finance-economics"
+    ],
+    "method": "Measured on two shards (cctube_0 and cctube_250, 97,000 rows) downloaded in full. Each shard has about 50,000 rows but only 11-13 percent are the original-language transcript (the rest are automatic translations of the same videos, excluded here as duplicates). Original-language words per shard: 14.7M and 12.6M, mean 13.6M; x 439 shards = 5.98B words = 7.8B tokens (x1.3) for the whole corpus; the card's 45B words include the translations. Finance share: English original transcripts scored by regex hits per 1,000 words (stocks, invest, bank, inflation, interest rates, bonds, tax, debt, accounting...): 1.0 percent of words at 20+ hits per 1,000, 3.0 percent at 10+ (that band is noisy); 1.5 percent chosen. 7.8B x 1.5 percent = 117M tokens, rounded to 120M. Low confidence: the share is a density screen, not a topic classifier, and may vary by 2x. Overlap: Common Pile's YouTube set (1.13M videos from 2,000 curated CC-BY channels, Whisper transcripts, source common-pile-youtube-finance-economics) draws on the same pool of CC-BY videos but is not a strict subset and has different (Whisper) transcripts; unique_fraction 0.5 assumes about half of this source's finance videos are also there. Reconcile after both are built by joining on video id. Re-check: the Common Pile YouTube source already counts 21.5 GB (about 5.6B tokens) of Whisper transcripts of 1.13M CC-BY videos from 2,000 curated lecture, speech and talk channels, which are exactly the channels most likely to carry finance content and most likely also among YouTube-Commons' 721,000 channels; transcripts of the same video are the same content re-encoded, so unique_fraction is cut from 0.5 to 0.35 (120M x 0.35 = 42M counted). The finance share (1.5 percent) could not be re-measured here without a parquet reader: the sample shard is truncated and unreadable, so the whole estimate rests on the earlier two-shard measurement.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PleIAs/YouTube-Commons dataset card",
+      "url": "https://huggingface.co/datasets/PleIAs/YouTube-Commons",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "Card gives the fields, 22.7M transcripts from 3.16M videos and 45B words; shard layout used for the fetcher."
+    },
+    {
+      "name": "Common Pile v0.1 (youtube subset)",
+      "url": "https://huggingface.co/datasets/common-pile/youtube",
+      "license": "CC BY 4.0 per video",
+      "used": "consulted",
+      "notes": "Whisper-transcribed 1.13M videos from 2,000 curated CC BY channels (470,000 hours, 21.5 GB). Another source covers its finance share; overlap with this one is partial."
+    },
+    {
+      "name": "espnet/yodas2 (Hugging Face)",
+      "url": "https://huggingface.co/datasets/espnet/yodas2",
+      "license": "CC BY 3.0 per video",
+      "used": "no",
+      "notes": "Audio plus subtitles from CC YouTube videos for ASR, same raw material; transcripts overlap this set."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card and file tree, Common Pile, YODAS.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit = number of shards, each cut to 8 MB in sample mode, so the sample is an unreadable truncated parquet (footer lost): the test proves reachability and size only. Full run downloads 439 shards (163 GB), resumable. The finance selection is a separate pass with pyarrow (see construction.steps). Use a pause between requests if the Hub answers 429. The test sample is an 8 MB prefix of one shard with no parquet footer, so it proves the download URL and size only, not the text; verify one full shard (about 370 MB) with pyarrow before starting the 163 GB run."
+  },
+  "edges": [
+    {
+      "to": "common-pile-youtube-finance-economics",
+      "type": "complements",
+      "via": "YouTube video id",
+      "note": "Same pool of CC-BY YouTube speech, different crawl and transcriber (Whisper there, YouTube captions here); join on video id to dedupe."
+    },
+    {
+      "to": "mit-ocw-econ-finance",
+      "type": "complements",
+      "via": "video id / lecture title (MIT OCW lectures are on YouTube under CC)",
+      "note": "University finance and economics lectures also appear among the CC-BY videos."
+    },
+    {
+      "to": "ia-tv-news-financial-captions",
+      "type": "complements",
+      "via": "spoken market commentary (channel/show)",
+      "note": "Broadcast captions on markets from CNBC/Bloomberg; this set is creator and institutional speech."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "spoken finance",
+      "note": "Some investor channels republish earnings calls under CC-BY."
+    },
+    {
+      "to": "fed-speeches-testimony",
+      "type": "complements",
+      "via": "central bank speech",
+      "note": "Central bank and finance-ministry channels post speeches and press conferences that are also published as text."
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "complements",
+      "via": "central bank speech",
+      "note": "ECB webcasts overlap in content with the text speeches."
+    },
+    {
+      "to": "rev-earnings21-earnings22",
+      "type": "complements",
+      "via": "spoken finance",
+      "note": "Human-transcribed call speech, for quality reference against auto-captions."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Common Pile v0.1 YouTube transcripts",
+      "url": "https://huggingface.co/datasets/common-pile/youtube",
+      "why": "Whisper transcripts of a curated channel set; dedupe against this source by video id."
+    },
+    {
+      "name": "YODAS2 (500k hours of CC YouTube audio with subtitles)",
+      "url": "https://huggingface.co/datasets/espnet/yodas2",
+      "why": "Manual-subtitle subset gives cleaner transcripts than YouTube auto-captions; check overlap with this set."
+    },
+    {
+      "name": "YouTube CC-BY finance channels via YouTube Data API search (videoLicense=creativeCommon)",
+      "url": "https://developers.google.com/youtube/v3/docs/search/list",
+      "why": "Would extend YouTube-Commons to 2025 and to named central bank, IMF, World Bank and Fed channels; needs an API key (quota 10k units/day)."
+    },
+    {
+      "name": "Podcast Index database dump (feeds with <podcast:license> tag)",
+      "url": "https://podcastindex.org/",
+      "why": "Lists business and investing podcasts and their licences; audio would need ASR; per-feed terms."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Keep the original-language transcripts and select the finance, economics and business videos by keyword density and channel.",
+    "inputs": [
+      "439 parquet shards cctube_0..438.parquet"
+    ],
+    "steps": [
+      "./ofd fetch hf-youtube-commons-finance (downloads shards)",
+      "pip install pyarrow; for each shard: read columns video_id, title, text, channel, original_language, transcription_language, word_count",
+      "keep rows with original_language == transcription_language (drops machine translations)",
+      "score = regex hits per 1,000 words over a finance term list (stock(s), invest*, bank*, inflation, interest rate, bond(s), earnings, dividend, mortgage, tax, debt, accounting, GDP, crypto, hedge fund ...); keep score >= 20, or title match plus score >= 10",
+      "write jsonl with video_link, channel, date, title, text"
+    ],
+    "tools": [
+      "pyarrow (Apache-2.0)",
+      "Python re"
+    ],
+    "compute": "One pass over 163 GB parquet: about 3 CPU-hours, no GPU."
+  }
+}

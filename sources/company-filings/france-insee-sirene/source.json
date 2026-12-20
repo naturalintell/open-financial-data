@@ -1,0 +1,163 @@
+{
+  "id": "france-insee-sirene",
+  "name": "INSEE Sirene: French business register stock (legal units, establishments, history)",
+  "vertical": "company-filings",
+  "publisher": "INSEE (Institut national de la statistique et des etudes economiques)",
+  "jurisdiction": "FR",
+  "homepage": "https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+  "description": "The monthly stock of the Sirene directory: about 34 million French legal units (companies, sole traders, associations, public bodies) with SIREN, name, legal category, NAF activity code, size band, employer status and administrative state, plus about 38 million establishments (SIRET, address, activity) and the full change history of both. The identifier backbone for all French corporate data (BODACC, RNE, AMF, DVF, public procurement).",
+  "data_types": [
+    "entity register",
+    "establishments",
+    "industry codes",
+    "entity history"
+  ],
+  "formats": [
+    "csv (zip)",
+    "parquet"
+  ],
+  "identifiers": [
+    "SIREN",
+    "SIRET",
+    "NAF/APE code",
+    "legal category (categorieJuridique)",
+    "LEI (via GLEIF mapping)"
+  ],
+  "update_frequency": "monthly stock (daily API updates exist)",
+  "coverage": {
+    "start": "1973 (Sirene creation; history in the Historique files)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; static files on data.gouv.fr (about 6.5 GB of zips).",
+    "endpoints": [
+      "https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/{yyyymm...}/StockUniteLegale_utf8.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless static zips, resource URLs read from the data.gouv.fr API (the links change each month)."
+  },
+  "license": {
+    "name": "Licence Ouverte / Open Licence v2.0 (Etalab)",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "redistribution": "yes",
+    "notes": "Free re-use with attribution to INSEE; entries of sole traders who opted out of diffusion are masked ([ND])."
+  },
+  "size": {
+    "records_estimate": 72000000,
+    "bytes_estimate": 35664522158,
+    "tokens_estimate": 16400000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "france-inpi-rne"
+    ],
+    "method": "Zip central directories of the five stock files give 35,664,522,158 bytes uncompressed (4.33 GB legal units, 10.19 GB establishments, 10.04 GB and 10.39 GB history, 0.71 GB succession); divided by 2.17 bytes per token measured by ./ofd test on 2,000 legal-unit rows. unique_fraction 0.8 because the Historique files re-state rows of the current stock.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "data.gouv.fr Sirene dataset API (official)",
+      "url": "https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/",
+      "license": "Etalab Open Licence",
+      "used": "yes",
+      "notes": "Resource listing used to find the current zip URLs."
+    },
+    {
+      "name": "INSEE API Sirene (keyed)",
+      "url": "https://portail-api.insee.fr/",
+      "license": "INSEE API terms",
+      "used": "no",
+      "notes": "Needs an account and token; the stock files avoid it."
+    },
+    {
+      "name": "annuaire-entreprises-data-gouv-fr/search-api",
+      "url": "https://github.com/annuaire-entreprises-data-gouv-fr/search-api",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official open code of the keyless Annuaire des entreprises search built on these files."
+    }
+  ],
+  "prior_art_searched": "data.gouv.fr dataset page, INSEE API portal, GitHub (annuaire-entreprises organisation).",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit counts legal-unit rows streamed from the remote zip via HTTP Range. Full run downloads the five stock zips (about 6.5 GB compressed, 35.7 GB of CSV); skip existing; re-run monthly for the new stock."
+  },
+  "edges": [
+    {
+      "to": "france-inpi-rne",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "RNE records and accounts for the same legal units."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "BODACC notices name the SIREN."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "joins_on",
+      "via": "SIREN / issuer name",
+      "note": "Listed issuers."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "SIREN (RA000189)",
+      "note": "GLEIF holds the SIREN of French LEI holders."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "SIREN",
+      "note": "Global aggregation."
+    },
+    {
+      "to": "france-dvf",
+      "type": "complements",
+      "via": "SIREN / commune",
+      "note": "Company property transactions and establishment locations."
+    },
+    {
+      "to": "france-hatvp-open-data",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "Lobbying register entities."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "joins_on",
+      "via": "SIREN",
+      "note": "French winning bidders in EU tenders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Annuaire des entreprises API",
+      "url": "https://recherche-entreprises.api.gouv.fr/",
+      "why": "Keyless per-company search with directors and key accounts figures."
+    },
+    {
+      "name": "Base Sirene daily updates via INSEE API",
+      "url": "https://portail-api.insee.fr/catalog/api/2ba0e549-5587-3ef1-9082-99cd865de66f",
+      "why": "Daily change feed (needs a free INSEE API account)."
+    },
+    {
+      "name": "Infogreffe open data",
+      "url": "https://opendata.datainfogreffe.fr/",
+      "why": "Commercial-registry statistics and company data by SIREN."
+    }
+  ]
+}

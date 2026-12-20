@@ -1,0 +1,179 @@
+{
+  "id": "sec-iapd-compilation-feeds",
+  "name": "SEC IAPD Compilation Reports: daily XML of every investment adviser representative, SEC-registered and state-registered adviser firm",
+  "vertical": "private-markets",
+  "publisher": "US Securities and Exchange Commission (Investment Adviser Public Disclosure)",
+  "jurisdiction": "US",
+  "homepage": "https://adviserinfo.sec.gov/compilationReports",
+  "description": "Daily bulk XML published by the SEC from the IAPD database: IA_INDVL_Feed lists roughly 400,000 individual adviser representatives with CRD number, current and past employers and branch offices, registrations by state, exams passed and disclosure events; IA_FIRM_SEC_Feed carries the full Form ADV content of SEC-registered advisers and IA_FIRM_STATE_Feed the state-registered ones. It is the free bulk route into the registered-representative layer (the BrokerCheck equivalent for advisers) with CRD numbers that join to every other FINRA/SEC people dataset.",
+  "data_types": [
+    "registered individuals",
+    "employment history",
+    "exams and registrations",
+    "disclosures",
+    "adviser firm records"
+  ],
+  "formats": [
+    "xml (gz, zip)"
+  ],
+  "identifiers": [
+    "individual CRD (indvlPK)",
+    "firm CRD (orgPK / FirmCrdNb)",
+    "SEC number (801-/802-)",
+    "state registration authority codes",
+    "exam codes (Series 65, 66...)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current snapshot (history only through daily files you keep)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "reports.adviserinfo.sec.gov is on a SEC domain: the shared http helper requires OFD_CONTACT in the User-Agent. Three files per day.",
+    "endpoints": [
+      "https://reports.adviserinfo.sec.gov/reports/CompilationReports/CompilationReports.manifest.json",
+      "https://reports.adviserinfo.sec.gov/reports/CompilationReports/IA_INDVL_Feed_MM_DD_YYYY.xml.zip (171 MB)",
+      "https://reports.adviserinfo.sec.gov/reports/CompilationReports/IA_FIRM_SEC_Feed_MM_DD_YYYY.xml.gz (79 MB)",
+      "https://reports.adviserinfo.sec.gov/reports/CompilationReports/IA_FIRM_STATE_Feed_MM_DD_YYYY.xml.gz (70 MB)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static daily files named in a manifest; only the OFD_CONTACT setup is needed. XML parsing is the later job."
+  },
+  "license": {
+    "name": "US Government work (SEC)",
+    "url": "https://adviserinfo.sec.gov/compilationReports",
+    "redistribution": "yes",
+    "notes": "Public disclosure data; the page says the files are provided for use by the public. Individuals' records include disclosure events (complaints, actions) as published by the SEC."
+  },
+  "size": {
+    "records_estimate": 440000,
+    "bytes_estimate": 2900000000,
+    "tokens_estimate": 977000000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 0.74,
+    "overlaps_with": [
+      "sec-form-adv",
+      "sec-iapd-adviser-api",
+      "finra-brokercheck"
+    ],
+    "method": "INDVL: central directory of the 171 MB zip lists 20 members totalling 1,106 MB; sample ratio 4.08 bytes/token => 271M tokens. FIRM_SEC (79 MB gz) and FIRM_STATE (70 MB gz): the first 1.2 MB of the SEC file inflates to 14.2 MB (11.8x), so ~930 MB each with 2.5 bytes/token => ~370M and ~340M tokens (low confidence: the head of the file is sparse exempt-reporting advisers). Unique fraction: INDVL and STATE are new (271 + 337 of 977), the SEC firm feed repeats the Form ADV Part 1 data already in sec-form-adv, counted at 0.3 => 0.74. Record count (~400k individuals, ~38k firms) is approximate. Re-check: INDVL central directory re-read (20 members, 1,106 MB uncompressed, 179 MB compressed) and the manifest fetched; the firm feeds are also served per firm by sec-iapd-adviser-api, and individuals who are dual registrants also appear in finra-brokercheck (blocked, so no token double count at present); unique_fraction left at 0.74.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an address SEC can reach you at; it is sent only to sec.gov hosts in the User-Agent, as SEC fair-access policy asks.",
+      "Run ./ofd test sec-iapd-compilation-feeds. Expect three sample files in .samples/sec-iapd-compilation-feeds/ with 50 records each."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "IAPD Compilation Reports page",
+      "url": "https://adviserinfo.sec.gov/compilationReports",
+      "license": "US government",
+      "used": "yes",
+      "notes": "File names and manifest URL read from the page's own JavaScript bundle."
+    },
+    {
+      "name": "SEC IA XML Schema (repXmlSchema)",
+      "url": "https://reports.adviserinfo.sec.gov/reports/CompilationReports/",
+      "license": "US government",
+      "used": "consulted",
+      "notes": "Published schema for the feeds."
+    },
+    {
+      "name": "GitHub search: adviserinfo / IAPD",
+      "url": "https://github.com/search?q=adviserinfo.sec.gov+compilation",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Several one-off parsers; nothing maintained worth adapting."
+    }
+  ],
+  "prior_art_searched": "adviserinfo.sec.gov JS bundle, GitHub",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit = records kept per feed (first ~6 MB cut from the head of each remote file on a record boundary; xml.zip via Range, gz via a range prefix). Full run reads the manifest and downloads the three current files whole. They are re-issued daily under a dated name, so schedule it daily if history is wanted. The 20 zip members each hold a slice of individuals. Verified end to end."
+  },
+  "edges": [
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "individual CRD",
+      "note": "BrokerCheck is the FINRA-side record for the same CRD numbers (blocked)"
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "firm CRD / SEC number",
+      "note": "Part 1A bulk CSV of the same advisers; this feed adds the individuals and state advisers"
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "complements",
+      "via": "individual CRD / firm CRD",
+      "note": "Per-adviser JSON detail on the same IAPD database"
+    },
+    {
+      "to": "sec-form-adv-brochures",
+      "type": "joins_on",
+      "via": "firm CRD",
+      "note": "Part 2A brochures of the adviser firms"
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "joins_on",
+      "via": "CRD of sales-compensation recipients",
+      "note": "Brokers named in Form D offerings"
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "complements",
+      "via": "person name",
+      "note": "Executives who are also registered individuals (name match)"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "individual name / CRD",
+      "note": "Enforcement actions against registered individuals"
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "reports_on",
+      "via": "individual CRD",
+      "note": "FINRA actions against the same individuals"
+    },
+    {
+      "to": "tx-tdi-insurance-licensees",
+      "type": "complements",
+      "via": "person name",
+      "note": "Advisers dual-licensed as insurance agents"
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form ADV Part 2B brochure supplements (adviser representatives' bios)",
+      "url": "https://adviserinfo.sec.gov/",
+      "why": "Per-representative education and discipline narrative; PDFs fetched per CRD."
+    },
+    {
+      "name": "SEC FOIA Form ADV filings and historic compilation reports",
+      "url": "https://www.sec.gov/foia/docs/invafoia.htm",
+      "why": "Older monthly extracts of adviser registrations (pre-2012) for history."
+    },
+    {
+      "name": "FINRA BrokerCheck data via licensed FINRA Developer API",
+      "url": "https://developer.finra.org/",
+      "why": "Licensed route for the broker side (blocked in the free tier)."
+    }
+  ]
+}

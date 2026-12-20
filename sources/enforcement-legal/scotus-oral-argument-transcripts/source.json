@@ -1,0 +1,169 @@
+{
+  "id": "scotus-oral-argument-transcripts",
+  "name": "US Supreme Court oral-argument transcripts 1968-present (official PDFs), business, tax, securities and bankruptcy share",
+  "vertical": "enforcement-legal",
+  "publisher": "Supreme Court of the United States (Office of the Reporter / Library)",
+  "jurisdiction": "US",
+  "homepage": "https://www.supremecourt.gov/oral_arguments/argument_transcript.aspx",
+  "description": "One record is the official verbatim transcript of one argued case: the justices' questions and counsel's answers, about an hour of speech each. Covers every argument from October Term 1968 to date (about 6,100 transcripts); pre-2000 transcripts are library scans with an OCR layer. The financial share is the securities, bankruptcy, tax, ERISA, antitrust, banking, insurance, regulatory and commercial-contract cases, where the live questioning shows how the Court reads financial statutes.",
+  "data_types": [
+    "text",
+    "court-hearing-transcripts"
+  ],
+  "formats": [
+    "pdf",
+    "text"
+  ],
+  "identifiers": [
+    "docket number",
+    "case name",
+    "argument date"
+  ],
+  "update_frequency": "Same day for each argument week (Oct-Apr)",
+  "coverage": {
+    "start": "1968",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "robots.txt for supremecourt.gov sets Crawl-delay: 1 (and disallows /images/, /rss/, /cdn/, plus two named scrapers discobot, SOTScraper); fetcher paces about 1 s per request.",
+    "endpoints": [
+      "https://www.supremecourt.gov/oral_arguments/argument_transcript/{year}",
+      "https://www.supremecourt.gov/oral_arguments/archived_transcripts/{year}",
+      "https://www.supremecourt.gov/pdfs/transcripts/{year}/{docket}_{date}.pdf",
+      "https://www.supremecourt.gov/oral_arguments/argument_transcripts/{year}/{docket}_{hash}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Static yearly index pages (about 116 requests) plus one PDF per case (about 6,100 requests at the 1 s crawl-delay, roughly 2 hours of requests, 0.5 to 10 MB each, 15 GB for the scans). Text comes from PDF parsing (pdftotext binary); pre-2000 scans carry a noisy OCR layer. Level 3 because of PDF extraction and thousands of per-document requests; the finance filter is applied afterwards by case name."
+  },
+  "license": {
+    "name": "Court-published transcripts (no licence statement); US federal court record, reporter-company formatting",
+    "url": "https://www.supremecourt.gov/oral_arguments/availabilityoforalargumenttranscripts.aspx",
+    "redistribution": "unknown",
+    "notes": "The Court's availability page says transcripts are made available free to the public on its website; it states no licence or reuse terms. Transcripts are prepared by contracted reporting firms (Alderson, Heritage Reporting Corporation); the page does not say who holds any copyright in the reporters' work product, so redistribution is unconfirmed. Spoken words of argument are a public record. Check with the Court's Public Information Office before republishing."
+  },
+  "size": {
+    "records_estimate": 6082,
+    "bytes_estimate": 380000000,
+    "tokens_estimate": 10000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Real count: 6,082 transcript PDFs listed on the yearly index pages 1968-2025 (index.jsonl). Measured on 12 transcripts spread over 1968-2017 (./ofd test, line numbers stripped): mean 11,000 words = about 14.3k tokens at 1.3 tokens/word; whole archive 6,082 x 14.3k = 87M tokens. Financial share 12 percent: a case-name screen (Corp, Co., Bank, Insurance, Securities, Internal Revenue, Trust, Tax, Revenue, Power etc.) matches about 14 percent of titles, minus false positives; a looser screen matches 30 percent, so the share is a guess between 10 and 20 percent. 87M x 12 percent = 10M. Low confidence: title screen, not content classification.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "walkerdb/supreme_court_transcripts",
+      "url": "https://github.com/walkerdb/supreme_court_transcripts",
+      "license": "MIT (repo); transcripts are Oyez data",
+      "used": "consulted",
+      "notes": "Scrapes Oyez into per-case JSON of speaker turns; this fetcher uses the Court's own PDFs, which need no JSON API and are official."
+    },
+    {
+      "name": "Oyez API (api.oyez.org/cases, case_media/oral_argument_audio)",
+      "url": "https://api.oyez.org/cases/2019/18-280",
+      "license": "Oyez terms not stated on the API; data from National Archives and Court",
+      "used": "consulted",
+      "notes": "Verified live: returns speaker-labelled, time-aligned transcript turns and mp3/ogg audio links from 1955. Not used because licence for bulk reuse is unstated and the Court's PDFs cover 1968+ openly."
+    },
+    {
+      "name": "ConvoKit Supreme Court corpus (Cornell)",
+      "url": "https://convokit.cornell.edu/documentation/supreme.html",
+      "license": "Cornell ConvoKit terms (research)",
+      "used": "consulted",
+      "notes": "Derived from Oyez transcripts 1955-2019 (Danescu-Niculescu-Mizil et al. 2012, Echoes of Power); shows the research route."
+    }
+  ],
+  "prior_art_searched": "GitHub (supreme court oral argument transcripts scrapers), Oyez API, ConvoKit, supremecourt.gov availability page.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = number of transcripts, picked evenly over 1968-present (sample 30, 50 s, 3.9 MB of text). Full run: 58 index pages, then about 6,100 PDFs (0.5-10 MB each, about 15 GB transferred) and text extraction; resumable (txt files that exist are skipped). Needs pdftotext (poppler) on the PATH; without it the PDFs are kept for later extraction."
+  },
+  "edges": [
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "via": "docket number",
+      "note": "Argument transcripts for the cases whose opinions are in the court-opinion corpus."
+    },
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "docket number, case name",
+      "note": "CourtListener holds the written opinions and briefs for the same Supreme Court cases."
+    },
+    {
+      "to": "courtlistener-oral-argument-audio",
+      "type": "complements",
+      "via": "court, docket number",
+      "note": "Same genre (appellate oral argument) in the lower federal courts."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "reports_on",
+      "via": "case name",
+      "note": "Securities cases argued at the Court are often SEC enforcement or private securities actions."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "joins_on",
+      "via": "docket number",
+      "note": "FJC IDB covers the lower-court dockets that reach the Court."
+    },
+    {
+      "to": "congressional-hearings",
+      "type": "complements",
+      "via": "statute",
+      "note": "Hearing testimony and Court argument discuss the same financial statutes (Dodd-Frank, ERISA, Bankruptcy Code)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Oyez API speaker-labelled transcripts and audio (1955-present)",
+      "url": "https://api.oyez.org/cases?per_page=100",
+      "why": "Adds 1955-1967 and speaker turns, plus 5,000+ hours of audio; licence for bulk reuse unconfirmed, ask before scraping."
+    },
+    {
+      "name": "High Court of Australia hearing transcripts (AustLII HCATrans, hcourt.gov.au)",
+      "url": "http://www.austlii.edu.au/au/other/HCATrans/",
+      "why": "Official verbatim hearing transcripts as text; AustLII sits behind Cloudflare and refused automated requests in testing."
+    },
+    {
+      "name": "US Courts of Appeals oral-argument audio on the circuits' own sites (ca1-ca11, dc, fed)",
+      "url": "https://www.courtlistener.com/audio/",
+      "why": "Largest legal speech archive; see courtlistener-oral-argument-audio."
+    },
+    {
+      "name": "UK Supreme Court hearing video and transcripts on request",
+      "url": "https://www.supremecourt.uk/watch/",
+      "why": "Video only; no open transcripts."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Official transcript PDFs are converted to text with pdftotext and filtered to business, tax, securities and bankruptcy cases by case name.",
+    "inputs": [
+      "Yearly index HTML pages (1968-present)",
+      "One official transcript PDF per argued case"
+    ],
+    "steps": [
+      "./ofd fetch scotus-oral-argument-transcripts (builds index.jsonl and txt/<year>/<docket>.pdf.txt with pdftotext -layout; deletes the PDF after extraction)",
+      "Drop line-number-only tokens: re.sub(r'(?m)^\\s*\\d{1,2}\\s{2,}', '', text)",
+      "Keep rows whose case name matches the finance regex or whose text contains 10 or more hits per 10,000 words of securities, bankruptcy, tax, ERISA, antitrust, bank, insurance terms"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL-2, run as an external binary, not linked)"
+    ],
+    "compute": "About 6,100 PDF downloads (15 GB) and 20 CPU minutes of pdftotext; no GPU. Scanned pre-2000 PDFs already carry an OCR layer, so no OCR run is needed."
+  }
+}

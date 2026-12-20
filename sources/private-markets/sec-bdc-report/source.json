@@ -1,0 +1,143 @@
+{
+  "id": "sec-bdc-report",
+  "name": "SEC Business Development Company Report (active BDC registrants)",
+  "vertical": "private-markets",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/about/opendatasetsshtmlbdc",
+  "description": "Annual lists of Business Development Companies registered with the SEC (the Form N-54A / 814- file number registrants): reporting file number, CIK, registrant name, address, date and type of last filing, 2012 to 2026, in CSV and XML. BDCs are the listed and non-traded vehicles through which retail and institutional investors access private credit and private equity, so this list gives the CIKs to pull their 10-K, 10-Q, N-2 and 8-K filings and their schedules of investments.",
+  "data_types": [
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "xml"
+  ],
+  "identifiers": [
+    "CIK",
+    "SEC file number (814-)",
+    "registrant name",
+    "state"
+  ],
+  "update_frequency": "annual (refreshed each June)",
+  "coverage": {
+    "start": "2012",
+    "end": "2026"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second max; fetcher is slower",
+    "endpoints": [
+      "https://www.sec.gov/about/opendatasetsshtmlbdc",
+      "https://www.sec.gov/files/investment/data/other/business-development-company-report/business-development-company-2026.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "15 small CSV/XML pairs linked on one page. Needs OFD_CONTACT for SEC's User-Agent rule. File names change between years (underscores vs hyphens), so the fetcher harvests links from the page rather than building names. Verified via a separate fetch of the SEC page that the page lists 30 files (15 yearly CSV/XML pairs, 2012-2026) and that the fetcher regex matches all 30 hrefs."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#intellectualproperty",
+    "redistribution": "yes",
+    "notes": "SEC.gov content is public domain unless marked; SEC fair-access policy (10 requests/second, declared User-Agent) applies."
+  },
+  "size": {
+    "records_estimate": 2500,
+    "bytes_estimate": 400000,
+    "tokens_estimate": 130000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED: 15 yearly files x CSV+XML, each file about 100-250 registrants of about 150 bytes per row; XML doubles bytes. About 0.4 MB total at about 3 bytes/token = 130k tokens. Not measured because the host rejects requests without a contact address.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test <this source id>. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub search 'SEC business development company report csv' found no maintained loader; SEC links are static files so the page harvest is enough.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "About 30 small files, seconds. Re-run each June.",
+    "sample_limit_meaning": "N = files downloaded in page order (newest year first, csv and xml interleaved)."
+  },
+  "edges": [
+    {
+      "to": "sec-bdc-data-sets",
+      "type": "complements",
+      "via": "CIK",
+      "note": "The BDC data sets give the holdings and financial data; this report is the registrant roster."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Pull each BDC's filing history."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "BDC 10-Ks contain schedules of investments in private companies."
+    },
+    {
+      "to": "sec-financial-statement-data-sets",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "BDC XBRL financials."
+    },
+    {
+      "to": "sec-investment-company-act-applications",
+      "type": "joins_on",
+      "via": "CIK / file number",
+      "note": "Co-investment exemptive orders granted to BDCs."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "adviser name",
+      "note": "BDCs are externally managed by registered advisers."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Registrant CIKs unlock each BDC's 10-K, 10-Q, N-2 and 8-K filings."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Ticker mapping for listed BDCs."
+    },
+    {
+      "to": "sec-private-fund-statistics",
+      "type": "complements",
+      "note": "BDCs are the registered-vehicle side of private credit next to Form PF private fund aggregates."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Form N-54A / N-6F BDC election notices",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Date each company elected BDC status."
+    },
+    {
+      "name": "BDC Reporting / 10-K of non-traded BDCs",
+      "url": "https://www.sec.gov/edgar/search/",
+      "why": "Largest private credit vehicles; filing text covered by 10-K node."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "esma-prospectus-register-documents",
+  "name": "ESMA Prospectus III register: approved prospectuses and prospectus documents (base, standalone, registration, URD, securities notes, supplements, summaries)",
+  "vertical": "company-filings",
+  "publisher": "ESMA (European Securities and Markets Authority)",
+  "jurisdiction": "EU",
+  "homepage": "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_priii_documents",
+  "description": "Every prospectus-type document that EU/EEA national authorities have notified to ESMA's central prospectus register: base prospectuses (EMTN, warrant and certificate programmes), standalone equity and bond prospectuses, registration documents, universal registration documents, securities notes, supplements, and summaries with their translations. One record is one document with its issuer LEI, ISIN list, approving state and approval date, and ESMA serves the PDF itself. It is the largest keyless body of full-length European offering documents (100 to 1,000 pages each) and the only EU-wide one.",
+  "data_types": [
+    "prospectuses",
+    "base prospectuses",
+    "supplements",
+    "registration documents",
+    "securities notes",
+    "prospectus summaries (translations)",
+    "document metadata"
+  ],
+  "formats": [
+    "pdf",
+    "jsonl (metadata)"
+  ],
+  "identifiers": [
+    "ISIN",
+    "LEI",
+    "national document id",
+    "ESMA document file id",
+    "prospectus id",
+    "home member state"
+  ],
+  "update_frequency": "continuous (national authorities upload daily)",
+  "coverage": {
+    "start": "2012 (mass of records from 2013; a handful from 2005)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No published limit. The Solr gateway times out (HTTP 504) on facet or count queries over the whole core, so the fetcher uses cursorMark paging inside narrow date windows; PDF downloads are plain static-style GETs.",
+    "endpoints": [
+      "https://registers.esma.europa.eu/solr/esma_registers_priii_documents/select?q=type_s:parent&fq=...&sort=approval_filing_date desc,id asc&cursorMark=*",
+      "https://registers.esma.europa.eu/publication/downloadFile?fileId={fileId}&checksum={checksum}  (fileId,checksum = document_rfss_id)",
+      "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_priii_documents"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Solr API plus plain PDF downloads, about 106,000 documents (about 100,000 requests, 150 GB), no per-document limits found. The gateway 504s on whole-core counts, so the fetcher walks yearly windows with cursorMark. Not d1 because of the volume and the PDF text step."
+  },
+  "license": {
+    "name": "ESMA legal notice (reuse with acknowledgement of source); documents remain the issuers' publications",
+    "url": "https://www.esma.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "Prospectuses are public by law (Regulation (EU) 2017/1129 art. 21) and ESMA publishes them for free download. ESMA permits reuse of its content with attribution; copyright in each prospectus stays with the issuer, so check before redistributing the PDFs themselves."
+  },
+  "size": {
+    "records_estimate": 106306,
+    "bytes_estimate": 150000000000,
+    "tokens_estimate": 5900000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.45,
+    "overlaps_with": [
+      "france-amf-bdif-regulated-information",
+      "esef-filings-xbrl-org",
+      "pleias-amf-text"
+    ],
+    "method": "Count: Solr numFound for type_s:parent AND -document_type:ftws = 106,306 (bpwo 16,585; stda 17,600; supp 37,567; sumt 22,726; secn 4,639; regn 3,441; smry 2,027; appt 1,427; others small). Mean: 42 random documents downloaded (random day and random record within it, 2018-2026) plus 21 extra supp/sumt/stda, 63 in all, run through pdftotext and whitespace-normalised: mean characters per document by type bpwo 669k, stda 345k, regn 375k, secn 182k, sumt 185k, supp 49k, smry 24k (all weighted by the type counts = 25.5G characters); tokens at 3.87 characters per token (repo estimator on the measured text) = 6.6B. Unique fraction: successive annual base prospectuses of the same programme measured by 8-word shingle novelty were only 10-30% new after the first version (Allianz Finance II, Infineon, Deutsche Bank), supplements and standalone prospectuses are almost wholly new, summaries are translations; blended at 0.45. Overlap with BDIF/ESEF is minimal (French URDs and annual reports of a few issuers). Pre-2013 records and scanned PDFs (count as zero text) are in the mean only as sampled. Later re-sample: 18 more random 2022 documents (5 bpwo, 3 supp, 5 sumt, 5 stda) gave mean characters bpwo 486k, stda 493k, supp 13k, sumt 51k, i.e. about 21G characters when weighted by the type counts (5.4B tokens), 20% below the first sample; tokens_estimate lowered to 5.9B (pooled, heavy-tailed, low confidence). Overlap with pleias-amf-text (AMF text, includes French URDs) is small but named.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ESMA Registers Application-to-Application help file (Solr API)",
+      "url": "https://registers.esma.europa.eu/publication/helpApp",
+      "license": "ESMA legal notice",
+      "used": "yes",
+      "notes": "Documents the select?q=... Solr access pattern; the document_rfss_id field and the downloadFile URL were found by inspecting the register's search page and verified live."
+    },
+    {
+      "name": "esma-registers (this repo)",
+      "url": "https://registers.esma.europa.eu/publication/helpApp",
+      "license": "n/a",
+      "used": "consulted",
+      "notes": "Same Solr gateway, different cores (funds and managers)."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for ESMA prospectus register scrapers or bulk exports (none found; ESMA publishes no bulk dump of the PDFs), the ESMA A2A help file, and the register UI network calls.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = number of newest records (and their PDFs). Full run pages every record in yearly approval-date windows (2025 back to 2005, cursorMark, 200 per page), appends metadata to records.jsonl and downloads each PDF to pdfs/<id>_<type>.pdf (80 MB cap, resumable: existing PDFs skipped, per-window cursor in state.json). About 106k PDFs, roughly 150 GB, mean 1.4 MB; a few registration documents reach 26 MB. Text needs pdftotext afterwards; a minority are scans. The same records also carry ISIN lists, useful for joining to FIRDS."
+  },
+  "edges": [
+    {
+      "to": "esma-prospectus-register-final-terms",
+      "type": "complements",
+      "via": "prospectus id (prospetus_id_fk)",
+      "note": "Final terms of the base prospectuses held here; same register, document_type FTWS."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "LEI",
+      "note": "ESMA fund and manager registers on the same Solr gateway; same issuer LEIs."
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "Instrument_isins on each record join to FIRDS reference data."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI",
+      "note": "party_name carries the issuer LEI."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN to issuer LEI."
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "via": "LEI",
+      "note": "Annual reports of the same issuers; the prospectus incorporates them by reference."
+    },
+    {
+      "to": "france-amf-bdif-regulated-information",
+      "type": "complements",
+      "via": "LEI / ISIN",
+      "note": "AMF-approved prospectuses and URDs also appear as regulated information."
+    },
+    {
+      "to": "sec-prospectuses-registration-statements",
+      "type": "complements",
+      "via": "issuer name / LEI",
+      "note": "US counterpart: S-1, F-1, 424B prospectuses."
+    },
+    {
+      "to": "sec-424b-debt-prospectuses",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "US debt prospectus supplements; EMTN programmes are the EU counterpart."
+    },
+    {
+      "to": "uk-fca-national-storage-mechanism",
+      "type": "complements",
+      "via": "issuer",
+      "note": "UK-approved prospectuses (outside this register) sit in the NSM."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Prospectus Regulation (EU) 2017/1129 and Delegated Regulations 2019/979 and 2019/980 mandate these documents and the register."
+    },
+    {
+      "to": "esma-sanctions-register",
+      "type": "complements",
+      "via": "national authority",
+      "note": "Sanctions imposed by the same national competent authorities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ESMA Prospectus III securities core (esma_registers_priii_securities)",
+      "url": "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_priii_securities",
+      "why": "Per-ISIN security records (issue size, currency, maturity) linked to each document; tabular."
+    },
+    {
+      "name": "Luxembourg Stock Exchange (LuxSE) prospectus and document archive",
+      "url": "https://www.luxse.com/regulation/prospectus-regime",
+      "why": "Most LU base prospectuses before ESMA's register; bulk documents sit behind a paid Documents Licence."
+    },
+    {
+      "name": "Euronext Dublin debt listing documents",
+      "url": "https://live.euronext.com/en/markets/dublin/bonds/list",
+      "why": "Irish-listed bond programmes and pricing supplements, partly outside the ESMA register."
+    },
+    {
+      "name": "Swiss prospectus list (SIX Exchange Regulation Prospectus Office)",
+      "url": "https://www.ser-ag.com/en/resources/tools.html",
+      "why": "Swiss and recognised foreign prospectuses (not in the EU register); format not verified."
+    },
+    {
+      "name": "ESAP European Single Access Point",
+      "url": "https://www.esma.europa.eu/esmas-activities/data/european-single-access-point-esap",
+      "why": "EU-wide public access to regulated information, collection started 10 July 2026, public by July 2027; recheck when live."
+    }
+  ]
+}

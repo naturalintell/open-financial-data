@@ -1,0 +1,199 @@
+{
+  "id": "esma-firds-fitrs",
+  "name": "ESMA FIRDS instrument reference data and FITRS MiFID II transparency data",
+  "vertical": "derivatives-commodities",
+  "publisher": "European Securities and Markets Authority",
+  "jurisdiction": "EU",
+  "homepage": "https://registers.esma.europa.eu/publication/",
+  "description": "FIRDS: reference data for every financial instrument (equities, bonds, funds, listed and OTC derivatives, structured products, emission allowances) admitted to trading or traded on EU/EEA venues, with ISIN, CFI, issuer LEI, venue MIC, currency, terms and for derivatives the underlying, expiry and strike; published as weekly full snapshots and daily deltas. FITRS: the MiFID II/MiFIR transparency calculations per instrument (liquidity assessments, pre/post-trade size thresholds, volumes and trade counts) for equity and non-equity instruments including commodity and OTC derivatives.",
+  "data_types": [
+    "instrument reference data",
+    "transparency calculations",
+    "derivatives"
+  ],
+  "formats": [
+    "xml",
+    "zip"
+  ],
+  "identifiers": [
+    "ISIN",
+    "CFI code",
+    "LEI (issuer)",
+    "MIC (trading venue)",
+    "underlying ISIN/index",
+    "FIGI (via mapping)"
+  ],
+  "update_frequency": "daily (deltas), weekly (full snapshots); FITRS daily/quarterly",
+  "coverage": {
+    "start": "2017-11",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to 5 requests/s per host",
+    "endpoints": [
+      "https://registers.esma.europa.eu/solr/esma_registers_firds_files/select?q=*:*&wt=json&rows=5000",
+      "https://registers.esma.europa.eu/solr/esma_registers_fitrs_files/select?q=*:*&wt=json&rows=5000",
+      "https://firds.esma.europa.eu/firds/{DLTINS|FULINS_{C,D,E,F,H,I,J,O,R,S}|FULCAN}_YYYYMMDD_NofM.zip",
+      "https://fitrs.esma.europa.eu/fitrs/{DLTNCR|DLTECR|FULNCR|FULECR}_YYYYMMDD[_X]_NofM.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Solr file indexes and static zips, easy per file, but the volume is very large: about 20,000 FIRDS and 33,000 FITRS zips, a 7 TB (0.17 TB zipped) non-redundant set. Rated 2 for request count and size, not technique."
+  },
+  "license": {
+    "name": "ESMA legal notice (reuse with attribution)",
+    "url": "https://www.esma.europa.eu/legal-notice",
+    "redistribution": "conditional",
+    "notes": "ESMA permits reuse of its content provided the source is acknowledged and the content is not altered or misrepresented (legal notice); the FIRDS/FITRS files carry no separate licence."
+  },
+  "size": {
+    "records_estimate": 3100000000,
+    "bytes_estimate": 6450000000000,
+    "tokens_estimate": 400000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Non-redundant set only (all deltas plus newest full snapshot). File counts from the Solr index: DLTINS 5,922, DLTNCR 8,282, DLTECR 2,116, FULCAN 486. Two independent samples of zip directories gave different means: the first (45 zips/group) DLTINS 338 MB and DLTNCR 641 MB, later re-sample (12 zips/group) 274 MB and 476 MB; averaged: DLTINS 1.8 TB, DLTNCR 4.6 TB, FULCAN 0.03 TB, DLTECR 0.001 TB, newest snapshots about 0.02 TB = 6.45 TB XML (about 0.17 TB zipped, roughly 25-35x). Divided by 4.49 bytes/token measured by ./ofd test on XML heads = 1.44 trillion tokens. Low confidence: file sizes grew over time and are heavy-tailed (plus or minus 25%), XML tag overhead inflates tokens versus content, and delta files may re-publish unchanged records. The 13,103 FULINS and 21,253 FULNCR snapshots (about 15 TB more) are excluded as repeats. Audit 2026-12-11: raw XML tokens (1.44T) counted tag names, namespaces and pretty-print whitespace, which are wrapper rather than content. Stripping the tags from the 2 MB samples (FIRDS DLTINS and FULINS heads, FITRS FULECR head) leaves about 0.26, 0.24 and 0.08 of the bytes as values and 0.36, 0.28 and 0.25 of the estimated tokens. Applied by group: DLTINS 1.8 TB / 4.49 x 0.36 = 0.14T, DLTNCR 4.6 TB / 4.49 x 0.25 = 0.26T, rest about 0.003T = about 0.40T tokens of values. Kind changed from mixed to tabular: every record is an instrument reference row or a transparency calculation row, no prose. FITRS ratio rests on one head sample, so low confidence.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ESMA Registers publication portal (FIRDS/FITRS files, Solr file index)",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "license": "ESMA legal notice",
+      "used": "yes",
+      "notes": "The Solr select endpoints behind registers.esma.europa.eu and the file name conventions are used directly."
+    },
+    {
+      "name": "esma-firds / firds-parser style projects on GitHub",
+      "url": "https://github.com/search?q=esma+firds+download&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several small downloaders use the same Solr query (fq=file_type:FULINS) - confirmed the endpoint and parameters; none maintained enough to reuse."
+    },
+    {
+      "name": "OpenFIGI / GLEIF ISIN-LEI mapping",
+      "url": "https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Complementary identifier maps for FIRDS ISINs."
+    }
+  ],
+  "prior_art_searched": "GitHub (firds, esma register downloaders), PyPI, ESMA reporting instructions and the register portal's own network calls.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit=N means: for each of four groups (FIRDS daily delta, FIRDS full snapshot, FITRS non-equity delta, FITRS equity full) the N newest files, first 2 MB of XML read via Range from the remote zip. Full run (limit=None): all DLTINS, DLTNCR, DLTECR and FULCAN zips plus the newest publication date of each FULINS/FULNCR/FULECR family, about 0.17 TB zipped and 7.4 TB as XML; resumable; plan for days at 25 MB/s. Set ESMA_ALL_SNAPSHOTS=1 in .env to add every older full snapshot (about 15 TB more, mostly repeats). Each zip contains one XML; XML schema docs are on the ESMA site."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI (issuer)",
+      "note": "FIRDS issuer LEI resolves to the legal entity record."
+    },
+    {
+      "to": "gleif-isin-lei-mapping",
+      "type": "joins_on",
+      "via": "ISIN, LEI",
+      "note": "ISIN-to-LEI relationship files cross-check FIRDS issuer data."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "ISIN",
+      "note": "ISIN maps to FIGI for cross-venue identification."
+    },
+    {
+      "to": "esma-registers",
+      "type": "part_of",
+      "note": "Part of ESMA's interactive registers portal (funds, CRAs, prospectuses, sanctions)."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "MiFIR Reg 600/2014 Art 22, 27; MiFID II 2014/65/EU",
+      "note": "The legal text that mandates instrument reference data and transparency calculations (eur-lex governs this dataset)."
+    },
+    {
+      "to": "dtcc-sdr-public-dissemination",
+      "type": "complements",
+      "via": "ISIN / underlier",
+      "note": "US swap trade prices versus EU instrument and transparency data for OTC derivatives."
+    },
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "US weekly swaps market statistics, analogue of FITRS non-equity transparency."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "note": "US OTC equity transparency analogue."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "complements",
+      "via": "ISIN/ticker",
+      "note": "US listings versus EU instrument reference data."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "via": "ISIN / MIC XCME",
+      "note": "CME futures with EU venue listings."
+    },
+    {
+      "to": "ice-futures-europe-cot",
+      "type": "complements",
+      "via": "ISIN / MIC IFEU",
+      "note": "EU reference data for ICE Europe contracts."
+    },
+    {
+      "to": "bis-otc-derivatives-statistics",
+      "type": "complements",
+      "via": "instrument class",
+      "note": "Global derivatives totals next to EU instrument reference data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ESMA MiFID II commodity derivatives position reports and weekly position limits data",
+      "url": "https://www.esma.europa.eu/data-reporting",
+      "why": "EU analogue of COT: positions by trader category on EU commodity venues."
+    },
+    {
+      "name": "ESMA Double Volume Cap and Systematic Internaliser data (DVCAP, SI calculations)",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "why": "Further MiFIR transparency datasets on the same register platform (xml/csv)."
+    },
+    {
+      "name": "ESMA Short selling and EMIR trade repository registers",
+      "url": "https://registers.esma.europa.eu/publication/",
+      "why": "EMIR registered TRs and CCPs; short-selling positions; same Solr API."
+    },
+    {
+      "name": "ACER REMIT Information System public data",
+      "url": "https://www.acer-remit.eu/portal/public-data",
+      "why": "EU wholesale energy market transactions and inside-information notices (registration and file limits)."
+    },
+    {
+      "name": "EEX Transparency Platform (power, gas, coal, emissions)",
+      "url": "https://www.eex-transparency.com/",
+      "why": "Fundamental data for European energy markets (registration for API)."
+    },
+    {
+      "name": "ECB/ESMA ISIN-level securities statistics (CSDB, SHS)",
+      "url": "https://data.ecb.europa.eu/",
+      "why": "Securities-level reference data from the ECB, overlaps FIRDS."
+    }
+  ]
+}

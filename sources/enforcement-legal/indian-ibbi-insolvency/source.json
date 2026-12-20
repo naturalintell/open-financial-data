@@ -1,0 +1,142 @@
+{
+  "id": "indian-ibbi-insolvency",
+  "name": "India IBBI: corporate insolvency public announcements and NCLT/NCLAT/Supreme Court orders",
+  "vertical": "enforcement-legal",
+  "publisher": "Insolvency and Bankruptcy Board of India",
+  "jurisdiction": "IN",
+  "homepage": "https://ibbi.gov.in/public-announcement",
+  "description": "Case-level insolvency records under the Insolvency and Bankruptcy Code 2016: about 15,000 public announcements (corporate debtor, applicant, insolvency professional, dates, announcement PDF) and listings of tens of thousands of NCLT, NCLAT, High Court and Supreme Court orders naming each corporate debtor and case number (admission, liquidation, approved resolution plans). The corporate lifecycle exit for India, joinable to listed companies by name and CIN.",
+  "data_types": [
+    "insolvency announcements",
+    "court orders",
+    "case metadata"
+  ],
+  "formats": [
+    "html",
+    "pdf (linked)"
+  ],
+  "identifiers": [
+    "corporate debtor name",
+    "CP (IB) case number",
+    "insolvency professional",
+    "CIN (in PDFs)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2016",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "Server is slow (about 5 s per page); keep to the shared throttle",
+    "endpoints": [
+      "https://ibbi.gov.in/public-announcement?page={n}",
+      "https://ibbi.gov.in/orders/nclt?page={n}",
+      "https://ibbi.gov.in/orders/nclat?page={n}",
+      "https://ibbi.gov.in/orders/ibbi?page={n}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain paginated HTML tables, no auth. About 2,800 list pages at roughly 5 s each is 4 hours; order and announcement PDFs (about 50,000) are a second, heavier stage."
+  },
+  "license": {
+    "name": "IBBI website Copyright Policy (free reproduction with attribution)",
+    "url": "https://ibbi.gov.in/home/website-policy",
+    "redistribution": "conditional",
+    "notes": "Website policy: material may be reproduced free of charge in any format provided it is reproduced accurately, not used in a derogatory or misleading way, and the source is acknowledged; excludes material that is third-party copyright. Orders are public court records."
+  },
+  "size": {
+    "records_estimate": 57000,
+    "bytes_estimate": 18306447,
+    "tokens_estimate": 6269331,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Listing pages only: 757 announcement + 1,624 NCLT + 291 NCLAT + about 130 other pages x 20 rows = about 57,000 rows (page counts read from the live site). Sample of 1 page per listing: 181 rows in 58131 bytes (321 bytes per row) x 57,000 = 18.3 MB; / 2.92 bytes per token measured by ./ofd test. The linked order and announcement PDFs (about 50,000, not counted) would add far more text.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IBBI website (official)",
+      "url": "https://ibbi.gov.in/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "HTML table layout parsed directly."
+    }
+  ],
+  "prior_art_searched": "ibbi.gov.in; GitHub search for ibbi scrapers (several one-off scripts, none maintained or licence-clean)",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "About 2,850 pages across 10 listings (757 announcements, 1,624 NCLT, 291 NCLAT, 45 IBBI, 44 SC, 32 HC, rest small), about 4 hours at the server's pace. Listings finished are marked .done and skipped on resume; page counts change daily. PDFs are linked in pdf_links; not downloaded here. Re-check: fetcher now resumes mid-listing at the last written page (the NCLT listing alone is 1,624 pages, about 2.3 h).",
+    "sample_limit_meaning": "N = pages fetched per listing (20 rows each); 10 listings"
+  },
+  "edges": [
+    {
+      "to": "india-mca-company-master",
+      "type": "joins_on",
+      "via": "corporate debtor name, CIN",
+      "note": "Registered-company master data; CIN appears in announcement PDFs."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "complements",
+      "via": "company name",
+      "note": "Listed companies disclose CIRP initiation and resolution under SEBI LODR."
+    },
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "case number",
+      "note": "High Court insolvency-related judgments."
+    },
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "case number",
+      "note": "Supreme Court IBC judgments."
+    },
+    {
+      "to": "sebi-orders",
+      "type": "complements",
+      "via": "company name",
+      "note": "Securities regulator action on the same debtors."
+    },
+    {
+      "to": "us-bankruptcy-claims-registers",
+      "type": "complements",
+      "via": "corporate debtor",
+      "note": "US analogue: claims and dockets."
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "via": "corporate debtor",
+      "note": "UK analogue: insolvency notices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IBBI quarterly newsletter and CIRP statistics (PDF)",
+      "url": "https://ibbi.gov.in/publication/newsletter",
+      "why": "Aggregate resolution outcomes and recovery rates."
+    },
+    {
+      "name": "NCLT cause lists and orders (nclt.gov.in)",
+      "url": "https://nclt.gov.in/",
+      "why": "Primary court site; per-bench search."
+    },
+    {
+      "name": "IBBI liquidation and voluntary liquidation lists",
+      "url": "https://ibbi.gov.in/liquidation-process",
+      "why": "Liquidator appointments and claims windows."
+    }
+  ]
+}

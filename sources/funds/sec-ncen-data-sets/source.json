@@ -1,0 +1,152 @@
+{
+  "id": "sec-ncen-data-sets",
+  "name": "SEC Form N-CEN Data Sets",
+  "vertical": "funds",
+  "publisher": "US Securities and Exchange Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/data-research/sec-markets-data/form-n-cen-data-sets",
+  "description": "Structured extracts of Form N-CEN, the annual census report of every registered investment company: fund family, series, service providers (adviser, subadviser, custodian, transfer agent, administrator, auditor, pricing services), securities lending, ETF authorized participants and creation-unit details, fees, lines of credit and affiliated transactions. 2018 Q3 onward.",
+  "data_types": [
+    "fund census",
+    "service providers",
+    "ETF details",
+    "structured"
+  ],
+  "formats": [
+    "zip",
+    "tsv"
+  ],
+  "identifiers": [
+    "CIK",
+    "series ID",
+    "LEI",
+    "accession number"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2018-09",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email",
+    "endpoints": [
+      "https://www.sec.gov/files/dera/data/form-n-cen-data-sets/{yyyy}q{q}_ncen.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "About 33 small static zips; the only requirement is a contact email in the User-Agent."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public filings data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 25000000,
+    "bytes_estimate": 2399200000,
+    "tokens_estimate": 799733333,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Zip sizes read from the SEC download page: 300 MB compressed in total. Page-listed sizes sum to about 300 MB across 33 quarterly zips (note some 2024Q1-2025Q2 files carry a _0 suffix). Assumed 8x expansion (unmeasured).  Divided by 3.0 bytes/token (assumed typical TSV; not measured on a sample). The page lists 33 files, 299.8 MB. AUDIT 2026-12-11: unique_fraction 1.0 -> 0.1: this is a flat-file parse of EDGAR filings that sec-edgar-filings already holds (its estimate includes the XML and XBRL forms rendered as text), so only the share not in those filings (normalised and derived fields) is new.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address SEC can reach you at.",
+      "Run ./ofd test sec-ncen-data-sets. The address is sent only to sec.gov, inside the User-Agent header, as SEC's fair access policy requires."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Full run downloads every zip listed on the SEC data set page (about 0.3 GB compressed) and keeps them zipped; resumable. In sample mode the newest zip is read through HTTP Range requests. URL patterns were confirmed from the SEC's own download page (read via a web fetch), and the fetcher's page scraping and zip handling were exercised offline against a mock."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "joins_on",
+      "via": "series ID / CIK"
+    },
+    {
+      "to": "sec-mutual-fund-prospectus-data",
+      "type": "joins_on",
+      "via": "series ID"
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "series ID / CIK"
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "joins_on",
+      "via": "adviser SEC file number",
+      "note": "Fund advisers and subadvisers in Form ADV."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    },
+    {
+      "to": "pcaob-form-ap",
+      "type": "joins_on",
+      "via": "auditor name",
+      "note": "Funds' auditors."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI"
+    },
+    {
+      "to": "eiopa-registers",
+      "type": "complements",
+      "note": "Sibling EU register, for service-provider structures."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "note": "Reporting form and filing rules sit in 17 CFR (Parts 249, 274)."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "note": "Parsed extract of filings held in the full archive."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Form N-CEN readme",
+      "url": "https://www.sec.gov/files/ncen_readme.pdf",
+      "why": "Table definitions."
+    },
+    {
+      "name": "SEC Form N-CEN filings with schema version 3.1",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-cen-data-sets",
+      "why": "SEC says these are excluded from the data sets for now and will be added; raw XML must be collected from EDGAR meanwhile."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "finra-otc-transparency",
+  "name": "FINRA OTC (ATS and Non-ATS) Transparency Data",
+  "vertical": "public-markets",
+  "publisher": "FINRA",
+  "jurisdiction": "US",
+  "homepage": "https://otctransparency.finra.org/otctransparency",
+  "description": "Weekly and monthly trade counts, share volume and notional value for every NMS stock and OTC equity, broken out by alternative trading system or OTC market maker (dark pool) with MPID and firm CRD number, plus ATS block trading statistics. It is the only public view of how much volume trades off-exchange, venue by venue, and it is the basis of research on dark pool market share and fragmentation.",
+  "data_types": [
+    "off-exchange volume",
+    "ATS statistics",
+    "market structure"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "MPID",
+    "firm CRD number"
+  ],
+  "update_frequency": "weekly (ATS data after a 2-4 week delay, OTC after 4 weeks); monthly summaries monthly",
+  "coverage": {
+    "start": "2022-01 (weekly, earlier weeks return no rows), 2018-01 (monthly)",
+    "end": "present, about 6-week lag"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Keyless POST API; 5,000 rows per call (record-max-limit), partition filters must use EQUAL on date fields. No documented request cap; the helper throttles to 5 requests/s.",
+    "endpoints": [
+      "POST https://api.finra.org/data/group/otcMarket/name/weeklySummary",
+      "POST https://api.finra.org/data/group/otcMarket/name/monthlySummary",
+      "POST https://api.finra.org/data/group/otcMarket/name/blocksSummary",
+      "GET https://api.finra.org/metadata/group/otcMarket/name/{dataset}"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically trivial (static files and a keyless Data API) but the FINRA Terms of Use forbid bulk copying, scraping and AI/ML use without written permission, so automated collection is not allowed."
+  },
+  "license": {
+    "name": "FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted)",
+    "url": "https://www.finra.org/terms-of-use",
+    "redistribution": "no",
+    "notes": "The FINRA Terms of Use (modified 2023-11-09) allow content for your own non-commercial personal or professional use only, forbid building a database from the site, bulk copying or scraping tools, and use in any machine learning or AI program, and require written permission for anything else. These files are published by FINRA for download and are fetched here as static files (or its keyless Data API), but the terms do not grant redistribution or training rights. Get written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material before bulk collection for a corpus. Earlier text calling this 'free, conditional with attribution' was unsupported. This source uses the keyless FINRA Data API; the FINRA API Terms of Service (https://developer.finra.org/finra-api-terms-service) additionally bar bulk-distributor use and require API credentials for licensed datasets."
+  },
+  "size": {
+    "records_estimate": 66100000,
+    "bytes_estimate": 13700000000,
+    "tokens_estimate": 5600000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Row totals from the API record-total header: weeklySummary 60.09M rows, monthlySummary 5.97M, blocksSummary 24k. CSV bytes per row measured: 208 (weekly), 195 (monthly). 12.5 GB + 1.2 GB = 13.7 GB / 2.43 bytes per token (./ofd test: 4.15 MB sample = 1.23M tokens) = 5.6B tokens (audit corrected the arithmetic from 5.4B). Now declared blocked: FINRA terms forbid bulk copying and scraping.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FINRA Data API (official)",
+      "url": "https://developer.finra.org/docs",
+      "license": "FINRA terms",
+      "used": "yes",
+      "notes": "Request body format (limit, offset, compareFilters) and the metadata endpoint; public datasets answer without OAuth."
+    },
+    {
+      "name": "FINRA OTC Transparency site (official)",
+      "url": "https://otctransparency.finra.org/otctransparency",
+      "license": "FINRA terms",
+      "used": "consulted",
+      "notes": "Web front end for the same data; it is JS-driven so the API is used instead."
+    },
+    {
+      "name": "GitHub code search: api.finra.org otcMarket",
+      "url": "https://github.com/search?q=api.finra.org+otcMarket&type=code",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community wrappers mostly target the OAuth datasets; the keyless otcMarket group needs only plain POSTs."
+    }
+  ],
+  "prior_art_searched": "FINRA developer docs and catalogue, GitHub code search for api.finra.org/data/group/otcMarket.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched.",
+    "declared": "blocked",
+    "blocked_reason": "FINRA Terms of Use (modified 2023-11-09, read in audit) forbid developing a database of data from the website, copying the site in bulk or using data mining, scraping or harvesting tools, and bar use in machine learning or AI programs; written permission is required for anything else. Human route: ask FINRA for written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material, or use the files interactively for personal non-commercial analysis only."
+  },
+  "edges": [
+    {
+      "to": "finra-reg-sho-daily-short-volume",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Same FINRA reporting facilities seen from the short volume side."
+    },
+    {
+      "to": "finra-short-interest",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Positions for the same symbols."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol master for classifying NMS tiers and ETFs."
+    },
+    {
+      "to": "finra-brokercheck",
+      "type": "joins_on",
+      "via": "firm CRD number",
+      "note": "ATS operators are FINRA member broker-dealers with a CRD record."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "note": "Registrations of the advisers and broker-dealers behind ATS operators."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Regulation ATS (17 CFR 242.300-303) and FINRA Rules 6110/6160 mandate ATS transparency reporting. (edge direction: this dataset records activity regulated by the rule)"
+    },
+    {
+      "to": "sec-midas-market-structure",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "On-exchange market quality against off-exchange share."
+    },
+    {
+      "to": "finra-trace-aggregates",
+      "type": "complements",
+      "note": "FINRA TRACE aggregates, same FINRA Data API family"
+    },
+    {
+      "to": "sec-fails-to-deliver",
+      "type": "complements",
+      "via": "ticker, CUSIP",
+      "note": "Audit: same subject from another angle or jurisdiction as sec-fails-to-deliver."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FINRA Data API: regShoDaily",
+      "url": "https://api.finra.org/metadata/group/otcMarket/name/regShoDaily",
+      "why": "Keyless; 7.0M rows of daily short volume by reporting facility, an API alternative to the CDN files."
+    },
+    {
+      "name": "FINRA Data API: equityShortInterest and thresholdList",
+      "url": "https://api.finra.org/metadata/group/otcMarket/name/equityShortInterest",
+      "why": "1.2M rows of short interest from 2018 and 62k threshold list rows."
+    },
+    {
+      "name": "FINRA Data API: otcdailylist (FINRA Daily List)",
+      "url": "https://api.finra.org/metadata/group/otcMarket/name/otcdailylist",
+      "why": "170k daily list rows of corporate actions, symbol and name changes, splits, dividends and bankruptcies; deserves its own source node."
+    },
+    {
+      "name": "FINRA Data API: weeklySummaryHistoric",
+      "url": "https://api.finra.org/metadata/group/otcMarket/name/weeklySummaryHistoric",
+      "why": "Older weekly OTC transparency data with equality-only filters."
+    },
+    {
+      "name": "FINRA TRACE and treasury aggregate datasets",
+      "url": "https://developer.finra.org/catalog",
+      "why": "Fixed income slice; same API."
+    },
+    {
+      "name": "FINRA equity trading data (TRF volumes)",
+      "url": "https://www.finra.org/finra-data/browse-catalog/equity-trading-data",
+      "why": "TRF market share and equity trading summaries."
+    },
+    {
+      "name": "SEC Rule 605 execution quality reports",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/rule-605-data",
+      "why": "Order execution quality statistics by market center."
+    }
+  ]
+}

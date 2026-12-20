@@ -1,0 +1,153 @@
+{
+  "id": "fdic-bankfind-summary",
+  "name": "FDIC BankFind: Summary (annual industry aggregates by state and charter class, 1934-present)",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://banks.data.fdic.gov/docs/",
+  "description": "Annual aggregates of FDIC-insured institutions: for each year since 1934, state or region and charter class, about 450 summed Call Report variables (assets, deposits, loans by type, income and expense lines, charge-offs, employees, institution counts, failures and mergers). It is the long-run industry series behind the FDIC Quarterly Banking Profile and Historical Statistics on Banking.",
+  "data_types": [
+    "time series",
+    "aggregates",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Year",
+    "State FIPS/postal code",
+    "Charter class (CB_SI)"
+  ],
+  "update_frequency": "annual (index rebuilt each year)",
+  "coverage": {
+    "start": "1934",
+    "end": "2025"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; up to 10,000 rows per request.",
+    "endpoints": [
+      "https://api.fdic.gov/banks/summary?sort_by=YEAR&sort_order=DESC&limit=2000&offset=N"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless JSON API, 5 requests of 2,000 rows for the whole dataset. A full paging pass returned 8,107 distinct rows with the YEAR sort, matching meta.total."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC data is a federal government work."
+  },
+  "size": {
+    "records_estimate": 8107,
+    "bytes_estimate": 39870000,
+    "tokens_estimate": 13900000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "fdic-bankfind-financials",
+      "ffiec-call-reports"
+    ],
+    "method": "meta.total = 8,107 rows x 4,918 bytes per row (30-row sample, 147,534 bytes) = 39.9 MB; 2.87 bytes/token from ./ofd test gives 13.9M tokens. Rows are sums over institution-level Call Report data that fdic-bankfind-financials and ffiec-call-reports hold, so only a small share (pre-1990s history, derived classes) is unique.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "bankfind (PyPI)",
+      "url": "https://github.com/dpguthrie/bankfind",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Confirms the endpoint family; the summary endpoint is plain GET with filters/limit/offset."
+    },
+    {
+      "name": "FDIC BankFind Suite API documentation",
+      "url": "https://banks.data.fdic.gov/docs/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official API; /summary parameters and field list."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FDIC BankFind clients; official API docs at banks.data.fdic.gov/docs.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = rows (newest year first). Full run writes 5 JSONL pages of 2,000 rows; about 40 MB; seconds."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "derived_from",
+      "via": "Call Report variables (RIS codes) by year",
+      "note": "Aggregates of institution-level financial data."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "reports_on",
+      "via": "state, charter class",
+      "note": "Aggregates over the institution register."
+    },
+    {
+      "to": "fdic-bankfind-history",
+      "type": "complements",
+      "via": "year, state",
+      "note": "Merger/failure counts in the summary line up with structure-change events."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "complements",
+      "via": "year, state",
+      "note": "Failure counts and costs by year."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "derived_from",
+      "via": "MDRM/RIS variables",
+      "note": "Same underlying reports."
+    },
+    {
+      "to": "fed-mdrm-data-dictionary",
+      "type": "complements",
+      "via": "variable definitions",
+      "note": "Maps RIS variables back to Call Report items."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "banking sector balance sheet",
+      "note": "Flow-of-funds banking sector totals."
+    },
+    {
+      "to": "fed-chargeoff-delinquency-rates",
+      "type": "complements",
+      "via": "charge-offs, year",
+      "note": "Charge-off series derived from the same reports."
+    },
+    {
+      "to": "fdic-quarterly-banking-profile",
+      "type": "reports_on",
+      "via": "quarter / year aggregates",
+      "note": "QBP narrates the same industry aggregates quarterly."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FDIC Quarterly Banking Profile (PDF and data tables)",
+      "url": "https://www.fdic.gov/quarterly-banking-profile",
+      "why": "fdic.gov returns 403 to automated clients here; QBP text is the narrative counterpart to these aggregates."
+    },
+    {
+      "name": "FDIC Historical Statistics on Banking",
+      "url": "https://www.fdic.gov/analysis/bank-data-statistics",
+      "why": "Pre-1934-style long-run tables."
+    }
+  ]
+}

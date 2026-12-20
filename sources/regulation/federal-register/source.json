@@ -1,0 +1,168 @@
+{
+  "id": "federal-register",
+  "name": "Federal Register (full text + document metadata)",
+  "vertical": "regulation",
+  "publisher": "US National Archives (Office of the Federal Register) / GPO",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+  "description": "The daily journal of the US government: every proposed rule, final rule, notice and presidential document. Full text per issue as XML, plus per-document metadata that carries the agency, docket id, RIN and CFR citations, which are the keys that tie a rule to its comment docket, its codified text and the law behind it.",
+  "data_types": [
+    "legal text",
+    "rulemaking",
+    "metadata"
+  ],
+  "formats": [
+    "xml",
+    "json"
+  ],
+  "identifiers": [
+    "FR document number",
+    "Docket ID",
+    "RIN",
+    "CFR citation",
+    "agency slug"
+  ],
+  "update_frequency": "daily (business days)",
+  "coverage": {
+    "start": "2000 (bulk XML); 1994 (API metadata and text)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. federalregister.gov caps a search at 10,000 results, so query one day at a time.",
+    "endpoints": [
+      "https://www.govinfo.gov/bulkdata/FR/{yyyy}/{mm}/FR-{yyyy-mm-dd}.xml",
+      "https://www.federalregister.gov/api/v1/documents.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One static XML file per issue from govinfo bulk data and one or two keyless API calls per day for metadata. About 6,800 issues."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalregister.gov/reader-aids/developer-resources",
+    "redistribution": "yes",
+    "notes": "Federal Register content is in the public domain; some notices reproduce third-party material."
+  },
+  "size": {
+    "records_estimate": 900000,
+    "bytes_estimate": 20160000000,
+    "tokens_estimate": 470000000,
+    "kind": "text",
+    "method": "Whole corpus: about 6,780 issues 2000-2026 x 2.97 MB mean (HEAD Content-Length of 108 issues, 4 per year across all 27 years; the earlier 5.1 MB came from two large 2026 issues) = 20.2 GB XML; tag-stripped body text of 5 downloaded issues (2003-2023) measured 6.44 bytes per token (cf estimate_text) = about 3.1B tokens of whole-Register text. The Register is general-purpose (agriculture, defence, environment, safety zones), so tokens_estimate counts only the finance, tax, securities, banking, consumer-finance and trade-regulation share: the summed page_length of documents from SEC, Treasury (incl. IRS, OCC, FinCEN, OFAC), Fed, FDIC, CFPB, CFTC, NCUA, Farm Credit Administration, FHFA, FTC, FFIEC, PBGC, EBSA and CDFI is 17% (2023), 16% (2012), 12% (2004) of all pages; 0.15 applied = about 470M. The meta/*.jsonl files restate the same documents and are not counted.",
+    "confidence": "medium",
+    "corpus_value": "core"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "federalregister.gov API (official)",
+      "url": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official API; query-by-day pattern and field list taken from its documentation."
+    },
+    {
+      "name": "govinfo bulk data repository (official)",
+      "url": "https://www.govinfo.gov/bulkdata/FR",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official per-issue XML; preferred over crawling raw_text_url one document at a time."
+    },
+    {
+      "name": "usgpo/bulk-data",
+      "url": "https://github.com/usgpo/bulk-data",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "GPO's guide to the bulk data layout and XML schema."
+    }
+  ],
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts issues (days). Full run is about 6,800 issue files plus metadata; resumable because existing files are skipped."
+  },
+  "edges": [
+    {
+      "to": "ecfr",
+      "type": "influences",
+      "via": "CFR citation",
+      "note": "Final rules published here amend the codified regulations."
+    },
+    {
+      "to": "regulations-gov",
+      "type": "joins_on",
+      "via": "Docket ID",
+      "note": "Each proposed rule opens a docket where public comments are filed."
+    },
+    {
+      "to": "unified-agenda",
+      "type": "joins_on",
+      "via": "RIN",
+      "note": "Planned rulemakings share the Regulation Identifier Number."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "implements",
+      "note": "Rules implement statutes passed by Congress."
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "Authority citations point at US Code sections."
+    },
+    {
+      "to": "sec-rulemaking-comments",
+      "type": "complements",
+      "note": "SEC proposing and adopting releases appear in both."
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "influences",
+      "note": "Final rules published in the Register are consolidated into each annual CFR edition.",
+      "via": "CFR citation"
+    },
+    {
+      "to": "reginfo-eo12866-reviews",
+      "type": "joins_on",
+      "note": "Rules published in the Register carry the RIN of their OIRA review.",
+      "via": "RIN"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "joins_on",
+      "note": "Notices of information collection are published here and tracked in the PRA inventory.",
+      "via": "agency / OMB control number"
+    },
+    {
+      "to": "federal-register-agencies",
+      "type": "complements",
+      "note": "The agency directory normalises agency names used in every document.",
+      "via": "agency slug"
+    },
+    {
+      "to": "us-abs-securitization-rulemakings",
+      "type": "complements",
+      "note": "Securitisation rules are a subset of Register documents.",
+      "via": "FR document number"
+    },
+    {
+      "to": "govinfo-crpt-committee-reports",
+      "type": "complements",
+      "note": "Rules cite the statute and, often, the committee report that shaped it.",
+      "via": "public law / bill number"
+    },
+    {
+      "to": "gao-reports",
+      "type": "complements",
+      "note": "GAO reviews major rules and reports on agency rulemaking.",
+      "via": "RIN"
+    }
+  ],
+  "leads": []
+}

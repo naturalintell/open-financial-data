@@ -1,0 +1,152 @@
+{
+  "id": "uk-electoral-commission-donations",
+  "name": "UK Electoral Commission political donations register (parties, MPs and other regulated donees)",
+  "vertical": "politics-influence",
+  "publisher": "The Electoral Commission (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://search.electoralcommission.org.uk/",
+  "description": "Every donation above the reporting threshold to UK political parties, individual MPs and peers, candidates, regulated third parties and others since 2001: donor name and status (individual, company, trade union, unincorporated association), donor company registration number and postcode, value, date, nature of donation, recipient and reporting period. The primary public record of who funds UK politics, with company numbers that join straight to Companies House.",
+  "data_types": [
+    "political donations",
+    "donor identities"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Electoral Commission reference (ECRef)",
+    "regulated entity id",
+    "donor id",
+    "Companies House registration number",
+    "postcode"
+  ],
+  "update_frequency": "monthly and quarterly as returns are published",
+  "coverage": {
+    "start": "2001",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented. The CSV export ignores start/rows and returns the whole register in one response.",
+    "endpoints": [
+      "https://search.electoralcommission.org.uk/api/csv/Donations?query=&sort=AcceptedDate&order=desc&et=pp&et=ppm&et=tp&et=perpar&et=rd&date=Received&prePoll=false&postPoll=true&register=gb&register=ni&register=none",
+      "https://search.electoralcommission.org.uk/api/search/Donations?...same filters (JSON, paged)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless GET returns the CSV. The host requires TLS 1.3, which the macOS system Python (LibreSSL 2.8) cannot negotiate, so the fetcher falls back to the curl binary; on a modern Python the http helper works directly."
+  },
+  "license": {
+    "name": "Electoral Commission published data (licence not stated on the search site)",
+    "url": "https://search.electoralcommission.org.uk/",
+    "redistribution": "unknown",
+    "notes": "The search site shows no licence statement. The Commission's other published material is normally under the Open Government Licence v3.0, but that was not confirmed for this register. Donor names include private individuals who are on the statutory public register."
+  },
+  "size": {
+    "records_estimate": 95142,
+    "bytes_estimate": 22912674,
+    "tokens_estimate": 7300000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "The Donations search API reports Total=95,142; the full CSV export is 22,912,674 bytes (95,351 lines); measured 3.13 bytes/token on a 527-row sample => ~7.3M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Electoral Commission PEF search download",
+      "url": "https://search.electoralcommission.org.uk/",
+      "license": "see above",
+      "used": "yes",
+      "notes": "The site's own Download CSV button calls the same api/csv/Donations endpoint."
+    },
+    {
+      "name": "GitHub search: electoral commission donations",
+      "url": "https://github.com/search?q=electoral+commission+donations",
+      "license": "n/a",
+      "used": "no",
+      "notes": "No maintained public scraper found; the CSV export makes one unnecessary."
+    }
+  ],
+  "prior_art_searched": "Electoral Commission search site, GitHub",
+  "fetch": {
+    "sample_limit": 500,
+    "full_fetch_notes": "limit counts CSV rows (the stream is cut on a row boundary). Full run is one ~23 MB download. The same API family also serves Loans, Spending and Registrations but those CSV exports returned only a header with the filters tried (see leads)."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "CompanyRegistrationNumber of corporate donors"
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Officers and charges of donor companies"
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "joins_on",
+      "via": "company registration number",
+      "note": "Who controls the companies that donate"
+    },
+    {
+      "to": "uk-parliament-register-of-interests",
+      "type": "complements",
+      "via": "MP name",
+      "note": "MPs' own declared interests next to the donations they receive"
+    },
+    {
+      "to": "uk-parliament-hansard-parlparse",
+      "type": "complements",
+      "via": "MP name",
+      "note": "Speeches and votes of the recipients"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "donor / recipient",
+      "note": "US federal counterpart"
+    },
+    {
+      "to": "uk-acoba-business-appointment-advice",
+      "type": "complements",
+      "via": "person / employer name",
+      "note": "Revolving door: ministers' later employers who are also donors"
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "donor / recipient name",
+      "note": "Donor and recipient names can be screened against sanctions and PEP lists"
+    },
+    {
+      "to": "360giving-grants-uk",
+      "type": "complements",
+      "via": "company registration number / charity number",
+      "note": "Corporate donors also appear as grant funders"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Electoral Commission Spending, Loans and Registrations exports",
+      "url": "https://search.electoralcommission.org.uk/",
+      "why": "Campaign spending with supplier names and party loans; the CSV endpoints exist but need the right filter set (the site's own Download button shows the parameters)."
+    },
+    {
+      "name": "Electoral Commission Northern Ireland donations (pre-2022 confidential)",
+      "url": "https://www.electoralcommission.org.uk/",
+      "why": "NI register is partly embargoed; coverage should be checked."
+    }
+  ]
+}

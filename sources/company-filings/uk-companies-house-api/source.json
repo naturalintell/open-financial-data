@@ -1,0 +1,170 @@
+{
+  "id": "uk-companies-house-api",
+  "name": "Companies House REST API (profiles, officers, charges, insolvency, filing history)",
+  "vertical": "company-filings",
+  "publisher": "Companies House (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://developer.company-information.service.gov.uk/",
+  "description": "The official keyed REST API to the UK register: company profile, officer appointments and resignations, registered charges, insolvency cases, filing history with links to the filed documents, PSCs and registered office. It is the only open route to officers and charges, and the document API serves the PDF/XHTML of every filing. A separate keyed Streaming API pushes changes as they happen.",
+  "data_types": [
+    "company profiles",
+    "officers",
+    "charges",
+    "insolvency",
+    "filing history",
+    "document metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "Companies House company number",
+    "officer id",
+    "charge id",
+    "SIC code",
+    "filing transaction id"
+  ],
+  "update_frequency": "real time (streaming API) / daily",
+  "coverage": {
+    "start": "1844 (register history; electronic detail from about 1990s)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "600 requests per 5 minutes per key (about 2 per second).",
+    "endpoints": [
+      "https://api.company-information.service.gov.uk/company/{number}",
+      "https://api.company-information.service.gov.uk/company/{number}/officers",
+      "https://api.company-information.service.gov.uk/company/{number}/filing-history",
+      "https://api.company-information.service.gov.uk/company/{number}/charges",
+      "https://api.company-information.service.gov.uk/advanced-search/companies",
+      "https://stream.companieshouse.gov.uk/companies",
+      "https://document-api.company-information.service.gov.uk/document/{id}/content"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Free key (registration on the developer hub) and a hard 2 requests per second: a full crawl of about 5.7M live companies x 4 endpoints is 23M requests, months on one key. The streaming API is the practical way to keep current."
+  },
+  "license": {
+    "name": "Open Government Licence v3.0 plus API terms of use",
+    "url": "https://developer.company-information.service.gov.uk/developer-guidelines",
+    "redistribution": "conditional",
+    "notes": "Data is OGL but use of the API is subject to the developer terms and rate limits; officer personal data is public but subject to UK GDPR."
+  },
+  "size": {
+    "records_estimate": 5700000,
+    "bytes_estimate": 85000000000,
+    "tokens_estimate": 25000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.8,
+    "overlaps_with": [
+      "uk-companies-house-bulk"
+    ],
+    "method": "Assumed 15 KB of JSON per live company (profile 1.5 KB, officers 3 KB, filing history 10 KB, charges 0.5 KB; not measured because no key was available) x 5.7M companies = 85 GB, at the 3.4 bytes per token convention for JSON. Profile fields duplicate the bulk CSV, hence unique_fraction 0.8.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Go to https://developer.company-information.service.gov.uk/ and register or sign in with a Companies House developer account (free).",
+      "Open 'Your applications' and choose 'Create an application'; name it, choose environment 'Live', and save.",
+      "Inside the application choose 'Create new key', type 'REST', and create it. Copy the key shown.",
+      "In the repo root create or edit .env and add the line COMPANIES_HOUSE_API_KEY=<the key>.",
+      "Run ./ofd test uk-companies-house-api to verify; it should fetch 20 recently incorporated companies."
+    ],
+    "env": [
+      "COMPANIES_HOUSE_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "companieshouse/api-enumerations and public OpenAPI specs (official)",
+      "url": "https://developer-specs.company-information.service.gov.uk/",
+      "license": "MIT / OGL",
+      "used": "yes",
+      "notes": "Endpoint paths, query parameters and Basic auth scheme taken from the official specs."
+    },
+    {
+      "name": "mrbrianevans/companies-stream-schemas",
+      "url": "https://github.com/mrbrianevans/companies-stream-schemas",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Schemas of the streaming API events."
+    },
+    {
+      "name": "companieshouse/streaming-api-stack",
+      "url": "https://github.com/companieshouse/streaming-api-stack",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Publisher's own streaming service infrastructure; shows the stream endpoints."
+    }
+  ],
+  "prior_art_searched": "GitHub for Companies House API clients and streaming clients; official developer hub specs.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit counts companies (each costs 4 requests). Untested because it needs a key; the logic is written against the documented API. Full run walks one-day incorporation windows (about 60,000 searches from 1844) back to 1844 and is resumable through done.txt. At 2 requests per second budget months; consider the streaming API for keeping current and the bulk CSV for the number list. The fetcher sleeps 0.55 s before every call to stay inside the 600-per-5-minutes key limit."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Bulk CSV supplies the company numbers to crawl."
+    },
+    {
+      "to": "uk-companies-house-accounts",
+      "type": "complements",
+      "via": "company number",
+      "note": "Filing history links to the same accounts as bulk iXBRL."
+    },
+    {
+      "to": "uk-psc-register",
+      "type": "complements",
+      "via": "company number",
+      "note": "PSC endpoints serve the same register as the snapshot."
+    },
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Authorised firms carry a Companies House number."
+    },
+    {
+      "to": "uk-legislation",
+      "type": "governs",
+      "note": "Companies Act 2006 and insolvency legislation create the filings."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "company number",
+      "note": "Global aggregation of the same register."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "GLEIF records the UK registration number."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Companies House Streaming API",
+      "url": "https://developer-specs.company-information.service.gov.uk/streaming-api/reference",
+      "why": "Real-time change feed for companies, officers, charges and insolvency; needs a separate STREAM key."
+    },
+    {
+      "name": "Companies House Document API",
+      "url": "https://developer-specs.company-information.service.gov.uk/document-api/reference",
+      "why": "Content of every filed document, PDF accounts that never appear in the iXBRL bulk files."
+    },
+    {
+      "name": "UK Insolvency Service statistics and registers",
+      "url": "https://www.gov.uk/government/organisations/insolvency-service",
+      "why": "Insolvency practitioner and bankruptcy data tied to the same company numbers."
+    }
+  ]
+}

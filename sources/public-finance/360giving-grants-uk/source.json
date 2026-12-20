@@ -1,0 +1,154 @@
+{
+  "id": "360giving-grants-uk",
+  "name": "360Giving open grants data registry (UK funders)",
+  "vertical": "public-finance",
+  "publisher": "360Giving (Dev Data Hub / Open Data Services)",
+  "jurisdiction": "GB",
+  "homepage": "https://www.360giving.org/",
+  "description": "Grant-level data (recipient, amount, date, purpose, location, funder, programme, recipient charity and company numbers) published by about 200 UK grant-makers in the 360Giving standard: foundations, trusts, lottery funders, local councils, NHS and government departments. About 900 files are listed in the registry. Recipient charity and Companies House numbers tie the grants to nonprofit and company registers.",
+  "data_types": [
+    "grants",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json",
+    "xlsx"
+  ],
+  "identifiers": [
+    "Grant identifier",
+    "Funder org id (360G-...)",
+    "Recipient org id (GB-CHC / GB-COH numbers)",
+    "Charity number",
+    "Companies House number"
+  ],
+  "update_frequency": "daily (registry); each publisher updates on its own schedule",
+  "coverage": {
+    "start": "2000s (grant dates vary by publisher)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; the files are on about 200 different publisher websites, so be gentle per host.",
+    "endpoints": [
+      "https://registry.threesixtygiving.org/data.json"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One keyless registry JSON listing about 900 files, each on a different publisher host in CSV, XLSX or JSON; some links rot, so the fetcher logs and skips failures. XLSX parsing needs a third-party library at the later stage. 668 of the 898 files are XLSX, 163 have no recognisable extension in the URL (format known only after download, saved as .bin), only 24 CSV and 32 JSON."
+  },
+  "license": {
+    "name": "Per publisher: CC BY 4.0 (719 of 898 registry entries), OGL v3.0 (119), CC BY-SA 4.0 (38), CC0 (22)",
+    "url": "https://www.360giving.org/about/data-standard/",
+    "redistribution": "conditional",
+    "notes": "Counted from the registry's license field. Attribution needed for most; the 38 CC BY-SA entries add share-alike. The 360Giving data standard page is the umbrella; each file's licence URL is in registry.json."
+  },
+  "size": {
+    "records_estimate": 1570000,
+    "bytes_estimate": 550000000,
+    "tokens_estimate": 164000000,
+    "kind": "tabular",
+    "method": "GrantNav's home page reports 1,574,764 grants (re-check). The 11 sampled CSVs average 350 bytes per row (range 226-458), so about 550 MB of CSV-equivalent text; / 3.35 bytes per token measured by ./ofd test = about 164M. The raw files are smaller on disk (a random 26-file HEAD sample averaged 0.6 MB, and 668 of the 898 registry files are XLSX, which is zipped XML), so the token figure assumes XLSX converted to CSV later. Low confidence.",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": []
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ThreeSixtyGiving/datagetter",
+      "url": "https://github.com/ThreeSixtyGiving/datagetter",
+      "license": "MIT",
+      "used": "yes",
+      "notes": "The official tool that downloads every file in the registry; the fetcher follows its registry-driven approach."
+    },
+    {
+      "name": "ThreeSixtyGiving/registry",
+      "url": "https://github.com/ThreeSixtyGiving/registry",
+      "license": "see repo",
+      "used": "consulted",
+      "notes": "Registry and publisher onboarding."
+    },
+    {
+      "name": "GrantNav (360Giving search and export)",
+      "url": "https://grantnav.threesixtygiving.org/",
+      "license": "CC BY 4.0",
+      "used": "no",
+      "notes": "Aggregated search UI with JSON/CSV exports of results; there is no stable bulk URL."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit counts registry entries (CSV or JSON files only, each capped at 2 MB). Full run downloads all ~900 files from ~200 hosts sequentially with the shared throttle, keeping originals; some fail (dead links) and are listed in failures.jsonl. Format normalisation (XLSX to JSON via the datagetter flatten-tool) is a later stage."
+  },
+  "edges": [
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "Companies House number",
+      "note": "Recipient companies."
+    },
+    {
+      "to": "irs-form-990",
+      "type": "complements",
+      "note": "Foundation giving; US counterpart of UK funders."
+    },
+    {
+      "to": "usaspending",
+      "type": "complements",
+      "note": "Public grants in the US."
+    },
+    {
+      "to": "uk-contracts-finder-find-a-tender",
+      "type": "complements",
+      "note": "UK public contracting side of the same bodies."
+    },
+    {
+      "to": "opencorporates",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "Recipient resolution."
+    },
+    {
+      "to": "wikidata-organizations",
+      "type": "joins_on",
+      "via": "charity number",
+      "note": "Charities in Wikidata carry UK charity numbers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Charity Commission for England and Wales register extract",
+      "url": "https://register-of-charities.charitycommission.gov.uk/register/full-register-download",
+      "why": "Full charity register with annual returns and financials, bulk zips; the recipient-side spine."
+    },
+    {
+      "name": "OSCR Scottish Charity Register",
+      "url": "https://www.oscr.org.uk/about-charities/search-the-register/charity-register-download/",
+      "why": "Scottish charities bulk download."
+    },
+    {
+      "name": "ACNC Australian charities register and annual information statements",
+      "url": "https://data.gov.au/data/organization/australian-charities-and-not-for-profits-commission",
+      "why": "Keyless CSV on data.gov.au."
+    },
+    {
+      "name": "Candid / Foundation Directory Online",
+      "url": "https://candid.org/",
+      "why": "US foundation grants, paid."
+    },
+    {
+      "name": "EU Financial Transparency System (budget beneficiaries)",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/",
+      "why": "EU budget beneficiary lists by year."
+    }
+  ]
+}

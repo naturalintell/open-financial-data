@@ -1,0 +1,216 @@
+{
+  "id": "ecb-data-portal",
+  "name": "ECB Data Portal (SDMX 2.1 REST, ~100 dataflows)",
+  "vertical": "macro",
+  "publisher": "European Central Bank",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu",
+  "description": "The ECB Data Portal (successor of the Statistical Data Warehouse) serves about 104 dataflows: euro foreign exchange reference rates (EXR), monetary and balance sheet items (BSI, IVF, OFI), MFI interest rates (MIR), consumer prices (ICP/HICP), balance of payments, money market and euro short-term rate, securities and holdings (SEC, SHS), financial stress indices (CISS), surveys (SPF, SAFE, CES), macroeconomic projections (MPD), real-time database (RTD) and supervisory statistics. One record is one observation of one series, with 20-40 metadata columns per row.",
+  "data_types": [
+    "time series",
+    "monetary statistics",
+    "exchange rates",
+    "interest rates",
+    "surveys"
+  ],
+  "formats": [
+    "csv",
+    "sdmx-xml",
+    "json"
+  ],
+  "identifiers": [
+    "ECB series key",
+    "ISO 3166 reference area",
+    "currency code",
+    "ISIN (securities flows)",
+    "LEI (MFI list)"
+  ],
+  "update_frequency": "daily (EXR, EST) to quarterly",
+  "coverage": {
+    "start": "1960s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. The server is slow on big flows: lastNObservations=1 on SPF streamed only 1.7 MB in 100 s during testing; serial requests with 0.5 s spacing used.",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/dataflow/ECB?format=sdmx-2.1",
+      "https://data-api.ecb.europa.eu/service/data/{flow}?format=csvdata",
+      "https://data-api.ecb.europa.eu/service/data/{flow}/{key}?startPeriod=&format=csvdata"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless and one request per dataflow, but several flows are multi-GB (measured BSI 4.7 GB, ICP 2.0 GB, EXR 1.3 GB, MIR 1.1 GB) and the server stalls on some queries, so big flows need retries or key-by-key partitioning."
+  },
+  "license": {
+    "name": "ECB copyright and reuse policy (free reuse with source citation; not CC BY 4.0)",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "The ECB disclaimer/copyright page does not state CC BY 4.0. It allows free use of information from the site if the ECB is cited as source, the information is reproduced accurately, any changes (e.g. seasonal adjustment, growth rates) are indicated, and buyers of paid products are told the data are free on the ECB site. Author-named papers are excluded. Corrected on re-check from a CC BY 4.0 claim."
+  },
+  "size": {
+    "records_estimate": 120000000,
+    "bytes_estimate": 15000000000,
+    "tokens_estimate": 5800000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "eurostat",
+      "ecb-yield-curves",
+      "ecb-bank-lending-survey",
+      "ecb-consolidated-banking-data",
+      "ecb-supervisory-banking-statistics"
+    ],
+    "method": "Measured uncompressed full-flow CSV: BSI 4.66 GB, ICP 2.05 GB, EXR 1.26 GB, MIR 1.11 GB = 9.1 GB for four flows; the other ~95 included flows assumed 60 MB each = 5.7 GB, total 15 GB. Divided by 2.6 bytes/token measured on the sample. YC, SEC, BLS, CBD2 and SUP are skipped by default because separate sources cover them. Low confidence: only 4 flows measured.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation (official)",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB reuse policy",
+      "used": "yes",
+      "notes": "Endpoint patterns, csvdata format."
+    },
+    {
+      "name": "sdmx1",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "SDMX client with an ECB source."
+    },
+    {
+      "name": "opensdmx",
+      "url": "https://github.com/ondata/opensdmx",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "CLI supporting the ECB endpoint."
+    }
+  ],
+  "prior_art_searched": "ECB Data Portal help pages, GitHub (khaeru/sdmx, ondata/opensdmx); small ECB-only scripts found were not maintained",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit counts dataflows (small flows first: EST, CISS, EWT, CLIFS); sample uses lastNObservations=3. Full run: ~100 gzip CSV files, about 15 GB uncompressed. YC/SEC/BLS/CBD2/SUP are skipped by default (own sources); ECB_INCLUDE_ALL=1 includes them. Resumable per flow."
+  },
+  "edges": [
+    {
+      "to": "eurostat",
+      "type": "complements",
+      "note": "HICP, BoP and national accounts for the euro area appear in both.",
+      "via": "geo"
+    },
+    {
+      "to": "ecb-yield-curves",
+      "type": "part_of",
+      "note": "The YC dataflow is catalogued separately.",
+      "via": "YC"
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "part_of",
+      "note": "The BLS dataflow is catalogued separately.",
+      "via": "BLS"
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "part_of",
+      "note": "The CBD2 dataflow is catalogued separately.",
+      "via": "CBD2"
+    },
+    {
+      "to": "ecb-supervisory-banking-statistics",
+      "type": "part_of",
+      "note": "The SUP dataflow is catalogued separately.",
+      "via": "SUP"
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "note": "BIS global credit and banking vs ECB euro-area aggregates.",
+      "via": "country"
+    },
+    {
+      "to": "ecb-speeches-dataset",
+      "type": "complements",
+      "note": "ECB policy communication behind rate decisions.",
+      "via": "date"
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "Securities and fund registers vs ECB holdings statistics.",
+      "via": "ISIN"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "MFI list and supervisory flows carry LEIs.",
+      "via": "LEI"
+    },
+    {
+      "to": "dbnomics",
+      "type": "part_of",
+      "note": "DBnomics mirrors the ECB provider.",
+      "via": "series key"
+    },
+    {
+      "to": "ecb-payments-statistics",
+      "type": "part_of",
+      "via": "flow PSS",
+      "note": "payments flow"
+    },
+    {
+      "to": "ecb-money-market-and-monetary-operations",
+      "type": "part_of",
+      "via": "flows EST/MMSR/EMMS",
+      "note": "money market flows"
+    },
+    {
+      "to": "ecb-securities-holdings-and-issues-statistics",
+      "type": "part_of",
+      "via": "flows SEC/SHS",
+      "note": "securities flows"
+    },
+    {
+      "to": "ecb-pension-fund-statistics",
+      "type": "part_of",
+      "via": "flow PFBS",
+      "note": "pension funds"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ECB Statistical Data Warehouse bulk downloads (legacy SDW)",
+      "url": "https://www.ecb.europa.eu/stats/ecb_statistics/escb/html/index.en.html",
+      "why": "Legacy bulk files and ESCB publications."
+    },
+    {
+      "name": "ECB Macroprudential Bulletin and Financial Stability Review",
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/index.en.html",
+      "why": "Text companion for CISS and risk dashboard data."
+    },
+    {
+      "name": "ECB Securities Holdings Statistics by sector (SHSS)",
+      "url": "https://data-api.ecb.europa.eu/service/data/SHSS",
+      "why": "ISIN-level securities holdings aggregates; a flow in the portal skipped for size."
+    },
+    {
+      "name": "ECB Working Paper Series",
+      "url": "https://www.ecb.europa.eu/pub/research/working-papers/html/index.en.html",
+      "why": "Open-access research papers with metadata."
+    },
+    {
+      "name": "ECB Survey of Monetary Analysts / Consumer Expectations microdata",
+      "url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/index.en.html",
+      "why": "Household-level survey microdata downloadable after terms."
+    }
+  ]
+}

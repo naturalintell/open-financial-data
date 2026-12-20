@@ -1,0 +1,155 @@
+{
+  "id": "colombia-sfc-credit-interest-rates",
+  "name": "Colombia SFC active interest rates by credit type (historic disbursement-level series)",
+  "vertical": "credit",
+  "publisher": "Superintendencia Financiera de Colombia",
+  "jurisdiction": "CO",
+  "homepage": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-Hist-r/w9zh-vetq",
+  "description": "Colombia's Superintendencia Financiera publishes the effective interest rate and disbursed amount of every credit disbursement cohort by lender, borrower type, sex, firm size, credit type, guarantee, product, term, ethnic group, firm age, rate type, amount band, ISIC code and municipality. The history file alone holds 106.9M rows (2012 to two months ago); the last-two-months file, the weekly active-rate report, the usury ceiling (TIBC) resolutions and deposit and money-market rates complete the set. It is among the largest open credit-pricing datasets of any country.",
+  "data_types": [
+    "interest rates",
+    "loan disbursements",
+    "usury ceiling"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "codigo_entidad",
+    "codigo_ciiu",
+    "codigo_municipio",
+    "fecha_corte"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata SODA without app token is throttled by IP; the fetcher pages 250,000 rows per request. A free app token is optional and not used.",
+    "endpoints": [
+      "https://www.datos.gov.co/resource/w9zh-vetq.csv (history, 106.9M rows)",
+      "https://www.datos.gov.co/resource/qzsc-9esp.csv (last two months, 8.6M)",
+      "https://www.datos.gov.co/resource/yvb2-ppaa.csv (weekly report, 0.73M)",
+      "https://www.datos.gov.co/resource/pare-7x5i.csv (TIBC usury ceiling, 403)",
+      "https://www.datos.gov.co/resource/axk9-g2nh.csv (deposit and money-market rates, 2.1M)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless Socrata with keyset paging on :id, but about 475 requests of roughly 80 MB each (38 GB of CSV). No parsing problems; the volume is the cost."
+  },
+  "license": {
+    "name": "CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here)",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "redistribution": "conditional",
+    "notes": "Verified per dataset via the Socrata metadata API (/api/views/{id}.json): license is Creative Commons Attribution | Share Alike 4.0 International. Attribute Superintendencia Financiera de Colombia; derived datasets must be shared alike. Earlier note claiming CC BY 4.0 was wrong."
+  },
+  "size": {
+    "records_estimate": 118300000,
+    "bytes_estimate": 38080000000,
+    "tokens_estimate": 14160000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Exact row counts from SODA count(*): 106,860,812 + 8,565,242 + 732,673 + 2,127,745 + 403. Bytes per row measured on the first 1,000 rows of each file via CSV (322, 373, 166, 174 and 120 bytes), giving 34.4 + 3.2 + 0.12 + 0.37 GB = 38.1 GB. ./ofd test measured 2.69 bytes per token on the sample, so 38.1 GB / 2.69 = 14.2B tokens. The sample is the oldest rows by :id and later rows may carry more filled columns, hence medium confidence. History and last-two-months files are disjoint by construction. Audit re-check (2026-12): history dataset count(*) still 106,860,812. Rows exist from 2022 onward; sampling 800 rows in March 2023 and March 2025 gave 299 and 356 bytes per row, consistent with the 322 assumed, so the estimate stands.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API",
+      "url": "https://dev.socrata.com/",
+      "license": "public",
+      "used": "yes",
+      "notes": "$limit, $offset, $order paging."
+    },
+    {
+      "name": "datos.gov.co dataset w9zh-vetq metadata",
+      "url": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-Hist-r/w9zh-vetq",
+      "license": "open data",
+      "used": "consulted",
+      "notes": "Column definitions."
+    }
+  ],
+  "prior_art_searched": "datos.gov.co catalogue (Socrata discovery API), GitHub for SFC tasas de interes scrapers (none maintained).",
+  "fetch": {
+    "sample_limit": 1000,
+    "full_fetch_notes": "limit = first N rows of each of the five datasets. Full run: keyset paging on the Socrata row id (:id > last seen, 250,000-row CSV pages, resumable per page; the :id column is appended to each row, about 22 bytes per row). Offset paging was measured at about 2 minutes for 1,000 rows at offset 100M on the history file, so the fetcher does not use it. About 475 pages and 38 GB. The history dataset is re-published over time (the last two months roll into it), so re-fetch the two-month file and the tail of the history periodically."
+  },
+  "edges": [
+    {
+      "to": "colombia-sfc-credit-portfolio-and-inclusion",
+      "type": "complements",
+      "via": "codigo_entidad / codigo_municipio",
+      "note": "Portfolio, municipal balances and cards for the same lenders and municipalities."
+    },
+    {
+      "to": "colombia-supersociedades-financials",
+      "type": "complements",
+      "via": "CIIU",
+      "note": "Financial statements of the firms that borrow, by CIIU industry."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "MFI interest rates",
+      "note": "Euro-area lending rates for a comparison of credit pricing."
+    },
+    {
+      "to": "bis-total-credit-and-debt-service",
+      "type": "complements",
+      "via": "Colombia",
+      "note": "Credit-to-GDP context for Colombia."
+    },
+    {
+      "to": "brazil-bcb-interest-rates-by-institution",
+      "type": "complements",
+      "via": "credit modality",
+      "note": "Latin American peer: institution-level rates in Brazil."
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "Colombia",
+      "note": "Survey view of borrowing by Colombian adults."
+    },
+    {
+      "to": "fed-g19-consumer-credit",
+      "type": "complements",
+      "via": "consumer credit rates",
+      "note": "US consumer credit rates for cross-country comparison."
+    },
+    {
+      "to": "colombia-sfc-supervisory-statements-and-complaints",
+      "type": "complements",
+      "via": "codigo_entidad",
+      "note": "Supervisory balance sheets (CUIF) of the same SFC-supervised lenders; join on entity code."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SFC CUIF financial information (mxk5-ce6w, 4.2M rows) and public-entity balances (r3d5-pipz)",
+      "url": "https://www.datos.gov.co/resource/mxk5-ce6w.json",
+      "why": "Account-level balance sheets of every SFC-supervised lender; a banking-vertical source."
+    },
+    {
+      "name": "SFC formato 351 portfolio composition of pension funds (ur2p-h4yf)",
+      "url": "https://www.datos.gov.co/resource/ur2p-h4yf.json",
+      "why": "Holdings-level pension fund data (pensions vertical)."
+    },
+    {
+      "name": "SFC entities supervised register (sr9n-792w)",
+      "url": "https://www.datos.gov.co/resource/sr9n-792w.json",
+      "why": "Lender reference table (456 entities)."
+    }
+  ]
+}

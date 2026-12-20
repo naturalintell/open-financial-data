@@ -1,0 +1,172 @@
+{
+  "id": "fed-reporting-forms",
+  "name": "Federal Reserve Board reporting forms: form pages, instructions and editions",
+  "vertical": "banking",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "jurisdiction": "US",
+  "homepage": "https://www.federalreserve.gov/apps/reportingforms/",
+  "description": "The Fed's catalogue of about 140 regulatory reporting forms (FR Y-9C, Y-9LP, Y-9SP, Y-14, FR 2900, FR 2644, FFIEC call report forms, Form G-FIN, MSD-4, TA-1 and others). Each form page carries the form, line-item instructions, every historical edition as PDF, and the authority it is collected under, which ties each report to the statute that mandates it (Bank Holding Company Act, Federal Reserve Act, Securities Exchange Act).",
+  "data_types": [
+    "form catalogue",
+    "reporting instructions",
+    "form PDFs"
+  ],
+  "formats": [
+    "html",
+    "pdf"
+  ],
+  "identifiers": [
+    "form id",
+    "OMB control number",
+    "report date/edition"
+  ],
+  "update_frequency": "quarterly (instruction updates)",
+  "coverage": {
+    "start": "about 2000 (older editions)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No limit documented; the helper throttles to about 5 requests per second.",
+    "endpoints": [
+      "https://www.federalreserve.gov/apps/reportingforms/",
+      "https://www.federalreserve.gov/apps/reportingforms/Report/Index/{FORM_ID}",
+      "https://www.federalreserve.gov/apps/reportingforms/Download/DownloadAttachment?guid={guid}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Server-rendered list and form pages with plain links, but the full collection is 142 form pages plus 3,360 attachments (1.35 GB) at about 0.2 s throttle: roughly an hour, resumable. Attachments are 3,282 PDF, 76 ZIP, 1 XLSX, 1 XSD. FFIEC forms are only linked, not hosted."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "redistribution": "yes",
+    "notes": "Federal Reserve Board publications are public information."
+  },
+  "size": {
+    "records_estimate": 3500,
+    "bytes_estimate": 1352000000,
+    "tokens_estimate": 84000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.25,
+    "overlaps_with": [
+      "fed-fr-y9c",
+      "ffiec-call-reports"
+    ],
+    "method": "Counted across all 142 form pages (4 listed ids 404): 3,360 attachments listed with sizes totalling 1.352 GB (PDF 1.18 GB, ZIP 0.167 GB, XLSX/XSD about 3.5 MB). Only the PDFs count as text: 1.18 GB at 14 bytes per token (ofd.tokens, harness cannot measure PDFs) = 84M tokens. Historical quarterly editions of each instruction booklet repeat most of their text, so unique_fraction 0.25. ZIPs (XML schemas, MDRM files) are not counted.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Federal Reserve reporting forms site (official)",
+      "url": "https://www.federalreserve.gov/apps/reportingforms/",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Server-rendered; crawl follows its own links."
+    }
+  ],
+  "prior_art_searched": "GitHub and PyPI for FR Y-9C instruction scrapers; none found. Data side is covered by fed-fr-y9c.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of forms with attachments (page HTML plus their first 2 attachments). Full run: 142 pages + 3,360 attachments, 1.35 GB, resumable (existing files skipped); file extension follows the listed type (pdf, zip, xlsx, xsd). PDF text extraction (pdftotext) is a later stage."
+  },
+  "edges": [
+    {
+      "to": "fed-fr-y9c",
+      "type": "governs",
+      "note": "Instructions and report forms for the FR Y-9C data.",
+      "via": "form id FR Y-9C"
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "governs",
+      "note": "Call Report form and instruction PDFs hosted here.",
+      "via": "form id FFIEC 031/041/051"
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "complements",
+      "note": "Filer identity for these forms is the RSSD id in NIC.",
+      "via": "RSSD ID"
+    },
+    {
+      "to": "fed-stress-tests",
+      "type": "governs",
+      "note": "FR Y-14A/Q/M collections feed DFAST/CCAR.",
+      "via": "FR Y-14"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "reports_on",
+      "note": "Each form page quotes the OMB number under which the PRA inventory records the collection.",
+      "via": "OMB control number"
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "note": "Form 13F and Forms 3/4/5 are catalogued here for Fed-supervised filers.",
+      "via": "Form 13F"
+    },
+    {
+      "to": "bcbs-basel-framework",
+      "type": "implements",
+      "note": "Capital schedules of Y-9C and FFIEC 101 implement Basel standards.",
+      "via": "capital items"
+    },
+    {
+      "to": "us-code",
+      "type": "implements",
+      "note": "Authority for the FR Y reports.",
+      "via": "Bank Holding Company Act 12 USC 1844; Federal Reserve Act"
+    },
+    {
+      "to": "fed-sr-letters",
+      "type": "complements",
+      "note": "SR letters announce form and instruction changes.",
+      "via": "form id"
+    },
+    {
+      "to": "fed-supervision-manuals",
+      "type": "complements",
+      "via": "form id (FR Y-9C, FR Y-14)",
+      "note": "Manuals tell examiners how to use the reports whose forms are listed here"
+    },
+    {
+      "to": "ffiec-examination-manuals",
+      "type": "complements",
+      "via": "FFIEC 031/041/051 form id",
+      "note": "FFIEC forms are hosted by ffiec.gov; this page only links them"
+    },
+    {
+      "to": "ecfr",
+      "type": "implements",
+      "via": "12 CFR Regs Y, H, 225, 208 reporting requirements",
+      "note": "Form pages cite the regulation that requires the report"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC call report forms and instructions (ffiec.gov)",
+      "url": "https://www.ffiec.gov/resources/reporting-forms",
+      "why": "Primary home of FFIEC 031/041/051 instructions; ffiec.gov blocks automated clients (see ffiec-examination-manuals)."
+    },
+    {
+      "name": "Fed Recent Reporting Form Updates",
+      "url": "https://www.federalreserve.gov/apps/reportingforms/recentupdates",
+      "why": "Change log of form revisions."
+    },
+    {
+      "name": "Fed Information Collections under review",
+      "url": "https://www.federalreserve.gov/apps/reportingforms/review",
+      "why": "Proposed changes with Federal Register notices."
+    }
+  ]
+}

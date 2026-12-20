@@ -1,0 +1,184 @@
+{
+  "id": "mit-election-lab-returns",
+  "name": "MIT Election Data and Science Lab: US election returns (precinct, county, district; 1976-2024)",
+  "vertical": "politics-influence",
+  "publisher": "MIT Election Data and Science Lab (MEDSL), via Harvard Dataverse",
+  "jurisdiction": "US",
+  "homepage": "https://electionlab.mit.edu/data",
+  "description": "Official election returns assembled by MEDSL: precinct-level votes for President, US Senate, US House, state and local offices (2016 to 2024), county returns for President since 2000, and district returns for President, Senate and House since 1976, plus 2024 election-night county feeds. Each row is a candidate's votes in a precinct, county or district with office, party and FIPS codes, giving the electoral side of the politician graph.",
+  "data_types": [
+    "election returns",
+    "candidate votes by precinct and county"
+  ],
+  "formats": [
+    "csv",
+    "tab",
+    "md"
+  ],
+  "identifiers": [
+    "state FIPS",
+    "county FIPS",
+    "district",
+    "candidate name and party",
+    "office",
+    "precinct id"
+  ],
+  "update_frequency": "after each election cycle (2026 returns by state are appearing)",
+  "coverage": {
+    "start": "1976",
+    "end": "2024"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Dataverse default; the firewall returns 403 for the stock python-urllib User-Agent; the project's honest User-Agent is accepted.",
+    "endpoints": [
+      "https://dataverse.harvard.edu/api/search?q=*&subtree=medsl&type=dataset",
+      "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/:latest/files?persistentId=doi:10.7910/DVN/JXPREB",
+      "https://dataverse.harvard.edu/api/access/datafile/{fileId}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Later full listing: 88 data files across 31 datasets, 42 of them (4.6 GB, including all 1976-2020/2024 constituency files, county President 2000-2024, and the 2018 and 2020 state precinct files) answer HTTP 400 until a person completes the Dataverse guestbook. The fetcher does not answer it: it saves the 46 open files (7.8 GB) and, as a keyless fallback, MEDSL's own GitHub copies of the older constituency (President 1976-2016, House and Senate 1976-2018) and county (President 2000-2016) files; the 2020 and 2024 additions stay gated."
+  },
+  "license": {
+    "name": "CC0 1.0 for the data (Dataverse), citation requested",
+    "url": "https://electionlab.mit.edu/data",
+    "redistribution": "yes",
+    "notes": "Dataset pages state CC0; some files carry a guestbook that collects download details and acceptance of terms, which a person must complete."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 12400000000,
+    "tokens_estimate": 5100000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Dataverse file lists for the 31 selected datasets give 88 csv/tab/md files totalling 12.4 GB (a later check re-listed every file); 46 files (7.8 GB, including 1.5 GB of 2024 election-night snapshots) download freely and 42 files (4.6 GB) are behind the guestbook. ./ofd test measured 2.42 bytes per token on the accessible csv sample, so about 5.1B tokens for the whole set. Records is a rough rows estimate (about 200 bytes per row). About 37 percent of the bytes are guestbook-gated, and the gated share holds the small constituency and county files.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://dataverse.harvard.edu/dataverse/medsl in a browser and search for a dataset named in guestbook_blocked.json (for example \"U.S. President Precinct-Level Returns 2020\", doi:10.7910/DVN/JXPREB, or \"U.S. House 1976-2024\", doi:10.7910/DVN/IG0UN2).",
+      "On the dataset page click Access File on each data file, complete the guestbook form with your own details and agree to the dataset terms.",
+      "Save the downloaded files into the output folder under <dataset id>/<filename> (for example JXPREB/PRESIDENT_precinct_general.csv) and re-run the fetcher, which skips files that exist.",
+      "Verify with: ./ofd test mit-election-lab-returns --limit 12 (the notes line lists remaining blocked files)."
+    ],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "MEDSL on Harvard Dataverse",
+      "url": "https://dataverse.harvard.edu/dataverse/medsl",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Official distribution; dataset ids read from the Dataverse search API."
+    },
+    {
+      "name": "MEDSL GitHub (election data and code)",
+      "url": "https://github.com/MEDSL",
+      "license": "MIT/CC0",
+      "used": "yes",
+      "notes": "constituency-returns and county-returns repos are fetched as a guestbook-free fallback for older cuts (no licence file in those repos; the Dataverse copies are CC0). The 2018 and 2020 precinct repos are deprecated by MEDSL in favour of Dataverse."
+    },
+    {
+      "name": "OpenElections",
+      "url": "https://github.com/openelections",
+      "license": "varies per repo",
+      "used": "consulted",
+      "notes": "State-by-state raw and cleaned results on GitHub, an alternative route that avoids the guestbook."
+    }
+  ],
+  "prior_art_searched": "MEDSL site and GitHub org, OpenElections org, Dataverse API guide.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = datasets (files cut at 3 MB). Full run is about 7.8 GB accessible without a guestbook (1.5 GB of it election-night snapshots) plus about 12 MB of older GitHub copies, resumable. Guestbook-gated files are skipped and listed in guestbook_blocked.json."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "joins_on",
+      "note": "FEC candidate ids map to the candidates in returns; money in against votes out.",
+      "via": "candidate name, state, office, district"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Winners map to bioguide ids and terms.",
+      "via": "state, district, candidate name"
+    },
+    {
+      "to": "voteview",
+      "type": "joins_on",
+      "note": "Members elected in the returns are the members voting in roll calls.",
+      "via": "state, district, congress"
+    },
+    {
+      "to": "harvard-dataverse-cooperative-election-study",
+      "type": "complements",
+      "note": "Survey vote choice against actual returns.",
+      "via": "state, county FIPS"
+    },
+    {
+      "to": "census-relationship-files-legislative",
+      "type": "joins_on",
+      "note": "District geography and boundary changes.",
+      "via": "state and district codes"
+    },
+    {
+      "to": "anes",
+      "type": "complements",
+      "note": "Survey counterpart for turnout and vote choice."
+    },
+    {
+      "to": "wa-pdc-campaign-contributions",
+      "type": "complements",
+      "note": "State candidate returns with state campaign finance.",
+      "via": "state candidates"
+    },
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "reports_on",
+      "note": "Resolved election prediction markets settle on these returns.",
+      "via": "election outcomes"
+    },
+    {
+      "to": "parlgov",
+      "type": "complements",
+      "via": "country, party",
+      "note": "Party family and election tables for cross-country comparison."
+    },
+    {
+      "to": "predictit-market-data",
+      "type": "complements",
+      "via": "state, office, year",
+      "note": "Outcomes to resolve election prediction markets against."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "candidate, state, district",
+      "note": "DIME candidate ideology and donations keyed to the same elections."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OpenElections state results",
+      "url": "https://github.com/openelections",
+      "why": "Precinct results by state under open licences with no guestbook."
+    },
+    {
+      "name": "Elections Performance Index data",
+      "url": "https://dataverse.harvard.edu/dataverse/medsl",
+      "why": "Election administration indicators 2008-2024, small csv."
+    },
+    {
+      "name": "Redistricting Data Hub",
+      "url": "https://redistrictingdatahub.org/",
+      "why": "Precinct boundary shapefiles to join to precinct returns."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "fca-enforcement-notices",
+  "name": "FCA enforcement notices: Final, Decision, Supervisory and Warning Notices (PDF)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Conduct Authority",
+  "jurisdiction": "GB",
+  "homepage": "https://www.fca.org.uk/publications",
+  "description": "The FCA's formal enforcement record: about 3,600 Final Notices (fines, prohibitions, cancellations of permission), 1,900 Decision Notices, 330 Supervisory Notices and warning notices, each a short PDF naming the firm or individual, FRN, the rule breached and the penalty with reasons. Final Notices are the primary source for UK conduct and market-abuse enforcement and the UK counterpart of SEC and FINRA actions.",
+  "data_types": [
+    "enforcement notices",
+    "fines",
+    "prohibition orders",
+    "supervisory restrictions"
+  ],
+  "formats": [
+    "pdf",
+    "xml (sitemap)"
+  ],
+  "identifiers": [
+    "FRN (FCA firm reference number)",
+    "individual reference number",
+    "date",
+    "Handbook rule references"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2002 (sitemap lists PDFs back to the FSA era)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No published limit; the helper throttles per host. The search pages and search RSS sit behind a Cloudflare challenge and must not be used.",
+    "endpoints": [
+      "https://www.fca.org.uk/sitemap-main.xml?page={1..2}",
+      "https://www.fca.org.uk/publication/final-notices/{slug}.pdf",
+      "https://www.fca.org.uk/publication/decision-notices/{slug}.pdf",
+      "https://www.fca.org.uk/publication/supervisory-notices/{slug}.pdf"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "Technically a 2 (sitemap plus ~5,900 PDFs, no challenge), but the FCA terms prohibit automated access and bulk copying without written consent, so the collection needs the FCA's permission. Rated 5 per the blocked rule."
+  },
+  "license": {
+    "name": "FCA website copyright notice (personal or internal use only)",
+    "url": "https://www.fca.org.uk/legal",
+    "redistribution": "no",
+    "notes": "Section 3 of the FCA copyright notice allows personal use or use within one firm, forbids distributing or circulating copies to third parties, and forbids storing content in any other service without written permission. Only the Handbook is under OGL v3.0, not these notices. Notices also name individuals. Written permission from the FCA is needed before redistributing a corpus. AUDIT: the same legal page (clause 4.8(iii)) forbids scrapers and robots without written consent, so this source is blocked."
+  },
+  "size": {
+    "records_estimate": 5869,
+    "bytes_estimate": 1420000000,
+    "tokens_estimate": 24000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sitemap lists 5,869 notice PDFs (3,624 final, 1,868 decision, 326 supervisory, 51 warning). A later check re-measured the 15 newest PDFs with pdftotext: mean 4.1k tokens (median 3.7k, 4.5 chars/token); x 5,869 = 24M. Older notices are longer. AUDIT: uk-fca-final-notices covers the same final and decision notices (5,492 of these 5,869 PDFs) and now has unique_fraction 0; this source is the superset (it also holds supervisory and warning notices) and keeps 1.0. Both are blocked, so neither counts toward the headline.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [],
+    "steps": [
+      "1. Email the FCA (contact route via https://www.fca.org.uk/legal and https://www.fca.org.uk/contact) asking for written consent to collect the Final, Decision, Supervisory and Warning notice PDFs for research; clause 4.8(iii) of the website terms forbids automated tools without it.",
+      "2. If consent is given, fetch https://www.fca.org.uk/sitemap-main.xml?page=1 and page=2, keep the URLs under /publication/final-notices/, /publication/decision-notices/, /publication/supervisory-notices/ and /publication/warning-notices/, and download each PDF at a polite rate (about 5,900 PDFs, 1.4 GB).",
+      "3. Alternative without consent: use the OpenSanctions gb_fca_notices dataset (derived, see the opensanctions source) for names and dates only."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FCA sitemap-main.xml (allowed in robots.txt)",
+      "url": "https://www.fca.org.uk/sitemap.xml",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "Enumerates every /publication/final-notices|decision-notices PDF."
+    }
+  ],
+  "prior_art_searched": "GitHub for FCA final notice scrapers: all scrape the Cloudflare-protected search page, which fails for plain HTTP clients; the sitemap route used here is the working one.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "If consent is obtained: ~5,900 PDFs (3,624 final, 1,868 decision, 326 supervisory, 51 warning notices), ~1.4 GB, resumable per file; PDFs need pdftotext in the parsing stage. Previous fetch.py (sitemap + PDF download) removed in the audit.",
+    "declared": "blocked",
+    "blocked_reason": "FCA website terms (https://www.fca.org.uk/legal, clause 4.8(iii)) forbid scrapers, robots, spiders or any automated tool to access, acquire or copy site content without the FCA's prior written consent, and clauses 3.2-3.4 forbid storing the material in another service. The sitemap and PDFs are technically reachable, but collecting them in bulk breaches the terms; no fetcher is shipped."
+  },
+  "edges": [
+    {
+      "to": "fca-financial-services-register",
+      "type": "joins_on",
+      "note": "Notices name the firm FRN; the register shows its current status and permissions.",
+      "via": "FRN"
+    },
+    {
+      "to": "fca-handbook",
+      "type": "reports_on",
+      "note": "Each notice cites the Handbook rules and Principles breached.",
+      "via": "Handbook rule references (PRIN, SYSC, COBS, MAR)"
+    },
+    {
+      "to": "uk-legislation",
+      "type": "implements",
+      "note": "Notices are issued under FSMA powers.",
+      "via": "FSMA 2000 ss.55J, 66, 123"
+    },
+    {
+      "to": "uk-the-gazette-notices",
+      "type": "complements",
+      "note": "Failed firms and insolvency follow permission cancellations.",
+      "via": "firm name"
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "note": "Firms named in notices map to Companies House records.",
+      "via": "company name / registered address"
+    },
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "note": "Redress complaints against the same firms.",
+      "via": "firm"
+    },
+    {
+      "to": "uk-fca-firm-level-complaints",
+      "type": "complements",
+      "note": "Complaint volumes against firms that later face enforcement.",
+      "via": "firm"
+    },
+    {
+      "to": "uk-find-case-law",
+      "type": "complements",
+      "note": "Referrals of decision notices end up as Tribunal decisions.",
+      "via": "Upper Tribunal (Tax and Chancery) references"
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "note": "US SEC enforcement counterpart."
+    },
+    {
+      "to": "finra-disciplinary-actions",
+      "type": "complements",
+      "note": "US broker-dealer discipline counterpart."
+    },
+    {
+      "to": "cfpb-enforcement-actions",
+      "type": "complements",
+      "note": "US consumer-finance enforcement counterpart."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "note": "EU sanctions registers counterpart."
+    },
+    {
+      "to": "uk-fca-final-notices",
+      "type": "complements",
+      "via": "notice URL / FRN",
+      "note": "Same final and decision notices catalogued separately; this source is the superset (adds supervisory and warning notices)."
+    },
+    {
+      "to": "opensanctions",
+      "type": "influences",
+      "via": "name",
+      "note": "OpenSanctions derives the gb_fca_notices dataset from these notices."
+    },
+    {
+      "to": "uk-sfo-cases",
+      "type": "complements",
+      "via": "firm / individual name",
+      "note": "Serious Fraud Office cases against the same firms and individuals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCA press releases and statements",
+      "url": "https://www.fca.org.uk/news/press-releases",
+      "why": "Narrative around notices; sitemap lists ~3,600 press releases plus statements."
+    },
+    {
+      "name": "FCA Warning List (unauthorised firms)",
+      "url": "https://www.fca.org.uk/scamsmart/warning-list",
+      "why": "Clone and unauthorised firms, linked to FRN."
+    },
+    {
+      "name": "Upper Tribunal (Tax and Chancery) financial services decisions",
+      "url": "https://www.judiciary.uk/judgments/",
+      "why": "Appeals of FCA decisions, in Find Case Law."
+    }
+  ]
+}

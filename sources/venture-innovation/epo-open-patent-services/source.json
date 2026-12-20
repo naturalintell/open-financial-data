@@ -1,0 +1,208 @@
+{
+  "id": "epo-open-patent-services",
+  "name": "EPO Open Patent Services (OPS): worldwide bibliographic and legal-status data",
+  "vertical": "venture-innovation",
+  "publisher": "European Patent Office",
+  "jurisdiction": "Global",
+  "homepage": "https://www.epo.org/en/searching-for-patents/data/web-services/ops",
+  "description": "The EPO's REST web service over its DOCDB master database: bibliographic data, abstracts, classifications (CPC/IPC), applicants and inventors, citations, priority links and INPADOC patent families for about 140 million patent publications from over 100 patent offices, plus legal-status events and the European Patent Register. It is the standard route to non-US patents and to the family links that join a US patent to its EP, WO and Asian counterparts.",
+  "data_types": [
+    "patent bibliographic data",
+    "abstracts",
+    "patent families",
+    "legal status",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "xml"
+  ],
+  "identifiers": [
+    "DOCDB publication number (country, number, kind)",
+    "application number",
+    "priority number",
+    "INPADOC family ID",
+    "CPC/IPC class",
+    "applicant/inventor names"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1782",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Free 'non-paying' use up to 4 GB per calendar week; fair-use charter about 1 Mbit/s; searches return at most 100 records per call and 2,000 per query; EUR 2,800 a year above the free threshold",
+    "endpoints": [
+      "https://ops.epo.org/3.2/auth/accesstoken",
+      "https://ops.epo.org/3.2/rest-services/published-data/search/biblio",
+      "https://ops.epo.org/3.2/rest-services/published-data/publication/docdb/{number}/biblio",
+      "https://ops.epo.org/3.2/rest-services/family/publication/docdb/{number}",
+      "https://ops.epo.org/3.2/rest-services/legal/publication/docdb/{number}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Registration with acceptance of the OPS terms yields an OAuth consumer key and secret (free), after which it is a documented REST API. Hard limits: 100 hits per call, 2,000 hits per query and 4 GB a week free, so a harvest must be sliced by day and authority and takes many months. Not live-tested (anonymous requests return 403, an invalid client returns 401, confirming the endpoints)."
+  },
+  "license": {
+    "name": "EPO OPS terms and conditions (non-exclusive licence)",
+    "url": "https://www.epo.org/en/service-support/ordering/terms-and-conditions/ops-terms-and-conditions",
+    "redistribution": "no",
+    "notes": "Users may include the data in their own products but may not make the data as such available to the public or copy and distribute it as such (clause 3.2). Keep the harvest private and republish only derived products."
+  },
+  "size": {
+    "records_estimate": 140000000,
+    "bytes_estimate": 250000000000,
+    "tokens_estimate": 70000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "epo-publication-server",
+      "google-patents-public-data",
+      "lens-org-patents-scholarly"
+    ],
+    "method": "Not measured (no key). DOCDB covers over 140M publications (EPO DOCDB page: frontfile 3 GB zipped, backfile about 200 GB zipped); usable content per record (title, abstract where present, classes, parties, citations, priority) about 1.8 KB = about 250 GB; divided by 3.4 bytes/token (json/xml convention). The free quota of 4 GB a week means roughly 200 GB a year, so most of this is reachable only on the paid tier or via the DOCDB bulk licence. Audit 2026-12: Audit: DOCDB records are mostly classification codes, party names, citations and priority links, with only a title and abstract in prose (about 130 tokens x 140M records = about 18B), so kind is tabular, not mixed. Title and abstract text is already held by google-patents-public-data, so unique fraction 0.3.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://developers.epo.org/ and click Register; fill in the form and accept the OPS terms and conditions (the free non-paying tier allows up to 4 GB a week). Confirm the activation email.",
+      "Log in at https://developers.epo.org/, open My Apps, and create an app (any name, no callback needed). Copy its Consumer Key and Consumer Secret.",
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored) and add two lines: EPO_OPS_KEY=<consumer key> and EPO_OPS_SECRET=<consumer secret>.",
+      "Run ./ofd test epo-open-patent-services. Credentials are sent only to ops.epo.org."
+    ],
+    "env": [
+      "EPO_OPS_KEY",
+      "EPO_OPS_SECRET"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "python-epo-ops-client (45 degrees)",
+      "url": "https://github.com/ip-tools/python-epo-ops-client",
+      "license": "Apache-2.0",
+      "used": "yes",
+      "notes": "OAuth token flow (Basic auth to /3.2/auth/accesstoken), throttling headers and search/biblio ranges; re-implemented with the shared http helper, no code copied."
+    },
+    {
+      "name": "EPO OPS reference guide and Swagger (developers.epo.org)",
+      "url": "https://developers.epo.org/",
+      "license": "EPO terms",
+      "used": "yes",
+      "notes": "Endpoint list and CQL fields (pd, pn, ap, pa, cpc)."
+    },
+    {
+      "name": "epo-cli (smcronin)",
+      "url": "https://github.com/smcronin/epo-cli",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "CLI covering both OPS and the keyless European Publication Server."
+    }
+  ],
+  "prior_art_searched": "EPO developer portal, GitHub (python-epo-ops-client, epo-cli, patent_client), PyPI.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "After the key and secret are set: day-by-day, authority-by-authority harvest of biblio records (EP, WO, US, GB, DE, FR, JP, CN, KR), newest first, one JSONL per day, resumable; a byte log pauses at 3.5 GB per week. Per-document family and legal-status calls are not included and would need more quota."
+  },
+  "edges": [
+    {
+      "to": "epo-publication-server",
+      "type": "complements",
+      "via": "EP publication number",
+      "note": "Full text of the EP documents that OPS describes bibliographically."
+    },
+    {
+      "to": "uspto-patent-grants-fulltext",
+      "type": "joins_on",
+      "via": "INPADOC family / priority number",
+      "note": "US members of EP families."
+    },
+    {
+      "to": "uspto-patent-applications-fulltext",
+      "type": "joins_on",
+      "via": "priority number",
+      "note": "US applications claiming the same priority."
+    },
+    {
+      "to": "patentsview",
+      "type": "complements",
+      "via": "family",
+      "note": "US-only disambiguated entities versus global families."
+    },
+    {
+      "to": "cipo-canada-patents",
+      "type": "complements",
+      "via": "priority / family numbers",
+      "note": "Canadian members."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "applicant name",
+      "note": "Applicant to legal entity matching."
+    },
+    {
+      "to": "cordis-eu-research-projects",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "EU-funded patenting."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "applicant name",
+      "note": "EU-regulated issuers with patent portfolios."
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "EU and EPC legal framework for European patents."
+    }
+  ],
+  "leads": [
+    {
+      "name": "EPO DOCDB bulk (worldwide bibliographic data)",
+      "url": "https://www.epo.org/en/searching-for-patents/data/bulk-data-sets/docdb",
+      "why": "200 GB backfile and weekly frontfiles under the EPO database licence; the right route for complete harvests."
+    },
+    {
+      "name": "EPO European Patent Register (Register Plus) data",
+      "url": "https://www.epo.org/en/searching-for-patents/data/web-services/register",
+      "why": "Procedural status, oppositions, unitary patent status."
+    },
+    {
+      "name": "EPO Worldwide Legal Status (INPADOC) bulk",
+      "url": "https://www.epo.org/en/searching-for-patents/data/bulk-data-sets/inpadoc",
+      "why": "Legal events (lapses, transfers) across offices."
+    },
+    {
+      "name": "EPO PATSTAT Global / Online",
+      "url": "https://www.epo.org/en/searching-for-patents/business/patstat",
+      "why": "The research database used in most academic patent economics; licensed."
+    },
+    {
+      "name": "WIPO PATENTSCOPE and PCT statistics",
+      "url": "https://patentscope.wipo.int/",
+      "why": "International filings; WIPO IP Statistics Data Center has free aggregates."
+    },
+    {
+      "name": "Japan Patent Office J-PlatPat / bulk data",
+      "url": "https://www.j-platpat.inpit.go.jp/",
+      "why": "Japanese patents; bulk access via INPIT registration."
+    },
+    {
+      "name": "CNIPA patent data (China)",
+      "url": "https://pss-system.cponline.cnipa.gov.cn/",
+      "why": "Chinese filings; no open bulk, gather through Google Patents / PATSTAT."
+    },
+    {
+      "name": "KIPRIS Plus (Korea) open API",
+      "url": "https://plus.kipris.or.kr/",
+      "why": "Korean IP data, key required."
+    }
+  ]
+}

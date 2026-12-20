@@ -1,0 +1,151 @@
+{
+  "id": "us-state-entity-filing-events",
+  "name": "US state entity formation and filing events (NY daily filings, CO transaction history, OR new businesses)",
+  "vertical": "entities-ownership",
+  "publisher": "New York Department of State, Colorado Secretary of State, Oregon Secretary of State (via Socrata)",
+  "jurisdiction": "US",
+  "homepage": "https://data.ny.gov/Government-Finance/Daily-Corporation-and-Other-Entity-Filing-Data/k4vb-judh",
+  "description": "The event stream of a company's life at the state registry: formations, assumed names, biennial statements, registered-agent changes, mergers, amendments, dissolutions. NY gives daily filings with filer, process-service address and merger constituent names; Colorado gives 21.9M entity transaction rows (articles of incorporation through dissolution) keyed on entity id; Oregon posts the last month's new-business list (38k rows, several per business). This is the timeline layer on top of the static registers in us-state-business-registries.",
+  "data_types": [
+    "entity events",
+    "incorporation",
+    "dissolution",
+    "mergers",
+    "registered agents"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "NY DOS ID",
+    "CO entityid",
+    "transaction id",
+    "entity name",
+    "filing date"
+  ],
+  "update_frequency": "daily (NY, CO); monthly (OR)",
+  "coverage": {
+    "start": "1990s (CO); rolling recent (NY daily); latest month (OR)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Socrata anonymous throttling; 50,000 rows per request",
+    "endpoints": [
+      "https://data.ny.gov/resource/k4vb-judh.csv",
+      "https://data.colorado.gov/resource/casm-dbbj.csv",
+      "https://data.oregon.gov/resource/esjy-u4fc.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SODA CSV. Colorado transaction history alone is 21.9M rows (about 440 requests)."
+  },
+  "license": {
+    "name": "Open data (state portals, terms vary)",
+    "url": "https://data.ny.gov/",
+    "redistribution": "conditional",
+    "notes": "State open-data terms. Filer and registered-agent names may be individuals."
+  },
+  "size": {
+    "records_estimate": 22054081,
+    "bytes_estimate": 3338250737,
+    "tokens_estimate": 1192232406,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "us-state-business-registries"
+    ],
+    "method": "Row counts from count(*): CO 21,932,172 x 150 bytes/row (first 200 rows) + NY 83,592 x 489 + OR 38,317 x 197 = 3.34 GB; / 2.8 bytes per token measured. Unique fraction 0.9 because entity names and status overlap the registers in us-state-business-registries.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Socrata SODA API (official)",
+      "url": "https://dev.socrata.com/docs/queries/",
+      "license": "n/a",
+      "used": "yes",
+      "notes": "$limit/$offset/$order=:id paging, same pattern as the sibling us-state-business-registries source."
+    }
+  ],
+  "prior_art_searched": "data.ny.gov, data.colorado.gov, data.oregon.gov catalogs through the Socrata discovery API; GitHub for Socrata state-registry loaders.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per dataset. Full run is about 450 paged requests (3.3 GB), resumable per page. NY dataset is a rolling daily extract (83k rows now), re-run periodically; OR esjy-u4fc is the last month only. Fix applied in a later check: row counts now read from the .json endpoint (the .csv endpoint returned CSV that the JSON helper could not parse, which broke every full run)."
+  },
+  "edges": [
+    {
+      "to": "us-state-business-registries",
+      "type": "complements",
+      "via": "NY DOS ID / CO entityid",
+      "note": "Events (this source) against the current-state registers."
+    },
+    {
+      "to": "ucc-filings",
+      "type": "complements",
+      "via": "entity name / state organization id",
+      "note": "A formation event precedes the first UCC-1 filed against the entity."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "company name, state of incorporation",
+      "note": "Form D issuers appear in state registries months before or after their first raise."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "entity name / state of incorporation",
+      "note": "Public registrants' state-level filing trail; join by name and state."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "legal name",
+      "note": "Entities that obtain LEIs."
+    },
+    {
+      "to": "sec-form-15-deregistrations",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Dissolution and merger events mirror an SEC deregistration."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "via": "jurisdiction + company number",
+      "note": "OpenCorporates aggregates the same registers."
+    },
+    {
+      "to": "delaware-division-of-corporations",
+      "type": "complements",
+      "via": "entity name, file number",
+      "note": "Delaware holds most public-company incorporations; its filing history is the blocked counterpart of this timeline layer."
+    },
+    {
+      "to": "us-bankruptcy-claims-registers",
+      "type": "complements",
+      "via": "entity name",
+      "note": "Dissolution after a Chapter 11 plan follows in the state record."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Washington Secretary of State corporations bulk",
+      "url": "https://ccfs.sos.wa.gov/",
+      "why": "Entity and filing history; search-only, bulk by request."
+    },
+    {
+      "name": "Massachusetts corporate database extract",
+      "url": "https://corp.sec.state.ma.us/",
+      "why": "Bulk by paid request."
+    }
+  ]
+}

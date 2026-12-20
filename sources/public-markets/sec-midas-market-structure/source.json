@@ -1,0 +1,142 @@
+{
+  "id": "sec-midas-market-structure",
+  "name": "SEC MIDAS Market Structure Data Sets",
+  "vertical": "public-markets",
+  "publisher": "US Securities and Exchange Commission (Division of Trading and Markets)",
+  "jurisdiction": "US",
+  "homepage": "https://www.sec.gov/marketstructure/downloads.html",
+  "description": "Market quality metrics computed by the SEC from MIDAS (all order, quote, trade and cancel messages from US national exchanges): per-security daily metrics (spreads, depth, cancel-to-trade ratios, hidden volume, trade size), by exchange, by market-cap/price/volatility decile, and quote-life hazard and conditional cancel distributions, from 2012. They are the regulator's own view of how fast and fragmented the equity market is.",
+  "data_types": [
+    "market quality metrics",
+    "quote life",
+    "spreads and depth"
+  ],
+  "formats": [
+    "csv in zip"
+  ],
+  "identifiers": [
+    "ticker symbol",
+    "exchange",
+    "security type"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2012-01",
+    "end": "2026-09"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "SEC fair access: 10 requests/second, User-Agent must declare a contact email.",
+    "endpoints": [
+      "https://www.sec.gov/data-research/sec-markets-data/marketstructuredata-security",
+      "https://www.sec.gov/files/opa/data/market-structure/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Six landing pages linking to zips (file names discoverable only from the pages; the series pages and the link pattern /files/opa/data/market-structure/<series>/<name>.zip were verified on the live pages). About 9.8 GB zipped in about 230 files; contact email needed."
+  },
+  "license": {
+    "name": "US Government work published by the SEC (no separate licence)",
+    "url": "https://www.sec.gov/about/privacy-information#dissemination",
+    "redistribution": "yes",
+    "notes": "SEC public data may be freely redistributed."
+  },
+  "size": {
+    "records_estimate": 350000000,
+    "bytes_estimate": 39000000000,
+    "tokens_estimate": 11700000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Not measured by download; sizes taken from the six SEC pages: Metrics by Individual Security 60 quarterly zips about 0.99 GB; by Security and Exchange 59 zips about 7.3 GB (68 MB in 2012 to 201 MB in 2026); Hazards and Survivors 53 zips about 0.72 GB; Conditional Cancel 53 zips about 0.79 GB; decile and exchange summaries 15 MB. Total about 9.8 GB zipped. ASSUMED 4x zip ratio for numeric CSV = 39 GB, at about 110 bytes per row = 350M rows, / 3.0 bytes per token = 13B tokens. The earlier 1.5 GB placeholder ignored these published sizes. Per-security-and-exchange files sum to the per-security files (about 10% of the content), so the figure is cut 10% to 11.7B tokens (unique_fraction kept 1.0 because overlap is within this source).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "OFD_CONTACT"
+    ],
+    "steps": [
+      "Open the .env file in the repo root (create an empty one if it does not exist; it is git-ignored).",
+      "Add the line OFD_CONTACT=<an email address SEC can reach you at>, replacing the placeholder, with no quotes. SEC's fair-access policy requires a contact in the User-Agent; the address is sent to sec.gov only.",
+      "Run ./ofd test sec-midas-market-structure and expect 'passed'. If it still says needs_setup, check the line is saved in the repo-root .env and has no spaces around '='."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "SEC market structure data downloads (official)",
+      "url": "https://www.sec.gov/data-research/sec-markets-data",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Landing pages and link pattern read live; /marketstructure/downloads.html is the legacy URL."
+    },
+    {
+      "name": "data.gov catalog entries for SEC market structure",
+      "url": "https://catalog.data.gov/dataset/metrics-by-individual-security",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Confirms zips under sec.gov/files/opa/data/market-structure/ with quarterly names such as individual_security_2025_q3.zip."
+    }
+  ],
+  "prior_art_searched": "SEC pages (read live), data.gov catalog; no maintained third-party downloader found.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts linked zip files (each capped at 5 MB in sample, which truncates the zip). Needs OFD_CONTACT. Full run downloads about 230 zips, 9.8 GB, resumable. Link regex matches the verified href pattern."
+  },
+  "edges": [
+    {
+      "to": "nasdaq-itch-historical",
+      "type": "derived_from",
+      "note": "Same class of exchange message data underlies MIDAS metrics."
+    },
+    {
+      "to": "finra-otc-transparency",
+      "type": "complements",
+      "via": "ticker symbol",
+      "note": "Off-exchange side of market structure."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol master."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "note": "Regulation NMS (17 CFR 242.600-613) and Rule 613 (CAT) frame the data. (edge direction: this dataset records activity regulated by the rule)"
+    },
+    {
+      "to": "sec-fails-to-deliver",
+      "type": "complements",
+      "note": "Another SEC market data series."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "ticker -> CIK",
+      "note": "Issuer linkage."
+    },
+    {
+      "to": "hf-mito0o852-ohlcv-1m",
+      "type": "complements",
+      "via": "symbol",
+      "note": "Audit: same subject from another angle or jurisdiction as hf-mito0o852-ohlcv-1m."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEC Rule 605 execution quality data",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/rule-605-data",
+      "why": "Monthly execution quality by market center."
+    },
+    {
+      "name": "SEC Consolidated Audit Trail (CAT) reports",
+      "url": "https://www.catnmsplan.com/",
+      "why": "CAT public statistics; the data itself is not public."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "sefd-v1-hf",
+  "name": "Stanford EDGAR Filings Dataset v1 (SEFD-v1): 3.8M SEC filings 2022-2025 as MultiMarkdown, on Hugging Face",
+  "vertical": "research-text",
+  "publisher": "Stanford Advanced Financial Technologies Lab (Bettencourt, Ding, Giesecke)",
+  "jurisdiction": "US",
+  "homepage": "https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET",
+  "description": "Every SEC EDGAR filing from January 2022 to June 2025 (3,775,646 filings, 350+ form types), already parsed into layout-faithful MultiMarkdown for language-model training: tables keep merged cells and indentation, XML forms (Forms 3/4/5, 13F, N-PORT, N-CEN, ABS-EE and about 30 more schemas) are rendered as readable disclosures, PDF attachments are OCRed. Each row is one filing with its SEC header metadata prepended. This is the first public release of the corpus described in arXiv 2606.18192, whose authors estimate the full 1994-present archive at 548.9B tokens over 18.5M filings; releases for 1994-2021 and after June 2025 are announced but not out. Use it as a ready-made shortcut for recent filings; the raw archive is sec-edgar-filings.",
+  "data_types": [
+    "filings",
+    "text",
+    "tables"
+  ],
+  "formats": [
+    "parquet",
+    "markdown"
+  ],
+  "identifiers": [
+    "accession number",
+    "CIK",
+    "SIC"
+  ],
+  "update_frequency": "irregular (versioned releases)",
+  "coverage": {
+    "start": "2022-01",
+    "end": "2025-06"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face Hub plain HTTPS downloads, no token for public datasets; the Hub throttles anonymous clients at high concurrency.",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/anonymous-md/EDGAR_FILINGS_DATASET?blobs=true",
+      "https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET/resolve/main/data/parsed/sfd-v1-{yyyy}-{mm}.parquet",
+      "https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET/resolve/main/sample/sfd-v1-sample.parquet"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "42 static Parquet shards (one per filing month, 0.5-0.75 GB each, 41.4 GB in all), no key, no login. The Hub API lists every file with its size."
+  },
+  "license": {
+    "name": "CC BY-NC 4.0 (parsed corpus); underlying SEC filings are US government public records",
+    "url": "https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET",
+    "redistribution": "conditional",
+    "notes": "Non-commercial use only, with attribution; derivative works must keep the notice. The small OCR subset (has_ocr true) is also subject to Mistral AI terms. For commercial use, rebuild from the raw public-domain filings (sec-edgar-filings) with the MIT-licensed parser."
+  },
+  "size": {
+    "records_estimate": 3775646,
+    "bytes_estimate": 41400000000,
+    "tokens_estimate": 152000000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.0,
+    "overlaps_with": [
+      "sec-edgar-filings"
+    ],
+    "method": "Publisher figures from the dataset card and Hub API: 3,775,646 rows, 41.4 GB of zstd Parquet, about 152B tokens with the Qwen3-1.7B tokenizer. The card states that 152B counts the whole parsed_md field including the prepended SEC header metadata, and that the filing body alone is about 111B tokens. Counted as zero unique tokens because every filing is a parse of a filing in sec-edgar-filings. ./ofd test downloaded the publisher sample (125 filings, 2 MB Parquet) and the card; Parquet text cannot be read with the standard library, so tokens were not re-measured here.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "stanford-edgar-parser (Stanford EDGAR Filings Dataset parser)",
+      "url": "https://github.com/Stanford-Advanced-FinTech-Lab-SAFTL/stanford-edgar-filings-dataset",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "The parser that produced this dataset (pip install stanford-edgar-parser; stanford-edgar-parser filing.txt --to_mmd). Not needed to download the release; needed to extend it to other years from raw filings."
+    },
+    {
+      "name": "Hugging Face datasets library",
+      "url": "https://github.com/huggingface/datasets",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "load_dataset(\"anonymous-md/EDGAR_FILINGS_DATASET\", streaming=True) works; the fetcher uses plain HTTPS so it needs no dependency."
+    }
+  ],
+  "prior_art_searched": "Searched the paper, its GitHub repository, PyPI and the Hugging Face Hub for the release and its tooling.",
+  "fetch": {
+    "sample_limit": 1,
+    "sample_limit_meaning": "Any N forces sample mode: README.md, datasheet.md, croissant.json and the publisher sample Parquet (125 filings, 2 MB).",
+    "full_fetch_notes": "Full run downloads all 42 monthly shards (41.4 GB), resumable. Read with pyarrow or duckdb; one row per filing, text in parsed_md. A second copy of the same shards exists at sfd-anonymous/sfd-v1 (45.4 GB, the anonymised review upload); the project README links the repo used here."
+  },
+  "edges": [
+    {
+      "to": "sec-edgar-filings",
+      "type": "derived_from",
+      "via": "accession number",
+      "note": "Parsed form of the same filings; the URL of the raw filing is rebuilt from the accession number."
+    },
+    {
+      "to": "beancounter-hf",
+      "type": "complements",
+      "via": "accession number",
+      "note": "BeanCounter covers 1996-2023 as plain text without numeric tables under ODC-By; SEFD-v1 covers 2022-2025 with tables under a non-commercial licence."
+    },
+    {
+      "to": "edgar-corpus-hf",
+      "type": "complements",
+      "via": "CIK + year",
+      "note": "EDGAR-CORPUS holds only 10-K reports split by Item, 1993-2020."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK",
+      "note": "Filer metadata for each filing."
+    },
+    {
+      "to": "bloomberggpt-finpile",
+      "type": "complements",
+      "via": "",
+      "note": "Open counterpart to the EDGAR part of the closed FinPile corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEFD archive-wide 100k-filing analysis sample",
+      "url": "https://huggingface.co/datasets/sfd-anonymous/sefd-archive-100k-analysis-sample-qwen3-20260524",
+      "why": "Per-filing metadata and token counts (2.97B tokens) behind the 548.9B whole-archive estimate; lets the per-form and per-year token shares be recomputed."
+    },
+    {
+      "name": "EDGAR-Forecast and EDGAR-OCR benchmarks",
+      "url": "https://arxiv.org/abs/2606.18192",
+      "why": "Two benchmarks built from the same filings (forecasting hidden 10-Q values; transcribing complex tables); release location not found yet."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "sbti-targets",
+  "name": "Science Based Targets initiative (SBTi) companies and targets",
+  "vertical": "esg-climate",
+  "publisher": "Science Based Targets initiative",
+  "jurisdiction": "Global",
+  "homepage": "https://sciencebasedtargets.org/target-dashboard",
+  "description": "Every company that has committed to or had validated near-term, long-term or net-zero emissions targets, with ISIN, LEI, sector, region, status and the full target wording, plus a one-row-per-target table (scope, reduction %, base and target year, temperature classification). The cleanest public dataset of corporate climate commitments keyed to securities identifiers.",
+  "data_types": [
+    "corporate climate targets",
+    "commitment status"
+  ],
+  "formats": [
+    "xlsx (converted to csv)"
+  ],
+  "identifiers": [
+    "SBTi id",
+    "ISIN",
+    "LEI",
+    "company name",
+    "location",
+    "sector"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2015",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; three static files.",
+    "endpoints": [
+      "https://files.sciencebasedtargets.org/production/files/companies-excel.xlsx",
+      "https://files.sciencebasedtargets.org/production/files/targets-excel.xlsx",
+      "https://files.sciencebasedtargets.org/production/files/Alpha-Dashboard-Data-Dictionary.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three public Excel downloads linked from the dashboard page, parsed with the standard library."
+  },
+  "license": {
+    "name": "SBTi Website Terms of Use (non-commercial use with attribution; no open data licence)",
+    "url": "https://sciencebasedtargets.org/about-us/website-terms-of-use",
+    "redistribution": "conditional",
+    "notes": "No open licence is attached to the dashboard Excel exports. The Website Terms of Use allow viewing, storing and using site content for research, personal or other non-commercial purposes with credit to the Science Based Targets initiative and a link to the page; any other use needs written permission (info@sciencebasedtargets.org). Treat bulk commercial redistribution as not permitted without permission."
+  },
+  "size": {
+    "records_estimate": 26000,
+    "bytes_estimate": 45040000,
+    "tokens_estimate": 11290000,
+    "kind": "mixed",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Full fetch run during cataloguing: companies (10.9k rows) + targets (15k rows) + dictionary = 45.0 MB of CSV; / 3.99 bytes per token measured by ./ofd test. Raw xlsx kept alongside (8.5 MB).",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SBTi target dashboard Excel exports (official)",
+      "url": "https://sciencebasedtargets.org/target-dashboard",
+      "license": "see terms",
+      "used": "yes",
+      "notes": "The two Excel links are the dashboard's own download buttons."
+    },
+    {
+      "name": "SBTi Alpha-Dashboard-Data-Dictionary",
+      "url": "https://files.sciencebasedtargets.org/production/files/Alpha-Dashboard-Data-Dictionary.xlsx",
+      "license": "see terms",
+      "used": "yes",
+      "notes": "Official field dictionary, fetched with the data."
+    }
+  ],
+  "prior_art_searched": "SBTi site; no maintained third-party scraper needed since the xlsx exports are official.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "limit = data rows per CSV; all three files are downloaded in full either way (about 8 MB) because Excel cannot be range-read. Note sbti_id is stored by Excel as a float (4.0023788E7) and company names contain quotes: parse as CSV text. Full run takes seconds."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Companies carry LEIs.",
+      "via": "LEI"
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "note": "ISIN maps to FIGI and listed securities.",
+      "via": "ISIN"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "note": "Listed US companies can be matched via ISIN/ticker mapping.",
+      "via": "ISIN -> ticker / CIK"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Committed targets versus modelled asset emissions of the same corporate parents.",
+      "via": "parent entity / LEI"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "Target commitments versus reported facility emissions by parent company.",
+      "via": "parent company name"
+    },
+    {
+      "to": "sec-edgar-full-text-search",
+      "type": "reports_on",
+      "note": "Net-zero commitments appear in 10-K climate disclosure text.",
+      "via": "company name"
+    },
+    {
+      "to": "sec-npx-proxy-votes",
+      "type": "influences",
+      "note": "Climate shareholder proposals are voted at companies with and without SBTi commitments.",
+      "via": "ISIN / company"
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "European issuers' annual reports (ESRS climate disclosures) state the same targets.",
+      "via": "LEI"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Net Zero Tracker (ECIU, NewClimate, Oxford, Data-Driven EnviroLab)",
+      "url": "https://zerotracker.net/",
+      "why": "Net-zero pledges of 4,000+ companies, cities and regions; check data download terms."
+    },
+    {
+      "name": "Climate Action 100+ Net Zero Company Benchmark",
+      "url": "https://www.climateaction100.org/net-zero-company-benchmark/",
+      "why": "Indicator-level scores for 170 focus companies."
+    },
+    {
+      "name": "CDP open data (corporate disclosures)",
+      "url": "https://www.cdp.net/en/data",
+      "why": "Corporate questionnaire responses; scores via request or licence, some open datasets via Google Cloud."
+    },
+    {
+      "name": "TPI Transition Pathway Initiative company data",
+      "url": "https://www.transitionpathwayinitiative.org/data",
+      "why": "Management quality and carbon performance scores, downloadable CSV."
+    },
+    {
+      "name": "InfluenceMap LobbyMap",
+      "url": "https://lobbymap.org/",
+      "why": "Corporate climate lobbying scores; link to lobbying registries."
+    },
+    {
+      "name": "UN Global Compact Communications on Progress",
+      "url": "https://unglobalcompact.org/participation/report/cop",
+      "why": "Corporate sustainability reports as PDFs; large text corpus."
+    }
+  ]
+}

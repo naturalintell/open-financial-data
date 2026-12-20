@@ -1,0 +1,190 @@
+{
+  "id": "cftc-commitments-of-traders",
+  "name": "CFTC Commitments of Traders (COT) reports",
+  "vertical": "derivatives-commodities",
+  "publisher": "U.S. Commodity Futures Trading Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+  "description": "Weekly positions of traders in US futures and options markets, published each Friday for the preceding Tuesday. One record is one futures contract market for one report date, with long, short and spread open interest split by trader class (producer/merchant, swap dealer, managed money, other reportables, non-reportable) in Legacy, Disaggregated, Traders-in-Financial-Futures and Supplemental (index trader) formats. It is the standard public record of speculative and hedger positioning in energy, metals, agriculture, rates, equity index and FX futures.",
+  "data_types": [
+    "positioning",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "CFTC contract market code",
+    "CFTC commodity code",
+    "CFTC market code (exchange)",
+    "CFTC region code"
+  ],
+  "update_frequency": "weekly (Friday 3:30pm ET)",
+  "coverage": {
+    "start": "1986",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; files are static downloads, fetcher is throttled to 5 requests/s per host",
+    "endpoints": [
+      "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm (index of zips)",
+      "https://www.cftc.gov/files/dea/history/{deacot|deahistfo|fut_disagg_txt_|com_disagg_txt_|fut_fin_txt_|com_fin_txt_|dea_cit_txt_}{YYYY}.zip",
+      "https://publicreporting.cftc.gov/resource/{6dca-aqww|jun7-fc8e|gpe5-46if|kh3c-gbw2|yw9f-hn96|72hh-3qpy|4zgm-a668}.json (keyless Socrata API, 2006+)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static zip files linked from one index page, no key, no limits that matter; about 170 files. The Socrata API (SoQL, paged $limit/$offset) is a second keyless route."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.cftc.gov/webpolicy/index.htm",
+    "redistribution": "yes",
+    "notes": "CFTC publications are US federal government works; the CFTC web policy permits reuse. Cite CFTC as the source."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 1310000000,
+    "tokens_estimate": 300000000,
+    "kind": "tabular",
+    "method": "Summed uncompressed member sizes of all 169 txt zips via HTTP Range (1.90 GB), minus 0.59 GB for the 2006-2016 / 1986-2016 history bundles that overlap the per-year files = about 1.31 GB unique; divided by the 4.38 bytes/token measured by ./ofd test on a 46 MB sample (wide numeric CSV). Row count is the sum of Socrata dataset counts (about 1.0M legacy+disagg+TFF futures-only and combined rows) rounded up for the CIT files.",
+    "confidence": "medium",
+    "corpus_value": "core",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "cot_reports (PyPI)",
+      "url": "https://github.com/NDelventhal/cot_reports",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Downloads the same annual zips from cftc.gov and concatenates them; confirmed the file stems (deacot, fut_disagg_txt, fut_fin_txt, dea_cit_txt). Not needed: one index page lists them all."
+    },
+    {
+      "name": "CFTC Public Reporting Environment (Socrata)",
+      "url": "https://publicreporting.cftc.gov/",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official keyless SODA API for the same reports, usable as an alternative to the zips."
+    }
+  ],
+  "prior_art_searched": "GitHub (cot_reports, cot-reports forks), PyPI, CFTC historical compressed page, CFTC public reporting Socrata portal.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit=N means N zip bundles (newest first). Full run: about 169 zips, 240 MB zipped, 1.9 GB extracted, a few minutes; resumable (a .done marker per bundle). Zips are extracted to text so token counts are measurable. 2006-2016 and 1986-2016 bundles overlap the per-year files; dedupe on report date + contract code when parsing."
+  },
+  "edges": [
+    {
+      "to": "cftc-swaps-report",
+      "type": "complements",
+      "note": "Same regulator; COT covers listed futures positioning, the Swaps Report covers cleared/uncleared swaps."
+    },
+    {
+      "to": "usda-wasde",
+      "type": "complements",
+      "note": "Agricultural futures positioning against USDA supply and demand estimates for the same commodities."
+    },
+    {
+      "to": "usda-nass-quickstats",
+      "type": "complements",
+      "note": "Physical crop and livestock statistics for the commodities positioned in COT."
+    },
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "note": "Energy futures positioning (crude, gas, products) against EIA physical stocks, production and prices."
+    },
+    {
+      "to": "world-bank-commodity-prices",
+      "type": "complements",
+      "via": "commodity",
+      "note": "Monthly spot price benchmarks for the same commodity markets."
+    },
+    {
+      "to": "cftc-enforcement-actions",
+      "type": "complements",
+      "note": "Same regulator; enforcement concerns manipulation and position-limit violations in the markets COT reports on."
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "17 CFR Parts 15-20",
+      "note": "Large trader reporting rules that create the underlying reports (CFTC Parts 15, 17, 18, 19)."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Macro and price series commonly joined with positioning."
+    },
+    {
+      "to": "cboe-historical-data",
+      "type": "complements",
+      "note": "Exchange-side volume and settlement data for listed futures."
+    },
+    {
+      "to": "cme-group-market-data",
+      "type": "complements",
+      "via": "contract market / product",
+      "note": "COT positions are mostly in CME-listed contracts."
+    },
+    {
+      "to": "ice-futures-europe-cot",
+      "type": "complements",
+      "via": "commodity",
+      "note": "The ICE Europe counterpart to US COT."
+    },
+    {
+      "to": "cboe-cfe-futures-statistics",
+      "type": "complements",
+      "via": "futures contract",
+      "note": "Volume and open interest for CFE futures reported in the same COT."
+    },
+    {
+      "to": "cftc-staff-letters",
+      "type": "influences",
+      "via": "17 CFR Part 15 / 17",
+      "note": "Reporting rules and relief for large traders."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CFTC Bank Participation Reports",
+      "url": "https://www.cftc.gov/MarketReports/BankParticipationReports/index.htm",
+      "why": "Monthly US and non-US bank positions in futures, same regulator and contract codes."
+    },
+    {
+      "name": "CFTC Cotton On-Call reports",
+      "url": "https://www.cftc.gov/MarketReports/CottonOnCall/index.htm",
+      "why": "Weekly cotton forward-pricing obligations, small but unique physical-market series."
+    },
+    {
+      "name": "CFTC Financial Data for FCMs",
+      "url": "https://www.cftc.gov/MarketReports/financialfcmdata/index.htm",
+      "why": "Monthly futures commission merchant balance-sheet, segregated funds and customer data (xlsx/pdf)."
+    },
+    {
+      "name": "CFTC Cleared Margin Reports",
+      "url": "https://www.cftc.gov/MarketReports/ClearedMargin/index.htm",
+      "why": "Initial margin held by derivatives clearing organisations by asset class."
+    },
+    {
+      "name": "ICE Futures Europe Commitments of Traders",
+      "url": "https://www.ice.com/marketdata/reports/122",
+      "why": "Weekly COT for ICE Brent, gasoil, TTF, sugar and cocoa; downloadable CSV, complements CFTC coverage outside the US."
+    },
+    {
+      "name": "ESMA MiFID II weekly commodity position reports",
+      "url": "https://www.esma.europa.eu/data-reporting",
+      "why": "EU venues publish weekly position reports for commodity derivatives; the European analogue of COT."
+    }
+  ]
+}

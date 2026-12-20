@@ -1,0 +1,149 @@
+{
+  "id": "wayback-cdx-investor-relations",
+  "name": "Wayback Machine captures of corporate investor-relations sites (CDX + raw HTML)",
+  "vertical": "research-text",
+  "publisher": "Internet Archive",
+  "jurisdiction": "Global",
+  "homepage": "https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md",
+  "description": "Capture lists (timestamp, original URL, digest, length) and archived HTML for issuer investor-relations hosts such as ir.tesla.com or investor.apple.com, obtained from the Wayback CDX server. One capture is one dated snapshot of an IR page: earnings releases, event calendars, governance documents and shareholder letters as they stood at the time, which reconstructs disclosures that issuers later removed.",
+  "data_types": [
+    "web archive captures",
+    "investor relations pages",
+    "press releases"
+  ],
+  "formats": [
+    "jsonl",
+    "html"
+  ],
+  "identifiers": [
+    "URL",
+    "timestamp",
+    "content digest",
+    "issuer host"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1996",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; Internet Archive asks for about 1 request per second per client and may throttle or block heavy crawlers.",
+    "endpoints": [
+      "http://web.archive.org/cdx/search/cdx?url={host}/*&output=json&fl=timestamp,original,mimetype,statuscode,digest,length&filter=statuscode:200&collapse=digest",
+      "https://web.archive.org/web/{timestamp}id_/{original}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Per-host paged CDX queries plus one request per capture at about 1/s; about 2 million captures for a few thousand issuers is weeks of polite crawling. The CDX server can be slow (the 3-host sample takes about 60 s)."
+  },
+  "license": {
+    "name": "Internet Archive terms of use; page content is copyright of the issuer",
+    "url": "https://archive.org/about/terms.php",
+    "redistribution": "no",
+    "notes": "Archived pages are third-party copyright; Archive terms allow research access but not wholesale redistribution. Investor-relations text (releases, filings summaries) is largely factual and issuer-published, but treat as not redistributable."
+  },
+  "size": {
+    "records_estimate": 2400000,
+    "bytes_estimate": 90000000000,
+    "tokens_estimate": 2600000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "sec-8k-current-reports",
+      "common-crawl-finance-domain-index"
+    ],
+    "method": "ASSUMED coverage of about 6,000 issuers x about 400 distinct captures (collapse=digest keeps only changed pages; sample: 20-row limit returned 20 per host for tesla, apple and jpmorgan, the first of which has 600+ in total) = 2.4M captures x 37 KB HTML (sample captures 35-38 KB) = 90 GB HTML; visible text is about 12% of HTML bytes, about 1.1k tokens per page = 2.6e9 tokens. Unique 0.4 because snapshots of a page repeat most of their text and press releases are also filed on 8-K.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "env": [],
+    "steps": []
+  },
+  "prior_art": [
+    {
+      "name": "Wayback CDX Server API docs",
+      "url": "https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md",
+      "license": "AGPL docs",
+      "used": "yes",
+      "notes": "Query parameters and the id_ raw-capture URL form (documentation only, no code copied)."
+    },
+    {
+      "name": "waybackpy",
+      "url": "https://github.com/akamhy/waybackpy",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Python wrapper for CDX and availability APIs."
+    },
+    {
+      "name": "wayback-machine-downloader",
+      "url": "https://github.com/hartator/wayback-machine-downloader",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Ruby site downloader using the same endpoints."
+    }
+  ],
+  "prior_art_searched": "GitHub (waybackpy, wayback-machine-downloader, cdx_toolkit), Internet Archive developer docs.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = CDX rows per host for the first 2 hosts of IR_HOSTS, and the HTML of the first 3 captures. Full run covers the 20 seed hosts only; generate the real host list from EDGAR (business website per CIK in sec-edgar-company-submissions, then probe investor./ir. prefixes), page through CDX with offset, and sleep at least 1 s between requests."
+  },
+  "edges": [
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "issuer website -> ticker/CIK",
+      "note": "IR hosts derive from issuer domains."
+    },
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "issuer, date",
+      "note": "IR press releases versus the 8-K exhibit 99 filed for the same event."
+    },
+    {
+      "to": "common-crawl-finance-domain-index",
+      "type": "complements",
+      "via": "URL",
+      "note": "Second crawl index for the same hosts."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "complements",
+      "via": "issuer, date",
+      "note": "Governance pages versus proxy statements."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "complements",
+      "via": "ticker, date",
+      "note": "Call webcast and transcript pages are linked from IR sites."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "CIK"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Wayback availability / Save Page Now API",
+      "url": "https://archive.org/help/wayback_api.php",
+      "why": "Single-capture lookups."
+    },
+    {
+      "name": "EDGAR company 'website' field (submissions JSON)",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "why": "Seeds IR host discovery."
+    },
+    {
+      "name": "Common Crawl IR hosts via columnar index",
+      "url": "https://github.com/commoncrawl/cc-index-table",
+      "why": "Cheaper first pass than Wayback for current IR pages."
+    }
+  ]
+}

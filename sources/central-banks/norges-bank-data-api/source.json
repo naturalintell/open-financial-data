@@ -1,0 +1,176 @@
+{
+  "id": "norges-bank-data-api",
+  "name": "Norges Bank open data (SDMX): policy rate, exchange rates, money market, liquidity, government securities, F-auctions",
+  "vertical": "central-banks",
+  "publisher": "Norges Bank",
+  "jurisdiction": "NO",
+  "homepage": "https://app.norges-bank.no/query/index.html#/en/",
+  "description": "SDMX 2.1 REST service of the Norwegian central bank with 23 dataflows holding data: the key policy rate and every announcement since 1986, daily exchange rates since 1990, the money market (secured and unsecured volumes and rates by counterparty), structural liquidity forecasts, F-loan auctions, central bank certificates, government bond primary and secondary market, zero-coupon and generic yields, swaps, settlement statistics and regional network survey results. One record is a labelled observation row. Core data for Norwegian monetary policy and the krone.",
+  "data_types": [
+    "policy rates",
+    "exchange rates",
+    "money market",
+    "government bond yields",
+    "liquidity",
+    "auction results"
+  ],
+  "formats": [
+    "csv",
+    "sdmx-json"
+  ],
+  "identifiers": [
+    "dataflow id",
+    "ISO currency pair",
+    "ISIN (government securities)",
+    "date"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1986",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; whole-dataflow downloads complete in seconds to ~40 s.",
+    "endpoints": [
+      "https://data.norges-bank.no/api/dataflow/NB?format=sdmx-json",
+      "https://data.norges-bank.no/api/data/{dataflow}?format=sdmx-csv&startPeriod=1900-01-01"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless; one request per dataflow returns the full history as labelled CSV. MONEY_MARKET (870 MB) and LIQUIDITY_FORECAST (124 MB) are large but single downloads."
+  },
+  "license": {
+    "name": "Norges Bank data terms (free reuse with source attribution)",
+    "url": "https://www.norges-bank.no/en/topics/Statistics/open-data/",
+    "redistribution": "unknown",
+    "notes": "The open-data page could not be shown to state terms (it only describes the API); \"free reuse with attribution\" is UNVERIFIED. Confirm at Norges Bank before redistributing."
+  },
+  "size": {
+    "records_estimate": 9000000,
+    "bytes_estimate": 1213000000,
+    "tokens_estimate": 387000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "bis-central-bank-policy-rates-and-assets"
+    ],
+    "method": "Downloaded every dataflow once with HTTP and summed sizes: 1,213 MB of labelled CSV (MONEY_MARKET 867 MB, LIQUIDITY_FORECAST 124 MB, EXR 61 MB, LIQUIDITY_STATISTICS 43 MB, rest small). Measured 3.13 bytes/token on the sample. Labels are repeated in every row so unique_fraction 0.7 for the redundancy and for policy rate/FX series that also appear in BIS and ECB sets.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Norges Bank open data API documentation",
+      "url": "https://app.norges-bank.no/query/index.html#/en/",
+      "license": "Norges Bank terms",
+      "used": "yes",
+      "notes": "SDMX endpoint pattern and format=sdmx-csv option."
+    },
+    {
+      "name": "sdmx1 / pandasdmx Norges Bank source",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Lists NB as a known source; fetcher uses plain REST instead."
+    }
+  ],
+  "prior_art_searched": "GitHub (sdmx1, pandaSDMX), Norges Bank developer docs.",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "limit = number of dataflows (IR, ANN_KPRA, GOVT_GENERIC_RATES, FAUCTION first), each cut at 2 MB. Full run downloads every dataflow, 1.2 GB, about 5 minutes on a good link; resumable per flow. LENDINGSURVEY is listed but returns 404 (no data)."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "central bank=NO, date",
+      "note": "Norwegian policy rate appears there; full announcement history here."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "ISO currency, date",
+      "note": "EUR/NOK reference rates are ECB-concerted rates."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "complements",
+      "via": "currency, date",
+      "note": "NBIM (Norway's sovereign fund, managed by Norges Bank Investment Management) reports in the same krone and FX regime."
+    },
+    {
+      "to": "nbim-proxy-votes",
+      "type": "complements",
+      "via": "institution=Norges Bank",
+      "note": "NBIM is part of Norges Bank."
+    },
+    {
+      "to": "norway-oslo-newsweb",
+      "type": "influences",
+      "via": "NOK rates, date",
+      "note": "Rate decisions move Oslo-listed issuers."
+    },
+    {
+      "to": "riksbank-swea-api",
+      "type": "complements",
+      "via": "policy rate, FX",
+      "note": "Nordic peer."
+    },
+    {
+      "to": "bis-central-bank-speeches",
+      "type": "complements",
+      "via": "central bank=NO",
+      "note": "Governor speeches."
+    },
+    {
+      "to": "bundesbank-yield-curves",
+      "type": "complements",
+      "via": "maturity, date",
+      "note": "Comparable government yield curves."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series, date",
+      "note": "FRED carries a few Norwegian series."
+    },
+    {
+      "to": "dbnomics",
+      "type": "complements",
+      "via": "provider, series",
+      "note": "DBnomics redistributes Norges Bank series."
+    },
+    {
+      "to": "bis-statistics",
+      "type": "complements",
+      "via": "country=NO",
+      "note": "Same country statistics."
+    },
+    {
+      "to": "boe-statistical-interactive-database",
+      "type": "complements",
+      "via": "central bank rates/FX",
+      "note": "Peer central-bank database"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Norges Bank Monetary Policy Reports, Financial Stability Reports and decisions",
+      "url": "https://www.norges-bank.no/en/news-events/news-publications/",
+      "why": "Policy text for the rate series."
+    },
+    {
+      "name": "Statistics Norway StatBank API",
+      "url": "https://data.ssb.no/api/",
+      "why": "Norwegian macro data."
+    }
+  ]
+}

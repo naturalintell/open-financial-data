@@ -1,0 +1,168 @@
+{
+  "id": "india-gazette-of-india-archive",
+  "name": "Gazette of India and state gazettes: Public Resource mirror on the Internet Archive (about 887,000 issues, OCR text)",
+  "vertical": "regulation",
+  "publisher": "Public Resource (Carl Malamud, Sushant Sinha) mirror of Government of India Directorate of Printing and state gazette presses",
+  "jurisdiction": "IN",
+  "homepage": "https://archive.org/details/gazetteofindia",
+  "description": "One record is one gazette issue or part (central Ordinary and Extraordinary issues, and the gazettes of about 25 states and union territories) with an OCR text file. Notifications of the Ministry of Finance and CBIC (customs, excise, GST), income-tax notices, RBI and SEBI notifications, company-law orders, tenders, name changes and land and licensing notices are mixed with appointments and local matters. The only bulk, text-bearing archive of Indian official notifications, 1860s to November 2026.",
+  "data_types": [
+    "gazette notifications",
+    "OCR text",
+    "statutory orders"
+  ],
+  "formats": [
+    "txt (OCR)",
+    "pdf"
+  ],
+  "identifiers": [
+    "gazette issue identifier",
+    "S.O. / G.S.R. notification number",
+    "issue date"
+  ],
+  "update_frequency": "continuous (new central and state issues added within days)",
+  "coverage": {
+    "start": "1860s (mostly 1947-present)",
+    "end": "2026-11"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "archive.org asks for polite use; helper throttles per host",
+    "endpoints": [
+      "https://archive.org/services/search/v1/scrape?q=collection:gazetteofindia&fields=identifier,item_size&count=10000&cursor=",
+      "https://archive.org/metadata/{identifier}",
+      "https://archive.org/download/{identifier}/{name}_djvu.txt"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless scrape API enumerates the collection, but each of about 887,000 issues needs two requests (file list, then text): about 1.8 million requests, days of throttled crawling, which is per-entity crawling at the rubric's level 3. Text file names differ from the identifier so the metadata call is required; OCR of Hindi and regional-language columns is noisy. Sample mode picks items through advancedsearch (random sort per era) while the full run enumerates through the scrape API; the metadata and download code is shared."
+  },
+  "license": {
+    "name": "Government works republished by Public Resource; collection note says posted for non-commercial purposes only",
+    "url": "https://archive.org/details/gazetteofindia",
+    "redistribution": "conditional",
+    "notes": "The collection description states it is a mirror maintained by Public Resource, not the official source, and is posted for non-commercial purposes only. Indian Copyright Act s.52(1)(q) allows reproduction of government publications, but the mirror's non-commercial wording means commercial model training needs a legal check before use. The crawler used to build it is open source."
+  },
+  "size": {
+    "records_estimate": 887000,
+    "bytes_estimate": 57000000000,
+    "tokens_estimate": 490000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "sebi-circulars-hf",
+      "rbi-regulatory-archive-hf"
+    ],
+    "method": "Item count 887,046 from the archive.org scrape API (collection:gazetteofindia, 2026-12-11). An earlier pass fetched OCR text of 83 random items stratified over six eras: mean 64.7 KB per item (SE 22.9 KB, median 5.8 KB, heavy tail from omnibus volumes), so about 57 GB of OCR text; at 3.5 bytes per token (the 12 mostly English sample files measure 4.59; 3.5 allows for the about 27% non-ASCII Hindi and regional scripts) that is about 16.4B tokens for the whole collection. Financial share re-measured later: 2,000-character chunks of the 12 sample files with at least 3 of a strict list of finance/tax/customs/company-law terms were 4% (2% at 5 terms); an earlier, looser keyword list (which included 'tender') gave 5.9%; a later check lowered the share to 3%: 16.4B x 3% = 0.49B recorded; the whole-corpus figure is 16.4B. Unique fraction 0.9 because RBI and SEBI notifications also exist in the catalogued RBI and SEBI sources.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "sushant354/egazette (crawler that built the collection)",
+      "url": "https://github.com/sushant354/egazette",
+      "license": "MIT or similar, check repo",
+      "used": "consulted",
+      "notes": "Crawls egazette.nic.in and state sites; not needed because the Internet Archive copy is already bulk."
+    },
+    {
+      "name": "Internet Archive scrape API",
+      "url": "https://archive.org/developers/md-read.html",
+      "license": "service terms",
+      "used": "yes",
+      "notes": "Cursor enumeration and per-item metadata/download pattern, same as archive-org-commercial-financial-chronicle."
+    }
+  ],
+  "prior_art_searched": "GitHub (egazette crawler), archive.org collection page and search API, Hugging Face (no dataset of Indian gazette text found).",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit=N takes about N random items spread over six eras (about 70 s for 12). Full run: scrape-API cursor over 887k items (cursor saved in cursor.txt), then metadata plus download per item; expect about 57 GB of OCR text and days of throttled requests. Pre-1980 and non-Latin items give poor OCR; the English columns are usable. Filter to the financial share downstream (central Part II Section 3 notifications, Finance Ministry, CBIC, CBDT, SEBI, RBI, MCA orders). Note: the resume cursor is saved after each 10,000-item page, so an interrupted run repeats up to one page of metadata calls (files already on disk are skipped) and index.jsonl may contain duplicate lines."
+  },
+  "edges": [
+    {
+      "to": "india-bse-nse-filings",
+      "type": "complements",
+      "via": "company name; notification date",
+      "note": "Gazette carries company-law notices and statutory orders affecting listed issuers."
+    },
+    {
+      "to": "rbi-master-directions",
+      "type": "complements",
+      "via": "RBI notification number",
+      "note": "RBI regulations and notifications are gazetted in Part III Section 4."
+    },
+    {
+      "to": "sebi-circulars-hf",
+      "type": "complements",
+      "via": "SEBI notification / regulation citation",
+      "note": "SEBI regulations are notified in the Gazette; circulars implement them."
+    },
+    {
+      "to": "india-mca-company-master",
+      "type": "reports_on",
+      "via": "company name / CIN",
+      "note": "Name changes, strike-offs and Companies Act orders are gazetted."
+    },
+    {
+      "to": "india-ibbi-order-pdfs",
+      "type": "complements",
+      "via": "IBC notification citation",
+      "note": "IBBI regulations and NCLT notifications are gazetted."
+    },
+    {
+      "to": "india-supreme-court-judgments",
+      "type": "complements",
+      "via": "statute and notification citation",
+      "note": "Courts interpret notifications published here."
+    },
+    {
+      "to": "india-high-court-judgments",
+      "type": "complements",
+      "via": "statute and notification citation",
+      "note": "Customs and tax notifications are litigated in High Courts."
+    },
+    {
+      "to": "india-sansad-debates-hf",
+      "type": "complements",
+      "via": "Act title",
+      "note": "Bills debated in Parliament appear as Acts in the Gazette."
+    },
+    {
+      "to": "rbi-regulatory-archive-hf",
+      "type": "complements",
+      "via": "RBI notification number",
+      "note": "RBI notifications gazetted in Part III Section 4 also appear in the RBI regulatory text archive."
+    },
+    {
+      "to": "sebi-orders",
+      "type": "complements",
+      "via": "SEBI regulation citation",
+      "note": "Enforcement orders apply the regulations notified in the Gazette."
+    },
+    {
+      "to": "india-nse-listed-securities",
+      "type": "reports_on",
+      "via": "company name",
+      "note": "Gazette name-change and company-law notices name listed issuers."
+    }
+  ],
+  "leads": [
+    {
+      "name": "egazette.gov.in official site (CAPTCHA-gated search)",
+      "url": "https://egazette.gov.in/",
+      "why": "Official source; the archive.org mirror avoids the CAPTCHA."
+    },
+    {
+      "name": "Indian Kanoon statutes and notifications",
+      "url": "https://indiankanoon.org/",
+      "why": "Court and statute text; terms restrict bulk collection."
+    }
+  ]
+}

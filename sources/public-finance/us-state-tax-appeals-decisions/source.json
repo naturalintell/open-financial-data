@@ -1,0 +1,202 @@
+{
+  "id": "us-state-tax-appeals-decisions",
+  "name": "US state tax appeals decisions: California Office of Tax Appeals and State Board of Equalization opinions, New York Division of Tax Appeals determinations and decisions",
+  "vertical": "public-finance",
+  "publisher": "California Office of Tax Appeals (OTA); New York Division of Tax Appeals and Tax Appeals Tribunal",
+  "jurisdiction": "US",
+  "homepage": "https://ota.ca.gov/opinions/",
+  "description": "Written decisions of two state tax tribunals as PDFs: about 4,300 OTA opinions (2018-present, franchise/income tax and business tax, with precedential flags), about 4,100 historical California State Board of Equalization appeal opinions (1950s-1990s) that OTA re-published, and about 830 New York ALJ determinations and Tax Appeals Tribunal decisions. One record is one reasoned opinion on a taxpayer's dispute with the state: residency, deductions, penalties, sales and use tax, unitary business, limitation periods. State tax adjudication is almost absent from the directory, which holds federal tax rulings and the US Tax Court but no state tribunal.",
+  "data_types": [
+    "tax tribunal opinions",
+    "administrative adjudication"
+  ],
+  "formats": [
+    "pdf"
+  ],
+  "identifiers": [
+    "OTA case number",
+    "SBE case number",
+    "DTA docket number"
+  ],
+  "update_frequency": "continuous (OTA and DTA post new opinions weekly)",
+  "coverage": {
+    "start": "1950",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "ota.ca.gov robots.txt: Crawl-delay 10 seconds. dta.ny.gov robots.txt: no restrictions.",
+    "endpoints": [
+      "https://ota.ca.gov/opinions/ (index of SBE archive PDFs and links to yearly pages)",
+      "https://ota.ca.gov/{year}-franchise-income-tax-opinions/",
+      "https://ota.ca.gov/{year}-business-tax-opinions/",
+      "https://www.dta.ny.gov/determinations/",
+      "https://www.dta.ny.gov/decisions/"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Static HTML index pages and PDF links, no JavaScript. Rated 3 for volume: about 9,250 PDF requests of which about 8,400 on ota.ca.gov, whose robots.txt asks Crawl-delay 10 (fetch.py sleeps 10 s per OTA file: about 23-25 hours, resumable), plus pdftotext conversion. Construction (pdftotext) adds a CPU-only step."
+  },
+  "license": {
+    "name": "California state website: content considered public domain unless otherwise indicated (OTA Conditions of Use, Ownership); NY DTA states no licence",
+    "url": "https://ota.ca.gov/conditions-of-use/",
+    "redistribution": "conditional",
+    "notes": "Read 2026-12: OTA Use Policy says information on the site is generally in the public domain and may be distributed or copied as permitted by law. dta.ny.gov states no terms on the pages checked (robots.txt allows all). Opinions are published adjudications; OTA modern opinions identify individual taxpayers by initial and surname, DTA determinations by full petitioner name, so a downstream release should consider pseudonymising private-individual petitioners. Business and corporate disputes are the finance-relevant bulk."
+  },
+  "size": {
+    "records_estimate": 9250,
+    "bytes_estimate": 3500000000,
+    "tokens_estimate": 31000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counts from the live index pages (re-run 2026-12): 4,349 distinct OTA PDFs across the 2018-2026 yearly and precedential pages (precedential lists repeat yearly ones; fetch.py now fetches each URL once and drops org chart and errata notices), 4,088 SBE archive PDFs on /opinions/ (+ a few more matched by name), DTA 597 determinations and 231 decisions: about 9,250 PDFs. Words per PDF measured with plain pdftotext (no -layout) on the sample: modern OTA 849-3,054 words (earlier 14-file mean 2,090), SBE 1,623-2,090 (mean 1,970), DTA 837, 4,572, 8,140 (mean about 4,500). Tokens at 1.5 per word (ofd.tokens.estimate_text convention for legal prose with citations): OTA 4,300 x 3.1k = 13.5M, SBE 4,127 x 3.0k = 12.2M, DTA 828 x 6.8k = 5.6M, together about 31M. The earlier 38M figure counted pdftotext -layout output, whose padding spaces inflate characters per token. SBE scans carry an OCR layer; its error rate is not measured.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OTA and DTA own opinion indexes",
+      "url": "https://ota.ca.gov/opinions/",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "The fetcher walks these index pages; no bulk file or API exists."
+    }
+  ],
+  "prior_art_searched": "GitHub, PyPI and Hugging Face searches for California OTA, State Board of Equalization and NY Division of Tax Appeals scrapers or datasets found none. Pile of Law and Harvard CAP hold court opinions, not these tribunals.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "About 9,250 PDFs, about 3.5 GB (OTA modern mean 0.4 MB, SBE 0.45 MB, DTA 0.3 MB). OTA host: honour the 10 s delay (fetch.py sleeps 10 s per OTA file; DTA has none). Resumable: existing files are skipped; each PDF is fetched once even if several index pages list it; files are named <yyyymm upload folder>_<name> so same-named opinions do not collide; org chart and errata notices are skipped; failed downloads are counted in the notes and picked up on re-run. Convert with pdftotext (no -layout, to avoid padding); SBE PDFs are older scans with an OCR layer."
+  },
+  "edges": [
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "via": "Internal Revenue Code sections cited",
+      "note": "Federal tax adjudication; the state tribunals decide the conformity and state-specific questions."
+    },
+    {
+      "to": "irs-written-determinations",
+      "type": "complements",
+      "via": "tax issue",
+      "note": "Federal administrative rulings versus state tribunal opinions on the same kinds of questions."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "statute citations (26 USC, Cal. Rev. & Tax. Code)",
+      "note": "Opinions apply and cite statutes."
+    },
+    {
+      "to": "ca-leginfo-pubinfo",
+      "type": "reports_on",
+      "via": "California Revenue and Taxation Code section",
+      "note": "The California code that the OTA applies."
+    },
+    {
+      "to": "irs-internal-revenue-manual",
+      "type": "complements",
+      "via": "tax procedure",
+      "note": "Federal exam and collection procedure behind state-federal audit referrals."
+    },
+    {
+      "to": "germany-bfh-tax-decisions",
+      "type": "complements",
+      "via": "tax adjudication",
+      "note": "The German federal tax court decisions; same genre in another jurisdiction."
+    },
+    {
+      "to": "harvard-case-law",
+      "type": "complements",
+      "via": "case citations",
+      "note": "Appellate state tax cases that review tribunal outcomes."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "tax regulations",
+      "note": "Federal tax regulations cited in opinions."
+    },
+    {
+      "to": "hf-mitchel-us-tax-court-opinions",
+      "type": "complements",
+      "via": "Internal Revenue Code and state conformity issues",
+      "note": "Federal tax adjudication in bulk text; state tribunals decide the state-law half of the same disputes."
+    },
+    {
+      "to": "uk-upper-tribunal-tax-chancery-decisions",
+      "type": "complements",
+      "via": "tax adjudication",
+      "note": "Same genre, UK tribunal."
+    },
+    {
+      "to": "canada-a2aj-case-law",
+      "type": "complements",
+      "via": "tax adjudication",
+      "note": "Canadian courts and tribunals incl. tax decisions."
+    },
+    {
+      "to": "korea-precedents-hf-law-go-kr",
+      "type": "complements",
+      "via": "tax tribunal cases",
+      "note": "Korean tax-tribunal cases in the same genre."
+    },
+    {
+      "to": "brazil-repojus-court-decisions-hf",
+      "type": "complements",
+      "via": "tax appeals (CARF)",
+      "note": "Brazilian administrative tax appeals in the same genre."
+    },
+    {
+      "to": "taxcalc-policy-parameters",
+      "type": "reports_on",
+      "via": "federal tax law parameters",
+      "note": "Federal parameters that state conformity disputes refer to."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Texas Comptroller administrative hearings decisions (STAR)",
+      "url": "https://star.comptroller.texas.gov/",
+      "why": "Texas tax hearing decisions and rulings; not tested."
+    },
+    {
+      "name": "Washington Board of Tax Appeals decisions",
+      "url": "https://bta.wa.gov/",
+      "why": "State tax tribunal decisions."
+    },
+    {
+      "name": "Wisconsin Tax Appeals Commission decisions",
+      "url": "https://tac.wi.gov/",
+      "why": "State tax tribunal decisions."
+    },
+    {
+      "name": "Tax Court of Canada and CRA technical interpretations",
+      "url": "https://decision.tcc-cci.gc.ca/",
+      "why": "Canadian tax adjudication."
+    }
+  ],
+  "construction": {
+    "method": "extract",
+    "summary": "Tribunal opinion PDFs (text layer) are converted to plain text.",
+    "inputs": [
+      "PDF opinions listed on ota.ca.gov and dta.ny.gov"
+    ],
+    "steps": [
+      "./ofd fetch us-state-tax-appeals-decisions (full run, about 25 hours because of the OTA 10 s crawl delay; re-run until no failed downloads are reported)",
+      "for f in $(find out -name '*.pdf'); do pdftotext \"$f\" \"${f%.pdf}.txt\"; done  (plain mode, not -layout)",
+      "drop texts under 300 words (orders, notices)"
+    ],
+    "tools": [
+      "poppler pdftotext (GPL, used as an external command, not linked)"
+    ],
+    "compute": "CPU only; about 9,000 PDFs convert in under 10 minutes"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mexico-banxico-sie",
+  "name": "Banco de Mexico Sistema de Informacion Economica (SIE) REST API",
+  "vertical": "central-banks",
+  "publisher": "Banco de Mexico (Banxico)",
+  "jurisdiction": "MX",
+  "homepage": "https://www.banxico.org.mx/SieAPIRest/service/v1/",
+  "description": "Banxico's SIE exposes over 100,000 series ids through a REST API (about 118,800 ids are listed on the public SIE directory pages, mostly SF financial-system series, plus SR real-sector, SP prices, SM, SG, SN, SL, SE): FIX and other exchange rates, TIIE and CETES interest rates, the target rate, INPC inflation, monetary aggregates, credit and bank balance sheets, balance of payments, public finances and surveys. JSON by series id and date range; Spanish metadata. The primary source for Mexican monetary and market data.",
+  "data_types": [
+    "time series",
+    "exchange rates",
+    "interest rates"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "idSerie (e.g. SF43718 FIX, SP1 INPC)"
+  ],
+  "update_frequency": "daily to quarterly depending on series",
+  "coverage": {
+    "start": "1950s (series dependent)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "Documented: 200 queries per 5 minutes and 10,000 per calendar day per token (the token is disabled until the period ends if exceeded); up to 20 series per call. The fetcher pauses 1.6 s between calls.",
+    "endpoints": [
+      "https://www.banxico.org.mx/SieAPIRest/service/v1/series/{ids}/datos/{from}/{to}",
+      "https://www.banxico.org.mx/SieAPIRest/service/v1/series/{id}",
+      "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector={n}&accion=consultarCuadro&idCuadro={CFxxx}&locale=es  (keyless: HTML table pages that list series ids)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Token needs a human step (image-CAPTCHA form, no email). The API has no series-listing route, so the full run first crawls the keyless SIE directory (624 tables, about 1.6 GB of HTML, to harvest about 118,800 ids), then needs about 5,900 calls at 20 series each: about 2.7 hours at the 200-per-5-minutes limit, inside one day's 10,000-call quota. Some harvested ids may not be queryable; the fetcher retries a failing batch one id at a time."
+  },
+  "license": {
+    "name": "Banxico SIE terms of use (accepted when requesting the token)",
+    "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/token",
+    "redistribution": "unknown",
+    "notes": "Terms are linked from the token page (a 'Salvedad de uso' disclaimer) and were not read in full; confirm redistribution before publishing."
+  },
+  "size": {
+    "records_estimate": 21000000,
+    "bytes_estimate": 950000000,
+    "tokens_estimate": 320000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "ASSUMED from measured id counts, not from data (no token): the keyless SIE directory pages list 118,774 distinct series ids (624 tables). Assuming about 60% are queryable with data and a mean of about 300 observations each (monthly and quarterly dominate, a few thousand daily) gives about 21M observations; at about 45 bytes per JSON observation = 950 MB; at 3 bytes/token about 320M tokens. The true figure could be several times lower or higher: re-measure with the first keyed run.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "BANXICO_TOKEN"
+    ],
+    "steps": [
+      "Open https://www.banxico.org.mx/SieAPIRest/service/v1/token in a browser (it is the token page named in the API's own 'Token invalido' error).",
+      "In the 'Solicitar token' section read the distorted security-image text (use 'Intentar otra imagen' if unreadable), type it into 'Codigo de seguridad' and press 'Generar token'. No account or email is asked for.",
+      "Copy the 64-character token shown on the page; it is generated once and can be reused within the limits (200 calls per 5 minutes, 10,000 per day).",
+      "Add the line BANXICO_TOKEN=<your token> to the repo's .env file (do not commit it).",
+      "Verify: ./ofd test mexico-banxico-sie  (expects status passed and series_00000.json with observations in .samples/mexico-banxico-sie). The token page also has a 'Consultar estado' box to check whether the token is blocked."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "Banxico SIE API documentation",
+      "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/doc/consultaDatosSerieRango",
+      "license": "Banxico",
+      "used": "yes",
+      "notes": "URL grammar, Bmx-Token header, 20-series batches, range syntax, documented limits (200 per 5 minutes, 10,000 per day); route confirmed live (answers 'Token invalido')."
+    },
+    {
+      "name": "Banxico SIE directory (SieInternet)",
+      "url": "https://www.banxico.org.mx/SieInternet/",
+      "license": "Banxico",
+      "used": "yes",
+      "notes": "Public HTML tables whose pages list series ids; used to build the id list the API does not provide."
+    },
+    {
+      "name": "siebanxicor (R) / banxicoR / sie-banxico (PyPI)",
+      "url": "https://github.com/search?q=SieAPIRest",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Community clients for the same API."
+    }
+  ],
+  "prior_art_searched": "Banxico docs, GitHub, PyPI.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "Not live-tested: the API needs a token that only a person can request. limit=N fetches the first N documented seed series (FIX, TIIE, CETES, target rate, UDI, INPC...) from 2020. Full run: crawls the SIE directory (sectors, then each CF table page, ids cached in catalog/<table>.json; resumable) to harvest about 118,800 ids, then requests them 20 per call from 1900-01-01, pausing 1.6 s per call (200 calls per 5 minutes); files series_NNNNN.json, resumable. About 5,900 calls: run within one day's 10,000-call quota. The directory crawl was tested keylessly (624 tables fetched, ids harvested); the API calls themselves are untested."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country MX, policy rate",
+      "note": "Cross-country policy-rate comparison."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country MX, series",
+      "note": "IMF-harmonised series."
+    },
+    {
+      "to": "mexico-inegi-enoe-microdata",
+      "type": "complements",
+      "via": "date, region",
+      "note": "Household labour microdata alongside the macro series."
+    },
+    {
+      "to": "mexico-inegi-enigh",
+      "type": "complements",
+      "via": "date",
+      "note": "Household income and expenditure survey for the same economy."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "USD/MXN and rates",
+      "note": "US series that Mexican rates and the peso track."
+    },
+    {
+      "to": "brazil-bcb-focus-expectations",
+      "type": "complements",
+      "via": "central bank series",
+      "note": "Regional peer: Brazil's expectations survey."
+    },
+    {
+      "to": "argentina-bcra-statistics-api",
+      "type": "complements",
+      "via": "central bank series",
+      "note": "Regional peer: Argentina's central-bank series."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CNBV Portafolio de Informacion (bank and securities statistics)",
+      "url": "https://www.gob.mx/cnbv/acciones-y-programas/portafolio-de-informacion",
+      "why": "Bank-by-bank balance sheets and loan portfolios for Mexico; Excel/portal downloads."
+    },
+    {
+      "name": "BMV / Grupo BMV issuer disclosures (eventos relevantes)",
+      "url": "https://www.bmv.com.mx/",
+      "why": "Issuer filings for Mexico's exchange; no keyless API verified."
+    },
+    {
+      "name": "Diario Oficial de la Federacion (DOF)",
+      "url": "https://www.dof.gob.mx/",
+      "why": "Mexican official gazette (laws and regulations); site did not respond to automated requests when tested."
+    },
+    {
+      "name": "datos.gob.mx CNBV datasets",
+      "url": "https://datos.gob.mx/api/3/action/package_search?q=cnbv",
+      "why": "Keyless CKAN with two CNBV packages."
+    },
+    {
+      "name": "INEGI BIE / indicator API",
+      "url": "https://www.inegi.org.mx/servicios/api_indicadores.html",
+      "why": "Macro indicators; token required."
+    },
+    {
+      "name": "Banxico SIE analytic tables (consultarCuadroAnalitico, 615 CA tables)",
+      "url": "https://www.banxico.org.mx/SieInternet/",
+      "why": "Analytic views of the same series; not crawled for ids, but may expose series that no CF table lists."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "bcb-pix-statistics",
+  "name": "Banco Central do Brasil Pix Open Data (transactions, municipalities, fraud, keys)",
+  "vertical": "central-banks",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.bcb.gov.br/dataset/pix",
+  "description": "Monthly statistics on Pix, Brazil's instant payment system: transaction counts and values by payer and receiver type, region, age band, initiation method and purpose; Pix value and volume per municipality; receipts by business size and CNAE sector; fraud contestations and refunds under the MED mechanism; Pix keys held per participant institution; and registered users in the DICT directory. It is the most granular public record of a national instant-payment rail anywhere.",
+  "data_types": [
+    "time series",
+    "payments statistics",
+    "instant payments",
+    "regional statistics"
+  ],
+  "formats": [
+    "json",
+    "odata"
+  ],
+  "identifiers": [
+    "IBGE municipality code",
+    "ISPB (participant id)",
+    "CNAE section",
+    "AnoMes (YYYYMM)"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2020-11",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; the Olinda service rejects very large responses so each month is pulled separately",
+    "endpoints": [
+      "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/{Function}(...)?$filter=AnoMes eq YYYYMM&$format=json",
+      "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless OData; the function parameter is ignored and $skip is unsupported, so the fetcher filters by month (about 62 months x 5 datasets, 300 requests)."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0",
+    "url": "https://dadosabertos.bcb.gov.br/dataset/pix",
+    "redistribution": "conditional",
+    "notes": "The CKAN record for this dataset on the BCB open data portal states licence odc-odbl (ODbL 1.0: attribution and share-alike for derived databases). The portal's /pages/termodeuso page does not carry terms text. ODbL permits redistribution with attribution and share-alike."
+  },
+  "size": {
+    "records_estimate": 1400000,
+    "bytes_estimate": 400000000,
+    "tokens_estimate": 125000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sample of the 2 most recent months of all datasets = 16.2 MB and 53,098 rows (about 8 MB and 26.5k rows per month). Early months are smaller (Pix launched 2020-11 and the breakdown cardinality grew), so assume about 6.5 MB per month on average over 62 months = 400 MB; divided by 3.2 bytes/token measured by ./ofd test = 125M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "python-bcb",
+      "url": "https://github.com/wilsonfreitas/python-bcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Wrapper for the Olinda OData services; confirmed endpoint names. The Pix functions need hand-built query strings."
+    },
+    {
+      "name": "BCB Pix open data documentation",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Function and field names."
+    }
+  ],
+  "prior_art_searched": "BCB dados abertos portal, GitHub (python-bcb, brazilian central bank pix scripts).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit=N pulls the N newest non-empty months of every dataset (about 8 MB per month, 90 s for N=2). Full run is about 62 months x 5 datasets = 310 requests plus the DICT user file; month files are skipped when present so it resumes."
+  },
+  "edges": [
+    {
+      "to": "bcb-payment-means-and-spi-statistics",
+      "type": "complements",
+      "via": "AnoMes",
+      "note": "Pix volumes alongside TED, boleto, card and cheque totals and SPI settlement statistics."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "IBGE municipality code",
+      "note": "Brazilian credit statistics by region; same geography as Pix per-municipality totals."
+    },
+    {
+      "to": "ecb-payments-statistics",
+      "type": "complements",
+      "via": "instant credit transfers",
+      "note": "Euro area credit transfer and instant (TIPS) statistics; Pix is the comparable Brazilian rail."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country, instrument",
+      "note": "CPMI Red Book carries Brazil's annual payment totals."
+    },
+    {
+      "to": "rbi-payment-system-indicators",
+      "type": "complements",
+      "via": "UPI vs Pix",
+      "note": "India's UPI monthly indicators, the other large instant-payment system."
+    },
+    {
+      "to": "hkma-svf-licensees-register",
+      "type": "complements",
+      "via": "instant payment and e-wallet participants",
+      "note": "Comparable fast-payment and stored-value ecosystem in Hong Kong."
+    },
+    {
+      "to": "imf-financial-access-survey",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Supply-side financial access indicators, including digital payments adoption, for Brazil."
+    },
+    {
+      "to": "world-bank-global-findex",
+      "type": "complements",
+      "via": "country, year",
+      "note": "Findex survey of digital payments use among Brazilian adults."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Cadastro de instituicoes autorizadas (payment institutions and IFs)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/instituicoespagamento",
+      "why": "Register of licensed payment institutions in Brazil; joins on ISPB to ChavesPix."
+    },
+    {
+      "name": "BCB Pix DICT and MED regulation (Resolucao BCB 1/2020)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/pix",
+      "why": "Rules text for the Pix scheme."
+    },
+    {
+      "name": "BCB Open Finance Brasil participants and API performance",
+      "url": "https://openfinancebrasil.org.br/",
+      "why": "Brazil's mandatory open finance directory and standards."
+    }
+  ]
+}

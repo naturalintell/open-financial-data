@@ -1,0 +1,177 @@
+{
+  "id": "epa-rsei",
+  "name": "EPA Risk-Screening Environmental Indicators (RSEI) public release data v2312 (TRI-based toxicity-weighted exposure, 1988-2022)",
+  "vertical": "esg-climate",
+  "publisher": "US Environmental Protection Agency",
+  "jurisdiction": "US",
+  "homepage": "https://www.epa.gov/rsei",
+  "description": "RSEI converts every TRI chemical release and transfer into a toxicity-weighted, population-weighted modelled exposure score. The public-release tables give facilities (with parent company, FRS ID, DUNS, NAICS and coordinates), chemicals and toxicity weights, TRI submissions, releases by media pounds and score, offsite transfers, and the modelled score by 810 m grid cell. It turns raw TRI pounds into a comparable health-risk measure by company and parent, a standard input for environmental-liability and ESG toxicity scoring.",
+  "data_types": [
+    "toxicity-weighted exposure scores",
+    "facility registry",
+    "chemical releases by media",
+    "offsite transfers"
+  ],
+  "formats": [
+    "csv (zipped)"
+  ],
+  "identifiers": [
+    "FacilityID / TRI facility id",
+    "FRSID",
+    "DUNS and ParentDUNS",
+    "StandardizedParentCompany",
+    "CAS number",
+    "NAICS",
+    "FIPS",
+    "grid cell"
+  ],
+  "update_frequency": "annual (v2312 covers reporting year 2022)",
+  "coverage": {
+    "start": "1988",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None stated; static files on EPA's gaftp server.",
+    "endpoints": [
+      "https://gaftp.epa.gov/rsei/Current_Version/V2312_RY2022/Public_Release_Data/RSEIv2312_Public_Release_Data.zip",
+      "https://gaftp.epa.gov/rsei/Older_Versions/"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless 448 MB zip of ten CSV tables, readable member by member over HTTP Range requests."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.epa.gov/rsei/rsei-data-and-modeling",
+    "redistribution": "yes",
+    "notes": "EPA publishes RSEI without restriction. The facility table includes the public contact name, phone and email fields TRI collects; treat those as personal data when building a corpus. No separate licence page: the data are US federal government works served by EPA (the generic EPA web-policies page no longer resolves)."
+  },
+  "size": {
+    "records_estimate": 22000000,
+    "bytes_estimate": 2000000000,
+    "tokens_estimate": 770000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "epa-tri"
+    ],
+    "method": "Zip member listing: ten CSVs total 1,999,699,577 bytes uncompressed (elements 1.23 GB, releases 425 MB, submissions 307 MB, facilities 28 MB); / 2.59 bytes per token measured by ./ofd test on the first 200 rows of each table = 770M tokens. Submissions and releases tables restate TRI form data held in epa-tri, so unique_fraction 0.5 (the modelled scores and grid cells are new).",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EPA RSEI Data and Results page and data dictionary",
+      "url": "https://www.epa.gov/rsei/rsei-data-and-modeling",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File layout of the public release zip."
+    },
+    {
+      "name": "US EPA GitHub organisation (no maintained RSEI parser found)",
+      "url": "https://github.com/USEPA",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Table relationships (Submission -> Release -> Element)."
+    },
+    {
+      "name": "Toxics Tracker / RSEI Easy",
+      "url": "https://www.epa.gov/rsei/ways-get-rsei-results",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Desktop GUI over the same tables."
+    }
+  ],
+  "prior_art_searched": "EPA RSEI pages, gaftp directory listing, GitHub search for RSEI parsers.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows per CSV table read from the remote zip (elements table cut after N rows, never fully read). Full run saves the single 448 MB zip. Older versions (Version236_RY2016 ... Version2311_RY2021) are in /Older_Versions/ and are leads; the 3.0 GB disaggregated and aggregated grid-cell files are separate downloads."
+  },
+  "edges": [
+    {
+      "to": "epa-tri",
+      "type": "derived_from",
+      "note": "RSEI scores are computed from TRI form R and offsite transfer data.",
+      "via": "TRI facility id, submission number, CAS number"
+    },
+    {
+      "to": "epa-frs",
+      "type": "joins_on",
+      "note": "The facility table carries the FRS registry id.",
+      "via": "FRSID"
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "joins_on",
+      "note": "Same facilities and parents report greenhouse gases to GHGRP.",
+      "via": "FRSID / StandardizedParentCompany"
+    },
+    {
+      "to": "epa-echo",
+      "type": "joins_on",
+      "note": "ECHO compliance and penalties for the scored facilities.",
+      "via": "FRSID"
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "note": "Roll facility scores up to listed parent companies.",
+      "via": "StandardizedParentCompany (name match)"
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Parent and subsidiary matching to legal entities.",
+      "via": "parent company name / DUNS"
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "joins_on",
+      "note": "Population-weighted exposure geography.",
+      "via": "FIPS, ZIP"
+    },
+    {
+      "to": "bls-qcew",
+      "type": "joins_on",
+      "note": "Industry employment alongside exposure by NAICS and county.",
+      "via": "NAICS, county FIPS"
+    },
+    {
+      "to": "census-saipe",
+      "type": "complements",
+      "note": "Poverty and exposure for environmental justice analysis.",
+      "via": "county FIPS"
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "note": "EPCRA Section 313 rules that create the TRI data RSEI scores.",
+      "via": "40 CFR Part 372"
+    }
+  ],
+  "leads": [
+    {
+      "name": "RSEI older versions (v236 to v2311, RY2016-2021)",
+      "url": "https://gaftp.epa.gov/rsei/Older_Versions/",
+      "why": "Prior releases with differing toxicity weights; only needed to reproduce older analyses."
+    },
+    {
+      "name": "RSEI disaggregated and aggregated grid-cell data",
+      "url": "https://gaftp.epa.gov/rsei/Current_Version/V2312_RY2022/Disaggregated_Grid_Cell/",
+      "why": "Modelled scores per 810 m cell; very large."
+    },
+    {
+      "name": "RSEI RSEI_Queries zip (858 MB)",
+      "url": "https://gaftp.epa.gov/rsei/Current_Version/V2312_RY2022/RSEI_Queries/rsei_queries_v2312.zip",
+      "why": "Prejoined Access query layouts."
+    }
+  ]
+}

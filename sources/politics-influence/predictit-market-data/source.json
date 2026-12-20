@@ -1,0 +1,135 @@
+{
+  "id": "predictit-market-data",
+  "name": "PredictIt political prediction markets (public market-data snapshot)",
+  "vertical": "politics-influence",
+  "publisher": "PredictIt (Aristotle Inc., Victoria University of Wellington)",
+  "jurisdiction": "US",
+  "homepage": "https://www.predictit.org/api/marketdata/all/",
+  "description": "One record is a PredictIt market (an election, nomination, legislative or policy question) with its contracts, last trade price, best buy and sell yes/no prices and status. PredictIt is a regulated US political-events market, so prices are a cross-checkable probability signal against Polymarket and Kalshi for elections, regulation and Fed-adjacent political events.",
+  "data_types": [
+    "prediction market prices",
+    "contract metadata"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "market id",
+    "contract id"
+  ],
+  "update_frequency": "live (documented as refreshed about once a minute)",
+  "coverage": {
+    "start": "present snapshot",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Documented as one request per minute for the all-markets feed.",
+    "endpoints": [
+      "https://www.predictit.org/api/marketdata/all/",
+      "https://www.predictit.org/api/marketdata/markets/{id}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Single keyless GET. Only the current snapshot exists; history needs a scheduled poller or a paid/academic data request."
+  },
+  "license": {
+    "name": "PredictIt terms of use (market data feed)",
+    "url": "https://www.predictit.org/support/terms-and-conditions",
+    "redistribution": "unknown",
+    "notes": "No explicit data licence on the API page; treat as personal and research use and check the terms before redistributing."
+  },
+  "size": {
+    "records_estimate": 156,
+    "bytes_estimate": 372000,
+    "tokens_estimate": 118000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "One snapshot is 372 KB for 156 markets (curl measured); ./ofd test measured 3.15 bytes per token, so about 118k tokens per snapshot. History would multiply this by the number of polls but is not available from the source.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "PredictIt Market Data API (official endpoint)",
+      "url": "https://www.predictit.org/api/marketdata/all/",
+      "license": "see terms",
+      "used": "yes",
+      "notes": "Endpoint fetched directly; response schema inspected live."
+    }
+  ],
+  "prior_art_searched": "GitHub (predictit api wrappers), PredictIt research page.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of markets kept from the one snapshot. Full run is the same single request; schedule it (cron) at 1/minute or slower to accumulate history, writing a new snapshots/<ts>.json each time. Historical data is not offered at a public URL (the earlier research-request page now returns 404)."
+  },
+  "edges": [
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "complements",
+      "note": "Same US political questions priced on a crypto venue.",
+      "via": "event / question text"
+    },
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "complements",
+      "note": "CFTC-regulated venue for the same events.",
+      "via": "event / question text"
+    },
+    {
+      "to": "manifold-markets",
+      "type": "complements",
+      "note": "Play-money markets on the same events.",
+      "via": "question text"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "reports_on",
+      "note": "Market candidates map to FEC candidate ids.",
+      "via": "candidate names"
+    },
+    {
+      "to": "congress-legislators",
+      "type": "joins_on",
+      "note": "Contracts naming incumbents map to bioguide ids.",
+      "via": "candidate / member name"
+    },
+    {
+      "to": "voteview",
+      "type": "complements",
+      "note": "Ideology scores of the legislators markets price."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Macro series the markets on elections and shutdown events move against."
+    },
+    {
+      "to": "metaculus-forecasts",
+      "type": "complements",
+      "via": "question text",
+      "note": "Same political events forecast by a crowd without money at stake."
+    },
+    {
+      "to": "mit-election-lab-returns",
+      "type": "complements",
+      "via": "state, office, year",
+      "note": "Resolved election outcomes to score PredictIt prices against."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PredictIt academic historical data",
+      "url": "https://www.predictit.org/resources/research",
+      "why": "Daily history on request."
+    }
+  ]
+}

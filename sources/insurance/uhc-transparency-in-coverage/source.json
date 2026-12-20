@@ -1,0 +1,178 @@
+{
+  "id": "uhc-transparency-in-coverage",
+  "name": "UnitedHealthcare Transparency in Coverage machine-readable files",
+  "vertical": "insurance",
+  "publisher": "UnitedHealthcare (UnitedHealth Group), published under the federal Transparency in Coverage rule",
+  "jurisdiction": "US",
+  "homepage": "https://transparency-in-coverage.uhc.com/",
+  "description": "Monthly JSON files UnitedHealthcare must publish for every group and individual health plan: a table-of-contents index per plan, negotiated in-network rates by provider (NPI and TIN) and billing code, and out-of-network allowed amounts. The listing API exposes 158,937 blobs, among them 8,309 in-network rate files of up to 15 GB gzip each. It is the largest public record of negotiated US healthcare prices between a payer and its providers.",
+  "data_types": [
+    "negotiated rates",
+    "provider networks",
+    "plan index"
+  ],
+  "formats": [
+    "json",
+    "json.gz"
+  ],
+  "identifiers": [
+    "NPI",
+    "TIN (EIN)",
+    "plan EIN / HIOS plan ID",
+    "billing code (CPT, HCPCS, DRG, NDC)",
+    "network name"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "2022 (rule effective 1 July 2022)",
+    "end": "present (current month snapshot is listed)"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key. One listing call returns a 41 MB JSON of all blobs. Downloads redirect to expiring Azure Blob SAS URLs and support Range. The server returns 403 for the stock python-urllib User-Agent; the project's honest User-Agent is accepted.",
+    "endpoints": [
+      "https://transparency-in-coverage.uhc.com/api/v1/uhc/blobs/",
+      "https://transparency-in-coverage.uhc.com/api/v1/uhc/blobs/download/{yyyy-mm-dd}/{file name}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Keyless listing API, but a defensible full collection is about 155 GB gzip chosen by size bucket (one representative per 2 percent size band; the full 108 TB listing is not practical), JSON that expands about 20x (measured 19.6x and 22x on the first 80 MB of two 15 GB files), and a dedup heuristic that is not proven: files in the same size band have different bytes (first 40 MB of compressed data differs), so the share of genuinely repeated content is unverified. Rated 3 because of volume, streaming JSON parsing and the unproven dedup."
+  },
+  "license": {
+    "name": "Federal mandate to publish; no explicit licence",
+    "url": "https://www.cms.gov/healthplan-price-transparency",
+    "redistribution": "unknown",
+    "notes": "Published to satisfy 45 CFR 147.212. No licence or terms found on the portal. Rates name provider NPIs and TINs, which are business identifiers. Check UnitedHealthcare's site terms before redistributing."
+  },
+  "size": {
+    "records_estimate": 1000000000,
+    "bytes_estimate": 2800000000000,
+    "tokens_estimate": 900000000000,
+    "kind": "tabular",
+    "method": "Deduplicated, deliberately conservative. The live listing sums to 108.4 TB gzip over 8,309 in-network files, but many differ by under 0.1 percent in size (the same national network repeated per employer plan). Collapsing files into 2 percent size buckets leaves 245 distinct sizes totalling 155 GB gzip (146 GB in 17 buckets above 1 GB). Measured gzip expansion on two small real files is 26.9x (3.2 MB) and 17.7x (40 MB); 155 GB x 18 = 2.8 TB raw JSON. Measured 3.2 bytes per token on 500 KB of the 40 MB file, 2.6 on the smaller; 2.8 TB / 3.1 = 0.9 trillion tokens. Un-deduplicated this would be about 630 trillion tokens, which is not claimed. Expansion of the 15 GB files was not measured. Re-check: expansion of the large files was measured at 19.6x and 22x on the first 80 MB of two 15 GB gzip files (multi-member gzip). The 2 percent-bucket dedup is a heuristic: same-size files are not byte-identical, so treat the figure as an upper bound on unique content; it is not counted toward the easy-difficulty headline. AUDIT: reclassified marginal. The files are one national network rate table repeated per employer plan: rows of NPI, TIN, billing code and a negotiated price, no prose, and the dedup that would make the figure unique is unverified (files in one size band are not byte-identical). Kept in the map as a price-transparency reference; counts zero toward the headline.",
+    "confidence": "low",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "CMSgov/price-transparency-guide",
+      "url": "https://github.com/CMSgov/price-transparency-guide",
+      "license": "no licence stated (US Gov repo)",
+      "used": "yes",
+      "notes": "Official schema and file definitions for in-network, allowed-amount and table-of-contents files."
+    },
+    {
+      "name": "UHC Transparency in Coverage portal and blob API",
+      "url": "https://transparency-in-coverage.uhc.com/",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "Listing endpoint (/api/v1/uhc/blobs/) found by inspecting the portal and verified live; not formally documented."
+    },
+    {
+      "name": "UpFront95/mrf-tool",
+      "url": "https://github.com/UpFront95/mrf-tool",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "Service-line rate extraction from MRFs; a later parsing stage reference, not used for download."
+    }
+  ],
+  "prior_art_searched": "GitHub (transparency in coverage machine readable files, mrf parser), CMS price transparency guide, UHC portal.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit counts files per kind: N plan index files plus N in-network files of 1-5 MB gzip. limit=None now downloads the listing plus one in-network-rates file per 2 percent size bucket (about 250 files, 155 GB gzip, resumable). Set ALL_BLOBS=True in fetch.py for everything (108 TB gzip plus about 150k small index/allowed-amount files); index and allowed-amount files are otherwise skipped. Download URLs are redirects to short-lived SAS tokens, so resume by re-requesting the listing, not a saved redirect. Other insurers publish the same schema (Anthem, Aetna, Cigna, Humana, Blues): see leads."
+  },
+  "edges": [
+    {
+      "to": "cms-marketplace-plan-puf",
+      "type": "joins_on",
+      "via": "HIOS plan ID / issuer",
+      "note": "Marketplace plans list machine-readable URLs that lead to files like these (machine-readable-url-puf)."
+    },
+    {
+      "to": "dol-form-5500",
+      "type": "joins_on",
+      "via": "plan sponsor EIN",
+      "note": "Index files carry the sponsor EIN as plan_id; Form 5500 gives the same employer plan's participants and premiums."
+    },
+    {
+      "to": "irs-eo-business-master-file",
+      "type": "joins_on",
+      "via": "provider TIN (EIN)",
+      "note": "Provider group TINs in rate files match hospital and clinic EINs in IRS exempt-organization records."
+    },
+    {
+      "to": "cms-medical-loss-ratio",
+      "type": "complements",
+      "via": "issuer",
+      "note": "Negotiated prices on one side, premiums and claims spending on the other."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "45 CFR 147.212; 29 CFR 2590.715-2715A3",
+      "note": "The Transparency in Coverage final rule requires these files."
+    },
+    {
+      "to": "federal-register",
+      "type": "implements",
+      "via": "CFR citation",
+      "note": "Final rule (85 FR 72158) and later updates."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "issuer parent",
+      "note": "UnitedHealth Group discusses network contracting and price transparency risk in its filings."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Anthem / Elevance MRF index",
+      "url": "https://www.anthem.com/machine-readable-file/search/",
+      "why": "Largest Blue payer: monthly table-of-contents and in-network files, same schema."
+    },
+    {
+      "name": "Aetna (CVS) MRF",
+      "url": "https://health1.aetna.com/app/public/#/one/insurerCode=AETNACVS_I&brandCode=ALICFI/machine-readable-transparency-in-coverage",
+      "why": "Third big national payer; open index of file links."
+    },
+    {
+      "name": "Cigna MRF",
+      "url": "https://www.cigna.com/legal/compliance/machine-readable-files",
+      "why": "Monthly index with huge in-network files."
+    },
+    {
+      "name": "Humana MRF",
+      "url": "https://developers.humana.com/syntheticdata/Resource/PCTFilesList?fileType=innetwork",
+      "why": "Public file list for Humana plans."
+    },
+    {
+      "name": "Blue Cross Blue Shield plans' MRF pages (e.g. BCBS Illinois, Florida Blue, Highmark)",
+      "url": "https://www.cms.gov/healthplan-price-transparency/resources",
+      "why": "Each BCBS licensee publishes its own files."
+    },
+    {
+      "name": "Hospital price transparency files (45 CFR 180)",
+      "url": "https://www.cms.gov/hospital-price-transparency",
+      "why": "Companion rule for hospital standard charges; CSV/JSON per hospital."
+    },
+    {
+      "name": "NPPES NPI Registry bulk data",
+      "url": "https://download.cms.gov/nppes/NPI_Files.html",
+      "why": "Provider names and taxonomies for the NPIs in rate files; monthly full dissemination."
+    },
+    {
+      "name": "Turquoise Health open price data",
+      "url": "https://turquoise.health/",
+      "why": "Commercial aggregator; not open, noted for cross-check."
+    }
+  ]
+}

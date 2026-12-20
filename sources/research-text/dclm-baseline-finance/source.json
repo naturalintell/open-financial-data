@@ -1,0 +1,143 @@
+{
+  "id": "dclm-baseline-finance",
+  "name": "DCLM-Baseline 1.0: model-filtered Common Crawl text, finance share",
+  "vertical": "research-text",
+  "publisher": "DataComp-LM (ML Foundations) with Apple, UW, TRI and others",
+  "jurisdiction": "Global",
+  "homepage": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+  "description": "DCLM-Baseline is the top-quality tenth of the DCLM Common Crawl pool (2013-2022 dumps, Resiliparse extraction, Bloom-filter dedup), selected by a fastText classifier trained on instruction-style text: about 4T tokens in 27,837 JSONL.zst shards. One record is one web page with text, URL, WARC id and fastText score.",
+  "data_types": [
+    "web page text",
+    "news and commentary",
+    "business and finance web text"
+  ],
+  "formats": [
+    "jsonl.zst"
+  ],
+  "identifiers": [
+    "URL",
+    "WARC-Record-ID"
+  ],
+  "update_frequency": "static snapshot (new versions irregular)",
+  "coverage": {
+    "start": "2013",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "No key. Hugging Face resolve URLs; the tree API pages at 1,000 entries (28 pages).",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/mlfoundations/dclm-baseline-1.0/tree/main?recursive=true&limit=1000",
+      "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0/resolve/main/global-shard_{g}_of_10/local-shard_{l}_of_10/shard_{n}_processed.jsonl.zst"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static files, no key, simple tree listing. 27,837 shards, 7.2 TB; finance cut needs a filter pass. Needs zstd."
+  },
+  "license": {
+    "name": "CC-BY-4.0 for the compilation; page text remains third-party",
+    "url": "https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0",
+    "redistribution": "conditional",
+    "notes": "Common Crawl Terms of Use apply to the underlying pages."
+  },
+  "size": {
+    "records_estimate": 77000000,
+    "bytes_estimate": 420000000000,
+    "tokens_estimate": 100000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.1,
+    "overlaps_with": [
+      "dolma3-pool-cc-finance-business",
+      "nemotron-cc-finance",
+      "common-crawl-main-wet",
+      "fineweb-hf"
+    ],
+    "method": "Count: tree API lists 27,837 .zst shards, 7.196 TB compressed (6 sampled shards 198-281 MB, mean 224 MB). Measured on 6 MB prefixes of those 6 shards (15,454 documents, 82.7 MB of text): 2.30 text bytes per compressed byte, 4.11 bytes per token, mean document 5.4 KB. Whole set = 7.2 TB x 2.30 / 4.11 = 4.0T tokens (matches the roughly 4T the authors state). Finance share: keyword classifier flagged 4.6% of text bytes, strict 1.8%; with 60-70% precision 2.5% is used (range 1.8% to 4.6%) = 1.0e11 tokens. Unique fraction 0.1: the baseline is a classifier-selected subset of the DCLM pool, and Dolma 3 reuses the same pool extractions and covers the same dumps with a global dedup, so most pages are already in Dolma 3 or Nemotron-CC.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "mlfoundations/dclm",
+      "url": "https://github.com/mlfoundations/dclm",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Pipeline and fastText filter."
+    },
+    {
+      "name": "DCLM-pool on Common Crawl contrib",
+      "url": "https://data.commoncrawl.org/contrib/datacomp/DCLM-pool/index.html",
+      "license": "CC terms",
+      "used": "consulted",
+      "notes": "The unfiltered pool the baseline is selected from; larger and not a separate route to unique text."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset card, GitHub mlfoundations/dclm, Common Crawl contrib page for DCLM-pool.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of shards from the first two tree pages, each cut to its first 2 MB and decoded with zstd. Full run lists the tree (28 pages) and downloads 27,837 shards (7.2 TB), resumable; then filter by keyword density. Low value per byte compared with Dolma 3's topic folders."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-main-wet",
+      "type": "derived_from",
+      "note": "Selected from the DCLM pool built on the main crawls.",
+      "via": "URL, crawl id"
+    },
+    {
+      "to": "dolma3-pool-cc-finance-business",
+      "type": "complements",
+      "note": "Dolma 3 reuses the DCLM-pool extractions.",
+      "via": "URL"
+    },
+    {
+      "to": "nemotron-cc-finance",
+      "type": "complements",
+      "note": "Nemotron-CC compares itself against and overlaps this set.",
+      "via": "URL"
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "note": "Same crawls, different filter.",
+      "via": "URL"
+    },
+    {
+      "to": "redpajama-v2-cc-finance",
+      "type": "complements",
+      "note": "Same crawls.",
+      "via": "URL"
+    },
+    {
+      "to": "allenai-c4-en-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping Common Crawl pages."
+    },
+    {
+      "to": "finefineweb-finance",
+      "type": "complements",
+      "via": "URL",
+      "note": "Overlapping finance pages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "DCLM-pool (unfiltered, Common Crawl contrib)",
+      "url": "https://data.commoncrawl.org/contrib/datacomp/DCLM-pool/index.html",
+      "why": "240T-token pool of Resiliparse extractions for all dumps to 2022; the largest cleaned-text route if raw volume is wanted."
+    },
+    {
+      "name": "Zyda-2",
+      "url": "https://huggingface.co/datasets/Zyphra/Zyda-2",
+      "why": "5T mix of DCLM, FineWeb-Edu, Dolma CC and Stack; derived, adds nothing new."
+    }
+  ]
+}

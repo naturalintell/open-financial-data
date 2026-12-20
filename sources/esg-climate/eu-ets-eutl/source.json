@@ -1,0 +1,172 @@
+{
+  "id": "eu-ets-eutl",
+  "name": "EU Emissions Trading System registry data (EUTL, Union Registry public extracts)",
+  "vertical": "esg-climate",
+  "publisher": "European Commission, DG CLIMA (EU ETS Union Registry)",
+  "jurisdiction": "EU",
+  "homepage": "https://union-registry-data.ec.europa.eu/",
+  "description": "The official public extracts of the EU ETS: installations, aircraft operators and shipping companies with account-holder names, LEIs and company registration numbers, yearly verified emissions, free allocation and surrendered units (2005-2030 grid), registry holdings, account and transaction lists, and yearly compliance and verified-emissions workbooks. Connects carbon cost and allowance flows to named companies across the EU/EEA.",
+  "data_types": [
+    "verified emissions",
+    "allowance allocation",
+    "compliance",
+    "transactions",
+    "account holders"
+  ],
+  "formats": [
+    "csv.gz",
+    "zip",
+    "xlsx"
+  ],
+  "identifiers": [
+    "installation identifier + registry code",
+    "account identifier",
+    "account holder LEI",
+    "company registration number",
+    "permit id"
+  ],
+  "update_frequency": "daily extracts; yearly compliance reports (April/May)",
+  "coverage": {
+    "start": "2005",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; Azure blob and climate.ec.europa.eu downloads (HEAD requests to climate.ec.europa.eu can return HTTP 429).",
+    "endpoints": [
+      "https://union-registry-data.ec.europa.eu/api/data-download",
+      "https://dlsclimabi.blob.core.windows.net/public-data/eutlpublic_prod/extracts/_all_extracts/{account,operator,operators_yearly_activity,registry_holdings}/*_daily.csv.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "The registry's download page loads a JSON file list (undocumented, used by community tools); 15 files, 70 MB in total."
+  },
+  "license": {
+    "name": "CC BY 4.0 (EU legal notice)",
+    "url": "https://commission.europa.eu/legal-notice_en",
+    "redistribution": "conditional",
+    "notes": "Attribution to the European Commission, EU ETS Union Registry; indicate changes."
+  },
+  "size": {
+    "records_estimate": 3500000,
+    "bytes_estimate": 514000000,
+    "tokens_estimate": 183500000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured: operators_daily 25.2k rows / 7.4 MB, operators_yearly_activity 654k rows / 82.3 MB, accounts 50.8k rows / 7.3 MB (gunzipped). Transactions zip 41.5 MB compressed holds a 417 MB CSV (per the Zenodo package built from it). Total 514 MB; / 2.8 bytes per token (assumed numeric CSV, gz files are not measured by ./ofd test). The yearly compliance and verified-emissions xlsx are the same figures as the yearly activity table and are excluded from the count.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "vegardege/euets-scraper",
+      "url": "https://github.com/vegardege/euets-scraper",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Library and CLI for the older EEA EU ETS datahub; different source, same data family."
+    },
+    {
+      "name": "jabrell/eutl_scraper (EUETS.INFO)",
+      "url": "https://github.com/jabrell/eutl_scraper",
+      "license": "see repository",
+      "used": "consulted",
+      "notes": "Scrapy spiders for the EUTL web pages and the pipeline that now reads the same Azure blob extracts; also publishes a processed Zenodo data package (CC BY 4.0)."
+    },
+    {
+      "name": "Keremozdemirra/eu-ets-mcp",
+      "url": "https://github.com/Keremozdemirra/eu-ets-mcp",
+      "license": "see repository",
+      "used": "yes",
+      "notes": "Documents the union-registry-data.ec.europa.eu/api/data-download listing and the daily CSV extracts; this fetcher follows the same listing."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for EUTL scrapers; Union Registry data page and its JSON listing.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "Sample and full fetch the same 15 files; in sample mode files over 8 MB are cut at 3 MB (so the sample transactions zip is truncated and unreadable). Full run is about 70 MB. File names for the xlsx change yearly, hence the listing is read at run time. Zenodo 10.5281/zenodo.24013118 has a cleaned data package (527 MB) as an alternative."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "note": "Account-holder LEI column.",
+      "via": "ACCOUNT_HOLDER_LEI"
+    },
+    {
+      "to": "esma-firds-fitrs",
+      "type": "complements",
+      "note": "EUA and EUA derivative instruments traded on exchanges.",
+      "via": "instrument"
+    },
+    {
+      "to": "eur-lex",
+      "type": "governs",
+      "note": "Directive 2003/87/EC and the Registry Regulation (EU) 2019/1122 define the system."
+    },
+    {
+      "to": "epa-ghgrp",
+      "type": "complements",
+      "note": "US facility-level reporting counterpart.",
+      "via": "facility"
+    },
+    {
+      "to": "climate-trace",
+      "type": "complements",
+      "note": "Modelled emissions for the same installations.",
+      "via": "installation location"
+    },
+    {
+      "to": "entsoe-transparency",
+      "type": "complements",
+      "note": "Power generation by unit and fuel for EU electricity plants.",
+      "via": "plant"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "influences",
+      "note": "ETS reform is a lobbying target of listed organisations.",
+      "via": "organisation"
+    },
+    {
+      "to": "esef-filings-xbrl-org",
+      "type": "complements",
+      "note": "Issuer annual reports state EU ETS cost and allowance positions.",
+      "via": "LEI"
+    }
+  ],
+  "leads": [
+    {
+      "name": "EEX EUA auction results and spot/futures prices",
+      "url": "https://www.eex.com/en/market-data/environmental-markets/auction-market",
+      "why": "Primary auction prices and volumes to pair with registry flows."
+    },
+    {
+      "name": "European Commission carbon market reports and ETS data viewer",
+      "url": "https://climate.ec.europa.eu/eu-action/carbon-markets/eu-emissions-trading-system-eu-ets/ets-data-viewer_en",
+      "why": "Aggregates and policy text."
+    },
+    {
+      "name": "Zenodo EU ETS Data Package (Abrell)",
+      "url": "https://zenodo.org/records/24013118",
+      "why": "Cleaned 17-table package with NACE codes, installation coordinates and ORBIS links."
+    },
+    {
+      "name": "UK ETS Authority registry data",
+      "url": "https://www.gov.uk/government/collections/participating-in-the-uk-ets",
+      "why": "UK scheme after Brexit; registry holder reports as PDFs/xlsx."
+    },
+    {
+      "name": "California cap-and-trade / CARB mandatory reporting",
+      "url": "https://ww2.arb.ca.gov/our-work/programs/mandatory-greenhouse-gas-emissions-reporting/ghg-reporting-data",
+      "why": "Facility emissions for California and compliance instrument tracking."
+    }
+  ]
+}

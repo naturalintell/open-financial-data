@@ -1,0 +1,152 @@
+{
+  "id": "sebi-aif-register",
+  "name": "SEBI Registered Alternative Investment Funds (AIF categories I-III)",
+  "vertical": "private-markets",
+  "publisher": "Securities and Exchange Board of India",
+  "jurisdiction": "IN",
+  "homepage": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=16",
+  "description": "SEBI's public register of Alternative Investment Funds (venture capital, private equity, infrastructure, real-estate, hedge and credit funds) registered in India under the SEBI (AIF) Regulations 2012: fund name, registration number (which encodes category 1, 2 or 3 and the financial year), registered address and validity. About 2,087 funds. Together with the Form D, ADV and CIMA-type registers it gives the Indian slice of the global private-fund universe.",
+  "data_types": [
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "html",
+    "jsonl"
+  ],
+  "identifiers": [
+    "SEBI registration number IN/AIF{1,2,3}/yy-yy/nnnn",
+    "fund name",
+    "address / state / PIN code"
+  ],
+  "update_frequency": "continuously (page shows 'registered intermediaries as on date')",
+  "coverage": {
+    "start": "2012",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "none published; shared 1 request/second host throttle, 84 requests for a full run",
+    "endpoints": [
+      "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=16",
+      "POST https://www.sebi.gov.in/sebiweb/ajax/other/getintmfpiinfo.jsp (intmId=16, doDirect=<page index>)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Paged HTML fragments via an AJAX POST. The site's WAF returns 'Unauthorized Request Blocked' unless a Referer pointing at the register page is sent, which is what the page's own JavaScript does. 84 pages of 25 rows. The register carries contact-person names and e-mail addresses; the fetcher drops them. A few register rows (about 1 in 75 in the sample) have no fund name on the site itself."
+  },
+  "license": {
+    "name": "No explicit licence (public regulator register)",
+    "url": "https://www.sebi.gov.in/",
+    "redistribution": "unknown",
+    "notes": "SEBI's website terms are not an open-data licence. The register is public by law; check the SEBI terms before redistributing. Personal contact data (names, e-mails) is intentionally not collected."
+  },
+  "size": {
+    "records_estimate": 2087,
+    "bytes_estimate": 700000,
+    "tokens_estimate": 192000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED: site reports 2,087 records over 84 pages; the 75-record sample (3 pages) produced 24,985 bytes and 6,911 tokens (92 tokens per record), so 2,087 x 92 = about 192k tokens and about 0.7 MB.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [],
+  "prior_art_searched": "GitHub search for 'SEBI AIF registered list scraper' and SEBI intermediary scrapers: found general SEBI order scrapers but none for the intermediary register. The fetcher adapts the site's own AJAX call (other.js searchFormFpi).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "84 POST requests (~1.5 minutes). Writes aifs.jsonl with one fund per line. Register shows 'as on date': record the capture date. The same endpoint with another intmId serves other SEBI registers (FPIs 29, FVCIs 25, mutual funds 23, portfolio managers 33, investment advisers 13, InvITs 20, merchant bankers 9, research analysts 14) and would make good siblings.",
+    "sample_limit_meaning": "N = approximate funds (pages of 25 rows); 60 reads 3 pages."
+  },
+  "edges": [
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "manager / fund name",
+      "note": "US registry of private fund advisers; the Indian equivalent register of private funds."
+    },
+    {
+      "to": "ireland-cbi-fund-registers",
+      "type": "complements",
+      "via": "fund name",
+      "note": "Another jurisdiction's AIF register."
+    },
+    {
+      "to": "esma-registers",
+      "type": "complements",
+      "via": "fund name",
+      "note": "EU AIF register."
+    },
+    {
+      "to": "cima-registered-funds",
+      "type": "complements",
+      "via": "fund name",
+      "note": "Offshore (Cayman) feeder structures used by Indian-focused funds."
+    },
+    {
+      "to": "india-bse-nse-filings",
+      "type": "complements",
+      "via": "AIF holdings of listed companies",
+      "note": "Listed companies disclose AIF shareholders and pledges."
+    },
+    {
+      "to": "india-amfi-nav",
+      "type": "complements",
+      "note": "Public-market mutual fund side of India's fund industry."
+    },
+    {
+      "to": "sebi-orders",
+      "type": "reports_on",
+      "via": "registration number / fund name",
+      "note": "SEBI enforcement orders and adjudications against AIFs and managers."
+    },
+    {
+      "to": "india-mca-company-master",
+      "type": "joins_on",
+      "via": "manager company name",
+      "note": "AIF managers are Indian companies or LLPs registered with the MCA."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "fund name",
+      "note": "Indian funds raising US capital file Form D."
+    },
+    {
+      "to": "sebi-fpi-fvci-registers",
+      "type": "complements",
+      "via": "SEBI registration",
+      "note": "Related private-markets source (audit)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SEBI Registered Foreign Venture Capital Investors (intmId=25) and FPIs (intmId=29)",
+      "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=25",
+      "why": "Same endpoint and parser; foreign investors in Indian private and listed markets."
+    },
+    {
+      "name": "SEBI AIF quarterly industry data (commitments raised and invested by category)",
+      "url": "https://www.sebi.gov.in/statistics/1393541564187.html",
+      "why": "Aggregate AIF commitments and investments per quarter; the Indian counterpart to Form PF aggregates."
+    },
+    {
+      "name": "SEBI AIF Regulations 2012 and circulars",
+      "url": "https://www.sebi.gov.in/legal/regulations/",
+      "why": "Rules that define categories I-III and reporting duties."
+    },
+    {
+      "name": "SEBI Registered Infrastructure Investment Trusts / REITs (intmId=20 and REIT register)",
+      "url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=20",
+      "why": "Listed private-market-like vehicles."
+    }
+  ]
+}

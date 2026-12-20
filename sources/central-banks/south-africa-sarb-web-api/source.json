@@ -1,0 +1,143 @@
+{
+  "id": "south-africa-sarb-web-api",
+  "name": "South African Reserve Bank web indicators API (policy rate, market rates, FX, CPI)",
+  "vertical": "central-banks",
+  "publisher": "South African Reserve Bank",
+  "jurisdiction": "ZA",
+  "homepage": "https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query",
+  "description": "Keyless JSON endpoints behind resbank.co.za: the headline indicators (SARB policy rate, prime rate, SABOR and ZARONIA, treasury bills, NCDs, JIBAR, bond yields, rand exchange rates, nominal effective exchange rate, CPI, PPI) and the full observation history of each series (daily back to 1970), plus the historical dates of repo and prime rate changes. English. The public programmatic window into South Africa's monetary data; the larger Online Statistical Query (OSQ) catalogue has no listing endpoint.",
+  "data_types": [
+    "time series",
+    "interest rates",
+    "exchange rates"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "TimeseriesCode (e.g. MMRD002A, EXCX135D, CPI1000F)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1970",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://custom.resbank.co.za/SarbWebApi/WebIndicators/HomePageRates",
+      "https://custom.resbank.co.za/SarbWebApi/WebIndicators/CurrentMarketRates",
+      "https://custom.resbank.co.za/SarbWebApi/WebIndicators/Shared/GetTimeseriesObservations/{code}/{from}/{to}",
+      "https://custom.resbank.co.za/SarbWebApi/WebIndicators/OtherIndicators/HistoricalDatesOfRateChanges/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless and simple, but undocumented: the series list is limited to codes exposed on the two indicator endpoints. Reaching the several thousand OSQ series needs their codes from OSQ downloads."
+  },
+  "license": {
+    "name": "SARB website disclaimer: all rights reserved, no copying without written consent",
+    "url": "https://www.resbank.co.za/en/home/quick-links/disclaimer",
+    "redistribution": "no",
+    "notes": "The SARB disclaimer states that copyright in the website material is held by the SARB and that it may not be copied, reproduced, adapted, published or distributed in any form without prior written consent. Statistical series are factual, but redistribution of the raw data needs SARB consent; internal analysis of fetched data is the safe use."
+  },
+  "size": {
+    "records_estimate": 250000,
+    "bytes_estimate": 45000000,
+    "tokens_estimate": 13500000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "28 distinct series codes found on the three indicator endpoints; EXCX135D alone is 14,275 daily rows = 4.0 MB; policy rate = 1.9 MB; 8 files in the test = 2.07 MB for history from 2015. Full history from 1970 for about 15 daily series at about 3 MB each plus small monthly ones = about 45 MB; ./ofd test measured 3.33 bytes/token: 13.5M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SARB Online Statistical Query",
+      "url": "https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query",
+      "license": "SARB terms",
+      "used": "yes",
+      "notes": "The page calls the SarbWebApi endpoints used here."
+    },
+    {
+      "name": "sarb / rsarb community clients",
+      "url": "https://github.com/search?q=SarbWebApi",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Hobby wrappers around GetTimeseriesObservations."
+    }
+  ],
+  "prior_art_searched": "SARB site JS, GitHub search for SarbWebApi.",
+  "fetch": {
+    "sample_limit": 6,
+    "full_fetch_notes": "limit=N takes the first N known series from 2015. Full run: ~28 series from 1900-01-01 (the API clips to the first observation), about 30 requests and 45 MB. Add codes to EXTRA_CODES as they are found in OSQ exports."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country ZA, policy rate",
+      "note": "Cross-country policy-rate comparison."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country ZA, series",
+      "note": "IMF-harmonised monetary and price series."
+    },
+    {
+      "to": "south-africa-jse-sens",
+      "type": "influences",
+      "via": "date",
+      "note": "SARB rate decisions and the rand drive issuer announcements and JSE prices."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "via": "currency pair EUR/ZAR, date",
+      "note": "ECB euro reference rate against the rand."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country ZA",
+      "note": "Cross-border claims on South Africa."
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "complements",
+      "via": "country ZA, indicator",
+      "note": "Annual macro context."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SARB Online Statistical Query full catalogue (KBP, BOP, banking BA900 series)",
+      "url": "https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query",
+      "why": "Several thousand series including bank balance sheets (BA900) and the quarterly bulletin tables; export is interactive."
+    },
+    {
+      "name": "SARB Prudential Authority statistics and returns",
+      "url": "https://www.resbank.co.za/en/home/publications/statistics/prudential-authority",
+      "why": "Bank, insurer and pension returns."
+    },
+    {
+      "name": "SARB Quarterly Bulletin and Financial Stability Review PDFs",
+      "url": "https://www.resbank.co.za/en/home/publications",
+      "why": "Text corpus: MPC statements, bulletins, working papers."
+    },
+    {
+      "name": "National Treasury / Stats SA open data",
+      "url": "https://www.statssa.gov.za/",
+      "why": "CPI, GDP and labour releases for the South African chain."
+    }
+  ]
+}

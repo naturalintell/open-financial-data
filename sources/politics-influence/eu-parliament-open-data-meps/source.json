@@ -1,0 +1,146 @@
+{
+  "id": "eu-parliament-open-data-meps",
+  "name": "European Parliament Open Data Portal: MEPs (all terms) with memberships, roles and corporate bodies",
+  "vertical": "politics-influence",
+  "publisher": "European Parliament",
+  "jurisdiction": "EU",
+  "homepage": "https://data.europarl.europa.eu/",
+  "description": "Linked-data API records for every Member of the European Parliament since 1952 (about 5,300 person records): birth date, gender, every mandate with term, country represented and political group, every committee, delegation and officer function with dates, plus the register of committees and other corporate bodies. Needed to attach roles such as ECON committee chair or rapporteur to the individuals who vote on financial legislation.",
+  "data_types": [
+    "people",
+    "mandates",
+    "committee memberships"
+  ],
+  "formats": [
+    "json-ld"
+  ],
+  "identifiers": [
+    "EP person id (person/<n>)",
+    "mandate id",
+    "organisation id (org/<n>)",
+    "country code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1952",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Undocumented; the portal answers HTTP 429 after bursts, so keep to about 1 request per second (the helper retries with backoff).",
+    "endpoints": [
+      "https://data.europarl.europa.eu/api/v2/meps?format=application/ld%2Bjson&limit=1000&offset=0",
+      "https://data.europarl.europa.eu/api/v2/meps/{id}?format=application/ld%2Bjson",
+      "https://data.europarl.europa.eu/api/v2/corporate-bodies?format=application/ld%2Bjson"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, but one detail request per MEP (about 5,300) and occasional 429 responses."
+  },
+  "license": {
+    "name": "CC BY 4.0 (EP Open Data Portal)",
+    "url": "https://data.europarl.europa.eu/en/terms-and-conditions",
+    "redistribution": "conditional",
+    "notes": "Attribution to the European Parliament required; same terms as the other EP Open Data Portal sources in this directory. The legal notice at europarl.europa.eu/legal-notice also allows reuse with acknowledgement."
+  },
+  "size": {
+    "records_estimate": 5268,
+    "bytes_estimate": 45300000,
+    "tokens_estimate": 13700000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later re-count: paging /meps (limit 1000) returns 5,268 person ids (6 pages), not 6,268. Mean detail record is 10.3 kB over 24 MEPs spread across offsets 1000-5200 and 6.5 kB for the first 20 (earliest, short records); pooled mean 8.6 kB x 5,268 = ~45 MB; measured 3.3 bytes/token => ~13.7M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "EP Open Data Portal developer corner",
+      "url": "https://data.europarl.europa.eu/en/developer-corner",
+      "license": "EP reuse terms",
+      "used": "yes",
+      "notes": "Endpoint names and the format=application/ld+json parameter."
+    },
+    {
+      "name": "GitHub search: europarl api",
+      "url": "https://github.com/search?q=europarl+open+data+api",
+      "license": "n/a",
+      "used": "no",
+      "notes": "Nothing maintained found for api/v2."
+    }
+  ],
+  "prior_art_searched": "EP open data portal developer docs, GitHub",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of MEP detail records (and corporate bodies). Full run lists all ids (6 pages) then fetches 5,268 detail records, resumable by skipping identifiers already in meps_detail.jsonl."
+  },
+  "edges": [
+    {
+      "to": "europarl-plenary-votes-adopted-texts",
+      "type": "joins_on",
+      "via": "EP person id",
+      "note": "MEPs who cast the votes recorded in the plenary datasets"
+    },
+    {
+      "to": "europarl-legislative-procedures",
+      "type": "joins_on",
+      "via": "rapporteur / committee id",
+      "note": "Rapporteurs and committees named in legislative procedures"
+    },
+    {
+      "to": "eu-transparency-register",
+      "type": "complements",
+      "via": "MEP name",
+      "note": "Lobbyists registered to meet these MEPs"
+    },
+    {
+      "to": "de-abgeordnetenwatch-api",
+      "type": "joins_on",
+      "via": "MEP name",
+      "note": "German MEPs' side jobs"
+    },
+    {
+      "to": "wikidata-entity-dump",
+      "type": "joins_on",
+      "via": "EP person id (Wikidata property P1186)",
+      "note": "Wikidata carries MEP ids and party history"
+    },
+    {
+      "to": "eur-lex",
+      "type": "reports_on",
+      "via": "adopted texts",
+      "note": "MEPs shape the acts published in EUR-Lex"
+    },
+    {
+      "to": "europarl-plenary-speeches",
+      "type": "joins_on",
+      "via": "EP person id / speaker",
+      "note": "Speakers in plenary debates are MEPs listed here"
+    }
+  ],
+  "leads": [
+    {
+      "name": "European Parliament MEP declarations of financial interests (PDF)",
+      "url": "https://www.europarl.europa.eu/meps/en/home",
+      "why": "Each MEP files a declaration of financial interests (outside activities, holdings) as PDF on their profile page; no API."
+    },
+    {
+      "name": "European Commission transparency initiative: meetings with interest representatives",
+      "url": "https://ec.europa.eu/transparencyinitiative/meetings/",
+      "why": "Commissioners' and Directors-General's meetings with lobbyists, searchable and downloadable as CSV."
+    },
+    {
+      "name": "EP Open Data Portal meetings, plenary speeches and written questions",
+      "url": "https://data.europarl.europa.eu/en/developer-corner/opendata-api",
+      "why": "Other api/v2 endpoints exist beyond people and bodies."
+    }
+  ]
+}

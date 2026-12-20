@@ -1,0 +1,160 @@
+{
+  "id": "imf-portwatch",
+  "name": "IMF PortWatch: daily port calls, trade estimates and chokepoint transits",
+  "vertical": "trade-supply-chain",
+  "publisher": "International Monetary Fund and University of Oxford (Oxford Programme for Sustainable Infrastructure Systems)",
+  "jurisdiction": "Global",
+  "homepage": "https://portwatch.imf.org/",
+  "description": "Daily estimates, derived from satellite AIS vessel tracking, of port calls and import and export tonnage for about 2,000 ports and of transits through 28 maritime chokepoints (Suez, Panama, Hormuz, Malacca and others), split by container, dry bulk, general cargo, ro-ro and tanker vessels, plus a disruption-event table. It is a near-real-time nowcast of physical trade flows that leads official customs statistics by months, which makes it useful for trade, shipping-rate and supply-chain-stress analysis.",
+  "data_types": [
+    "time series",
+    "structured",
+    "geospatial",
+    "event records"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "PortWatch port id",
+    "ISO3 country",
+    "UN/LOCODE (via port master)",
+    "chokepoint id",
+    "GDACS event id"
+  ],
+  "update_frequency": "weekly (data lag about 4 to 7 days)",
+  "coverage": {
+    "start": "2019-01-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No documented limit; ArcGIS Online serves 1,000 rows per request",
+    "endpoints": [
+      "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query",
+      "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query",
+      "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/PortWatch_ports_database/FeatureServer/0/query",
+      "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/portwatch_disruptions_database/FeatureServer/0/query"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless ArcGIS REST API, but the 6.0M-row daily port table needs about 6,000 paged requests of 1,000 rows. Resumable; roughly 30 to 60 minutes. Rated 2 because the full layer needs ~6,100 sequential requests; there is no bulk file."
+  },
+  "license": {
+    "name": "IMF Copyright and Usage (terms for published statistical data)",
+    "url": "https://www.imf.org/en/about/copyright-and-terms",
+    "redistribution": "conditional",
+    "notes": "The ArcGIS items point to the IMF terms (imf.org/external/terms.htm, now imf.org/en/about/copyright-and-terms). Those terms allow reuse of published IMF statistical data with attribution ('Source: International Monetary Fund, PortWatch'); commercial reuse requires permission from copyright@imf.org. The earlier 'CC BY 4.0' claim could not be verified and was removed."
+  },
+  "size": {
+    "records_estimate": 6078760,
+    "bytes_estimate": 3690000000,
+    "tokens_estimate": 1160000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Layer counts from returnCountOnly: 5,995,545 daily port rows x 609 B (50-row sample) + 81,116 chokepoint rows x 434 B + 2,071 ports + 28 chokepoints + disruptions = ~3.69 GB of JSON lines, divided by 3.18 bytes/token measured by ./ofd test.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "IMF PortWatch data download (official)",
+      "url": "https://portwatch.imf.org/pages/data-and-methodology",
+      "license": "CC BY 4.0",
+      "used": "consulted",
+      "notes": "Official page links the same ArcGIS feature services and CSV downloads; the fetcher pages the FeatureServer directly."
+    },
+    {
+      "name": "portwatch API examples on GitHub",
+      "url": "https://github.com/search?q=portwatch+arcgis+Daily_Ports_Data&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Several small community scripts call the same Daily_Ports_Data query endpoint; none maintained enough to depend on."
+    }
+  ],
+  "prior_art_searched": "portwatch.imf.org data page, GitHub code search for Daily_Ports_Data, ArcGIS REST service directory of services9.arcgis.com/weJ1QsnbMYJlCHdG",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit = rows per layer. Full run: ~6,100 requests of 1,000 rows, ~3.7 GB of JSON lines, resumable (appends to the layer file, .done marker per layer). The ArcGIS service also hosts Daily_Trade_Data_WLD and Monthly_TradeNow (IMF nowcast trade) not yet fetched."
+  },
+  "edges": [
+    {
+      "to": "noaa-marinecadastre-ais",
+      "type": "complements",
+      "via": "port / vessel traffic",
+      "note": "US-only AIS vessel tracks; PortWatch uses global satellite AIS for the same kind of activity. Not a derivation."
+    },
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "Customs-recorded trade values that PortWatch's volume estimates nowcast ahead of publication."
+    },
+    {
+      "to": "unece-unlocode",
+      "type": "joins_on",
+      "via": "UN/LOCODE",
+      "note": "Port master list can be matched to UN/LOCODE for facility identity."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "ISO3 country",
+      "note": "IMF macro and balance-of-payments series for the same economies."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Shipping and trade-volume nowcasts versus US macro series."
+    },
+    {
+      "to": "eurostat-comext",
+      "type": "complements",
+      "via": "country",
+      "note": "EU customs trade flows by partner."
+    },
+    {
+      "to": "fhwa-faf5-freight-flows",
+      "type": "complements",
+      "via": "port / mode",
+      "note": "US domestic freight flows by mode."
+    },
+    {
+      "to": "eurostat-transport-freight-ports",
+      "type": "complements",
+      "via": "port / LOCODE",
+      "note": "EU port freight tonnage statistics to benchmark PortWatch tonnage estimates."
+    },
+    {
+      "to": "bts-freight-border-data",
+      "type": "complements",
+      "via": "port",
+      "note": "US land-border and port freight counts."
+    }
+  ],
+  "leads": [
+    {
+      "name": "IMF PortWatch Daily_Trade_Data_WLD / Monthly_TradeNow",
+      "url": "https://portwatch.imf.org/pages/data-and-methodology",
+      "why": "IMF nowcast of world and country trade volumes built from the same AIS data; small tables on the same ArcGIS server."
+    },
+    {
+      "name": "IMF PortWatch spillover tables (spillovers_trade, spillovers_supplychain)",
+      "url": "https://portwatch.imf.org/",
+      "why": "Network-model estimates of how port disruptions propagate to trade and supply chains."
+    },
+    {
+      "name": "UNCTAD Review of Maritime Transport (PDF)",
+      "url": "https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport",
+      "why": "Annual text report on shipping, freight rates and ports."
+    }
+  ]
+}

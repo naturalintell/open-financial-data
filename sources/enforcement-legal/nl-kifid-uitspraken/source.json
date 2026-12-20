@@ -1,0 +1,145 @@
+{
+  "id": "nl-kifid-uitspraken",
+  "name": "Kifid (Netherlands) published decisions of the Geschillencommissie and Commissie van Beroep, full text (2000 to date)",
+  "vertical": "enforcement-legal",
+  "publisher": "Klachteninstituut Financiele Dienstverlening (Kifid)",
+  "jurisdiction": "NL",
+  "homepage": "https://www.kifid.nl/kifid-kennis-en-uitspraken/uitspraken/",
+  "description": "About 15,100 decisions of the Dutch financial services complaints institute on banks, insurers, mortgage and investment advisers, with firm (defendant) name, category (bank, insurance, investments, mortgage), committee, tags, summary and the full extracted decision text. Since 2023 decisions name the financial firm. It documents which Dutch firms lose disputes over mortgages, unit-linked insurance (beleggingsverzekeringen), interest rates, payment fraud and the duty of care, and is the Dutch counterpart of the UK FOS and Irish FSPO corpora.",
+  "data_types": [
+    "decisions",
+    "legal text"
+  ],
+  "formats": [
+    "json",
+    "jsonl"
+  ],
+  "identifiers": [
+    "decision number (YYYY-NNNN)",
+    "defendant firm name",
+    "category",
+    "authority"
+  ],
+  "update_frequency": "continuous (daily new decisions)",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher uses 50 per page, about 303 requests for the full set.",
+    "endpoints": [
+      "https://www.kifid.nl/api/Search/SearchDecision?searchTerm=&category=&authority=&targetGroup=&startDate=0&endDate=0&page={n}&pageSize=50&sort={newest|oldest}",
+      "https://www.kifid.nl/kifid-kennis-en-uitspraken/uitspraken/"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Undocumented but stable JSON endpoint used by the site's own React app (found in the app bundle), no key; text is included in the response so no PDF parsing. Anonymisation removes consumer names; firm names appear. About 300 requests."
+  },
+  "license": {
+    "name": "Kifid website terms (reuse with attribution)",
+    "url": "https://www.kifid.nl/colofon/",
+    "redistribution": "conditional",
+    "notes": "Kifid colofon, section Auteursrechten (checked): anyone may reuse information from the website with source attribution; images need prior permission. Decisions are anonymised for consumers. No formal open licence, so conditional (attribution)."
+  },
+  "size": {
+    "records_estimate": 15129,
+    "bytes_estimate": 237000000,
+    "tokens_estimate": 51000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "API reports totalItems 15,129 (303 pages of 50). Seven 50-decision pages spread evenly over the oldest-first listing (2000 to 2026) averaged 15.7K characters of JSON per decision (14.5K characters of pdfContent); 15,129 x 15.7K = about 237 MB. Harness measured 4.63 bytes per token on the sample; 237 MB / 4.63 = about 51M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Klachtwijzer",
+      "url": "https://klachtwijzer.nl/over",
+      "license": "unknown",
+      "used": "consulted",
+      "notes": "Re-publisher of the Kifid register by company; confirms reuse with attribution is permitted and 15,125 decisions."
+    },
+    {
+      "name": "Zenodo: Who Pressed the Button? Kifid 2023-2026 decision-level coding",
+      "url": "https://doi.org/10.5281/zenodo.24976456",
+      "license": "see record",
+      "used": "consulted",
+      "notes": "Research coding of Kifid decisions, no decision texts included."
+    }
+  ],
+  "prior_art_searched": "GitHub, Zenodo and web search for Kifid scrapers; a University of Twente thesis crawled PDF names, but the site's JSON endpoint (read from the app bundle) is simpler and returns text.",
+  "fetch": {
+    "sample_limit": 100,
+    "full_fetch_notes": "303 requests of 50 records (up to 0.6 MB each), about 237 MB JSONL in a few minutes. Full mode pages oldest first (sort=oldest) so page numbers stay stable as new decisions append; sample mode reads the newest. The API repeats the last page for page numbers past the end, so the fetcher takes the page count from totalItems. Re-runs refetch any cached page with fewer than 50 rows. Date field is .NET ticks (100 ns since 0001-01-01)."
+  },
+  "edges": [
+    {
+      "to": "uk-fos-ombudsman-decisions",
+      "type": "complements",
+      "via": "product / complaint type",
+      "note": "UK ombudsman decisions."
+    },
+    {
+      "to": "ie-fspo-legally-binding-decisions",
+      "type": "complements",
+      "via": "product / complaint type",
+      "note": "Irish ombudsman decisions."
+    },
+    {
+      "to": "nl-rechtspraak-open-data",
+      "type": "complements",
+      "via": "legal provisions cited (BW 7:...) and appeals",
+      "note": "Court judgments on the same disputes; Kifid decisions often cite court rulings."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "defendant legal name (after name matching)",
+      "note": "Defendants (Rabobank, ING, NN, Aegon...) map to LEIs."
+    },
+    {
+      "to": "eiopa-registers",
+      "type": "reports_on",
+      "via": "insurer name",
+      "note": "Insurers named as defendants."
+    },
+    {
+      "to": "eur-lex",
+      "type": "implements",
+      "via": "EU directives on insurance distribution, consumer credit and mortgage credit applied in decisions",
+      "note": "Decisions interpret Dutch implementations of EU rules."
+    },
+    {
+      "to": "cfpb-consumer-complaints",
+      "type": "complements",
+      "via": "product / issue",
+      "note": "US complaint counterpart."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Kifid Kennis (knowledge documents)",
+      "url": "https://www.kifid.nl/kifid-kennis-en-uitspraken/kifid-kennis/",
+      "why": "Topic documents describing how Kifid treats recurring complaint types; text layer for the decisions."
+    },
+    {
+      "name": "Kifid dienstverlenersregister (members)",
+      "url": "https://www.kifid.nl/dienstverlenersregister/",
+      "why": "Register of affiliated firms, a join table for defendants."
+    },
+    {
+      "name": "Belgian Ombudsfin decisions",
+      "url": "https://www.ombudsfin.be/",
+      "why": "Belgian financial ombudsman, same type of corpus."
+    }
+  ]
+}

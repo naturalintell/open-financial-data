@@ -1,0 +1,144 @@
+{
+  "id": "sam-gov-contract-opportunities",
+  "name": "SAM.gov Contract Opportunities (notices extract)",
+  "vertical": "public-finance",
+  "publisher": "US General Services Administration (SAM.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://sam.gov/data-services/Contract%20Opportunities",
+  "description": "One row per federal procurement notice (solicitation, presolicitation, sources sought, special notice, award notice) from the former FedBizOpps and SAM.gov: agency and office, NAICS and PSC, set-aside, place of performance, response deadline, award number, amount and awardee, plus the full free-text description. It is the demand-side record of what the US government is about to buy and who won, and links to USAspending awards by solicitation and award number.",
+  "data_types": [
+    "procurement notices",
+    "free text",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "NoticeId",
+    "Solicitation number",
+    "NAICS",
+    "PSC (ClassificationCode)",
+    "CGAC agency code",
+    "Award number",
+    "AAC office code"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2008 (earliest notice observed in the file)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; single static file on S3.",
+    "endpoints": [
+      "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One ~233 MB keyless CSV on S3, refreshed daily, Range requests supported. The SAM.gov Opportunities API (needs a free key) is not required."
+  },
+  "license": {
+    "name": "US Government work (public domain); contact fields are personal data",
+    "url": "https://sam.gov/data-services",
+    "redistribution": "yes",
+    "notes": "Federal procurement notices are public records. The file contains named government contracting-officer emails and phone numbers; drop those columns before redistribution as a precaution."
+  },
+  "size": {
+    "records_estimate": 52000,
+    "bytes_estimate": 232732014,
+    "tokens_estimate": 61000000,
+    "kind": "text",
+    "method": "Content-Length of the CSV 232,732,014 bytes (counted) / 3.8 bytes per token = about 61M. Audit re-measure on six 1.5 MB slices taken at offsets from 20 MB to 225 MB (notices from 2021-01 to 2026-12, not only the newest rows): tokens.estimate_text gave 3.65-4.16 bytes per token (mean about 3.8); the Description column is 65-93 percent of the characters (about 80 percent overall; mean description 1.3-7k characters, shorter in older rows), so kind is changed from mixed to text. The rest is agency, NAICS/PSC, dates, award and contact columns. The unique_fraction of 0.9 reflects award notices that usaspending also carries.",
+    "confidence": "medium",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.9,
+    "overlaps_with": [
+      "usaspending"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "GSA SAM.gov data services (official extract)",
+      "url": "https://sam.gov/data-services/Contract%20Opportunities",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "The official data.gov bulk extract URL and column layout."
+    },
+    {
+      "name": "GSA/sam-api and SAM.gov Get Opportunities Public API",
+      "url": "https://open.gsa.gov/api/get-opportunities-public-api/",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official API needs a free key and allows 10 requests per day without a role; the bulk CSV makes it unnecessary."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts MB of the CSV (3 is a good sample). Full run downloads the single ~233 MB file; re-run daily to refresh (file is replaced, not appended). Embedded newlines inside quoted descriptions are normal; parse with a CSV reader."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "solicitation number / award number (PIID)",
+      "note": "Award notices here map to contract awards in USAspending."
+    },
+    {
+      "to": "sec-edgar-filings",
+      "type": "complements",
+      "note": "Awardee names can be matched to listed contractors' revenue disclosures."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "complements",
+      "via": "entity name / UEI",
+      "note": "Awardees can be resolved to legal entities."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "FAR and agency acquisition rules that govern solicitations appear in the Federal Register."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "note": "Contractors' lobbying activity relates to the opportunities and set-asides they pursue."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "note": "The EU equivalent of federal contract notices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAM.gov Entity Management extracts (UEI registrations)",
+      "url": "https://sam.gov/data-services/Entity%20Registration/Public",
+      "why": "Public entity registrations for every federal contractor/grantee: UEI, CAGE, NAICS, addresses. Needs a free SAM.gov account/API key."
+    },
+    {
+      "name": "SAM.gov Contract Awards (FPDS successor) API",
+      "url": "https://open.gsa.gov/api/contract-awards/",
+      "why": "Daily contract award records that replace the FPDS ATOM feed."
+    },
+    {
+      "name": "FPDS-NG ATOM feed",
+      "url": "https://www.fpds.gov/ezsearch/",
+      "why": "Legacy procurement transaction data, being retired into SAM.gov."
+    },
+    {
+      "name": "SAM.gov Exclusions (debarments) public extract",
+      "url": "https://sam.gov/data-services/Exclusions",
+      "why": "Excluded parties list for enforcement-legal joins."
+    }
+  ]
+}

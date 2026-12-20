@@ -1,0 +1,186 @@
+{
+  "id": "abs-merchandise-trade",
+  "name": "ABS International Trade in Goods: merchandise exports and imports by SITC, country and state",
+  "vertical": "trade-supply-chain",
+  "publisher": "Australian Bureau of Statistics",
+  "jurisdiction": "AU",
+  "homepage": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods",
+  "description": "Monthly Australian merchandise exports (by SITC commodity, destination country and state of origin) and imports (by SITC commodity, country of origin and state of destination) in AUD thousand, plus the headline International Trade in Goods and Services series. Australia is the world's largest iron ore, coal and LNG exporter and a bellwether for China-linked commodity demand, so these flows are an early read on Asian industrial activity.",
+  "data_types": [
+    "trade flows",
+    "time series",
+    "structured"
+  ],
+  "formats": [
+    "csv",
+    "json"
+  ],
+  "identifiers": [
+    "SITC (3-digit)",
+    "country code (ABS)",
+    "state",
+    "SDMX dataflow id"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; a full year of one flow (~32 MB) returns in ~7 seconds",
+    "endpoints": [
+      "https://data.api.abs.gov.au/rest/data/ABS,MERCH_EXP,1.1.0/all?startPeriod=2024-01&endPeriod=2024-12",
+      "https://data.api.abs.gov.au/rest/data/ABS,MERCH_IMP,1.1.0/all",
+      "https://data.api.abs.gov.au/rest/dataflow/ABS"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX CSV; split by year because the unfiltered flow is too large for one response (the full-flow request is truncated by timeout)."
+  },
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "redistribution": "yes",
+    "notes": "ABS statistics are CC BY 4.0 with attribution."
+  },
+  "size": {
+    "records_estimate": 32000000,
+    "bytes_estimate": 1700000000,
+    "tokens_estimate": 780000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "un-comtrade",
+      "cepii-baci"
+    ],
+    "method": "Measured full-year responses of MERCH_EXP: 1995 13.7 MB, 1998 29.3 MB, 2001 31.7 MB, 2005 32.3 MB (597,106 rows), 2020 32.9 MB (607,475 rows); years 1993-2026 for both flows ~ 26 MB average x 33 years x 2 flows = ~1.7 GB; 2.17 bytes/token measured on 4,000 rows. Total rows ~32M.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ABS Data API user guide",
+      "url": "https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide",
+      "license": "CC BY 4.0",
+      "used": "yes",
+      "notes": "SDMX REST endpoint pattern and CSV accept header."
+    },
+    {
+      "name": "readabs (R) / abs-python wrappers",
+      "url": "https://github.com/MattCowgill/readabs",
+      "license": "MIT",
+      "used": "no",
+      "notes": "Wrappers over the older catalogue spreadsheets; plain requests are simpler for the SDMX API."
+    },
+    {
+      "name": "pandasdmx",
+      "url": "https://github.com/dr-leo/pandaSDMX",
+      "license": "Apache-2.0",
+      "used": "no",
+      "notes": "Generic client; unnecessary."
+    }
+  ],
+  "prior_art_searched": "ABS Data API guide, GitHub search for data.api.abs.gov.au, PyPI abs / readabs",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = rows per flow of one recent month. Full run: 2 flows x ~34 years = ~68 requests of up to 33 MB, resumable per file; ITGS headline series and dataflow structure files are fetched too. The ABS also has TRADE_SERV_* services flows (404 for a test period; check their available periods) and price index flows, see leads."
+  },
+  "edges": [
+    {
+      "to": "un-comtrade",
+      "type": "complements",
+      "via": "SITC/HS, country",
+      "note": "Australia's declarations in the UN database."
+    },
+    {
+      "to": "cepii-baci",
+      "type": "complements",
+      "via": "country"
+    },
+    {
+      "to": "rba-statistical-tables",
+      "type": "complements",
+      "via": "AU macro",
+      "note": "RBA exchange rates and commodity price index."
+    },
+    {
+      "to": "australia-asx-announcements",
+      "type": "complements",
+      "via": "BHP, Rio Tinto, Fortescue, Woodside",
+      "note": "Listed exporters' disclosures."
+    },
+    {
+      "to": "statcan-international-merchandise-trade",
+      "type": "complements",
+      "via": "commodity exporters"
+    },
+    {
+      "to": "imf-portwatch",
+      "type": "complements",
+      "via": "Port Hedland, Dampier, Newcastle",
+      "note": "Bulk port calls for the same iron ore and coal flows."
+    },
+    {
+      "to": "wto-stats",
+      "type": "complements",
+      "via": "country"
+    },
+    {
+      "to": "australia-asic-registers",
+      "type": "complements",
+      "via": "state",
+      "note": "Australian company registers."
+    },
+    {
+      "to": "abs-data-api",
+      "type": "part_of",
+      "via": "ABS SDMX API",
+      "note": "This is two flows of the ABS Data API."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ABS ITPI export and import price indexes (ITPI_EXP, ITPI_IMP)",
+      "url": "https://data.api.abs.gov.au/rest/data/ABS,ITPI_EXP,1.0.0/all",
+      "why": "Trade price indexes in the same API."
+    },
+    {
+      "name": "ABS international trade in services by country (TRADE_SERV_CNTRY_CY)",
+      "url": "https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods-and-services-australia",
+      "why": "Services trade by EBOPS and country; same API, check availability."
+    },
+    {
+      "name": "New Zealand Stats NZ overseas merchandise trade datasets",
+      "url": "https://www.stats.govt.nz/large-datasets/csv-files-for-download/",
+      "why": "Monthly csv of NZ trade by HS10 and country."
+    },
+    {
+      "name": "Japan Customs trade statistics (e-Stat)",
+      "url": "https://www.customs.go.jp/toukei/info/index_e.htm",
+      "why": "Japan's HS9 monthly trade by country; csv per month, Japanese layout."
+    },
+    {
+      "name": "Korea Customs Service / KITA trade data",
+      "url": "https://unipass.customs.go.kr/ets/index_eng.do",
+      "why": "Korean trade by HS10; portal with API key."
+    },
+    {
+      "name": "India DGCI&S / Ministry of Commerce TradeStat",
+      "url": "https://tradestat.commerce.gov.in/",
+      "why": "Indian HS8 trade by country; web forms, no bulk API."
+    },
+    {
+      "name": "China Customs statistics online",
+      "url": "http://stats.customs.gov.cn/indexEn",
+      "why": "Chinese HS8 trade; web query interface."
+    }
+  ]
+}

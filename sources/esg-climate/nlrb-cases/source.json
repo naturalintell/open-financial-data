@@ -1,0 +1,177 @@
+{
+  "id": "nlrb-cases",
+  "name": "NLRB case records (unfair labor practice and representation cases)",
+  "vertical": "esg-climate",
+  "publisher": "US National Labor Relations Board",
+  "jurisdiction": "US",
+  "homepage": "https://www.nlrb.gov/search/case",
+  "description": "Every NLRB case on nlrb.gov (about 520,000): unfair labor practice charges (C cases) and union representation petitions (R cases) with employer and union names, location, region, status, allegations under sections 8(a) and 8(b), participants and counsel, docket activity, related cases and election tallies. Primary data on labour relations conflict, union organising and employer conduct by named company.",
+  "data_types": [
+    "labor relations cases",
+    "allegations",
+    "docket activity",
+    "election results"
+  ],
+  "formats": [
+    "html (parsed to jsonl)"
+  ],
+  "identifiers": [
+    "NLRB case number",
+    "region",
+    "employer name",
+    "union name"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1999 (older case numbers exist)",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "None documented; the site is slow (about 1.7 s per case page in testing). The fetcher also waits 0.2 s between requests.",
+    "endpoints": [
+      "https://www.nlrb.gov/search/case?search_term=&date_start=MM/DD/YYYY&date_end=MM/DD/YYYY&page=N",
+      "https://www.nlrb.gov/case/{case_number}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Server-rendered pages need no JS, but there is no bulk file: 52k search pages plus 523k case pages. At about 1.5 s each the full crawl is days. The site's 'Download CSV' needs a browser session and is not used."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.nlrb.gov/policies",
+    "redistribution": "yes",
+    "notes": "Case pages contain names of charging parties and counsel, which are public record but personal data in some jurisdictions."
+  },
+  "size": {
+    "records_estimate": 523633,
+    "bytes_estimate": 760000000,
+    "tokens_estimate": 180000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Total Results on nlrb.gov case search: 523,633 cases (2026-12-11; 3,911 dated 1980-1998, 519,722 from 1999). A later check measured 20 case pages spread over 1995, 2005, 2015 and 2022: mean visible text 1.06 KB (range 0.5-2.7 KB). Assumed 1.3 KB detail text + about 0.15 KB listing fields per case = about 0.76 GB JSON lines; / 4.23 bytes per token measured by ./ofd test. Replaces the earlier unsupported 3 KB per case.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "labordata/nlrb-data",
+      "url": "https://github.com/labordata/nlrb-data",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Nightly SQLite of NLRB cases (2010-) built with Scrapy case spiders; its release asset nlrb.db.zip is a faster route to the same data than crawling."
+    },
+    {
+      "name": "labordata/nlrb-cases",
+      "url": "https://github.com/labordata/nlrb-cases",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Scraper for representation cases."
+    },
+    {
+      "name": "LexPredict/nlrb_data",
+      "url": "https://github.com/LexPredict/nlrb_data",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python case list and case-detail scraper from the old site layout; page structure differs on the current Drupal site."
+    }
+  ],
+  "prior_art_searched": "GitHub search for NLRB scrapers; nlrb.gov search page and download tray.",
+  "fetch": {
+    "sample_limit": 12,
+    "full_fetch_notes": "limit = cases. Writes cases/YYYY-MM.jsonl per month back to 1999-01, then cases/YYYY.jsonl for 1998 down to 1980 (later fix: earlier version stopped at 1999 and missed 3,911 older cases); resumable by month (the current month is always redone). Full run is about 580k requests; plan days of runtime or use the labordata nightly SQLite release (MIT) for 2010+ as a bulk shortcut. Parsing here keeps visible text only (docket, allegations, participants), not raw HTML (235 KB per page)."
+  },
+  "edges": [
+    {
+      "to": "dol-ebsa-enforcement",
+      "type": "complements",
+      "note": "Sister labour regulator: benefits-plan enforcement."
+    },
+    {
+      "to": "osha-enforcement-data",
+      "type": "complements",
+      "note": "Workplace safety enforcement against the same employers.",
+      "via": "employer name / address"
+    },
+    {
+      "to": "federal-register",
+      "type": "governs",
+      "note": "NLRB rules and notices; the National Labor Relations Act (29 USC 151) is the underlying statute.",
+      "via": "statute"
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "note": "29 U.S.C. 151-169 creates the cases recorded here."
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "influences",
+      "note": "Employers and unions lobby on labour law reform.",
+      "via": "employer / union name"
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "influences",
+      "note": "Union and corporate PAC contributions of parties to cases.",
+      "via": "organisation name"
+    },
+    {
+      "to": "courtlistener",
+      "type": "reports_on",
+      "note": "Board orders are enforced in the Courts of Appeals.",
+      "via": "case name"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "note": "Employer names link to SEC registrants whose filings discuss labour disputes.",
+      "via": "employer name"
+    }
+  ],
+  "leads": [
+    {
+      "name": "NLRB Board decisions and ALJ decisions (full text)",
+      "url": "https://www.nlrb.gov/cases-decisions/decisions/board-decisions",
+      "why": "Text of published Board decisions: a legal-text corpus about employer conduct."
+    },
+    {
+      "name": "labordata/nlrb-data nightly SQLite release",
+      "url": "https://github.com/labordata/nlrb-data/releases/download/nightly/nlrb.db.zip",
+      "why": "MIT-licensed pre-built database of NLRB cases for 2010 onward."
+    },
+    {
+      "name": "labordata/nlrb-cats (pre-2010 NLRB CATS data)",
+      "url": "https://github.com/labordata/nlrb-cats",
+      "why": "Case data from the previous NLRB system."
+    },
+    {
+      "name": "DOL OLMS union financial reports (LM-2/LM-3 filings)",
+      "url": "https://www.dol.gov/agencies/olms/data/",
+      "why": "Union finances and officers; keyless bulk files."
+    },
+    {
+      "name": "DOL Wage and Hour Division compliance actions",
+      "url": "https://enforcedata.dol.gov/views/data_summary.php",
+      "why": "WHD back-wage cases by employer; DOL open data API needs a key."
+    },
+    {
+      "name": "BLS work stoppages (strikes) data",
+      "url": "https://www.bls.gov/wsp/",
+      "why": "Major work stoppages by employer and union."
+    },
+    {
+      "name": "Cornell ILR Labor Action Tracker",
+      "url": "https://striketracker.ilr.cornell.edu/",
+      "why": "Strike and protest events; check terms."
+    }
+  ]
+}

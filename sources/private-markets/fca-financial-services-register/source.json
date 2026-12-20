@@ -1,0 +1,161 @@
+{
+  "id": "fca-financial-services-register",
+  "name": "UK FCA Financial Services Register (REST API)",
+  "vertical": "private-markets",
+  "publisher": "Financial Conduct Authority (UK)",
+  "jurisdiction": "GB",
+  "homepage": "https://register.fca.org.uk/",
+  "description": "The FCA's public register of authorised firms, their regulated permissions, controlled functions and individuals, requirements, disciplinary history and appointed representatives, accessible through a REST API. Lists every UK fund manager, private equity and venture adviser, hedge fund manager and the funds they manage; the UK counterpart of Form ADV.",
+  "data_types": [
+    "registers",
+    "structured"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "FRN (Firm Reference Number)",
+    "company number",
+    "LEI",
+    "IRN (individuals)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "current",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "FCA says the API is not designed for bulk querying (documented about 50 requests per 10 s; verify); no premium tier.",
+    "endpoints": [
+      "https://register.fca.org.uk/services/V0.1/Search?q={text}&type=firm&pgnp={page}",
+      "https://register.fca.org.uk/services/V0.1/Firm/{FRN}",
+      "https://register.fca.org.uk/services/V0.1/Firm/{FRN}/Permissions",
+      "https://register.fca.org.uk/services/V0.1/Firm/{FRN}/Individuals"
+    ]
+  },
+  "difficulty": {
+    "level": 4,
+    "notes": "Free developer registration and key (human step), then 1-3 requests per firm for 40,000+ relevant firms. FCA's own handbook says the API is not designed for bulk querying and has no higher-limit tier, and the register web page was in maintenance mode when checked. Not live-tested (no key)."
+  },
+  "license": {
+    "name": "FCA Register terms: re-use of extracts requires an FCA licence",
+    "url": "https://www.fca.org.uk/legal/re-use-public-sector-information-regulations",
+    "redistribution": "no",
+    "notes": "FCA's re-use page says anyone re-using extracts from the Financial Services Register 'will need to apply for a licence and a fee may apply'. The API itself is free to call after registration but is not a bulk feed and carries no SLA. Do not redistribute without a licence; use for analysis only."
+  },
+  "size": {
+    "records_estimate": 40000,
+    "bytes_estimate": 600000000,
+    "tokens_estimate": 150000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "method": "ESTIMATE, not measured: about 40,000 asset-management related firms x about 15 KB JSON (firm, permissions, individuals) = 600 MB at 4 bytes/token = 150M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "env": [
+      "FCA_API_EMAIL",
+      "FCA_API_KEY"
+    ],
+    "steps": [
+      "Open https://register.fca.org.uk/Developer/s/ and choose to register for a developer account (free); use an email address you control.",
+      "Confirm the account from the email FCA sends, sign in, and create an API subscription/key in your profile. The free plan is sufficient.",
+      "Copy the key shown in the profile.",
+      "Add two lines to .env in the repo root: FCA_API_EMAIL=<the email you registered> and FCA_API_KEY=<the key>.",
+      "Run ./ofd test fca-financial-services-register. The email and key are sent only to register.fca.org.uk as the X-Auth-Email and X-Auth-Key headers."
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "fca-api (release-art)",
+      "url": "https://github.com/release-art/fca-api",
+      "license": "MPL-2.0",
+      "used": "yes",
+      "notes": "Async client; its raw_api.py confirms base path /V0.1, headers X-AUTH-EMAIL / X-AUTH-KEY, Search?q=&type=firm|individual|fund&pgnp= (1-based) and Firm/{FRN}/{Names,Address,Individuals,Permissions,Requirements,DisciplinaryHistory,AR,...}; ResultInfo has next, page, per_page, total_count. Endpoints re-implemented with the stdlib, no code copied."
+    },
+    {
+      "name": "financial-services-register-api (sr-murthy)",
+      "url": "https://github.com/sr-murthy/financial-services-register-api",
+      "license": "GPL-3.0",
+      "used": "no",
+      "notes": "GPL, so not adapted."
+    },
+    {
+      "name": "FCA Register API developer portal",
+      "url": "https://register.fca.org.uk/Developer/s/",
+      "license": "FCA terms",
+      "used": "consulted",
+      "notes": "Registration and key; page was in maintenance mode when first checked."
+    }
+  ],
+  "prior_art_searched": "PyPI and GitHub search for FCA Register clients (found fca-api and financial-services-register-api); FCA developer portal and FCA re-use page.",
+  "fetch": {
+    "sample_limit": 3,
+    "sample_limit_meaning": "N = firms matching 'private equity' (Firm + Permissions JSON); sample value 3.",
+    "full_fetch_notes": "Search per keyword in KEYWORDS, page with pgnp (ResultInfo.next / total_count), then Firm, Permissions and Individuals per FRN, resumable. NOT LIVE-TESTED (needs a key). Endpoints and ResultInfo keys were cross-checked against the fca-api client source. Search type=fund (CIS/{PRN}) is not collected yet."
+  },
+  "edges": [
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "note": "US analogue."
+    },
+    {
+      "to": "sec-iapd-adviser-api",
+      "type": "complements",
+      "note": "US per-firm API analogue."
+    },
+    {
+      "to": "uk-companies-house-bulk",
+      "type": "joins_on",
+      "via": "company number",
+      "note": "FCA firms carry Companies House numbers."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "LEI"
+    },
+    {
+      "to": "fca-handbook",
+      "type": "governs",
+      "note": "FCA Handbook (FUND, COLL, SYSC) governs authorised managers."
+    },
+    {
+      "to": "uk-hmrc-venture-capital-schemes-statistics",
+      "type": "complements",
+      "note": "UK venture schemes statistics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FCA Register data on data.gov.uk / FCA data downloads",
+      "url": "https://www.fca.org.uk/data",
+      "why": "Check for bulk files that avoid the API."
+    },
+    {
+      "name": "FCA Financial Services Register: collective investment schemes and unauthorised firms list",
+      "url": "https://www.fca.org.uk/consumers/unauthorised-firms-individuals",
+      "why": "Lists of unauthorised firms."
+    },
+    {
+      "name": "Companies House bulk company data",
+      "url": "https://download.companieshouse.gov.uk/en_output.html",
+      "why": "Join by company number."
+    },
+    {
+      "name": "FCA Private Equity / Asset Management market studies",
+      "url": "https://www.fca.org.uk/publications",
+      "why": "Text reports on the sector."
+    },
+    {
+      "name": "FCA register fund search (type=fund, /CIS/{PRN})",
+      "url": "https://register.fca.org.uk/Developer/s/",
+      "why": "Collective investment schemes (UK-authorised funds) with sub-funds, to join against Form ADV and Irish fund registers."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "eurlex-resources-multilingual",
+  "name": "EUR-Lex Resources: EU legislation, proposals and OJ case notices in all 24 languages (Hugging Face, CC-BY-4.0)",
+  "vertical": "regulation",
+  "publisher": "Joel Niklaus (Bern Univ. of Applied Sciences) from Publications Office of the EU / EUR-Lex",
+  "jurisdiction": "EU",
+  "homepage": "https://huggingface.co/datasets/joelniklaus/eurlex_resources",
+  "description": "About 8.3 million document-language records of EUR-Lex text in all 24 official EU languages: regulations, directives, decisions, recommendations, international agreements, Commission proposals (COM) and Official Journal C-series case notices, 1954-2022. Each record is one act in one language (celex, language, date, title, text). The multilingual twin of the English-only eur-lex sources; most of it concerns economic regulation (customs, agriculture, competition, banking, taxation, trade, company law).",
+  "data_types": [
+    "legislation",
+    "regulations",
+    "directives",
+    "decisions",
+    "commission proposals",
+    "case notices"
+  ],
+  "formats": [
+    "jsonl.xz"
+  ],
+  "identifiers": [
+    "CELEX",
+    "ELI"
+  ],
+  "update_frequency": "static snapshot (May 2023); refresh by the Cellar fetchers",
+  "coverage": {
+    "start": "1954",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN; resumable downloads, no key",
+    "endpoints": [
+      "https://huggingface.co/datasets/joelniklaus/eurlex_resources/resolve/main/data/{lang}/{type}.jsonl.xz",
+      "https://huggingface.co/api/datasets/joelniklaus/eurlex_resources/tree/main/data/{lang}"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "168 static files (24 languages x 7 types), about 14.9 GB compressed, direct HTTPS, no key. Sample reads only the head of an xz file with a Range request."
+  },
+  "license": {
+    "name": "CC-BY-4.0 (dataset card); underlying EU texts under Commission Decision 2011/833/EU reuse policy",
+    "url": "https://huggingface.co/datasets/joelniklaus/eurlex_resources",
+    "redistribution": "yes",
+    "notes": "Attribution required. Only the Official Journal is authentic; this is a derived text extraction."
+  },
+  "size": {
+    "records_estimate": 8306749,
+    "bytes_estimate": 91000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.95,
+    "overlaps_with": [
+      "eur-lex",
+      "cjeu-case-law-cellar",
+      "ec-commission-proposals-cellar"
+    ],
+    "method": "Real counts: dataset card word counts per language (12.11 billion whitespace words, 8,306,749 records; en 769M, de 696M, fr 829M, el 696M ... ga 65M). Mean measured on a sample: first 1.2 MB of the xz file for caselaw, regulation, proposal and decision per language (all 24 languages, 1954-2017 documents), whitespace-normalised UTF-8 bytes per word from 6.2 (en) to 11.7 (el, bg), giving about 91 GB of clean text = 21.7B tokens at 4.2 bytes per token. Of those 21.7B, English is 1.1B and 20.6B is translation of the same acts into 23 other languages. English (about 5%) is held by eur-lex, cjeu-case-law-cellar and ec-commission-proposals-cellar, hence unique_fraction 0.95. Financial share (AUDIT): the first-pass figure of 0.40 came from a generous keyword proxy (at least 5 hits including words such as market and price). The audit measured the share on 130 random English CELEX acts (2005-2025, tag-stripped text, heading match on finance, banking, tax, insurance, securities, payments, accounting, customs and competition): 14% of tokens (8.5% and 25.6% in two runs of 70 and 60 acts). 21.7B x 0.14 = about 3.0B. The share was measured on English acts of recent years, so applying it to the 1954-2017 and 24-language sample is an assumption: low confidence. Previous value 8.7B (0.40).",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "joelniklaus/eurlex_resources (Hugging Face)",
+      "url": "https://huggingface.co/datasets/joelniklaus/eurlex_resources",
+      "license": "CC-BY-4.0",
+      "used": "yes",
+      "notes": "The data source itself; fetcher streams its xz files."
+    },
+    {
+      "name": "JoelNiklaus/LegalDatasets pretrain/eurlex builder",
+      "url": "https://github.com/JoelNiklaus/LegalDatasets/tree/main/pretrain/eurlex",
+      "license": "unknown (check repo)",
+      "used": "consulted",
+      "notes": "Shows how the corpus was built from Cellar; not copied."
+    },
+    {
+      "name": "MultiLegalPile (includes this data)",
+      "url": "https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile",
+      "license": "CC-BY-NC-SA-4.0 (some subsets differ)",
+      "used": "no",
+      "notes": "Superset that repackages EurlexResources; a duplicate route."
+    }
+  ],
+  "prior_art_searched": "Hugging Face datasets, GitHub (JoelNiklaus/LegalDatasets), op.europa.eu Cellar documentation",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "168 files, 14.9 GB compressed (about 180 GB uncompressed per the card). Download with resume; decode with Python lzma; collapse whitespace in text. Data stops at 2022: later acts need the Cellar route (eur-lex source, per language via Accept-Language). Irish (ga) has far fewer documents. Some records lack text/date keys; guard for None."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Same acts; this source holds all 24 language versions, eur-lex the English Cellar route and fresher post-2022 acts."
+    },
+    {
+      "to": "cjeu-case-law-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "The caselaw type here is the Official Journal C-series case notices in 24 languages; full judgments are in the CJEU source (English)."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "The proposal type holds COM documents in 24 languages."
+    },
+    {
+      "to": "ecb-opinions-cellar",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "ECB opinions on draft legislation share the CELEX scheme and are not in this snapshot."
+    },
+    {
+      "to": "ec-competition-cases",
+      "type": "reports_on",
+      "via": "case number",
+      "note": "Competition decisions and OJ notices of state aid and merger cases appear in decision and caselaw types."
+    },
+    {
+      "to": "esma-registers",
+      "type": "governs",
+      "via": "legal act",
+      "note": "The MiFID II, EMIR and related regulations in all languages mandate the ESMA registers."
+    },
+    {
+      "to": "hf-multilingual-financial-sets",
+      "type": "complements",
+      "note": "Non-English financial text sets; this is regulatory text in the same languages."
+    },
+    {
+      "to": "wikipedia-multilingual-dumps",
+      "type": "complements",
+      "note": "General multilingual reference text next to multilingual legal text."
+    },
+    {
+      "to": "eu-official-journal-formex-all-languages",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Official Journal issues in all languages as Formex XML; overlaps the L-series acts here to 2022 and adds the C series and 2023 onward."
+    },
+    {
+      "to": "eurlex-consolidated-legislation-all-languages",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Amended in-force texts of the same acts; heavy overlap with the base acts held here."
+    },
+    {
+      "to": "europa-cjeu-judgments-24-languages",
+      "type": "complements",
+      "via": "CELEX",
+      "note": "Full judgment text in 24 languages; this source only has OJ C case notices."
+    }
+  ],
+  "leads": [
+    {
+      "name": "MultiEURLEX (coastalcph/multi_eurlex)",
+      "url": "https://huggingface.co/datasets/coastalcph/multi_eurlex",
+      "why": "65k acts in 23 languages with EuroVoc labels, a subset of this data with topic labels (use for finance share)."
+    },
+    {
+      "name": "EUR-Lex-Sum",
+      "url": "https://huggingface.co/datasets/dennlinger/eur-lex-sum",
+      "why": "Act plus summary pairs in 24 languages."
+    },
+    {
+      "name": "Cellar consolidated texts (CELEX sector 0) all languages",
+      "url": "https://publications.europa.eu/webapi/rdf/sparql",
+      "why": "Consolidated versions are not in this snapshot."
+    },
+    {
+      "name": "MultiLegalPile",
+      "url": "https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile",
+      "why": "689 GB of legal text in 24 languages including national law and court decisions of EU states."
+    }
+  ]
+}

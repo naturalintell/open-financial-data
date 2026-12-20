@@ -1,0 +1,151 @@
+{
+  "id": "sam-gov-assistance-listings",
+  "name": "SAM.gov Assistance Listings (former CFDA): catalogue of US federal assistance programmes",
+  "vertical": "public-finance",
+  "publisher": "US General Services Administration (SAM.gov)",
+  "jurisdiction": "US",
+  "homepage": "https://sam.gov/content/assistance-listings",
+  "description": "The full catalogue of about 2,850 US federal grant, loan, insurance and benefit programmes: Assistance Listing number, title, agency, authorizing statutes, objectives, types of assistance, eligibility, application and award procedures, obligations by year, funded-project examples, accomplishments and contacts. It is the descriptive and legal layer for every programme code in USAspending, the Federal Audit Clearinghouse and Grants.gov.",
+  "data_types": [
+    "programme catalogue",
+    "statutory authorities",
+    "text"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "Assistance Listing number (CFDA)",
+    "agency code",
+    "US Code citations"
+  ],
+  "update_frequency": "regularly (weekly extract)",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; one static file on S3.",
+    "endpoints": [
+      "https://s3.amazonaws.com/falextracts/Assistance%20Listings/datagov/AssistanceListings_DataGov_PUBLIC_CURRENT.csv",
+      "https://sam.gov/data-services/Assistance%20Listings/datagov?privacy=Public"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 21 MB keyless CSV (2,855 rows, 38 columns), Windows-1252 encoded, long multi-line text fields. It is a current snapshot: each programme carries its latest revision (Published Date 2009-2022 in the file), not a history."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://sam.gov/content/assistance-listings",
+    "redistribution": "yes",
+    "notes": "GSA public data extract on data.gov."
+  },
+  "size": {
+    "records_estimate": 2855,
+    "bytes_estimate": 20965071,
+    "tokens_estimate": 4800000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length 20,965,071 bytes (whole file downloaded and parsed: 2,855 programme rows) / 4.40 bytes per token measured by ./ofd test on the first 5.1 MB (757 rows) = 4.8M tokens.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SAM.gov data services page (official)",
+      "url": "https://sam.gov/data-services/Assistance%20Listings/datagov?privacy=Public",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "File name from the data.gov extract listing."
+    },
+    {
+      "name": "sam-gov-contract-opportunities fetcher in this repo",
+      "url": "https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Same S3 bucket and approach."
+    },
+    {
+      "name": "GSA Assistance Listings API (beta)",
+      "url": "https://open.gsa.gov/api/assistance-listings-api/",
+      "license": "public domain",
+      "used": "no",
+      "notes": "Needs a SAM.gov API key; the CSV extract is keyless."
+    }
+  ],
+  "prior_art_searched": "open.gsa.gov, data.gov, GitHub (CFDA).",
+  "fetch": {
+    "sample_limit": 5,
+    "full_fetch_notes": "limit = MB of the CSV (HTTP Range). Full run downloads the single 21 MB file. Encoding is Windows-1252; open with cp1252 when parsing. The path contains the word CURRENT, so each run overwrites history: keep dated copies. The CSV has 2,855 rows."
+  },
+  "edges": [
+    {
+      "to": "usaspending",
+      "type": "joins_on",
+      "via": "Assistance Listing number (cfda_number)",
+      "note": "Every assistance award in USAspending carries a listing number defined here."
+    },
+    {
+      "to": "federal-audit-clearinghouse",
+      "type": "joins_on",
+      "via": "Assistance Listing number",
+      "note": "Single audits are organised by listing number."
+    },
+    {
+      "to": "grants-gov-opportunities",
+      "type": "joins_on",
+      "via": "Assistance Listing number",
+      "note": "Opportunities cite their listing."
+    },
+    {
+      "to": "sam-gov-contract-opportunities",
+      "type": "complements",
+      "via": "SAM.gov",
+      "note": "Same platform and S3 extract family (contracts versus assistance)."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "via": "authorization citations",
+      "note": "Each listing cites its authorizing statutes (US Code and Public Law) in the Authorization field."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "programme and agency names",
+      "note": "Rules and notices that amend programmes."
+    },
+    {
+      "to": "census-state-local-finance",
+      "type": "complements",
+      "via": "concept",
+      "note": "Federal intergovernmental transfers received by states and localities."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SAM.gov Entity Management public extracts (UEI registrations)",
+      "url": "https://sam.gov/data-services/Entity%20Registration/Public",
+      "why": "Registered grantees and contractors with UEI, NAICS and addresses; the monthly extract needs a free SAM.gov API key (needs_setup candidate)."
+    },
+    {
+      "name": "SAM.gov Exclusions (debarments) public extract",
+      "url": "https://sam.gov/data-services/Exclusions",
+      "why": "Federal debarred and suspended entities; API key needed."
+    },
+    {
+      "name": "Assistance Listings archived and historical versions",
+      "url": "https://sam.gov/content/assistance-listings",
+      "why": "Archived programme text and obligations by year."
+    }
+  ]
+}

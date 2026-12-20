@@ -1,0 +1,190 @@
+{
+  "id": "bls-timeseries",
+  "name": "BLS time-series flat files (CPI, CES payrolls, LAUS, JOLTS, ECI, PPI, QCEW-adjacent surveys, OEWS and more)",
+  "vertical": "macro",
+  "publisher": "US Bureau of Labor Statistics",
+  "jurisdiction": "US",
+  "homepage": "https://download.bls.gov/pub/time.series/",
+  "description": "The complete BLS series database as tab-separated flat files, one directory per survey: CPI (cu, ap), Employment Situation and CES (ce, sm), local area unemployment (la), JOLTS (jt), employment cost index (ec), producer prices (pc), import and export prices (ei), productivity (pr), occupational employment and wages (oe), occupational injuries (cb, cs, ch, nw), consumer expenditure (cx), the Current Population Survey (ln) and about 50 more. One record is a series id, year, period and value. It holds the primary official labour and price statistics that FRED and the Fed republish.",
+  "data_types": [
+    "time series",
+    "official statistics",
+    "series metadata"
+  ],
+  "formats": [
+    "tsv",
+    "txt"
+  ],
+  "identifiers": [
+    "BLS series id (e.g. CUUR0000SA0)",
+    "survey code",
+    "area code",
+    "industry code (NAICS)",
+    "occupation code (SOC)"
+  ],
+  "update_frequency": "daily (per release calendar)",
+  "coverage": {
+    "start": "1913",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "contact_email",
+    "rate_limit": "No numeric limit published for flat files; BLS blocks anonymous clients. Fetcher paces at one request per 4 s.",
+    "endpoints": [
+      "https://download.bls.gov/pub/time.series/",
+      "https://download.bls.gov/pub/time.series/{survey}/{survey}.data.1.AllData",
+      "https://download.bls.gov/pub/time.series/{survey}/{survey}.series"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Plain static files, but bls.gov and download.bls.gov answered HTTP 403 Access Denied to the project's anonymous User-Agent, so a contact address in the User-Agent is required. About 1,600 files and 50 GB in total, so allow hours."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.bls.gov/opub/copyright-information.htm",
+    "redistribution": "yes",
+    "notes": "BLS information is in the public domain and may be reproduced without permission; BLS asks for citation."
+  },
+  "size": {
+    "records_estimate": 2000000000,
+    "bytes_estimate": 50000000000,
+    "tokens_estimate": 9000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "fred"
+    ],
+    "method": "Not sampled (the host blocked the build machine). File sizes come from the Wayback Machine capture of the https://download.bls.gov/pub/time.series/ directory listings of 2025-12: 66 directories, 1,609 files, 49.9 GB. Removed duplicates the fetcher skips (data.0.Current inside data.1.AllData, about 10 GB) and per-area subsets (la, sm, about 2 GB), leaving about 34 GB; at an assumed 3.5 bytes/token (space-padded numeric columns, series files with text labels) that is about 9.7B tokens, rounded down to 9.0B. Several injury-survey directories (cb, cs, ch) account for about 20 GB of the bytes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a file named .env in the repo root if it does not exist (it is git-ignored).",
+      "Add the line OFD_CONTACT=you@example.com using an email address BLS can reach you at (BLS rejects clients with no contact address in the User-Agent).",
+      "Run ./ofd test bls-timeseries. The address is sent only to download.bls.gov inside the User-Agent header, as 'open-financial-data <address>'."
+    ],
+    "env": [
+      "OFD_CONTACT"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "BLS flat-file guide and directory",
+      "url": "https://download.bls.gov/pub/time.series/",
+      "license": "US Government work",
+      "used": "yes",
+      "notes": "Official bulk files; fetcher parses the IIS directory listing (verified on a Wayback capture of the same listing)."
+    },
+    {
+      "name": "BLS Public Data API v2",
+      "url": "https://www.bls.gov/developers/",
+      "license": "US Government work",
+      "used": "no",
+      "notes": "Keyless v1 works (25 queries/day, 10 years; tested) and v2 needs a free key (500 queries/day, 50 series per query); both far too small for the full database."
+    },
+    {
+      "name": "FRED (BLS series mirrors)",
+      "url": "https://fred.stlouisfed.org/",
+      "license": "site terms",
+      "used": "consulted",
+      "notes": "Republishes headline BLS series."
+    }
+  ],
+  "prior_art_searched": "BLS developer pages, GitHub (BLS flat file downloaders), PyPI, Wayback Machine",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "download.bls.gov returns 403 to anonymous clients, so the fetcher needs OFD_CONTACT; directory parsing was checked against the Wayback capture of the same IIS listing. limit = number of data files of the cu (CPI-U) survey (smallest first) plus its small lookup files. Full run: about 1,600 files, 50 GB (about 40 GB after the dedupe); at 4 s per request that is under 2 hours of requests plus transfer. Parsing: tab separated, padded fields, strip spaces. The big injury-survey tables (cb, cs, ch, nw) hold about 22 GB; consider fetching those last."
+  },
+  "edges": [
+    {
+      "to": "fred",
+      "type": "complements",
+      "via": "series id",
+      "note": "FRED republishes BLS series (UNRATE, PAYEMS, CPIAUCSL) with its own ids."
+    },
+    {
+      "to": "alfred",
+      "type": "complements",
+      "via": "revision vintages",
+      "note": "ALFRED holds earlier vintages of revised payroll and CPI seasonal factors."
+    },
+    {
+      "to": "bls-qcew",
+      "type": "complements",
+      "via": "BLS series",
+      "note": "QCEW is also published by BLS but with its own bulk files (not in this directory); county-industry employment and wages."
+    },
+    {
+      "to": "bls-consumer-expenditure-pumd",
+      "type": "complements",
+      "via": "cx directory",
+      "note": "Consumer Expenditure aggregate series vs microdata."
+    },
+    {
+      "to": "census-economic-indicators",
+      "type": "complements",
+      "via": "labour vs activity",
+      "note": "Payrolls and CPI beside retail sales and production."
+    },
+    {
+      "to": "dol-eta-ui-data-downloads",
+      "type": "complements",
+      "via": "state unemployment",
+      "note": "LAUS unemployment vs insured unemployment."
+    },
+    {
+      "to": "bea-nipa-flat-files",
+      "type": "complements",
+      "via": "price indexes and wages",
+      "note": "CPI, PPI and employment cost data feed PCE and compensation estimates."
+    },
+    {
+      "to": "fed-data-download-program",
+      "type": "complements",
+      "via": "inflation and labour",
+      "note": "Fed policy series vs BLS outcomes."
+    },
+    {
+      "to": "philadelphia-fed-real-time-data",
+      "type": "complements",
+      "via": "employment vintages",
+      "note": "Real-time payroll and CPI vintages."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BLS news releases (CPI, Employment Situation, JOLTS, PPI)",
+      "url": "https://www.bls.gov/bls/newsrels.htm",
+      "why": "Text of every release since 1990s; high-signal macro text corpus (needs the same contact User-Agent)."
+    },
+    {
+      "name": "BLS Public Data API v2 (free key)",
+      "url": "https://www.bls.gov/developers/api_signature_v2.htm",
+      "why": "Per-series JSON for gap filling and latest values."
+    },
+    {
+      "name": "BLS QCEW open data files (data.bls.gov/cew/data/files)",
+      "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
+      "why": "County-industry employment and wages by quarter, one of the largest BLS bulk sets; listed under households-labor."
+    },
+    {
+      "name": "BLS Monthly Labor Review archive",
+      "url": "https://www.bls.gov/opub/mlr/",
+      "why": "Research articles back to 1915; text corpus."
+    },
+    {
+      "name": "BLS CPI detailed expenditure weights and average prices",
+      "url": "https://www.bls.gov/cpi/tables/relative-importance/",
+      "why": "Weights tables not in the flat files."
+    },
+    {
+      "name": "BLS Handbook of Methods and Occupational Outlook Handbook",
+      "url": "https://www.bls.gov/opub/hom/",
+      "why": "Methodology and occupation text."
+    }
+  ]
+}

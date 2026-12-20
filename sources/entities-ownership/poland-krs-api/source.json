@@ -1,0 +1,152 @@
+{
+  "id": "poland-krs-api",
+  "name": "Poland National Court Register (KRS) open API: current extracts",
+  "vertical": "entities-ownership",
+  "publisher": "Ministry of Justice of Poland (Krajowy Rejestr Sądowy)",
+  "jurisdiction": "PL",
+  "homepage": "https://prs.ms.gov.pl/krs/openapi",
+  "description": "Current register extract (odpis aktualny) per entity from the Polish court register: legal form, REGON and NIP, registered office and address, articles, share capital, sole shareholder or shareholding data where recorded, management board and representation rules, supervisory board and procurators with names. Covers about a million companies, partnerships, foundations and associations and is one of the few EU registers with officer and sometimes shareholder detail behind an open, keyless API.",
+  "data_types": [
+    "company register",
+    "officers",
+    "share capital"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "KRS number",
+    "REGON",
+    "NIP (tax id)",
+    "PESEL (masked/partial)"
+  ],
+  "update_frequency": "continuous (extracts are regenerated on change)",
+  "coverage": {
+    "start": "2001 (KRS start)",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; the fetcher keeps to the shared 5 requests/s per-host throttle. Each entity needs 1-2 requests (P then S register).",
+    "endpoints": [
+      "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/{krs}?rejestr=P&format=json",
+      "https://api-krs.ms.gov.pl/api/krs/OdpisPelny/{krs}?rejestr=P&format=json",
+      "https://api-krs.ms.gov.pl/api/krs/Biuletyn/{yyyy-mm-dd}"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "No key, simple URL pattern, but it is an enumeration crawl: about 1.3M KRS numbers with gaps and up to two requests each (about 1.6M requests, days of runtime). Daily changes can be followed through the Biuletyn endpoint."
+  },
+  "license": {
+    "name": "Public registry data; reuse under Polish public sector information law (no explicit open licence)",
+    "url": "https://prs.ms.gov.pl/krs/openapi",
+    "redistribution": "unknown",
+    "notes": "The Ministry offers the API for free reuse of public register data; no CC licence is stated. Contains personal data of officers (names, partial identifiers): GDPR applies."
+  },
+  "size": {
+    "records_estimate": 1000000,
+    "bytes_estimate": 8200000000,
+    "tokens_estimate": 2390670553,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "About 1.0M entities (KRS numbers up to ~1.25M with gaps, ~85% occupancy in the dense ranges probed) x 8.2 KB mean extract measured on 30 entities (range 5-51 KB; older entities are larger) / 3.43 bytes per token measured by ./ofd test.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "KRS Open API (official docs)",
+      "url": "https://prs.ms.gov.pl/krs/openapi",
+      "license": "public sector information",
+      "used": "yes",
+      "notes": "Endpoint and parameters."
+    },
+    {
+      "name": "krs-api community wrappers (GitHub)",
+      "url": "https://github.com/search?q=api-krs.ms.gov.pl",
+      "license": "varies",
+      "used": "consulted",
+      "notes": "Several small clients; all call the same OdpisAktualny endpoint."
+    }
+  ],
+  "prior_art_searched": "Ministry of Justice KRS open API docs and GitHub search for api-krs wrappers; no bulk dump offered, so per-number enumeration is the route.",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit = extracts found, scanning upward from KRS 19000. Full run walks KRS 1..1,300,000 in 5,000-number shards (krs-NNNNNNN.jsonl), resumable per shard, P register first then S. Budget several days at the shared throttle; run several shards in parallel processes if the Ministry tolerates it. After a first sweep keep current with the daily Biuletyn list of changed KRS numbers. MAX_KRS constant at the top of fetch.py; re-probe it before a full run."
+  },
+  "edges": [
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "KRS number (RA000484)",
+      "note": "Polish LEI records carry the KRS number."
+    },
+    {
+      "to": "estonia-ariregister-open-data",
+      "type": "complements",
+      "note": "Comparable European register with officers."
+    },
+    {
+      "to": "uk-companies-house-api",
+      "type": "complements",
+      "note": "Same function for the UK."
+    },
+    {
+      "to": "eu-ted-procurement",
+      "type": "complements",
+      "via": "NIP / name",
+      "note": "Polish bidders and winners."
+    },
+    {
+      "to": "opencorporates",
+      "type": "complements",
+      "note": "OpenCorporates ingests KRS."
+    },
+    {
+      "to": "opensanctions",
+      "type": "joins_on",
+      "via": "NIP / KRS / name",
+      "note": "Screening."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Poland CEIDG (sole proprietors) open API",
+      "url": "https://dane.biznes.gov.pl/",
+      "why": "Register of sole traders; free API with registration."
+    },
+    {
+      "name": "Poland CRBR beneficial owners register",
+      "url": "https://crbr.podatki.gov.pl/",
+      "why": "Central beneficial-ownership register; search-only (captcha), no bulk."
+    },
+    {
+      "name": "Poland KRS financial statements repository (RDF)",
+      "url": "https://ekrs.ms.gov.pl/rdf/pd/search_df",
+      "why": "Filed annual accounts as XML/PDF per KRS number."
+    },
+    {
+      "name": "Czech ARES REST API",
+      "url": "https://ares.gov.cz/stranky/vyvoj-info",
+      "why": "Keyless Czech business register API by IČO (enumeration crawl like KRS)."
+    },
+    {
+      "name": "Slovakia RPVS OData (beneficial owners of public-sector partners)",
+      "url": "https://rpvs.gov.sk/opendatav2",
+      "why": "Open OData with beneficial owners of firms contracting with the state."
+    },
+    {
+      "name": "Ukraine Unified State Register on data.gov.ua",
+      "url": "https://data.gov.ua/",
+      "why": "Bulk register incl. ultimate beneficiaries."
+    }
+  ]
+}

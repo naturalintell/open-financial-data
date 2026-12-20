@@ -1,0 +1,157 @@
+{
+  "id": "argentina-bcra-statistics-api",
+  "name": "Banco Central de la Republica Argentina statistics APIs (monetary series, FX quotes, cheque banks)",
+  "vertical": "central-banks",
+  "publisher": "Banco Central de la Republica Argentina (BCRA)",
+  "jurisdiction": "AR",
+  "homepage": "https://www.bcra.gob.ar/en/central-bank-api-catalog/",
+  "description": "The BCRA's keyless JSON APIs: a catalogue of about 4,000 monetary and financial variables (reserves, monetary base, deposits and loans by holder type, interest rates, exchange rates, Series.xlsm indicators) with full daily or monthly history, the official exchange-rate quotes for about 100 currencies, and the list of banks for the rejected-cheque service. Spanish. Core macro-financial series for Argentina, whose rates and FX regime changes are among the most volatile in the world.",
+  "data_types": [
+    "time series",
+    "exchange rates"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "idVariable",
+    "codigoMoneda (ISO 4217)",
+    "codigoEntidad (bank)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "1996 (reserves); variable-dependent",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; page limit 1000 (min 10) per request",
+    "endpoints": [
+      "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias",
+      "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/{idVariable}?desde=&hasta=&limit=1000&offset=",
+      "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/{moneda}?fechadesde=&fechahasta=",
+      "https://api.bcra.gob.ar/cheques/v1.0/entidades"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless. v3.0 is deprecated (HTTP 410), v4.0 is current. 4,037 variables, one to seven pages each of 1000 rows: roughly 6,000 requests for the full run, plus about 250 FX pages."
+  },
+  "license": {
+    "name": "BCRA terms of use (not located on the API pages)",
+    "url": "https://www.bcra.gob.ar/",
+    "redistribution": "unknown",
+    "notes": "No licence statement was found in the API responses or catalogue page; treat as attribution-required public data."
+  },
+  "size": {
+    "records_estimate": 7000000,
+    "bytes_estimate": 320000000,
+    "tokens_estimate": 107000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Catalogue reports 4,037 variables (2,236 monthly, 1,801 daily). Row counts read from the API metadata for 40 randomly drawn variables: mean 1,675 rows (range 0 to 6,613), so about 6.8M observations at 42 bytes per JSON row (measured on the sample) = 285 MB. FX: count per currency since 2002 summed to 211k dated rows across 44 currency codes at about 139 bytes per row (sample USD) = 29 MB. Total about 320 MB; ./ofd test measured 3.0 bytes/token: about 107M tokens.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BCRA API catalogue and docs",
+      "url": "https://www.bcra.gob.ar/en/central-bank-api-catalog/",
+      "license": "none stated",
+      "used": "yes",
+      "notes": "Endpoint shapes."
+    },
+    {
+      "name": "argentinadatos.com API",
+      "url": "https://api.argentinadatos.com/",
+      "license": "open source community project",
+      "used": "consulted",
+      "notes": "Community mirror of BCRA and INDEC series; not used because it is a re-publication."
+    },
+    {
+      "name": "pyBCRA / bcra-connector (PyPI)",
+      "url": "https://pypi.org/search/?q=bcra",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Wrappers over the same endpoints."
+    }
+  ],
+  "prior_art_searched": "BCRA developer pages, PyPI, GitHub, argentinadatos.",
+  "fetch": {
+    "sample_limit": 10,
+    "full_fetch_notes": "limit=N takes the catalogue plus the first N variables (full history) and USD quotes for 2024. Full run: catalogue (4 pages), each variable paged 1000 rows at a time, FX quotes for every currency from 2002 paged 1000 dated rows at a time (about 6 requests per active currency); resumable per variable. Central de Deudores (debtor classification by CUIT) returned 503 maintenance during testing and needs a CUIT per call, so it is left as a lead."
+  },
+  "edges": [
+    {
+      "to": "bis-central-bank-policy-rates-and-assets",
+      "type": "complements",
+      "via": "country AR, policy rate and reserves",
+      "note": "Cross-country comparison of the same policy variables."
+    },
+    {
+      "to": "imf-data",
+      "type": "complements",
+      "via": "country AR, series (reserves, money, exchange rate)",
+      "note": "IMF-harmonised view of the same monetary aggregates."
+    },
+    {
+      "to": "bis-banking-statistics",
+      "type": "complements",
+      "via": "country AR, bank claims",
+      "note": "Cross-border banking claims against Argentina."
+    },
+    {
+      "to": "world-bank-indicator-catalogue",
+      "type": "complements",
+      "via": "country AR, indicator",
+      "note": "Annual macro context for the same economy."
+    },
+    {
+      "to": "brazil-bcb-focus-expectations",
+      "type": "complements",
+      "via": "central bank and variable",
+      "note": "Regional counterpart: Brazil's market-expectation survey."
+    },
+    {
+      "to": "mexico-banxico-sie",
+      "type": "complements",
+      "via": "central bank series",
+      "note": "Regional counterpart: Mexico's SIE series."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country AR",
+      "note": "Payments-system context for the exchange-rate and cheque data."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCRA Central de Deudores (debtor classification by CUIT)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/{cuit}",
+      "why": "Bank-debtor status and amounts per CUIT/CUIL; needs an identifier per call; service was in maintenance when tested."
+    },
+    {
+      "name": "BCRA Informacion de entidades financieras (balance sheets by bank)",
+      "url": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Informacion_entidades_financieras.asp",
+      "why": "Monthly bank-by-bank data files (Excel/text) for the whole system."
+    },
+    {
+      "name": "datos.gob.ar series API",
+      "url": "https://datos.gob.ar/api/3/action/package_search?q=bcra",
+      "why": "National open-data portal with INDEC and Ministry of Economy series; keyless CKAN (47 BCRA-related packages)."
+    },
+    {
+      "name": "CNV Argentina open data (issuers and funds)",
+      "url": "https://www.cnv.gob.ar/",
+      "why": "Securities regulator; no keyless API verified."
+    }
+  ]
+}

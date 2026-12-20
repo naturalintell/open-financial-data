@@ -1,0 +1,192 @@
+{
+  "id": "ffiec-cra-flat-files",
+  "name": "FFIEC Community Reinvestment Act (CRA) flat files: aggregate, disclosure and transmittal data",
+  "vertical": "credit",
+  "publisher": "Federal Financial Institutions Examination Council (FFIEC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.ffiec.gov/data/cra/flat-files",
+  "description": "Annual CRA data from every reporting bank: small-business and small-farm loan counts and amounts by census tract and county in each assessment area (disclosure), the same aggregated across all reporters by tract and county (aggregate, tables A1-1 to A2-2), community development lending by bank, and the transmittal sheets with each bank's RSSD, name and regulator, 1996 onward. It is the only tract-level view of small-business credit supply by bank and the data behind CRA performance evaluations.",
+  "data_types": [
+    "small-business lending by tract",
+    "community development lending",
+    "assessment areas",
+    "structured"
+  ],
+  "formats": [
+    "zip of fixed-width text (.dat)",
+    "xls"
+  ],
+  "identifiers": [
+    "RSSD ID / respondent ID",
+    "census tract (state+county+tract)",
+    "county FIPS",
+    "MSA/MD (CBSA)",
+    "agency code",
+    "assessment area"
+  ],
+  "update_frequency": "annual (published each summer for the prior year)",
+  "coverage": {
+    "start": "1996",
+    "end": "2023"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None for the Internet Archive CDX and snapshot endpoints beyond polite use (the http helper spaces requests); ffiec.gov itself is CAPTCHA-walled",
+    "endpoints": [
+      "https://web.archive.org/cdx/search/cdx?url=ffiec.gov/cra/xls/*&output=json&fl=original,timestamp,length&filter=statuscode:200",
+      "https://web.archive.org/web/<timestamp>id_/https://www.ffiec.gov/cra/xls/<yy>exp_aggr.zip",
+      "https://web.archive.org/web/<timestamp>id_/https://www.ffiec.gov/cra/xls/<yy>exp_discl.zip",
+      "https://web.archive.org/web/<timestamp>id_/https://www.ffiec.gov/cra/xls/<yy>exp_trans.zip",
+      "https://www.ffiec.gov/data/cra/flat-files (canonical page, blocked to automated clients)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "The canonical host is CAPTCHA-walled, but the Internet Archive holds a public snapshot of every yearly zip (84 zips for 1996-2023, about 519 MB zipped, plus 20 small distressed-tract and 16 MSA-income xls files), reachable keyless through its CDX index. Moderate rather than trivial because the files are third-party snapshots (archive.org can be slow and occasionally 5xx), the newest year can lag ffiec.gov, and the content is fixed-width .dat inside zips (about 8 GB unzipped) with year-specific layouts."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ffiec.gov/",
+    "redistribution": "yes",
+    "notes": "Federal work; the barrier was access, not licence. ffiec.gov blocks automated clients with a CAPTCHA (HTTP 403 to every page and zip, re-checked 2026-12-11), so the fetcher reads the Internet Archive Wayback Machine snapshots of the publisher's static files instead: keyless, no bypass of the publisher's protection. The newest snapshot may trail the live site by a year or more."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 8300000000,
+    "tokens_estimate": 2900000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "CDX index: 84 zips (28 data years x aggr, discl, trans) = 518,945,335 bytes zipped. Uncompressed sizes read from the zip directories by Range request: discl 188 MB (1996), 225 MB (2005), 273 MB (2015), 360 MB (2023), so about 250 MB average x 28 = 7.0 GB; aggr 41-52 MB x 28 = 1.3 GB; trans negligible; total about 8.3 GB. Tokens = 8.3 GB / 2.84 bytes per token (./ofd test on the head of the 2023 aggregate and transmittal files; padded fixed-width numbers) = about 2.9B. Row count assumed at ~140 bytes per line. unique_fraction stays 1.0 (no other catalogued source holds CRA lending); note that the aggregate tables (about 15% of the bytes) are sums of the disclosure rows within this source. A later check replaced the earlier 800M-token figure, which assumed 2.5 GB unzipped and had no measurement.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FFIEC CRA data documentation and record layouts",
+      "url": "https://www.ffiec.gov/data/cra",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Blocked to automated clients (403); layouts are read by a human."
+    },
+    {
+      "name": "Internet Archive Wayback CDX server",
+      "url": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "license": "documentation",
+      "used": "yes",
+      "notes": "CDX query and id_ raw-replay URL pattern used to list and fetch the snapshots."
+    }
+  ],
+  "prior_art_searched": "FFIEC site (403 CAPTCHA), data.gov and GitHub for mirrors; no maintained mirror, but the Internet Archive holds complete snapshots of ffiec.gov/cra/xls (found by a later check via the CDX index).",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "No limit: one CDX query, then every yy exp_aggr/discl/trans zip (1996-2023, newest capture each), the yearly DistressedorUnderservedTracts xls and the msaYYinc xls from web.archive.org snapshots with the id_ flag (original bytes); about 520 MB, resumable (existing files skipped); archive_manifest.json records the snapshot timestamp of each file. Sample limit N takes the N smallest files of the newest year (2 = transmittal + aggregate, 6.5 MB) and writes a .head.txt with the first 25 lines of every member. Fixed-width layouts differ by year and must come from the FFIEC CRA documentation (not fetched here). The legacy .xls files need a third-party reader at the parsing stage."
+  },
+  "edges": [
+    {
+      "to": "hmda-loan-application-register",
+      "type": "complements",
+      "via": "census tract + RSSD/LEI",
+      "note": "Mortgage lending (HMDA) and small-business lending (CRA) by tract and bank, the two halves of CRA assessment."
+    },
+    {
+      "to": "ffiec-nic-institutions",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "CRA reporters resolve to NIC institutions and holding companies."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "RSSD ID / CERT / county",
+      "note": "Branch deposits define the assessment areas CRA lending is measured against."
+    },
+    {
+      "to": "ffiec-call-reports",
+      "type": "joins_on",
+      "via": "RSSD ID",
+      "note": "Call report financials for CRA reporters."
+    },
+    {
+      "to": "ffiec-census-flat-file",
+      "type": "joins_on",
+      "via": "census tract",
+      "note": "Tract income level (low/moderate/middle/upper) that CRA uses to classify each loan."
+    },
+    {
+      "to": "sba-7a-504-loans",
+      "type": "complements",
+      "via": "census tract / county",
+      "note": "SBA small-business loans against CRA small-business totals."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "tract 2010 to 2020",
+      "note": "Tract vintage changes needed to chain CRA years."
+    },
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT via RSSD",
+      "note": "Institution master for CRA reporters."
+    },
+    {
+      "to": "hud-user-datasets",
+      "type": "complements",
+      "via": "census tract",
+      "note": "HUD Open Data hub carries Opportunity Zone and low-income tract layers that overlap CRA assessment geography."
+    },
+    {
+      "to": "fdic-cra-performance-evaluations",
+      "type": "complements",
+      "via": "RSSD ID / institution name",
+      "note": "FDIC CRA exam text for banks whose lending is in these tables."
+    },
+    {
+      "to": "occ-cra-performance-evaluations",
+      "type": "complements",
+      "via": "RSSD ID / institution name",
+      "note": "OCC CRA exam text."
+    },
+    {
+      "to": "fed-cra-performance-evaluations",
+      "type": "complements",
+      "via": "RSSD ID / institution name",
+      "note": "Federal Reserve CRA exam text."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "complements",
+      "via": "county / tract GEOID"
+    },
+    {
+      "to": "omb-cbsa-delineation-files",
+      "type": "complements",
+      "via": "MSA/MD code"
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC CRA ratings and examination evaluations (PDF)",
+      "url": "https://www.ffiec.gov/craratings/default.aspx",
+      "why": "Public CRA performance evaluation text per bank."
+    },
+    {
+      "name": "Federal Reserve CRA Assessment Area map",
+      "url": "https://www.federalreserve.gov/consumerscommunities/cra_resources.htm",
+      "why": "Assessment area definitions by bank; manual."
+    },
+    {
+      "name": "FFIEC CRA files newer than the last archived snapshot (2024 data)",
+      "url": "https://www.ffiec.gov/data/cra/flat-files",
+      "why": "Not in the Wayback index at the time of checking; a human can download it in a browser."
+    }
+  ]
+}

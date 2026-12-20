@@ -1,0 +1,142 @@
+{
+  "id": "irs-form-8871-8872-political-organizations",
+  "name": "IRS Political Organization Disclosure (Form 8871 registrations and Form 8872 contribution and expenditure reports for Section 527 groups)",
+  "vertical": "politics-influence",
+  "publisher": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "homepage": "https://www.irs.gov/charities-non-profits/political-organizations/political-organization-filing-and-disclosure",
+  "description": "The IRS bulk file of every electronically filed Form 8871 (registration of a 527 political organisation, including its directors, officers, highly compensated employees and related entities) and Form 8872 (periodic reports with Schedule A contributions of $200 or more, naming contributor, address, employer and occupation, and Schedule B expenditures to named recipients). Covers super PACs' 527 cousins, party committees and issue groups, and includes the executives behind each group.",
+  "data_types": [
+    "political organisation registrations",
+    "contributions with employer and occupation",
+    "expenditures",
+    "officers and directors"
+  ],
+  "formats": [
+    "pipe-delimited text in zip"
+  ],
+  "identifiers": [
+    "EIN",
+    "Form 8871 / 8872 id",
+    "contributor employer and occupation",
+    "organisation name"
+  ],
+  "update_frequency": "weekly (Saturday 03:00 ET)",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented. The server does not support Range requests, so a full download is one 367 MB stream.",
+    "endpoints": [
+      "https://forms.irs.gov/app/pod/dataDownload/fullData",
+      "https://forms.irs.gov/app/pod/dataDownload/dataLayout (record layout)",
+      "https://forms.irs.gov/app/pod/dataDownload/dataAG, dataHM, dataNR, dataSZ (alphabet splits)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One keyless zip. The sample streams only the first 6 MB of the zip and inflates the first member on the fly."
+  },
+  "license": {
+    "name": "US Government work (IRS) / statutory public disclosure",
+    "url": "https://www.irs.gov/charities-non-profits/political-organizations/political-organization-filing-and-disclosure",
+    "redistribution": "yes",
+    "notes": "Disclosure under IRC 527(j); the IRS publishes these data for public inspection. Contributor addresses, employers and occupations are in the records."
+  },
+  "size": {
+    "records_estimate": 18922088,
+    "bytes_estimate": 2994910354,
+    "tokens_estimate": 966000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Later full measurement: downloaded the whole fullData zip (366,840,301 bytes) and streamed the single member FullDataFile.txt: 2,994,910,354 bytes, 18,922,088 lines (Schedule A contributions 10.03M lines, Schedule B expenditures 8.48M, Form 8871 records 0.14M, directors/officers 0.19M). Token ratio measured at 3.09 bytes/token on 1,718 evenly spaced Schedule A/B lines with tokens.estimate_text (the 3.28 from the head-of-file sample covers only 8871 records) => ~966M tokens. The earlier estimate of 1.8 GB assumed the head's 4.9x zip ratio held for the whole file; the real ratio is 8.2x.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Nonprofit-Open-Data-Collective/irs-527-political-action-committee-disclosures",
+      "url": "https://github.com/Nonprofit-Open-Data-Collective/irs-527-political-action-committee-disclosures",
+      "license": "not stated",
+      "used": "consulted",
+      "notes": "R scripts that read the same IRS files."
+    },
+    {
+      "name": "IRS POFD data download page and layout file",
+      "url": "https://forms.irs.gov/app/pod/dataDownload/dataDownload",
+      "license": "US government",
+      "used": "yes",
+      "notes": "Download URLs and record layout."
+    }
+  ],
+  "prior_art_searched": "IRS POFD pages, GitHub (form 8872)",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = lines of the pipe-delimited file kept from the first 6 MB of the stream (limit x ~400 bytes cap, cut at a line boundary). The head of the file holds Form 8871 organisation and officer records; Schedule A/B rows of Form 8872 appear later in the full file. Full run downloads the whole 367 MB zip (no resume possible without Range; re-download if interrupted). Re-check: the zip holds one member (var/IRS/data/scripts/pofd/download/FullDataFile.txt, 2.99 GB uncompressed); the sample only exercises the Form 8871 head of that file, not Schedule A/B rows."
+  },
+  "edges": [
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "contributor name, employer, occupation",
+      "note": "Federal PAC and candidate contributions; 527s are the other channel of political giving"
+    },
+    {
+      "to": "irs-form-990",
+      "type": "joins_on",
+      "via": "EIN",
+      "note": "Political organisations that also file Form 990 or run exempt arms"
+    },
+    {
+      "to": "senate-lda-lobbying",
+      "type": "complements",
+      "via": "organisation / contributor name",
+      "note": "LD-203 contribution reports of lobbyists beside 527 donations"
+    },
+    {
+      "to": "opensecrets-bulk-data",
+      "type": "complements",
+      "via": "organisation EIN / name",
+      "note": "OpenSecrets cleans and categorises 527 data"
+    },
+    {
+      "to": "sec-insider-transactions-data-sets",
+      "type": "joins_on",
+      "via": "contributor employer -> issuer; person name",
+      "note": "Executives who give to 527s appear as Section 16 insiders (name match)"
+    },
+    {
+      "to": "wa-pdc-campaign-contributions",
+      "type": "complements",
+      "via": "contributor name, employer, occupation",
+      "note": "State-level counterpart records with employer and occupation"
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "employer name -> CIK",
+      "note": "Corporate employers named by contributors"
+    }
+  ],
+  "leads": [
+    {
+      "name": "IRS Political Organization Disclosures search (online)",
+      "url": "https://forms.irs.gov/app/pod/basicSearch/search",
+      "why": "Web search of the same filings including images of paper-era filings."
+    },
+    {
+      "name": "FEC independent expenditure and 527 cross-reference files",
+      "url": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+      "why": "Cross-references FEC committees to IRS 527 EINs."
+    }
+  ]
+}

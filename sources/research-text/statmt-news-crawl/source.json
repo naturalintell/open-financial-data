@@ -1,0 +1,156 @@
+{
+  "id": "statmt-news-crawl",
+  "name": "WMT News Crawl (monolingual news text, 60 languages, 2007-2025)",
+  "vertical": "research-text",
+  "publisher": "Statistical Machine Translation group (University of Edinburgh / WMT organisers)",
+  "jurisdiction": "Global",
+  "homepage": "https://data.statmt.org/news-crawl/",
+  "description": "Sentence-per-line news text extracted from online newspapers for the WMT shared tasks, shuffled and de-duplicated, by language and year (2007 to 2025). English is about 26 GB compressed; the full set is 162 GB over 60 languages. Only the business, markets and economics share is financial, but it is a clean, openly packaged news baseline with no scraping needed.",
+  "data_types": [
+    "news text"
+  ],
+  "formats": [
+    "gz",
+    "txt"
+  ],
+  "identifiers": [],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2007",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://data.statmt.org/news-crawl/{lang}/news.{YYYY}.{lang}.shuffled.deduped.gz",
+      "https://data.statmt.org/news-crawl/README"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Plain gzip files on a static directory listing, no key. Shuffled sentences mean article boundaries are lost; document-split versions need a password published in the README (not used here)."
+  },
+  "license": {
+    "name": "CC0 for the packaging; underlying article text is not owned by the compilers",
+    "url": "https://data.statmt.org/news-crawl/README",
+    "redistribution": "unknown",
+    "notes": "README: the compilers do not own the text and license only the packaging under CC0, with a take-down policy. The article text is copyrighted news, so redistribution is unresolved."
+  },
+  "size": {
+    "records_estimate": 1500000000,
+    "bytes_estimate": 85000000000,
+    "tokens_estimate": 360000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.4,
+    "overlaps_with": [
+      "common-crawl-news",
+      "common-pile-news",
+      "gdelt-doc-api-finance-news"
+    ],
+    "method": "README: 54.8B word tokens over 162 GB compressed, 60 languages; English directory about 26.6 GB compressed (listing), so about 9B words or 12B LLM tokens (about 4.1 bytes per token on a 3,000-sentence sample). Finance and economics share of 3% (about 0.36B): audit-measured on 12 MB prefixes (the files are shuffled, so a prefix is a random sample) of the 2008, 2015 and 2023 English files, 274k sentences in all: 4.2-7.5% of sentences contain at least one finance term (stock, bank, inflation, earnings, GDP, tax, debt, loan...) and 0.9-2.0% contain two or more, so a share of about 3% for finance and economics news is supported. Heavy overlap with CC-NEWS (same sites), so unique_fraction 0.4. A later check lowered the share from 5 percent.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "news-crawl README and tooling",
+      "url": "https://github.com/fhamborg/news-please",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "The crawl uses news-please; the fetcher only downloads the published results."
+    },
+    {
+      "name": "statmt.org News Crawl page",
+      "url": "https://www.statmt.org/wmt22/translation-task.html",
+      "license": "CC0 packaging",
+      "used": "consulted",
+      "notes": "WMT task description."
+    }
+  ],
+  "prior_art_searched": "data.statmt.org README, WMT task pages, Hugging Face mirrors (none preferred over origin)",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = number of sentences (a ranged partial download of the newest English year, decompressed with zlib). Full run: 19 English year files, 26.6 GB, resumable; NEWSCRAWL_LANGS=en,de,fr,es,... adds languages (162 GB for all 60). A finance filter (keywords such as stock, bank, inflation, earnings) is needed to isolate the financial share."
+  },
+  "edges": [
+    {
+      "to": "common-crawl-news",
+      "type": "complements",
+      "via": "news text",
+      "note": "Same type of source, different crawler and extraction."
+    },
+    {
+      "to": "common-pile-news",
+      "type": "complements",
+      "via": "news text",
+      "note": "Both are open news corpora."
+    },
+    {
+      "to": "gdelt-doc-api-finance-news",
+      "type": "complements",
+      "via": "news coverage",
+      "note": "GDELT indexes the same news ecosystem."
+    },
+    {
+      "to": "fnspid-financial-news",
+      "type": "complements",
+      "via": "financial news",
+      "note": "Ticker-tagged financial news versus a general news baseline."
+    },
+    {
+      "to": "fineweb-hf",
+      "type": "complements",
+      "via": "web text baseline",
+      "note": "General web baseline for comparing the finance share."
+    },
+    {
+      "to": "hf-financial-sentiment-sets",
+      "type": "complements",
+      "via": "financial news sentences",
+      "note": "Labelled sentiment sets are drawn from the same genre."
+    },
+    {
+      "to": "wikinews-dumps",
+      "type": "complements",
+      "via": "news text",
+      "note": "Open collaborative news."
+    },
+    {
+      "to": "common-crawl-main-wet",
+      "type": "complements",
+      "via": "web text",
+      "note": "General web text from the same news sites."
+    },
+    {
+      "to": "guardian-open-platform",
+      "type": "complements",
+      "via": "news text",
+      "note": "Licensed news API with full articles."
+    },
+    {
+      "to": "nyt-archive-api",
+      "type": "complements",
+      "via": "news text",
+      "note": "News article metadata."
+    }
+  ],
+  "leads": [
+    {
+      "name": "News Crawl document-split versions",
+      "url": "https://data.statmt.org/news-crawl/doc/",
+      "why": "Article boundaries intact; needs the credentials listed in the README (public, not entered here)."
+    },
+    {
+      "name": "HPLT web text datasets",
+      "url": "https://hplt-project.org/datasets/v2.0",
+      "why": "Large multilingual web corpus from the same ecosystem."
+    }
+  ]
+}

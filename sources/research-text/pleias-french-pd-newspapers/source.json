@@ -1,0 +1,160 @@
+{
+  "id": "pleias-french-pd-newspapers",
+  "name": "French public-domain newspapers and periodicals from Gallica 1670s-1950s (PleIAs French-PD-Newspapers, Hugging Face), finance share",
+  "vertical": "research-text",
+  "publisher": "PleIAs / Bibliotheque nationale de France (Gallica)",
+  "jurisdiction": "FR",
+  "homepage": "https://huggingface.co/datasets/PleIAs/French-PD-Newspapers",
+  "description": "One record is one digitised issue or volume of a French newspaper or periodical from Gallica with its full OCR text, a Gallica id, title, date and OCR confidence. The collection of 2.8 million editions (69.8B words) is dominated by general daily press, but contains financial dailies (Bulletin de la cote, Le Capital and others) and the stock-exchange, bank-rate and commerce columns of the political dailies. Only the financial share is counted.",
+  "data_types": [
+    "historical press OCR full text",
+    "stock exchange bulletins",
+    "commercial and market columns"
+  ],
+  "formats": [
+    "parquet",
+    "jsonl"
+  ],
+  "identifiers": [
+    "Gallica ark id (file_id, bpt6k...)",
+    "title",
+    "date"
+  ],
+  "update_frequency": "static snapshot (January 2024)",
+  "coverage": {
+    "start": "1670",
+    "end": "1960"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face anonymous download limits",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/PleIAs/French-PD-Newspapers/tree/main",
+      "https://huggingface.co/datasets/PleIAs/French-PD-Newspapers/resolve/main/gallica_presse_{n}.parquet",
+      "https://datasets-server.huggingface.co/first-rows?dataset=PleIAs/French-PD-Newspapers&config=default&split=train"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "320 static Parquet shards (287 GB compressed), keyless. Reading needs pyarrow. Selecting only the finance share needs a classifier after download; there is no subject metadata beyond the title."
+  },
+  "license": {
+    "name": "Public domain (PleIAs card); BnF terms restrict commercial reuse of Gallica digitisations",
+    "url": "https://huggingface.co/datasets/PleIAs/French-PD-Newspapers",
+    "redistribution": "conditional",
+    "notes": "The card says the texts are public domain everywhere, but also quotes the BnF terms of use: commercial reuse of Gallica contents is subject to a licence fee. Training for a commercial model may need a BnF licence."
+  },
+  "size": {
+    "records_estimate": 2804816,
+    "bytes_estimate": 443100000000,
+    "tokens_estimate": 3600000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0,
+    "overlaps_with": [
+      "hf-pd-newspapers-europe-nz"
+    ],
+    "method": "Whole corpus: Parquet footers of 10 of 320 shards (read by HTTP Range) give text column 1,206-1,804 MB per shard; unc/file ratio 1.54 x 287.3 GB of shards = 443 GB (417 GB by per-shard mean; card says 69.76B words). Bytes per token 3.19 (estimator words x 1.7 + digits/2.5 + other x 0.6 on 1,863 OCR documents read from 6 random shards) = 139B tokens. Finance share: 276 MB of those documents (6 shards, first documents of each) were cut into 120-word blocks, a block counting as financial when it has at least 4 distinct terms from a 60-term French finance list (bourse, rente, action, obligation, dividende, escompte, credit, banque, change, cote, ...): 2.6 percent of words (5.3 percent at 3 terms, 0.7 percent at 6; spot-checked blocks at 4 terms are market, insurance and bank-rate text). 139B x 2.6 percent = 3.6B. The keyword method misses finance text without these terms and the shard heads are not a random sample of editions. The separate source hf-pd-newspapers-europe-nz estimated 1.05B for the same data (1 percent); this source holds the larger sample and the exact byte count. Re-check: the same Hugging Face repo is already catalogued separately as hf-pd-newspapers-europe-nz (difficulty 2, text, counted at 2.0B x 0.8), so this source's unique_fraction is set to 0 to avoid double counting. This source's own measurement is the larger and better-sampled one; if hf-pd-newspapers-europe-nz is revised, the token figure here (3.6B French) is the one to use.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Hugging Face Hub tree API and dataset viewer API (first-rows)",
+      "url": "https://huggingface.co/docs/dataset-viewer/first_rows",
+      "license": "Apache-2.0 (docs)",
+      "used": "yes",
+      "notes": "The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs."
+    },
+    {
+      "name": "huggingface_hub / datasets Python libraries",
+      "url": "https://github.com/huggingface/datasets",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Official clients (load_dataset, snapshot_download); not used because the factory allows the standard library only."
+    }
+  ],
+  "prior_art_searched": "Hugging Face Hub (PleIAs, storytracer, biglam); GitHub for Gallica downloaders (mdeville/gallica, BnF openapi texte/brut: 5 to 20 requests per minute, not used); Gallicagram project (source of the collection).",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "Sample lists the 320 shards and writes the first rows from /first-rows (the viewer returns about 10 rows of long text per call). Full run downloads all shards (287 GB), resumable by file size. Parquet shards need pyarrow (or duckdb) to read; this fetcher stores the raw shards. The Hub throttles anonymous downloads, so set a polite pace (the fetcher spaces requests 1 s) and expect hours for the full run."
+  },
+  "edges": [
+    {
+      "to": "hf-pd-newspapers-europe-nz",
+      "type": "complements",
+      "via": "none",
+      "note": "The combined press source over the same repositories with a coarser finance share (1 percent); this source should hold the French count."
+    },
+    {
+      "to": "pleias-french-pd-books",
+      "type": "complements",
+      "via": "Gallica id",
+      "note": "Books from the same Gallica source and the same release."
+    },
+    {
+      "to": "chronicling-america-ocr",
+      "type": "complements",
+      "via": "date",
+      "note": "US press of the same period; PleIAs US-PD-Newspapers is the same data as chronicling-america-ocr."
+    },
+    {
+      "to": "europeana-newspapers-hf",
+      "type": "complements",
+      "via": "date, title",
+      "note": "Other European press for the same period; French titles are few there."
+    },
+    {
+      "to": "banque-de-france-webstat",
+      "type": "reports_on",
+      "via": "date",
+      "note": "Press reports on the Banque de France rates and statistics."
+    },
+    {
+      "to": "france-balo",
+      "type": "complements",
+      "via": "issuer name",
+      "note": "BALO's legal notices of listed issuers are the post-1949 official counterpart to the old bourse bulletins."
+    },
+    {
+      "to": "france-jorf-journal-officiel",
+      "type": "complements",
+      "via": "date",
+      "note": "Official gazette for the same years."
+    },
+    {
+      "to": "jst-macrohistory-database",
+      "type": "reports_on",
+      "via": "country FRA, year",
+      "note": "Crises and market events in the macrohistory series are covered in the press."
+    },
+    {
+      "to": "trove-newspaper-articles",
+      "type": "complements",
+      "via": "date",
+      "note": "Same genre from Australia (blocked)."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PleIAs/French-PD-Books",
+      "url": "https://huggingface.co/datasets/PleIAs/French-PD-Books",
+      "why": "Built as pleias-french-pd-books."
+    },
+    {
+      "name": "Gallica OAI-PMH and texteBrut API",
+      "url": "https://api.bnf.fr/fr/rechercher-et-recuperer-le-texte-des-documents-gallica",
+      "why": "Direct text per document, quota 5 to 20 requests per minute; use only to fill gaps after 2024."
+    },
+    {
+      "name": "Gallica Retronews / BnF TEI monographs (OBVIL)",
+      "url": "https://api.bnf.fr/fr/documents-de-gallica-produits-au-format-tei-par-obvil",
+      "why": "About 130,000 monographs OCR converted to TEI, bulk download; overlaps with French-PD-Books."
+    }
+  ]
+}

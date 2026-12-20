@@ -1,0 +1,147 @@
+{
+  "id": "fhfa-uad-puf",
+  "name": "FHFA Uniform Appraisal Dataset (UAD) Public Use File: appraisals behind GSE and FHA mortgages",
+  "vertical": "credit",
+  "publisher": "Federal Housing Finance Agency (FHFA), with Fannie Mae and Freddie Mac; HUD for the FHA file",
+  "jurisdiction": "US",
+  "homepage": "https://www.fhfa.gov/data/uad/puf",
+  "description": "One row per appraisal submitted with a mortgage delivered to Fannie Mae or Freddie Mac (2013-2022) or insured by FHA (2017-2022): census tract, contract price, appraised value, property quality and condition, comparable-sale adjustments, market trend flags and an appraisal-to-contract ratio. It is the collateral-valuation layer of the loan: the same properties show up in GSE loan performance files and MBS pools, and appraisal bias or value-to-price gaps explain loan-to-value, default and pool risk.",
+  "data_types": [
+    "appraisal records",
+    "tabular"
+  ],
+  "formats": [
+    "csv (zip)",
+    "pdf (data dictionary)"
+  ],
+  "identifiers": [
+    "record_id",
+    "census tract FIPS (2010 and 2020)",
+    "county FIPS",
+    "state FIPS",
+    "appraisal year"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2013",
+    "end": "2022"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://www.fhfa.gov/data/uad/puf (page of links)",
+      "https://www.fhfa.gov/document/d/uad-al/ent_uad_puf_combined_csv_v2_1.zip",
+      "https://www.fhfa.gov/document/d/uad-al/fha_uad_puf_combined_v1_0_csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Two keyless zip downloads (about 77 MB compressed) plus a data dictionary. Sample mode reads the first rows of the remote zip by HTTP Range."
+  },
+  "license": {
+    "name": "US Government work (FHFA public use file)",
+    "url": "https://www.fhfa.gov/data/uad/puf",
+    "redistribution": "yes",
+    "notes": "Public use file with identifiers coarsened to census tract; no restriction stated on the page."
+  },
+  "size": {
+    "records_estimate": 1750000,
+    "bytes_estimate": 287600000,
+    "tokens_estimate": 134000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Remote zip listing gives uncompressed sizes: Enterprise combined CSV 244.3 MB, FHA combined CSV 43.3 MB (annual per-year zips hold the same rows and are skipped). ./ofd test measured 2.14 bytes/token on 200 rows (about 165 bytes/row), so 287.6 MB / 2.14 = 134M tokens, about 1.75M rows.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FHFA UAD PUF documentation and mapping",
+      "url": "https://www.fhfa.gov/data/uad/puf",
+      "license": "US Government work",
+      "used": "consulted",
+      "notes": "Official data dictionary PDF is downloaded alongside the CSV."
+    }
+  ],
+  "prior_art_searched": "FHFA page, GitHub search for uad puf loaders (none maintained), PyPI.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit is the number of CSV rows read from the Enterprise combined zip. Full run downloads the Enterprise and FHA combined CSV zips (77 MB) and PDFs, about 290 MB uncompressed. Links are scraped because versions (v2_1) change."
+  },
+  "edges": [
+    {
+      "to": "fannie-mae-single-family-loan-performance",
+      "type": "complements",
+      "via": "census tract / year",
+      "note": "Appraisals behind the same Fannie Mae acquisitions; join statistically on tract and year (no loan id in the PUF)."
+    },
+    {
+      "to": "freddie-mac-single-family-loan-level",
+      "type": "complements",
+      "via": "census tract / year",
+      "note": "Freddie Mac loan-level origination and performance; PUF supplies appraised value and condition."
+    },
+    {
+      "to": "fhfa-enterprise-pudb",
+      "type": "joins_on",
+      "via": "census tract FIPS / year",
+      "note": "PUDB acquisitions carry tract, loan amount and property value for the same GSE loans."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract FIPS / year",
+      "note": "HMDA application rows carry tract and property value; tract-level appraisal gaps align."
+    },
+    {
+      "to": "hud-fha-single-family-portfolio-snapshot",
+      "type": "complements",
+      "via": "county / year",
+      "note": "FHA file of the PUF covers FHA-insured loans in the HUD portfolio snapshot."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "county / tract / year",
+      "note": "Index against which appraisal values and trends can be checked."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "joins_on",
+      "via": "census tract FIPS",
+      "note": "Maps 2010 and 2020 tracts to ZCTA, CBSA and other geographies."
+    },
+    {
+      "to": "fhfa-nmdb-aggregate-statistics",
+      "type": "complements",
+      "via": "year / state / census tract",
+      "note": "NMDB aggregates summarise mortgage outcomes in the same markets the appraisals describe."
+    },
+    {
+      "to": "fhfa-gse-credit-and-mbs-reports",
+      "type": "complements",
+      "via": "year / GSE",
+      "note": "FHFA reports on appraisal modernisation and GSE credit sit alongside the PUF."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FHFA National Mortgage Database public use files",
+      "url": "https://www.fhfa.gov/data/nmdb",
+      "why": "5% sample of mortgages with credit-bureau history; research access only, but public aggregates exist."
+    },
+    {
+      "name": "Fannie Mae and Freddie Mac collateral underwriter / appraisal bias reports",
+      "url": "https://www.fhfa.gov/data/uad",
+      "why": "Policy text around appraisal modernisation."
+    }
+  ]
+}

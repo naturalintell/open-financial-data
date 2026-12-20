@@ -1,0 +1,149 @@
+{
+  "id": "no-stortinget-open-data-referat",
+  "name": "Norwegian Storting verbatim reports (referat, open data API, 1990s-present)",
+  "vertical": "politics-influence",
+  "publisher": "Stortinget (Norwegian Parliament)",
+  "jurisdiction": "NO",
+  "homepage": "https://data.stortinget.no/",
+  "description": "Verbatim transcripts of every Storting plenary sitting (ids refs-*/older s-*), committee hearings and the EEA committee as XML, from the official open data service, with speaker names, agenda items (saktittel) and votes. The budget debates, national budget and tax decisions, the Government Pension Fund Global, Finance Committee reports and Riksrevisjonen reports are all included. Counted here is the financial share, taken from agenda item titles.",
+  "data_types": [
+    "verbatim parliamentary reports",
+    "debates",
+    "votes"
+  ],
+  "formats": [
+    "xml"
+  ],
+  "identifiers": [
+    "publikasjon id (refs-YYYYYY-MM-DD)",
+    "sak id",
+    "speaker id (personID)",
+    "session id (2021-2022)",
+    "Innst./Prop./Meld. St. numbers in kildedok"
+  ],
+  "update_frequency": "after each sitting",
+  "coverage": {
+    "start": "1993",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "100 API calls per minute per client (Stortinget terms of use); above that the service returns 429 Too Many Requests. The fetcher paces itself at 0.7 s per download.",
+    "endpoints": [
+      "https://data.stortinget.no/eksport/sesjoner",
+      "https://data.stortinget.no/eksport/publikasjoner?publikasjontype=referat&sesjonid=2021-2022",
+      "https://data.stortinget.no/eksport/publikasjon?publikasjonid=refs-202122-06-17",
+      "https://data.stortinget.no/eksport/saker?sesjonid=2021-2022"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless official XML API, but limited to 100 calls per minute, so ~5,000 to 6,000 publication downloads take about one hour. Keyless official XML API; one list request per session and one request per sitting. XML schema changed around 2016 (old lowercase <forhandling>/<saktit>, new <Forhandlinger>/<Sak>), and publication ids differ by era. The list for some old sessions is sparse."
+  },
+  "license": {
+    "name": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+    "url": "https://data.stortinget.no/om-datatjenesten/bruksvilkar/",
+    "redistribution": "conditional",
+    "notes": "Terms of use (re-read later): NLOD applies; name Stortinget as the source, do not present the data misleadingly or distort it, and indicate changes. NLOD permits commercial reuse, copying and derived works."
+  },
+  "size": {
+    "records_estimate": 5000,
+    "bytes_estimate": 300000000,
+    "tokens_estimate": 40000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.75,
+    "overlaps_with": [
+      "parlamint-parliamentary-debates"
+    ],
+    "method": "Listing of publication ids per session: 1,131 reports for 2016-17 to 2025-26 (about 110 per session; older sessions 100-200 each). Downloaded two whole sessions: 2021-22 (109 reports, 63 MB XML; 99 plenary sittings 55.0 MB) and 2012-13 (89 reports, 27 MB). Visible text excluding budget tables is 24.1M characters in 2021-22 (plenary only) and 19.4M in 2012-13. Over ~33 sessions at ~20M characters plus ~10% for committee hearings = ~0.73G characters; at 4.0 characters per token (Norwegian) ~180M tokens whole. Financial share: text of sittings weighted by the share of agenda items (saktittel) matching statsbudsjett, skatt, avgift, finans*, bank, okonomi, pensjon, rente, forsikring, fond, kreditt, nasjonalbudsjett, gjeld, regnskap, riksrevisjon...: 23.6% (2021-22) and 24.4% (2012-13), 22% used after rounding down for keyword breadth. Tokens = 180M x 0.22 = ~40M. Per-agenda-item proportionality is an approximation. unique 0.75 because ParlaMint-NO covers 2015-2022.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Stortinget open data documentation",
+      "url": "https://data.stortinget.no/dokumentasjon-og-hjelp/",
+      "license": "NLOD",
+      "used": "yes",
+      "notes": "Endpoint and publication type documentation."
+    },
+    {
+      "name": "Holder/Storting open data scrapers on GitHub (e.g. stortingsdata clients)",
+      "url": "https://github.com/search?q=data.stortinget.no",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Several small clients exist; the API is simple enough to call directly."
+    }
+  ],
+  "prior_art_searched": "data.stortinget.no docs, GitHub search for data.stortinget.no clients, ParlaMint-NO.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "Full run: ~33 session list requests and ~5,000 publication downloads (1.3 GB XML) paced at 0.7 s per request to respect the 100 calls/minute limit, about 1 hour; resumable. Publication types in the list include plenary (refs-/s*), committee (refe-), hearing (refh-). Use saker?sesjonid=... for case metadata with subject tags (emne) and committee, useful to select the finance cases precisely."
+  },
+  "edges": [
+    {
+      "to": "parlamint-parliamentary-debates",
+      "type": "complements",
+      "via": "sitting date, speaker",
+      "note": "ParlaMint-NO covers 2015-2022 with CAP topics."
+    },
+    {
+      "to": "norway-lovdata-public-legislation",
+      "type": "reports_on",
+      "via": "Lov / Prop. L number",
+      "note": "Debates on bills that become Acts in Lovdata."
+    },
+    {
+      "to": "norges-bank-publications",
+      "type": "reports_on",
+      "via": "monetary policy report (Meld. St.)",
+      "note": "The Storting debates Norges Bank's role and the fiscal framework."
+    },
+    {
+      "to": "nbim-holdings",
+      "type": "reports_on",
+      "via": "Government Pension Fund Global",
+      "note": "Annual management report debates (Meld. St. on the pension fund)."
+    },
+    {
+      "to": "ssb-norway-statbank",
+      "type": "reports_on",
+      "via": "national budget statistics",
+      "note": "National budget and revised budget debates."
+    },
+    {
+      "to": "openparliament-ca",
+      "type": "complements",
+      "via": "topic",
+      "note": "Another national legislature record."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Stortinget saker (cases) with subject tags and committee",
+      "url": "https://data.stortinget.no/eksport/saker?sesjonid=2021-2022",
+      "why": "Case metadata incl. subject (emne) and committee; join to the referat for precise finance selection."
+    },
+    {
+      "name": "Stortinget Stortingsforhandlinger PDFs 1814-1990s (Stortingsforhandlinger digital)",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/",
+      "why": "Historic proceedings; PDF/scan."
+    },
+    {
+      "name": "Stortinget Innstillinger, Proposisjoner (Prop. S/L) and Meldinger (Meld. St.)",
+      "url": "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/",
+      "why": "Committee reports, government bills and white papers; the budget propositions are large finance texts, available as HTML/PDF per case."
+    },
+    {
+      "name": "Regjeringen.no publications (Prop., Meld. St., NOU)",
+      "url": "https://www.regjeringen.no/",
+      "why": "Government white papers and NOU inquiries; finance ministry material."
+    }
+  ]
+}

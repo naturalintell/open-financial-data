@@ -1,0 +1,164 @@
+{
+  "id": "openstates-bulk-session-csv",
+  "name": "Open States state legislature database (public Postgres dump; session CSV/JSON archives need login)",
+  "vertical": "politics-influence",
+  "publisher": "Plural Policy / Open States",
+  "jurisdiction": "US",
+  "homepage": "https://open.pluralpolicy.com/data/",
+  "description": "Open States (Plural Policy) scrapes every US state legislature: bills with titles, abstracts, sponsors, action histories, version/document links, vote events, per-legislator votes and vote counts, plus legislators, organisations and committees, per session for all 50 states, DC and Puerto Rico. The keyless route is the monthly public pg_dump of its whole database (~10.9 GB compressed, 40 tables); the per-session CSV/JSON archives need a free login. State legislatures write the insurance, banking, payday-lending and consumer-finance laws that Congress leaves alone, so this is the state layer of the influence-to-law chain, joinable to state lobbying registers and campaign finance.",
+  "data_types": [
+    "state bills",
+    "sponsorships",
+    "bill actions",
+    "roll-call votes",
+    "bill text versions"
+  ],
+  "formats": [
+    "pg_dump custom format (zlib per table, COPY text)"
+  ],
+  "identifiers": [
+    "jurisdiction id (ocd-jurisdiction)",
+    "session identifier + bill identifier",
+    "ocd-person id for legislators",
+    "ocd-bill id"
+  ],
+  "update_frequency": "daily (API) / monthly (bulk archives)",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published; S3 hosted. The dump page says it is \"only supported in the context of restoring a database for development\" and may change without notice. The first days of a month the auto-generated link may point to a file that does not exist yet (the fetcher falls back to the previous month).",
+    "endpoints": [
+      "https://data.openstates.org/postgres/monthly/{YYYY-MM}-public.pgdump",
+      "https://data.openstates.org/postgres/schema/{YYYY-MM}-schema.pgdump",
+      "https://open.pluralpolicy.com/data/ (page listing the current links)",
+      "https://open.pluralpolicy.com/data/session-csv/ (login required, not used)",
+      "https://v3.openstates.org/bills (API key, not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "One keyless 10.9 GB file from S3, resumable with Range. Reading it needs pg_restore or a custom-format block walker (stdlib decoding works: the TOC lists a byte offset per table and each table is one zlib stream, see fetch.py); about 38 GB expands once decoded. The dump is not a supported interface."
+  },
+  "license": {
+    "name": "Public domain dedication (CC0) per Open States bulk data page",
+    "url": "https://open.pluralpolicy.com/data/",
+    "redistribution": "yes",
+    "notes": "The bulk data page says: unless otherwise noted, data is provided under a public domain dedication; attribution greatly appreciated. The underlying legislative text is public record."
+  },
+  "size": {
+    "records_estimate": 1500000,
+    "bytes_estimate": 38000000000,
+    "tokens_estimate": 5000000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length 10,851,001,702 bytes (2026-12 dump). Table offsets from the TOC: searchablebill 6.4 GB, personvote 2.1 GB, billaction 0.58 GB, billsponsorship 0.36 GB, bill 0.23 GB, billversionlink 0.18 GB, votecount 0.13 GB, billversion 0.11 GB, billabstract 0.11 GB, rest <1 GB. Zlib expansion measured on prefixes: bill 3.1x, billaction 4.7x, searchablebill 3.0x, small tables 3-10x; assumed ~3.5x overall = ~38 GB of COPY text. 3.1 bytes per token measured by ./ofd test on the decoded sample (uuid-heavy rows) = ~12B tokens. Most of that mass is relational ids (per-legislator votes, search index), so only a minority is prose; searchablebill raw_text was empty in the sampled rows, so full bill text is NOT confirmed to be in the dump. AUDIT: searchablebill (6.4 GB of the 10.85 GB compressed, about 19 GB decoded) is a Postgres full-text index table (tsvector search_vector, title and ids) derived from the bill text and titles that are already in the bill table; it is not content and is excluded from the token count. Remaining tables 4.45 GB compressed x about 3.5 = 15.6 GB of COPY text / 3.1 bytes per token = about 5.0B tokens (previous 12B). Still tabular: mostly relational ids and per-legislator votes.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "openstates/openstates-scrapers",
+      "url": "https://github.com/openstates/openstates-scrapers",
+      "license": "GPL-3.0",
+      "used": "consulted",
+      "notes": "The per-state scrapers behind the data; GPL, not copied."
+    },
+    {
+      "name": "Open States API v3 docs",
+      "url": "https://docs.openstates.org/api-v3/",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Endpoint and parameter names."
+    },
+    {
+      "name": "Open States bulk data page (Postgres dump)",
+      "url": "https://open.pluralpolicy.com/data/",
+      "license": "public domain dedication",
+      "used": "yes",
+      "notes": "Dump URL pattern and restore docs; fetch.py reads the custom-format TOC with the standard library."
+    }
+  ],
+  "prior_art_searched": "openstates GitHub org, docs.openstates.org, open.pluralpolicy.com/data.",
+  "fetch": {
+    "sample_limit": 2,
+    "full_fetch_notes": "limit = MiB read from the start of each of 10 tables (located by byte offset from the dump TOC read from the first 256 KiB), decoded with zlib to preview/<table>.tsv, capped at 2 MiB each; the schema file is saved whole. Full run downloads schema + the 10.9 GB dump raw (resumable .part); the later stage restores it into Postgres 15 (pg_restore) or walks the zlib blocks. Sample tables are early rows only (e.g. bill rows are mixed states/sessions from 2018-2020 as stored). Not fetched: the account-gated session CSV/JSON archives and the rate-limited v3 API (use the API with a free key only for incremental refresh)."
+  },
+  "edges": [
+    {
+      "to": "openstates-people",
+      "type": "joins_on",
+      "via": "ocd-person id",
+      "note": "Legislators who sponsor and vote."
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "influences",
+      "via": "state bill number in lobbying focus field",
+      "note": "NY lobbying aimed at NY bills."
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "influences",
+      "via": "subject matters / bill numbers",
+      "note": "Texas lobbying aimed at Texas bills."
+    },
+    {
+      "to": "ca-leginfo-pubinfo",
+      "type": "complements",
+      "via": "state + session + bill number",
+      "note": "California official data versus scraped data."
+    },
+    {
+      "to": "wa-pdc-lobbyist-and-financial-affairs",
+      "type": "influences",
+      "via": "employer / lobbyist names",
+      "note": "Washington lobbying."
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "complements",
+      "via": "legislator name + state",
+      "note": "Donations to state legislators."
+    },
+    {
+      "to": "legiscan-bulk-datasets",
+      "type": "complements",
+      "via": "state + session + bill number",
+      "note": "Alternative aggregator of the same state bills."
+    },
+    {
+      "to": "us-code",
+      "type": "complements",
+      "via": "concept",
+      "note": "Federal law vs. state law."
+    },
+    {
+      "to": "ca-cal-access-campaign-finance",
+      "type": "influences",
+      "note": "Campaign money to the legislators who vote on these bills.",
+      "via": "legislator, committee"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Open States Postgres monthly dump",
+      "url": "https://open.pluralpolicy.com/data/",
+      "why": "Full database dump available to registered users."
+    },
+    {
+      "name": "State legislature official bulk feeds (e.g. FL, NY Senate, TX FTP)",
+      "url": "https://legislation.nysenate.gov/",
+      "why": "Official feeds for the largest financial-services states."
+    }
+  ]
+}

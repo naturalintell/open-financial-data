@@ -1,0 +1,147 @@
+{
+  "id": "us-code-classification-tables",
+  "name": "US Code Classification Tables (Public Law to USC sections, 105th Congress onward)",
+  "vertical": "regulation",
+  "publisher": "Office of the Law Revision Counsel, US House of Representatives",
+  "jurisdiction": "US",
+  "homepage": "https://uscode.house.gov/classification/tables.html",
+  "description": "For every Congress and session since 1997, a table listing each public law section and the U.S. Code title and section it was classified to (or noted under), with Statutes at Large page and enactment date. One record is one classification. It shows exactly which parts of the Code each new law (for example Dodd-Frank, the JOBS Act, the CARES Act, SECURE Act) rewrote, which is what ties a new statute to the rules and forms downstream.",
+  "data_types": [
+    "classification records",
+    "citation table"
+  ],
+  "formats": [
+    "html",
+    "json"
+  ],
+  "identifiers": [
+    "Public Law number",
+    "Public Law section",
+    "USC title",
+    "USC section",
+    "Statutes at Large volume/page"
+  ],
+  "update_frequency": "after each public law is classified",
+  "coverage": {
+    "start": "1997 (105th Congress)",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "About 30 static HTML pages; no limit documented.",
+    "endpoints": [
+      "https://uscode.house.gov/classification/tbl{congress}pl_{1st|2nd}.html",
+      "https://uscode.house.gov/classification/priortables.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static pages. Prior-session tables embed a JSON array (var ctRecords); the current Congress is a preformatted text table. Tables sorted by Code (cd) are re-sorts of the same records and are skipped."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://uscode.house.gov/about-office.html",
+    "redistribution": "yes",
+    "notes": "OLRC public information."
+  },
+  "size": {
+    "records_estimate": 85000,
+    "bytes_estimate": 23000000,
+    "tokens_estimate": 3000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "All 30 Public-Law-sorted tables (105th-119th Congress) downloaded and measured: 23.0 MB. Three layouts (HTML table rows, JSON ctRecords array, text table), so records were counted per layout at roughly 130-490 bytes each, about 85,000 classification rows. Tokens: about 1.5M from the tag-stripped HTML/text tables (cf tokenizer) plus about 1.5M for the JSON tables (about 5 MB at 3.5 bytes per token) = 3.0M. The earlier 0.9M figure used the sample bytes-per-token of 26.5, which ignores the JSON payload. The Code-sorted (cd) copies hold the same rows and are not fetched.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OLRC classification tables page",
+      "url": "https://uscode.house.gov/classification/tables.html",
+      "license": "public domain",
+      "used": "yes",
+      "notes": "Official page; the JSON embedded in each page is what the fetcher counts."
+    },
+    {
+      "name": "unitedstates/congress",
+      "url": "https://github.com/unitedstates/congress",
+      "license": "CC0",
+      "used": "consulted",
+      "notes": "Congress data tooling; no classification-table scraper found."
+    }
+  ],
+  "prior_art_searched": "OLRC site, GitHub unitedstates org, PyPI.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of most recent public-law-sorted tables. Full run fetches about 30 pages (about 24 MB). The cd (Code-order) variants hold the same records and are not downloaded."
+  },
+  "edges": [
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "note": "Each record is a Code section that a public law created, amended or noted.",
+      "via": "USC title/section"
+    },
+    {
+      "to": "govinfo-statutes-public-laws",
+      "type": "joins_on",
+      "note": "Records cite the Statutes at Large page of the underlying public law.",
+      "via": "Public Law number / Statutes at Large page"
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "joins_on",
+      "note": "Public Law numbers map back to the enacted bill.",
+      "via": "Public Law number"
+    },
+    {
+      "to": "us-code-popular-names",
+      "type": "complements",
+      "note": "Popular names resolve to the same public laws.",
+      "via": "Public Law number"
+    },
+    {
+      "to": "reginfo-pra-icr-inventory",
+      "type": "complements",
+      "note": "ICR authorizing statutes cite the same USC sections.",
+      "via": "USC section"
+    },
+    {
+      "to": "govinfo-cfr-annual-editions",
+      "type": "complements",
+      "via": "USC section in CFR authority notes",
+      "note": "CFR authority notes cite the USC sections these tables map from Public Laws"
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "via": "Public Law number in authority and statutory-basis lines",
+      "note": "Rules cite the Public Law that grants authority"
+    },
+    {
+      "to": "ecfr",
+      "type": "complements",
+      "via": "USC section (CFR authority citations)",
+      "note": "Authority lines in CFR parts cite the USC sections these tables place"
+    }
+  ],
+  "leads": [
+    {
+      "name": "OLRC Table III (Statutes at Large)",
+      "url": "https://uscode.house.gov/table3/table3years.html",
+      "why": "Extends the public-law to Code mapping back to 1789."
+    },
+    {
+      "name": "OLRC classification tables 1st-104th Congress (pre-1997 PDFs)",
+      "url": "https://uscode.house.gov/classification/priortables.html",
+      "why": "Older Congresses are not in the 105th+ HTML set."
+    }
+  ]
+}

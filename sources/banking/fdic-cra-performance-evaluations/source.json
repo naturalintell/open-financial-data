@@ -1,0 +1,170 @@
+{
+  "id": "fdic-cra-performance-evaluations",
+  "name": "FDIC CRA ratings and performance evaluations (CRAPES, state nonmember banks)",
+  "vertical": "banking",
+  "publisher": "Federal Deposit Insurance Corporation",
+  "jurisdiction": "US",
+  "homepage": "https://crapes.fdic.gov/",
+  "description": "CRA rating rows (overall and lending/investment/service ratings, exam type, asset size, publication date) with the examiner-written performance-evaluation PDF for FDIC-supervised banks, via the keyless JSON API behind the CRAPES search app.",
+  "data_types": [
+    "examiner report text",
+    "ratings table",
+    "PDF",
+    "JSON"
+  ],
+  "formats": [
+    "json",
+    "pdf"
+  ],
+  "identifiers": [
+    "FDIC CERT (ORG_CERT_NUM)",
+    "bank name",
+    "city/state/ZIP"
+  ],
+  "update_frequency": "monthly",
+  "coverage": {
+    "start": "1990",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; 500 rows returned per search, so monthly windows are used",
+    "endpoints": [
+      "POST https://crapes.fdic.gov/api/getSearchResults {\"release\": \"YYYY-M-D:YYYY-M-D\"}",
+      "https://crapes.fdic.gov/publish/<YYYY>/<CERT>_<YYMMDD>.PDF"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless JSON API (undocumented, found in the app bundle) plus direct PDF URLs, but about 30,800 PDFs (~8 GB) to download. The search silently caps at 500 rows so the fetcher slices by month."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.fdic.gov/about-fdic/website-policies",
+    "redistribution": "yes",
+    "notes": "FDIC public CRA records; US government work. www.fdic.gov itself blocks automated clients but crapes.fdic.gov does not."
+  },
+  "size": {
+    "records_estimate": 30828,
+    "bytes_estimate": 8100000000,
+    "tokens_estimate": 360000000,
+    "kind": "text",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Counted completely: monthly API windows 1996-2026 return 31,081 rating rows, of which 30,828 carry a distinct PDF file id (none before 1996; the fetcher also walks 1990-95 and finds none). Audit re-measure: 93 PDFs (3 random per publication year 1996-2026) run through pdftotext, whitespace collapsed: year-stratified mean 49.1 KB of text per PDF (median 36.6 KB, heavy tail to 490 KB; early years 15-40 KB, 2008+ 40-60 KB), x 30,828 = 1.51 GB at 4.2 bytes/token = about 360M tokens. The earlier 40 KB-mean assumption gave 300M. Mean PDF 263 KB on disk, so about 8.1 GB to download.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Jaypatel1511/cra-scraper",
+      "url": "https://github.com/jaypatel1511/cra-scraper",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Lists CRAPES as a data source but scrapes the FFIEC site; the JSON endpoints here were read from the CRAPES Angular bundle."
+    }
+  ],
+  "prior_art_searched": "GitHub and web search for CRAPES clients; app bundle main.js inspected for endpoints",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = PDFs, newest first. Full run walks every month from 1990 (about 440 API calls) and downloads ~30,800 PDFs (~8 GB), resumable. If a month ever returns 500 rows the code raises so it can be split by state."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-institutions",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "ORG_CERT_NUM is the BankFind CERT."
+    },
+    {
+      "to": "fdic-bankfind-financials",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Quarterly financials for rated banks."
+    },
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Branch network of the evaluated bank."
+    },
+    {
+      "to": "fdic-summary-of-deposits",
+      "type": "joins_on",
+      "via": "FDIC CERT",
+      "note": "Deposit market shares by MSA, the basis of assessment areas."
+    },
+    {
+      "to": "ffiec-cra-flat-files",
+      "type": "complements",
+      "via": "CERT / respondent id",
+      "note": "Reported CRA lending volumes for the same banks."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "reports_on",
+      "via": "MSA, bank identity",
+      "note": "Evaluations analyse HMDA lending."
+    },
+    {
+      "to": "fdic-failed-banks",
+      "type": "reports_on",
+      "via": "FDIC CERT",
+      "note": "Ratings of banks that later failed."
+    },
+    {
+      "to": "fdic-enforcement-decisions-orders",
+      "type": "complements",
+      "via": "FDIC CERT",
+      "note": "Enforcement against the same banks."
+    },
+    {
+      "to": "occ-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for OCC banks."
+    },
+    {
+      "to": "fed-cra-performance-evaluations",
+      "type": "complements",
+      "via": "CRA evaluation, different regulator",
+      "note": "Same report type for Fed banks."
+    },
+    {
+      "to": "ecfr",
+      "type": "governs",
+      "via": "12 CFR part 345",
+      "note": "12 CFR 345 is the FDIC CRA regulation that mandates these evaluations."
+    },
+    {
+      "to": "fdic-risk-management-manual",
+      "type": "complements",
+      "via": "CRA / consumer compliance examination",
+      "note": "Examination policy behind the evaluations."
+    },
+    {
+      "to": "ffiec-census-flat-file",
+      "type": "complements",
+      "via": "census tract",
+      "note": "Tract income classes used in assessment-area analysis."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FFIEC CRA ratings search",
+      "url": "https://www.ffiec.gov/craratings/",
+      "why": "Cross-agency ratings list; blocked to datacenter clients (HTTP 403)."
+    },
+    {
+      "name": "FDIC compliance and CRA examination procedures",
+      "url": "https://www.fdic.gov/resources/supervision-and-examinations/consumer-compliance-examination-manual/",
+      "why": "Companion examiner guidance (fdic.gov blocks automated access)."
+    }
+  ]
+}

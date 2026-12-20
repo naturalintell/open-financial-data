@@ -1,0 +1,171 @@
+{
+  "id": "uspto-trademark-full-text",
+  "name": "USPTO Trademark Case Files (normalized Parquet mirror of USPTO bulk XML)",
+  "vertical": "venture-innovation",
+  "publisher": "U.S. Patent and Trademark Office",
+  "jurisdiction": "US",
+  "homepage": "https://data.uspto.gov/bulkdata/datasets/trtyrap",
+  "description": "Every US trademark application and registration in its latest state, as 13 relational tables (case file, owners, goods and services statements, classes, prosecution events, design codes, prior marks, correspondents, Madrid filings), derived from USPTO's bulk case-file XML. It shows who owns which brands, what they cover and how filings progress, which links brand ownership to corporate entities.",
+  "data_types": [
+    "trademark case files",
+    "goods/services text",
+    "prosecution history events",
+    "owners"
+  ],
+  "formats": [
+    "parquet",
+    "csv"
+  ],
+  "identifiers": [
+    "serial number",
+    "registration number",
+    "owner name and address",
+    "international class",
+    "attorney/correspondent"
+  ],
+  "update_frequency": "daily (current year) and annual backfiles",
+  "coverage": {
+    "start": "1870s",
+    "end": "present (mirror built 2026-12-02, daily replay)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Hugging Face CDN, no key; be polite",
+    "endpoints": [
+      "https://huggingface.co/api/datasets/illeatmyhat/uspto-trademarks/tree/main/data?recursive=true",
+      "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks/resolve/main/data/<table>/data_<n>.parquet",
+      "https://api.uspto.gov/api/v1/datasets/products/TRTYRAP (official, needs ID.me-verified key; not used)"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "About 20 static Parquet files (4.7 GB total) on the Hugging Face CDN, keyless. Parquet needs pyarrow or DuckDB at parse time. The mirror is a single-maintainer derivative (latest state only, owner names not normalized); trademark assignments and TTAB proceedings are NOT in it and still require the gated USPTO ODP key (TRTYRAG/TTABYR), difficulty 3."
+  },
+  "license": {
+    "name": "US Government work (public domain); mirror declares us-government-work",
+    "url": "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks",
+    "redistribution": "yes",
+    "notes": "USPTO data is a US government work. The Parquet restructuring is by a third party who states the same terms; verify against USPTO terms if redistributing."
+  },
+  "size": {
+    "records_estimate": 14456825,
+    "bytes_estimate": 19000000000,
+    "tokens_estimate": 6300000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Hugging Face tree API: data/ parquet totals 4.75 GB (events 1.03 GB, statements 1.56 GB, owners 0.75 GB, case files 0.73 GB); row counts from profile/row_counts.csv (14.46M case files, 254M events, 33M owners, 30M statements). Raw size assumed about 4x the zstd Parquet size = 19 GB, divided by 3.0 bytes/token (tabular convention). Not measured with ./ofd test because Parquet cannot be read with the standard library.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "illeatmyhat/uspto-trademarks (Hugging Face) and uspto-trademark-radar pipeline",
+      "url": "https://huggingface.co/datasets/illeatmyhat/uspto-trademarks",
+      "license": "us-government-work (declared)",
+      "used": "yes",
+      "notes": "Files listed through the HF tree API and downloaded directly."
+    },
+    {
+      "name": "pyUSPTO (DunlapCoddingPC)",
+      "url": "https://github.com/DunlapCoddingPC/pyUSPTO",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Client for the gated ODP bulk-data API that carries assignments and TTAB."
+    },
+    {
+      "name": "USPTO ODP Bulk Data API documentation",
+      "url": "https://data.uspto.gov/apis/bulk-data/product",
+      "license": "US Government",
+      "used": "consulted",
+      "notes": "Official route, ID.me key needed."
+    }
+  ],
+  "prior_art_searched": "Hugging Face dataset search (found the mirror), USPTO ODP docs, GitHub (pyUSPTO). The old bulkdata.uspto.gov host does not resolve.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "No limit: all parquet under data/ plus lookups/ and profile/ (about 4.7 GB, resumable by file). sample_limit = number of smallest parquet files. For assignments and TTAB, use the ODP products (TRTYRAG, TRTDXFAG, TTABYR, TTABTDXF) after getting a USPTO_API_KEY."
+  },
+  "edges": [
+    {
+      "to": "uspto-patent-assignments",
+      "type": "complements",
+      "via": "owner name",
+      "note": "Patent and trademark ownership of the same firms."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "reports_on",
+      "via": "owner name",
+      "note": "Brands listed in 10-K intellectual-property sections."
+    },
+    {
+      "to": "sec-form-d-data-sets",
+      "type": "complements",
+      "via": "owner / issuer name",
+      "note": "Startup brands filed around fundraising."
+    },
+    {
+      "to": "sbir-sttr-awards",
+      "type": "complements",
+      "via": "owner name",
+      "note": "Brand filings by SBIR firms."
+    },
+    {
+      "to": "sec-form-c-crowdfunding",
+      "type": "complements",
+      "via": "owner / issuer name",
+      "note": "Crowdfunded consumer brands."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "owner name",
+      "note": "Entity matching."
+    },
+    {
+      "to": "us-code",
+      "type": "governs",
+      "via": "15 U.S.C. Lanham Act",
+      "note": "Trademark registration law."
+    }
+  ],
+  "leads": [
+    {
+      "name": "USPTO Trademark Case Files Dataset for researchers (TRCFECO2)",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Cleaned 12.1M-application research extract in CSV/Stata."
+    },
+    {
+      "name": "EUIPO open data (EU trade marks and designs)",
+      "url": "https://www.euipo.europa.eu/en/open-data",
+      "why": "EU-wide trademark register for non-US coverage."
+    },
+    {
+      "name": "WIPO Global Brand Database",
+      "url": "https://branddb.wipo.int/",
+      "why": "International marks; scraping restricted."
+    },
+    {
+      "name": "UK IPO trade mark data",
+      "url": "https://www.gov.uk/government/organisations/intellectual-property-office",
+      "why": "UK registrations."
+    },
+    {
+      "name": "CIPO Canadian trademarks researcher datasets",
+      "url": "https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/trademarks-research-datasets",
+      "why": "Open-licence Canadian marks."
+    },
+    {
+      "name": "USPTO ODP trademark assignments and TTAB bulk products",
+      "url": "https://data.uspto.gov/bulkdata/datasets",
+      "why": "Assignments and TTAB proceedings are not in the Parquet mirror; need ID.me-verified key."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "manifold-markets",
+  "name": "Manifold Markets: play-money prediction markets and complete bet history",
+  "vertical": "politics-influence",
+  "publisher": "Manifold Markets, Inc.",
+  "jurisdiction": "Global",
+  "homepage": "https://docs.manifold.markets/api",
+  "description": "Every public Manifold market (a forecasting question with creator, close time, outcome type, liquidity and resolution) and every bet placed on it, each bet carrying probBefore and probAfter and a millisecond timestamp. Markets on Fed decisions, CPI, elections, tariffs, AI and company events give a dense crowd-probability path around news and releases. Play-money, so a crowd-opinion signal rather than a tradable price.",
+  "data_types": [
+    "prediction markets",
+    "bets",
+    "crowd forecasts",
+    "questions"
+  ],
+  "formats": [
+    "json",
+    "jsonl"
+  ],
+  "identifiers": [
+    "market id",
+    "contract id",
+    "user id (pseudonymous)"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "2021-12",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "Documented limit 500 requests/minute per IP; the harness throttles below that.",
+    "endpoints": [
+      "https://api.manifold.markets/v0/markets?limit=1000&before=<id>",
+      "https://api.manifold.markets/v0/bets?limit=1000&before=<id>",
+      "https://api.manifold.markets/v0/market/<id>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless, simple id-cursor pagination; the full bet history is tens of thousands of requests (hours at the rate limit)."
+  },
+  "license": {
+    "name": "Manifold terms of service",
+    "url": "https://manifold.markets/terms",
+    "redistribution": "unknown",
+    "notes": "Public API, no key. Question text is user-generated content. Check the terms before redistributing; the bet records contain pseudonymous public user ids."
+  },
+  "size": {
+    "records_estimate": 25400000,
+    "bytes_estimate": 18000000000,
+    "tokens_estimate": 5500000000,
+    "kind": "mixed",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Sample 3000 bets spanned 2.1 hours (about 1430 per hour) and cost about 0.75 KB each; 3000 markets spanned 666 hours. Extrapolated to about 25M bets (assumed from platform age, activity varies) plus about 400k markets at 0.93 KB = about 18 GB / 3.3 bytes per token measured. Total counts are not published. Marked marginal: play-money bets by retail users are trading telemetry, and most questions are not financial; only a small share of market questions (economy, Fed, elections) are finance-relevant. Keep in the map, count zero toward the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Manifold API docs",
+      "url": "https://docs.manifold.markets/api",
+      "license": "Manifold terms",
+      "used": "yes",
+      "notes": "Endpoints and before-cursor pagination."
+    },
+    {
+      "name": "manifoldmarkets/manifold (platform source)",
+      "url": "https://github.com/manifoldmarkets/manifold",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Documents bet and contract schemas."
+    }
+  ],
+  "prior_art_searched": "GitHub (manifold markets dump, scraper), Manifold docs.",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit counts pages of 1000 rows for each of markets and bets. Full run pages backwards with before=<last id> and is resumable from cursor.txt. Bets can be joined to markets on contractId. For text-rich analysis fetch /market/<id> descriptions for finance-tagged markets in a second pass."
+  },
+  "edges": [
+    {
+      "to": "kalshi-prediction-markets",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Same macro and political questions on a regulated venue."
+    },
+    {
+      "to": "polymarket-gamma-markets",
+      "type": "complements",
+      "via": "event question text",
+      "note": "Real-money crowd probability for the same events."
+    },
+    {
+      "to": "fomc-documents",
+      "type": "reports_on",
+      "via": "FOMC meeting date",
+      "note": "Markets asking about each rate decision."
+    },
+    {
+      "to": "federal-register",
+      "type": "reports_on",
+      "via": "rule or notice",
+      "note": "Markets on pending rules and executive actions."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "reports_on",
+      "via": "bill number",
+      "note": "Markets on bill passage."
+    },
+    {
+      "to": "gdelt",
+      "type": "complements",
+      "via": "event date",
+      "note": "News-event flow against crowd-probability moves."
+    },
+    {
+      "to": "hacker-news-archive",
+      "type": "complements",
+      "via": "timestamp",
+      "note": "Another timestamped public discussion corpus."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Manifold Data dumps on Hugging Face",
+      "url": "https://huggingface.co/datasets?search=manifold%20markets",
+      "why": "Community snapshots of markets and bets may save the crawl."
+    },
+    {
+      "name": "Metaculus question dataset",
+      "url": "https://www.metaculus.com/api/",
+      "why": "Forecasting questions with crowd forecast histories."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "noaa-spc-severe-weather-reports",
+  "name": "NOAA Storm Prediction Center severe weather database (tornado 1950-, hail and damaging wind 1955-)",
+  "vertical": "insurance",
+  "publisher": "NOAA National Weather Service Storm Prediction Center (SPC)",
+  "jurisdiction": "US",
+  "homepage": "https://www.spc.noaa.gov/wcm/",
+  "description": "Event-level US severe weather reports: one row per tornado (start and end point, EF/F rating, path length and width, injuries, fatalities, estimated property and crop loss), hail report (size) and damaging-wind report (speed) since 1950/1955. The long history and the loss-category field make it a core peril table for homeowners and auto convective-storm losses, the largest source of US insured catastrophe losses in recent years.",
+  "data_types": [
+    "severe weather events",
+    "hazard events",
+    "geospatial"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "SPC event number (om)",
+    "state FIPS",
+    "county FIPS",
+    "lat/lon",
+    "date/time"
+  ],
+  "update_frequency": "annual (reports finalised after the year ends; preliminary daily)",
+  "coverage": {
+    "start": "1950",
+    "end": "2025"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None published.",
+    "endpoints": [
+      "https://www.spc.noaa.gov/wcm/",
+      "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
+      "https://www.spc.noaa.gov/wcm/data/1955-2025_hail.csv.zip",
+      "https://www.spc.noaa.gov/wcm/data/1955-2025_wind.csv.zip"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three open files; the fetcher reads the newest file names from the SPC page. Zip members are streamed by HTTP Range in sample mode."
+  },
+  "license": {
+    "name": "US Government work (NOAA), public domain",
+    "url": "https://www.weather.gov/disclaimer",
+    "redistribution": "yes",
+    "notes": "NOAA/NWS data are public domain; attribute SPC. Reports are preliminary until reconciled with NCEI Storm Data."
+  },
+  "size": {
+    "records_estimate": 990000,
+    "bytes_estimate": 134035414,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "noaa-storm-events"
+    ],
+    "method": "Real total: 9,023,445 B tornado CSV + 51,326,726 B hail + 73,685,243 B wind (uncompressed member sizes of the zips) = 134.0 MB; bytes_per_token 2.08 measured by ./ofd test; row count from about 135 B per row (about 990k rows). NCEI Storm Events carries the same tornado, hail and wind events from 1996 (and tornadoes from 1950), so only the pre-1996 hail/wind and SPC-specific fields are unique: 0.3.",
+    "confidence": "medium",
+    "tokens_estimate": 64440000
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "SPC WCM severe weather database page",
+      "url": "https://www.spc.noaa.gov/wcm/",
+      "license": "US Gov",
+      "used": "yes",
+      "notes": "File names and column definitions (SPC SVRGIS documentation)."
+    },
+    {
+      "name": "NCEI Storm Events Database",
+      "url": "https://www.ncei.noaa.gov/stormevents/",
+      "license": "US Gov",
+      "used": "consulted",
+      "notes": "The overlapping official NWS dataset already catalogued as noaa-storm-events."
+    }
+  ],
+  "prior_art_searched": "GitHub (svrgis, tornado csv), SPC WCM page and column documentation.",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit counts lines of each of the three files (zips read through Range). Full run downloads the tornado CSV and the two zips (about 29 MB compressed, 134 MB uncompressed) and keeps the zips as received. Re-fetch yearly in the spring."
+  },
+  "edges": [
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "via": "date, state/county FIPS, event type",
+      "note": "Same tornado, hail and wind events from the NWS side; SPC adds 1950-1995 history and SPC loss categories."
+    },
+    {
+      "to": "fema-disaster-assistance-and-nfip-reference",
+      "type": "influences",
+      "via": "date, county FIPS",
+      "note": "Tornado outbreaks lead to FEMA major disaster declarations and assistance."
+    },
+    {
+      "to": "fema-national-risk-index",
+      "type": "complements",
+      "via": "hazard types tornado / hail / strong wind",
+      "note": "Historical frequency behind NRI expected annual loss for convective hazards."
+    },
+    {
+      "to": "openfema-public-assistance-projects",
+      "type": "influences",
+      "via": "declaration number, county",
+      "note": "Public Assistance projects repair tornado and wind damage to public property."
+    },
+    {
+      "to": "usda-rma-crop-insurance",
+      "type": "influences",
+      "via": "date, county",
+      "note": "Hail and wind are cause-of-loss codes in crop insurance indemnities."
+    },
+    {
+      "to": "sec-10k-annual-reports",
+      "type": "influences",
+      "via": "P&C insurer catastrophe loss disclosures",
+      "note": "Severe convective storm losses are a headline item in US P&C insurers' filings."
+    },
+    {
+      "to": "nhc-hurdat2-hurricane-tracks",
+      "type": "complements",
+      "via": "date, state",
+      "note": "Tornado/wind reports alongside hurricane tracks as the two main US catastrophe perils."
+    }
+  ],
+  "leads": [
+    {
+      "name": "SPC storm reports (daily preliminary, 2000-present by day)",
+      "url": "https://www.spc.noaa.gov/climo/online/",
+      "why": "Per-day report lists that precede the finalised file."
+    },
+    {
+      "name": "NOAA SWDI radar-derived hail and storm-cell data",
+      "url": "https://www.ncei.noaa.gov/products/severe-weather-data-inventory",
+      "why": "Hail swaths by radar for property-level hail loss analysis."
+    },
+    {
+      "name": "NWS Storm Data publication (PDF narratives)",
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/storm-data-publication/",
+      "why": "Monthly narrative text with damage estimates."
+    }
+  ]
+}

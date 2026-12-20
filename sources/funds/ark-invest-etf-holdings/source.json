@@ -1,0 +1,138 @@
+{
+  "id": "ark-invest-etf-holdings",
+  "name": "ARK Invest ETF daily holdings (ARKK, ARKW, ARKG, ARKF, ARKQ, ARKX, PRNT, IZRL)",
+  "vertical": "funds",
+  "publisher": "ARK Investment Management LLC",
+  "jurisdiction": "US",
+  "homepage": "https://www.ark-funds.com/",
+  "description": "One CSV per ARK ETF with every position at the latest trading day: ticker, CUSIP, shares, market value and weight. ARK is the best-known actively managed thematic ETF family, so the file is a daily, un-lagged view of a concentrated manager's book that otherwise appears only in lagged N-PORT and 13F filings. Includes private positions (for example pre-IPO holdings) that carry a pseudo-CUSIP.",
+  "data_types": [
+    "holdings",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "ticker",
+    "CUSIP"
+  ],
+  "update_frequency": "daily (trading days)",
+  "coverage": {
+    "start": "2026",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles per host",
+    "endpoints": [
+      "https://assets.ark-funds.com/fund-documents/funds-etf-csv/<FUND_NAME>_<TICKER>_HOLDINGS.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Eight keyless CSV URLs. Only the latest day is served, so history exists only if the fetcher is run daily; the fetcher writes each snapshot under its as-of date. Note: the asset host served stale files for ARKF and ARKX (as of 2026-01-02) and ARKW (2026-10-06) while the others were current; the fetcher stores each file under its own as-of date, so check dates before assuming a common snapshot."
+  },
+  "license": {
+    "name": "ARK website terms (holdings published for public information)",
+    "url": "https://www.ark-funds.com/terms-of-use",
+    "redistribution": "unknown",
+    "notes": "The file is openly linked from each fund page for transparency; the terms were not found to grant a redistribution licence. Treat as attribution-required, confirm before republishing raw files. (Re-check: the terms page returned HTTP 403 to automated clients, so the terms could not be re-read; redistribution stays unknown.)"
+  },
+  "size": {
+    "records_estimate": 346,
+    "bytes_estimate": 46900,
+    "tokens_estimate": 15900,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "sec-nport-data-sets"
+    ],
+    "method": "Eight funds fetched live by ./ofd test: 46.9 KB total, 346 rows, 15,904 tokens measured (2.95 bytes/token). Estimate is ONE daily snapshot; a daily accumulation adds about 16k tokens per day, mostly repeated positions. unique_fraction low because lagged N-PORT/13F carry the same positions.",
+    "confidence": "high"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ark-funds.com holdings CSV links",
+      "url": "https://www.ark-funds.com/investor-resources",
+      "license": "ARK terms",
+      "used": "yes",
+      "notes": "The asset-host CSV URLs are the ones linked from each fund page; confirmed by live fetch."
+    },
+    {
+      "name": "frefolli/ark-invest-holdings-tracker (and similar GitHub repos)",
+      "url": "https://github.com/search?q=ark+holdings+csv+tracker&type=repositories",
+      "license": "various",
+      "used": "consulted",
+      "notes": "Many small daily-snapshot repos exist; they confirm the CSV URL pattern. None used."
+    }
+  ],
+  "prior_art_searched": "GitHub topic searches (ark invest holdings), ARK investor-resources page.",
+  "fetch": {
+    "sample_limit": 8,
+    "full_fetch_notes": "limit = number of funds (8 exist). Full run is the same 8 requests (47 KB); schedule it daily after the US close to build history, as old days are not retrievable."
+  },
+  "edges": [
+    {
+      "to": "sec-nport-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "Daily holdings vs the lagged public N-PORT view of the same ETFs."
+    },
+    {
+      "to": "sec-13f-data-sets",
+      "type": "complements",
+      "via": "CUSIP",
+      "note": "ARK Investment Management files a 13F; compare reported vs daily positions."
+    },
+    {
+      "to": "sec-investment-company-series-class",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Map the ETF ticker to series and class ids."
+    },
+    {
+      "to": "openfigi",
+      "type": "joins_on",
+      "via": "CUSIP / ticker",
+      "note": "Resolve holdings to FIGI."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker",
+      "note": "Holding ticker to issuer CIK."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "reports_on",
+      "via": "ticker -> CIK",
+      "note": "Holdings are US-listed registrants."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "reports_on",
+      "via": "adviser name",
+      "note": "ARK is a registered investment adviser."
+    }
+  ],
+  "leads": [
+    {
+      "name": "ARK Invest daily trade notifications",
+      "url": "https://www.ark-funds.com/investor-resources/",
+      "why": "Daily buy/sell emails and trade files list intraday trades per fund."
+    },
+    {
+      "name": "ARK Big Ideas and research reports",
+      "url": "https://www.ark-invest.com/big-ideas-2025",
+      "why": "Long-form investment research text."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "nasdaq-earnings-dividend-split-calendars",
+  "name": "Nasdaq.com earnings, dividend and stock split calendars (reported EPS, consensus forecast, ex-dates, ratios)",
+  "vertical": "public-markets",
+  "publisher": "Nasdaq, Inc.",
+  "jurisdiction": "US",
+  "homepage": "https://www.nasdaq.com/market-activity/earnings",
+  "description": "Daily calendars behind nasdaq.com: for each date the companies reporting earnings with time of day, fiscal quarter end, reported EPS, consensus EPS forecast, number of estimates and percent surprise (from about 2010); dividends with ex-date, record date, payment date, announcement date, rate and indicated annual dividend; and the stock split list with ratio and effective date. It is the most complete free-looking source of earnings dates, consensus and corporate-action dates to tie a filing or announcement to a price reaction.",
+  "data_types": [
+    "earnings calendar",
+    "analyst consensus",
+    "dividends",
+    "stock splits",
+    "corporate actions"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "ticker symbol"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "api.nasdaq.com/robots.txt is 'User-agent: * Disallow: /'; www.nasdaq.com/robots.txt sets Crawl-delay: 30.",
+    "endpoints": [
+      "https://api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD",
+      "https://api.nasdaq.com/api/calendar/dividends?date=YYYY-MM-DD",
+      "https://api.nasdaq.com/api/calendar/splits"
+    ]
+  },
+  "difficulty": {
+    "level": 5,
+    "notes": "The JSON endpoints answer without a key (tested: earnings back to 2010-03, dividends back to 2010, splits list), but the host's robots.txt disallows all crawlers and nasdaq.com sets a 30-second crawl delay. Full history is one request per day for each calendar (about 5,800 days), which at the stated delay is about 2 days per calendar, and automated collection is not permitted without Nasdaq's consent."
+  },
+  "license": {
+    "name": "Nasdaq website terms (proprietary; personal use)",
+    "url": "https://www.nasdaq.com/legal",
+    "redistribution": "no",
+    "notes": "Market data on nasdaq.com is licensed from vendors (Zacks for estimates); no open licence. Terms at /legal prohibit automated capture of data from the Service."
+  },
+  "size": {
+    "records_estimate": 600000,
+    "bytes_estimate": 200000000,
+    "tokens_estimate": 60000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured on probes: an earnings day returned 22 to 47 rows (about 24 KB for a busy day, about 0.25 KB per row), dividends 1 to 41 rows per day, splits 514 rows in one list. About 3,500 earnings days x 130 rows x 0.25 KB plus dividends is roughly 200 MB; at about 3.3 bytes per token that is about 60M tokens. Assumed, not sampled in full.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Community scrapers of api.nasdaq.com calendar endpoints",
+      "url": "https://github.com/search?q=api.nasdaq.com%2Fapi%2Fcalendar%2Fearnings&type=code",
+      "license": "various",
+      "used": "no",
+      "notes": "Many scripts call these endpoints; none used because the host's robots.txt disallows crawlers."
+    }
+  ],
+  "prior_art_searched": "GitHub code search for api.nasdaq.com calendar endpoints; nasdaq.com robots.txt.",
+  "fetch": {
+    "sample_limit": 0,
+    "full_fetch_notes": "Not fetched. Parameters if licensed: date=YYYY-MM-DD for earnings and dividends; splits returns the whole current list regardless of date.",
+    "declared": "blocked",
+    "blocked_reason": "api.nasdaq.com/robots.txt disallows all crawlers (User-agent: * / Disallow: /) and www.nasdaq.com asks for a 30 second crawl delay; Nasdaq's terms limit use to personal non-commercial viewing. A fetcher was not written. Human routes: (1) ask Nasdaq for a data licence or use Nasdaq Data Link; (2) rebuild earnings dates from open sources already in this directory (8-K Item 2.02 acceptance times in sec-8k-item-events, XBRL filing dates) and dividends from SEC 8-K Item 8.01 and the Dividend declarations in N-PORT and press releases; (3) use a licensed vendor feed (Zacks, LSEG, FactSet)."
+  },
+  "edges": [
+    {
+      "to": "sec-8k-current-reports",
+      "type": "reports_on",
+      "via": "ticker symbol + date",
+      "note": "Earnings release 8-Ks (Item 2.02) are what the calendar dates anticipate; reported EPS comes from the same release."
+    },
+    {
+      "to": "sec-8k-item-events",
+      "type": "complements",
+      "via": "ticker symbol + date",
+      "note": "Open, filing-timestamp-based earnings dates versus this calendar."
+    },
+    {
+      "to": "sec-xbrl-company-facts",
+      "type": "joins_on",
+      "via": "ticker symbol -> CIK, fiscal period",
+      "note": "Reported EPS can be checked against XBRL EarningsPerShare."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Ticker to CIK."
+    },
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "ticker symbol",
+      "note": "Symbol master."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "via": "ticker symbol + date",
+      "note": "News-pending halts around earnings releases."
+    },
+    {
+      "to": "stooq-historical-prices",
+      "type": "complements",
+      "via": "ticker symbol + date",
+      "note": "Price reaction to the earnings date."
+    },
+    {
+      "to": "hf-earnings-call-transcripts",
+      "type": "joins_on",
+      "via": "ticker + date",
+      "note": "Call transcripts for the same earnings events."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NASDAQ Data Link (Zacks) earnings surprises",
+      "url": "https://data.nasdaq.com/",
+      "why": "Licensed earnings surprise history."
+    },
+    {
+      "name": "SEC EX-99 earnings press releases",
+      "url": "https://www.sec.gov/search-filings",
+      "why": "Open source of EPS actuals and release timestamps."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "france-ban-base-adresse-nationale",
+  "name": "France Base Adresse Nationale (BAN): national address database",
+  "vertical": "real-estate",
+  "publisher": "Etalab / IGN / La Poste (BAN)",
+  "jurisdiction": "FR",
+  "homepage": "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/",
+  "description": "The French national address base (BAN): about 27 million addresses with street, number, postcode, INSEE commune code, Lambert-93 and WGS84 coordinates, position quality and the cadastral parcel ids each address sits on. One row is an address. It is the geocoding backbone for French property, company and registry data and the bridge between DVF transactions (which carry parcel ids) and addresses.",
+  "data_types": [
+    "addresses",
+    "geocodes"
+  ],
+  "formats": [
+    "csv",
+    "gzip"
+  ],
+  "identifiers": [
+    "BAN address id",
+    "INSEE commune code",
+    "postcode",
+    "FANTOIR street code",
+    "cadastral parcel id (cad_parcelles)"
+  ],
+  "update_frequency": "daily",
+  "coverage": {
+    "start": "2014",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented",
+    "endpoints": [
+      "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-france.csv.gz",
+      "https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-<dept>.csv.gz"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One 949 MB gzip, also split per department; no key."
+  },
+  "license": {
+    "name": "Licence Ouverte 2.0 (Etalab)",
+    "url": "https://adresse.data.gouv.fr/donnees-nationales",
+    "redistribution": "yes",
+    "notes": "BAN is published under Licence Ouverte (attribution), with some address sources under ODbL (BAL); see the BAN FAQ. The site footer states content is under licence etalab-2.0 (Licence Ouverte 2.0), attribution required."
+  },
+  "size": {
+    "records_estimate": 27600000,
+    "bytes_estimate": 5124600000,
+    "tokens_estimate": 1856739130,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Content-Length of adresses-france.csv.gz is 948,763,423 bytes. A 30 MB Range read of the gzip inflated to 162,203,379 bytes (873,603 rows, 186 B per row; ratio 5.4), so about 5.1 GB and 27.6 M rows overall; divided by 2.76 bytes per token measured on a 2,000-row sample from the head of the file (department 01 only), hence medium confidence.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "BAN data on data.gouv.fr and adresse.data.gouv.fr",
+      "url": "https://adresse.data.gouv.fr/data/ban/adresses/",
+      "license": "Licence Ouverte 2.0",
+      "used": "yes",
+      "notes": "Official bulk CSV; fetcher reads the head of the gzip for samples."
+    },
+    {
+      "name": "BaseAdresseNationale GitHub organisation",
+      "url": "https://github.com/BaseAdresseNationale",
+      "license": "MIT (various)",
+      "used": "consulted",
+      "notes": "Format documentation."
+    }
+  ],
+  "prior_art_searched": "GitHub BaseAdresseNationale, data.gouv.fr",
+  "fetch": {
+    "sample_limit": 2000,
+    "full_fetch_notes": "limit = rows (read from the first ~1.4 MB of the gzip). Full run downloads adresses-france.csv.gz (949 MB, resumable) and gunzips later."
+  },
+  "edges": [
+    {
+      "to": "france-dvf",
+      "type": "joins_on",
+      "via": "cadastral parcel id (id_parcelle = cad_parcelles)",
+      "note": "DVF transactions geocoded to addresses and coordinates; closes the DVF lead for BAN."
+    },
+    {
+      "to": "france-insee-sirene",
+      "type": "joins_on",
+      "via": "INSEE commune code / address",
+      "note": "Business establishments geocoded through BAN."
+    },
+    {
+      "to": "france-inpi-rne",
+      "type": "complements",
+      "via": "INSEE commune code",
+      "note": "Company register addresses."
+    },
+    {
+      "to": "france-bodacc",
+      "type": "complements",
+      "via": "commune / address",
+      "note": "Legal notices keyed to addresses."
+    },
+    {
+      "to": "uk-ons-postcode-directory",
+      "type": "complements",
+      "via": "postcode",
+      "note": "British counterpart of an address and postcode geocoder."
+    },
+    {
+      "to": "census-geocoder-api",
+      "type": "complements",
+      "via": "address",
+      "note": "US counterpart address geocoder."
+    },
+    {
+      "to": "eurostat-gisco-nuts-boundaries",
+      "type": "complements",
+      "via": "commune code / NUTS",
+      "note": "Regional boundaries for aggregating addresses."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Cadastre Etalab (French parcel geometry and buildings)",
+      "url": "https://cadastre.data.gouv.fr/datasets/cadastre-etalab",
+      "why": "Parcel polygons joined by parcel id; large geometry, low text value."
+    },
+    {
+      "name": "BAN Lieux-dits and Base Adresse Locale (BAL) community data",
+      "url": "https://adresse.data.gouv.fr/data/ban/adresses/latest/",
+      "why": "Lieux-dits file and per-commune address files."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "fhwa-faf5-freight-flows",
+  "name": "FHWA/BTS Freight Analysis Framework version 5 (FAF5.7.1) freight flows 2017-2050",
+  "vertical": "trade-supply-chain",
+  "publisher": "US Department of Transportation (BTS and FHWA), with Oak Ridge National Laboratory",
+  "jurisdiction": "US",
+  "homepage": "https://www.bts.gov/faf",
+  "description": "Origin-destination freight flow tables for 132 FAF zones (states and metro areas) by mode, SCTG2 commodity and trade type (domestic, import, export): tons, value in constant and current dollars and ton-miles for each year 2017-2024, forecasts to 2050 with high and low scenarios, and a reprocessed 1997-2012 state history. It joins the Commodity Flow Survey and foreign trade data into one modelled picture of where goods move, valuable for connecting sector earnings to physical logistics demand.",
+  "data_types": [
+    "modelled statistics",
+    "freight flows",
+    "forecasts"
+  ],
+  "formats": [
+    "csv",
+    "zip",
+    "xlsx"
+  ],
+  "identifiers": [
+    "FAF zone id",
+    "SCTG2 commodity code",
+    "FIPS state",
+    "mode code"
+  ],
+  "update_frequency": "periodic (annual data refresh, major version every five years)",
+  "coverage": {
+    "start": "1997",
+    "end": "2050 (forecast)"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "none documented",
+    "endpoints": [
+      "https://faf.ornl.gov/faf5/Data/Download_Files/FAF5.7.1.zip",
+      "https://faf.ornl.gov/faf5/Data/Download_Files/FAF5.7.1_HiLoForecasts.zip",
+      "https://faf.ornl.gov/faf5/Data/Download_Files/FAF5.7.1_Reprocessed_1997-2012_State.zip",
+      "https://faf.ornl.gov/faf5/data/FAF5_metadata.xlsx"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Three static CSV zips plus metadata workbooks; the bts.gov page refuses scripts (HTTP 403) but the ORNL host serves the files."
+  },
+  "license": {
+    "name": "US federal government work",
+    "url": "https://faf.ornl.gov/faf5/",
+    "redistribution": "yes",
+    "notes": "No licence statement on the ORNL page beyond the FHWA/BTS credit; US federal products are public. Cite 'FAF5, BTS and FHWA'."
+  },
+  "size": {
+    "records_estimate": 3400000,
+    "bytes_estimate": 3030000000,
+    "tokens_estimate": 1340000000,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.7,
+    "overlaps_with": [
+      "census-foreign-trade",
+      "bts-freight-border-data"
+    ],
+    "method": "Remote zip listings: FAF5.7.1.csv 1,179,593,832 bytes, HiLoForecasts 1,664,028,246, Reprocessed 1997-2012 State 184,536,920 = 3.03 GB (the State, 2018-2024 and Access zips are subsets or copies and are not fetched). ./ofd test measured 2.26 bytes per token on 3,000 rows. Unique fraction 0.7: the HiLo scenario file repeats the base-year columns of the main file, and the international legs are built partly from Census trade data.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FAF5 official downloads (ORNL)",
+      "url": "https://faf.ornl.gov/faf5/Default.aspx",
+      "license": "US federal",
+      "used": "yes",
+      "notes": "Download file names and metadata workbook."
+    },
+    {
+      "name": "4MaxR/us-freight-flows",
+      "url": "https://github.com/4MaxR/us-freight-flows",
+      "license": "unspecified",
+      "used": "consulted",
+      "notes": "Downstream analysis project that loads FAF5.7.1; no fetch logic to reuse."
+    }
+  ],
+  "prior_art_searched": "GitHub search for freight analysis framework FAF5, ORNL FAF5 download page, BTS FAF page.",
+  "fetch": {
+    "sample_limit": 3000,
+    "full_fetch_notes": "limit = data rows read from the head of FAF5.7.1.csv via an HTTP Range read of the remote zip. Full run downloads 3 zips (about 0.4 GB compressed, 3.0 GB as CSV) plus metadata; resumable. Wide table: 1 row per zone pair, mode and commodity with a column per year and measure."
+  },
+  "edges": [
+    {
+      "to": "bts-freight-border-data",
+      "type": "part_of",
+      "via": "BTS freight programme",
+      "note": "BTS hosts FAF; TransBorder and port data feed the international flows."
+    },
+    {
+      "to": "census-foreign-trade",
+      "type": "derived_from",
+      "via": "SCTG commodity, FAF zone, trade type",
+      "note": "International import and export legs use Census trade by commodity and port."
+    },
+    {
+      "to": "stb-public-use-waybill-sample",
+      "type": "derived_from",
+      "via": "commodity / state / rail",
+      "note": "Rail flows are calibrated to the waybill sample."
+    },
+    {
+      "to": "usitc-dataweb",
+      "type": "complements",
+      "via": "commodity / state",
+      "note": "Customs-basis trade by HTS versus FAF SCTG commodity groups."
+    },
+    {
+      "to": "noaa-marinecadastre-ais",
+      "type": "complements",
+      "via": "water mode / port",
+      "note": "Vessel movements behind the water-mode tonnage."
+    },
+    {
+      "to": "usda-ams-ag-transport-data",
+      "type": "complements",
+      "via": "agricultural commodities",
+      "note": "Barge, rail and truck rates for the grain flows in FAF."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "joins_on",
+      "via": "FIPS state and metro area",
+      "note": "FAF zones are unions of CFS areas and states."
+    },
+    {
+      "to": "nyfed-gscpi",
+      "type": "complements",
+      "via": "date",
+      "note": "Supply chain stress versus realised flows."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census Commodity Flow Survey (CFS) public use microdata and tables",
+      "url": "https://www.census.gov/programs-surveys/cfs.html",
+      "why": "Shipment-level survey every five years that anchors FAF; keyless download."
+    },
+    {
+      "name": "BTS TransBorder Freight Data",
+      "url": "https://www.bts.gov/transborder",
+      "why": "US-Canada-Mexico surface freight by commodity, mode and state; already a lead on bts-freight-border-data."
+    },
+    {
+      "name": "FHWA Highway Performance Monitoring System and truck traffic data",
+      "url": "https://www.fhwa.dot.gov/policyinformation/hpms.cfm",
+      "why": "Road network volumes and truck counts."
+    },
+    {
+      "name": "FHWA Freight Analysis Framework network flow (FAF5 highway assignment)",
+      "url": "https://faf.ornl.gov/faf5/dtt_network.aspx",
+      "why": "Truck flows assigned to road links."
+    }
+  ]
+}

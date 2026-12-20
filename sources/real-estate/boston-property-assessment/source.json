@@ -1,0 +1,136 @@
+{
+  "id": "boston-property-assessment",
+  "name": "City of Boston property assessment (annual full roll, FY2009 to present)",
+  "vertical": "real-estate",
+  "publisher": "City of Boston Assessing Department",
+  "jurisdiction": "US",
+  "homepage": "https://data.boston.gov/dataset/property-assessment",
+  "description": "Boston Assessing Department's annual full property assessment roll, one table per fiscal year since FY2008 (about 170,000 parcels each): owner and mailing address, land use, building and land values, tax, year built, living area, rooms and condition. One row is a parcel in one fiscal year. It gives a 19-year parcel panel of values for the Boston market.",
+  "data_types": [
+    "property assessment roll",
+    "parcel characteristics",
+    "assessed values"
+  ],
+  "formats": [
+    "json",
+    "csv"
+  ],
+  "identifiers": [
+    "PID (parcel id)",
+    "GIS_ID",
+    "CM_ID (condo main id)",
+    "address",
+    "ZIP"
+  ],
+  "update_frequency": "annual",
+  "coverage": {
+    "start": "2008",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented (CKAN datastore).",
+    "endpoints": [
+      "https://data.boston.gov/api/3/action/package_show?id=property-assessment",
+      "https://data.boston.gov/api/3/action/datastore_search?resource_id=<id>"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless CKAN datastore (about 95 requests). The CSV download links redirect to signed S3 URLs that the standard-library helper cannot replay, so the datastore API is used."
+  },
+  "license": {
+    "name": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "url": "https://data.boston.gov/",
+    "redistribution": "yes",
+    "notes": "Analyze Boston publishes this dataset under PDDL (stated on the package page). Owner names of record included."
+  },
+  "size": {
+    "records_estimate": 3082795,
+    "bytes_estimate": 4861567715,
+    "tokens_estimate": 1780794034,
+    "kind": "tabular",
+    "corpus_value": "supporting",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Datastore totals summed over 18 fiscal-year tables with data (3,082,795 rows; FY14 table is empty); 1,577 bytes per row measured on a 200-row FY2026 sample; divided by 2.73 bytes per token. Later years carry more columns than older ones, and successive years repeat most parcels, so medium confidence.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Analyze Boston CKAN API",
+      "url": "https://docs.ckan.org/en/latest/maintaining/datastore.html",
+      "license": "open",
+      "used": "yes",
+      "notes": "datastore_search used because CSV links are pre-signed."
+    },
+    {
+      "name": "Boston property assessment dataset page",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "license": "PDDL",
+      "used": "consulted",
+      "notes": "Fiscal-year table list and data keys."
+    }
+  ],
+  "prior_art_searched": "GitHub, Analyze Boston, CKAN docs",
+  "fetch": {
+    "sample_limit": 200,
+    "full_fetch_notes": "limit = rows of the newest fiscal year. Full run pulls every year with an active datastore (about 3.1 M rows, ~4.9 GB JSONL) in 32,000-row pages, resumable by page file."
+  },
+  "edges": [
+    {
+      "to": "zillow-research-data",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Market value index vs assessed values."
+    },
+    {
+      "to": "redfin-data-center",
+      "type": "complements",
+      "via": "ZIP",
+      "note": "Market stats vs assessed values."
+    },
+    {
+      "to": "fhfa-house-price-index",
+      "type": "complements",
+      "via": "county FIPS / metro",
+      "note": "Metro HPI vs assessed value trend."
+    },
+    {
+      "to": "nyc-dof-property-assessment",
+      "type": "complements",
+      "via": "parcel",
+      "note": "Same data type for New York."
+    },
+    {
+      "to": "cook-county-assessor",
+      "type": "complements",
+      "via": "parcel",
+      "note": "Same data type for Cook County."
+    },
+    {
+      "to": "census-acs-summary-file",
+      "type": "joins_on",
+      "via": "census tract / ZIP",
+      "note": "Neighbourhood demographics."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Boston approved building permits",
+      "url": "https://data.boston.gov/dataset/approved-building-permits",
+      "why": "Permit register with costs, joinable on parcel id."
+    },
+    {
+      "name": "Boston Code Enforcement building and property violations",
+      "url": "https://data.boston.gov/dataset/building-and-property-violations1",
+      "why": "Violations by parcel."
+    }
+  ]
+}

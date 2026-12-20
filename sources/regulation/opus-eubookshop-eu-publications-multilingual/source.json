@@ -1,0 +1,148 @@
+{
+  "id": "opus-eubookshop-eu-publications-multilingual",
+  "name": "EU Bookshop corpus (OPUS): publications of the EU institutions in 23 languages, monolingual sentence files",
+  "vertical": "regulation",
+  "publisher": "Publications Office of the EU (EU Bookshop) via OPUS / University of Helsinki and Uppsala University",
+  "jurisdiction": "EU",
+  "homepage": "https://opus.nlpl.eu/legacy/EUbookshop.php",
+  "description": "Text extracted from the PDF publications of the EU Bookshop (annual reports, economic and statistical studies, Commission and Parliament reports, policy guides, brochures) in 23 EU languages, one sentence per line in document order. A large body of economics, budget, trade, single-market and financial-sector prose that is not in EUR-Lex; PDF extraction is noisy (some words run together).",
+  "data_types": [
+    "reports",
+    "publications",
+    "studies",
+    "policy documents"
+  ],
+  "formats": [
+    "txt.gz"
+  ],
+  "identifiers": [],
+  "update_frequency": "static (2014 snapshot, OPUS v2)",
+  "coverage": {
+    "start": "1990",
+    "end": "2014"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "static object storage, no key",
+    "endpoints": [
+      "https://object.pouta.csc.fi/OPUS-EUbookshop/v2/mono/{lang}.txt.gz",
+      "https://object.pouta.csc.fi/OPUS-EUbookshop/v2/xml/{lang}.zip",
+      "https://opus.nlpl.eu/opusapi/?corpus=EUbookshop&source=en&target=fr&preprocessing=moses&version=latest"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "23 static gzip files (6.2 GB compressed), direct HTTPS, no key. Document boundaries are lost in the mono files; the xml/{lang}.zip files (14 GB for English) keep documents and can be read by Range request."
+  },
+  "license": {
+    "name": "EU reuse policy (Commission Decision 2011/833/EU); OPUS distributes it free for research",
+    "url": "https://opus.nlpl.eu/legacy/EUbookshop.php",
+    "redistribution": "conditional",
+    "notes": "Reuse with acknowledgement of the Publications Office; individual publications may carry third-party rights."
+  },
+  "size": {
+    "records_estimate": 60000000,
+    "bytes_estimate": 17400000000,
+    "tokens_estimate": 820000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.85,
+    "overlaps_with": [
+      "eur-lex",
+      "ec-commission-proposals-cellar",
+      "eu-publications-office-finance-publications"
+    ],
+    "method": "Real count: Content-Length of the 23 mono files sums to 6.2 GB gzip. Measured on the first 12-20 MB of the en, de, el and fr files: gzip expansion 3.25 (en) to 4.56 (el), about 21.8 GB of text over all languages; 76-85% of lines are unique, so after line de-duplication about 17.4 GB (factor 0.8) = 4.1B tokens at 4.2 bytes per token. English alone is 6.4 GB raw, about 1.0B words, i.e. 31% of the total; the other 22 languages are translations of the same publications, so about 70% of the text is translation. Financial share: 50 random English documents drawn from the zip member list (every document, all years) classified by keyword density (finance, tax, trade, budget, enterprise, market terms, at least 12 hits per 1000 words) gave 38% of words; 0.30 is recorded as the finance and economics share: tokens_estimate = 4.1B x 0.30 = 1.24B. unique_fraction 0.85 because some Commission papers (COM, SEC) also sit in the Cellar nodes. Sample covers the zip member list uniformly but each document only to 8 MB; confidence low. REVISED FINANCIAL SHARE (the audit of eurlex-resources-multilingual measured 14 percent on 130 English acts with a strict heading match; the keyword proxy above is generous): The 0.38 keyword share counted general economic policy and employment prose; finance, economics, trade and budget publications strictly are about 0.20. Whole-corpus figure 4.1B tokens x 0.20 = 0.82B recorded in tokens_estimate.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "OPUS EUbookshop corpus",
+      "url": "https://opus.nlpl.eu/legacy/EUbookshop.php",
+      "license": "free for research; EU reuse policy",
+      "used": "yes",
+      "notes": "Official OPUS download tree and API, used directly."
+    },
+    {
+      "name": "opustools (PyPI)",
+      "url": "https://pypi.org/project/opustools/",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Official OPUS reader and downloader; not needed for the plain mono gzip files."
+    },
+    {
+      "name": "Skadina et al., EU Bookshop corpus paper (LREC 2014)",
+      "url": "https://aclanthology.org/L14-1235/",
+      "license": "paper",
+      "used": "consulted",
+      "notes": "Describes the PDF extraction from the EU Bookshop."
+    }
+  ],
+  "prior_art_searched": "OPUS API, Hugging Face (Helsinki-NLP/EUbookshop), GitHub, Publications Office",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "23 mono files, 6.2 GB compressed, about 22 GB raw; English is the largest at 2.0 GB. Resumable by file. De-duplicate sentences after download (15-25% duplicates). Missing: Croatian (hr) and Irish only 5 MB. For document-level text use xml/{lang}.zip (14 GB for en) through http.open_remote_zip; members are EUbookshop/xml/en/<ID>/<ID>.xml."
+  },
+  "edges": [
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "note": "EU Bookshop publications explain and report on the regulations held in EUR-Lex."
+    },
+    {
+      "to": "ec-commission-proposals-cellar",
+      "type": "complements",
+      "via": "COM number",
+      "note": "Overlaps in part: Commission reports and communications."
+    },
+    {
+      "to": "eurostat",
+      "type": "reports_on",
+      "note": "Statistical publications and yearbooks built on Eurostat data."
+    },
+    {
+      "to": "eurlex-resources-multilingual",
+      "type": "complements",
+      "note": "Same 23 languages, legal text versus publications."
+    },
+    {
+      "to": "ecb-data-portal",
+      "type": "complements",
+      "note": "Euro-area economic reports and convergence studies."
+    },
+    {
+      "to": "eu-financial-transparency-system",
+      "type": "reports_on",
+      "note": "Budget and funding reports of the EU institutions."
+    },
+    {
+      "to": "eu-publications-office-finance-publications",
+      "type": "complements",
+      "via": "Cellar work",
+      "note": "Pre-2014 English publications of the Publications Office may appear in both sources."
+    }
+  ],
+  "leads": [
+    {
+      "name": "OPUS TildeMODEL (EU documents, 2018)",
+      "url": "https://opus.nlpl.eu/legacy/TildeMODEL.php",
+      "why": "2.5 GB gzip of EU institution text in 21 languages, but the head sample is medicine heavy (EMA); finance share looks low."
+    },
+    {
+      "name": "OPUS DGT-TM and JRC-Acquis",
+      "url": "https://opus.nlpl.eu/legacy/DGT.php",
+      "why": "4 GB and 1.5 GB gzip of EU legal sentences in 24 languages, almost entirely contained in eurlex-resources-multilingual."
+    },
+    {
+      "name": "OPUS ECB corpus",
+      "url": "https://opus.nlpl.eu/legacy/ECB.php",
+      "why": "ECB publications in 19 languages, about 5.7M words per language."
+    }
+  ]
+}

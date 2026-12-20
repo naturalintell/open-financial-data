@@ -1,0 +1,160 @@
+{
+  "id": "ecb-fvc-securitisation-statistics",
+  "name": "ECB Financial Vehicle Corporation (securitisation SPV) statistics, euro area by country",
+  "vertical": "fixed-income",
+  "publisher": "European Central Bank (ECB)",
+  "jurisdiction": "EU",
+  "homepage": "https://data.ecb.europa.eu/data/datasets/FVC",
+  "description": "Quarterly series from the ECB's FVC dataflow: assets, liabilities, securitised loans, transactions and write-offs of financial vehicle corporations (the securitisation SPVs behind euro-area ABS, RMBS and CMBS), by reporting country, instrument, maturity, counterparty sector and currency, from 2009. It is the only open aggregate view of how much loan risk euro-area banks have moved into bond form, and it links bank balance sheets to the securities-holdings and ABS-purchase data.",
+  "data_types": [
+    "time series",
+    "securitisation balance sheets",
+    "tabular"
+  ],
+  "formats": [
+    "csv",
+    "xml (SDMX structure)"
+  ],
+  "identifiers": [
+    "SDMX series key",
+    "REF_AREA (ISO country)",
+    "FVC_ITEM",
+    "counterparty sector (BS_COUNT_SECTOR)"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2009-Q4",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None published; the ECB asks for reasonable use.",
+    "endpoints": [
+      "https://data-api.ecb.europa.eu/service/data/FVC/Q.{REF_AREA}..........?format=csvdata&detail=dataonly",
+      "https://data-api.ecb.europa.eu/service/dataflow/ECB/FVC?references=descendants&detail=referencepartial"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless SDMX REST API. The key needs all 12 dimensions (11 dots); one request per country returns 2.5 MB or less, the euro-area aggregate 9.6 MB."
+  },
+  "license": {
+    "name": "ECB statistical data reuse policy",
+    "url": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "redistribution": "conditional",
+    "notes": "Reuse allowed with source acknowledgement; no alteration of the data presented as ECB data."
+  },
+  "size": {
+    "records_estimate": 450000,
+    "bytes_estimate": 40000000,
+    "tokens_estimate": 17600000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "ecb-data-portal"
+    ],
+    "method": "A lastNObservations=1 pass lists 7,196 series across 18 areas (euro area U2 1,724; ES/IE/IT/NL/PT 635 each; DE/LU 507; AT 305; FR 301; rest 24-144). Measured full pulls: U2 9.6 MB / 107,542 rows (62 obs per series, about 89 bytes per row), DE 2.57 MB / 30,606 rows. 7,196 series x about 62 obs = about 450k rows x 89 bytes = about 40 MB; at the 2.27 bytes/token measured by ./ofd test, about 17.6M tokens. The generic ecb-data-portal source can include this flow, so only 0.3 is counted as unique.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "ECB Data Portal API documentation",
+      "url": "https://data.ecb.europa.eu/help/api/overview",
+      "license": "ECB terms",
+      "used": "yes",
+      "notes": "SDMX 2.1 REST syntax and csvdata format."
+    },
+    {
+      "name": "sdmx1 (khaeru)",
+      "url": "https://github.com/khaeru/sdmx",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Python SDMX client with ECB source; not needed for plain CSV."
+    }
+  ],
+  "prior_art_searched": "ECB data portal docs, GitHub (sdmx1, pandasdmx), PyPI.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit is the number of last observations per series; sample covers euro area, DE and FR. Full run lists reference areas from one lastN=1 request, then pulls Q.<area>.......... per area (about 40 MB total), plus the SDMX structure XML (0.6 MB) for code labels. Resumable per area."
+  },
+  "edges": [
+    {
+      "to": "ecb-data-portal",
+      "type": "part_of",
+      "via": "SDMX dataflow FVC",
+      "note": "The FVC flow of the ECB Data Portal."
+    },
+    {
+      "to": "ecb-securities-holdings-and-issues-statistics",
+      "type": "complements",
+      "via": "REF_AREA / sector / instrument",
+      "note": "Debt securities issued by FVCs appear in euro-area issuance and holdings statistics."
+    },
+    {
+      "to": "ecb-consolidated-banking-data",
+      "type": "complements",
+      "via": "REF_AREA",
+      "note": "Banks' securitised-loan derecognition versus FVC assets."
+    },
+    {
+      "to": "ecb-bank-lending-survey",
+      "type": "complements",
+      "via": "REF_AREA / quarter",
+      "note": "Lender views on securitisation and credit standards."
+    },
+    {
+      "to": "bis-debt-securities-statistics",
+      "type": "complements",
+      "via": "country / quarter",
+      "note": "International securities issuance context."
+    },
+    {
+      "to": "esma-sts-securitisation-register",
+      "type": "reports_on",
+      "via": "country of originator",
+      "note": "STS-labelled deals are part of the stock FVC statistics measure."
+    },
+    {
+      "to": "fed-z1-financial-accounts",
+      "type": "complements",
+      "via": "concept (ABS issuers)",
+      "note": "US counterpart on ABS issuers' balance sheets."
+    },
+    {
+      "to": "sec-form-10-d-abs-distribution-reports",
+      "type": "complements",
+      "via": "concept (securitisation vehicle reporting)",
+      "note": "US trust-level distribution reports versus euro-area FVC aggregates."
+    },
+    {
+      "to": "eur-lex",
+      "type": "complements",
+      "via": "Regulation (EC) 24/2009 on FVC statistics, Regulation (EU) 2017/2402",
+      "note": "The legal acts that define FVCs and EU securitisation."
+    }
+  ],
+  "leads": [
+    {
+      "name": "European DataWarehouse (EDW) ABS loan-level data",
+      "url": "https://eurodw.eu/",
+      "why": "Loan-level RMBS/auto/SME files; registration and paid tiers, so not buildable keyless."
+    },
+    {
+      "name": "ECB covered bond and ABS purchase programme pages",
+      "url": "https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html",
+      "why": "CBPP3 and ABSPP weekly holdings, aggregate only."
+    },
+    {
+      "name": "ECB loan-level initiative eligibility templates",
+      "url": "https://www.ecb.europa.eu/paym/coll/loanlevel/html/index.en.html",
+      "why": "Template definitions for ABS loan-level reporting."
+    }
+  ]
+}

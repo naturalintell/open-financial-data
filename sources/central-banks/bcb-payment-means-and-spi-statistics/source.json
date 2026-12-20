@@ -1,0 +1,154 @@
+{
+  "id": "bcb-payment-means-and-spi-statistics",
+  "name": "Banco Central do Brasil Payment Means Statistics (interchange, MDR, cards) and SPI Settlement Statistics",
+  "vertical": "central-banks",
+  "publisher": "Banco Central do Brasil",
+  "jurisdiction": "BR",
+  "homepage": "https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos",
+  "description": "Quarterly and monthly statistics on Brazil's payment instruments: Pix, TED, DOC, boleto, cheque, credit/debit/prepaid cards, direct debit and cash withdrawals; weighted interchange fees and merchant discount rates by card scheme, product, capture method and instalments; card stock and activity, terminals and merchant acceptance by state, ATMs, channels, and rewards programmes. A second service gives Pix settlement volumes through the central bank's SPI, account remuneration, availability index and outage events. Interchange and MDR series are rare public disclosures of card fee economics.",
+  "data_types": [
+    "time series",
+    "payments statistics",
+    "interchange fees",
+    "merchant fees",
+    "card statistics"
+  ],
+  "formats": [
+    "json",
+    "odata"
+  ],
+  "identifiers": [
+    "trimestre (YYYYQ)",
+    "AnoMes (YYYYMM)",
+    "card scheme (bandeira)",
+    "UF (state)"
+  ],
+  "update_frequency": "monthly and quarterly",
+  "coverage": {
+    "start": "2000",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "None documented; INTERCAMDA returns 189 MB in one response (about 40 s)",
+    "endpoints": [
+      "https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/odata/{Function}(trimestre=@trimestre)?@trimestre='20001'&$top=10000000&$format=json",
+      "https://olinda.bcb.gov.br/olinda/servico/SPI/versao/v1/odata/{EntitySet}?$format=json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Keyless OData. The function parameter is the first period returned; $filter and $skip fail on these functions, so each table is one request."
+  },
+  "license": {
+    "name": "Open Data Commons Open Database License (ODbL) 1.0",
+    "url": "https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos",
+    "redistribution": "conditional",
+    "notes": "The CKAN record for this dataset on the BCB open data portal states licence odc-odbl (ODbL 1.0: attribution and share-alike for derived databases). The portal's /pages/termodeuso page does not carry terms text. ODbL permits redistribution with attribution and share-alike."
+  },
+  "size": {
+    "records_estimate": 780000,
+    "bytes_estimate": 196000000,
+    "tokens_estimate": 49000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Fetched each table whole with the earliest period and counted: INTERCAMDA 683,861 rows (189 MB OData JSON), ESTATATMDA 51,700 (9.9 MB), DESCONTODA 13,281, PORTADORDA 6,961, Quantidadeetransacoesdecartoes 6,255, others under 7k each, SPI tables 3.4k rows (0.5 MB): about 780k rows and about 205 MB as OData JSON (about 196 MB as JSON lines). Divided by 3.97 bytes/token measured by ./ofd test = 49M tokens.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "python-bcb",
+      "url": "https://github.com/wilsonfreitas/python-bcb",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Olinda wrapper; confirmed service names MPV_DadosAbertos and SPI."
+    },
+    {
+      "name": "BCB Estatisticas de Meios de Pagamento documentation",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao",
+      "license": "ODbL",
+      "used": "yes",
+      "notes": "Function names and fields."
+    }
+  ],
+  "prior_art_searched": "BCB dados abertos CKAN API (package_show), GitHub (python-bcb).",
+  "fetch": {
+    "sample_limit": 50,
+    "full_fetch_notes": "limit=N sends $top=N for each of the 12 MPV and 6 SPI tables (valid JSON, 72 s because the Olinda service is slow). Full run is 18 requests; the INTERCAMDA response is 189 MB and takes about 40 s."
+  },
+  "edges": [
+    {
+      "to": "bcb-pix-statistics",
+      "type": "complements",
+      "via": "AnoMes",
+      "note": "Granular Pix data versus instrument totals and SPI settlement."
+    },
+    {
+      "to": "bis-payments-statistics",
+      "type": "complements",
+      "via": "country, instrument",
+      "note": "CPMI Red Book instrument counts for Brazil use the same BCB source."
+    },
+    {
+      "to": "fed-reg-ii-debit-interchange",
+      "type": "complements",
+      "via": "debit interchange fees",
+      "note": "US Reg II debit interchange disclosures versus Brazil's regulated debit/credit interchange."
+    },
+    {
+      "to": "ecb-payments-statistics",
+      "type": "complements",
+      "via": "card payments, ATMs, terminals",
+      "note": "Euro area card payment, terminal and ATM statistics."
+    },
+    {
+      "to": "brazil-bcb-scr-data",
+      "type": "complements",
+      "via": "BR",
+      "note": "Credit statistics for the same financial system."
+    },
+    {
+      "to": "cfpb-credit-card-agreements",
+      "type": "complements",
+      "via": "card product terms",
+      "note": "Card terms and fee schedules; BCB gives interchange and MDR rates."
+    },
+    {
+      "to": "imf-financial-access-survey",
+      "type": "complements",
+      "via": "BR, ATMs per 100k adults",
+      "note": "Access indicators built on the same ATM and card counts."
+    },
+    {
+      "to": "rbi-payment-system-indicators",
+      "type": "complements",
+      "via": "cards, UPI, NEFT",
+      "note": "India payment indicators."
+    }
+  ],
+  "leads": [
+    {
+      "name": "BCB Regulation of payment arrangements (Circular 3,682 and Resolucao BCB 150)",
+      "url": "https://www.bcb.gov.br/estabilidadefinanceira/buscanormas",
+      "why": "Rules that mandate the interchange and MDR disclosures here."
+    },
+    {
+      "name": "BCB SGS time series (payment means M1..M4, cards)",
+      "url": "https://dadosabertos.bcb.gov.br/dataset?q=cartao",
+      "why": "Monetary aggregates and card series by SGS code."
+    },
+    {
+      "name": "BCB Relatorio de Gestao do Pix and Relatorio de Economia Bancaria",
+      "url": "https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria",
+      "why": "Narrative reports for the payment statistics."
+    }
+  ]
+}

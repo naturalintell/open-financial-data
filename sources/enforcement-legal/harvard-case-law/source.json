@@ -1,0 +1,159 @@
+{
+  "id": "harvard-case-law",
+  "name": "Harvard Caselaw Access Project (static.case.law)",
+  "vertical": "enforcement-legal",
+  "publisher": "Harvard Law School Library Innovation Lab",
+  "jurisdiction": "US",
+  "homepage": "https://case.law/",
+  "description": "Every published US state and federal court decision from 1658 to 2020 digitised from Harvard's reporter collection: about 6.7 million cases with party names, judges, court, citations, parsed opinion text and an outbound citation list. A foundation for securities, contract, bankruptcy and regulatory case law, available as one static zip per reporter volume.",
+  "data_types": [
+    "court opinions",
+    "legal text",
+    "citation graph"
+  ],
+  "formats": [
+    "json",
+    "html",
+    "zip"
+  ],
+  "identifiers": [
+    "CAP case id",
+    "reporter citation",
+    "docket number",
+    "court id",
+    "jurisdiction id"
+  ],
+  "update_frequency": "static (final 2024 release)",
+  "coverage": {
+    "start": "1658",
+    "end": "2020"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; static file host.",
+    "endpoints": [
+      "https://static.case.law/VolumesMetadata.json",
+      "https://static.case.law/ReportersMetadata.json",
+      "https://static.case.law/{reporter}/{volume}.zip",
+      "https://static.case.law/{reporter}/{volume}/cases/{file}.json"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "Static files, no key. One zip per volume (about 40,600 zips, ~95 GB) with json/, html/ and metadata/ members; remote-zip Range reads work for sampling."
+  },
+  "license": {
+    "name": "CC0 1.0 (since 2024 open release)",
+    "url": "https://case.law/about/",
+    "redistribution": "yes",
+    "notes": "Harvard LIL released the full corpus without restriction in 2024; the underlying opinions are not copyrightable. Re-check: case.law/about is JavaScript-rendered and could not be read automatically; CC0 status is as stated by Harvard LIL's 2024 release and repeated by the common-pile dataset card (which lists 6.9M documents, 78 GB UTF-8 for CAP plus CourtListener, consistent with the ~16B-token estimate)."
+  },
+  "size": {
+    "records_estimate": 6700000,
+    "bytes_estimate": 95000000000,
+    "tokens_estimate": 2550000000,
+    "kind": "text",
+    "method": "AUDIT RE-DERIVATION (financial share only). Whole corpus: VolumesMetadata lists 40,622 volumes; 22 random volumes (zips read in full) averaged 150 case files and 14.1K visible characters per case, ~1.5M characters per volume => ~61B characters, ~15B tokens at 4.2 chars/token (earlier 16B). General case law of all subjects, so only the finance share counts: vocabulary density (bankruptcy, securities, tax, bank/loan/mortgage terms, >= 8 per 10k chars) on 19 general-reporter volumes gave 14.7% of characters; the specialist reporters br (Bankruptcy Reporter, 603 volumes), tc/bta/nj-tax/or-tax (tax, ~240 volumes) are fully financial (~3% of characters). Blended share ~17%: tokens_estimate = 17% x 15B = ~2.55B. unique_fraction 0.3 kept (CourtListener imported much of CAP; not re-measured).",
+    "confidence": "low",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "courtlistener"
+    ]
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "harvard-lil/cap-static (static.case.law layout)",
+      "url": "https://github.com/harvard-lil/cap-static",
+      "license": "CC0",
+      "used": "yes",
+      "notes": "Documents the static layout; fetcher reads VolumesMetadata.json and per-volume zips."
+    },
+    {
+      "name": "harvard-lil/capstone",
+      "url": "https://github.com/harvard-lil/capstone",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Original CAP codebase and data model."
+    },
+    {
+      "name": "HF common-pile/caselaw_access_project",
+      "url": "https://huggingface.co/datasets/common-pile/caselaw_access_project",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Pre-cleaned text of the same cases."
+    }
+  ],
+  "prior_art_searched": "case.law docs, GitHub harvard-lil, Hugging Face",
+  "fetch": {
+    "sample_limit": 30,
+    "full_fetch_notes": "limit counts cases. Sample opens one remote volume zip (US Reports vol. 1 first) by Range and reads json/ members. Full run downloads every volume zip (~40,600 files, ~95 GB), resumable; unzip json/ members in the parsing stage. Overlaps with courtlistener (CL imported CAP); dedupe on citation."
+  },
+  "edges": [
+    {
+      "to": "courtlistener",
+      "type": "complements",
+      "via": "reporter citation",
+      "note": "Same opinions from two curators; CL continues past 2020."
+    },
+    {
+      "to": "us-tax-court-opinions",
+      "type": "complements",
+      "note": "Tax Court decisions are partly in reporters."
+    },
+    {
+      "to": "fjc-integrated-database",
+      "type": "complements",
+      "via": "court / docket number",
+      "note": "Case-level stats for federal courts in the same period."
+    },
+    {
+      "to": "sec-litigation-releases",
+      "type": "complements",
+      "via": "case caption",
+      "note": "SEC litigated actions produce reported opinions."
+    },
+    {
+      "to": "ecfr",
+      "type": "reports_on",
+      "via": "CFR citation",
+      "note": "Opinions cite C.F.R. sections (cites_to field)."
+    },
+    {
+      "to": "us-code",
+      "type": "reports_on",
+      "via": "USC citation",
+      "note": "Opinions cite statutes; cites_to carries parsed citations."
+    },
+    {
+      "to": "govinfo-uscourts-opinions",
+      "type": "complements",
+      "via": "citation",
+      "note": "Different era coverage of US appellate and district opinions."
+    },
+    {
+      "to": "pile-of-law",
+      "type": "complements",
+      "via": "citation",
+      "note": "Pile of Law repackages case-law text that overlaps CAP."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CAP on Hugging Face (common-pile/caselaw_access_project)",
+      "url": "https://huggingface.co/datasets/common-pile/caselaw_access_project",
+      "why": "Parquet text-only version, easier bulk fetch; check whether it duplicates this source."
+    },
+    {
+      "name": "Pile of Law",
+      "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+      "why": "Aggregates CAP, CourtListener, agency documents; useful cross-check."
+    }
+  ]
+}

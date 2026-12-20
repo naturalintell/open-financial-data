@@ -1,0 +1,159 @@
+{
+  "id": "legiscan-bulk-datasets",
+  "name": "LegiScan bulk datasets: all US state and federal bills, votes, sponsors, texts",
+  "vertical": "politics-influence",
+  "publisher": "LegiScan",
+  "jurisdiction": "US",
+  "homepage": "https://legiscan.com/datasets",
+  "description": "LegiScan's weekly bulk datasets: one ZIP per state legislative session (all 50 states plus Congress) with bill JSON (sponsors, history, votes summary, text and amendment lists), roll-call vote JSON with every legislator's vote, and people JSON with ids that cross-reference OpenSecrets and VoteSmart. It is a second, independent aggregation of state legislation that reconciles with Open States by state, session and bill number.",
+  "data_types": [
+    "state and federal bills",
+    "roll-call votes",
+    "legislators",
+    "bill history"
+  ],
+  "formats": [
+    "json",
+    "zip"
+  ],
+  "identifiers": [
+    "bill_id",
+    "session_id",
+    "people_id",
+    "roll_call_id",
+    "state + bill number",
+    "OpenSecrets id / VoteSmart id on people"
+  ],
+  "update_frequency": "weekly",
+  "coverage": {
+    "start": "2009",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "registration",
+    "rate_limit": "Free API key: 30,000 queries per month (per LegiScan documentation); datasets count as one query each.",
+    "endpoints": [
+      "https://api.legiscan.com/?key={key}&op=getDatasetList",
+      "https://api.legiscan.com/?key={key}&op=getDataset&id={session_id}&access_key={access_key}"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Free account and key, then ~1,100 dataset requests; the website is behind a Cloudflare challenge but the API is not."
+  },
+  "license": {
+    "name": "CC BY 4.0 (LegiScan data)",
+    "url": "https://legiscan.com/legiscan-terms",
+    "redistribution": "conditional",
+    "notes": "LegiScan states its data is CC BY 4.0 with attribution; the API terms restrict use of the key. Check terms before redistribution."
+  },
+  "size": {
+    "records_estimate": 1600000,
+    "bytes_estimate": 10000000000,
+    "tokens_estimate": 3000000000,
+    "kind": "mixed",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.3,
+    "overlaps_with": [
+      "openstates-bulk-session-csv"
+    ],
+    "method": "ASSUMED, not measured (no key): ~1,100 state sessions since 2009, ~1.6M bills at ~6 KB of bill+vote JSON each = ~10 GB uncompressed; ~3.3 bytes per token. It describes the same state bills as Open States, so only about 30% is counted as unique.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Create a free account at https://legiscan.com/legiscan (do this yourself) and confirm your email.",
+      "Open the API section of your account page and generate a free API key.",
+      "Create .env in the repo root (git-ignored) with the line LEGISCAN_API_KEY=<your key>.",
+      "Run ./ofd test legiscan-bulk-datasets; it downloads the three smallest datasets."
+    ],
+    "env": [
+      "LEGISCAN_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "LegiScan API manual",
+      "url": "https://legiscan.com/legiscan",
+      "license": "CC BY 4.0 data",
+      "used": "yes",
+      "notes": "getDatasetList / getDataset operations."
+    }
+  ],
+  "prior_art_searched": "LegiScan API manual; PyPI/GitHub clients exist but the two API calls needed are trivial",
+  "fetch": {
+    "sample_limit": 3,
+    "full_fetch_notes": "limit = number of smallest datasets. Not live-tested: the API needs a key that only a person can request. Operation names and the base64 'dataset.zip' field follow LegiScan's API manual; verify on first run. Full run is ~1,100 requests, skipping unchanged dataset_hash. LegiScan website pages (legiscan.com/datasets) are behind a Cloudflare challenge for scripted clients; only api.legiscan.com is used."
+  },
+  "edges": [
+    {
+      "to": "openstates-bulk-session-csv",
+      "type": "complements",
+      "via": "state + session + bill number",
+      "note": "Second aggregator of state bills."
+    },
+    {
+      "to": "ny-jcope-lobbying",
+      "type": "influences",
+      "via": "state bill number",
+      "note": "State lobbying focus."
+    },
+    {
+      "to": "tx-ethics-lobby-data",
+      "type": "influences",
+      "via": "state bill number",
+      "note": "State lobbying subjects."
+    },
+    {
+      "to": "congress-gov-bills",
+      "type": "complements",
+      "via": "bill number",
+      "note": "LegiScan also carries Congress."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "complements",
+      "via": "people.opensecrets_id / FEC ids",
+      "note": "Legislators' donors."
+    },
+    {
+      "to": "ca-leginfo-pubinfo",
+      "type": "complements",
+      "via": "state + session + bill number",
+      "note": "California official versus aggregated."
+    },
+    {
+      "to": "openstates-people",
+      "type": "joins_on",
+      "via": "legislator names + state (people.json carries OpenSecrets / VoteSmart ids)",
+      "note": "Legislator identities across the two aggregators."
+    },
+    {
+      "to": "house-clerk-roll-call-votes",
+      "type": "complements",
+      "via": "congress + bill number (LegiScan also covers Congress)",
+      "note": "Official House roll calls vs LegiScan federal votes."
+    },
+    {
+      "to": "congress-gov-api",
+      "type": "complements",
+      "note": "Federal bills in LegiScan against the Congress.gov API.",
+      "via": "bill number"
+    },
+    {
+      "to": "stanford-dime-ideology-money",
+      "type": "joins_on",
+      "note": "LegiScan people carry OpenSecrets ids that join DIME and FEC.",
+      "via": "legislator id"
+    }
+  ],
+  "leads": [
+    {
+      "name": "LegiScan pull API (live bills)",
+      "url": "https://legiscan.com/legiscan",
+      "why": "getBillText provides the bill text not in datasets."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "census-geocoder-api",
+  "name": "US Census Geocoder (address to tract/county/CBSA/district via REST and batch)",
+  "vertical": "macro",
+  "publisher": "US Census Bureau (Geography Division)",
+  "jurisdiction": "US",
+  "homepage": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html",
+  "description": "Keyless REST geocoding service that returns coordinates for a US street address and the full set of geographic keys containing it: state, county, county subdivision, census tract and block, ZCTA, CBSA and CSA, congressional and state legislative districts, school districts, for the current or any past (Census 2010, ACS) vintage. A batch endpoint takes up to 10,000 addresses per file. It is the join service that puts branch, borrower, facility and registrant addresses onto tract and county keys.",
+  "data_types": [
+    "geocoding service",
+    "geographic reference",
+    "structured"
+  ],
+  "formats": [
+    "json",
+    "csv (batch)"
+  ],
+  "identifiers": [
+    "street address",
+    "latitude/longitude",
+    "state FIPS",
+    "county FIPS",
+    "census tract GEOID",
+    "census block GEOID",
+    "ZCTA5",
+    "CBSA code",
+    "congressional district",
+    "TIGER line id"
+  ],
+  "update_frequency": "benchmark refreshed twice a year, vintages per ACS release",
+  "coverage": {
+    "start": "2010",
+    "end": "present"
+  },
+  "access": {
+    "method": "api",
+    "auth": "none",
+    "rate_limit": "No key; documented batch cap of 10,000 addresses per file; single-address lookups should be paced (the fetcher spaces calls by 0.2 s)",
+    "endpoints": [
+      "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress",
+      "https://geocoding.geo.census.gov/geocoder/geographies/address",
+      "https://geocoding.geo.census.gov/geocoder/geographies/coordinates",
+      "https://geocoding.geo.census.gov/geocoder/geographies/addressbatch",
+      "https://geocoding.geo.census.gov/geocoder/benchmarks",
+      "https://geocoding.geo.census.gov/geocoder/vintages"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Keyless but it is a lookup service: the catalogue contribution is the metadata and the endpoint, bulk use is an input-driven batch of POSTs (10,000 rows each). The addresses must come from other sources."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "redistribution": "yes",
+    "notes": "Output is public domain; the geocoder terms ask for reasonable use."
+  },
+  "size": {
+    "records_estimate": 12,
+    "bytes_estimate": 59912,
+    "tokens_estimate": 20000,
+    "kind": "tabular",
+    "corpus_value": "marginal",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "This is a service, not a dataset: the sample of 12 public institution addresses is 59,912 bytes at 3.01 bytes/token, about 20k tokens. Any real token count depends on the addresses a later run feeds in (about 5 KB of JSON per matched address). Re-check: set to marginal because this is a lookup service whose only measurable output is the 12 built-in demo addresses; it adds no dataset tokens to the headline.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "census-geocoder / censusgeocode (PyPI)",
+      "url": "https://github.com/fitnr/censusgeocode",
+      "license": "BSD-3-Clause",
+      "used": "consulted",
+      "notes": "Confirmed endpoint names, benchmark/vintage parameters and the batch POST format; the fetcher uses plain GETs."
+    },
+    {
+      "name": "uscensusbureau Geocoder API documentation",
+      "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html",
+      "license": "public domain",
+      "used": "consulted",
+      "notes": "Official parameters."
+    }
+  ],
+  "prior_art_searched": "",
+  "fetch": {
+    "sample_limit": 4,
+    "full_fetch_notes": "Not a bulk dataset. Run with limit=None to geocode every line of out_dir/addresses.txt (or the 12 built-in public institution addresses). For production volume use the addressbatch POST (multipart CSV, 10,000 rows, columns id,street,city,state,zip) with benchmark Public_AR_Current and vintage Current_Current."
+  },
+  "edges": [
+    {
+      "to": "fdic-bankfind-locations",
+      "type": "joins_on",
+      "via": "street address -> county/tract FIPS",
+      "note": "Branch addresses to tract and CBSA keys."
+    },
+    {
+      "to": "hmda-loan-application-register",
+      "type": "joins_on",
+      "via": "census tract GEOID",
+      "note": "Geocoding applies the same tract keys HMDA reports; used to check or backfill missing tracts."
+    },
+    {
+      "to": "sec-edgar-company-submissions",
+      "type": "joins_on",
+      "via": "business address -> county/tract",
+      "note": "Registrant business addresses geocoded to tract/CD."
+    },
+    {
+      "to": "epa-echo",
+      "type": "joins_on",
+      "via": "facility address -> tract GEOID",
+      "note": "Facility locations to community demographics."
+    },
+    {
+      "to": "fec-bulk-data",
+      "type": "joins_on",
+      "via": "contributor address -> tract/CD",
+      "note": "Donor addresses to district and tract."
+    },
+    {
+      "to": "census-gazetteer-files",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Centroids for the geographies the geocoder returns."
+    },
+    {
+      "to": "census-relationship-files-geographies",
+      "type": "complements",
+      "via": "GEOID",
+      "note": "Overlap tables for non-nested geographies the point geocode cannot resolve."
+    },
+    {
+      "to": "sba-ppp-loans",
+      "type": "joins_on",
+      "via": "borrower address -> tract/CD",
+      "note": "PPP borrower addresses to place keys."
+    },
+    {
+      "to": "census-tiger-line-shapefiles",
+      "type": "derived_from",
+      "via": "TIGER address ranges and boundaries",
+      "note": "The geocoder matches against TIGER/Line address ranges"
+    },
+    {
+      "to": "census-fips-codes-and-geographic-changes",
+      "type": "complements",
+      "via": "state/county/tract GEOID"
+    },
+    {
+      "to": "hud-usps-zip-crosswalk",
+      "type": "complements",
+      "via": "ZIP / tract",
+      "note": "Alternative address-to-tract route at ZIP granularity"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Census geocoder batch address files documentation",
+      "url": "https://www2.census.gov/geo/pdfs/maps-data/data/Census_Geocoder_User_Guide.pdf",
+      "why": "Batch format details."
+    },
+    {
+      "name": "NYC GeoSearch / Pelias, Nominatim and Photon",
+      "url": "https://nominatim.org/",
+      "why": "Non-US and OSM-based geocoders (usage-policy limited)."
+    },
+    {
+      "name": "OpenAddresses",
+      "url": "https://openaddresses.io/",
+      "why": "Open global address points for geocoding at scale."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "cyberleninka-ru-fulltext",
+  "name": "CyberLeninka: Russian open-access journal articles in full text (economics and business, law sections)",
+  "vertical": "research-text",
+  "publisher": "CyberLeninka (Scientific Electronic Library)",
+  "jurisdiction": "RU",
+  "homepage": "https://cyberleninka.ru/",
+  "description": "Russian open-access scholarly platform (3.87 M articles) whose article pages carry the full body text of Russian-language journal papers, each with a Creative Commons label. The Economics and business section (about 576,000 articles) and the Law section (about 287,000) hold Russian-language research on banking, taxation, accounting, corporate governance, regional and industrial economics and commercial law. One record is one article: citation metadata (journal, ISSN, year, keywords) plus the body text.",
+  "data_types": [
+    "academic full text"
+  ],
+  "formats": [
+    "html",
+    "jsonl"
+  ],
+  "identifiers": [
+    "article slug",
+    "ISSN",
+    "journal name"
+  ],
+  "update_frequency": "continuous",
+  "coverage": {
+    "start": "1990s",
+    "end": "present"
+  },
+  "access": {
+    "method": "scrape",
+    "auth": "none",
+    "rate_limit": "No limit published. robots.txt allows /article/c/<section>/<page> and /article/n/<slug> to ordinary crawlers (it disallows /search, /api/, /article/v/, /pdf and /viewer). Fetcher spaces requests at least 1 s apart.",
+    "endpoints": [
+      "https://cyberleninka.ru/article/c/economics-and-business/{page}",
+      "https://cyberleninka.ru/article/c/law/{page}",
+      "https://cyberleninka.ru/article/n/{slug}",
+      "https://cyberleninka.ru/oai?verb=ListRecords&metadataPrefix=oai_dc (metadata only, no body text)"
+    ]
+  },
+  "difficulty": {
+    "level": 3,
+    "notes": "Plain HTML, no key, no JavaScript needed (an honest User-Agent works; the proof-of-work challenge a previous run saw did not appear on 2026-12-11 and the fetcher stops if it returns). Cost is volume: 43,000 listing pages plus about 863,000 article pages, one request each, which is 10 or more days at 1 request a second. No bulk dump or API; the OAI-PMH endpoint lists metadata only."
+  },
+  "license": {
+    "name": "Creative Commons per article (mostly CC BY; some CC BY-NC and CC BY-NC-ND), as labelled on each article page",
+    "url": "https://cyberleninka.ru/about",
+    "redistribution": "conditional",
+    "notes": "The About page states that materials are provided under Creative Commons Attribution (CC BY). Each article page shows its own label; a 120-article random sample showed CC BY, CC BY-NC and CC BY-NC-ND, so keep the license field the fetcher records and filter on it before redistributing. Attribution to authors is required."
+  },
+  "size": {
+    "records_estimate": 863000,
+    "bytes_estimate": 33000000000,
+    "tokens_estimate": 2800000000,
+    "kind": "text",
+    "corpus_value": "supporting",
+    "unique_fraction": 0.5,
+    "overlaps_with": [
+      "dolma35-s2orcforolmo-econ-business-law",
+      "openalex",
+      "core-open-access"
+    ],
+    "method": "Listing pages counted live: economics-and-business 28,817 pages and law 14,347 pages, 20 articles per page (last pages checked) = about 576,000 + 287,000 articles. Body text measured on 120 random articles (2 each from 30 random listing pages per section): economics 22,800 characters, law 23,900 characters per article, 1.64-1.71 UTF-8 bytes per Cyrillic-heavy character = about 33 GB of body text. No Russian tokenizer is in the repo; 3.3 characters per token assumed for Russian (modern multilingual BPE vocabularies give 3 to 3.5): 13.1 G + 6.9 G characters = 4.0 B + 2.1 B tokens. Finance cut: a keyword check on titles and keywords matched 40 of 60 economics articles and 10 of 60 law articles; economics set at 0.65 (all economics and management, minus agriculture, regional development and engineering-economics noise), law at 0.08 (mostly criminal, procedural and constitutional law; AML, tax, commercial and corporate law are the financial part): 2.6 B + 0.17 B = 2.8 B. Unique fraction 0.5: the Dolma 3.5 academic pool holds Russian economics papers (9 percent of its sampled economics bucket) that probably include some of these articles. Difficulty 3, so it does not count toward the headline either way.",
+    "confidence": "low"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "lawful-good-project/cyberleninka-law-30k (Hugging Face)",
+      "url": "https://huggingface.co/datasets/lawful-good-project/cyberleninka-law-30k",
+      "license": "see dataset card",
+      "used": "consulted",
+      "notes": "30,000 law articles scraped from CyberLeninka; shows the article-page route works, covers only a small part of the Law section."
+    }
+  ],
+  "prior_art_searched": "GitHub and Hugging Face searches for cyberleninka; the site publishes an OAI-PMH endpoint (metadata only) and no bulk dump. The scraper is written from the page structure observed on 2026-12-11.",
+  "fetch": {
+    "sample_limit": 20,
+    "full_fetch_notes": "limit = number of articles kept, taken in order from the first listing page(s) of economics-and-business (sample is written to sample.jsonl). Full run (limit=None): every listing page of economics-and-business and law, one JSON-lines file per listing page (<section>/page-NNNNN.jsonl, 20 articles each), resumable by skipping finished page files; env CYBERLENINKA_SECTIONS selects sections. About 906,000 requests at 1 s spacing = 10-11 days; run it in several parallel sessions only if the site is not slowed. Listings are ordered by the site, so articles added during a multi-week run can shift pages: re-run the first pages afterwards and deduplicate on slug. Each line carries slug, url, title, authors, year, journal, issn, publisher, keywords, license, abstract, text."
+  },
+  "edges": [
+    {
+      "to": "openalex",
+      "type": "complements",
+      "via": "ISSN / journal name",
+      "note": "OpenAlex lists many of the same Russian journals; CyberLeninka carries the body text OpenAlex only indexes."
+    },
+    {
+      "to": "dolma35-s2orcforolmo-econ-business-law",
+      "type": "complements",
+      "via": "title",
+      "note": "Russian-language economics papers also appear in the Dolma 3.5 academic pool (9 percent of its sampled economics bucket)."
+    },
+    {
+      "to": "core-open-access",
+      "type": "complements",
+      "via": "title",
+      "note": "CORE harvests some Russian repositories."
+    },
+    {
+      "to": "repec",
+      "type": "complements",
+      "via": "title / journal",
+      "note": "CyberLeninka exposes a RePEc OAI set of Russian economics journals; RePEc holds the metadata."
+    },
+    {
+      "to": "doaj-articles-econ",
+      "type": "complements",
+      "via": "ISSN",
+      "note": "Many CyberLeninka journals are DOAJ-listed; DOAJ gives article metadata and abstracts."
+    },
+    {
+      "to": "crossref-works",
+      "type": "joins_on",
+      "via": "ISSN",
+      "note": "Crossref metadata for the same journals joins on ISSN (article DOIs are not exposed in the page meta tags)."
+    },
+    {
+      "to": "moex-iss-market-history",
+      "type": "reports_on",
+      "via": "topic (Russian equity and bond markets)",
+      "note": "Russian-language research on the market whose prices are in the Moscow Exchange history."
+    },
+    {
+      "to": "pleias-french-science-commons",
+      "type": "complements",
+      "via": "topic (non-English open-access full text)",
+      "note": "Same kind of national-language open-access scholarship for French; together they give non-English academic coverage."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CyberLeninka other sections (political science, sociology, social and economic geography)",
+      "url": "https://cyberleninka.ru/article/c/political-science",
+      "why": "Same fetcher with CYBERLENINKA_SECTIONS set; adjacent policy and regional economics text."
+    },
+    {
+      "name": "eLIBRARY.RU open-access journals",
+      "url": "https://elibrary.ru/",
+      "why": "Russian citation index with open-access full text; larger than CyberLeninka but registration is needed."
+    }
+  ]
+}

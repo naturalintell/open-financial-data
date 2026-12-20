@@ -1,0 +1,132 @@
+{
+  "id": "japan-fsa-administrative-actions",
+  "name": "Japan FSA administrative disposition casebook (行政処分事例集, Excel)",
+  "vertical": "enforcement-legal",
+  "publisher": "Financial Services Agency, Japan",
+  "jurisdiction": "JP",
+  "homepage": "https://www.fsa.go.jp/status/s_jirei/kouhyou.html",
+  "description": "Single structured workbook of about 2,800 administrative actions (business improvement orders, business suspension, licence revocation) taken by the FSA and Local Finance Bureaus against banks, insurers, securities and fund firms, money lenders and others since fiscal 2002. Columns: fiscal year, announcement date, status, sector, institution name, Japanese corporate number (法人番号), statute, action type, content, main cause and trigger. Japanese only.",
+  "data_types": [
+    "administrative actions",
+    "sanctions"
+  ],
+  "formats": [
+    "xlsx",
+    "html"
+  ],
+  "identifiers": [
+    "corporate number (法人番号, 13 digits)",
+    "institution name",
+    "statute"
+  ],
+  "update_frequency": "quarterly",
+  "coverage": {
+    "start": "2002",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None; one file",
+    "endpoints": [
+      "https://www.fsa.go.jp/status/s_jirei/s_jirei.xlsx",
+      "https://www.fsa.go.jp/status/s_jirei/kouhyou.html"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One documented Excel download; the file name stays constant while content updates."
+  },
+  "license": {
+    "name": "Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (FSA website rules)",
+    "url": "https://www.fsa.go.jp/rules/index.html",
+    "redistribution": "conditional",
+    "notes": "FSA rules page: content is usable under PDL1.0 with source attribution; edits must be marked."
+  },
+  "size": {
+    "records_estimate": 2822,
+    "bytes_estimate": 912000,
+    "tokens_estimate": 260000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Parsed the workbook: 2,823 rows (one header), 27,670 string cells; deduplicated-by-cell text (furigana excluded) totals about 0.91 MB of UTF-8, at about 3.5 bytes/token for Japanese = about 0.26M tokens. Earlier 0.5M figure counted the shared-strings XML including phonetics.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "FSA casebook usage guide",
+      "url": "https://www.fsa.go.jp/status/s_jirei/use00.html",
+      "license": "Gov Standard Terms",
+      "used": "consulted",
+      "notes": "Column definitions."
+    }
+  ],
+  "prior_art_searched": "FSA casebook page; GitHub search for FSA 行政処分 datasets (none).",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit ignored. Single 365 KB download; parse the xlsx later with openpyxl (xl/worksheets/sheet1.xml with sharedStrings). Re-download quarterly."
+  },
+  "edges": [
+    {
+      "to": "japan-sesc-announcements",
+      "type": "complements",
+      "via": "institution name",
+      "note": "SESC recommendations precede many FSA actions."
+    },
+    {
+      "to": "japan-edinet",
+      "type": "joins_on",
+      "via": "institution name, securities code (via EDINET code list)",
+      "note": "Disposition targets that are listed companies."
+    },
+    {
+      "to": "japan-egov-laws",
+      "type": "implements",
+      "via": "statute name (Banking Act, FIEA, Insurance Business Act)",
+      "note": "Actions are taken under these laws."
+    },
+    {
+      "to": "fed-enforcement-actions",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US Fed bank enforcement."
+    },
+    {
+      "to": "occ-enforcement-actions",
+      "type": "complements",
+      "via": "jurisdiction counterpart",
+      "note": "US OCC enforcement."
+    },
+    {
+      "to": "japan-nta-corporate-number",
+      "type": "joins_on",
+      "via": "corporate number (法人番号)",
+      "note": "Related source not yet catalogued: NTA corporate number register keyed on the same 13-digit id."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "corporate number via GLEIF Japan registration authority (RA000413)",
+      "note": "LEI records in Japan carry the corporate number."
+    }
+  ],
+  "leads": [
+    {
+      "name": "NTA Corporate Number Publication Site (bulk)",
+      "url": "https://www.houjin-bangou.nta.go.jp/",
+      "why": "Japan-wide company register of 13-digit ids; the join key here."
+    },
+    {
+      "name": "FSA press releases archive (news by fiscal year)",
+      "url": "https://www.fsa.go.jp/news/index.html",
+      "why": "Complete text of FSA announcements."
+    }
+  ]
+}

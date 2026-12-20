@@ -1,0 +1,189 @@
+{
+  "id": "nyiso-market-data",
+  "name": "NYISO public market and operations data (LBMP prices, load, fuel mix, interface flows)",
+  "vertical": "derivatives-commodities",
+  "publisher": "New York Independent System Operator (NYISO)",
+  "jurisdiction": "US",
+  "homepage": "http://mis.nyiso.com/public/",
+  "description": "Daily CSV reports of New York's wholesale electricity market, bundled into monthly zips from 2001: day-ahead and real-time locational based marginal prices (LBMP) by load zone and for every generator, integrated and instantaneous actual load, ISO load forecasts, scheduled outages, real-time generation by fuel, interface limits and flows with neighbouring regions, and weather forecasts. One record is one node-interval price or one zone-interval load. The most complete open ISO price history in the US.",
+  "data_types": [
+    "power prices",
+    "load",
+    "generation",
+    "time series"
+  ],
+  "formats": [
+    "csv",
+    "zip"
+  ],
+  "identifiers": [
+    "PTID (NYISO point ID)",
+    "zone name",
+    "generator name",
+    "interface name"
+  ],
+  "update_frequency": "daily (5-minute real-time, hourly day-ahead)",
+  "coverage": {
+    "start": "2001-01",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "None documented; fetcher throttles to 5 requests/s",
+    "endpoints": [
+      "http://mis.nyiso.com/public/csv/{report}/{YYYYMM}01{report}[_zone|_gen]_csv.zip (monthly bundles)",
+      "http://mis.nyiso.com/public/csv/{report}/{YYYYMMDD}{report}[_zone].csv (daily files)",
+      "http://mis.nyiso.com/public/ (report index)"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Static monthly zips with a regular name pattern, no key. Rated 2 for volume: about 3,300 zips (11 reports x up to 311 months), 19 GB of CSV."
+  },
+  "license": {
+    "name": "NYISO website terms of use (public data; no explicit open licence)",
+    "url": "https://www.nyiso.com/legal-notice",
+    "redistribution": "unknown",
+    "notes": "Market data are published openly on the MIS public site; the NYISO legal notice governs reuse and was not found to grant an explicit open licence. Review before redistribution."
+  },
+  "size": {
+    "records_estimate": 260000000,
+    "bytes_estimate": 19000000000,
+    "tokens_estimate": 8000000000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "Measured zip directory sizes of one June month every two years 2001-2025 for each of 11 reports (e.g. damlbmp_gen 16.5 MB CSV/month in 2001 rising to 31.4 MB, rtlbmp_gen 16.4 to 33.5 MB, ExternalLimitsFlows 8.6, pal 4.8-5.6, rtfuelmix 2.6 from 2017, rest under 1 MB); about 61 MB/month averaged over 311 months = 19 GB (2.4 GB zipped). Divided by 2.38 bytes/token measured with tokens.estimate_text on a real-time gen month = 8.0B tokens. Row count about 19 GB / 73 bytes.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "gridstatus",
+      "url": "https://github.com/gridstatus/gridstatus",
+      "license": "BSD-3-Clause",
+      "used": "yes",
+      "notes": "Open-source library of US ISO data clients; its NYISO module uses the same mis.nyiso.com/public/csv/{dataset}/{date}{dataset}.csv pattern. URL patterns and the monthly zip option adapted; code written fresh (stdlib only)."
+    },
+    {
+      "name": "NYISO MIS public reports index",
+      "url": "http://mis.nyiso.com/public/",
+      "license": "NYISO terms",
+      "used": "consulted",
+      "notes": "Report names and folders confirmed from the frame index."
+    },
+    {
+      "name": "pyiso",
+      "url": "https://github.com/WattTime/pyiso",
+      "license": "Apache-2.0",
+      "used": "consulted",
+      "notes": "Older multi-ISO client; confirmed NYISO folders."
+    }
+  ],
+  "prior_art_searched": "GitHub (gridstatus, pyiso, nyiso scrapers), PyPI, NYISO MIS pages.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "limit=N means the N newest monthly zips for each of 11 reports (6 MB at N=1). Full run: 11 reports x months since 2001-01 (about 3,300 zips, 2.4 GB zipped, 19 GB CSV), resumable; reports that began later (rtfuelmix 2017, lfweather 2009, outSched 2005) return 404 for earlier months and are skipped. Each zip holds one CSV per day. A report stops after 48 consecutive missing months once it has found data (later fix: the old counter was shared across reports and could cut later reports short)."
+  },
+  "edges": [
+    {
+      "to": "eia-open-data",
+      "type": "complements",
+      "via": "balancing authority NYIS",
+      "note": "EIA-930 hourly demand and generation for the NYISO balancing authority."
+    },
+    {
+      "to": "ferc-eqr-transactions",
+      "type": "complements",
+      "via": "point of delivery / balancing authority",
+      "note": "Bilateral transactions with NYISO delivery points versus ISO LBMP."
+    },
+    {
+      "to": "miso-market-reports",
+      "type": "complements",
+      "note": "Another US ISO's prices and reports."
+    },
+    {
+      "to": "elexon-bmrs",
+      "type": "complements",
+      "note": "GB power market."
+    },
+    {
+      "to": "fred",
+      "type": "complements",
+      "note": "Natural gas price and macro series that drive NYISO prices."
+    },
+    {
+      "to": "noaa-storm-events",
+      "type": "complements",
+      "note": "Weather events behind price spikes."
+    },
+    {
+      "to": "caiso-oasis",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Another US ISO nodal market."
+    },
+    {
+      "to": "ercot-public-reports",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Another US ISO market."
+    },
+    {
+      "to": "pjm-data-miner",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Neighbouring PJM market."
+    },
+    {
+      "to": "ieso-ontario-market-reports",
+      "type": "complements",
+      "via": "LMP",
+      "note": "Neighbouring Ontario market across the interconnection."
+    }
+  ],
+  "leads": [
+    {
+      "name": "PJM Data Miner 2",
+      "url": "https://dataminer2.pjm.com/",
+      "why": "Largest US ISO: LMPs, load, outages; free account for API key, public CSV exports exist."
+    },
+    {
+      "name": "ERCOT public reports (MIS) and Data Products",
+      "url": "https://www.ercot.com/mp/data-products",
+      "why": "Texas settlement point prices, load, wind/solar; public report archive zips (keyless) and API (free registration)."
+    },
+    {
+      "name": "CAISO OASIS",
+      "url": "http://oasis.caiso.com/",
+      "why": "California LMPs and ancillary service prices via keyless SingleZip API, rate-limited and parameter-sensitive."
+    },
+    {
+      "name": "ISO New England ISO Express / web services",
+      "url": "https://www.iso-ne.com/isoexpress/",
+      "why": "New England day-ahead and real-time hourly LMPs, load; public reports and web services (free registration for the API)."
+    },
+    {
+      "name": "SPP Portal file browser (da-lmp-by-location, rtbm-lmp-by-location)",
+      "url": "https://portal.spp.org/",
+      "why": "Southwest Power Pool prices and operational data; keyless file browser API."
+    },
+    {
+      "name": "IESO (Ontario) Public Reports",
+      "url": "https://reports-public.ieso.ca/public/",
+      "why": "Ontario HOEP, demand and generator output as keyless XML/CSV."
+    },
+    {
+      "name": "AESO (Alberta) Market and System Reporting",
+      "url": "http://ets.aeso.ca/",
+      "why": "Alberta pool price and load history."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "ftc-hsr-early-termination",
+  "name": "FTC HSR early termination notices (merger and acquisition filings cleared early)",
+  "vertical": "private-markets",
+  "publisher": "US Federal Trade Commission",
+  "jurisdiction": "US",
+  "homepage": "https://www.ftc.gov/developer/api/v0/endpoints/hsr-early-termination-notices-api",
+  "description": "Every Hart-Scott-Rodino merger filing that the FTC granted early termination of the waiting period, as a JSON:API feed: transaction number, title, acquiring party, acquired party, acquired entities and grant date. About 28,300 notices from the 1990s onward. HSR filings are the earliest public signal of large private-equity buyouts and strategic acquisitions of private and public companies in the US, before closing.",
+  "data_types": [
+    "structured",
+    "transactions",
+    "regulatory notices"
+  ],
+  "formats": [
+    "json"
+  ],
+  "identifiers": [
+    "HSR transaction number",
+    "acquiring/acquired party names",
+    "acquired entities"
+  ],
+  "update_frequency": "daily when early terminations are granted (suspended February 2021, resumed 2025 per the FTC)",
+  "coverage": {
+    "start": "1990s (per FTC; not verified, the DEMO_KEY limit blocked a check of the oldest record)",
+    "end": "2026-12"
+  },
+  "access": {
+    "method": "api",
+    "auth": "api_key",
+    "rate_limit": "DEMO_KEY: 10 requests/hour per IP (measured via X-RateLimit-Limit header); a free api.data.gov key allows far more",
+    "endpoints": [
+      "https://api.ftc.gov/v0/hsr-early-termination-notices?api_key=<key>&page[limit]=50&page[offset]=0",
+      "https://www.ftc.gov/developer/api/v0/endpoints/hsr-early-termination-notices-api"
+    ]
+  },
+  "difficulty": {
+    "level": 2,
+    "notes": "Simple offset paging, but about 570 requests of 50 records need a personal free api.data.gov key because DEMO_KEY is limited to 10 requests/hour. The sample works with DEMO_KEY."
+  },
+  "license": {
+    "name": "US Government work (public domain)",
+    "url": "https://www.ftc.gov/developer",
+    "redistribution": "yes",
+    "notes": "FTC data published through api.data.gov; API terms of service apply to the key."
+  },
+  "size": {
+    "records_estimate": 28312,
+    "bytes_estimate": 34500000,
+    "tokens_estimate": 1200000,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1.0,
+    "overlaps_with": [],
+    "method": "MEASURED record count: meta.count = 28,312. A 60-record sample was 75.8 KB (1,220 bytes per record, 2.74 bytes/token) but most bytes are JSON:API link boilerplate; usable fields (title, parties, entities, date) are about 40 tokens per record, so 28,312 x 40 = about 1.1M, rounded to 1.2M. Raw JSON would be about 12.6M tokens of mostly URLs, not counted.",
+    "confidence": "medium"
+  },
+  "manual_setup": {
+    "required": true,
+    "steps": [
+      "Open https://api.data.gov/signup/ and register for a free API key (name and an email address of your choice; no payment).",
+      "Copy the key from the confirmation page or e-mail.",
+      "Add the line FTC_API_KEY=<your key> to the .env file in the repo root (create it if missing; it is git-ignored).",
+      "Run ./ofd test ftc-hsr-early-termination to confirm; the full fetch (about 570 requests) then runs without the DEMO_KEY limit."
+    ],
+    "env": [
+      "FTC_API_KEY"
+    ]
+  },
+  "prior_art": [
+    {
+      "name": "FederalTradeCommission/ftc-api-docs",
+      "url": "https://github.com/FederalTradeCommission/ftc-api-docs",
+      "license": "public domain (CC0 / US gov work)",
+      "used": "yes",
+      "notes": "Endpoint, filters and field names from the official docs repo."
+    },
+    {
+      "name": "pipeworx-io/mcp-hsr-notices",
+      "url": "https://github.com/pipeworx-io/mcp-hsr-notices",
+      "license": "MIT",
+      "used": "consulted",
+      "notes": "Community MCP wrapper for the same endpoint."
+    }
+  ],
+  "prior_art_searched": "Web search and GitHub for HSR early termination scrapers; found the official docs repo and a few third-party wrappers (Apify actors, MCP server).",
+  "fetch": {
+    "sample_limit": 60,
+    "full_fetch_notes": "About 570 requests at page[limit]=50, resumable (page files pages/offsetNNNNNN.json are skipped when complete). The API ignored sort parameters in a later check (sort=created / -created returned the same newest-first order), so offsets shift as new notices are granted: a rerun after new grants should delete pages/ first. A partial last page is always refetched. Full run raises NeedsSetup until FTC_API_KEY is set. Notices were suspended Feb 2021 to 2025, so there is a gap.",
+    "sample_limit_meaning": "N = notices fetched (50 per request); 60 uses 2 requests with DEMO_KEY."
+  },
+  "edges": [
+    {
+      "to": "sec-8k-current-reports",
+      "type": "complements",
+      "via": "party names, deal announcement date",
+      "note": "Deals notified under HSR are announced in 8-Ks (merger agreements, Item 1.01)."
+    },
+    {
+      "to": "sec-13d-13g",
+      "type": "complements",
+      "via": "party name",
+      "note": "Acquisition stakes and HSR-cleared purchases."
+    },
+    {
+      "to": "sec-proxy-statements",
+      "type": "complements",
+      "via": "party name",
+      "note": "Merger proxies describe the HSR clearance."
+    },
+    {
+      "to": "uk-cma-cases",
+      "type": "complements",
+      "via": "deal parties",
+      "note": "UK merger review of the same cross-border deals."
+    },
+    {
+      "to": "sec-form-adv",
+      "type": "complements",
+      "via": "acquirer name (PE sponsors)",
+      "note": "Private equity acquirers file ADV; HSR acquiring parties name their funds."
+    },
+    {
+      "to": "gleif-lei",
+      "type": "joins_on",
+      "via": "entity name (to LEI)",
+      "note": "Match acquiring and acquired entities to LEI records."
+    },
+    {
+      "to": "federal-register",
+      "type": "complements",
+      "note": "FTC premerger rules (HSR form changes) are published there."
+    },
+    {
+      "to": "doj-press-releases",
+      "type": "complements",
+      "note": "DOJ Antitrust Division merger actions on the same deals."
+    },
+    {
+      "to": "doj-antitrust-merger-filings",
+      "type": "complements",
+      "via": "deal parties, HSR transaction number",
+      "note": "The DOJ Antitrust Division is the other HSR agency; its case files cover deals it reviewed."
+    },
+    {
+      "to": "maud-merger-agreements",
+      "type": "complements",
+      "via": "target and acquirer names",
+      "note": "Merger agreements of the public-target deals that appear in HSR notices."
+    },
+    {
+      "to": "sec-tender-offers-and-merger-filings",
+      "type": "complements",
+      "via": "party names",
+      "note": "SC TO / merger filings for HSR-cleared public deals."
+    }
+  ],
+  "leads": [
+    {
+      "name": "FTC HSR annual reports to Congress",
+      "url": "https://www.ftc.gov/policy/reports/policy-reports/annual-competition-reports",
+      "why": "Annual number of HSR filings, second requests and transaction size bands."
+    },
+    {
+      "name": "FTC merger enforcement actions and consent decrees",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings",
+      "why": "Case documents for challenged deals; text corpus."
+    },
+    {
+      "name": "DOJ Antitrust Division merger filings and early termination",
+      "url": "https://www.justice.gov/atr/merger-enforcement",
+      "why": "The other HSR agency; press releases and complaints."
+    },
+    {
+      "name": "EU Commission merger cases",
+      "url": "https://competition-cases.ec.europa.eu/",
+      "why": "EU merger notifications and decisions, including PE deals."
+    }
+  ]
+}
