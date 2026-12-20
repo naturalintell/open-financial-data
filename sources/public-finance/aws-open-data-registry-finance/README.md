@@ -14,11 +14,11 @@ One record per Registry of Open Data on AWS entry (about 1,500 YAML files in aws
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
 | Licence | Registry content is under the repository licence (Apache-2.0); each dataset has its own licence in the YAML (redistribution: conditional) |
-| Size (est.) | 16.3 MB; 154.8K tokens counted (172.0K raw; the rest overlaps another source); text, medium confidence |
+| Size (est.) | 16.3 MB; 172.0K tokens; text, medium confidence |
 | Coverage | 2018 to present |
 | Updated | weekly |
 | Formats | yaml, json |
-| Quality | B 83 of 100 (held back by: redistribution conditional) |
+| Quality | B 85 of 100 (held back by: redistribution conditional) |
 
 ## Get the data
 
@@ -54,9 +54,6 @@ Rate limit: One 2.5 MB tarball download from codeload.github.com; no GitHub API 
 
 ## Related sources
 
-- reports on [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) — S3 ARN
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — S3 ARN
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — S3 ARN
 - reports on [FERC Electric Quarterly Report (EQR): wholesale power transactions and contracts](../../derivatives-commodities/ferc-eqr-transactions/) — S3 ARN (pudl.catalyst.coop)
 - complements [Data.gov catalogue: finance, budget, tax and banking datasets (US federal, state, city)](../../public-finance/datagov-catalog-finance/) — dataset metadata
 - reports on [IRS Form 990 series e-file XML (TEOS bulk)](../../public-finance/irs-form-990/) — S3 ARN (irs-form-990)

@@ -50,7 +50,6 @@ Rate limit: Not documented
 - complements [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](../../crypto/esma-mica-register/) — EU counterpart: MiCA CASP register.
 - complements [OFAC SDN and Consolidated Sanctions Lists (Sanctions List Service)](../../enforcement-legal/ofac-sdn/) — Registered MSBs must screen against SDN lists.
 - complements [EDGAR full filing archive (indexes and daily feed)](../../company-filings/sec-edgar-filings/) — Public crypto companies disclose MSB registrations and state licences in 10-K filings.
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — Registered virtual-currency exchangers transact on this chain.
 - complements [DOJ press releases (Main Justice and US Attorneys, incl. FCPA and fraud actions)](../../enforcement-legal/doj-press-releases/) — Prosecutions for operating unregistered MSBs.
 - complements [UK FCA Financial Services Register (REST API)](../../private-markets/fca-financial-services-register/) — UK registration of cryptoasset businesses.
 - complements [OpenSanctions (sanctions, PEPs, crime and debarment entities)](../../enforcement-legal/opensanctions/) — OpenSanctions republishes the FinCEN MSB list as entities (dataset us\_fincen\_msb, CC BY-NC).

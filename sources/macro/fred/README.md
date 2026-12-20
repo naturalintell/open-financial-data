@@ -108,7 +108,6 @@ Rate limit: 120 requests/minute per key
 - [Federal Reserve E.2 Survey of Terms of Business Lending](../../credit/fed-e2-terms-of-business-lending/) complements this source — SERIES\_NAME
 - [Federal Reserve G.19 Consumer Credit](../../credit/fed-g19-consumer-credit/) complements this source — SERIES\_NAME
 - [NY Fed Quarterly Report on Household Debt and Credit](../../credit/nyfed-household-debt-credit/) complements this source — series
-- [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) complements this source — Macro series that BTC price reacts to.
 - [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) complements this source — Macro series for event studies on crypto price and flows.
 - [CFTC Commitments of Traders (COT) reports](../../derivatives-commodities/cftc-commitments-of-traders/) complements this source — Macro and price series commonly joined with positioning.
 - [CME Group public FTP data (swap data repository public price dissemination, volume reports, Treasury conversion factors)](../../derivatives-commodities/cme-group-market-data/) complements this source — Rates and FX series for reading the swap prices.

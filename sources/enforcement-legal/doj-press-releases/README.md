@@ -61,7 +61,6 @@ Rate limit: None documented; 50 results per page max. Fetcher paces at the share
 - reports on [FINRA BrokerCheck (registered brokers, advisers and firms with disclosures)](../../enforcement-legal/finra-brokercheck/) — individual name
 - reports on [EDGAR full filing archive (indexes and daily feed)](../../company-filings/sec-edgar-filings/) — issuer name / CIK
 - reports on [Federal Judicial Center Integrated Database (civil, criminal, appeals, bankruptcy)](../../enforcement-legal/fjc-integrated-database/) — court / docket number
-- [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) complements this source — 2023 DOJ/CFTC/SEC actions against Binance.
 - [FinCEN Money Services Business (MSB) Registrant Search](../../crypto/fincen-msb-registrants/) complements this source — Prosecutions for operating unregistered MSBs.
 - [BIS export-enforcement orders (settlements, denial orders, temporary denial orders, charging letters)](../../enforcement-legal/bis-export-enforcement-orders/) reports on this source — respondent name
 - [Canadian Anti-Fraud Centre Fraud Reporting System dataset (victim and loss reports, 2021 to date)](../../enforcement-legal/ca-cafc-fraud-reporting/) complements this source — fraud type

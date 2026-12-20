@@ -60,7 +60,6 @@ Rate limit: none stated
 - complements [EDGAR full-text search (2001-present)](../../company-filings/sec-edgar-full-text-search/) — issuer
 - joins on [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — token
 - complements [Federal Reserve Financial Stability Report and Supervision and Regulation Report (2018-present)](../../banking/fed-financial-stability-and-supervision-reports/) — Regulators discuss stablecoin reserve risk.
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — contract address
 - complements [FSB publications on crypto-assets and global stablecoins (2018 to present)](../../crypto/fsb-crypto-and-stablecoin-publications/) — stablecoin reserves
 - [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) reports on this source — stablecoin
 - [FSB publications on crypto-assets and global stablecoins (2018 to present)](../../crypto/fsb-crypto-and-stablecoin-publications/) influences this source — token

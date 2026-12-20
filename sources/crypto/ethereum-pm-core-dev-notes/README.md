@@ -54,11 +54,9 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 ## Related sources
 
 - influences [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) — EIP number
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — EIP number, fork block
 - complements [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — EIP number
 - complements [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) — Execution and consensus specifications the calls decide on.
 - complements [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) — Bitcoin's equivalent development digest.
-- reports on [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) — Proposer-builder separation and MEV policy debates concern the data in the mempool archive.
 - [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) complements this source — Ethereum's equivalent governance record.
 - [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) complements this source — Ethereum's equivalent running development record.
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) complements this source — Decision record behind the specifications.

@@ -55,8 +55,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - complements [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) — proposal number
 - complements [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — Bitcoin's equivalent proposal process.
-- governs [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) — chain
-- governs [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) — chain
 - influences [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — token
 - influences [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — chain
 - [Cosmos SDK chain on-chain governance proposals (title, summary, metadata, tally) across \~130 chains](../../crypto/cosmos-chain-governance-proposals/) complements this source — chain

@@ -56,7 +56,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 ## Related sources
 
 - complements [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) — EIP number
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — JSON-RPC field names
 - complements [Ethereum All Core Devs call notes, agendas and network-upgrade plans (ethereum/pm)](../../crypto/ethereum-pm-core-dev-notes/) — Decision record behind the specifications.
 - reports on [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — ethereum.org DeFi, stablecoin and staking explainers describe the protocols DefiLlama tracks.
 - reports on [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) — Layer-2 explainer pages describe the rollups ETHBEAT analyses.

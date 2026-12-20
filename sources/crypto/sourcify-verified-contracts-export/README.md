@@ -18,7 +18,7 @@ Sourcify's public bucket export of its whole verification database in Parquet: t
 | Coverage | 2020 to present |
 | Updated | daily |
 | Formats | parquet |
-| Quality | C 62 of 100 (held back by: marginal content; mostly duplicates another source; size is a rough estimate; redistribution conditional) |
+| Quality | C 69 of 100 (held back by: marginal content; size is a rough estimate; redistribution conditional) |
 
 ## Get the data
 
@@ -55,16 +55,12 @@ Rate limit: public GCS-style bucket, no stated limit
 
 ## Related sources
 
-- joins on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — chainId, contract address
 - joins on [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) — chainId
 - complements [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) — contract address
 - complements [Smart-contract exploit archive: DeFiHackLabs incident PoCs and vulnerability catalogues](../../crypto/defi-hack-incident-archives/) — contract address
-- complements [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) — contract address
-- complements [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) — function selector
 - [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) reports on this source — contract address
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — chainId
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) complements this source — ABI and JSON-RPC documentation for reading verified contract sources.
-- [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) joins on this source — contract address
 - [Smart-contract audit report archive (Hugging Face mirror of 35 firms, excluding Code4rena, Sherlock, Pashov and Trail of Bits)](../../crypto/hf-audit-report-archive/) reports on this source — contract address in scope tables
 - [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) reports on this source — commit hash, contract address
 

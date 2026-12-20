@@ -79,4 +79,4 @@ Rate limit: No key; Polymarket applies per-IP limits (retry on 429). One price r
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 
 - [Polymarket order-book and trade history (data-api /trades)](https://docs.polymarket.com/market-data): Trade-level history for the same markets; check the v2 route and limits.
-- [Polymarket on-chain CTF exchange events (Polygon)](https://polygonscan.com/): Full on-chain fill history, available via the aws-public-blockchain-multichain dataset.
+- [Polymarket on-chain CTF exchange events (Polygon)](https://polygonscan.com/): Full on-chain fill history on Polygon.

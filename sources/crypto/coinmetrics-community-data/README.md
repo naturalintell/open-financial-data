@@ -55,22 +55,13 @@ Rate limit: GitHub raw file limits only; the whole repository is also one zip (m
 
 ## Related sources
 
-- derived from [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — BTC network metrics are computed from the chain.
-- derived from [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — ETH and ERC-20 metrics are computed from the chain.
 - complements [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — Market prices and caps for the same assets.
-- complements [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) — Exchange trade data underlying reference rates.
 - complements [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — DeFi TVL vs network usage.
 - complements [FRED: Federal Reserve Economic Data (series metadata and observations)](../../macro/fred/) — Macro series for event studies on crypto price and flows.
-- complements [OKX historical market data (tick-by-tick trades, 1-minute candles, funding rates, order books)](../../crypto/okx-public-historical-data/) — asset, date
-- [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) complements this source — asset, date
 - [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) complements this source — Network metrics that reflect protocol upgrades (e.g. SegWit adoption).
-- [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) derived from this source — Network metrics (active addresses, flows) are computed from the chain.
 - [Bitcoin Core release notes, design documents and bitcoincore.org site content](../../crypto/bitcoin-core-docs-release-notes/) influences this source — release date, block height
 - [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) influences this source — Protocol changes (fee policy, script types) show up in network metrics.
 - [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) complements this source — Asset-level network metrics keyed by asset ticker.
-- [Gate.io public historical data (spot deals, perpetual trades, candles, mark prices, funding, order books)](../../crypto/gate-public-historical-data/) complements this source — asset ticker, date
-- [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) complements this source — asset, date
-- [OKX historical market data (tick-by-tick trades, 1-minute candles, funding rates, order books)](../../crypto/okx-public-historical-data/) complements this source — asset ticker, date
 
 **Join keys:** Coin Metrics asset id (ticker)
 

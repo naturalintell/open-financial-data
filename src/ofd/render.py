@@ -22,7 +22,7 @@ import io
 import json
 import re
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import catalog, config, quality
 from .tokens import human, human_bytes
@@ -686,9 +686,6 @@ def credits_page(real: List[Dict[str, Any]]) -> str:
 def stats_block(g: Dict[str, Any]) -> str:
     """The figures in the README, between the stats markers."""
     h = headline(g["stats"])
-    labels = {v["id"]: v["label"] for v in g["taxonomy"]["verticals"]}
-    pct: Callable[[float, float], str] = lambda a, b: "%d%%" % round(100 * a / b) if b else "0%"
-    top_label = labels.get(h["top_vertical"], h["top_vertical"] or "")
     lines = [
         STATS_START,
         "| | |",
@@ -698,8 +695,8 @@ def stats_block(g: Dict[str, Any]) -> str:
         % ("{:,}".format(h["fetchers"]), "{:,}".format(h["tested"]), h["needs_setup"], h["failed"]),
         "| **Blocked** | %d (paywalled, or forbidden by the publisher's terms); no fetcher |" % h["blocked"],
         "| **Raw data** | about **%s** |" % human_bytes(h["bytes"]).replace(".0 ", " "),
-        "| **Tokens** | about **%s**; %s is %s |" % (human(h["tokens"]), pct(h["top_vertical_tokens"], h["tokens"]), md(top_label.lower())),
-        "| **Prose** | about **%s** tokens (filings, rules, speeches, research, news) |" % human(h["text_tokens"]),
+        "| **Tokens** | about **%s**, of which **%s** is prose (filings, rules, speeches, research, news) |"
+        % (human(h["tokens"]), human(h["text_tokens"])),
         "| **Relationships** | %s typed links between sources |" % "{:,}".format(h["edges"]),
         STATS_END,
     ]

@@ -63,18 +63,13 @@ Rate limit: Free API, no key; DefiLlama documents a fair-use limit and returns 4
 
 ## Related sources
 
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — contract address
 - joins on [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — CoinGecko coin id (gecko\_id)
-- complements [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) — CEX volume vs DEX volume for the same assets.
 - complements [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) — Rollup total value secured and risk reviews from another aggregator.
 - complements [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) — Protocol DAOs govern the protocols tracked here.
 - complements [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Governance discussion for the same protocols.
 - complements [Federal Reserve G.19 Consumer Credit](../../credit/fed-g19-consumer-credit/) — Stablecoin yields and DeFi lending rates vs traditional consumer credit conditions.
 - complements [OpenSanctions (sanctions, PEPs, crime and debarment entities)](../../enforcement-legal/opensanctions/) — Hack and exploit incidents overlap with sanctioned actors and addresses.
 - reports on [Circle USDC and EURC monthly reserve examination reports (independent accountant attestations)](../../crypto/circle-usdc-eurc-reserve-attestations/) — stablecoin
-- complements [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) — chain
-- [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) complements this source — TVL and stablecoin supply per chain for these chains.
-- [Bybit public historical data (trades, spot, index and premium klines)](../../crypto/bybit-public-data/) complements this source — CEX reserve and hack data for Bybit.
 - [Non-EVM chain improvement proposals: Solana SIMDs, Cardano CIPs, Polkadot RFCs, Stellar CAPs/SEPs, XRPL XLS and Cosmos ICS/ADRs](../../crypto/chain-improvement-proposals-non-evm/) influences this source — chain
 - [Circle USDC and EURC monthly reserve examination reports (independent accountant attestations)](../../crypto/circle-usdc-eurc-reserve-attestations/) joins on this source — token
 - [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) reports on this source — protocol
@@ -88,18 +83,13 @@ Rate limit: Free API, no key; DefiLlama documents a fair-use limit and returns 4
 - [DeFi and L2 protocol documentation: Uniswap, Lido, ENS, Balancer, Arbitrum, Optimism and Chainlink](../../crypto/defi-protocol-documentation/) reports on this source — protocol
 - [Discourse forums of 130 further crypto protocols and DAOs (host list built from Snapshot proposal links)](../../crypto/discourse-dao-forums-longtail/) joins on this source — protocol name
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — Competing TVL aggregator; DefiLlama chain TVL vs ETHBEAT TVS.
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) reports on this source — contract address
 - [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) governs this source — ERC-20/4626/721 standards define the contracts DefiLlama indexes.
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — chainId, token address
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) reports on this source — ethereum.org DeFi, stablecoin and staking explainers describe the protocols DefiLlama tracks.
 - [Vitalik Buterin's blog (vitalik.eth.limo) post source](../../crypto/ethereum-vitalik-blog/) reports on this source — Essays on stablecoins, DeFi risk and MEV concern the protocols tracked there.
-- [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) complements this source — contract address (to)
 - [FSB publications on crypto-assets and global stablecoins (2018 to present)](../../crypto/fsb-crypto-and-stablecoin-publications/) reports on this source — stablecoin
-- [Gate.io public historical data (spot deals, perpetual trades, candles, mark prices, funding, order books)](../../crypto/gate-public-historical-data/) complements this source — token symbol, date
 - [GH Archive: issue, pull-request and review discussion of crypto protocol repositories](../../crypto/gharchive-crypto-repo-discussions/) derived from this source — protocol github owner
-- [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) complements this source — contract address, chain
 - [Smart-contract audit report archive (Hugging Face mirror of 35 firms, excluding Code4rena, Sherlock, Pashov and Trail of Bits)](../../crypto/hf-audit-report-archive/) joins on this source — protocol name
-- [OKX historical market data (tick-by-tick trades, 1-minute candles, funding rates, order books)](../../crypto/okx-public-historical-data/) complements this source — asset, date
 - [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) reports on this source — protocol
 - [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) complements this source — Protocol treasuries and TVL for the DAOs voting here.
 

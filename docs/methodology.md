@@ -32,7 +32,7 @@ So the token total is de-duplicated and the byte total is not. `./ofd stats` sho
 
 Most of the token total comes from low-confidence estimates, because the largest sources are the hardest to sample. `./ofd stats` prints the split. Treat the total as an order of magnitude.
 
-**2. Crypto dominates the tokens.** Public blockchains are tables with billions of rows, and a row of hashes and integers tokenises badly: many tokens, little meaning. One source, the multi-chain blockchain archive, is a large share of the entire total on its own. If what you want is language, look at the `text` figure; if you want market data, look at bytes.
+**2. Raw ledgers and tick dumps are left out.** Full copies of public blockchains and exchange tick archives are not catalogued. A row of hashes and integers is many tokens and little meaning, and a handful of such sources would be most of every total.
 
 **3. Tokens of tables are not tokens of prose.** `size.kind` says what the content mostly is:
 
@@ -40,7 +40,7 @@ Most of the token total comes from low-confidence estimates, because the largest
 |---|---|
 | `text` | Prose: filings, rules, opinions, speeches, papers, news. |
 | `mixed` | Prose and tables together. |
-| `tabular` | Rows: prices, ticks, loan records, on-chain data, statistics. |
+| `tabular` | Rows: prices, ticks, loan records, statistics. |
 
 Templated sentences generated from rows stay `tabular`. Only what a person wrote or said counts as text.
 

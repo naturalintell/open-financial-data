@@ -55,7 +55,6 @@ Rate limit: GitHub unauthenticated API: 60 requests/hour for the tree calls (4 n
 
 ## Related sources
 
-- governs [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — EIPs define the transaction types, fee market (EIP-1559), token standards and event formats recorded on-chain.
 - influences [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Ethresear.ch and Ethereum Magicians discussions precede and shape EIPs.
 - complements [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — Bitcoin's equivalent improvement-proposal process.
 - governs [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — ERC-20/4626/721 standards define the contracts DefiLlama indexes.
@@ -68,11 +67,9 @@ Rate limit: GitHub unauthenticated API: 60 requests/hour for the tree calls (4 n
 - [DAO governance repositories on GitHub: Sky/Maker, Optimism, Yearn, Uniswap, Arbitrum, Lido and Aave](../../crypto/dao-governance-github-repos/) complements this source — Application-layer proposal standard alongside protocol EIPs.
 - [Discourse forums of 130 further crypto protocols and DAOs (host list built from Snapshot proposal links)](../../crypto/discourse-dao-forums-longtail/) complements this source — topic text
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — Blob and data availability EIPs (4844) shape rollup costs shown here.
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) governs this source — EIPs/ERCs define the transaction types, token standards and events in this data.
 - [Ethereum All Core Devs call notes, agendas and network-upgrade plans (ethereum/pm)](../../crypto/ethereum-pm-core-dev-notes/) influences this source — EIP number
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) complements this source — EIP number
 - [Vitalik Buterin's blog (vitalik.eth.limo) post source](../../crypto/ethereum-vitalik-blog/) complements this source — EIP number
-- [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) complements this source — fee fields (EIP-1559, EIP-4844)
 - [GH Archive: issue, pull-request and review discussion of crypto protocol repositories](../../crypto/gharchive-crypto-repo-discussions/) complements this source — ethereum/EIPs and ethereum/consensus-specs PR numbers
 - [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) complements this source — ERC number
 

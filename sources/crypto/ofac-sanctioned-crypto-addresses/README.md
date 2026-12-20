@@ -56,18 +56,11 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - derived from [OFAC SDN and Consolidated Sanctions Lists (Sanctions List Service)](../../enforcement-legal/ofac-sdn/) — SDN uid
 - reports on [OFAC Recent Actions: dated sanctions designations, delistings, general licenses and advisories (about 2002-present)](../../enforcement-legal/ofac-recent-actions/) — designation date
-- joins on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — blockchain address
-- joins on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — blockchain address
-- joins on [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) — blockchain address
 - complements [FinCEN Money Services Business (MSB) Registrant Search](../../crypto/fincen-msb-registrants/) — Compliance side: registered MSBs must screen against this list.
 - complements [Smart-contract exploit archive: DeFiHackLabs incident PoCs and vulnerability catalogues](../../crypto/defi-hack-incident-archives/) — blockchain address
 - complements [OFAC civil penalties and enforcement information (settlements, penalties, findings of violation)](../../enforcement-legal/ofac-civil-penalties-enforcement/) — blockchain address, SDN entity
 - complements [FinCEN alerts, advisories, notices, bulletins and fact sheets](../../regulation/fincen-advisories-guidance/) — FinCEN guidance on convertible virtual currency and sanctions evasion
-- joins on [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) — address
-- joins on [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) — address
 - [Smart-contract exploit archive: DeFiHackLabs incident PoCs and vulnerability catalogues](../../crypto/defi-hack-incident-archives/) complements this source — address
-- [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) joins on this source — from / to address
-- [Google BigQuery public blockchain datasets (Bitcoin, Ethereum, Solana, Polygon, Optimism, Avalanche, Tron, Aptos and more)](../../crypto/google-bigquery-public-blockchain-datasets/) joins on this source — address
 - [OFAC Recent Actions: dated sanctions designations, delistings, general licenses and advisories (about 2002-present)](../../enforcement-legal/ofac-recent-actions/) reports on this source — digital currency address and action date
 
 **Join keys:** blockchain address, currency code

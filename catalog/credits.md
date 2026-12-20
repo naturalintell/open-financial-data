@@ -79,7 +79,6 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [bettergovph/house-budget-hearings-2027 on Hugging Face](https://huggingface.co/datasets/bettergovph/house-budget-hearings-2027) | CC0 1.0 | [`ph-house-appropriations-budget-hearings-transcripts`](../sources/public-finance/ph-house-appropriations-budget-hearings-transcripts/) |
 | [bgd-labs/aave-governance-v3 repository](https://github.com/bgd-labs/aave-governance-v3) | BUSL-1.1 | [`dao-governance-github-repos`](../sources/crypto/dao-governance-github-repos/) |
 | [BigQuery REST jobs.query](https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) | n/a | [`google-patents-public-data`](../sources/venture-innovation/google-patents-public-data/) |
-| [BigQuery REST tabledata.list](https://cloud.google.com/bigquery/docs/reference/rest/v2/tabledata/list) | n/a (official documentation) | [`google-bigquery-public-blockchain-datasets`](../sources/crypto/google-bigquery-public-blockchain-datasets/) |
 | [BIS Basel Framework site (official)](https://www.bis.org/basel_framework/) | BIS terms | [`bcbs-basel-framework`](../sources/regulation/bcbs-basel-framework/) |
 | [BIS bulk download page](https://data.bis.org/bulkdownload) | BIS terms | [`bis-debt-securities-statistics`](../sources/fixed-income/bis-debt-securities-statistics/) |
 | [BIS bulk downloads and Data Portal API (official)](https://data.bis.org/bulkdownload) | BIS terms | [`bis-statistics`](../sources/macro/bis-statistics/) |
@@ -181,7 +180,6 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [CMS MLR data dictionary and PUF page (official)](https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources) | US Gov | [`cms-medical-loss-ratio`](../sources/insurance/cms-medical-loss-ratio/) |
 | [CMSgov/price-transparency-guide](https://github.com/CMSgov/price-transparency-guide) | no licence stated (US Gov repo) | [`uhc-transparency-in-coverage`](../sources/insurance/uhc-transparency-in-coverage/) |
 | [CNB API swagger documentation](https://api.cnb.cz/cnbapi/swagger-ui.html) | CNB | [`cnb-czech-exchange-rates-api`](../sources/central-banks/cnb-czech-exchange-rates-api/) |
-| [Coinbase Exchange REST API docs](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproducttrades) | n/a (official documentation) | [`coinbase-exchange-public-trades-api`](../sources/crypto/coinbase-exchange-public-trades-api/) |
 | [College Scorecard data page and documentation](https://collegescorecard.ed.gov/data/data-documentation/) | US Government work | [`college-scorecard`](../sources/credit/college-scorecard/) |
 | [Comex Stat open data page (official)](https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta) | open data | [`brazil-comexstat`](../sources/trade-supply-chain/brazil-comexstat/) |
 | [Committees API (official)](https://committees-api.parliament.uk/index.html) | OGL v3 | [`uk-parliament-committee-evidence`](../sources/politics-influence/uk-parliament-committee-evidence/) |
@@ -607,7 +605,6 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [Keremozdemirra/eu-ets-mcp](https://github.com/Keremozdemirra/eu-ets-mcp) | see repository | [`eu-ets-eutl`](../sources/esg-climate/eu-ets-eutl/) |
 | [King County Assessor data download page](https://info.kingcounty.gov/assessor/DataDownload/default.aspx) | county terms | [`king-county-assessor-data`](../sources/real-estate/king-county-assessor-data/) |
 | [KPSS2017 Extended Data repository](https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data) | none stated | [`kpss-patent-values`](../sources/venture-innovation/kpss-patent-values/) |
-| [Kraken REST API docs: Get Recent Trades](https://docs.kraken.com/api/docs/rest-api/get-recent-trades) | n/a (official documentation) | [`kraken-public-trades-api`](../sources/crypto/kraken-public-trades-api/) |
 | [KRS Open API (official docs)](https://prs.ms.gov.pl/krs/openapi) | public sector information | [`poland-krs-api`](../sources/entities-ownership/poland-krs-api/) |
 | [labofsahil/patents-publications-dataset (Hugging Face)](https://huggingface.co/datasets/labofsahil/patents-publications-dataset) | unspecified on the repo; Google CC BY 4.0 upstream | [`patents-google-publications-hf-mirror`](../sources/venture-innovation/patents-google-publications-hf-mirror/) |
 | [law.go.kr DRF API guide](https://open.law.go.kr/LSO/openApi/guideList.do) | KOGL | [`korea-law-go-kr-open-api`](../sources/regulation/korea-law-go-kr-open-api/) |
@@ -714,7 +711,6 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [OFR Hedge Fund Monitor API](https://www.financialresearch.gov/hedge-fund-monitor/) | US public domain | [`ofr-hedge-fund-monitor`](../sources/private-markets/ofr-hedge-fund-monitor/) |
 | [Oireachtas API docs](https://api.oireachtas.ie/) | CC-BY 4.0 (PSI) | [`ireland-oireachtas-api`](../sources/politics-influence/ireland-oireachtas-api/) |
 | [okfn-brasil/querido-diario-api](https://github.com/okfn-brasil/querido-diario-api) | MIT | [`brazil-querido-diario-municipal-gazettes`](../sources/public-finance/brazil-querido-diario-municipal-gazettes/) |
-| [OKX API v5 docs: Get historical market data](https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data) | n/a (official documentation) | [`okx-public-historical-data`](../sources/crypto/okx-public-historical-data/) |
 | [OLRC classification tables page](https://uscode.house.gov/classification/tables.html) | public domain | [`us-code-classification-tables`](../sources/regulation/us-code-classification-tables/) |
 | [OLRC download page (official)](https://uscode.house.gov/download/download.shtml) | public domain | [`us-code`](../sources/regulation/us-code/) |
 | [ONS developer hub and dataset API (official)](https://developer.ons.gov.uk) | OGL v3.0 | [`uk-ons`](../sources/macro/uk-ons/) |

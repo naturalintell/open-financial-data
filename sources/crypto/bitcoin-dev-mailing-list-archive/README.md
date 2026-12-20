@@ -58,7 +58,6 @@ Rate limit: public mirror; one streamed request of \~100 MB for the whole archiv
 - influences [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — BIP number
 - complements [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) — thread subject
 - complements [Bitcoin Core release notes, design documents and bitcoincore.org site content](../../crypto/bitcoin-core-docs-release-notes/) — BIP number
-- influences [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — BIP number
 - complements [Nakamoto Institute archive: Satoshi's emails and forum posts, cypherpunk library and Mempool research](../../crypto/nakamoto-institute-archive/) — thread subject
 - complements [Ethereum All Core Devs call notes, agendas and network-upgrade plans (ethereum/pm)](../../crypto/ethereum-pm-core-dev-notes/) — Ethereum's equivalent governance record.
 - [Bitcoin Core release notes, design documents and bitcoincore.org site content](../../crypto/bitcoin-core-docs-release-notes/) complements this source — BIP number

@@ -58,21 +58,12 @@ Rate limit: Public keyless tier about 5-15 calls/min and 365 days of history; a 
 
 ## Related sources
 
-- joins on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — token contract address
-- complements [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — Price and market cap for BTC.
 - joins on [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — CoinGecko coin id
-- complements [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) — Exchange tick and kline data for assets priced here.
 - complements [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) — Asset-level network metrics keyed by asset ticker.
 - complements [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](../../crypto/esma-mica-register/) — Regulated crypto-asset service providers and white papers for the same assets.
 - complements [Y Combinator companies (yc-oss community API)](../../venture-innovation/yc-oss-companies/) — Crypto startups that issue tokens.
-- [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) joins on this source — token contract address
-- [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) complements this source — Asset reference data and aggregate prices; CoinGecko tickers include Binance.
-- [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) complements this source — Prices and market caps for the asset.
-- [BitMEX public historical data (trades and quotes)](../../crypto/bitmex-public-data/) complements this source — Spot reference prices.
-- [Bybit public historical data (trades, spot, index and premium klines)](../../crypto/bybit-public-data/) complements this source — Exchange listing metadata and trust scores for Bybit.
 - [Non-EVM chain improvement proposals: Solana SIMDs, Cardano CIPs, Polkadot RFCs, Stellar CAPs/SEPs, XRPL XLS and Cosmos ICS/ADRs](../../crypto/chain-improvement-proposals-non-evm/) influences this source — token
 - [Circle USDC and EURC monthly reserve examination reports (independent accountant attestations)](../../crypto/circle-usdc-eurc-reserve-attestations/) joins on this source — token
-- [Coinbase Exchange public trade history (every trade per product via REST)](../../crypto/coinbase-exchange-public-trades-api/) reports on this source — coin id
 - [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) complements this source — Market prices and caps for the same assets.
 - [Cosmos SDK chain on-chain governance proposals (title, summary, metadata, tally) across \~130 chains](../../crypto/cosmos-chain-governance-proposals/) joins on this source — denom/symbol
 - [DAO governance repositories on GitHub: Sky/Maker, Optimism, Yearn, Uniswap, Arbitrum, Lido and Aave](../../crypto/dao-governance-github-repos/) influences this source — token
@@ -80,13 +71,8 @@ Rate limit: Public keyless tier about 5-15 calls/min and 365 days of history; a 
 - [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) joins on this source — CoinGecko coin id (gecko\_id)
 - [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](../../crypto/esma-mica-register/) complements this source — Market data for the tokens covered by white papers.
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — Token prices behind TVS valuations.
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) joins on this source — ERC-20 contract address
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — token address
-- [Gate.io public historical data (spot deals, perpetual trades, candles, mark prices, funding, order books)](../../crypto/gate-public-historical-data/) reports on this source — coin id / symbol
-- [Kraken public trade history (every trade per pair via REST, from 2013)](../../crypto/kraken-public-trades-api/) reports on this source — coin id
-- [OKX historical market data (tick-by-tick trades, 1-minute candles, funding rates, order books)](../../crypto/okx-public-historical-data/) reports on this source — coin id / symbol
 - [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) complements this source — Governance token prices and market caps.
-- [Tardis.dev free first-day-of-month CSV datasets (tick trades, incremental L2 books, quotes, derivative tickers, options chains)](../../crypto/tardis-dev-free-first-day-datasets/) reports on this source — exchange id, coin id
 - [Bitcointalk.org 'Bitcoin Discussion' board scrape (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-board1-scrape/) influences this source — date, coin
 - [Bitcointalk Bounties(Altcoins) subforum comments and events (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-bounties-altcoins/) influences this source — token name, date
 - [OFAC Recent Actions: dated sanctions designations, delistings, general licenses and advisories (about 2002-present)](../../enforcement-legal/ofac-recent-actions/) complements this source — date and address

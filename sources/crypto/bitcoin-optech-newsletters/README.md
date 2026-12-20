@@ -57,7 +57,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - complements [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — BIP number
 - derived from [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) — thread subject, BIP number
 - reports on [Bitcoin Core release notes, design documents and bitcoincore.org site content](../../crypto/bitcoin-core-docs-release-notes/) — release version, PR number
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — BIP number
 - complements [Ethereum All Core Devs call notes, agendas and network-upgrade plans (ethereum/pm)](../../crypto/ethereum-pm-core-dev-notes/) — Ethereum's equivalent running development record.
 - influences [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) — Protocol changes (fee policy, script types) show up in network metrics.
 - [Bitcoin Core release notes, design documents and bitcoincore.org site content](../../crypto/bitcoin-core-docs-release-notes/) complements this source — release version

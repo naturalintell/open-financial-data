@@ -56,7 +56,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - complements [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — BIP number
 - complements [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) — thread subject
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — block height
 - complements [Stack Exchange data dump: Quantitative Finance, Personal Finance & Money, Economics, Bitcoin, Ethereum, Law](../../research-text/stackexchange-dumps/) — Q&A on Bitcoin concepts first explained here.
 - [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) complements this source — thread subject
 - [Bitcointalk.org 'Bitcoin Discussion' board scrape (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-board1-scrape/) complements this source — Satoshi's own forum posts are part of the early Bitcointalk record.

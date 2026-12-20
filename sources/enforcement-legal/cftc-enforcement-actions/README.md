@@ -61,7 +61,6 @@ Rate limit: None documented; Drupal site, polite 0.2 s pacing.
 - reports on [CourtListener / RECAP bulk data (opinions, dockets, citations, judges)](../../enforcement-legal/courtlistener/) — docket number
 - reports on [DTCC Data Repository public price dissemination (CFTC and SEC swap trades)](../../derivatives-commodities/dtcc-sdr-public-dissemination/) — swap reporting
 - complements [FINRA Disciplinary Actions Online (AWCs, decisions and orders)](../../enforcement-legal/finra-disciplinary-actions/) — Self-regulatory counterpart for broker-dealers.
-- [BitMEX public historical data (trades and quotes)](../../crypto/bitmex-public-data/) reports on this source — CFTC/DOJ actions against BitMEX operators (2020-2021) concern this venue.
 - [CFTC Commitments of Traders (COT) reports](../../derivatives-commodities/cftc-commitments-of-traders/) complements this source — Same regulator; enforcement concerns manipulation and position-limit violations in the markets COT reports on.
 - [CFTC Financial Data for Futures Commission Merchants (monthly workbooks)](../../derivatives-commodities/cftc-fcm-financial-data/) complements this source — FCM name
 - [CFTC Weekly Swaps Report](../../derivatives-commodities/cftc-swaps-report/) complements this source — Same regulator; swap reporting failures are a frequent enforcement subject.

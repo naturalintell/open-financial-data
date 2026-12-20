@@ -59,7 +59,6 @@ Rate limit: Zenodo file download; no key.
 - complements [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Project governance forums versus promotional bounty forum.
 - complements [Stack Exchange data dump: Quantitative Finance, Personal Finance & Money, Economics, Bitcoin, Ethereum, Law](../../research-text/stackexchange-dumps/) — Bitcoin and Ethereum Q&A for the same ecosystems.
 - influences [SEC litigation releases, accounting and auditing enforcement releases (AAERs) and administrative proceedings](../../enforcement-legal/sec-litigation-releases/) — ICO issuer
-- joins on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — ETH address
 - reports on [FBI IC3 Internet Crime Reports (annual, elder fraud and cryptocurrency, 2011-2025)](../../enforcement-legal/us-fbi-ic3-annual-reports/) — crypto investment fraud
 - complements [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](../../crypto/esma-mica-register/) — token / project name
 

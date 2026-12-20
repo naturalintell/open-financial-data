@@ -57,7 +57,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - implements [Bitcoin BIPs and Lightning BOLTs](../../crypto/bitcoin-bips/) — BIP number
 - complements [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) — release version
 - complements [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) — BIP number
-- governs [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — BIP number
 - influences [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) — release date, block height
 - [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) complements this source — BIP number
 - [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) reports on this source — release version, PR number

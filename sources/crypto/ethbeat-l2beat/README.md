@@ -58,19 +58,15 @@ Rate limit: Rate limited (HTTP 429 over the limit), no key; fetcher paces 0.4 s/
 
 ## Related sources
 
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — Rollups settle to Ethereum; TVS, batch posting and blob costs are read from this chain.
 - complements [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — Competing TVL aggregator; DefiLlama chain TVL vs ETHBEAT TVS.
 - complements [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — Token prices behind TVS valuations.
 - complements [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) — ETHBEAT governance and delegate research relate to DAO voting.
 - complements [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Rollup governance discussion.
 - complements [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) — Blob and data availability EIPs (4844) shape rollup costs shown here.
-- reports on [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) — chain
-- [AWS Public Blockchain Data v1.1: BNB Chain, Arbitrum, Base, Aptos, TON, XRP, Cronos, Hyperliquid, Stellar and more](../../crypto/aws-public-blockchain-multichain/) reports on this source — ETHBEAT tracks Arbitrum, Base and other rollups' value secured and risks.
 - [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) complements this source — Rollup governance threads (Arbitrum, Optimism).
 - [DAO governance repositories on GitHub: Sky/Maker, Optimism, Yearn, Uniswap, Arbitrum, Lido and Aave](../../crypto/dao-governance-github-repos/) influences this source — rollup
 - [DeFi and L2 protocol documentation: Uniswap, Lido, ENS, Balancer, Arbitrum, Optimism and Chainlink](../../crypto/defi-protocol-documentation/) reports on this source — rollup
 - [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) complements this source — Rollup total value secured and risk reviews from another aggregator.
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) complements this source — Rollups settle to Ethereum; ETHBEAT (formerly L2BEAT) tracks value secured.
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) complements this source — chainId
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) reports on this source — Layer-2 explainer pages describe the rollups ETHBEAT analyses.
 - [Vitalik Buterin's blog (vitalik.eth.limo) post source](../../crypto/ethereum-vitalik-blog/) reports on this source — Essays on rollup roadmaps and risk stages.

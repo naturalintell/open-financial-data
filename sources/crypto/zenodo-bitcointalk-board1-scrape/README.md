@@ -58,7 +58,6 @@ Rate limit: Zenodo file download; no key. Zenodo asks for polite use.
 - complements [bitcoindev mailing list (bitcoin-dev) public-inbox archive, 2011 to present](../../crypto/bitcoin-dev-mailing-list-archive/) — Protocol discussion among developers versus investor and user forum.
 - complements [Bitcoin Optech newsletters, topics and blog posts](../../crypto/bitcoin-optech-newsletters/) — Technical newsletters on the same Bitcoin topics.
 - influences [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — date, coin
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — txid, address (in text)
 - complements [Reddit finance communities (r/wallstreetbets, r/investing, r/stocks, r/personalfinance, r/CryptoCurrency ...) via Arctic Shift](../../research-text/reddit-finance-arctic-shift/) — date
 - complements [Nakamoto Institute archive: Satoshi's emails and forum posts, cypherpunk library and Mempool research](../../crypto/nakamoto-institute-archive/) — Satoshi's own forum posts are part of the early Bitcointalk record.
 - complements [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Investor and user forum versus protocol governance forums.

@@ -123,7 +123,6 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [EXIM (Export-Import Bank of the US) authorizations since FY2007](../../credit/exim-bank-authorizations/) reports on this source — Borrower / exporter name
 - [Ginnie Mae MBS disclosure data (pool and loan level)](../../credit/ginnie-mae-disclosure/) complements this source — CUSIP
 - [SEC Form ABS-EE asset-level data (Regulation AB II)](../../credit/sec-abs-ee-loan-level/) part of this source — accession number
-- [Coinbase Exchange public trade history (every trade per product via REST)](../../crypto/coinbase-exchange-public-trades-api/) reports on this source — company (Coinbase Global, CIK), filing date
 - [FinCEN Money Services Business (MSB) Registrant Search](../../crypto/fincen-msb-registrants/) complements this source — Public crypto companies disclose MSB registrations and state licences in 10-K filings.
 - [FERC financial and operating forms: Form 1, 2, 6, 60 and 714 (via PUDL SQLite)](../../derivatives-commodities/ferc-forms/) complements this source — Parent holding-company filings.
 - [US congressional finance hearings and investigations 1890-1989 (Pujo, Pecora, TNEC, Banking and Finance committees; Internet Archive OCR)](../../enforcement-legal/archive-org-congressional-finance-hearings-1890-1989/) influences this source — Securities Acts of 1933 and 1934

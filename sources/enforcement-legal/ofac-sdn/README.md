@@ -63,8 +63,6 @@ Rate limit: None documented; static export endpoints.
 - complements [BIS Entity List, export-control lists and Consolidated Screening List](../../trade-supply-chain/bis-entity-list/) — Commerce export-control list covers different but overlapping parties.
 - joins on [ICIJ Offshore Leaks Database](../../entities-ownership/icij-offshore-leaks/) — entity / officer name
 - complements [OpenSanctions (sanctions, PEPs, crime and debarment entities)](../../enforcement-legal/opensanctions/) — OFAC UID
-- [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) reports on this source — Bitcoin address
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) reports on this source — Ethereum address
 - [FinCEN Money Services Business (MSB) Registrant Search](../../crypto/fincen-msb-registrants/) complements this source — Registered MSBs must screen against SDN lists.
 - [OFAC-sanctioned digital-currency addresses (nightly extract of the SDN list)](../../crypto/ofac-sanctioned-crypto-addresses/) derived from this source — SDN uid
 - [BIS export-enforcement orders (settlements, denial orders, temporary denial orders, charging letters)](../../enforcement-legal/bis-export-enforcement-orders/) complements this source — entity name

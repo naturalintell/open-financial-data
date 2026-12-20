@@ -55,7 +55,6 @@ Rate limit: GitHub unauthenticated API: 60 requests/hour (2 tree calls needed)
 
 ## Related sources
 
-- governs [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — BIPs define consensus rules (SegWit, Taproot) and script types seen in the ledger.
 - complements [Ethereum EIPs, ERCs, RIPs and consensus specs](../../crypto/ethereum-eips/) — Ethereum's equivalent improvement-proposal process.
 - complements [Coin Metrics free community data archives (per-asset network and market metrics)](../../crypto/coinmetrics-community-data/) — Network metrics that reflect protocol upgrades (e.g. SegWit adoption).
 - complements [EDGAR full-text search (2001-present)](../../company-filings/sec-edgar-full-text-search/) — Spot Bitcoin ETF filings describe the protocol and cite BIPs.

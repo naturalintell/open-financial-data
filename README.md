@@ -1,10 +1,10 @@
 # Open Financial Data
 
 <!-- headline:start -->
-**The most comprehensive open directory of financial datasets.** 1,491 public data sources in 52 countries, each with its licence, size and Python fetch code. About 585.1 TB and 46.5T tokens mapped.
+**The most comprehensive open directory of financial datasets.** 1,478 public data sources in 50 countries, each with its licence, size and Python fetch code. About 288.9 TB and 9.2T tokens mapped.
 <!-- headline:end -->
 
-SEC filings, market data, macro, central banks, crypto, regulation, courts and more, in one format. Standard-library Python: clone and fetch.
+SEC filings, market data, macro, central banks, regulation, courts and more, in one format. Standard-library Python: clone and fetch.
 
 **[Browse the directory](https://natural.inc/open-financial-data)** · **[Star the repo](https://github.com/naturalintell/open-financial-data)** if it saves you time.
 
@@ -32,24 +32,22 @@ Real files land in `data/fomc-documents/`. Drop `--limit` for the whole dataset;
 <!-- stats:start -->
 | | |
 |---|---|
-| **Sources** | **1,491** in 24 verticals and 52 countries |
-| **Python fetchers** | **1,337**: 1,250 pass a live test, 67 need a free key, 20 failing |
-| **Blocked** | 154 (paywalled, or forbidden by the publisher's terms); no fetcher |
-| **Raw data** | about **585.1 TB** |
-| **Tokens** | about **46.5T**; 80% is crypto & digital assets |
-| **Prose** | about **2.8T** tokens (filings, rules, speeches, research, news) |
-| **Relationships** | 12,467 typed links between sources |
+| **Sources** | **1,478** in 24 verticals and 50 countries |
+| **Python fetchers** | **1,325**: 1,240 pass a live test, 66 need a free key, 19 failing |
+| **Blocked** | 153 (paywalled, or forbidden by the publisher's terms); no fetcher |
+| **Raw data** | about **288.9 TB** |
+| **Tokens** | about **9.2T**, of which **2.8T** is prose (filings, rules, speeches, research, news) |
+| **Relationships** | 12,306 typed links between sources |
 <!-- stats:end -->
 
 - **Sizes are estimates.** Each source shows its arithmetic and a confidence level ([methodology](docs/methodology.md)).
-- **Crypto dominates the tokens.** For text, read the prose row.
 - **The data is not in this repo.** You download from each publisher, under its terms.
 
 ## Browse
 
 | | |
 |---|---|
-| **[By vertical](sources/README.md)** | 24 folders: company filings, banking, macro, crypto, regulation, real estate and more |
+| **[By vertical](sources/README.md)** | 24 folders: company filings, banking, macro, regulation, real estate and more |
 | **[Collections](collections/README.md)** | Cuts across verticals: [start here](collections/start-here.md), [SEC EDGAR](collections/sec-edgar.md), [financial text for LLMs](collections/financial-text-for-llms.md), [market and tick data](collections/market-and-tick-data.md), [alternative data](collections/alternative-data.md), [macro and central banks](collections/macro-and-central-banks.md), [legal and regulatory text](collections/legal-and-regulatory-text.md) |
 | **In the viewer** | [natural.inc/open-financial-data](https://natural.inc/open-financial-data), or `./ofd serve` locally ([what it shows](docs/viewer.md)) |
 | **As data** | [`catalog/sources.csv`](catalog/sources.csv) for a spreadsheet, [`catalog/index.jsonl`](catalog/index.jsonl) for scripts, `./ofd list --json` for anything else |
@@ -112,7 +110,7 @@ sec.gov and download.bls.gov ask for a contact email: set `OFD_CONTACT` in `.env
 ## How it compares
 
 - **Awesome lists** link out. [awesome-public-datasets](https://github.com/awesomedata/awesome-public-datasets) has about 150 finance and economics entries and [awesome-quant](https://github.com/wilsonfreitas/awesome-quant) about 120 data sources (December 2026). This has ten times as many, each with licence, size and tested code.
-- **[DBnomics](https://db.nomics.world/) and FRED** host macro series behind one API. Both are catalogued here. This is wider (filings, text, markets, law, crypto) and hosts nothing.
+- **[DBnomics](https://db.nomics.world/) and FRED** host macro series behind one API. Both are catalogued here. This is wider (filings, text, markets, law) and hosts nothing.
 - **Client libraries** (OpenBB, pandas-datareader, edgartools) cover a few dozen providers well. This covers the long tail.
 
 Know a more comprehensive open directory? [Open an issue](https://github.com/naturalintell/open-financial-data/issues) and we will say so here.

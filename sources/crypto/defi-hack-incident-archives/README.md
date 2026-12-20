@@ -56,8 +56,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - complements [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — protocol, date
 - complements [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) — protocol
 - complements [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) — protocol
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — tx hash, address
-- reports on [Flashbots Mempool Dumpster (Ethereum pending-transaction archive, CC0)](../../crypto/flashbots-mempool-dumpster/) — tx hash
 - complements [OFAC-sanctioned digital-currency addresses (nightly extract of the SDN list)](../../crypto/ofac-sanctioned-crypto-addresses/) — address
 - [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) complements this source — protocol
 - [Crypto protocol documentation sites via llms-full.txt (about 250 DeFi, chain, wallet and exchange doc sites)](../../crypto/crypto-protocol-llms-txt-docs/) complements this source — protocol name

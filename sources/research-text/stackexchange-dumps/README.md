@@ -57,8 +57,6 @@ Rate limit: archive.org download servers; no key, throttle to a couple of connec
 - complements [Reddit finance communities (r/wallstreetbets, r/investing, r/stocks, r/personalfinance, r/CryptoCurrency ...) via Arctic Shift](../../research-text/reddit-finance-arctic-shift/) — Retail-investor discussion versus expert Q&A.
 - complements [OpenStax textbooks: finance, accounting, economics, business and statistics](../../research-text/openstax-textbooks/) — Q&A on concepts taught in the textbooks.
 - complements [English Wikipedia dump (wikitext; finance and economics subset selectable)](../../research-text/wikipedia-dumps/) — Encyclopaedic versus Q&A explanations.
-- reports on [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) — Bitcoin and Ethereum SE sites explain the protocols whose chains are in the crypto slice.
-- reports on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — Ethereum SE answers on transactions and smart contracts.
 - reports on [United States Code (OLRC USLM XML, current release point)](../../regulation/us-code/) — Law and Money sites discuss tax and securities statutes.
 - reports on [IRS written determinations (PLRs, TAMs) and Internal Revenue Bulletins](../../public-finance/irs-written-determinations/) — Personal-finance tax answers cite IRS guidance.
 - [Nakamoto Institute archive: Satoshi's emails and forum posts, cypherpunk library and Mempool research](../../crypto/nakamoto-institute-archive/) complements this source — Q&A on Bitcoin concepts first explained here.

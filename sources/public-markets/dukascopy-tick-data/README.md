@@ -49,12 +49,10 @@ Rate limit: Undocumented; the feed answers 429 and 503 under bursts. Tested here
 
 - complements [Cboe Historical Index Data, Index Definitions and Options Put/Call Ratios](../../public-markets/cboe-historical-data/) — Volatility indices alongside intraday index CFDs.
 - complements [FRED: Federal Reserve Economic Data (series metadata and observations)](../../macro/fred/) — Daily macro series for FX and rates context.
-- complements [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) — Crypto tick and kline archives.
 - influences [FOMC Statements, Minutes, Transcripts and Historical Materials](../../central-banks/fomc-documents/) — FOMC decisions move FX ticks within milliseconds.
 - complements [Nasdaq TotalView-ITCH 5.0 Historical Full-Depth Order Book Archive](../../public-markets/nasdaq-itch-historical/) — Equity order book data at similar granularity.
 - complements [BIS Data Portal bulk download (27 statistical datasets)](../../macro/bis-statistics/) — BIS FX turnover surveys give the market size context.
 - complements [HistData.com free forex historical data (tick quotes and 1-minute bars, 2000-present)](../../public-markets/histdata-fx-tick-archive/) — FX pair
-- [Binance public data archive (data.binance.vision)](../../crypto/binance-public-data/) complements this source — FX and CFD tick archive in the same format family.
 - [Dukascopy FX tick data as Parquet, 9 pairs 2003-2026 (expected-value, Hugging Face)](../../public-markets/hf-expected-value-dukascopy-ticks/) derived from this source — currency pair, timestamp
 - [HistData.com free forex historical data (tick quotes and 1-minute bars, 2000-present)](../../public-markets/histdata-fx-tick-archive/) complements this source — currency pair, timestamp
 

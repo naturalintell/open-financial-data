@@ -255,17 +255,6 @@ Used by: [`ftc-hsr-early-termination`](../sources/private-markets/ftc-hsr-early-
 3. Add the line FTC\_API\_KEY=\<your key\> to the .env file in the repo root (create it if missing; it is git-ignored).
 4. Run ./ofd test ftc-hsr-early-termination to confirm; the full fetch (about 570 requests) then runs without the DEMO\_KEY limit.
 
-## `GCP_ACCESS_TOKEN`
-
-Used by: [`google-bigquery-public-blockchain-datasets`](../sources/crypto/google-bigquery-public-blockchain-datasets/)
-
-1. 1. Sign in at https://console.cloud.google.com/ with a Google account and create a project (free tier is enough; BigQuery sandbox needs no billing for reading table metadata).
-2. 2. Install the Google Cloud CLI (https://cloud.google.com/sdk/docs/install) and run: gcloud auth login
-3. 3. Print a token: gcloud auth print-access-token
-4. 4. Add the line GCP\_ACCESS\_TOKEN=\<token\> to the .env file in the repo root (tokens expire after about an hour; refresh before a long run).
-5. 5. Verify with: ./ofd test google-bigquery-public-blockchain-datasets --limit 1
-6. 6. For bulk export, create a GCS bucket in the same region as the dataset (US) and run EXPORT DATA ... OPTIONS(format='PARQUET') on the tables you want.
-
 ## `GCP_PROJECT`, `GCP_ACCESS_TOKEN`
 
 Used by: [`google-patents-public-data`](../sources/venture-innovation/google-patents-public-data/)

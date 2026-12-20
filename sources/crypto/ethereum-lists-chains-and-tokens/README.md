@@ -55,7 +55,6 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 ## Related sources
 
-- joins on [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — chainId, token address
 - joins on [Sourcify verified smart-contract source code (Parquet export)](../../crypto/sourcify-verified-contracts-export/) — chainId
 - joins on [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — token address
 - joins on [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — chainId, token address

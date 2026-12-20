@@ -94,7 +94,6 @@ Rate limit: No key. The server is slow on big flows: lastNObservations=1 on SPF 
 - [South African Reserve Bank web indicators API (policy rate, market rates, FX, CPI)](../../central-banks/south-africa-sarb-web-api/) complements this source — currency pair EUR/ZAR, date
 - [Bondora public loan data (European peer-to-peer lending)](../../credit/bondora-public-loan-data/) complements this source — country (EE, FI, ES, SK)
 - [Colombia SFC active interest rates by credit type (historic disbursement-level series)](../../credit/colombia-sfc-credit-interest-rates/) complements this source — MFI interest rates
-- [Kraken public trade history (every trade per pair via REST, from 2013)](../../crypto/kraken-public-trades-api/) complements this source — currency pair, date
 - [BIS derivatives statistics: OTC outstanding, OTC turnover and exchange-traded derivatives (bulk)](../../derivatives-commodities/bis-otc-derivatives-statistics/) complements this source — euro area
 - [ENTSO-E Transparency Platform (European electricity load, generation, prices, flows)](../../derivatives-commodities/entsoe-transparency/) complements this source — ECB macro series that move with energy prices.
 - [Deutsche Bundesbank Capital Market Statistics and Federal Securities Prices](../../fixed-income/bundesbank-yield-curves/) complements this source — Euro-area statistics.

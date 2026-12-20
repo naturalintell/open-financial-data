@@ -60,7 +60,6 @@ Rate limit: None documented; one static zip.
 - complements [OFAC SDN and Consolidated Sanctions Lists (Sanctions List Service)](../../enforcement-legal/ofac-sdn/) — name
 - reports on [DOJ press releases (Main Justice and US Attorneys, incl. FCPA and fraud actions)](../../enforcement-legal/doj-press-releases/) — Prosecutions that cite leaked offshore structures.
 - reports on [SEC litigation releases, accounting and auditing enforcement releases (AAERs) and administrative proceedings](../../enforcement-legal/sec-litigation-releases/) — Enforcement involving offshore shell entities.
-- [Bitcoin blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/bitcoin-blockchain/) complements this source — Illicit-finance and ownership context.
 - [OFAC SDN and Consolidated Sanctions Lists (Sanctions List Service)](../../enforcement-legal/ofac-sdn/) joins on this source — entity / officer name
 - [OpenSanctions (sanctions, PEPs, crime and debarment entities)](../../enforcement-legal/opensanctions/) joins on this source — entity name
 - [GLEIF Level 2 relationship records and reporting exceptions (who owns whom)](../../entities-ownership/gleif-level2-relationships/) complements this source — entity name

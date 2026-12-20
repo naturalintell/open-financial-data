@@ -53,7 +53,6 @@ Rate limit: Keyless GraphQL at hub.snapshot.org; the hub limits page size to 1,0
 
 ## Related sources
 
-- complements [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) — Votes are weighted by on-chain token balances at a snapshot block.
 - influences [Crypto protocol governance and research forums (Discourse)](../../crypto/crypto-dao-governance-forums/) — Forum discussion (temperature checks) precedes Snapshot votes.
 - complements [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) — Protocol treasuries and TVL for the DAOs voting here.
 - complements [CoinGecko API (coins, markets, exchanges, categories, descriptions)](../../crypto/coingecko-api/) — Governance token prices and market caps.
@@ -68,7 +67,6 @@ Rate limit: Keyless GraphQL at hub.snapshot.org; the hub limits page size to 1,0
 - [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) complements this source — Protocol DAOs govern the protocols tracked here.
 - [Discourse forums of 130 further crypto protocols and DAOs (host list built from Snapshot proposal links)](../../crypto/discourse-dao-forums-longtail/) derived from this source — proposal.discussion URL
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — ETHBEAT governance and delegate research relate to DAO voting.
-- [Ethereum blockchain (AWS Public Blockchain Data, Parquet)](../../crypto/ethereum-blockchain/) complements this source — On-chain token holders vs off-chain DAO votes.
 - [Vitalik Buterin's blog (vitalik.eth.limo) post source](../../crypto/ethereum-vitalik-blog/) reports on this source — Essays on DAO voting, quadratic funding and governance minimisation.
 
 **Join keys:** Snapshot space id (ENS name), proposal id (hash), voter address, network (chain id)
