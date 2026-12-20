@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Financial Data: the most comprehensive open directory of financial datasets</title>
+<meta name="description" content="The most comprehensive open directory of financial datasets: public data sources from regulators, exchanges, central banks and blockchains, each with its licence, a size estimate and tested Python fetch code. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Financial Data">
+<meta property="og:title" content="Open Financial Data: the most comprehensive open directory of financial datasets">
+<meta property="og:description" content="Public financial data sources, each with its licence, a size estimate and tested Python fetch code. Free and open source.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- site:head -->
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-104 -104 208 208'%3E%3Cpath fill='%231b1d20' transform='rotate(24)' d='M0 -100A50 50 0 0 1 0 0A50 50 0 0 0 0 100A99.995 99.995 0 0 1 0 -99.99A0.005 0.005 0 0 0 0 -100ZM0 -100A99.995 99.995 0 0 1 0 99.99A0.005 0.005 0 0 0 0 100A2.25 2.25 0 0 1 0 95.5A97.75 97.75 0 0 0 0 -100Z'/%3E%3C/svg%3E">
+<!--
+  The viewer: one page, no build step. It reads four relative URLs (data/version.json,
+  data/graph.json, data/source/<id>.json and data/code/<id>.txt), so the same file works
+  behind `./ofd serve` and in the static export written by `./ofd site`, which is what
+  natural.inc/open-financial-data serves.
+
+  It follows the look of natural.inc: white paper, one ink, Cormorant Garamond, hairline
+  rules. Colour appears only where it carries data. Controls (inputs, selects, the side
+  panel) are Shoelace web components, loaded from jsDelivr at a pinned version and set in
+  the same ink and typeface. The data itself never leaves the machine that serves it.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  /* Paper and ink, as on natural.inc. The greys are that one ink, thinned. */
+  --bg: #ffffff;
+  --ink: #1b1d20;
+  --ink-2: #45484c;
+  --ink-3: #666a6e;
+  --line: #cdcecf;      /* ink at 22% */
+  --line-2: #e6e7e7;    /* ink at 11% */
+  --fill: #f7f7f7;
+  --fill-2: #efeff0;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Colour is kept for data. Content kind: indigo, vermilion, malachite. Fetcher state and redistribution:
+     green, yellow, red. Grade and difficulty: the ink itself, from a thin wash to full strength. */
+  --c1: #3a6ea5; --c2: #c95f33; --c3: #2c9a82;
+  --good: #3f8f4f; --warn: #d09a1f; --crit: #b3352f; --none: #9a9da1;
+  --q1: #b4b7bb; --q2: #8d9095; --q3: #676a70; --q4: #414449; --q5: #1b1d20;
+  --drawer: 600px;
+
+  /* The component library, set in the same ink and typeface. */
+  --sl-font-sans: var(--serif);
+  --sl-font-serif: var(--serif);
+  --sl-font-weight-normal: 500;
+  --sl-font-size-small: 16px;
+  --sl-font-size-medium: 17px;
+  --sl-input-font-family: var(--serif);
+  --sl-input-font-weight: 500;
+  --sl-input-font-size-small: 16px;
+  --sl-button-font-size-small: 16px;
+  --sl-input-height-small: 38px;
+  --sl-color-primary-50: #f7f7f7; --sl-color-primary-100: #efeff0; --sl-color-primary-200: #dcddde;
+  --sl-color-primary-300: #bfc1c3; --sl-color-primary-400: #8d9095; --sl-color-primary-500: #53565a;
+  --sl-color-primary-600: #1b1d20; --sl-color-primary-700: #1b1d20; --sl-color-primary-800: #111214;
+  --sl-color-primary-900: #0b0c0d; --sl-color-primary-950: #000000;
+  --sl-border-radius-small: 2px; --sl-border-radius-medium: 2px; --sl-border-radius-large: 2px; --sl-border-radius-x-large: 2px;
+  --sl-input-border-color: var(--line); --sl-input-border-color-hover: var(--ink-3); --sl-input-border-color-focus: var(--ink);
+  --sl-input-color: var(--ink); --sl-input-color-hover: var(--ink); --sl-input-color-focus: var(--ink);
+  --sl-input-placeholder-color: var(--ink-3); --sl-input-icon-color: var(--ink-3);
+  --sl-input-focus-ring-color: rgba(27, 29, 32, 0.14);
+  --sl-focus-ring-color: rgba(27, 29, 32, 0.4);
+  --sl-panel-border-color: var(--line);
+  --sl-shadow-large: 0 10px 30px rgba(27, 29, 32, 0.10);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 500 18px/1.5 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); background: var(--bg);
+  display: flex; flex-direction: column; overflow: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgba(27, 29, 32, 0.45); transition: text-decoration-color 0.2s ease; }
+a:hover, a:focus-visible { text-decoration-color: var(--ink); }
+code, pre { font-family: var(--mono); font-size: 12.5px; font-weight: 400; }
+h1, h2, h3, p { margin: 0; }
+:not(:defined) { visibility: hidden; }
+[hidden] { display: none !important; }
+.muted { color: var(--ink-3); }
+.num { text-align: right; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+/* The small tracked capitals natural.inc uses for labels. */
+.label, th, .tile .label, .card > h2, .d h3, .d-eyebrow, .facts dt, #nav a, #live {
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.5; }
+/* Controls keep a label for screen readers; the placeholder or the prefix carries it visually. */
+sl-select::part(form-control-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- header ---------- */
+header { flex: none; min-height: 60px; display: flex; align-items: center; gap: 10px 26px; padding: 10px 28px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; white-space: nowrap; }
+.brand svg { width: 24px; height: 24px; flex: none; }
+.title { font-size: 22px; line-height: 1; white-space: nowrap; padding-left: 26px; border-left: 1px solid var(--line); }
+#nav { display: flex; gap: 22px; }
+#nav a { padding: 4px 0; color: var(--ink-3); border-bottom: 1px solid transparent; }
+#nav a:hover { color: var(--ink); }
+#nav a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+#search { flex: 1 1 240px; max-width: 400px; margin-left: auto; }
+#live { color: var(--ink-3); white-space: nowrap; }
+/* The one filled control on the page: the way to star the project. */
+a.star { display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px; background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 2px;
+  font-size: 17px; font-weight: 600; line-height: 1.4; white-space: nowrap; text-decoration: none; transition: background 0.15s ease; }
+a.star:hover, a.star:focus-visible { background: #000; }
+a.star svg { width: 15px; height: 15px; flex: none; fill: currentColor; }
+a.star .stars { padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, 0.4); font-variant-numeric: lining-nums tabular-nums; }
+a.star.big { padding: 10px 22px; font-size: 20px; }
+a.star.big svg { width: 18px; height: 18px; }
+a.quiet { display: inline-flex; align-items: center; padding: 10px 22px; border: 1px solid var(--ink); border-radius: 2px; font-size: 20px; font-weight: 600; line-height: 1.4;
+  text-decoration: none; white-space: nowrap; transition: background 0.15s ease; }
+a.quiet:hover, a.quiet:focus-visible { background: var(--fill-2); }
+@media (max-width: 1360px) { #live { display: none; } }
+@media (max-width: 1200px) { .brand span { display: none; } .title { padding-left: 0; border-left: 0; } }
+@media (max-width: 760px) { header a.star .long { display: none; } }
+
+/* ---------- shell ---------- */
+main { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.view { flex: 1; min-height: 0; overflow: auto; }
+.view[hidden], #filters[hidden] { display: none; }
+.page { max-width: 1080px; margin: 0 auto; padding: 64px 28px 96px; }
+@media (min-width: 1240px) { main.open > .view, main.open > #filters { margin-right: var(--drawer); } }
+#notice { padding: 10px 28px; background: var(--fill); border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 17px; }
+
+/* ---------- overview ---------- */
+.lead { text-align: center; }
+.lead h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.15; font-weight: 400; text-wrap: balance; }
+.lead p { margin: 18px auto 0; font-size: 21px; line-height: 1.45; max-width: 36em; text-wrap: balance; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; margin-top: 56px; text-align: center; }
+.tile { padding-top: 18px; border-top: 1px solid var(--line); }
+.tile .value { font-size: 48px; line-height: 1.1; font-weight: 400; margin-top: 8px; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+.start { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px 48px; align-items: start; }
+.start h2 { font-size: 30px; line-height: 1.2; font-weight: 500; text-wrap: balance; }
+.start p { margin-top: 10px; color: var(--ink-2); }
+.start pre { margin: 6px 0 0; padding: 16px 18px; background: var(--fill); border: 1px solid var(--line-2); border-radius: 2px; overflow-x: auto; font-size: 13px; line-height: 1.75; color: var(--ink); }
+.start .copy { display: flex; justify-content: flex-end; align-items: center; gap: 6px; color: var(--ink-3); font-size: 16px; }
+.closing { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); text-align: center; }
+.closing p { margin: 0 auto; max-width: 34em; font-size: 22px; line-height: 1.45; text-wrap: balance; }
+.closing .fine { margin-top: 22px; font-size: 17px; color: var(--ink-2); }
+#overview .page { padding-bottom: 40px; }
+#overview::after { content: ""; display: block; height: 56px; }
+.pages.page { padding-top: 0; }
+.pages ul { list-style: none; margin: 0; padding: 0; columns: 3 220px; column-gap: 40px; }
+.pages li { padding: 5px 0; break-inside: avoid; }
+.pages li span { color: var(--ink-3); font-size: 16px; margin-left: 6px; white-space: nowrap; }
+@media (max-width: 860px) { .start { grid-template-columns: 1fr; } }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.card { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); min-width: 0; overflow-x: auto; }
+.card > h2 { margin-bottom: 18px; }
+.card > h2 span { margin-left: 12px; font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.note { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+
+/* A whole split into parts: 2px gaps, and a label only where it fits. */
+.split { display: flex; gap: 2px; height: 26px; }
+.split.thin { height: 6px; }
+.split .part { min-width: 3px; border-radius: 1px; color: #fff; font: 600 12px/26px var(--mono); padding-left: 8px; overflow: hidden; white-space: nowrap; }
+.split.thin .part { padding: 0; }
+.legend { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; }
+.legend li { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.legend i.ring { background: transparent !important; border: 1.5px solid var(--none); }
+.legend .v { margin-left: auto; font-variant-numeric: lining-nums tabular-nums; }
+.legend .v small { display: inline-block; min-width: 44px; text-align: right; color: var(--ink-3); font-size: 17px; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; }
+th { color: var(--ink-3); text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 11px 14px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--fill); }
+tbody tr.on { background: var(--fill-2); }
+th.num, td.num { text-align: right; }
+.bar { display: inline-block; height: 3px; background: var(--ink); vertical-align: middle; margin-right: 12px; }
+.card table td:first-child, .card table th:first-child { padding-left: 0; }
+.card table td:last-child, .card table th:last-child { padding-right: 0; }
+.card table tr:last-child td { border-bottom: 0; }
+.grade { display: inline-block; min-width: 24px; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; font-size: 15px; font-weight: 600; text-align: center; line-height: 22px; }
+
+/* ---------- filters and the sources table ---------- */
+#filters { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 28px; border-bottom: 1px solid var(--line); }
+#filters sl-select { flex: 1 1 140px; max-width: 190px; }
+#filters .count { margin-left: 8px; font-size: 17px; color: var(--ink-2); white-space: nowrap; }
+/* Fixed column widths; the name takes the slack. As the table narrows (a small window, or the panel open
+   beside it) the less used columns step aside so the name stays readable. */
+#sources { container-type: inline-size; }
+#sources table { table-layout: fixed; min-width: 1260px; border-collapse: separate; border-spacing: 0; }   /* separate borders keep the sticky header flush */
+#sources td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sources th[data-sort="vertical"] { width: 252px; }
+#sources th[data-sort="status"] { width: 142px; }
+#sources th[data-sort="quality"] { width: 108px; }
+#sources th[data-sort="difficulty"] { width: 112px; }
+#sources th[data-sort="redist"] { width: 150px; }
+#sources th[data-sort="bytes"] { width: 106px; }
+#sources th[data-sort="tokens"] { width: 104px; }
+@container (max-width: 1259px) { #sources table { min-width: 860px; } #sources .c2 { display: none; } }
+@container (max-width: 859px) { #sources table { min-width: 580px; } #sources .c1 { display: none; } }
+#sources thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; cursor: pointer; user-select: none; padding-top: 14px; padding-bottom: 10px; }
+#sources thead th:hover { color: var(--ink); }
+#sources thead th[aria-sort] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+#sources th:first-child, #sources td:first-child { padding-left: 28px; }
+#sources th:last-child, #sources td:last-child { padding-right: 28px; }
+td.src .nm { font-size: 19px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td.src .sub { font-size: 16.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more { padding: 22px 28px 56px; display: flex; align-items: center; gap: 14px; color: var(--ink-3); font-size: 17px; }
+.state { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.state i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.state i.ring { background: transparent !important; border: 1.5px solid var(--none); }
+.empty { padding: 72px 28px; text-align: center; color: var(--ink-3); font-size: 21px; }
+
+/* ---------- graph ---------- */
+#graph { position: relative; overflow: hidden; }
+#graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+#graph canvas.drag { cursor: grabbing; }
+#graph canvas.point { cursor: pointer; }
+.float { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; }
+#gtools { top: 14px; left: 28px; max-width: calc(100% - 220px); padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+#gtools sl-select { width: 226px; }
+#glegend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--ink-2); }
+#glegend li { font-size: 17px; gap: 7px; }
+#gzoom { position: absolute; top: 14px; right: 28px; }
+#ghint { bottom: 14px; left: 28px; padding: 6px 12px; font-size: 16.5px; color: var(--ink-3); }
+#tip { display: none; pointer-events: none; padding: 9px 12px; font-size: 17px; line-height: 1.35; max-width: 320px; box-shadow: 0 6px 20px rgba(27, 29, 32, 0.10); z-index: 2; }
+#tip b { display: block; font-weight: 600; font-size: 18px; }
+
+/* ---------- the side panel ---------- */
+sl-drawer { --size: min(var(--drawer), 100%); --body-spacing: 0; }
+sl-drawer::part(panel) { border-left: 1px solid var(--line); box-shadow: none; background: var(--bg); }
+.d { padding: 30px 32px 48px; }
+.d-top { display: flex; gap: 12px; align-items: flex-start; }
+.d-top > div { flex: 1; min-width: 0; }
+.d-eyebrow { color: var(--ink-3); }
+.d h2 { font-size: 30px; line-height: 1.15; font-weight: 500; margin-top: 8px; text-wrap: balance; }
+.d-pub { color: var(--ink-2); margin-top: 6px; font-size: 19px; }
+.d-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; color: var(--ink-2); }
+.d-desc { margin-top: 16px; font-size: 19px; line-height: 1.45; }
+.d-home { display: inline-block; margin-top: 12px; overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 26px 0 0; border-top: 1px solid var(--line); }
+.facts div { padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.facts dt { color: var(--ink-3); }
+.facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.facts dd small { display: block; color: var(--ink-3); font-size: 16.5px; }
+.d h3 { margin: 34px 0 12px; }
+.d h3 span { margin-left: 12px; font-size: 17px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.cmd { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.cmd code { flex: 1; min-width: 0; padding: 8px 10px; background: var(--fill); border: 1px solid var(--line-2); border-radius: 2px; overflow-x: auto; white-space: nowrap; }
+.cmd span { flex: none; width: 78px; font-size: 17px; color: var(--ink-3); }
+.callout { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 2px; font-size: 17.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.callout b { color: var(--ink); font-weight: 600; }
+.callout ol { margin: 8px 0 0; padding-left: 20px; }
+.meter { display: grid; grid-template-columns: 136px 1fr 62px; align-items: center; gap: 12px; padding: 3px 0; }
+.meter .track { height: 3px; background: var(--line-2); overflow: hidden; }
+.meter .track i { display: block; height: 100%; background: var(--ink); }
+.held { margin: 10px 0 0; padding-left: 20px; font-size: 17.5px; color: var(--ink-2); }
+.d sl-details { margin-top: -1px; }
+.d sl-details::part(base) { border: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); border-radius: 0; background: var(--bg); }
+.d sl-details::part(header) { padding: 12px 0; font-size: 19px; font-weight: 500; }
+.d sl-details::part(content) { padding: 0 0 16px; font-size: 17.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.d sl-details p + p, .d sl-details ul + p, .d sl-details p + pre { margin-top: 8px; }
+.d pre { margin: 0; padding: 12px; background: var(--fill); border: 1px solid var(--line-2); border-radius: 2px; overflow: auto; max-height: 440px; white-space: pre; color: var(--ink); line-height: 1.5; }
+.d pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rel { list-style: none; margin: 0; padding: 0; }
+.rel li { padding: 7px 0; border-bottom: 1px solid var(--line-2); }
+.rel li:last-child { border-bottom: 0; }
+.rel .how { color: var(--ink-3); }
+.d button[data-open] { all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgba(27, 29, 32, 0.45); }
+.d button[data-open]:hover { text-decoration-color: var(--ink); }
+.d button[data-open]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.rel small { display: block; color: var(--ink-3); font-size: 16.5px; }
+.d-foot { margin-top: 34px; font-size: 16.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="https://natural.inc/" aria-label="Natural Intelligence">
+    <svg viewBox="-104 -104 208 208" aria-hidden="true"><path fill="currentColor" transform="rotate(24)" d="M0 -100A50 50 0 0 1 0 0A50 50 0 0 0 0 100A99.995 99.995 0 0 1 0 -99.99A0.005 0.005 0 0 0 0 -100ZM0 -100A99.995 99.995 0 0 1 0 99.99A0.005 0.005 0 0 0 0 100A2.25 2.25 0 0 1 0 95.5A97.75 97.75 0 0 0 0 -100Z"/></svg>
+    <span>Natural Intelligence</span>
+  </a>
+  <a class="title" href="#overview">Open Financial Data</a>
+  <nav id="nav" aria-label="Views">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#sources" data-view="sources">Sources</a>
+    <a href="#graph" data-view="graph">Graph</a>
+  </nav>
+  <sl-input id="search" size="small" placeholder="Search sources, publishers, identifiers" clearable autocomplete="off" label="">
+    <sl-icon name="search" slot="prefix"></sl-icon>
+  </sl-input>
+  <span id="live"></span>
+  <a class="star" href="https://github.com/naturalintell/open-financial-data" target="_blank" rel="noopener" title="Star the project on GitHub">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.55 3.45.85 4.9L8 12.15 3.6 14.45l.85-4.9L.9 6.1l4.9-.7z"/></svg><span>Star<span class="long"> on GitHub</span></span><span class="stars" hidden></span>
+  </a>
+</header>
+
+<main>
+  <div id="notice" hidden></div>
+  <div id="filters" hidden></div>
+  <section id="overview" class="view">
+    <div id="overviewBody">
+      <div class="page"><div class="lead">
+        <h1>The most comprehensive open directory of financial datasets</h1>
+        <p>Public data sources from regulators, exchanges, central banks, courts and blockchains, each with its licence, size and Python fetch code. Free and open source.</p>
+        <div class="cta"><a class="star big" href="https://github.com/naturalintell/open-financial-data" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.55 3.45.85 4.9L8 12.15 3.6 14.45l.85-4.9L.9 6.1l4.9-.7z"/></svg><span>Star on GitHub</span></a></div>
+      </div></div>
+    </div>
+    <!-- site:pages -->
+  </section>
+  <section id="sources" class="view" hidden></section>
+  <section id="graph" class="view" hidden>
+    <canvas aria-label="Every source as a dot, grouped by vertical"></canvas>
+    <div id="gtools" class="float">
+      <sl-select id="colorBy" size="small" value="kind" hoist label="Colour by">
+        <span slot="prefix" class="muted">Colour</span>
+        <sl-option value="kind">Content</sl-option>
+        <sl-option value="status">Fetcher</sl-option>
+        <sl-option value="grade">Quality</sl-option>
+        <sl-option value="difficulty">Difficulty</sl-option>
+        <sl-option value="redist">Redistribution</sl-option>
+      </sl-select>
+      <ul id="glegend" class="legend"></ul>
+      <sl-switch id="allLinks" size="small">Relationships</sl-switch>
+    </div>
+    <sl-button-group id="gzoom" label="Zoom">
+      <sl-button size="small" data-zoom="in"><sl-icon name="plus-lg" label="Zoom in"></sl-icon></sl-button>
+      <sl-button size="small" data-zoom="out"><sl-icon name="dash-lg" label="Zoom out"></sl-icon></sl-button>
+      <sl-button size="small" data-zoom="fit">Fit</sl-button>
+    </sl-button-group>
+    <div id="ghint" class="float">Dot size is tokens. Hollow is blocked. Click a dot for details.</div>
+    <div id="tip" class="float"></div>
+  </section>
+  <sl-drawer id="drawer" contained no-header label="Source"><div id="detail" class="d"></div></sl-drawer>
+</main>
+
+<noscript><p style="padding:24px">This viewer needs JavaScript. The same directory is browsable as plain pages under <a href="sources/">sources/</a>.</p></noscript>
+
+<script type="module">
+const REPO = "https://github.com/naturalintell/open-financial-data";
+const QUICKSTART = `git clone ${REPO}\ncd open-financial-data\n./ofd search fomc\n./ofd show fomc-documents\n./ofd fetch fomc-documents --limit 5`;
+const STAR = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.5 4.9.7-3.55 3.45.85 4.9L8 12.15 3.6 14.45l.85-4.9L.9 6.1l4.9-.7z"/></svg>`;
+const starButton = size => `<a class="star ${size || ""}" href="${REPO}" target="_blank" rel="noopener">${STAR}<span>Star on GitHub</span><span class="stars" hidden></span></a>`;
+const $ = (selector, root = document) => root.querySelector(selector);
+
+/* ---------- text and number helpers ---------- */
+const ESCAPES = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
+const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, c => ESCAPES[c]);
+const safeUrl = url => (/^https?:\/\//i.test(String(url || "")) ? String(url) : "");
+const int = n => Math.round(n || 0).toLocaleString("en-US");
+function scaled(n, steps) {
+  for (const [size, suffix] of steps) {
+    if (n >= size) {
+      const v = n / size;
+      return (v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v.toFixed(2)).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + suffix;
+    }
+  }
+  return String(Math.round(n || 0));
+}
+const tokens = n => scaled(n || 0, [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e3, "K"]]);
+const bytes = n => scaled(n || 0, [[1e12, " TB"], [1e9, " GB"], [1e6, " MB"], [1e3, " KB"]]);
+const share = (part, whole) => (whole ? Math.round((100 * part) / whole) + "%" : "");
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---------- vocabulary: one label and one colour per value, used everywhere ---------- */
+const STATUS = {
+  tested: {label: "Tested live", color: "--good"},
+  needs_setup: {label: "Needs a key", color: "--warn"},
+  failed: {label: "Failing", color: "--crit"},
+  blocked: {label: "Blocked", color: "--none", ring: true},
+  untested: {label: "Untested", color: "--none"},
+};
+const KIND = {
+  tabular: {label: "Tables", color: "--c1"},
+  text: {label: "Prose", color: "--c2"},
+  mixed: {label: "Mixed", color: "--c3"},
+};
+const REDIST = {
+  yes: {label: "Open", color: "--good"},
+  conditional: {label: "Conditional", color: "--warn"},
+  unknown: {label: "Unknown", color: "--none"},
+  no: {label: "Not allowed", color: "--crit"},
+};
+const GRADE = {A: "--q5", B: "--q4", C: "--q3", D: "--q2", E: "--q1"};
+const DIFFICULTY = {1: "--q1", 2: "--q2", 3: "--q3", 4: "--q4", 5: "--q5"};
+const EDGE = {joins_on: "joins on", part_of: "part of", derived_from: "derived from", governs: "governs", implements: "implements",
+  influences: "influences", reports_on: "reports on", complements: "complements", supersedes: "supersedes"};
+const state = (meta, text) =>
+  `<span class="state"><i class="${meta.ring ? "ring" : ""}" style="background:var(${meta.color})"></i>${esc(text || meta.label)}</span>`;
+
+/* ---------- state ---------- */
+const S = {
+  g: null, nodes: [], byId: new Map(), adj: new Map(), vertical: new Map(),
+  view: "overview", sel: null, query: "", terms: [],
+  f: {vertical: [], status: [], kind: [], difficulty: [], redist: [], grade: []},
+  rows: [], match: new Set(), sort: {key: "quality", dir: -1}, limit: 200,
+  colorBy: "kind", allLinks: false, version: null,
+};
+const verticalLabel = id => (S.vertical.get(id) || {label: id}).label;
+const difficultyName = level => String((S.g && S.g.taxonomy.difficulty[level]) || "").split(":")[0];
+const FILTERS = [
+  {key: "vertical", label: "Vertical", of: n => n.vertical, options: () => S.g.taxonomy.verticals.map(v => [v.id, v.label])},
+  {key: "status", label: "Fetcher", of: n => n.status, options: () => ["tested", "needs_setup", "failed", "blocked"].map(s => [s, STATUS[s].label])},
+  {key: "kind", label: "Content", of: n => n.size.kind, options: () => Object.keys(KIND).map(k => [k, KIND[k].label])},
+  {key: "difficulty", label: "Difficulty", of: n => String(n.difficulty), options: () => [1, 2, 3, 4, 5].map(d => [String(d), d + " · " + difficultyName(d)])},
+  {key: "redist", label: "Redistribution", of: n => n.license.redistribution, options: () => Object.keys(REDIST).map(k => [k, REDIST[k].label])},
+  {key: "grade", label: "Quality", of: n => n.quality.grade, options: () => ["A", "B", "C", "D", "E"].map(g => [g, "Grade " + g])},
+];
+
+/* ---------- data ---------- */
+function ingest(g) {
+  S.g = g;
+  S.nodes = g.nodes.filter(n => !n.ghost);
+  S.byId = new Map(S.nodes.map(n => [n.id, n]));
+  S.vertical = new Map(g.taxonomy.verticals.map(v => [v.id, v]));
+  for (const n of S.nodes) {
+    n._hay = [n.id, n.name, n.publisher, n.description, (n.identifiers || []).join(" "), n.jurisdiction].join(" ").toLowerCase();
+    // Dot radius grows with the logarithm of the token count: the range spans eight orders of magnitude.
+    n._r = 2.3 + 1.45 * Math.max(0, Math.log10(Math.max(n.counted_tokens || 0, 1e5) / 1e6) + 1);
+  }
+  FULL.clear();
+  S.adj = new Map();
+  const link = (from, edge) => { if (!S.adj.has(from)) S.adj.set(from, []); S.adj.get(from).push(edge); };
+  for (const e of g.edges) {
+    if (!S.byId.has(e.source) || !S.byId.has(e.target)) continue;
+    link(e.source, {other: e.target, type: e.type, note: e.via || e.note || "", out: true});
+    link(e.target, {other: e.source, type: e.type, note: e.via || e.note || "", out: false});
+  }
+  layoutGraph();
+  renderFilters();
+  refilter();
+  renderOverview();
+}
+
+function refilter() {
+  S.terms = S.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const active = FILTERS.filter(F => S.f[F.key].length);
+  S.rows = S.nodes.filter(n => active.every(F => S.f[F.key].includes(F.of(n))) && S.terms.every(t => n._hay.includes(t)));
+  S.match = new Set(S.rows.map(n => n.id));
+  const {key, dir} = S.sort, q = S.query.toLowerCase();
+  const value = {
+    name: n => n.name.toLowerCase(), vertical: n => verticalLabel(n.vertical), status: n => STATUS[n.status].label,
+    quality: n => n.quality.score, difficulty: n => n.difficulty, redist: n => REDIST[n.license.redistribution].label,
+    bytes: n => n.size.bytes_estimate || 0, tokens: n => n.counted_tokens || 0,
+  }[key];
+  const direct = n => (q && (n.id.includes(q) || n.name.toLowerCase().includes(q)) ? 0 : 1);   // a name match beats a description match
+  S.rows.sort((a, b) => {
+    const va = value(a), vb = value(b);
+    return direct(a) - direct(b) || (va < vb ? -dir : va > vb ? dir : 0) || (b.counted_tokens || 0) - (a.counted_tokens || 0) || a.id.localeCompare(b.id);
+  });
+  S.limit = 200;
+  const count = $("#filters .count");
+  if (count) count.textContent = S.rows.length === S.nodes.length ? int(S.nodes.length) + " sources" : int(S.rows.length) + " of " + int(S.nodes.length) + " sources";
+  const clear = $("#clear");
+  if (clear) clear.hidden = !active.length && !S.query;
+  if (S.view === "sources") renderSources();
+  dirty();
+}
+
+/* ---------- overview ---------- */
+function renderOverview() {
+  const s = S.g.stats, a = s.available, st = s.by_status, kinds = a.tokens_by_kind;
+  const crypto = a.tokens_by_vertical.crypto || 0;
+  const split = (parts, total, thin) => `<div class="split${thin ? " thin" : ""}">` + parts.filter(p => p.value > 0).map(p =>
+    `<div class="part" title="${esc(p.label + ": " + p.text + " (" + share(p.value, total) + ")")}" style="flex:${p.value / total} 1 0;background:var(${p.color})">${!thin && p.value / total > 0.07 ? esc(p.text) : ""}</div>`).join("") + "</div>";
+  const legend = (parts, total) => `<ul class="legend">` + parts.map(p =>
+    `<li><i class="${p.ring ? "ring" : ""}" style="background:var(${p.color})"></i>${esc(p.label)}<span class="v">${esc(p.text)}<small>${share(p.value, total)}</small></span></li>`).join("") + "</ul>";
+
+  const content = Object.keys(KIND).map(k => ({label: KIND[k].label, color: KIND[k].color, value: kinds[k] || 0, text: tokens(kinds[k] || 0)}));
+  const fetchers = ["tested", "needs_setup", "failed", "blocked"].map(k => ({label: STATUS[k].label, color: STATUS[k].color, ring: STATUS[k].ring, value: st[k] || 0, text: int(st[k] || 0)}));
+
+  const tested = {};
+  for (const n of S.nodes) if (n.status === "tested") tested[n.vertical] = (tested[n.vertical] || 0) + 1;
+  const verticals = S.g.taxonomy.verticals.map(v => ({id: v.id, label: v.label, about: v.about, sources: s.by_vertical[v.id] || 0, tested: tested[v.id] || 0,
+    bytes: a.bytes_by_vertical[v.id] || 0, tokens: a.tokens_by_vertical[v.id] || 0})).sort((x, y) => y.sources - x.sources);
+  const most = Math.max(...verticals.map(v => v.sources), 1);
+  const grades = ["A", "B", "C", "D", "E"], mostGrade = Math.max(...grades.map(g => s.by_grade[g] || 0), 1);
+  const prose = S.nodes.filter(n => n.size.kind === "text" && n.status === "tested").sort((x, y) => (y.counted_tokens || 0) - (x.counted_tokens || 0)).slice(0, 8);
+
+  $("#overviewBody").innerHTML = `<div class="page">
+    <div class="lead">
+      <h1>The most comprehensive open directory of financial datasets</h1>
+      <p>${int(s.sources)} public data sources in ${s.countries} countries, each with its licence, size and Python fetch code. Free and open source.</p>
+      <div class="cta">${starButton("big")}<a class="quiet" href="#sources" data-view="sources">Browse the ${int(s.sources)} sources</a></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="label">Sources</div><div class="value">${int(s.sources)}</div></div>
+      <div class="tile"><div class="label">Tested live</div><div class="value">${int(st.tested || 0)}</div></div>
+      <div class="tile"><div class="label">Raw data, est.</div><div class="value">${esc(bytes(a.bytes))}</div></div>
+      <div class="tile"><div class="label">Tokens, est.</div><div class="value">${esc(tokens(a.tokens))}</div></div>
+    </div>
+    <div class="start">
+      <div><h2>Get data in two minutes</h2>
+        <p>Python 3.9 or newer. Nothing to install.</p></div>
+      <div><div class="copy">Copy<sl-copy-button value="${esc(QUICKSTART)}" copy-label="Copy the commands"></sl-copy-button></div>
+        <pre>${esc(QUICKSTART)}</pre></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>What the tokens are</h2>${split(content, a.tokens)}${legend(content, a.tokens)}
+        <p class="note">${share(crypto, a.tokens)} is crypto and on-chain tables.</p></div>
+      <div class="card"><h2>Fetchers</h2>${split(fetchers, s.sources, true)}${legend(fetchers, s.sources)}</div>
+    </div>
+    <div class="card wide"><h2>Verticals</h2>
+      <table><thead><tr><th>Vertical</th><th>Sources</th><th class="num">Tested live</th><th class="num">Raw data</th><th class="num">Tokens</th></tr></thead>
+      <tbody>${verticals.map(v => `<tr data-vertical="${esc(v.id)}" title="${esc(v.about || "")}"><td>${esc(v.label)}</td>
+        <td><span class="bar" style="width:${Math.max(2, Math.round((150 * v.sources) / most))}px"></span>${int(v.sources)}</td>
+        <td class="num">${int(v.tested)}</td><td class="num">${esc(bytes(v.bytes))}</td><td class="num">${esc(tokens(v.tokens))}</td></tr>`).join("")}</tbody></table></div>
+    <div class="grid2">
+      <div class="card"><h2>Quality<span>score out of 100</span></h2>
+        <table><tbody>${grades.map(g => `<tr data-grade="${g}"><td style="width:36px"><span class="grade">${g}</span></td><td>${esc(s.quality.meaning[g])}</td>
+          <td style="width:150px;white-space:nowrap"><span class="bar" style="width:${Math.max(2, Math.round((80 * (s.by_grade[g] || 0)) / mostGrade))}px"></span>${int(s.by_grade[g] || 0)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="card"><h2>Largest sources of prose<span>tested live</span></h2>
+        <table><tbody>${prose.map(n => `<tr data-id="${esc(n.id)}"><td>${esc(n.name)}<div class="muted" style="font-size:16px">${esc(n.publisher)}</div></td><td class="num">${esc(tokens(n.counted_tokens))}</td></tr>`).join("")}</tbody></table></div>
+    </div>
+    <div class="closing">
+      <p>Free and open source. If it saves you time, give it a star.</p>
+      <div class="cta">${starButton("big")}<a class="quiet" href="${REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Add a source</a></div>
+      <p class="fine">MIT code · CC BY 4.0 catalogue · data stays with its publishers · by <a href="https://natural.inc/">Natural Intelligence</a></p>
+    </div>
+  </div>`;
+  showStars();
+}
+$("#overview").addEventListener("click", e => {
+  const row = e.target.closest("tr");
+  if (!row) return;
+  if (row.dataset.id) select(row.dataset.id);
+  else if (row.dataset.vertical) setFilters({vertical: [row.dataset.vertical]});
+  else if (row.dataset.grade) setFilters({grade: [row.dataset.grade]});
+});
+
+/* ---------- filters ---------- */
+function renderFilters() {
+  const counts = F => { const c = {}; for (const n of S.nodes) c[F.of(n)] = (c[F.of(n)] || 0) + 1; return c; };
+  $("#filters").innerHTML = FILTERS.map(F => {
+    const c = counts(F);
+    return `<sl-select data-filter="${F.key}" size="small" multiple clearable hoist max-options-visible="1" placeholder="${esc(F.label)}" label="${esc(F.label)}">` +
+      F.options().map(([value, label]) => `<sl-option value="${esc(value)}">${esc(label)}<span slot="suffix" class="muted">${int(c[value] || 0)}</span></sl-option>`).join("") + "</sl-select>";
+  }).join("") + `<span class="count"></span><sl-button id="clear" size="small" variant="text" hidden>Clear</sl-button>`;
+  for (const F of FILTERS) $(`[data-filter="${F.key}"]`).value = S.f[F.key];
+}
+function setFilters(values) {
+  for (const F of FILTERS) {
+    S.f[F.key] = values[F.key] || [];
+    const select = $(`[data-filter="${F.key}"]`);
+    if (select) select.value = S.f[F.key];
+  }
+  S.query = "";
+  $("#search").value = "";
+  setView("sources");
+  refilter();
+}
+$("#filters").addEventListener("sl-change", e => {
+  const key = e.target.dataset.filter;
+  if (!key) return;
+  S.f[key] = [].concat(e.target.value || []);
+  refilter();
+});
+$("#filters").addEventListener("click", e => { if (e.target.closest("#clear")) setFilters({}); });
+
+/* ---------- sources table ---------- */
+const COLUMNS = [
+  {key: "name", label: "Source"}, {key: "vertical", label: "Vertical", narrow: "c1"}, {key: "status", label: "Fetcher"},
+  {key: "quality", label: "Quality", num: true, high: true}, {key: "difficulty", label: "Difficulty", num: true, narrow: "c2"}, {key: "redist", label: "Redistribution", narrow: "c2"},
+  {key: "bytes", label: "Raw size", num: true, high: true, narrow: "c2"}, {key: "tokens", label: "Tokens", num: true, high: true},
+];
+function renderSources() {
+  const rows = S.rows.slice(0, S.limit);
+  const head = COLUMNS.map(c => `<th data-sort="${c.key}" class="${(c.num ? "num " : "") + (c.narrow || "")}"${S.sort.key === c.key ? ` aria-sort="${S.sort.dir > 0 ? "ascending" : "descending"}"` : ""}>${c.label}</th>`).join("");
+  const body = rows.map(n => `<tr data-id="${esc(n.id)}" class="${n.id === S.sel ? "on" : ""}">
+    <td class="src"><div class="nm">${esc(n.name)}</div><div class="sub">${esc(n.publisher)} · ${esc(n.id)}</div></td>
+    <td class="c1">${esc(verticalLabel(n.vertical))}</td><td>${state(STATUS[n.status])}</td>
+    <td class="num"><span class="grade">${esc(n.quality.grade)}</span> <span class="muted">${n.quality.score}</span></td>
+    <td class="num c2" title="${esc(difficultyName(n.difficulty))}">${n.difficulty}</td><td class="c2">${esc(REDIST[n.license.redistribution].label)}</td>
+    <td class="num c2">${esc(bytes(n.size.bytes_estimate))}</td><td class="num">${esc(tokens(n.counted_tokens))}</td></tr>`).join("");
+  const more = S.rows.length > rows.length
+    ? `<sl-button id="more" size="small">Show ${int(Math.min(200, S.rows.length - rows.length))} more</sl-button>${int(rows.length)} of ${int(S.rows.length)} shown` : "";
+  $("#sources").innerHTML = rows.length
+    ? `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><div class="more">${more}</div>`
+    : `<div class="empty">No source matches. Try fewer filters or a shorter search.</div>`;
+}
+$("#sources").addEventListener("click", e => {
+  const th = e.target.closest("th[data-sort]");
+  if (th) {
+    const column = COLUMNS.find(c => c.key === th.dataset.sort);   // a first click shows the largest first where larger is the point
+    S.sort = {key: column.key, dir: S.sort.key === column.key ? -S.sort.dir : column.high ? -1 : 1};
+    return refilter();
+  }
+  if (e.target.closest("#more")) { S.limit += 200; return renderSources(); }
+  const row = e.target.closest("tr[data-id]");
+  if (row) select(row.dataset.id);
+});
+
+/* ---------- the side panel: everything about one source ---------- */
+function detailHead(n) {
+  return `<div class="d-top"><div>
+      <div class="d-eyebrow">${esc(verticalLabel(n.vertical))} · ${esc(n.jurisdiction)}</div>
+      <h2>${esc(n.name)}</h2><div class="d-pub">${esc(n.publisher)}</div></div>
+      <sl-icon-button id="closeDetail" name="x-lg" label="Close"></sl-icon-button></div>
+    <div class="d-tags">${state(STATUS[n.status])}${state(KIND[n.size.kind])}<span><span class="grade">${esc(n.quality.grade)}</span> ${n.quality.score} of 100</span></div>
+    <p class="d-desc">${esc(n.description)}</p>`;
+}
+function renderDetail(n) {
+  const size = n.size, lic = n.license, q = n.quality, t = n.test || {}, fetcher = n.fetch || {}, setup = n.manual_setup || {};
+  const box = (title, inner) => (inner ? `<sl-details summary="${esc(title)}">${inner}</sl-details>` : "");
+  const para = text => (text ? `<p>${esc(text)}</p>` : "");
+  const fact = (label, value, small) => (value ? `<div><dt>${esc(label)}</dt><dd>${value}${small ? `<small>${esc(small)}</small>` : ""}</dd></div>` : "");
+  const external = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  const home = safeUrl(n.homepage), tested = String(t.tested_at || "").slice(0, 10);
+  const unique = size.unique_fraction == null ? 1 : size.unique_fraction;
+  const tokenNote = size.corpus_value === "marginal" ? "counted as zero: marginal content"
+    : unique < 1 ? tokens(size.tokens_estimate) + " before overlap with other sources" : "";
+
+  let get = "";
+  if (n.has_fetch) {
+    const sample = `./ofd fetch ${n.id} --limit ${fetcher.sample_limit || 5}`, full = `./ofd fetch ${n.id}`;
+    get += `<div class="cmd"><span>A sample</span><code>${esc(sample)}</code><sl-copy-button value="${esc(sample)}"></sl-copy-button></div>
+      <div class="cmd"><span>Everything</span><code>${esc(full)}</code><sl-copy-button value="${esc(full)}"></sl-copy-button></div>`;
+  }
+  if (n.status === "tested") get += `<p class="note">Passed a live test on ${esc(tested)}: ${int(t.n_files)} file${t.n_files === 1 ? "" : "s"}, ${esc(bytes(t.total_bytes))} in ${esc(t.duration_s)} s.</p>`;
+  if (n.status === "needs_setup") get += `<div class="callout"><b>Needs a manual step first.</b>${(setup.env || []).length ? " Set " + setup.env.map(v => `<code>${esc(v)}</code>`).join(", ") + " in .env." : ""}
+    ${(setup.steps || []).length ? "<ol>" + setup.steps.map(step => `<li>${esc(step)}</li>`).join("") + "</ol>" : ""}</div>`;
+  if (n.status === "failed") get += `<div class="callout"><b>Failed its last live test</b> on ${esc(tested)}. ${esc(errorLine(t.error))}</div>`;
+  if (n.status === "blocked") get += `<div class="callout"><b>No fetcher: this source cannot be collected by a script.</b> ${esc(fetcher.blocked_reason || "")}</div>`;
+
+  const parts = S.g.stats.quality.parts, names = {value: "Content value", access: "Ease of access", verification: "Verification", licence: "Licence", documentation: "Documentation"};
+  const meters = Object.keys(parts).map(k => {
+    const got = Math.round((q.parts || {})[k] || 0);
+    return `<div class="meter"><span>${names[k] || esc(k)}</span><div class="track"><i style="width:${(100 * got) / parts[k]}%"></i></div><span class="num muted">${got} / ${parts[k]}</span></div>`;
+  }).join("");
+
+  const side = (list, key, out) => (list || []).filter(e => S.byId.has(e[key])).map(e => ({other: e[key], type: e.type, note: e.note || e.via || "", out}));
+  const outgoing = side(n.outgoing_edges, "target", true), incoming = side(n.incoming_edges, "source", false), edges = outgoing.concat(incoming);
+  const open = id => `<button data-open="${esc(id)}">${esc(S.byId.get(id).name)}</button>`;
+  const relation = e => `<li>${e.out ? `<span class="how">${esc(EDGE[e.type] || e.type)}</span> ${open(e.other)}` : `${open(e.other)} <span class="how">${esc(EDGE[e.type] || e.type)} this</span>`}${e.note ? `<small>${esc(e.note)}</small>` : ""}</li>`;
+  const relations = (outgoing.length ? `<ul class="rel">${outgoing.map(relation).join("")}</ul>` : "") +
+    (incoming.length ? `<p class="muted">Other sources that point here</p><ul class="rel">${incoming.map(relation).join("")}</ul>` : "");
+  const usedAs = {yes: "used", consulted: "consulted", no: "not used"};
+  const priorArt = (n.prior_art || []).map(p =>
+    `<li>${safeUrl(p.url) ? external(p.url, p.name) : esc(p.name)} <span class="how">${esc([p.license, usedAs[p.used]].filter(Boolean).join(" · "))}</span>${p.notes ? `<small>${esc(p.notes)}</small>` : ""}</li>`).join("");
+  const leads = (n.leads || []).map(l => `<li>${safeUrl(l.url) ? external(l.url, l.name) : esc(l.name)}${l.why ? `<small>${esc(l.why)}</small>` : ""}</li>`).join("");
+  const overlaps = (size.overlaps_with || []).filter(id => S.byId.has(id)).map(open).join(", ");
+
+  $("#detail").innerHTML = `${detailHead(n)}
+    ${home ? `<span class="d-home">${external(home, home.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</span>` : ""}
+    <dl class="facts">
+      ${fact("Tokens", esc(tokens(n.counted_tokens)), tokenNote)}
+      ${fact("Raw size", esc(bytes(size.bytes_estimate)), size.records_estimate ? int(size.records_estimate) + " records" : "")}
+      ${fact("Difficulty", n.difficulty.level + " of 5", difficultyName(n.difficulty.level))}
+      ${fact("Redistribution", esc(REDIST[lic.redistribution].label), lic.name)}
+      ${fact("Access", esc([n.access.method, n.access.auth === "none" ? "no key" : n.access.auth].filter(Boolean).join(" · ")))}
+      ${fact("Updated", esc(n.update_frequency))}
+      ${fact("Coverage", esc([n.coverage && n.coverage.start, n.coverage && n.coverage.end].filter(Boolean).join(" to ")))}
+      ${fact("Formats", esc((n.formats || []).join(", ")))}
+      ${fact("Identifiers", esc((n.identifiers || []).join(", ")))}
+      ${fact("Estimate confidence", esc(size.confidence))}
+    </dl>
+    <h3>Get it</h3>${get}
+    <h3>Quality<span>${esc(S.g.stats.quality.meaning[q.grade] || "")}</span></h3>${meters}
+    ${(q.reasons || []).length ? `<ul class="held">${q.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    <h3>Details</h3>
+    ${box("How the size was estimated", para(size.method) + (overlaps ? `<p>Overlaps with ${overlaps}; ${Math.round(unique * 100)}% of it is counted here.</p>` : ""))}
+    ${box("Licence", para(lic.name) + para(lic.notes) + (safeUrl(lic.url) ? `<p>${external(lic.url, "Read the terms")}</p>` : ""))}
+    ${box("Access and endpoints", para(n.difficulty.notes) + para(n.access.rate_limit ? "Rate limit: " + n.access.rate_limit : "") +
+      ((n.access.endpoints || []).length ? `<pre class="wrap">${esc(n.access.endpoints.join("\n"))}</pre>` : ""))}
+    ${box("Notes for the full run", para(fetcher.full_fetch_notes))}
+    ${n.has_fetch ? `<sl-details id="codeBox" summary="fetch.py"><pre>Loading…</pre></sl-details>` : ""}
+    ${box("Sample from the last test", t.preview ? `<pre class="wrap">${esc(t.preview)}</pre>` : "")}
+    ${box("Relationships (" + edges.length + ")", relations)}
+    ${box("Prior art (" + (n.prior_art || []).length + ")", priorArt ? `<ul class="rel">${priorArt}</ul>` + para(n.prior_art_searched ? "Searched: " + n.prior_art_searched : "") : "")}
+    ${box("Related datasets not yet catalogued (" + (n.leads || []).length + ")", leads ? `<ul class="rel">${leads}</ul>` : "")}
+    <p class="d-foot">${esc(n.id)} · ${external(REPO + "/tree/main/" + n.path, n.path)}<br>Useful? ${external(REPO, "Star the project on GitHub")}.</p>`;
+}
+/* The line of a recorded error that says what went wrong: the exception, not the tail of an HTML error page. */
+function errorLine(error) {
+  const lines = String(error || "").split("\n").map(line => line.trim()).filter(Boolean);
+  const hit = lines.slice().reverse().find(line => /^[\w.]*(Error|Exception)\b|^timeout/i.test(line)) || lines[lines.length - 1] || "";
+  return hit.length > 260 ? hit.slice(0, 260) + "…" : hit;
+}
+$("#detail").addEventListener("click", e => {
+  if (e.target.closest("#closeDetail")) return select(null);
+  const open = e.target.closest("[data-open]");
+  if (open) select(open.dataset.open);
+});
+$("#detail").addEventListener("sl-show", async e => {
+  const box = e.target.closest("#codeBox");
+  if (!box || box.dataset.loaded) return;
+  box.dataset.loaded = "1";
+  const pre = $("pre", box);
+  try {
+    const response = await fetch("data/code/" + encodeURIComponent(S.sel) + ".txt");
+    pre.textContent = response.ok ? await response.text() : "The code could not be loaded (HTTP " + response.status + ").";
+  } catch (error) { pre.textContent = "The code could not be loaded."; }
+});
+
+/* The graph holds a short record of every source. The full one is fetched when a source is opened. */
+const FULL = new Map();
+async function showDetail(id) {
+  if (!FULL.has(id)) {
+    $("#detail").innerHTML = detailHead(S.byId.get(id)) + `<p class="note" id="loading">Loading the full record…</p>`;
+    try {
+      const response = await fetch("data/source/" + encodeURIComponent(id) + ".json", {cache: "no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      FULL.set(id, await response.json());
+    } catch (error) {
+      if (S.sel === id) $("#loading").textContent = "The full record could not be loaded.";
+      return;
+    }
+  }
+  if (S.sel === id) renderDetail(FULL.get(id));
+}
+function select(id) {
+  S.sel = id && S.byId.has(id) ? id : null;
+  const drawer = $("#drawer");
+  $("main").classList.toggle("open", !!S.sel);
+  if (S.sel) {
+    showDetail(S.sel);
+    const body = drawer.shadowRoot && drawer.shadowRoot.querySelector('[part~="body"]');
+    if (body) body.scrollTop = 0;
+  }
+  drawer.open = !!S.sel;
+  for (const row of document.querySelectorAll("#sources tr.on")) row.classList.remove("on");
+  const row = S.sel && $(`#sources tr[data-id="${CSS.escape(S.sel)}"]`);
+  if (row) row.classList.add("on");
+  writeHash();
+  dirty();
+}
+
+/* ---------- graph: one cluster per vertical, positions fixed so nothing jitters ---------- */
+const G = {canvas: $("#graph canvas"), ctx: null, W: 0, H: 0, dpr: 1, cam: {x: 0, y: 0, k: 1}, clusters: [], hover: null, raf: 0, fitted: false, labels: [], pal: {}};
+G.ctx = G.canvas.getContext("2d");
+function layoutGraph() {
+  const groups = new Map();
+  for (const n of S.nodes) { if (!groups.has(n.vertical)) groups.set(n.vertical, []); groups.get(n.vertical).push(n); }
+  const clusters = [];
+  for (const [key, nodes] of groups) {
+    // A sunflower spiral, largest dot in the middle: dense, stable and cheap.
+    nodes.sort((a, b) => b._r - a._r || a.id.localeCompare(b.id));
+    let area = 0, radius = 0;
+    nodes.forEach((n, i) => {
+      area += (n._r + 2.1) ** 2;
+      const rho = i ? 1.16 * Math.sqrt(area) : 0, theta = i * 2.399963;
+      n._lx = rho * Math.cos(theta);
+      n._ly = rho * Math.sin(theta);
+      radius = Math.max(radius, rho + n._r);
+    });
+    clusters.push({key, nodes, R: radius + 16, label: verticalLabel(key)});
+  }
+  // Shelves: clusters in rows, largest first, each in a cell wide enough for its name.
+  clusters.sort((a, b) => b.R - a.R);
+  const HEAD = 84, cells = clusters.map(c => ({c, w: Math.max(2 * c.R + 36, 400), h: 2 * c.R + HEAD}));
+  const wrap = Math.sqrt(cells.reduce((sum, cell) => sum + cell.w * cell.h, 0) * 2.6), rows = [];
+  let row = [], width = 0;
+  for (const cell of cells) {
+    if (row.length && width + cell.w > wrap) { rows.push(row); row = []; width = 0; }
+    row.push(cell);
+    width += cell.w;
+  }
+  if (row.length) rows.push(row);
+  let y = 0;
+  for (const cellsInRow of rows) {
+    const h = Math.max(...cellsInRow.map(cell => cell.h));
+    let x = -cellsInRow.reduce((sum, cell) => sum + cell.w, 0) / 2;
+    for (const cell of cellsInRow) {
+      const c = cell.c;
+      c.x = x + cell.w / 2; c.y = y + HEAD + (h - HEAD) / 2; c.w = cell.w;
+      x += cell.w;
+      for (const n of c.nodes) { n.x = c.x + n._lx; n.y = c.y + n._ly; }
+    }
+    y += h + 26;
+  }
+  G.clusters = clusters;
+  G.fitted = false;
+}
+function palette() {
+  const names = ["--bg", "--fill", "--line", "--ink", "--ink-2", "--ink-3", "--c1", "--c2", "--c3", "--good", "--warn", "--crit", "--none", "--q1", "--q2", "--q3", "--q4", "--q5"];
+  G.pal = Object.fromEntries(names.map(name => [name, css(name)]));
+}
+function colorOf(n) {
+  switch (S.colorBy) {
+    case "status": return G.pal[STATUS[n.status].color];
+    case "grade": return G.pal[GRADE[n.quality.grade]];
+    case "difficulty": return G.pal[DIFFICULTY[n.difficulty]];
+    case "redist": return G.pal[REDIST[n.license.redistribution].color];
+    default: return G.pal[KIND[n.size.kind].color];
+  }
+}
+function renderLegend() {
+  const items = {
+    kind: Object.values(KIND), status: ["tested", "needs_setup", "failed", "blocked"].map(k => STATUS[k]), redist: Object.values(REDIST),
+    grade: ["A", "B", "C", "D", "E"].map(g => ({label: "Grade " + g, color: GRADE[g]})),
+    difficulty: [1, 2, 3, 4, 5].map(d => ({label: d + " · " + difficultyName(d), color: DIFFICULTY[d]})),
+  }[S.colorBy];
+  $("#glegend").innerHTML = items.map(i => `<li><i class="${i.ring ? "ring" : ""}" style="background:var(${i.color})"></i>${esc(i.label)}</li>`).join("");
+}
+function dirty() { if (!G.raf) G.raf = requestAnimationFrame(() => { G.raf = 0; draw(); }); }
+function resize() {
+  const r = G.canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  // When the panel opens the canvas narrows: keep the picture where it was, then bring the selected dot into view.
+  if (G.fitted && G.W) { G.cam.x += (G.W - r.width) / 2; G.cam.y += (G.H - r.height) / 2; }
+  G.dpr = window.devicePixelRatio || 1; G.W = r.width; G.H = r.height;
+  G.canvas.width = Math.round(G.W * G.dpr);
+  G.canvas.height = Math.round(G.H * G.dpr);
+  if (!G.fitted && G.clusters.length) { fit(); G.fitted = true; }
+  const n = S.sel && S.byId.get(S.sel);
+  if (n) {
+    const sx = G.W / 2 + G.cam.x + n.x * G.cam.k, sy = G.H / 2 + G.cam.y + n.y * G.cam.k, edge = 80;
+    if (sx > G.W - edge) G.cam.x -= sx - (G.W - edge); else if (sx < edge) G.cam.x += edge - sx;
+    if (sy > G.H - edge) G.cam.y -= sy - (G.H - edge); else if (sy < edge) G.cam.y += edge - sy;
+  }
+  dirty();
+}
+new ResizeObserver(resize).observe($("#graph"));
+function fit(only) {
+  const list = only ? [only] : G.clusters;
+  if (!list.length || !G.W) return;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const c of list) { x0 = Math.min(x0, c.x - c.w / 2); x1 = Math.max(x1, c.x + c.w / 2); y0 = Math.min(y0, c.y - c.R - 70); y1 = Math.max(y1, c.y + c.R); }
+  const k = Math.min((G.W - 48) / (x1 - x0), (G.H - 136) / (y1 - y0));   // room for the toolbar above and the hint below
+  G.cam = {k, x: (-(x0 + x1) / 2) * k, y: (-(y0 + y1) / 2) * k + 14};
+  dirty();
+}
+function draw() {
+  const {ctx, W, H, dpr, pal} = G;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (!S.g || S.view !== "graph" || !W) return;
+  const {x, y, k} = G.cam;
+  ctx.translate(W / 2 + x, H / 2 + y);
+  ctx.scale(k, k);
+  const focusId = G.hover || S.sel, focus = focusId && S.byId.get(focusId);
+  const near = new Set(focus ? (S.adj.get(focusId) || []).map(e => e.other) : []);
+  const font = (weight, px) => `${weight} ${px}px "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif`;
+
+  // Clusters and their names.
+  G.labels = [];
+  for (const c of G.clusters) {
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.R, 0, 7);
+    ctx.fillStyle = pal["--fill"]; ctx.fill();
+    ctx.strokeStyle = pal["--line"]; ctx.lineWidth = 1 / k; ctx.stroke();
+    const px = Math.min(19, Math.max(13.5, 15.5 * Math.sqrt(k))) / k, shown = c.nodes.filter(n => S.match.has(n.id)).length;
+    const count = shown === c.nodes.length ? String(shown) : shown + " of " + c.nodes.length;
+    const gap = px * 0.45, bold = font(600, px), plain = font(400, px), leading = px * 1.25;
+    ctx.font = plain;
+    const countWidth = ctx.measureText(count).width;
+    ctx.font = bold;
+    let lines = [c.label];
+    if (ctx.measureText(c.label).width + gap + countWidth > c.w - 26) {
+      // Too long for one line: break at the word that leaves the two lines most alike.
+      const words = c.label.split(" ");
+      let best = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const first = words.slice(0, i).join(" "), second = words.slice(i).join(" ");
+        const wide = Math.max(ctx.measureText(first).width, ctx.measureText(second).width + gap + countWidth);
+        if (wide < best) { best = wide; lines = [first, second]; }
+      }
+    }
+    const base = c.y - c.R - 9 / k;
+    let widest = 0;
+    ctx.textAlign = "left"; ctx.globalAlpha = shown ? 1 : 0.35;
+    lines.forEach((line, i) => {
+      const last = i === lines.length - 1, y = base - (lines.length - 1 - i) * leading;
+      ctx.font = bold;
+      const nameWidth = ctx.measureText(line).width, total = nameWidth + (last ? gap + countWidth : 0);
+      ctx.fillStyle = pal["--ink"]; ctx.fillText(line, c.x - total / 2, y);
+      if (last) { ctx.font = plain; ctx.fillStyle = pal["--ink-3"]; ctx.fillText(count, c.x - total / 2 + nameWidth + gap, y); }
+      widest = Math.max(widest, total);
+    });
+    ctx.globalAlpha = 1;
+    G.labels.push({c, x: c.x - widest / 2, y: base - lines.length * leading, w: widest, h: lines.length * leading + px * 0.3});
+  }
+
+  // Relationships: all of them faintly on request, or those of the source in focus.
+  if (S.allLinks && !focus) {
+    ctx.beginPath(); ctx.strokeStyle = pal["--ink-3"]; ctx.globalAlpha = 0.08; ctx.lineWidth = 0.7 / k;
+    for (const e of S.g.edges) {
+      if (!S.match.has(e.source) || !S.match.has(e.target)) continue;
+      const a = S.byId.get(e.source), b = S.byId.get(e.target);
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  if (focus) {
+    ctx.beginPath(); ctx.strokeStyle = pal["--ink-2"]; ctx.globalAlpha = 0.45; ctx.lineWidth = 1 / k;
+    for (const id of near) {
+      const t = S.byId.get(id), mx = (focus.x + t.x) / 2, my = (focus.y + t.y) / 2, dx = t.x - focus.x, dy = t.y - focus.y;
+      ctx.moveTo(focus.x, focus.y); ctx.quadraticCurveTo(mx - dy * 0.12, my + dx * 0.12, t.x, t.y);
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+
+  // Sources, then the names of those worth naming at this zoom.
+  const named = [], left = (-W / 2 - x) / k - 20, right = (W / 2 - x) / k + 20, topEdge = (-H / 2 - y) / k - 20, bottom = (H / 2 - y) / k + 20;
+  for (const c of G.clusters) c.nodes.forEach((n, i) => {
+    if (n.x < left || n.x > right || n.y < topEdge || n.y > bottom) return;
+    const matched = S.match.has(n.id), isFocus = n.id === focusId, isNear = near.has(n.id);
+    ctx.globalAlpha = isFocus || isNear ? 1 : (matched ? 1 : 0.12) * (focus ? 0.3 : 1);
+    ctx.beginPath(); ctx.arc(n.x, n.y, n._r, 0, 7);
+    if (n.status === "blocked") {
+      ctx.fillStyle = pal["--bg"]; ctx.fill();
+      ctx.strokeStyle = pal["--none"]; ctx.lineWidth = 1.3 / Math.max(k, 0.6); ctx.stroke();
+    } else { ctx.fillStyle = colorOf(n); ctx.fill(); }
+    if (n.id === S.sel) { ctx.strokeStyle = pal["--ink"]; ctx.lineWidth = 2 / k; ctx.beginPath(); ctx.arc(n.x, n.y, n._r + 3 / k + 1.5, 0, 7); ctx.stroke(); }
+    if (isFocus || (isNear && (near.size <= 12 || i < 1)) || (matched && !focus && (k > 2.1 || (k > 1.35 && i < 8) || (S.query && S.rows.length <= 40)))) named.push([n, isFocus]);
+  });
+  ctx.globalAlpha = 1; ctx.textAlign = "left"; ctx.lineJoin = "round";
+  for (const [n, isFocus] of named.slice(0, 260)) {
+    const px = (isFocus ? 15.5 : 14) / k, text = n.name.length > 44 ? n.name.slice(0, 42) + "…" : n.name;
+    ctx.font = font(isFocus ? 600 : 400, px);
+    ctx.lineWidth = 3 / k; ctx.strokeStyle = pal["--bg"]; ctx.strokeText(text, n.x + n._r + 4 / k, n.y + px * 0.35);
+    ctx.fillStyle = isFocus ? pal["--ink"] : pal["--ink-2"]; ctx.fillText(text, n.x + n._r + 4 / k, n.y + px * 0.35);
+  }
+}
+const toWorld = (px, py) => ({x: (px - G.W / 2 - G.cam.x) / G.cam.k, y: (py - G.H / 2 - G.cam.y) / G.cam.k});
+function nodeAt(px, py) {
+  const p = toWorld(px, py);
+  let best = null, bestDistance = Infinity;
+  for (const n of S.rows) {
+    const d = Math.hypot(n.x - p.x, n.y - p.y) - n._r;
+    if (d < 5 / G.cam.k && d < bestDistance) { bestDistance = d; best = n; }
+  }
+  return best;
+}
+function labelAt(px, py) {
+  const p = toWorld(px, py);
+  return G.labels.find(b => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+}
+function zoomBy(factor, px = G.W / 2, py = G.H / 2) {
+  const k = Math.max(0.08, Math.min(12, G.cam.k * factor)), ratio = k / G.cam.k;
+  G.cam = {k, x: px - G.W / 2 - (px - G.W / 2 - G.cam.x) * ratio, y: py - G.H / 2 - (py - G.H / 2 - G.cam.y) * ratio};
+  dirty();
+}
+let drag = null;
+const local = e => { const r = G.canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+G.canvas.addEventListener("mousedown", e => { drag = {sx: e.clientX, sy: e.clientY, x: G.cam.x, y: G.cam.y, moved: false}; G.canvas.classList.add("drag"); });
+window.addEventListener("mousemove", e => {
+  const tip = $("#tip");
+  if (drag) {
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    G.cam.x = drag.x + dx; G.cam.y = drag.y + dy;
+    tip.style.display = "none";
+    return dirty();
+  }
+  if (e.target !== G.canvas) {
+    if (G.hover) { G.hover = null; dirty(); }
+    tip.style.display = "none";
+    return;
+  }
+  const [px, py] = local(e), n = nodeAt(px, py);
+  G.canvas.classList.toggle("point", !!n || !!labelAt(px, py));
+  if ((n ? n.id : null) !== G.hover) { G.hover = n ? n.id : null; dirty(); }
+  if (!n) { tip.style.display = "none"; return; }
+  tip.innerHTML = `<b>${esc(n.name)}</b><span class="muted">${esc(verticalLabel(n.vertical))}</span><br>${esc(tokens(n.counted_tokens))} tokens · ${esc(bytes(n.size.bytes_estimate))} · ${esc(STATUS[n.status].label)}`;
+  tip.style.display = "block";
+  tip.style.left = Math.min(px + 14, G.W - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(py + 14, G.H - tip.offsetHeight - 8) + "px";
+});
+window.addEventListener("mouseup", e => {
+  if (!drag) return;
+  const moved = drag.moved;
+  drag = null;
+  G.canvas.classList.remove("drag");
+  if (moved || e.target !== G.canvas) return;
+  const [px, py] = local(e), n = nodeAt(px, py), label = !n && labelAt(px, py);
+  if (label) fit(label.c); else select(n ? n.id : null);
+});
+G.canvas.addEventListener("wheel", e => { e.preventDefault(); const [px, py] = local(e); zoomBy(Math.exp(-e.deltaY * 0.0015), px, py); }, {passive: false});
+$("#gzoom").addEventListener("click", e => {
+  const button = e.target.closest("[data-zoom]");
+  if (!button) return;
+  if (button.dataset.zoom === "fit") fit(); else zoomBy(button.dataset.zoom === "in" ? 1.5 : 1 / 1.5);
+});
+$("#colorBy").addEventListener("sl-change", e => { S.colorBy = e.target.value; renderLegend(); dirty(); });
+$("#allLinks").addEventListener("sl-change", e => { S.allLinks = e.target.checked; dirty(); });
+
+/* ---------- navigation and search ---------- */
+function setView(view) {
+  S.view = view;
+  for (const name of ["overview", "sources", "graph"]) $("#" + name).hidden = name !== view;
+  $("#filters").hidden = view === "overview" || !S.g;
+  for (const link of document.querySelectorAll("#nav a")) {
+    if (link.dataset.view === view) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  }
+  if (view === "sources" && S.g) renderSources();
+  if (view === "graph") { renderLegend(); resize(); }
+  writeHash();
+}
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[data-view]");
+  if (!link) return;
+  e.preventDefault();   // the address is written by setView, which keeps an open source open
+  setView(link.dataset.view);
+});
+$("#search").addEventListener("sl-input", e => {
+  S.query = e.target.value.trim();
+  if (S.query && S.view === "overview") setView("sources");
+  refilter();
+});
+$("#search").addEventListener("sl-clear", () => { S.query = ""; refilter(); });
+document.addEventListener("keydown", e => {
+  const typing = e.composedPath().some(el => el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+  if (e.key === "Escape" && S.sel) select(null);
+  else if (e.key === "/" && !typing) { e.preventDefault(); $("#search").focus(); }
+});
+/* ---------- the star count ---------- */
+/* GitHub gives the count for a public repository; if it will not, the buttons simply carry no number. */
+async function loadStars() {
+  try {
+    let n = Number(sessionStorage.getItem("ofd-stars")) || 0;
+    if (!n) {
+      const r = await fetch(REPO.replace("github.com/", "api.github.com/repos/"), {headers: {Accept: "application/vnd.github+json"}});
+      if (!r.ok) return;
+      n = Number((await r.json()).stargazers_count) || 0;
+      sessionStorage.setItem("ofd-stars", String(n));
+    }
+    S.stars = n;
+    showStars();
+  } catch (e) { /* offline, or storage is off: no count */ }
+}
+function showStars() {
+  if (!S.stars) return;
+  for (const el of document.querySelectorAll(".stars")) { el.textContent = int(S.stars); el.hidden = false; }
+}
+
+/* ---------- address bar and live updates ---------- */
+const VIEWS = {overview: "overview", sources: "sources", table: "sources", graph: "graph"};
+function readHash() {
+  const [view, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+  return {view: VIEWS[view] || "overview", id: id || null};
+}
+function writeHash() {
+  const hash = "#" + S.view + (S.sel ? "/" + S.sel : "");
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+window.addEventListener("hashchange", () => {
+  const h = readHash();
+  if (h.view !== S.view) setView(h.view);
+  if (h.id !== S.sel) select(h.id);
+});
+
+async function poll() {
+  const text = $("#live");
+  let again = true;
+  try {
+    const info = await (await fetch("data/version.json", {cache: "no-store"})).json();
+    if (info.version !== S.version) {
+      const g = await (await fetch("data/graph.json", {cache: "no-store"})).json();
+      if (g.error) throw new Error(g.error);
+      const first = !S.g;
+      S.version = info.version;
+      ingest(g);
+      setView(first ? START.view : S.view);
+      if (first && START.id) select(START.id);
+      else if (S.sel && !S.byId.has(S.sel)) select(null);   // an open panel is left alone: redrawing it would close what the reader opened
+    }
+    // A static export never changes, so it is read once; the local server is asked again every few seconds.
+    if (info.live) text.textContent = "Live";
+    else { text.textContent = "Snapshot of " + String(S.g.generated_at || "").slice(0, 10); again = false; }
+  } catch (error) {
+    text.textContent = S.g ? "Server stopped" : "No data";
+    if (!S.g) $("#overviewBody").innerHTML = `<div class="page"><div class="lead"><h1>No data yet</h1><p>Start the viewer with <code>./ofd serve</code> from a checkout of the repository.</p></div></div>`;
+  }
+  if (again) setTimeout(poll, 4000);
+}
+
+const START = readHash();   // read before the first render rewrites the address
+palette();
+loadStars();
+if (document.fonts) document.fonts.ready.then(dirty);   // the graph's lettering waits for the typeface
+setView(START.view);
+poll();
+// The controls come from a CDN. If it cannot be reached, say so rather than show a page of blank boxes.
+setTimeout(() => {
+  if (customElements.get("sl-button")) return;
+  $("#notice").hidden = false;
+  $("#notice").textContent = "The interface controls did not load (they come from cdn.jsdelivr.net). Check the connection and reload. The data on this page is served locally.";
+}, 5000);
+</script>
+</body>
+</html>
