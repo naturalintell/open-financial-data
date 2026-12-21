@@ -36,7 +36,7 @@ writes the same viewer with its data as static files, plus one plain HTML page p
 
 ## The hosted copy
 
-[natural.inc/open-financial-data](https://natural.inc/open-financial-data) is this export, published by the maintainers at [Natural Intelligence](https://natural.inc). That is why the viewer and the pages follow the look of natural.inc: white paper, one ink, Cormorant Garamond, hairline rules, with colour kept for data.
+[natural.inc/open-financial-data](https://natural.inc/open-financial-data) is this export, published by the maintainers at [Natural Intelligence](https://natural.inc). That is why the viewer and the pages follow the look of natural.inc: white paper, one ink, Cormorant Garamond, hairline rules, with colour kept for data and for the Hugging Face logo.
 
 Anyone can change the viewer: edit `viewer/index.html` (or the page template in `src/ofd/site.py`), check it with `./ofd serve`, and open a pull request. Nothing in this repository deploys the site. After a change is merged, a maintainer publishes it by hand from their own machine:
 

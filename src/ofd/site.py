@@ -254,7 +254,9 @@ TEMPLATE = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/png" href="{root}logo.png">
+<link rel="icon" href="{root}favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Open Financial Data">
 <meta property="og:title" content="{title}">
