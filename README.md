@@ -6,12 +6,13 @@
 
 SEC filings, market data, macro, central banks, regulation, courts and more, in one format. Standard-library Python: clone and fetch.
 
-**[Browse the directory](https://natural.inc/open-financial-data)** · **[Star the repo](https://github.com/naturalintell/open-financial-data)** if it saves you time.
+**[Browse the directory](https://natural.inc/open-financial-data)** · **[Dataset on Hugging Face](https://huggingface.co/datasets/naturalinc/open-financial-data)** · **[Star the repo](https://github.com/naturalintell/open-financial-data)** if it saves you time.
 
-[![GitHub stars](https://img.shields.io/github/stars/naturalintell/open-financial-data?style=flat&label=stars&color=1b1d20)](https://github.com/naturalintell/open-financial-data/stargazers)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-1b1d20)](LICENSE)
-[![Catalogue: CC BY 4.0](https://img.shields.io/badge/catalogue-CC%20BY%204.0-1b1d20)](LICENSE-DATA)
-[![Python 3.9+, no dependencies](https://img.shields.io/badge/python-3.9%2B%2C%20no%20dependencies-1b1d20)](pyproject.toml)
+[![Dataset on Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-FFD21E?logo=huggingface)](https://huggingface.co/datasets/naturalinc/open-financial-data)
+[![GitHub stars](https://img.shields.io/github/stars/naturalintell/open-financial-data?style=flat&label=stars&color=f97316&logo=github)](https://github.com/naturalintell/open-financial-data/stargazers)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-2ea44f)](LICENSE)
+[![Catalogue: CC BY 4.0](https://img.shields.io/badge/catalogue-CC%20BY%204.0-8250df)](LICENSE-DATA)
+[![Python 3.9+, no dependencies](https://img.shields.io/badge/python-3.9%2B%2C%20no%20dependencies-3776AB?logo=python&logoColor=white)](pyproject.toml)
 
 [![The directory as a graph: one dot per source, grouped by vertical](docs/assets/viewer-graph.png)](https://natural.inc/open-financial-data)
 
