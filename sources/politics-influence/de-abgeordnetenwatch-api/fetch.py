@@ -33,16 +33,28 @@ ENTITIES = [
 PAUSE = 2.1  # published limit is 30 requests/minute
 
 
-def _page(entity, page, size):
+def _page(entity, page, size, extra=None):
+    params = {"page": page, "pager_limit": size}
+    params.update(extra or {})
     for attempt in range(4):
         try:
-            return http.get_json(BASE + entity, params={"page": page, "pager_limit": size}, timeout=120)
+            return http.get_json(BASE + entity, params=params, timeout=120)
         except http.FetchError as e:
             if e.status == 429:
                 time.sleep(65)
                 continue
             raise
     raise http.FetchError("rate limited too long for " + entity, 429, BASE + entity)
+
+
+def _filters(entity, out_dir, limit):
+    """Query filters to page an entity under. The unfiltered candidacies-mandates listing holds only current
+    mandates, so the full run pages it once per parliament period (from parliament-periods.jsonl, fetched first)."""
+    periods = out_dir / "parliament-periods.jsonl"
+    if entity != "candidacies-mandates" or limit is not None or not periods.exists():
+        return [None]
+    ids = [json.loads(line)["id"] for line in open(periods, encoding="utf-8") if line.strip()]
+    return [{"parliament_period": i} for i in ids]
 
 
 def fetch(out_dir, limit=None):
@@ -56,18 +68,23 @@ def fetch(out_dir, limit=None):
         if limit is None and done.exists():
             files.append(str(path))
             continue
-        page, n = 0, 0
+        n = 0
         with open(path, "w", encoding="utf-8") as fh:
-            while True:
-                d = _page(ent, page, size)
-                rows = d.get("data") or []
-                for r in rows:
-                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-                n += len(rows)
-                res = d["meta"]["result"]
-                if limit is not None or not rows or (page + 1) * size >= int(res["total"]):
+            for extra in _filters(ent, out_dir, limit):
+                page = 0
+                while True:
+                    d = _page(ent, page, size, extra)
+                    rows = d.get("data") or []
+                    for r in rows:
+                        fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+                    n += len(rows)
+                    res = d["meta"]["result"]
+                    if limit is not None or not rows or (page + 1) * size >= int(res["total"]):
+                        break
+                    page += 1
+                    time.sleep(PAUSE)
+                if limit is not None:
                     break
-                page += 1
                 time.sleep(PAUSE)
         if limit is None:
             done.write_text("ok")

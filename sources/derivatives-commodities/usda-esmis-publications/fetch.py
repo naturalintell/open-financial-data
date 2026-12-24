@@ -73,14 +73,20 @@ def _releases(slug, month):
 def fetch(out_dir, limit=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    files, nbytes = [], 0
+    files, nbytes, missing = [], 0, 0
     for slug in SLUGS[:4] if limit else SLUGS:
         months = _months(slug)
         for month in months[:limit] if limit else months:
             for day, path in _releases(slug, month):
                 dest = out_dir / slug / ("%s_%s" % (day, path.rsplit("/", 1)[-1]))
                 if not (dest.exists() and dest.stat().st_size > 0):
-                    http.download(BASE + path, dest, retries=2)
+                    try:
+                        http.download(BASE + path, dest, retries=2)
+                    except http.FetchError as e:
+                        if e.status not in (403, 404, 410):  # a release listed but never posted, or since withdrawn
+                            raise
+                        missing += 1
+                        continue
                 files.append(str(dest))
                 nbytes += dest.stat().st_size
-    return {"files": files[:40], "records": len(files), "notes": "%d text releases, %d bytes" % (len(files), nbytes)}
+    return {"files": files[:40], "records": len(files), "notes": "%d text releases, %d bytes; %d listed releases missing on the server" % (len(files), nbytes, missing)}

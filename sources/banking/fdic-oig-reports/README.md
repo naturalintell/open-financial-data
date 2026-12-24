@@ -6,7 +6,7 @@ FDIC Office of Inspector General · US · [Banking](../)
 
 About 435 FDIC OIG publications: material loss reviews and failed-bank reviews explaining why banks failed and what supervisors did or missed, audits and evaluations of FDIC supervision, resolution and risk programmes, semiannual reports to Congress and other reports. Each is a long analytical PDF.
 
-**Tested live** on 2026-12-20: the sample run returned 17.7 MB in 8 file(s), 4 records, 2.6s.
+**Tested live** on 2026-12-23: the sample run returned 17.7 MB in 8 file(s), 4 records, 2.6s.
 
 | | |
 |---|---|

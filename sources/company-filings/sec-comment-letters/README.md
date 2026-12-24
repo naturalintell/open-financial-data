@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Letters from SEC Corporation Finance staff reviewing filings (form UPLOAD) and the company responses (form CORRESP), released after review completion. They show what the regulator questioned in a disclosure, how the issuer answered, and often how the filing was changed.
 
-**Tested live** on 2026-12-20: the sample run returned 2.4 MB in 20 file(s), 20 records, 18.1s.
+**Tested live** on 2026-12-24: the sample run returned 1.9 MB in 20 file(s), 20 records, 13.0s.
 
 | | |
 |---|---|

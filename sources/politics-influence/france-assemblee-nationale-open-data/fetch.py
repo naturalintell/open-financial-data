@@ -98,6 +98,7 @@ def fetch(out_dir, limit=None):
                 files.append(str(p))
                 n += 1
         return {"files": files, "records": n, "notes": "%d members across the legislature-17 datasets" % n}
+    failed = []
     for leg, rel in FILES:
         dest = out_dir / leg / Path(rel).name
         if dest.exists():
@@ -108,7 +109,13 @@ def fetch(out_dir, limit=None):
         except http.FetchError as e:
             if e.status == 404:
                 continue
-            raise
+            if e.status is not None:
+                raise
+            failed.append(leg + "/" + rel)  # the server drops some large downloads; the rest are still worth having
+            continue
         files.append(r["path"])
         n += 1
-    return {"files": files, "records": n, "notes": "%d zips" % n}
+    if failed and not files:
+        raise http.FetchError("every download failed: " + ", ".join(failed))
+    notes = "%d zips" % n + ("; failed after retries (rerun to resume): " + ", ".join(failed) if failed else "")
+    return {"files": files, "records": n, "notes": notes}

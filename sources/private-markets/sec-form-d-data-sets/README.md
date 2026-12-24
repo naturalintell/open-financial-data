@@ -6,7 +6,7 @@ US Securities and Exchange Commission (DERA) · US · [Private markets](../)
 
 Quarterly flat-file extracts of every Form D and D/A notice of an exempt securities offering: issuer, industry, amount offered and sold, investor counts, exemption claimed, related persons (executives, directors, promoters) and sales-compensation recipients. The main public record of US private fundraising, covering startups, private funds and private companies.
 
-**Tested live** on 2026-12-20: the sample run returned 21.7 KB in 6 file(s), 126 records, 7.6s.
+**Tested live** on 2026-12-22: the sample run returned 25.7 KB in 6 file(s), 126 records, 1.8s.
 
 | | |
 |---|---|

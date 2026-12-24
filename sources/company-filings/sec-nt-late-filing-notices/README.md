@@ -6,7 +6,7 @@ US Securities and Exchange Commission (EDGAR) · US · [Company filings & regist
 
 Notifications of late filing under Exchange Act Rule 12b-25: a company states that it cannot file its annual or quarterly report on time and explains why, often disclosing restatements, auditor problems, going-concern doubts or liquidity trouble before the report itself appears. The narrative reason and expected earnings change make these early distress and accounting-quality signals.
 
-**Tested live** on 2026-12-20: the sample run returned 514.8 KB in 20 file(s), 20 records, 18.8s.
+**Tested live** on 2026-12-24: the sample run returned 514.8 KB in 20 file(s), 20 records, 10.6s.
 
 | | |
 |---|---|

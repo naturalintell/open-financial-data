@@ -6,7 +6,7 @@ US Census Bureau, LEHD programme · US · [Households, labor & consumers](../)
 
 Earnings percentiles (p25/p50/p75 at 1, 5 and 10 years after graduation) and industry and state of employment for graduates, by institution, degree level and CIP field of study, built by linking university transcripts to UI wage records for partner states and systems. One row is an institution x degree x field x cohort x geography/industry cell. It is the open data behind returns-to-education and student-debt affordability analysis.
 
-**Tested live** on 2026-12-20: the sample run returned 405.7 KB in 3 file(s), 3,000 records, 1.2s.
+**Tested live** on 2026-12-23: the sample run returned 405.7 KB in 3 file(s), 3,000 records, 1.1s.
 
 | | |
 |---|---|

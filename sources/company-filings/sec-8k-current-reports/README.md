@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Every Form 8-K and amendment: earnings releases (EX-99), material agreements, executive changes, M&A, bankruptcy, cyber incidents. A near real-time event stream of US public companies, with press-release text.
 
-**Tested live** on 2026-12-20: the sample run returned 6.0 MB in 20 file(s), 20 records, 19.7s.
+**Tested live** on 2026-12-24: the sample run returned 6.0 MB in 20 file(s), 20 records, 12.4s.
 
 | | |
 |---|---|

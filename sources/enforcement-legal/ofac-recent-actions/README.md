@@ -6,7 +6,7 @@ U.S. Department of the Treasury, Office of Foreign Assets Control · US · [Enfo
 
 One page per OFAC action date (about 3,300): release date, heading naming the sanctions programmes affected (Russia-related, Iran-related, Counter Terrorism, Cyber-related, Venezuela-related...), link to the Treasury press release, and the full body listing SDN additions and removals with names, addresses and identifiers, new and amended general licenses, FAQ changes and advisories. These are the dated rule-like events that move sanctioned companies, banks, shipping and commodities; the list itself is held in ofac-sdn.
 
-**Tested live** on 2026-12-20: the sample run returned 26.0 KB in 1 file(s), 0 records, 8.3s.
+**Tested live** on 2026-12-24: the sample run returned 950.3 KB in 13 file(s), 12 records, 132.3s.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ One page per OFAC action date (about 3,300): release date, heading naming the sa
 ./ofd fetch ofac-recent-actions               # the full dataset (resumable)
 ```
 
-**The full run.** limit counts action pages, newest first. Full run pages ?page=0.. until an empty page (about 400 pages) then downloads each action's page, keeping the \<main\> block; resumable.
+**The full run.** limit counts action pages, newest first. Full run downloads /recent-actions/index.json (the list the Recent Actions page loads, about 3,200 actions back to 2001) then each action's page, keeping the \<main\> block; about 3,200 requests, resumable.
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
@@ -47,8 +47,8 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 ## Endpoints
 
-- `https://ofac.treasury.gov/recent-actions?page={N}`
-- `https://ofac.treasury.gov/recent-actions/{YYYYMMDD}`
+- `https://ofac.treasury.gov/recent-actions/index.json`
+- `https://ofac.treasury.gov/recent-actions/{YYYYMMDD}/`
 - `https://ofac.treasury.gov/rss.xml`
 
 Rate limit: No documented limit; the harness throttles to 5 requests/second.

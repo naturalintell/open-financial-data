@@ -29,13 +29,19 @@ def _years_newest_first():
 def _month_files(year):
     """[(month_index, filename)] for one year, preferring csv over dat.gz; plus layout/doc txt names."""
     names = re.findall(r'<a href="([^"?/][^"]*)"', http.get_text("%s%d/basic/" % (BASE, year)))
-    by_month = {}
+    by_month, zips = {}, {}
     for n in names:
-        m = re.match(r"([a-z]{3})\d\dpub\.(csv|dat\.gz)$", n)
+        m = re.match(r"([a-z]{3})\d\dpub\.(csv|dat\.gz|zip)$", n)
         if m and m.group(1) in MONTHS:
             i = MONTHS.index(m.group(1))
-            if i not in by_month or n.endswith(".csv"):
+            if n.endswith(".zip"):
+                zips[i] = n
+            elif i not in by_month or n.endswith(".csv"):
                 by_month[i] = n
+    for i, n in zips.items():
+        by_month.setdefault(i, n)
+    _month_files.zips = getattr(_month_files, "zips", {})
+    _month_files.zips[year] = zips
     docs = [n for n in names if n.lower().endswith(".txt") and "layout" in n.lower()]
     return sorted(by_month.items(), reverse=True), docs
 
@@ -61,10 +67,18 @@ def fetch(out_dir, limit=None):
                 http.download("%s%d/basic/%s" % (BASE, year, docs[0]), d)
                 files.append(str(d))
             return {"files": files, "records": rows, "notes": "newest year %d, file %s" % (year, name)}
-        for _, name in months:
+        for i, name in months:
             dest = out_dir / str(year) / name
             if not dest.exists():
                 http.download("%s%d/basic/%s" % (BASE, year, name), dest)
+            if name.endswith(".gz") and dest.read_bytes()[:2] != b"\x1f\x8b":
+                # at least one published .dat.gz (September 2018) is an error page; the month's .zip holds the data
+                alt = _month_files.zips.get(year, {}).get(i)
+                if alt:
+                    dest.unlink()
+                    dest = out_dir / str(year) / alt
+                    if not dest.exists():
+                        http.download("%s%d/basic/%s" % (BASE, year, alt), dest)
             files.append(str(dest))
             n += 1
         for d in docs:

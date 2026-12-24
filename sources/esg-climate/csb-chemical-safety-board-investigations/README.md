@@ -6,7 +6,7 @@ US Chemical Safety and Hazard Investigation Board · US · [ESG, climate & envir
 
 Narrative root-cause investigations of major chemical and industrial accidents: explosions, fires and toxic releases at named refineries, chemical plants, warehouses and mills. Each investigation has a summary page and the final report, appendices and updates as PDFs, with findings and recommendations addressed to the company, regulators and standard bodies. It is the richest open prose on process-safety failures behind big ESG incidents (BP Texas City, Bio-Lab Conyers, US Steel Clairton) and their legal and financial consequences.
 
-**Tested live** on 2026-12-20: the sample run returned 9.2 MB in 14 file(s), 4 records, 16.0s.
+**Tested live** on 2026-12-23: the sample run returned 9.2 MB in 14 file(s), 4 records, 12.7s.
 
 | | |
 |---|---|

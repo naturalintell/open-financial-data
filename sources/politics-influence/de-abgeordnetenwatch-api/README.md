@@ -6,7 +6,7 @@ abgeordnetenwatch.de (Parlamentwatch e.V.) · DE · [Politics, lobbying & public
 
 Open JSON API for the German political class: about 36,600 politicians and candidates, their parliamentary mandates (Bundestag, European Parliament and Landtage), about 19,500 declared side jobs with the paying organisation and income band, 27,600 committee memberships, 1,990 recorded votes (polls) and 645,000 individual votes. The side-job and organisation records tie politicians to companies, banks and associations that also appear in lobbying and company registers.
 
-**Tested live** on 2026-12-20: the sample run returned 344.1 KB in 13 file(s), 318 records, 46.0s.
+**Tested live** on 2026-12-24: the sample run returned 344.0 KB in 13 file(s), 318 records, 45.6s.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ Open JSON API for the German political class: about 36,600 politicians and candi
 ./ofd fetch de-abgeordnetenwatch-api               # the full dataset (resumable)
 ```
 
-**The full run.** limit = rows per entity (13 entities, one request each, \~45 s). Full run pages every entity at 1000 rows with a 2.1 s pause, writes \<entity\>.jsonl and a .done marker, and is resumable per entity. Votes take \~650 requests. Run overnight CET to respect the fair-use request.
+**The full run.** limit = rows per entity (13 entities, one request each, \~45 s). Full run pages every entity at 1000 rows with a 2.1 s pause, writes \<entity\>.jsonl and a .done marker, and is resumable per entity. Votes take \~650 requests; candidacies-mandates is paged once per parliament period (\~154 periods), because the unfiltered listing holds only current mandates. Run overnight CET to respect the fair-use request.
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 

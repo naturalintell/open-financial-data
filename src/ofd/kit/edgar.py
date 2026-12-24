@@ -378,7 +378,7 @@ def fetch_submissions_by_prefix(
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    files, n, quarters = [], 0, 0
+    files, n, quarters, skipped = [], 0, 0, 0
     for y, q in quarters_newest_first(start):
         try:
             text = form_index_text(y, q)
@@ -400,7 +400,10 @@ def fetch_submissions_by_prefix(
                 try:
                     http.download(ARCHIVES + r["path"], dest, max_bytes=sample_bytes if limit is not None else None, resume=limit is None)
                 except http.FetchError as e:
-                    if e.status == 404:  # filing withdrawn or path stale; a 403 means we are being blocked, so stop
+                    # 404: filing withdrawn or path stale. 5xx after the client's retries: the server fails on this one
+                    # file, so skip it (a later run tries again). A 403 means we are being blocked, so stop.
+                    if e.status == 404 or (e.status or 0) >= 500:
+                        skipped += 1
                         continue
                     raise
             files.append(str(dest))
@@ -408,7 +411,8 @@ def fetch_submissions_by_prefix(
         quarters += 1
         if limit is not None and n >= limit:  # sample: walk back quarters only until enough filings
             break
-    return {"files": files[:20], "records": n, "notes": "%d quarter(s); sample files cut at %d KB" % (quarters, sample_bytes // 1000)}
+    notes = "%d quarter(s); sample files cut at %d KB; %d filing(s) skipped (404 or server error)" % (quarters, sample_bytes // 1000, skipped)
+    return {"files": files[:20], "records": n, "notes": notes}
 
 
 def fetch_submissions_by_form(

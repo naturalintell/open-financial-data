@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Every annual report on Forms 10-K, 10-K405, 10-KSB, 10-KT and their amendments, as complete submission text: business description, risk factors, MD&A, audited statements and notes, with exhibits (EX-13 annual report, material contracts, subsidiaries lists). The richest single prose source on US public companies.
 
-**Tested live** on 2026-12-20: the sample run returned 8.0 MB in 20 file(s), 20 records, 19.6s.
+**Tested live** on 2026-12-24: the sample run returned 8.0 MB in 20 file(s), 20 records, 13.0s.
 
 | | |
 |---|---|

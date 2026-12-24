@@ -6,7 +6,7 @@ Board of Governors of the Federal Reserve System · US · [Central banks & monet
 
 Every public Federal Open Market Committee document: post-meeting statements, minutes, press-conference transcripts, Summary of Economic Projections, plus the historical record back to 1936 (verbatim transcripts, Bluebooks, Greenbooks/Tealbooks, memoranda of discussion, agendas, Beige Books, conference calls). Roughly 5,700 PDFs and 125 HTML pages that document US monetary policy decisions and the staff forecasts behind them.
 
-**Tested live** on 2026-12-20: the sample run returned 3.8 MB in 15 file(s), 14 records, 3.1s.
+**Tested live** on 2026-12-20: the sample run returned 3.8 MB in 15 file(s), 14 records, 3.0s.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ Every public Federal Open Market Committee document: post-meeting statements, mi
 ./ofd fetch fomc-documents               # the full dataset (resumable)
 ```
 
-**The full run.** limit = number of documents (newest first). Full run: about 5,800 downloads totalling 6.5 GB; allow several hours at the polite rate; resumable because existing files are skipped. manifest.jsonl lists url, kind and period for each file. PDFs need a later text-extraction pass.
+**The full run.** limit = number of documents (newest first). Full run: about 6,350 downloads totalling 6.8 GB; allow several hours at the polite rate; resumable because existing files are skipped. manifest.jsonl lists url, kind and period for each file. PDFs need a later text-extraction pass.
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 

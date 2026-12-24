@@ -6,7 +6,7 @@ US Commodity Futures Trading Commission · US · [Enforcement, sanctions & court
 
 About 2,600 CFTC enforcement actions since 1995, each with its press release and, for recent years, the linked complaints, consent orders, judgments and receiver orders (PDF). Covers fraud, manipulation and spoofing in futures, swaps and crypto-asset markets, with civil monetary penalties and disgorgement amounts.
 
-**Tested live** on 2026-12-20: the sample run returned 14.0 MB in 26 file(s), 6 records, 5.3s.
+**Tested live** on 2026-12-22: the sample run returned 14.0 MB in 26 file(s), 6 records, 16.6s.
 
 | | |
 |---|---|

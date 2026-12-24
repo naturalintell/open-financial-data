@@ -6,7 +6,7 @@ Dutch Government (Ministry of the Interior, Offices for official publications; K
 
 The Basis Wetten Bestand: every Dutch national regulation (laws, general administrative orders, ministerial regulations, royal decrees, policy rules) as structured XML, with each point-in-time version (toestand), its validity period, issuing ministry and legal area. It holds the Wet op het financieel toezicht (Wft), the Civil Code books on companies, the Bankruptcy Act and the Wft decrees behind AFM and DNB supervision. The SRU index lists 149,000 versions of 47,165 regulations: about 3,200 laws, 3,700 general administrative orders, 21,500 ministerial regulations, 3,700 treaties, 4,800 regulations of independent administrative bodies and 3,700 policy rules.
 
-**Tested live** on 2026-12-20: the sample run returned 4.8 MB in 8 file(s), 7 records, 8.2s.
+**Tested live** on 2026-12-23: the sample run returned 4.8 MB in 8 file(s), 7 records, 5.8s.
 
 | | |
 |---|---|

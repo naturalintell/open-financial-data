@@ -20,7 +20,7 @@ from pathlib import Path
 from ofd import http
 
 API = "https://api.fdic.gov/banks/financials"
-PAGE = 2000  # rows per request; each row is ~50 KB with all fields
+PAGE = 500  # rows per request, the most the API allows; each row is ~50 KB with all fields
 FIELDS = (Path(__file__).resolve().parent / "fields.txt").read_text().split(",")
 CHUNK = 600
 FIRST = 1984

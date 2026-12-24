@@ -6,7 +6,7 @@ US Securities and Exchange Commission (EDGAR) · US · [Company filings & regist
 
 The takeover paper trail: third-party and issuer tender offers (Schedule TO), the target board's recommendation (Schedule 14D-9), going-private transaction statements (Schedule 13E-3 with fairness opinions and projections) and Rule 425 pre-closing communications such as press releases, employee FAQs and investor decks. Long narrative text on price, premium, financing, background of the deal and conditions. Merger proxies (DEFM14A) are in sec-proxy-statements.
 
-**Tested live** on 2026-12-20: the sample run returned 1.8 MB in 20 file(s), 20 records, 13.4s.
+**Tested live** on 2026-12-24: the sample run returned 1.9 MB in 20 file(s), 20 records, 11.8s.
 
 | | |
 |---|---|

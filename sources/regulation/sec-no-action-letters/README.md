@@ -6,7 +6,7 @@ US Securities and Exchange Commission (Divisions of Corporation Finance, Investm
 
 The staff's written positions on how securities rules apply to specific facts: no-action letters, interpretive letters, exemptive relief and shareholder-proposal (Rule 14a-8) responses, each with the requester's letter and the staff response. One record is a letter (PDF, HTM or TXT). It is the case law of securities regulation: ESG proposals, crypto, ETF structures, broker-dealer practice.
 
-**Tested live** on 2026-12-20: the sample run returned 256.7 KB in 5 file(s), 5 records, 12.0s.
+**Tested live** on 2026-12-24: the sample run returned 256.7 KB in 5 file(s), 5 records, 3.4s.
 
 | | |
 |---|---|

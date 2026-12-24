@@ -6,7 +6,7 @@ Assemblée nationale (France) · FR · [Politics, lobbying & public opinion](../
 
 Official open data of the Assemblée nationale for legislatures XV to XVII (2017 onward): every public vote with each deputy's position, legislative bill files, every tabled amendment with full text and sponsor, the full verbatim of plenary sittings, and the register of deputies, mandates and bodies. The amendment and debate text on finance laws, banking and tax bills shows who shaped French financial legislation.
 
-**Tested live** on 2026-12-20: the sample run returned 2.4 MB in 15 file(s), 15 records, 13.5s.
+**Tested live** on 2026-12-23: the sample run returned 2.4 MB in 15 file(s), 15 records, 94.8s.
 
 | | |
 |---|---|

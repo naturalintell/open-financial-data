@@ -12,7 +12,7 @@ fetch(out_dir, limit=None)
 
 import re
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from ofd import http
 
@@ -51,7 +51,12 @@ def fetch(out_dir, limit=None):
             if dest.exists():
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
-            http.download(BASE + href, dest, max_bytes=1_000_000 if limit is not None else None)
+            try:
+                http.download(BASE + quote(href, safe="/%"), dest, max_bytes=1_000_000 if limit is not None else None)  # some names have spaces
+            except http.FetchError as e:
+                if e.status in (403, 404):  # a few pages link PDFs that are gone
+                    continue
+                raise
             files.append(str(dest))
             pdfs += 1
     return {"files": files[:20], "records": len(slugs), "notes": "%d investigation pages, %d PDFs fetched this run" % (len(slugs), pdfs)}

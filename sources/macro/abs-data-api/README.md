@@ -6,7 +6,7 @@ Australian Bureau of Statistics · AU · [Macro & national statistics](../)
 
 The ABS Data API serves about 1,230 dataflows as SDMX: monthly and quarterly CPI, national accounts (ANA), labour force, wage price index, retail and trade, building approvals, lending indicators, balance of payments, estimated resident population, plus detailed Census 2011/2016/2021 tables by LGA and SA1-SA4. One record is one observation keyed by coded dimensions. It is the main open source for Australian economic and population statistics.
 
-**Tested live** on 2026-12-20: the sample run returned 3.3 MB in 5 file(s), 4 records, 9.2s.
+**Tested live** on 2026-12-23: the sample run returned 3.4 MB in 5 file(s), 4 records, 8.6s.
 
 | | |
 |---|---|

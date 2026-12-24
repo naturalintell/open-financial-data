@@ -2,6 +2,8 @@
 
 https://lehd.ces.census.gov/data/pseo/latest_release/all/ : pseoe_all.csv.gz (earnings), pseof_all.csv.gz (flows to industry/state), pseo_all_institutions.csv,
 pseo_all_partners.txt, version_pseo.txt. The per-state folders are subsets of `all`, so only `all` is fetched.
+The code lists that label the data (degree level, CIP field, industry, geography, institution level, aggregation level,
+status flags) come from https://lehd.ces.census.gov/data/schema/latest/ and are saved under labels/.
 
 fetch(out_dir, limit=None)
   limit=N    -> sample: first N rows of pseoe_all.csv.gz (Range read of the gzip head) plus the institution list and version file
@@ -15,6 +17,8 @@ from ofd import http
 
 BASE = "https://lehd.ces.census.gov/data/pseo/latest_release/all/"
 FILES = ["version_pseo.txt", "pseo_all_institutions.csv", "pseo_all_partners.txt", "pseoe_all.csv.gz", "pseof_all.csv.gz"]
+SCHEMA = "https://lehd.ces.census.gov/data/schema/latest/"
+LABELS = ["label_degree_level.csv", "label_cipcode.csv", "label_industry.csv", "label_geography.csv", "label_inst_level.csv", "label_agg_level_pseo.csv", "label_flags.csv"]
 
 
 def fetch(out_dir, limit=None):
@@ -38,5 +42,10 @@ def fetch(out_dir, limit=None):
         dest = out_dir / name
         if not dest.exists():
             http.download(BASE + name, dest)
+        files.append(str(dest))
+    (out_dir / "labels").mkdir(exist_ok=True)
+    for name in LABELS:
+        dest = out_dir / "labels" / name
+        http.download(SCHEMA + name, dest)
         files.append(str(dest))
     return {"files": files, "records": 0, "notes": "gunzip the two csv.gz files; version_pseo.txt lists the state vintages"}

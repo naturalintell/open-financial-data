@@ -6,7 +6,7 @@ USDA NASS, ERS and Agricultural Marketing Service via the National Agricultural 
 
 Plain-text releases of the market-moving USDA statistical reports: Crop Production, Crop Progress, Grain Stocks, Acreage, Prospective Plantings, Hogs and Pigs, Cattle, Cattle on Feed, Livestock Slaughter, Milk Production, Cold Storage, Agricultural Prices, Cotton Ginnings, Rice Stocks and 14 others. One file is one report release (WASDE is a separate source).
 
-**Tested live** on 2026-12-20: the sample run returned 1.3 MB in 15 file(s), 15 records, 10.9s.
+**Tested live** on 2026-12-24: the sample run returned 1.3 MB in 15 file(s), 15 records, 9.3s.
 
 | | |
 |---|---|

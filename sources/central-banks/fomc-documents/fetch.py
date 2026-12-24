@@ -6,6 +6,9 @@ Crawl plan (all under https://www.federalreserve.gov/monetarypolicy/):
      Bluebooks/Greenbooks/Tealbooks, memoranda of discussion, agendas, Beige Books, conference calls.
   3. Every linked document (/monetarypolicy/files/*.pdf|htm|zip, fomcminutes*.htm, fomcpresconf*.htm,
      fomcprojtabl*.htm, /newsevents/pressreleases/monetary*.htm) is saved under files/ and indexed in manifest.jsonl.
+     Minutes of 1993-2007 sit at /fomc/minutes/<date>.htm and are saved as fomcminutes<date>.htm.
+  4. A press conference page (fomcpresconf*.htm) only links to its transcript, so the linked
+     /mediacenter/files/FOMCpresconf<date>.pdf is fetched as well.
 
 fetch(out_dir, limit=None)
   limit=N    -> newest N documents (page order: 2021+ calendar first, then 2020 backwards)
@@ -22,9 +25,17 @@ BASE = "https://www.federalreserve.gov"
 YEARS = list(range(2020, 1935, -1))
 DOC_RE = re.compile(
     r'href="(/monetarypolicy/files/[^"#?]+|/monetarypolicy/fomc(?:minutes|presconf|projtabl|moa)[0-9]{8}\.htm'
-    r'|/newsevents/pressreleases/monetary[0-9]{8}[a-z][0-9]?\.htm)"',
+    r"|/newsevents/pressreleases/monetary[0-9]{8}[a-z][0-9]?\.htm"
+    r'|/fomc/minutes/(?:[0-9]{4}/)?[0-9]{8}(?:min)?\.htm)"',
     re.I,
 )
+OLD_MINUTES_RE = re.compile(r"/fomc/minutes/(?:[0-9]{4}/)?([0-9]{8})(?:min)?\.htm", re.I)
+TRANSCRIPT_RE = re.compile(r'href="(/mediacenter/files/FOMCpresconf[0-9]{8}\.pdf)"', re.I)
+
+
+def _name(href):
+    m = OLD_MINUTES_RE.fullmatch(href)
+    return "fomcminutes%s.htm" % m.group(1) if m else href.rsplit("/", 1)[-1]
 
 
 def _kind(name):
@@ -72,14 +83,17 @@ def fetch(out_dir, limit=None):
                 if e.status == 404:
                     continue
                 raise
-            for href in DOC_RE.findall(html):
+            queue = DOC_RE.findall(html)
+            for href in queue:
                 if href in seen:
                     continue
                 seen.add(href)
-                name = href.rsplit("/", 1)[-1]
+                name = _name(href)
                 dest = out_dir / "files" / name
                 if not dest.exists():
                     http.download(BASE + href, dest)
+                if "presconf" in name.lower() and name.lower().endswith(".htm"):
+                    queue.extend(TRANSCRIPT_RE.findall(dest.read_text(encoding="utf-8", errors="replace")))
                 n_docs += 1
                 files.append(str(dest))
                 mf.write(

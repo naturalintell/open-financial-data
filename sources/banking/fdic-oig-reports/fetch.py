@@ -10,6 +10,7 @@ fetch(out_dir, limit=None)
   limit=None -> every listing page, every item page and PDF (resumable)
 """
 
+import hashlib
 import re
 from pathlib import Path
 from urllib.parse import unquote, urljoin
@@ -18,6 +19,13 @@ from ofd import http
 
 BASE = "https://www.fdicoig.gov"
 LIST = BASE + "/reports-publications/all"
+
+
+def _short(name, limit=200):
+    """File names over `limit` bytes (the file system allows 255) keep their start and a hash of the whole."""
+    if len(name.encode("utf-8")) <= limit:
+        return name
+    return name[:150].rstrip() + "-" + hashlib.sha1(name.encode("utf-8")).hexdigest()[:10] + Path(name).suffix
 
 
 def fetch(out_dir, limit=None):
@@ -50,7 +58,7 @@ def fetch(out_dir, limit=None):
                 if "/files/reports/" not in p:
                     continue
                 u = urljoin(BASE, p)
-                dest = out_dir / "pdf" / (slug + "__" + unquote(u.rsplit("/", 1)[-1]).replace("/", "_"))
+                dest = out_dir / "pdf" / _short(slug + "__" + unquote(u.rsplit("/", 1)[-1]).replace("/", "_"))
                 if not dest.exists():
                     try:
                         http.download(u, dest, retries=2)

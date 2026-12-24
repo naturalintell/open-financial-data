@@ -6,7 +6,7 @@ US Census Bureau for the Bureau of Labor Statistics · US · [Households, labor 
 
 Person-level records from the monthly household survey that produces the US unemployment rate (about 60,000 households): employment status, hours, industry and occupation, class of worker, earnings (outgoing rotations), school enrolment, family income band, and state/metro. One row is a person-month with composite weights. It is the primary microdata behind unemployment, participation and wage statistics.
 
-**Tested live** on 2026-12-20: the sample run returned 3.1 MB in 2 file(s), 3,000 records, 0.9s.
+**Tested live** on 2026-12-23: the sample run returned 3.1 MB in 2 file(s), 3,000 records, 1.1s.
 
 | | |
 |---|---|

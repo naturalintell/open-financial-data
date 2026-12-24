@@ -6,6 +6,8 @@ for ~190 economies. One indicator = one tabular download with coded dimensions (
 
 Saved files:
   toc.csv                      indicator catalogue (id, label, description, frequency, period, n.records, database)
+  dic/{var}.csv                code lists: the English label of every code used in the data (countries, sources, sex,
+                               classifications, observation status, notes)
   data/{indicator_id}.csv.gz   all observations of one indicator, gzip as served
 
 fetch(out_dir, limit=None)
@@ -21,6 +23,7 @@ from ofd import http
 
 BASE = "https://rplumber.ilo.org"
 HEAD = ["UNE_DEAP_SEX_AGE_RT_A", "EAR_INEE_NOC_NB_A", "SDG_0111_SEX_AGE_RT_A", "EMP_2EMP_SEX_AGE_NB_A"]
+DICTIONARIES = ["ref_area", "source", "sex", "classif1", "classif2", "obs_status", "note_classif", "note_indicator", "note_source", "indicator"]
 
 
 def fetch(out_dir, limit=None):
@@ -37,6 +40,11 @@ def fetch(out_dir, limit=None):
         rows.sort(key=lambda r: (r["id"] not in HEAD, r["id"]))
         rows = rows[:limit]
     files, nbytes, records = [str(out_dir / "toc.csv")], 0, 0
+    (out_dir / "dic").mkdir(exist_ok=True)
+    for var in DICTIONARIES:
+        dest = out_dir / "dic" / (var + ".csv")
+        dest.write_text(http.get_text(BASE + "/metadata/dic/", params={"var": var, "lang": "en", "format": ".csv"}, timeout=180), encoding="utf-8")
+        files.append(str(dest))
     for r in rows:
         dest = out_dir / "data" / (r["id"] + ".csv.gz")
         if not dest.exists():

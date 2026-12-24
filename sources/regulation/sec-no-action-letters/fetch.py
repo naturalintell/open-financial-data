@@ -57,7 +57,7 @@ SUBINDEX = re.compile(r"no-action|noaction|14a-8|interpretive|exemptive", re.I)
 
 def _links(html, base):
     for h in HREF.findall(html):
-        url = urljoin(base, h.replace("&amp;", "&"))
+        url = urljoin(base, re.sub(r"\s+", "", h.replace("&amp;", "&")))  # some hrefs carry stray spaces or line breaks
         if urlparse(url).netloc.endswith("sec.gov"):
             yield url.split("?")[0]
 
@@ -65,7 +65,7 @@ def _links(html, base):
 def fetch(out_dir, limit=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seen_pages, seen_files, files, n = set(), set(), [], 0
+    seen_pages, seen_files, files, n, missing = set(), set(), [], 0, 0
     queue = [(h, 0) for h in HUBS]
     while queue:
         page, depth = queue.pop(0)
@@ -92,7 +92,8 @@ def fetch(out_dir, limit=None):
                     try:
                         http.download(url, dest)
                     except http.FetchError as e:
-                        if e.status == 404:
+                        if e.status in (301, 302, 403, 404, 410):
+                            missing += 1  # a dead link on an index page (some old letters redirect to themselves)
                             continue
                         raise
                 n += 1
@@ -100,4 +101,4 @@ def fetch(out_dir, limit=None):
                     files.append(str(dest))
             elif depth < 2 and SUBINDEX.search(url) and url not in seen_pages:
                 queue.append((url, depth + 1))
-    return {"files": files, "records": n, "notes": "%d letters from %d index pages" % (n, len(seen_pages))}
+    return {"files": files, "records": n, "notes": "%d letters from %d index pages; %d linked letters missing on sec.gov" % (n, len(seen_pages), missing)}

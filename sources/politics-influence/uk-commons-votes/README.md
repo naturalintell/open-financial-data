@@ -6,7 +6,7 @@ UK Parliament (House of Commons) · GB · [Politics, lobbying & public opinion](
 
 One record is a Commons division (recorded vote) with the full lists of Ayes, Noes and members with no vote recorded, plus tellers, party, constituency and member id. Coverage runs from 2016 onward with about 2,500 divisions. It is the vote-level record of how MPs treated finance bills, Treasury statutory instruments and regulatory legislation.
 
-**Tested live** on 2026-12-20: the sample run returned 1.2 MB in 8 file(s), 8 records, 3.2s.
+**Tested live** on 2026-12-21: the sample run returned 1.2 MB in 8 file(s), 8 records, 3.6s.
 
 | | |
 |---|---|

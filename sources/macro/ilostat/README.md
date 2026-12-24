@@ -6,7 +6,7 @@ International Labour Organization · Global · [Macro & national statistics](../
 
 ILOSTAT holds about 1,970 indicator tables with 435 million observations on employment, unemployment, wages and earnings, labour income share, working time, informality, labour cost, strikes, social protection, ILO modelled estimates and projections, for roughly 190 economies. One record is one observation of one indicator keyed by country, source, sex, classification and period. It is the most complete public source of labour-market data and wage series for macro and equity research.
 
-**Tested live** on 2026-12-20: the sample run returned 3.8 MB in 5 file(s), 149,128 records, 5.8s.
+**Tested live** on 2026-12-23: the sample run returned 5.6 MB in 15 file(s), 149,128 records, 11.1s.
 
 | | |
 |---|---|

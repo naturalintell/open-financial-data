@@ -6,7 +6,7 @@ US Securities and Exchange Commission (EDGAR) · US · [Company filings & regist
 
 Each Form 25 or 25-NSE is the notice that a security is being removed from a national securities exchange (voluntary delisting by the issuer, or exchange-initiated after a merger, bankruptcy, failure to meet listing standards or a tender offer). Short structured filings naming issuer, exchange, security class and the rule relied on. They fix the date a company stops being publicly traded.
 
-**Tested live** on 2026-12-20: the sample run returned 251.5 KB in 18 file(s), 20 records, 17.1s.
+**Tested live** on 2026-12-24: the sample run returned 251.5 KB in 18 file(s), 20 records, 10.7s.
 
 | | |
 |---|---|

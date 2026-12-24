@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Reports of foreign companies listed in the US: Form 6-K interim reports and press releases, Form 20-F and 40-F annual reports with IFRS financials. This is the way EDGAR reaches issuers headquartered in Europe, Asia, Canada and Latin America.
 
-**Tested live** on 2026-12-20: the sample run returned 8.0 MB in 20 file(s), 20 records, 19.0s.
+**Tested live** on 2026-12-24: the sample run returned 8.0 MB in 20 file(s), 20 records, 14.7s.
 
 | | |
 |---|---|

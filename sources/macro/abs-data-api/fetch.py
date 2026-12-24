@@ -4,7 +4,7 @@
 lending indicators, balance of payments, population and migration, Census 2016/2021 tables by LGA/SA, agriculture, business counts.
 Saved files:
   structure/dataflows.xml      catalogue of dataflows
-  data/{flow}.csv.gz           each dataflow in full as SDMX-CSV with codes (format=csv), gzip as served
+  data/{flow}.csv.gz           each dataflow in full as SDMX-CSV with labels (every cell "code: label"), gzip as served
 
 fetch(out_dir, limit=None)
   limit=N    -> sample mode: the first N dataflows of a macro priority list (CPI, ANA_AGG, LF, ...), last observation per series only
@@ -18,6 +18,7 @@ from pathlib import Path
 from ofd import http
 
 BASE = "https://data.api.abs.gov.au/rest"
+LABELLED_CSV = "application/vnd.sdmx.data+csv;labels=both"  # SDMX-CSV whose cells read "code: label"
 PRIORITY = ["CPI", "ANA_AGG", "LF", "WPI", "RT", "BA_GCCSA", "LEND_HOUSING", "BOP", "ITGS", "ERP_Q"]
 
 
@@ -36,12 +37,10 @@ def fetch(out_dir, limit=None):
     for fid in chosen:
         dest = out_dir / "data" / (fid + ".csv.gz")
         if not dest.exists():
-            params = {"format": "csv"}
-            if limit is not None:
-                params["lastNObservations"] = 1
+            params = {"lastNObservations": 1} if limit is not None else None
             try:
                 http.download(
-                    "%s/data/%s/all" % (BASE, fid), dest, params=params, headers={"Accept-Encoding": "gzip"}, timeout=1800, resume=False
+                    "%s/data/%s/all" % (BASE, fid), dest, params=params, headers={"Accept": LABELLED_CSV, "Accept-Encoding": "gzip"}, timeout=1800, resume=False
                 )
             except http.FetchError as e:
                 failed.append("%s\t%s" % (fid, e))

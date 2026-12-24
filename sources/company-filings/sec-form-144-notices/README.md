@@ -6,7 +6,7 @@ US Securities and Exchange Commission (EDGAR) · US · [Company filings & regist
 
 Form 144 is filed by insiders and affiliates before selling restricted or control securities under Rule 144: issuer, seller, relationship to issuer, number of shares, aggregate market value, approximate sale date, broker, and securities acquired in the last three months. Electronic XML filing has been mandatory since April 2023, which makes this a structured, near real-time signal of planned insider sales.
 
-**Tested live** on 2026-12-20: the sample run returned 128.2 KB in 20 file(s), 20 records, 18.8s.
+**Tested live** on 2026-12-24: the sample run returned 129.5 KB in 20 file(s), 20 records, 10.9s.
 
 | | |
 |---|---|

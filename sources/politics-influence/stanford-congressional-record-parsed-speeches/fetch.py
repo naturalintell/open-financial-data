@@ -16,13 +16,29 @@ fetch(out_dir, limit=None)
   limit=None -> all speeches/descr/SpeakerMap members of both zips, about 15 GB uncompressed, resumable
 """
 
+import copy
 import re
+import zipfile
 from pathlib import Path
 
 from ofd import http
 
 BASE = "https://stacks.stanford.edu/file/druid:md374tz9962/"
 KEEP = re.compile(r"(speeches_\d+|descr_\d+|\d+_SpeakerMap)\.txt$")
+
+
+def _open(z, info):
+    """Open a member, trying its offset less 0, 1 or 2 times 2**32 until the local header checks out."""
+    for k in range(3):
+        trial = copy.copy(info)
+        trial.header_offset = info.header_offset - k * 2**32
+        if trial.header_offset < 0:
+            break
+        try:
+            return z.open(trial)
+        except zipfile.BadZipFile:
+            continue
+    return z.open(info)
 
 
 def fetch(out_dir, limit=None):
@@ -37,7 +53,7 @@ def fetch(out_dir, limit=None):
         if limit is not None:
             members = [i for i in members if re.search(r"_(111|043)\.txt$", i.filename)]
         for info in members:
-            # The zip64 offsets of the first members in the file are 2**32 too large; fix them before reading.
+            # Some zip64 offsets in these archives are a multiple of 2**32 too large: _open tries the corrections.
             if size and info.header_offset >= size:
                 info.header_offset -= 2**32
             dest = out_dir / edition / Path(info.filename).name
@@ -47,7 +63,7 @@ def fetch(out_dir, limit=None):
             dest.parent.mkdir(parents=True, exist_ok=True)
             cap = limit * 1024 * 1024 if limit is not None else None
             written = 0
-            with z.open(info) as src, open(dest, "wb") as out:
+            with _open(z, info) as src, open(dest, "wb") as out:
                 while True:
                     chunk = src.read(1 << 20)
                     if not chunk:

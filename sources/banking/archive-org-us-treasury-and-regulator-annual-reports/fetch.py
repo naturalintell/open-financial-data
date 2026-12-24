@@ -16,4 +16,4 @@ QUERY = '(title:("annual report of the comptroller of the currency") OR title:("
 
 
 def fetch(out_dir, limit=None):
-    return archive_org.fetch_ocr_text(out_dir, limit, QUERY, even_sample=False, skip_status=(403, 404))
+    return archive_org.fetch_ocr_text(out_dir, limit, QUERY, even_sample=False, skip_status=(401, 403, 404))  # 401: lending-library item

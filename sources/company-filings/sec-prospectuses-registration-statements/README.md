@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Registration statements for IPOs, shelf offerings, mergers and employee plans, final prospectuses (424B1-8, including structured-note pricing supplements) and free writing prospectuses. Long-form offering text with risk factors, use of proceeds, underwriting and financial statements.
 
-**Tested live** on 2026-12-20: the sample run returned 3.6 MB in 9 file(s), 20 records, 9.4s.
+**Tested live** on 2026-12-24: the sample run returned 3.6 MB in 9 file(s), 20 records, 7.4s.
 
 | | |
 |---|---|

@@ -32,7 +32,7 @@ def parse_page(page):
         if not (date and link):
             continue
         docs = [
-            {"url": u if u.startswith("http") else BASE + u, "label": _text(l)}
+            {"url": (u if u.startswith("http") else BASE + u).strip().replace(" ", "%20"), "label": _text(l)}
             for u, l in re.findall(r'<li><a href="([^"]+)"[^>]*>(.*?)</a></li>', tr, re.S)
         ]
         rows.append(

@@ -6,7 +6,7 @@ Internet Archive (scans, many digitised for FRASER) · US · [Banking](../)
 
 OCR text of US federal financial annual reports scanned at the Internet Archive: about 154 Comptroller of the Currency reports (national bank condition, failures, receiverships from 1863) and about 153 Reports of the Secretary of the Treasury on the State of the Finances (from 1829), plus a single Federal Reserve Board report (1914). Despite the query phrases, the archive holds no FDIC or SEC annual reports under these titles; those must come from FRASER or the agencies. These are the primary narratives of US banking and public debt across the panics and the New Deal.
 
-**Tested live** on 2026-12-20: the sample run returned 7.4 MB in 6 file(s), 5 records, 32.3s.
+**Tested live** on 2026-12-23: the sample run returned 7.4 MB in 6 file(s), 5 records, 58.8s.
 
 | | |
 |---|---|

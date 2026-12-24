@@ -6,7 +6,7 @@ Federal Deposit Insurance Corporation · US · [Banking](../)
 
 One record per FDIC-insured institution per quarter-end, 1984 to present, carrying all 2,377 Statistics on Depository Institutions (SDI) fields: balance sheet, income, loan composition, past dues and charge-offs, capital ratios and derived performance ratios, keyed by CERT and RSSD. It is the standard panel for studying US bank health, and the fetcher requests the full field set rather than the 161-field default.
 
-**Tested live** on 2026-12-20: the sample run returned 940.1 KB in 1 file(s), 30 records, 4.5s.
+**Tested live** on 2026-12-23: the sample run returned 940.1 KB in 1 file(s), 30 records, 4.0s.
 
 | | |
 |---|---|

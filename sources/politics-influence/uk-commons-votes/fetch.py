@@ -42,7 +42,5 @@ def fetch(out_dir, limit=None):
                 dest.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
             files.append(str(dest))
             n += 1
-        skip += len(rows)
-        if len(rows) < take:
-            break
+        skip += len(rows)  # the API caps a page at 25 whatever `take` says, so only an empty page ends the run
     return {"files": files[:20], "records": n, "notes": "%d divisions with per-member votes" % n}

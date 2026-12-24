@@ -6,7 +6,7 @@ Stanford Libraries Social Science Data Collection (Matthew Gentzkow, Jesse Shapi
 
 Every floor speech in the bound Congressional Record from 1873 to 2011 and the daily edition from 1981 to 2017, parsed into one record per speech with the speaker, chamber, date, state, gender and party mapped to members of Congress. It reaches back about 120 years before the govinfo Congressional Record, covering the debates behind banking, tax, securities and trade law from the Gilded Age through the 1990s.
 
-**Tested live** on 2026-12-20: the sample run returned 8.4 MB in 4 file(s), 4 records, 10.9s.
+**Tested live** on 2026-12-23: the sample run returned 8.4 MB in 4 file(s), 4 records, 12.3s.
 
 | | |
 |---|---|

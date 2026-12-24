@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Proxy statements and amendments, merger proxies and 14C information statements: board nominees, executive pay tables, related-party transactions, shareholder proposals, merger background. The main open source on governance and compensation.
 
-**Tested live** on 2026-12-20: the sample run returned 7.8 MB in 20 file(s), 20 records, 17.3s.
+**Tested live** on 2026-12-24: the sample run returned 7.8 MB in 20 file(s), 20 records, 12.9s.
 
 | | |
 |---|---|

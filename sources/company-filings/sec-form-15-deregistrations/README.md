@@ -6,7 +6,7 @@ US Securities and Exchange Commission (EDGAR) · US · [Company filings & regist
 
 Certification and notice of termination of registration under Exchange Act 12(b)/12(g) or suspension of the duty to file reports under 15(d), including the foreign-issuer Form 15F. Filed when a company is acquired, goes private, falls below holder thresholds or ceases operations. Marks the point a company stops filing with the SEC, so it bounds every EDGAR time series.
 
-**Tested live** on 2026-12-20: the sample run returned 218.1 KB in 15 file(s), 20 records, 14.5s.
+**Tested live** on 2026-12-24: the sample run returned 249.8 KB in 16 file(s), 20 records, 8.9s.
 
 | | |
 |---|---|

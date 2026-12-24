@@ -84,7 +84,7 @@ def fetch(out_dir, limit=None):
             try:
                 http.download(r["toestand_url"], dest, retries=2)
             except http.FetchError as e:
-                if e.status in (404, 400):
+                if e.status in (404, 400, 301, 410):  # some index entries point at files the repository no longer serves (one redirects to itself)
                     continue
                 raise
         n += 1

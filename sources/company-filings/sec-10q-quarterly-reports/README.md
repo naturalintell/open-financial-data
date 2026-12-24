@@ -6,7 +6,7 @@ US Securities and Exchange Commission · US · [Company filings & registries](..
 
 Every quarterly report on Forms 10-Q and 10-QSB with amendments: unaudited statements, MD&A, market-risk and controls disclosures, legal proceedings, as complete submission text.
 
-**Tested live** on 2026-12-20: the sample run returned 8.0 MB in 20 file(s), 20 records, 19.5s.
+**Tested live** on 2026-12-24: the sample run returned 8.0 MB in 20 file(s), 20 records, 15.1s.
 
 | | |
 |---|---|
