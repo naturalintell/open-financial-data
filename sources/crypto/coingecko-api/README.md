@@ -72,6 +72,7 @@ Rate limit: Public keyless tier about 5-15 calls/min and 365 days of history; a 
 - [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](../../crypto/esma-mica-register/) complements this source — Market data for the tokens covered by white papers.
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — Token prices behind TVS valuations.
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — token address
+- [Feel.cash tokenized stock quotes by issuer, chain and order size](../../crypto/feel-tokenized-stock-quotes/) joins on this source — network and token contract address
 - [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) complements this source — Governance token prices and market caps.
 - [Bitcointalk.org 'Bitcoin Discussion' board scrape (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-board1-scrape/) influences this source — date, coin
 - [Bitcointalk Bounties(Altcoins) subforum comments and events (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-bounties-altcoins/) influences this source — token name, date

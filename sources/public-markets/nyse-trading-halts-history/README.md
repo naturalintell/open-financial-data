@@ -67,6 +67,7 @@ Rate limit: None documented; use one request per month and the default throttle.
 - complements [FINRA Equity Short Interest (semi-monthly)](../../public-markets/finra-short-interest/) — ticker symbol
 - [SEC 8-K event index: acceptance timestamps and item codes for every Form 8-K (earnings, M&A, executive changes, cyber incidents)](../../company-filings/sec-8k-item-events/) influences this source — ticker + timestamp
 - [SEC Form 25 and 25-NSE: delisting and exchange-deregistration notices](../../company-filings/sec-form-25-delistings/) complements this source — ticker, date
+- [Feel.cash tokenized stock quotes by issuer, chain and order size](../../crypto/feel-tokenized-stock-quotes/) complements this source — Compare the time of a quote with recorded trading halts in the underlying. A missing quote alone gives no reason for its absence.
 - [SEC trading suspensions (orders suspending trading in a security)](../../enforcement-legal/sec-trading-suspensions/) complements this source — ticker / date
 - [US stock and ETF 1-minute bars from 2016, scraped from Alpaca (CryptoSpartan, Hugging Face)](../../public-markets/hf-cryptospartan-stocks-bars-1m/) complements this source — ticker symbol, timestamp
 - [IEX HIST historical TOPS and DEEP pcap archive](../../public-markets/iex-hist-pcap-archive/) complements this source — ticker, timestamp

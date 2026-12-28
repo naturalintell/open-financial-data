@@ -87,6 +87,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [SEC Form NT late-filing notifications (NT 10-K, NT 10-Q, NT 20-F, NT 11-K)](../../company-filings/sec-nt-late-filing-notices/) joins on this source — CIK
 - [EDGAR XBRL company facts and frames](../../company-filings/sec-xbrl-company-facts/) joins on this source — CIK
 - [CFPB consumer complaints with narratives (1.69M, Hugging Face mirror of the CCDB, to Feb 2024)](../../credit/hf-cfpb-complaint-narratives/) joins on this source — company name to CIK/ticker
+- [Feel.cash tokenized stock quotes by issuer, chain and order size](../../crypto/feel-tokenized-stock-quotes/) joins on this source — underlying ticker
 - [OpenFIGI instrument identifier database (filter and mapping API)](../../entities-ownership/openfigi/) joins on this source — ticker / exchange
 - [Wikidata companies and organisations (ownership, identifiers, industry)](../../entities-ownership/wikidata-organizations/) joins on this source — CIK (P5531) / ticker (P249)
 - [EPA Risk-Screening Environmental Indicators (RSEI) public release data v2312 (TRI-based toxicity-weighted exposure, 1988-2022)](../../esg-climate/epa-rsei/) joins on this source — StandardizedParentCompany (name match)

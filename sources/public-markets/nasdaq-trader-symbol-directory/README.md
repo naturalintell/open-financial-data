@@ -68,6 +68,7 @@ Rate limit: No documented limit; static files. Directory files are snapshots, so
 - complements [NYSE Group trading halts and resumptions (historical, all venues, Dec 2019 to present)](../../public-markets/nyse-trading-halts-history/) — symbol
 - [HKEX List of Securities (every instrument listed in Hong Kong, with ISIN)](../../company-filings/hkex-list-of-securities/) complements this source — ISIN / ticker
 - [SEC ticker, CIK and exchange mapping files](../../company-filings/sec-company-tickers/) complements this source — ticker
+- [Feel.cash tokenized stock quotes by issuer, chain and order size](../../crypto/feel-tokenized-stock-quotes/) joins on this source — underlying ticker
 - [ESMA FIRDS instrument reference data and FITRS MiFID II transparency data](../../derivatives-commodities/esma-firds-fitrs/) complements this source — ISIN/ticker
 - [SEC trading suspensions (orders suspending trading in a security)](../../enforcement-legal/sec-trading-suspensions/) joins on this source — ticker
 - [ISO 10383 Market Identifier Code (MIC) registry](../../entities-ownership/iso-10383-mic-registry/) joins on this source — exchange code -\> MIC
