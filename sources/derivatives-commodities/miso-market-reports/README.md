@@ -13,7 +13,7 @@ Daily CSV market reports from the largest US ISO by area (15 states plus Manitob
 | Homepage | [https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/](https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | MISO website terms (no explicit open licence) (redistribution: unknown) |
+| License | MISO website terms (no explicit open licence) (redistribution: unknown) |
 | Size (est.) | 6.0 GB; 2.7B tokens; tabular, medium confidence |
 | Coverage | 2023-01 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily CSV market reports from the largest US ISO by area (15 states plus Manitob
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MISO website terms (no explicit open licence)](https://www.misoenergy.org/legal/terms-of-use/). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; fetcher throttles to 5 requests/s
 - [gridstatus (MISO module)](https://github.com/gridstatus/gridstatus) (used, BSD-3-Clause): MISO module uses the docs.misoenergy.org/marketreports/\{date\}\_\{name\}.csv pattern and report names; adapted (written fresh, stdlib only).
 - [MISO Data Exchange API (apim.misoenergy.org)](https://data-exchange.misoenergy.org/) (consulted, MISO terms): Keyed REST API (subscription key required) for the same data; not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ A CC0 mirror of the RBI's regulatory document set as original PDFs, named by dat
 | Homepage | [https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (dataset card); RBI documents are government publications (redistribution: conditional) |
+| License | CC0 1.0 (dataset card); RBI documents are government publications (redistribution: conditional) |
 | Size (est.) | 21.6 GB; 76.4M tokens counted (134.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1991 to 2026-12 |
 | Updated | irregular (snapshot 2026-12-10) |
@@ -39,7 +39,7 @@ A CC0 mirror of the RBI's regulatory document set as original PDFs, named by dat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (dataset card); RBI documents are government publications](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face CDN; per-user fair use.
 
 - [rbi\_pipeline (inside the dataset repo, \_pipeline/bootstrap/src/rbi\_pipeline)](https://huggingface.co/datasets/imsovikde/rbi-regulatory-archive-1991-2026) (consulted, unverified): Crawler, converter and a sha256 conversion ledger the mirror's author used; shows the rbi.org.in URL patterns.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

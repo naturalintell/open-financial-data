@@ -13,7 +13,7 @@ IMF dataflow IMF.RES:PCPS: monthly, quarterly and annual prices and price indice
 | Homepage | [https://www.imf.org/en/Research/commodity-prices](https://www.imf.org/en/Research/commodity-prices) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | IMF Copyright and Terms (data reusable with credit; commercial reuse and LLM training need permission) (redistribution: conditional) |
+| License | IMF Copyright and Terms (data reusable with credit; commercial reuse and LLM training need permission) (redistribution: conditional) |
 | Size (est.) | 14.0 MB; 2.4M tokens counted (4.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1980 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ IMF dataflow IMF.RES:PCPS: monthly, quarterly and annual prices and price indice
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IMF Copyright and Terms (data reusable with credit; commercial reuse and LLM training need permission)](https://www.imf.org/en/About/copyright-and-terms). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): SDMX client.
 - [DBnomics IMF/PCPS mirror](https://db.nomics.world/IMF/PCPS) (consulted, per provider): Same series via DBnomics API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

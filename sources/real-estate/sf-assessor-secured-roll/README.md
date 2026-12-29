@@ -13,7 +13,7 @@ Annual secured property tax rolls of the San Francisco Assessor-Recorder from 20
 | Homepage | [https://data.sf.gov/Economy-and-Community/Assessor-Historical-Secured-Property-Tax-Rolls/wv5m-vpq2](https://data.sf.gov/Economy-and-Community/Assessor-Historical-Secured-Property-Tax-Rolls/wv5m-vpq2) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Data Commons PDDL (DataSF) (redistribution: open) |
+| License | Open Data Commons PDDL (DataSF) (redistribution: open) |
 | Size (est.) | 5.7 GB; 1.9B tokens; tabular, medium confidence |
 | Coverage | 2007 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual secured property tax rolls of the San Francisco Assessor-Recorder from 20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons PDDL (DataSF)](https://datasf.org/opendata/). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: Socrata throttles by IP without an app token.
 
 - [DataSF Socrata API](https://dev.socrata.com/foundry/data.sfgov.org/wv5m-vpq2) (used, PDDL): Official endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

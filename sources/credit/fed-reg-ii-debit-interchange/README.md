@@ -13,7 +13,7 @@ Under Regulation II (the Durbin Amendment) the Federal Reserve surveys debit car
 | Homepage | [https://www.federalreserve.gov/paymentsystems/regii-data-collections.htm](https://www.federalreserve.gov/paymentsystems/regii-data-collections.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 18.8 MB; 500.0K tokens; mixed, low confidence |
 | Coverage | 2009 to 2024 |
 | Updated | biennial (even years) |
@@ -31,7 +31,7 @@ Under Regulation II (the Durbin Amendment) the Federal Reserve surveys debit car
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented.
 
 None found. Searched: Board Regulation II data collections page; GitHub search 'regulation II interchange' (none useful).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

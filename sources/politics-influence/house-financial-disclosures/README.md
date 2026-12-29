@@ -13,7 +13,7 @@ Annual financial disclosure statements of House members, candidates and senior s
 | Homepage | [https://disclosures-clerk.house.gov/FinancialDisclosure](https://disclosures-clerk.house.gov/FinancialDisclosure) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US federal public record (STOCK Act / Ethics in Government Act use limits) (redistribution: conditional) |
+| License | US federal public record (STOCK Act / Ethics in Government Act use limits) (redistribution: conditional) |
 | Size (est.) | 4.2 GB; 55.0M tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Annual financial disclosure statements of House members, candidates and senior s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal public record (STOCK Act / Ethics in Government Act use limits)](https://disclosures-clerk.house.gov/FinancialDisclosure). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None stated.
 - [LuxAlgo/market-trackers-data](https://github.com/LuxAlgo/market-trackers-data) (consulted, CC0-1.0): Daily CC0 dumps of parsed congress trades, a check on parsed PTR content.
 - [timothycarambat/senate-stock-watcher-data](https://github.com/timothycarambat/senate-stock-watcher-data) (consulted, none stated): Historic House/Senate stock watcher data (last pushed 2021).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

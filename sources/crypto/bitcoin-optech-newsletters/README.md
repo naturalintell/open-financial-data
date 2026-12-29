@@ -13,7 +13,7 @@ Every weekly Bitcoin Optech newsletter since 2018 (about 380 issues summarising 
 | Homepage | [https://bitcoinops.org/](https://bitcoinops.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (repository LICENSE.txt); README states all Optech materials are placed in the public domain (redistribution: open) |
+| License | MIT (repository LICENSE.txt); README states all Optech materials are placed in the public domain (redistribution: open) |
 | Size (est.) | 20.4 MB; 4.1M tokens counted (5.2M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2018-06 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every weekly Bitcoin Optech newsletter since 2018 (about 380 issues summarising 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (repository LICENSE.txt); README states all Optech materials are placed in the public domain](https://github.com/bitcoinops/bitcoinops.github.io/blob/master/LICENSE.txt). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - [bitcoinops/bitcoinops.github.io repository](https://github.com/bitcoinops/bitcoinops.github.io) (used, MIT): Canonical Jekyll source of bitcoinops.org; the fetcher reads \_posts/en and \_topics/en from its tarball.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

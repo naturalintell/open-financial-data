@@ -13,7 +13,7 @@ One row per annual Form 990-N e-Postcard filed by tax-exempt organisations with 
 | Homepage | [https://www.irs.gov/charities-non-profits/form-990-series-downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 287.5 MB; 100.0M tokens; tabular, high confidence |
 | Coverage | 2008 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ One row per annual Form 990-N e-Postcard filed by tax-exempt organisations with 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usa.gov/government-works). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None stated; single 94 MB file.
 - [IRS Form 990-N data download page (official)](https://www.irs.gov/charities-non-profits/form-990-series-downloads) (used, public domain): Layout and URL.
 - [Urban Institute NCCS](https://nccs.urban.org/nccs/datasets/) (consulted, open data (Urban Institute; site blocks scripted clients, 403)): Cleaned derivatives of the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

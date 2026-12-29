@@ -13,7 +13,7 @@ Monthly Parquet files of one-minute open, high, low, close and volume bars with 
 | Homepage | [https://huggingface.co/datasets/mito0o852/OHLCV-1m](https://huggingface.co/datasets/mito0o852/OHLCV-1m) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | None stated (redistribution: unknown) |
+| License | None stated (redistribution: unknown) |
 | Size (est.) | 446.0 GB; 146.0B tokens; tabular, low confidence |
 | Coverage | 1992-01 to 2026-03 |
 | Updated | static snapshot (last modified 2026-05) |
@@ -31,7 +31,7 @@ Monthly Parquet files of one-minute open, high, low, close and volume bars with 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [None stated](https://huggingface.co/datasets/mito0o852/OHLCV-1m). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: Hugging Face CDN; anonymous downloads are rate limited per IP, helpe
 - [Hugging Face datasets-server and Hub tree API](https://huggingface.co/docs/dataset-viewer) (used, Hugging Face terms): Footer parsing is a small stdlib Thrift reader written for this fetcher.
 - [mito0o852/OHLCV-1m dataset card](https://huggingface.co/datasets/mito0o852/OHLCV-1m) (consulted, see card): Schema and row counts read from the card and the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

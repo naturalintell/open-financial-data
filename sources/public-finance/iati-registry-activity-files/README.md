@@ -13,7 +13,7 @@ The IATI Registry lists \~13,800 XML datasets from \~1,500 publishers. Each file
 | Homepage | [https://iatiregistry.org/](https://iatiregistry.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per publisher (mostly CC BY 4.0 / ODC-BY); registry metadata is open (redistribution: conditional) |
+| License | Per publisher (mostly CC BY 4.0 / ODC-BY); registry metadata is open (redistribution: conditional) |
 | Size (est.) | 13.3 GB; 1.9B tokens counted (3.7B raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 2005 to present |
 | Updated | monthly to quarterly per publisher |
@@ -31,7 +31,7 @@ The IATI Registry lists \~13,800 XML datasets from \~1,500 publishers. Each file
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per publisher (mostly CC BY 4.0 / ODC-BY); registry metadata is open](https://iatistandard.org/en/guidance/preparing-organisation/organisation-account/licences/). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: None stated; single static ZIP on the IATI Bulk Data Service, refres
 - [OECD CRS-IATI XML](https://webfs.oecd.org/crs-iati-xml/Donors/) (consulted, open): Per-donor CRS conversions for 2018-19.
 - [IATI Bulk Data Service](https://bulk-data.iatistandard.org/) (consulted, service code AGPL-3.0, documentation CC BY): Official ZIP of every registered IATI dataset; the fetcher downloads this zip directly (no code copied).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

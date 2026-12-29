@@ -13,7 +13,7 @@ The BCRA's keyless JSON APIs: a catalogue of about 4,000 monetary and financial 
 | Homepage | [https://www.bcra.gob.ar/en/central-bank-api-catalog/](https://www.bcra.gob.ar/en/central-bank-api-catalog/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | BCRA terms of use (not located on the API pages) (redistribution: unknown) |
+| License | BCRA terms of use (not located on the API pages) (redistribution: unknown) |
 | Size (est.) | 320.0 MB; 107.0M tokens; tabular, low confidence |
 | Coverage | 1996 (reserves); variable-dependent to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The BCRA's keyless JSON APIs: a catalogue of about 4,000 monetary and financial 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BCRA terms of use (not located on the API pages)](https://www.bcra.gob.ar/). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; page limit 1000 (min 10) per request
 - [argentinadatos.com API](https://api.argentinadatos.com/) (consulted, open source community project): Community mirror of BCRA and INDEC series; not used because it is a re-publication.
 - [pyBCRA / bcra-connector (PyPI)](https://pypi.org/search/?q=bcra) (consulted, various): Wrappers over the same endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

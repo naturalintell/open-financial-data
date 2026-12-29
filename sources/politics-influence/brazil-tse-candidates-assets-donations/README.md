@@ -13,7 +13,7 @@ The Brazilian electoral court's open data for every election since 2002: candida
 | Homepage | [https://dadosabertos.tse.jus.br/](https://dadosabertos.tse.jus.br/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution (CC-BY, per the TSE CKAN catalogue) (redistribution: conditional) |
+| License | Creative Commons Attribution (CC-BY, per the TSE CKAN catalogue) (redistribution: conditional) |
 | Size (est.) | 20.6 GB; 6.1B tokens; tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | per election cycle, with continuous updates during accounts review |
@@ -31,7 +31,7 @@ The Brazilian electoral court's open data for every election since 2002: candida
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (CC-BY, per the TSE CKAN catalogue)](https://dadosabertos.tse.jus.br/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Static CDN files; no limit documented.
 - [TSE CKAN API (dadosabertos.tse.jus.br)](https://dadosabertos.tse.jus.br/api/3/action/package_list) (used, CC-BY): Package names and zip URL patterns.
 - [Base dos Dados (basedosdados.org) TSE tables](https://basedosdados.org/) (consulted, CC-BY): Cleaned BigQuery version of the same files; derivative of this dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

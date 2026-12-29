@@ -13,7 +13,7 @@ One CSV per ARK ETF with every position at the latest trading day: ticker, CUSIP
 | Homepage | [https://www.ark-funds.com/](https://www.ark-funds.com/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ARK website terms (holdings published for public information) (redistribution: unknown) |
+| License | ARK website terms (holdings published for public information) (redistribution: unknown) |
 | Size (est.) | 46.9 KB; 4.8K tokens counted (15.9K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2026 to present |
 | Updated | daily (trading days) |
@@ -31,7 +31,7 @@ One CSV per ARK ETF with every position at the latest trading day: ticker, CUSIP
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ARK website terms (holdings published for public information)](https://www.ark-funds.com/terms-of-use). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; fetcher throttles per host
 - [ark-funds.com holdings CSV links](https://www.ark-funds.com/investor-resources) (used, ARK terms): The asset-host CSV URLs are the ones linked from each fund page; confirmed by live fetch.
 - [frefolli/ark-invest-holdings-tracker (and similar GitHub repos)](https://github.com/search?q=ark+holdings+csv+tracker&type=repositories) (consulted, various): Many small daily-snapshot repos exist; they confirm the CSV URL pattern. None used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

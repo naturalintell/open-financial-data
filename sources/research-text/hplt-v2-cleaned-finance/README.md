@@ -13,7 +13,7 @@ HPLT 2.0 is the cleaned, deduplicated web collection built from Internet Archive
 | Homepage | [https://hplt-project.org/datasets/v2.0](https://hplt-project.org/datasets/v2.0) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 for the HPLT compilation; page text remains third-party (redistribution: conditional) |
+| License | CC0 1.0 for the HPLT compilation; page text remains third-party (redistribution: conditional) |
 | Size (est.) | 450.0 GB; 38.5B tokens counted (110.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2012 to 2022 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ HPLT 2.0 is the cleaned, deduplicated web collection built from Internet Archive
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 for the HPLT compilation; page text remains third-party](https://hplt-project.org/datasets/v2.0). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No key. data.hplt-project.org static files; listing is one text file
 - [HPLT datasets 2.0 page and HF mirror](https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned) (used, CC0-1.0): File map and record schema.
 - [HPLT 2.0 paper (arXiv 2503.10267)](https://arxiv.org/abs/2503.10267) (consulted, CC-BY): Collection and cleaning method, language counts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

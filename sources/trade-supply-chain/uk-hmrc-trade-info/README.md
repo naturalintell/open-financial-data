@@ -13,7 +13,7 @@ HMRC's open OData API behind uktradeinfo.com: monthly UK imports and exports by 
 | Homepage | [https://www.uktradeinfo.com/](https://www.uktradeinfo.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 27.3 GB; 6.8B tokens counted (7.5B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2000-01 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ HMRC's open OData API behind uktradeinfo.com: monthly UK imports and exports by 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Aggressive undocumented rate limit: bursts of requests return 'Your 
 - [HMRC UK Trade Info API documentation (official)](https://www.uktradeinfo.com/api-documentation) (used, OGL v3): Entity sets, \$filter on MonthId and OData paging (developer.uktradeinfo.com no longer resolves; docs moved to uktradeinfo.com). Responses page at 30-40k rows via @odata.nextLink.
 - [uktrade (R package, pvdmeulen)](https://github.com/pvdmeulen/uktrade) (consulted, MIT): R wrapper that loads OTS/RTS via api.uktradeinfo.com with MonthId and CommodityId filters; confirms the query pattern. Not usable from stdlib Python, logic reimplemented.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

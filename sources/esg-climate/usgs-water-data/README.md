@@ -13,7 +13,7 @@ The USGS National Water Information System served through the new OGC API: about
 | Homepage | [https://api.waterdata.usgs.gov/ogcapi/v0/](https://api.waterdata.usgs.gov/ogcapi/v0/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 420.0 GB; 0 tokens counted (100.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1890 to present |
 | Updated | daily for daily values; locations and metadata continuously |
@@ -31,7 +31,7 @@ The USGS National Water Information System served through the new OGC API: about
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: 50 requests per hour per IP without a key; 1,000 per hour with a fre
 - [DOI-USGS/dataretrieval-python](https://github.com/DOI-USGS/dataretrieval-python) (consulted, CC0 / public domain): Official client with waterdata module for these OGC collections (cursor paging, api key handling).
 - [USGS Water Data APIs documentation](https://api.waterdata.usgs.gov/docs/ogcapi/) (used, public domain): Collections list, cursor paging and key header.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

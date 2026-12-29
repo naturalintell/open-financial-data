@@ -13,7 +13,7 @@ Fourteen of the largest transaction-level public-money datasets on Socrata porta
 | Homepage | [https://dev.socrata.com/](https://dev.socrata.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per publisher (mostly public-domain / open government data terms) (redistribution: conditional) |
+| License | Per publisher (mostly public-domain / open government data terms) (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 3.5B tokens; tabular, medium confidence |
 | Coverage | 2000 to present |
 | Updated | daily to monthly, per dataset |
@@ -31,7 +31,7 @@ Fourteen of the largest transaction-level public-money datasets on Socrata porta
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per publisher (mostly public-domain / open government data terms)](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Anonymous SODA requests are throttled per IP; an optional app token 
 - [xmunoz/sodapy](https://github.com/xmunoz/sodapy) (consulted, MIT): Python SODA client; not needed, plain HTTP.
 - [socrata-discovery-finance-datasets (this repo)](https://api.us.socrata.com/api/catalog/v1?q=checkbook&only=datasets) (consulted, n/a): Discovery of more finance datasets across all portals.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

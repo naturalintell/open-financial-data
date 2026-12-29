@@ -13,7 +13,7 @@ Markdown governance records kept by eight DAOs in Git: Sky/Maker community proce
 | Homepage | [https://github.com/sky-ecosystem/community](https://github.com/sky-ecosystem/community) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Mixed: CC0 (Yearn, Lido), AGPL-3.0 (Sky community, Aave AIP), Apache-2.0 (Arbitrum), BUSL-1.1 (Aave governance v3 code repo); some repos have no licence file (redistribution: conditional) |
+| License | Mixed: CC0 (Yearn, Lido), AGPL-3.0 (Sky community, Aave AIP), Apache-2.0 (Arbitrum), BUSL-1.1 (Aave governance v3 code repo); some repos have no licence file (redistribution: conditional) |
 | Size (est.) | 9.9 MB; 2.2M tokens counted (2.6M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2018 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Markdown governance records kept by eight DAOs in Git: Sky/Maker community proce
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed: CC0 (Yearn, Lido), AGPL-3.0 (Sky community, Aave AIP), Apache-2.0 (Arbitrum), BUSL-1.1 (Aave governance v3 code repo); some repos have no licence file](https://github.com/sky-ecosystem/community/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [Uniswap/governance repository](https://github.com/Uniswap/governance) (used, none stated)
 - [bgd-labs/aave-governance-v3 repository](https://github.com/bgd-labs/aave-governance-v3) (used, BUSL-1.1)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

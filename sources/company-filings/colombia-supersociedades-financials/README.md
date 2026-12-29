@@ -13,7 +13,7 @@ Machine-readable XBRL financial statements filed under Colombian IFRS (NIIF) by 
 | Homepage | [https://www.datos.gov.co/browse?q=Estados%20Financieros%20NIIF&Autor=Superintendencia%20de%20Sociedades](https://www.datos.gov.co/browse?q=Estados%20Financieros%20NIIF&Autor=Superintendencia%20de%20Sociedades) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution Share-Alike 4.0 (CC BY-SA 4.0) (redistribution: conditional) |
+| License | Creative Commons Attribution Share-Alike 4.0 (CC BY-SA 4.0) (redistribution: conditional) |
 | Size (est.) | 10.6 GB; 3.5B tokens; tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | annual (filing season) with periodic refresh |
@@ -31,7 +31,7 @@ Machine-readable XBRL financial statements filed under Colombian IFRS (NIIF) by 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution Share-Alike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/legalcode). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Socrata SODA API: anonymous use is throttled by IP (an app token rai
 - [Socrata SODA API (official)](https://dev.socrata.com/docs/queries/) (used, Socrata terms): Official paging parameters (\$limit, \$offset, \$order).
 - [sodapy (xmunoz/sodapy)](https://github.com/xmunoz/sodapy) (consulted, Apache-2.0): Python Socrata client; unnecessary for plain paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

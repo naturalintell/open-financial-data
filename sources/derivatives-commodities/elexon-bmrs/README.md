@@ -13,7 +13,7 @@ Great Britain's balancing and settlement market data from the Insights Solution 
 | Homepage | [https://bmrs.elexon.co.uk/](https://bmrs.elexon.co.uk/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Elexon licence to use BMRS open data (attribution required) (redistribution: conditional) |
+| License | Elexon licence to use BMRS open data (attribution required) (redistribution: conditional) |
 | Size (est.) | 15.1 GB; 4.9B tokens; tabular, medium confidence |
 | Coverage | 2016-2017 (route-dependent) to present |
 | Updated | real time (5 minutes to half-hourly) |
@@ -31,7 +31,7 @@ Great Britain's balancing and settlement market data from the Insights Solution 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Elexon licence to use BMRS open data (attribution required)](https://www.elexon.co.uk/bsc/operations-settlement/bsc-central-services/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Elexon documents 5,000 requests/minute per IP for the Insights API; 
 - [gridstatus (Elexon module)](https://github.com/gridstatus/gridstatus) (consulted, BSD-3-Clause): Open-source ISO data library with an Elexon/UK component; used to cross-check dataset codes.
 - [Elexon Insights Solution API docs](https://bmrs.elexon.co.uk/api-documentation) (used, Elexon open data licence): Endpoint patterns and parameters taken from the official OpenAPI document.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

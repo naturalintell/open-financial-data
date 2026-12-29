@@ -13,7 +13,7 @@ One row per appraisal submitted with a mortgage delivered to Fannie Mae or Fredd
 | Homepage | [https://www.fhfa.gov/data/uad/puf](https://www.fhfa.gov/data/uad/puf) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (FHFA public use file) (redistribution: open) |
+| License | US Government work (FHFA public use file) (redistribution: open) |
 | Size (est.) | 287.6 MB; 134.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to 2022 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per appraisal submitted with a mortgage delivered to Fannie Mae or Fredd
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (FHFA public use file)](https://www.fhfa.gov/data/uad/puf). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None published.
 
 - [FHFA UAD PUF documentation and mapping](https://www.fhfa.gov/data/uad/puf) (consulted, US Government work): Official data dictionary PDF is downloaded alongside the CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

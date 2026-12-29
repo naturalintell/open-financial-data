@@ -13,7 +13,7 @@ One record is one annual report volume of a state insurance commissioner, superi
 | Homepage | [https://archive.org/search?query=title%3A%28insurance+commissioner%29](https://archive.org/search?query=title%3A%28insurance+commissioner%29) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated by the Internet Archive; government reports, pre-1930 public domain in the US, later reports copyright status per jurisdiction not evaluated (redistribution: unknown) |
+| License | Not stated by the Internet Archive; government reports, pre-1930 public domain in the US, later reports copyright status per jurisdiction not evaluated (redistribution: unknown) |
 | Size (est.) | 538.0 MB; 109.6M tokens counted (137.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1855 to 2019 |
 | Updated | static |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Internet Archive OCR (already applied); olmocr (Apache-2.0) optional; download 0.54 GB in about 670 requests (under an hour); no OCR compute needed.
 
-## Licence
+## License
 
 [Not stated by the Internet Archive; government reports, pre-1930 public domain in the US, later reports copyright status per jurisdiction not evaluated](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: none documented; shared polite per-host throttle
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL); the fetcher calls the documented advancedsearch and download endpoints directly.
 - [Internet Archive advancedsearch and download API](https://archive.org/developers/) (used, n/a): Search paging and the static \<identifier\>\_djvu.txt OCR file; same pattern as the finished archive-org-financial-manuals fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

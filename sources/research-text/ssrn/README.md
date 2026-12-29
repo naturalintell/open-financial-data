@@ -13,7 +13,7 @@ About 1.5M SSRN papers (DOI 10.2139/ssrn.\<id\>) as registered with Crossref: ti
 | Homepage | [https://www.ssrn.com/](https://www.ssrn.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Crossref metadata (CC0 facts); abstracts and papers remain author copyright, SSRN terms prohibit scraping ssrn.com (redistribution: conditional) |
+| License | Crossref metadata (CC0 facts); abstracts and papers remain author copyright, SSRN terms prohibit scraping ssrn.com (redistribution: conditional) |
 | Size (est.) | 2.9 GB; 27.0M tokens counted (270.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1994 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 1.5M SSRN papers (DOI 10.2139/ssrn.\<id\>) as registered with Crossref: ti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Crossref metadata (CC0 facts); abstracts and papers remain author copyright, SSRN terms prohibit scraping ssrn.com](https://www.ssrn.com/index.cfm/en/terms-of-use/). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: Crossref public pool, no key. papers.ssrn.com returns HTTP 403 (bot 
 - [Crossref API prefix 10.2139](https://api.crossref.org/works?filter=prefix:10.2139) (consulted, metadata CC0): Legitimate route to SSRN titles, authors and sometimes abstracts without scraping SSRN.
 - [SSRN scraper scripts on GitHub (search)](https://github.com/search?q=ssrn+scraper&type=repositories) (not used, various): Small scripts that hit papers.ssrn.com; they hit the bot challenge and breach SSRN terms, so deliberately not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

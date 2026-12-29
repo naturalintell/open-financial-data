@@ -13,7 +13,7 @@ Every SEC EDGAR filing from January 2022 to June 2025 (3,775,646 filings, 350+ f
 | Homepage | [https://huggingface.co/datasets/anonymous-md/EDGAR\_FILINGS\_DATASET](https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (parsed corpus); underlying SEC filings are US government public records (redistribution: conditional) |
+| License | CC BY-NC 4.0 (parsed corpus); underlying SEC filings are US government public records (redistribution: conditional) |
 | Size (est.) | 41.4 GB; 0 tokens counted (152.0B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2022-01 to 2025-06 |
 | Updated | irregular (versioned releases) |
@@ -31,7 +31,7 @@ Every SEC EDGAR filing from January 2022 to June 2025 (3,775,646 filings, 350+ f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0 (parsed corpus); underlying SEC filings are US government public records](https://huggingface.co/datasets/anonymous-md/EDGAR_FILINGS_DATASET). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: Hugging Face Hub plain HTTPS downloads, no token for public datasets
 - [stanford-edgar-parser (Stanford EDGAR Filings Dataset parser)](https://github.com/Stanford-Advanced-FinTech-Lab-SAFTL/stanford-edgar-filings-dataset) (consulted, MIT): The parser that produced this dataset (pip install stanford-edgar-parser; stanford-edgar-parser filing.txt --to\_mmd). Not needed to download the release; needed to extend it to other years from raw filings.
 - [Hugging Face datasets library](https://github.com/huggingface/datasets) (not used, Apache-2.0): load\_dataset("anonymous-md/EDGAR\_FILINGS\_DATASET", streaming=True) works; the fetcher uses plain HTTPS so it needs no dependency.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

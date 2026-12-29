@@ -13,7 +13,7 @@ About 1,130 administrative orders under the Export Administration Regulations, 2
 | Homepage | [https://www.bis.gov/enforcement/export-violations](https://www.bis.gov/enforcement/export-violations) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.5 GB; 4.0M tokens; text, low confidence |
 | Coverage | 2007 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 1,130 administrative orders under the Export Administration Regulations, 2
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bis.gov/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented.
 
 - [BIS enforcement pages](https://www.bis.gov/enforcement) (used, public domain): Tables parsed directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

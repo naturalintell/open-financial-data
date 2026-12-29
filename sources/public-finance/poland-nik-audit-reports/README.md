@@ -13,7 +13,7 @@ One record per audit published on nik.gov.pl: the audit report PDF (Informacja o
 | Homepage | [https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/](https://www.nik.gov.pl/kontrole/wyniki-kontroli-nik/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | NIK website copyright notice (use without permission, attribution requested) (redistribution: open) |
+| License | NIK website copyright notice (use without permission, attribution requested) (redistribution: open) |
 | Size (est.) | 3.9 GB; 250.0M tokens; text, low confidence |
 | Coverage | 2000s to present |
 | Updated | weekly |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, external, optional); about 57,000 requests, roughly 6-8 hours at the polite throttle.
 
-## Licence
+## License
 
 [NIK website copyright notice (use without permission, attribution requested)](https://www.nik.gov.pl/zasady/prawa-autorskie.html). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: No documented limit; sitemap.xml is absent. Fetcher uses the 0.2 s p
 - [PLLuM Polish corpus (arXiv 2511.03823)](https://arxiv.org/abs/2511.03823) (consulted, n/a (paper)): 140B-token Polish corpus including public-administration text; NIK inclusion not stated.
 - [Sunlight Foundation inspectors-general scrapers](https://github.com/unitedstates/inspectors-general) (consulted, CC0): Pattern of one scraper per audit body (list page, report page, PDF link); the NIK crawl follows it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

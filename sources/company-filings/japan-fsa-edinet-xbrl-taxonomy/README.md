@@ -13,7 +13,7 @@ The tag dictionary behind every EDINET filing: J-GAAP financial statements (jppf
 | Homepage | [https://www.fsa.go.jp/search/20251111.html](https://www.fsa.go.jp/search/20251111.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | FSA Terms of Use (Public Data License v1.0, compatible with CC BY 4.0) (redistribution: conditional) |
+| License | FSA Terms of Use (Public Data License v1.0, compatible with CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 650.0 MB; 36.1M tokens counted (38.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2018 to 2026 |
 | Updated | annual (November) |
@@ -31,7 +31,7 @@ The tag dictionary behind every EDINET filing: J-GAAP financial statements (jppf
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSA Terms of Use (Public Data License v1.0, compatible with CC BY 4.0)](https://www.fsa.go.jp/en/rules/index.html). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static zips on fsa.go.jp
 - [EDINET API specification and taxonomy guide (FSA)](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html) (consulted, FSA terms): Describes taxonomy use in filings.
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loads EDINET taxonomies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

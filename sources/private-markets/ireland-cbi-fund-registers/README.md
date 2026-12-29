@@ -13,7 +13,7 @@ Official registers, republished with an 'as at' date, of every Irish-authorised 
 | Homepage | [https://registers.centralbank.ie/DownloadsPage.aspx](https://registers.centralbank.ie/DownloadsPage.aspx) |
 | Access | portal, no key |
 | Difficulty | 3 of 5 |
-| Licence | Central Bank of Ireland PSI re-use licence (FTR 1.3) (redistribution: conditional) |
+| License | Central Bank of Ireland PSI re-use licence (FTR 1.3) (redistribution: conditional) |
 | Size (est.) | 1.9 MB; 350.0K tokens; tabular, medium confidence |
 | Coverage | current snapshot to present |
 | Updated | weekly to monthly (each register carries its own as-at date) |
@@ -31,7 +31,7 @@ Official registers, republished with an 'as at' date, of every Irish-authorised 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Central Bank of Ireland PSI re-use licence (FTR 1.3)](https://www.centralbank.ie/fns/re-use-of-public-sector-information). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: none published; fetcher waits 0.2 s per request
 
 None found. Searched: Web search for scrapers of registers.centralbank.ie (none found; third-party law-firm copies of old PDFs only).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

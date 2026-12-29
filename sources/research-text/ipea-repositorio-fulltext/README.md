@@ -13,7 +13,7 @@ One record per publication of Brazil's federal economic research institute: Text
 | Homepage | [https://repositorio.ipea.gov.br](https://repositorio.ipea.gov.br) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Ipea 'Licenca Comum' (reproduction with citation of the source; commercial reproduction prohibited) (redistribution: conditional) |
+| License | Ipea 'Licenca Comum' (reproduction with citation of the source; commercial reproduction prohibited) (redistribution: conditional) |
 | Size (est.) | 1.7 GB; 119.0M tokens counted (170.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1960s to present |
 | Updated | continuous |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib; about 25,000 HTTP requests, roughly 3 hours at the polite throttle; no parsing.
 
-## Licence
+## License
 
 [Ipea 'Licenca Comum' (reproduction with citation of the source; commercial reproduction prohibited)](https://repositorio.ipea.gov.br). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: No key. Same DSpace 7 discover/search/objects route as cepal-reposit
 - [LegalPT (Albuquerque et al., 'Juru' Brazilian legal LLM), Hugging Face eduagarcia/LegalPT](https://huggingface.co/datasets/eduagarcia/LegalPT) (consulted, not stated on the dataset card; components carry their own terms): 135 GB Portuguese legal corpus built from public portals (TCU acordaos, STF, ParlamentoPT, Ulysses-Tesemo). Its data section shows the route (official portals, deduplicated); it does not include Ipea publications, so this source adds economics research text.
 - [Ulysses-Tesemo (Ulysses Camara project)](https://github.com/ulysses-camara/ulysses-tesemo) (consulted, see repository): 96-source Brazilian government and legal text collection; scraper conventions reviewed, nothing reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

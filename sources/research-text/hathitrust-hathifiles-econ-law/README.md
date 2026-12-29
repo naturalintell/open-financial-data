@@ -13,7 +13,7 @@ Monthly full file of \~18.5M digitised volumes: HathiTrust id, rights code (pd, 
 | Homepage | [https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/hathifiles/](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/hathifiles/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 (HathiTrust bibliographic data) (redistribution: open) |
+| License | CC0 (HathiTrust bibliographic data) (redistribution: open) |
 | Size (est.) | 5.6 GB; 0 tokens counted (1.6B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1400s to present |
 | Updated | monthly full file plus daily updates |
@@ -31,7 +31,7 @@ Monthly full file of \~18.5M digitised volumes: HathiTrust id, rights code (pd, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 (HathiTrust bibliographic data)](https://www.hathitrust.org/hathifiles-description/). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Plain static downloads behind Cloudflare.
 - [HathiTrust hathifiles documentation](https://www.hathitrust.org/hathifiles-description/) (used, CC0): File listing and field list.
 - [HTRC extracted features](https://wiki.htrc.illinois.edu/pages/viewpage.action?pageId=79069329) (consulted, CC BY): Non-consumptive page-level features for the same volumes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

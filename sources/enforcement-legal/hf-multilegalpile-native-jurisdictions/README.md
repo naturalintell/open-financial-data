@@ -13,7 +13,7 @@ MultiLegalPile (Niklaus et al. 2023) native-source files on Hugging Face: 33 jso
 | Homepage | [https://huggingface.co/datasets/joelniklaus/Multi\_Legal\_Pile](https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 for the repo; per-source licences differ (CC0 for MARCELL Bulgaria, Hungary, Poland, Romania, Slovakia; CC BY 4.0 Slovenia; CC BY-NC 4.0 CzCDC; ODbL openlegaldata; Open Licence 2.0 French Cour de cassation; 'no information' for Brazil CJPG and RulingBR, Lexfind and eJustice) (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 for the repo; per-source licences differ (CC0 for MARCELL Bulgaria, Hungary, Poland, Romania, Slovakia; CC BY 4.0 Slovenia; CC BY-NC 4.0 CzCDC; ODbL openlegaldata; Open Licence 2.0 French Cour de cassation; 'no information' for Brazil CJPG and RulingBR, Lexfind and eJustice) (redistribution: conditional) |
 | Size (est.) | 50.0 GB; 455.8M tokens counted (860.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s (varies by source) to 2022-2023 |
 | Updated | static (2023 release) |
@@ -31,7 +31,7 @@ MultiLegalPile (Niklaus et al. 2023) native-source files on Hugging Face: 33 jso
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 for the repo; per-source licences differ (CC0 for MARCELL Bulgaria, Hungary, Poland, Romania, Slovakia; CC BY 4.0 Slovenia; CC BY-NC 4.0 CzCDC; ODbL openlegaldata; Open Licence 2.0 French Cour de cassation; 'no information' for Brazil CJPG and RulingBR, Lexfind and eJustice)](https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hugging Face Hub CDN; no key, no gating; the helper throttles to abo
 - [MultiLegalPile: A 689GB Multilingual Legal Corpus (Niklaus et al., ACL 2024, arXiv 2306.02069)](https://arxiv.org/abs/2306.02069) (consulted, CC BY 4.0): Data section and appendix tables list for every source the original portal, language, licence and word count; used to find the upstream routes (CzCDC at LINDAT, MARCELL at ELRC-SHARE, DDSC, entscheidsuche, openlegaldata, CRETA on Kaggle, RulingBR on GitHub).
 - [JoelNiklaus/LegalDatasets](https://github.com/JoelNiklaus/LegalDatasets) (consulted, unspecified): Authors' scraping and cleaning code for the native sources; not copied (no licence stated).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

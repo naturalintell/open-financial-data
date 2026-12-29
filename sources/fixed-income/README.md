@@ -53,4 +53,4 @@ Government and corporate bonds, municipal debt, asset-backed securities and loan
 | [SEC EDGAR Prospectus Supplements and Pricing Supplements (424B1-8, FWP)](sec-424b-debt-prospectuses/) | Final prospectuses and pricing supplements filed under Rule 424(b) and free writing prospectuses: the contractual terms of nearly every registered US… | Tested live | 3 | open | 130.0 GB | 0 |
 | [SEC EDGAR Form 10-D: ABS issuer distribution reports (servicer and trustee statements), 2006 to present](sec-form-10-d-abs-distribution-reports/) | Distribution reports filed by every SEC-registered asset-backed issuer (auto, credit card, student loan, RMBS, CMBS, equipment, utility-tariff… | Tested live | 2 | open | 58.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

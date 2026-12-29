@@ -13,7 +13,7 @@ EIOPA's national-supervisor-reported catalogue of the pension plan and product t
 | Homepage | [https://register.eiopa.europa.eu/registers/database-of-pension-plans-and-products-in-the-eea](https://register.eiopa.europa.eu/registers/database-of-pension-plans-and-products-in-the-eea) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EIOPA legal notice (reuse with acknowledgement) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 1.0 MB; 300.0K tokens; text, high confidence |
 | Coverage | 2019 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ EIOPA's national-supervisor-reported catalogue of the pension plan and product t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with acknowledgement)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 

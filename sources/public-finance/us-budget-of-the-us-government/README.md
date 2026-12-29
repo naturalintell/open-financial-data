@@ -13,7 +13,7 @@ The President's annual budget documents: Budget of the US Government, Appendix (
 | Homepage | [https://www.govinfo.gov/collection/budget](https://www.govinfo.gov/collection/budget) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US federal government work, public domain (redistribution: open) |
+| License | US federal government work, public domain (redistribution: open) |
 | Size (est.) | 1.7 GB; 42.0M tokens; mixed, low confidence |
 | Coverage | 1996 to FY2027 |
 | Updated | annual (February), plus mid-session review |
@@ -31,7 +31,7 @@ The President's annual budget documents: Budget of the US Government, Appendix (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work, public domain](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None stated; 0.2 s pacing
 - [GovInfo BUDGET sitemaps and link service](https://www.govinfo.gov/app/collection/budget) (used, US public): Per-year LOCKSS sitemaps list the package ids.
 - [GovInfo bulkdata](https://www.govinfo.gov/bulkdata) (not used, US public): BUDGET is not offered as a bulkdata collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

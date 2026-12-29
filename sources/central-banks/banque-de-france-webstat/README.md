@@ -13,7 +13,7 @@ The Banque de France's open-data portal (Opendatasoft) exposes 179 pre-built tab
 | Homepage | [https://webstat.banque-france.fr/en/](https://webstat.banque-france.fr/en/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Banque de France Webstat terms (Etalab Open Licence v2.0 for open data) (redistribution: unknown) |
+| License | Banque de France Webstat terms (Etalab Open Licence v2.0 for open data) (redistribution: unknown) |
 | Size (est.) | 700.0 MB; 82.6M tokens counted (236.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950 to present |
 | Updated | monthly to quarterly |
@@ -31,7 +31,7 @@ The Banque de France's open-data portal (Opendatasoft) exposes 179 pre-built tab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Banque de France Webstat terms (Etalab Open Licence v2.0 for open data)](https://webstat.banque-france.fr/en/pages/terms-of-use/). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: X-RateLimit 5,000 requests per period shown in headers; downloads ar
 - [Webstat Opendatasoft Explore API v2.1 docs](https://webstat.banque-france.fr/api/explore/v2.1/console) (used, Banque de France): records and exports endpoints.
 - [DBnomics Banque de France provider](https://db.nomics.world/BDF) (not used, Etalab): Redistributes series values (keyed upstream).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

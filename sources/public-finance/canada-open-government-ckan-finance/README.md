@@ -13,7 +13,7 @@ One record per dataset in the Government of Canada open-data catalogue (CKAN, \~
 | Homepage | [https://open.canada.ca/en/open-data](https://open.canada.ca/en/open-data) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: conditional) |
+| License | Open Government Licence - Canada (redistribution: conditional) |
 | Size (est.) | 38.3 MB; 12.6M tokens; text, high confidence |
 | Coverage | 1990s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in the Government of Canada open-data catalogue (CKAN, \~
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [CKAN Action API documentation](https://docs.ckan.org/en/latest/api/index.html) (used, CC-BY-SA): package\_search endpoint, 1,000-row page cap and 10,000-row start+rows window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

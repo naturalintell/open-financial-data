@@ -13,7 +13,7 @@ Graph of about 810,000 offshore entities, officers, intermediaries and addresses
 | Homepage | [https://offshoreleaks.icij.org/pages/database](https://offshoreleaks.icij.org/pages/database) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODbL 1.0 (database) + CC BY-SA 4.0 (contents) (redistribution: conditional) |
+| License | ODbL 1.0 (database) + CC BY-SA 4.0 (contents) (redistribution: conditional) |
 | Size (est.) | 626.1 MB; 173.4M tokens; tabular, medium confidence |
 | Coverage | 1970s to 2021 (latest leak data) |
 | Updated | irregular (new leaks added; file regenerated about weekly) |
@@ -31,7 +31,7 @@ Graph of about 810,000 offshore entities, officers, intermediaries and addresses
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODbL 1.0 (database) + CC BY-SA 4.0 (contents)](https://offshoreleaks.icij.org/pages/database). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; one static zip.
 - [ICIJ offshoreleaks-data-packages](https://github.com/ICIJ/offshoreleaks-data-packages) (consulted, CC BY-SA 4.0): Schema docs and Neo4j import notes.
 - [ICIJ Reconciliation API (OpenRefine)](https://offshoreleaks.icij.org/docs/reconciliation) (consulted, ODbL): Per-name entity matching; not needed for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

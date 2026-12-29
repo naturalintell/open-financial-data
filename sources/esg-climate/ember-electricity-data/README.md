@@ -13,7 +13,7 @@ Country and region level electricity generation (TWh), installed capacity, share
 | Homepage | [https://ember-energy.org/data/](https://ember-energy.org/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 9.5 MB; 2.1M tokens counted (3.5M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2000 to present |
 | Updated | monthly (yearly files updated with annual releases) |
@@ -31,7 +31,7 @@ Country and region level electricity generation (TWh), installed capacity, share
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://ember-energy.org/data/). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: No limits stated; four static CSV files on a CDN. The REST API (api.
 - [Ember API documentation](https://ember-energy.org/data/api/) (consulted, CC BY 4.0): API needs a key; the keyless bulk files used here carry the same release data.
 - [owid/energy-data](https://github.com/owid/energy-data) (consulted, CC BY 4.0): OWID mirror of part of the Ember series; catalogued as owid-co2-energy-data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

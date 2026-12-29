@@ -13,7 +13,7 @@ Keyless JSON republication of the MOPS data sets for all listed and OTC companie
 | Homepage | [https://mops.twse.com.tw/](https://mops.twse.com.tw/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Taiwan Government Open Data License v1.0 (TWSE/TPEx open data) (redistribution: conditional) |
+| License | Taiwan Government Open Data License v1.0 (TWSE/TPEx open data) (redistribution: conditional) |
 | Size (est.) | 281.0 MB; 85.0M tokens; mixed, high confidence |
 | Coverage | current snapshot (financials: latest reporting period; history by repeated runs) to present |
 | Updated | daily (snapshots overwritten) |
@@ -31,7 +31,7 @@ Keyless JSON republication of the MOPS data sets for all listed and OTC companie
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Taiwan Government Open Data License v1.0 (TWSE/TPEx open data)](https://data.gov.tw/license). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; fetcher throttles to \~5 req/s. TWSE OpenAPI docume
 - [TPEx OpenAPI (official swagger)](https://www.tpex.org.tw/openapi/) (used, Taiwan Government Open Data License): OTC market counterpart.
 - [twstock / FinMind (GitHub)](https://github.com/FinMind/FinMind) (consulted, Apache-2.0): Community Taiwan market data library that proxies MOPS and TWSE; confirms dataset coverage (needs registration for full use).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

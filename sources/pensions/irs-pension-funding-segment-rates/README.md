@@ -13,7 +13,7 @@ The three 24-month average segment interest rates (and 25-year averages, corrido
 | Homepage | [https://www.irs.gov/retirement-plans/pension-plan-funding-segment-rates](https://www.irs.gov/retirement-plans/pension-plan-funding-segment-rates) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 380.0 KB; 35.0K tokens; tabular, high confidence |
 | Coverage | 2014 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The three 24-month average segment interest rates (and 25-year averages, corrido
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/privacy-disclosure/irs-privacy-policy). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; two requests
 
 None found. Searched: GitHub (irs segment rates scraper, pension discount rate), IRS site, Treasury HQM yield curve pages; no maintained scraper. The underlying Treasury high quality market (HQM) corporate bond yield curve data was not found at a stable URL (lead).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

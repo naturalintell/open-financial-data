@@ -13,7 +13,7 @@ One YAML file per person for all 50 states, DC and Puerto Rico: current and past
 | Homepage | [https://github.com/openstates/people](https://github.com/openstates/people) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 30.4 MB; 8.6M tokens counted (9.4M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1789 (US) / current state legislatures to present |
 | Updated | continuous (daily commits) |
@@ -31,7 +31,7 @@ One YAML file per person for all 50 states, DC and Puerto Rico: current and past
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://github.com/openstates/people). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: GitHub codeload; no documented limit for one archive.
 - [openstates/people](https://github.com/openstates/people) (used, CC0-1.0): This is the dataset itself; the fetcher downloads the repository tarball.
 - [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) (consulted, CC0-1.0): Federal analogue; data/us in openstates/people is ported from it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

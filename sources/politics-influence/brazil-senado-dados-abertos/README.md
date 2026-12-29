@@ -13,7 +13,7 @@ Every proposition (processo: bills, constitutional amendments, motions) register
 | Homepage | [https://legis.senado.leg.br/dadosabertos/](https://legis.senado.leg.br/dadosabertos/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Brazilian open-data policy (no explicit licence text found on the portal) (redistribution: unknown) |
+| License | Brazilian open-data policy (no explicit licence text found on the portal) (redistribution: unknown) |
 | Size (est.) | 430.0 MB; 133.0M tokens; mixed, medium confidence |
 | Coverage | 1900 (bills), 1999 (nominal votes), 2008 (CEAPS) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every proposition (processo: bills, constitutional amendments, motions) register
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Brazilian open-data policy (no explicit licence text found on the portal)](https://legis.senado.leg.br/dadosabertos/). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; service is slow on large years (a 2.7 MB year takes
 - [Senado Federal Dados Abertos (official docs and Swagger)](https://legis.senado.leg.br/dadosabertos/docs/) (used, none stated): Endpoint paths.
 - [senadores / senado (R and Python wrappers on GitHub)](https://github.com/search?q=dadosabertos.senado&type=repositories) (consulted, various): Thin wrappers over the same REST routes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

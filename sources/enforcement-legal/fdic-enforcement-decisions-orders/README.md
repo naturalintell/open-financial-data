@@ -6,14 +6,14 @@ Federal Deposit Insurance Corporation · US · [Enforcement, sanctions & courts]
 
 The FDIC's searchable database of enforcement decisions and orders since 1989: cease-and-desist orders, civil money penalties, removal and prohibition orders and terminations against state nonmember banks and individuals, with the order PDFs. The state nonmember bank counterpart of the Fed and OCC action lists.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://orders.fdic.gov/s/searchform](https://orders.fdic.gov/s/searchform) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.0 GB; 30.0M tokens; text, low confidence |
 | Coverage | 1989 to present |
 | Updated | monthly (last Friday) |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Leave every field empty and click "Download All" (the help page https://orders.fdic.gov/s/help says this downloads the complete listing of all ED&O records as an Excel file: bank, cert, category, action type, issued date, docket number, title, respondent, CMP, restitution).
 3. 3. Save the .xlsx under data/fdic-enforcement-decisions-orders/ . Order PDFs are linked from each Docket Number and need separate download; monthly new orders are listed at https://orders.fdic.gov/s/press-release-orders .
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies/). Redistribution: **open**.
 

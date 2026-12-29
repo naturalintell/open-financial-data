@@ -13,7 +13,7 @@ A two-column join table (LEI, ISIN) mapping roughly 9.6 million securities to th
 | Homepage | [https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files](https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 325.5 MB; 142.8M tokens; tabular, high confidence |
 | Coverage | 2019 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ A two-column join table (LEI, ISIN) mapping roughly 9.6 million securities to th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented; static zip served by mapping.gleif.org (no Range su
 
 - [GLEIF mapping API (official)](https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files) (used, CC0): /api/v2/isin-lei/latest returns the download link used here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

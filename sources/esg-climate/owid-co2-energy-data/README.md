@@ -13,7 +13,7 @@ Compiled country-year panels of CO2 and greenhouse gas emissions (production and
 | Homepage | [https://github.com/owid/co2-data](https://github.com/owid/co2-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (OWID-compiled data; underlying sources retain their licences) (redistribution: conditional) |
+| License | CC BY 4.0 (OWID-compiled data; underlying sources retain their licences) (redistribution: conditional) |
 | Size (est.) | 23.6 MB; 4.2M tokens counted (8.3M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1750 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Compiled country-year panels of CO2 and greenhouse gas emissions (production and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (OWID-compiled data; underlying sources retain their licences)](https://github.com/owid/co2-data). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None.
 
 - [owid/co2-data and owid/energy-data (official)](https://github.com/owid/co2-data) (used, CC BY 4.0 (data)): Official repos; the CSVs are served from OWID's public bucket.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

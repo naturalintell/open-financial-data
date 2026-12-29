@@ -13,7 +13,7 @@ Research dataset of patent infringement cases filed in US district courts 1963-2
 | Homepage | [https://data.uspto.gov/bulkdata/datasets/ptlitig](https://data.uspto.gov/bulkdata/datasets/ptlitig) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons public domain mark (USPTO bulk data) (redistribution: open) |
+| License | Creative Commons public domain mark (USPTO bulk data) (redistribution: open) |
 | Size (est.) | 60.0 MB; 10.0M tokens counted (20.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1963 to 2016 |
 | Updated | irregular |
@@ -40,7 +40,7 @@ Research dataset of patent infringement cases filed in US district courts 1963-2
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons public domain mark (USPTO bulk data)](https://data.uspto.gov/bulkdata/datasets). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: ODP bulk API with X-API-KEY; keys require a USPTO.gov account verifi
 
 - [Marco, Tesfayesus, Toole: Patent Litigation Data from US District Court Electronic Records (1963-2015)](https://www.uspto.gov/ip-policy/economic-research/research-datasets/patent-litigation-docket-reports-data) (consulted, public domain): Paper and documentation of the dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

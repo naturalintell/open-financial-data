@@ -13,7 +13,7 @@ Every citation link OpenCitations has harvested from Crossref, DataCite, PubMed,
 | Homepage | [https://opencitations.net/download](https://opencitations.net/download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 220.0 GB; 750.0M tokens counted (1.5B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1600 to present |
 | Updated | semiannual |
@@ -31,7 +31,7 @@ Every citation link OpenCitations has harvested from Crossref, DataCite, PubMed,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://opencitations.net/about). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: Figshare and OpenCitations public download; REST API v2 token option
 - [Figshare API](https://docs.figshare.com/) (used, open): Lists the dump files and download URLs.
 - [OpenCitations dumps on Zenodo and Figshare](https://opencitations.net/download) (used, CC0): The official dump channel.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

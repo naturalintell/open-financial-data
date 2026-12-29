@@ -13,7 +13,7 @@ One record is a committee print: a staff study, compendium or law-in-print that 
 | Homepage | [https://www.govinfo.gov/app/collection/cprt](https://www.govinfo.gov/app/collection/cprt) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 300.0 MB; 10.8M tokens counted (12.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1968 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record is a committee print: a staff study, compendium or law-in-print that 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: No key. Sitemaps enumerate every package; one request per print.
 - [GovInfo API and sitemaps](https://api.govinfo.gov/docs/) (used, public domain): The /collections/CPRT endpoint needs an api.data.gov key; sitemap discovery avoids it.
 - [usgpo/api](https://github.com/usgpo/api) (consulted, public domain): Official examples for package ids and content links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

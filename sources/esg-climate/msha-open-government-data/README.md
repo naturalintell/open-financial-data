@@ -13,7 +13,7 @@ Pipe-delimited tables for every US coal and metal/non-metal mine: mine register 
 | Homepage | [https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp](https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 5.5 GB; 2.0B tokens; tabular, medium confidence |
 | Coverage | 2000 (accidents and production earlier) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Pipe-delimited tables for every US coal and metal/non-metal mine: mine register 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static zips.
 - [catalyst-cooperative/msha-datapkg](https://github.com/catalyst-cooperative/msha-datapkg) (consulted, see repository): Frictionless data package builder for the mines, controller history and quarterly production tables.
 - [bycoffe/minescraper](https://github.com/bycoffe/minescraper) (not used, BSD-2-Clause): Screen scraper of the old DOL search UI; superseded by bulk files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

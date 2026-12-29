@@ -13,7 +13,7 @@ The FCA's public register of net short positions of 0.2% or more in UK-admitted 
 | Homepage | [https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions](https://www.fca.org.uk/markets/short-selling/notification-disclosure-net-short-positions) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | FCA website terms (all rights reserved; Open Government Licence only where expressly stated) (redistribution: not allowed) |
+| License | FCA website terms (all rights reserved; Open Government Licence only where expressly stated) (redistribution: not allowed) |
 | Size (est.) | 8.5 MB; 3.2M tokens; tabular, medium confidence |
 | Coverage | 2012-11 to present |
 | Updated | each working day from 12:00 UK time |
@@ -31,7 +31,7 @@ The FCA's public register of net short positions of 0.2% or more in UK-admitted 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FCA website terms (all rights reserved; Open Government Licence only where expressly stated)](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; four static files.
 - [FCA short selling pages (official)](https://www.fca.org.uk/markets/short-selling) (used, FCA terms): File URLs read from the page and verified.
 - [GitHub search: fca short positions scrapers](https://github.com/search?q=aggregated-net-short-positions.csv&type=code) (consulted, various): Hobby trackers that poll the same CSV; no maintained library.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

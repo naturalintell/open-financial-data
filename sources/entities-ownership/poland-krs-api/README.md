@@ -13,7 +13,7 @@ Current register extract (odpis aktualny) per entity from the Polish court regis
 | Homepage | [https://prs.ms.gov.pl/krs/openapi](https://prs.ms.gov.pl/krs/openapi) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Public registry data; reuse under Polish public sector information law (no explicit open licence) (redistribution: unknown) |
+| License | Public registry data; reuse under Polish public sector information law (no explicit open licence) (redistribution: unknown) |
 | Size (est.) | 8.2 GB; 2.4B tokens; text, low confidence |
 | Coverage | 2001 (KRS start) to present |
 | Updated | continuous (extracts are regenerated on change) |
@@ -31,7 +31,7 @@ Current register extract (odpis aktualny) per entity from the Polish court regis
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public registry data; reuse under Polish public sector information law (no explicit open licence)](https://prs.ms.gov.pl/krs/openapi). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; the fetcher keeps to the shared 5 requests/s per-ho
 - [KRS Open API (official docs)](https://prs.ms.gov.pl/krs/openapi) (used, public sector information): Endpoint and parameters.
 - [krs-api community wrappers (GitHub)](https://github.com/search?q=api-krs.ms.gov.pl) (consulted, varies): Several small clients; all call the same OdpisAktualny endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

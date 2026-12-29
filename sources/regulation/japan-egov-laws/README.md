@@ -13,7 +13,7 @@ Current text of every Japanese law in the e-Gov database (9,589 laws): Acts, cab
 | Homepage | [https://laws.e-gov.go.jp/docs/](https://laws.e-gov.go.jp/docs/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Government of Japan Standard Terms of Use v2.0 (compatible with CC BY 4.0) (redistribution: open) |
+| License | Government of Japan Standard Terms of Use v2.0 (compatible with CC BY 4.0) (redistribution: open) |
 | Size (est.) | 2.5 GB; 50.0M tokens; text, low confidence |
 | Coverage | 1868 (Meiji-era laws still in force or listed) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Current text of every Japanese law in the e-Gov database (9,589 laws): Acts, cab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government of Japan Standard Terms of Use v2.0 (compatible with CC BY 4.0)](https://laws.e-gov.go.jp/policy/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: No key; documented as open. Keep to a few requests per second.
 - [e-Gov Law API v2 documentation (official)](https://laws.e-gov.go.jp/apitop/) (used, Government of Japan terms): Endpoint names and parameters (the earlier docs URL returned 404).
 - [takurot/egov-law-mcp](https://github.com/takurot/egov-law-mcp) (consulted, MIT): MCP server wrapping the same API; confirms endpoint use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

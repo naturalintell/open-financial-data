@@ -13,7 +13,7 @@ Full-text decisions of the Irish ombudsman for banks, insurers, investment firms
 | Homepage | [https://www.fspo.ie/complaint-outcomes/investigation-services/legally-binding-decisions/](https://www.fspo.ie/complaint-outcomes/investigation-services/legally-binding-decisions/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FSPO website terms; public statutory publication (redistribution: unknown) |
+| License | FSPO website terms; public statutory publication (redistribution: unknown) |
 | Size (est.) | 1.9 GB; 26.0M tokens; text, medium confidence |
 | Coverage | 2018 to 2026-Q1/Q2 |
 | Updated | quarterly (decisions published with a lag) |
@@ -31,7 +31,7 @@ Full-text decisions of the Irish ombudsman for banks, insurers, investment firms
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSPO website terms; public statutory publication](https://www.fspo.ie/legal-references/). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; fetcher uses default throttle (0.2 s). About 117 li
 
 - [FSPO decisions database](https://www.fspo.ie/complaint-outcomes/investigation-services/legally-binding-decisions/) (used, n/a): The list pages are plain HTML with stable parameters; no maintained third-party scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ UK Debt Management Office · GB · [Fixed income & securitization](../)
 
 The DMO's gilt market data: end-of-day gilt prices and yields, conventional and index-linked gilt details and amounts in issue, auction results and calendar, gilt holdings by investor class, short-selling and Treasury bill data, and the annual debt management report and remit. It is the UK counterpart of TreasuryDirect auctions and the Treasury fiscal data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.dmo.gov.uk/data/](https://www.dmo.gov.uk/data/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Open Government Licence v3.0 (assumed; DMO copyright page not located) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (assumed; DMO copyright page not located) (redistribution: conditional) |
 | Size (est.) | 70.0 MB; 7.5M tokens counted (25.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1998 to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. For automation, email the DMO (contact page on dmo.gov.uk) asking for a data feed or permission to use XmlDataReport from a script.
 3. 3. If permission is given, write fetch.py around XmlDataReport?reportCode=... with the identifier they require and run ./ofd test.
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (assumed; DMO copyright page not located)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Unknown; scripted requests receive a ShieldSquare captcha.
 
 - [BoE gilt yield curves (this repo)](https://www.bankofengland.co.uk/statistics/yield-curves) (consulted, BoE terms): Gilt yields available unblocked via the Bank.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

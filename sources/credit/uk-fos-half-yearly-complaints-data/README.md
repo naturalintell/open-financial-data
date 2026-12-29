@@ -13,7 +13,7 @@ Every six months the ombudsman publishes, per named financial business above a 3
 | Homepage | [https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Financial Ombudsman Service website terms (copyright reserved) (redistribution: not allowed) |
+| License | Financial Ombudsman Service website terms (copyright reserved) (redistribution: not allowed) |
 | Size (est.) | 6.0 MB; 250.0K tokens; tabular, low confidence |
 | Coverage | 2021 to present |
 | Updated | half-yearly (quarterly product tables) |
@@ -31,7 +31,7 @@ Every six months the ombudsman publishes, per named financial business above a 3
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Financial Ombudsman Service website terms (copyright reserved)](https://www.financial-ombudsman.org.uk/legal-policy). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; \~30 pages plus two small xlsx each.
 
 - [FOS our-insight pages](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight) (used, n/a): No third-party scraper found; slugs and attachment links are read from the pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

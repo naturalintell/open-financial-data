@@ -13,7 +13,7 @@ Every Federal Reserve Board press release since 2006: FOMC statements and implem
 | Homepage | [https://www.federalreserve.gov/newsevents/pressreleases.htm](https://www.federalreserve.gov/newsevents/pressreleases.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | U.S. government work; Federal Reserve Board website policy (redistribution: open) |
+| License | U.S. government work; Federal Reserve Board website policy (redistribution: open) |
 | Size (est.) | 45.0 MB; 2.6M tokens counted (3.3M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2006 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every Federal Reserve Board press release since 2006: FOMC statements and implem
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work; Federal Reserve Board website policy](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -99,7 +99,7 @@ Rate limit: No documented limit; the harness throttles to 5 requests/second per 
 - [Federal Reserve Board RSS feeds](https://www.federalreserve.gov/feeds/feeds.htm) (consulted, public domain): press\_all.xml covers only the most recent items.
 - [Fed press release archive pages](https://www.federalreserve.gov/newsevents/pressreleases.htm) (used, public domain): Year index structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

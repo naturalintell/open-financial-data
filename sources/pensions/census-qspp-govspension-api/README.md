@@ -13,7 +13,7 @@ Quarterly Survey of Public Pensions: cash and security holdings, receipts (contr
 | Homepage | [https://www.census.gov/programs-surveys/aspp.html](https://www.census.gov/programs-surveys/aspp.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census API terms of service (redistribution: open) |
+| License | US Government work (public domain); Census API terms of service (redistribution: open) |
 | Size (est.) | 900.0 KB; 50.0K tokens counted (100.0K raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | annual (govspension) and quarterly (qpr) |
@@ -31,7 +31,7 @@ Quarterly Survey of Public Pensions: cash and security holdings, receipts (contr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census API terms of service](https://www.census.gov/data/developers/about/terms-of-service.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented for www2.census.gov. The Census API itself now requi
 - [Census QSPP data tables](https://www.census.gov/programs-surveys/qspp/data/tables.html) (used, US Gov): Points to the www2.census.gov directory used by the fetcher.
 - [Census Data API documentation: govspension](https://api.census.gov/data/timeseries/govspension.html) (used, US Gov): Variables and example call for the optional keyed branch.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

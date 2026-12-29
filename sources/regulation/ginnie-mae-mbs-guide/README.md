@@ -13,7 +13,7 @@ The 30-odd chapters of Ginnie Mae's MBS Guide as PDFs: eligibility of FHA, VA, U
 | Homepage | [https://www.ginniemae.gov/issuers/program-guidelines/mbs-guide](https://www.ginniemae.gov/issuers/program-guidelines/mbs-guide) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (Ginnie Mae) (redistribution: open) |
+| License | US Government work (Ginnie Mae) (redistribution: open) |
 | Size (est.) | 8.4 MB; 150.0K tokens; text, medium confidence |
 | Coverage | 2013 to present |
 | Updated | irregular (updated by All Participant Memoranda) |
@@ -31,7 +31,7 @@ The 30-odd chapters of Ginnie Mae's MBS Guide as PDFs: eligibility of FHA, VA, U
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (Ginnie Mae)](https://www.ginniemae.gov/site-policies/site-policies). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None published.
 
 None found. Searched: Ginnie Mae site, GitHub search for ginnie mbs guide scrapers (none found).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

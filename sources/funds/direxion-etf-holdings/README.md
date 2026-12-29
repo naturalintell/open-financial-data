@@ -13,7 +13,7 @@ One keyless CSV per Direxion ETF (about 50 funds such as SOXL, SPXL, TNA, LABU, 
 | Homepage | [https://www.direxion.com/etfs](https://www.direxion.com/etfs) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Direxion website terms (redistribution: unknown) |
+| License | Direxion website terms (redistribution: unknown) |
 | Size (est.) | 328.6 KB; 54.4K tokens counted (136.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2026 to present |
 | Updated | daily (trading days) |
@@ -31,7 +31,7 @@ One keyless CSV per Direxion ETF (about 50 funds such as SOXL, SPXL, TNA, LABU, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Direxion website terms](https://www.direxion.com/terms-of-use). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; robots.txt allows all agents
 - [direxion.com holdings CSV links](https://www.direxion.com/etfs) (used, Direxion terms): CSV pattern taken from the fund pages Download Holdings link and verified.
 - [GitHub search direxion holdings csv](https://github.com/search?q=direxion.com%2Fholdings&type=code) (consulted, various): Personal scripts only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

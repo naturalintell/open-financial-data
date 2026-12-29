@@ -13,7 +13,7 @@ Time-stamped caption transcripts of school board meetings that US school distric
 | Homepage | [https://www.districtview.net/](https://www.districtview.net/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 18.8 GB; 200.0M tokens; text, low confidence |
 | Coverage | 2006 to present |
 | Updated | irregular (versioned releases; v16 in Dec 2026) |
@@ -49,7 +49,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** tar, gzip (system); pyarrow (Apache-2.0) or nanoparquet (MIT); Under 2 CPU-hours for unpacking and filtering; no GPU, since the speech to text was done upstream.
 
-## Licence
+## License
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -96,7 +96,7 @@ Rate limit: Static files on Harvard Dataverse, served with HTTP Range support. T
 - [LocalView paper, Barari and Simko, Scientific Data 10:135 (2023): data section describes the YouTube channel list, API scraping and caption download](https://www.nature.com/articles/s41597-023-01939-8) (consulted, CC BY 4.0): Same pipeline, municipal bodies instead of school boards.
 - [Whisper-based re-transcription of LocalView, SocArXiv preprint osf.io/bhy4f\_v1](https://osf.io/preprints/socarxiv/bhy4f_v1) (consulted, preprint): Recipe for replacing YouTube captions with Whisper transcripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every Kalshi event-contract family (series), event, strike-level market and publ
 | Homepage | [https://docs.kalshi.com/](https://docs.kalshi.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Kalshi developer terms (redistribution: unknown) |
+| License | Kalshi developer terms (redistribution: unknown) |
 | Size (est.) | 15.0 GB; 5.0B tokens; mixed, low confidence |
 | Coverage | 2021 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Every Kalshi event-contract family (series), event, strike-level market and publ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Kalshi developer terms](https://kalshi.com/developers). Redistribution: **unknown**.
 
@@ -93,7 +93,7 @@ Rate limit: Public market-data endpoints are keyless; Kalshi documents tiered ra
 - [Kalshi API docs and OpenAPI spec](https://docs.kalshi.com/) (used, Kalshi terms): Endpoints and pagination.
 - [Jon-Becker/prediction-market-analysis](https://github.com/Jon-Becker/prediction-market-analysis) (consulted, MIT): Community bulk collector of Kalshi and Polymarket trades; confirms the trades-by-ticker crawl pattern.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

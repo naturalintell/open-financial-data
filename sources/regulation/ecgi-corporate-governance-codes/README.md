@@ -13,7 +13,7 @@ The ECGI's open library of corporate governance codes and stewardship codes from
 | Homepage | [https://www.ecgi.global/publications/codes](https://www.ecgi.global/publications/codes) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | ECGI website terms of use (personal, non-commercial; third-party copyright retained) (redistribution: not allowed) |
+| License | ECGI website terms of use (personal, non-commercial; third-party copyright retained) (redistribution: not allowed) |
 | Size (est.) | 990.0 MB; 11.7M tokens counted (13.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1992 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ The ECGI's open library of corporate governance codes and stewardship codes from
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECGI website terms of use (personal, non-commercial; third-party copyright retained)](https://www.ecgi.global/ecgi-terms-of-use). Redistribution: **not allowed**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; robots.txt has no crawl-delay
 - [ECGI codes pages](https://www.ecgi.global/publications/codes) (used, ECGI policy): Listing and detail structure read from the live site.
 - [GitHub search ecgi codes scraper](https://github.com/search?q=ecgi.global+codes&type=code) (not used, various): None found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

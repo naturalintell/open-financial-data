@@ -13,7 +13,7 @@ ESMA's register under the Markets in Crypto-Assets Regulation (MiCA): authorised
 | Homepage | [https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ESMA legal notice (reuse with acknowledgement of source) (redistribution: conditional) |
+| License | ESMA legal notice (reuse with acknowledgement of source) (redistribution: conditional) |
 | Size (est.) | 545.0 KB; 173.0K tokens; tabular, high confidence |
 | Coverage | 2024-12 to present |
 | Updated | continuous (files refreshed several times a month) |
@@ -31,7 +31,7 @@ ESMA's register under the Markets in Crypto-Assets Regulation (MiCA): authorised
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice (reuse with acknowledgement of source)](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented
 - [ESMA interim MiCA register page (official CSV downloads)](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica) (used, ESMA legal notice): The CSV files are the official bulk release; the fetcher reads the page for their current links.
 - [GitHub trackers of MiCA CASP lists](https://github.com/search?q=MiCA+CASP+register) (not used, varies): Derived community copies; the ESMA files are primary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

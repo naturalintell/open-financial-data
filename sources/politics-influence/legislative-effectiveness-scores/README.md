@@ -13,7 +13,7 @@ Legislative Effectiveness Scores (LES) rate every member of the US House and Sen
 | Homepage | [https://thelawmakers.org/data-download](https://thelawmakers.org/data-download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free for research use with citation (Center for Effective Lawmaking) (redistribution: conditional) |
+| License | Free for research use with citation (Center for Effective Lawmaking) (redistribution: conditional) |
 | Size (est.) | 70.0 MB; 22.0M tokens; tabular, medium confidence |
 | Coverage | 1973 to 2025 |
 | Updated | after each Congress (federal), annually (states) |
@@ -31,7 +31,7 @@ Legislative Effectiveness Scores (LES) rate every member of the US House and Sen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free for research use with citation (Center for Effective Lawmaking)](https://thelawmakers.org/data-download). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None stated.
 
 - [thelawmakers.org data downloads](https://thelawmakers.org/data-download) (used, research use): Links read from the page at run time.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

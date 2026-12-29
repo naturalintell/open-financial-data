@@ -13,7 +13,7 @@ Every Hart-Scott-Rodino merger filing that the FTC granted early termination of 
 | Homepage | [https://www.ftc.gov/developer/api/v0/endpoints/hsr-early-termination-notices-api](https://www.ftc.gov/developer/api/v0/endpoints/hsr-early-termination-notices-api) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 34.5 MB; 1.2M tokens; tabular, medium confidence |
 | Coverage | 1990s (per FTC; not verified, the DEMO\_KEY limit blocked a check of the oldest record) to 2026-12 |
 | Updated | daily when early terminations are granted (suspended February 2021, resumed 2025 per the FTC) |
@@ -38,7 +38,7 @@ Every Hart-Scott-Rodino merger filing that the FTC granted early termination of 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ftc.gov/developer). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: DEMO\_KEY: 10 requests/hour per IP (measured via X-RateLimit-Limit h
 - [FederalTradeCommission/ftc-api-docs](https://github.com/FederalTradeCommission/ftc-api-docs) (used, public domain (CC0 / US gov work)): Endpoint, filters and field names from the official docs repo.
 - [pipeworx-io/mcp-hsr-notices](https://github.com/pipeworx-io/mcp-hsr-notices) (consulted, MIT): Community MCP wrapper for the same endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

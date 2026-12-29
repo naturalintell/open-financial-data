@@ -13,7 +13,7 @@ About 2,600 CFTC enforcement actions since 1995, each with its press release and
 | Homepage | [https://www.cftc.gov/LawRegulation/Enforcement/EnforcementActions/index.htm](https://www.cftc.gov/LawRegulation/Enforcement/EnforcementActions/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.5 GB; 25.0M tokens; text, low confidence |
 | Coverage | 1995 to present |
 | Updated | several times per week |
@@ -31,7 +31,7 @@ About 2,600 CFTC enforcement actions since 1995, each with its press release and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cftc.gov/webpolicy/index.htm). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; Drupal site, polite 0.2 s pacing.
 - [CFTC Open Data / press release RSS](https://www.cftc.gov/RSS/RSSGP/rssgp.xml) (consulted, public domain): RSS covers only the latest releases; the table is complete.
 - [GitHub search for CFTC enforcement scrapers](https://github.com/search?q=cftc+enforcement+scraper) (not used, varies): No maintained scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

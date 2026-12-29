@@ -6,14 +6,14 @@ United Nations Economic Commission for Africa · Global · [Research, news & fin
 
 A DSpace 7 repository of about 53,000 items (sitemap lists \~18,600 pages): Economic Report on Africa, flagship reports, working papers, meeting documents, in English and French. The REST API reports the totals but is disallowed for robots.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://repository.uneca.org/](https://repository.uneca.org/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | UN terms of use / per-item licence (redistribution: conditional) |
+| License | UN terms of use / per-item licence (redistribution: conditional) |
 | Size (est.) | 79.5 GB; 600.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ A DSpace 7 repository of about 53,000 items (sitemap lists \~18,600 pages): Econ
 
 There is no fetcher. robots.txt: Disallow: /server/api/\*, /server/oai/\*, /browse; Crawl-delay: 10 (API totalElements 53,198 seen once). Sitemap (/server/sitemaps/) lists item UUIDs but item pages carry no citation\_pdf\_url meta without JavaScript.
 
-## Licence
+## License
 
 [UN terms of use / per-item licence](https://www.un.org/en/about-us/terms-of-use). Redistribution: **conditional**.
 

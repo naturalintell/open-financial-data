@@ -13,7 +13,7 @@ Every public GitHub issue, issue comment, pull-request description, review and r
 | Homepage | [https://www.gharchive.org/](https://www.gharchive.org/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | GH Archive is public; text remains copyright of each GitHub author and subject to the repository licence (redistribution: conditional) |
+| License | GH Archive is public; text remains copyright of each GitHub author and subject to the repository licence (redistribution: conditional) |
 | Size (est.) | 10.8 GB; 2.2B tokens counted (2.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2015-01-01 to present |
 | Updated | hourly |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library (zlib, json); 6-7 TB of download and about 2 CPU-months of parsing, parallelisable by day; output about 11 GB of jsonl
 
-## Licence
+## License
 
 [GH Archive is public; text remains copyright of each GitHub author and subject to the repository licence](https://www.gharchive.org/). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: None published; static files on a CDN. Be polite: a few parallel str
 - [DefiLlama protocol list (GitHub owners)](https://api.llama.fi/protocols) (used, free API): Used as the crypto owner allowlist.
 - [GH Archive](https://www.gharchive.org/) (used, public): File naming and event schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

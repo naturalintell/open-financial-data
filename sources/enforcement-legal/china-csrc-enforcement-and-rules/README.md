@@ -6,14 +6,14 @@ China Securities Regulatory Commission · CN · [Enforcement, sanctions & courts
 
 The CSRC's published administrative penalty decisions (行政处罚决定书), market-entry bans (市场禁入决定), regulatory measures, departmental rules and normative documents, press conference transcripts and English-language news. Each penalty decision names the company or individual, listed-company stock code, facts and the Securities Law article applied. Chinese only for decisions; English site carries news and rules in translation.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.csrc.gov.cn/](https://www.csrc.gov.cn/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | CSRC website terms (state organ publications; no explicit open licence) (redistribution: unknown) |
+| License | CSRC website terms (state organ publications; no explicit open licence) (redistribution: unknown) |
 | Size (est.) | 100.0 MB; 30.0M tokens; text, low confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ The CSRC's published administrative penalty decisions (行政处罚决定书), m
 
 There is no fetcher. CSRC list pages are JavaScript-rendered with no static data or discovered JSON endpoint; needs a headless browser or XHR reverse engineering by a human. (Re-check: csrc.gov.cn also timed out from the test machine, so a keyless JSON route could not be confirmed or ruled out.)
 
-## Licence
+## License
 
 [CSRC website terms (state organ publications; no explicit open licence)](https://www.csrc.gov.cn/). Redistribution: **unknown**.
 
@@ -53,7 +53,7 @@ Rate limit: Unknown; site answers in 2-5 s
 - complements [Hong Kong SFC press releases (enforcement news) and circulars, via the SFC e-distribution JSON API](../../enforcement-legal/hk-sfc-news-circulars/) — enforcement announcements
 - complements [Japan SESC announcements: recommendations for penalties, criminal complaints and inspection results (Japanese)](../../enforcement-legal/japan-sesc-announcements/) — enforcement announcements
 - complements [HKEXnews: issuer announcements and filings (Main Board and GEM)](../../company-filings/hkex-news/) — H-share issuers
-- governs `china-npc-flk-laws` (not yet catalogued) — Securities Law, Company Law
+- governs `china-npc-flk-laws` (not yet listed) — Securities Law, Company Law
 - [SZSE (Shenzhen Stock Exchange) listed-company announcements and PDFs](../../company-filings/china-szse-announcements/) complements this source — security code / issuer name
 - [MNBVC co\_ann\_report: Chinese listed-company annual report full text (Hugging Face, 2014-2021 filings)](../../company-filings/hf-mnbvc-china-annual-reports/) governs this source — disclosure rules
 - [NEEQ (New Third Board) periodic reports: annual, half-year and quarterly reports of every quoted company, 2013-present (Chinese PDF)](../../company-filings/neeq-new-third-board-periodic-reports/) governs this source — disclosure rules
@@ -68,7 +68,7 @@ Rate limit: Unknown; site answers in 2-5 s
 
 None found. Searched: CSRC list pages; GitHub search for CSRC penalty scrapers (not evaluated).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

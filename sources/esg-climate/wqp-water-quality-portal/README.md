@@ -13,7 +13,7 @@ The largest open collection of US water-quality measurements: each row is one me
 | Homepage | [https://www.waterqualitydata.us/](https://www.waterqualitydata.us/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain), with provider attribution (redistribution: open) |
+| License | US Government work (public domain), with provider attribution (redistribution: open) |
 | Size (est.) | 148.0 GB; 0 tokens counted (50.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1900 to present |
 | Updated | continuous (daily ingest) |
@@ -31,7 +31,7 @@ The largest open collection of US water-quality measurements: each row is one me
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain), with provider attribution](https://www.waterqualitydata.us/portal_userguide/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No key; WQP asks clients to split large queries (state x year here).
 - [DataRetrieval (USGS R/Python package)](https://github.com/DOI-USGS/dataretrieval-python) (consulted, CC0 / public domain): Python client with get\_results() over the same WQP endpoints.
 - [EPA-OW/wqx-data-downloader tools](https://www.epa.gov/waterdata/water-quality-data) (consulted, public domain): Alternative bulk downloads from EPA WQX.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

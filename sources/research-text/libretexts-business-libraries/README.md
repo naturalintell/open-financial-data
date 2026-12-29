@@ -13,7 +13,7 @@ The Finance and Accounting shelves of the LibreTexts Business Library: about 3,1
 | Homepage | [https://biz.libretexts.org/Bookshelves/Finance](https://biz.libretexts.org/Bookshelves/Finance) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Mostly CC BY, CC BY-SA and CC BY-NC-SA, per book (redistribution: conditional) |
+| License | Mostly CC BY, CC BY-SA and CC BY-NC-SA, per book (redistribution: conditional) |
 | Size (est.) | 410.0 MB; 4.9M tokens counted (7.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The Finance and Accounting shelves of the LibreTexts Business Library: about 3,1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mostly CC BY, CC BY-SA and CC BY-NC-SA, per book](https://commons.libretexts.org/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: robots.txt Crawl-delay 5 seconds (fetcher sleeps 5 s per page)
 - [LibreTexts book export (Download PDF per book)](https://commons.libretexts.org/) (consulted, per-book CC): Per-book PDF exports exist; per-page HTML is used for uniform handling.
 - [LibreTexts API (MindTouch)](https://api.libretexts.org/) (not used, requires developer token): Needs a token (the page API returns a token-validation error).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

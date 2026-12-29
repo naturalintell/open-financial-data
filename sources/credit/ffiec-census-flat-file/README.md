@@ -13,7 +13,7 @@ One row per census tract per year with the figures regulators use to classify ne
 | Homepage | [https://www.ffiec.gov/data/census/flat-files](https://www.ffiec.gov/data/census/flat-files) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 10.5 GB; 490.0M tokens counted (4.9B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1990 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per census tract per year with the figures regulators use to classify ne
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ffiec.gov/). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: None for the Internet Archive CDX and snapshot endpoints beyond poli
 - [FFIEC census data documentation](https://www.ffiec.gov/data/census) (consulted, public domain): Blocked to automated clients (403).
 - [Internet Archive Wayback CDX server](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, documentation): CDX query and id\_ raw-replay URL pattern used to list and fetch the snapshots.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

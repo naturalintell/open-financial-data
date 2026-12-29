@@ -13,7 +13,7 @@ One record per GitHub repository found by 16 keyless searches (financial nlp dat
 | Homepage | [https://github.com/search?q=financial+nlp+dataset&type=repositories](https://github.com/search?q=financial+nlp+dataset&type=repositories) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Repository metadata (facts); each repository has its own licence recorded per record (redistribution: conditional) |
+| License | Repository metadata (facts); each repository has its own licence recorded per record (redistribution: conditional) |
 | Size (est.) | 1.2 MB; 320.0K tokens; mixed, low confidence |
 | Coverage | 2010 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record per GitHub repository found by 16 keyless searches (financial nlp dat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Repository metadata (facts); each repository has its own licence recorded per record](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Unauthenticated search API: 10 requests per minute; the fetcher slee
 
 - [GitHub REST API search endpoints](https://docs.github.com/en/rest/search/search) (used, n/a (documentation)): Repository search with sort=stars and pagination.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

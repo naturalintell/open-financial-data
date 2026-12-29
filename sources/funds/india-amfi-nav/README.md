@@ -6,14 +6,14 @@ Association of Mutual Funds in India (AMFI) · IN · [Funds & asset management](
 
 Daily net asset value for every Indian mutual fund scheme (about 14,000 scheme/plan/option lines): scheme code, name, plan, option, ISINs, NAV and date. The AMFI portal's NAV History report returns all fund houses for any date range back to April 2006, and NAVAll.txt gives the current day's snapshot with scheme categories and AMC headers.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.amfiindia.com/net-asset-value/nav-history](https://www.amfiindia.com/net-asset-value/nav-history) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | AMFI Terms of Use (redistribution: not allowed) |
+| License | AMFI Terms of Use (redistribution: not allowed) |
 | Size (est.) | 3.2 GB; 1.1B tokens; tabular, medium confidence |
 | Coverage | 2006-04 to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. If granted, write the permission into license.notes, then write a fetcher against https://portal.amfiindia.com/DownloadNAVHistoryReport\_Po.aspx?frmdt=DD-Mon-YYYY&todt=DD-Mon-YYYY (one request per month, April 2006 onward) and run ./ofd test india-amfi-nav.
 3. Until then, use sec-nport-data-sets, brazil-cvm-fund-daily-nav and ecb-investment-fund-statistics for fund data that is licensed for reuse.
 
-## Licence
+## License
 
 [AMFI Terms of Use](https://www.amfiindia.com/terms-of-use). Redistribution: **not allowed**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; 248 monthly requests of 2 to 18 MB each, so one req
 - [captn3m0/historical-mf-data](https://github.com/captn3m0/historical-mf-data) (consulted, none declared on GitHub): Community archive of historical NAV files; useful cross-check, same AMFI terms apply to the underlying data.
 - [mfapi.in](https://www.mfapi.in/) (not used, unverified): Free community JSON API (api.mfapi.in/mf lists \~45k schemes); would need one request per scheme.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

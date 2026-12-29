@@ -13,7 +13,7 @@ The GeoNames geographical database of about 13 million named places (cities, por
 | Homepage | [https://www.geonames.org/export/](https://www.geonames.org/export/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 1.8 GB; 513.0M tokens; tabular, medium confidence |
 | Coverage | 2006 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The GeoNames geographical database of about 13 million named places (cities, por
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: none documented for the download server
 - [GeoNames export dump documentation](https://download.geonames.org/export/dump/readme.txt) (used, CC BY 4.0): Column layout and file list.
 - [ilkon/geonames-importer](https://github.com/ilkon/geonames-importer) (consulted, MIT): Shell importer, shows the same file set.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

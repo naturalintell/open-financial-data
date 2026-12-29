@@ -13,7 +13,7 @@ Roughly 18,000 regulatory communications of the Argentine central bank as PDFs a
 | Homepage | [https://www.bcra.gob.ar/](https://www.bcra.gob.ar/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BCRA aviso legal (reuse for informational, educational or academic use with attribution; no commercial use without permission) (redistribution: conditional) |
+| License | BCRA aviso legal (reuse for informational, educational or academic use with attribution; no commercial use without permission) (redistribution: conditional) |
 | Size (est.) | 2.2 GB; 37.0M tokens; text, low confidence |
 | Coverage | 1987 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Roughly 18,000 regulatory communications of the Argentine central bank as PDFs a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BCRA aviso legal (reuse for informational, educational or academic use with attribution; no commercial use without permission)](https://www.bcra.gob.ar/aviso-legal/). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: None documented; Cloudflare in front. Shared 0.2 s throttle. robots.
 
 - [BCRA Comunicaciones (texto ordenado) page](https://www.bcra.gob.ar/buscador-de-comunicaciones/) (consulted, publisher terms): The human index to the same PDFs; the numbering pattern was read from its links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

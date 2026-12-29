@@ -13,7 +13,7 @@ The complete Troubled Asset Relief Program reporting archive: dated snapshots of
 | Homepage | [https://home.treasury.gov/data/troubled-assets-relief-program/reports](https://home.treasury.gov/data/troubled-assets-relief-program/reports) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 4.0 GB; 15.0M tokens counted (150.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2008-10 to 2023 |
 | Updated | periodic; investment snapshots through 2023, programme winding down |
@@ -31,7 +31,7 @@ The complete Troubled Asset Relief Program reporting archive: dated snapshots of
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://home.treasury.gov/about/general-information/privacy-policy). Redistribution: **open**.
 
@@ -56,7 +56,7 @@ Rate limit: none documented
 
 ## Related sources
 
-- reports on `sigtarp-reports` (not yet catalogued) — UST id / institution
+- reports on `sigtarp-reports` (not yet listed) — UST id / institution
 - complements [Federal Reserve crisis facility transaction data (Dodd-Frank s.1103 release: TAF, PDCF, TSLF, AMLF, CPFF, TALF, swap lines, Maiden Lane, AIG, discount window)](../../central-banks/fed-crisis-facility-transactions/) — institution name
 - joins on [FDIC Failures and Assistance Transactions](../../banking/fdic-failed-banks/) — institution name / city / state
 - joins on [FDIC BankFind: Institutions](../../banking/fdic-bankfind-institutions/) — institution name / city / state
@@ -81,7 +81,7 @@ Rate limit: none documented
 - [data.gov: Latest TARP Reports - TARP Investment Program Transaction Reports](https://catalog.data.gov/dataset/latest-tarp-reports-tarp-investment-program-transaction-reports) (consulted, US government work): Catalog entry for the same files.
 - [FRASER Transactions Report (Troubled Asset Relief Program)](https://fraser.stlouisfed.org/title/transactions-report-troubled-asset-relief-program-5165) (consulted, St. Louis Fed terms): Archived copies of the xlsx snapshots.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per dataset in the Opendatasoft federated catalogue (hundreds of port
 | Homepage | [https://data.opendatasoft.com/](https://data.opendatasoft.com/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences (Licence Ouverte, ODbL, CC and others) (redistribution: conditional) |
+| License | Per-dataset licences (Licence Ouverte, ODbL, CC and others) (redistribution: conditional) |
 | Size (est.) | 103.0 MB; 5.4M tokens counted (28.3M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2010 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record per dataset in the Opendatasoft federated catalogue (hundreds of port
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences (Licence Ouverte, ODbL, CC and others)](https://help.opendatasoft.com/apis/ods-explore-v2/). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: No documented limit; limit\<=100 and offset+limit\<=10,000
 
 - [Opendatasoft Explore API v2.1 docs](https://help.opendatasoft.com/apis/ods-explore-v2/) (used, public): catalog/datasets with where=search().
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Reference files listing every Nasdaq-listed and other-exchange-listed US securit
 | Homepage | [https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Nasdaq copyright statement (one personal, non-commercial copy; other use needs written consent) (redistribution: not allowed) |
+| License | Nasdaq copyright statement (one personal, non-commercial copy; other use needs written consent) (redistribution: not allowed) |
 | Size (est.) | 107.0 MB; 40.0M tokens; tabular, medium confidence |
 | Coverage | 2009-03 (threshold lists); snapshots are current-state only to present |
 | Updated | daily (symbol files refreshed several times a day); threshold lists daily |
@@ -31,7 +31,7 @@ Reference files listing every Nasdaq-listed and other-exchange-listed US securit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Nasdaq copyright statement (one personal, non-commercial copy; other use needs written consent)](https://www.nasdaqtrader.com/Trader.aspx?id=CopyDisclaimMain). Redistribution: **not allowed**.
 
@@ -102,7 +102,7 @@ Rate limit: No documented limit; static files. Directory files are snapshots, so
 - [Nasdaq Trader Reg SHO threshold page (official)](https://www.nasdaqtrader.com/trader.aspx?id=RegSHOThreshold) (used, Nasdaq terms): Daily file pattern regsho/nasdaqth\{YYYYMMDD\}.txt, confirmed back to 2009.
 - [GitHub: rreichel3/US-Stock-Symbols](https://github.com/rreichel3/US-Stock-Symbols) (consulted, MIT): Daily-archived ticker lists derived from these files; shows the community pattern of snapshotting them.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

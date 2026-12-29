@@ -6,14 +6,14 @@ Japan Exchange Group / Tokyo Stock Exchange · JP · [Company filings & registri
 
 Every timely disclosure notice from companies listed on the Tokyo Stock Exchange and other Japanese exchanges: earnings summaries (kessan tanshin), dividend and buyback decisions, M&A, offerings, forecast revisions, delisting warnings, each as a PDF, with an XBRL package for earnings summaries. Only about 31 days are kept online, so history must be accumulated by scheduled runs. Complements EDINET, which carries the statutory reports.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.release.tdnet.info/inbs/I\_main\_00.html](https://www.release.tdnet.info/inbs/I_main_00.html) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | JPX website terms of use (JPX compilation copyright; issuer documents are issuer copyright) (redistribution: not allowed) |
+| License | JPX website terms of use (JPX compilation copyright; issuer documents are issuer copyright) (redistribution: not allowed) |
 | Size (est.) | 900.0 MB; 20.0M tokens; text, low confidence |
 | Coverage | rolling last \~31 days to present |
 | Updated | continuous (intraday on business days) |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Contact: prior permission from JPX or a paid TDnet data contract (the TDnet API and historical archive); EDINET (japan-edinet) covers statutory filings meanwhile.
 
-## Licence
+## License
 
 [JPX website terms of use (JPX compilation copyright; issuer documents are issuer copyright)](https://www.jpx.co.jp/english/term-of-use/index.html). Redistribution: **not allowed**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; fetcher throttles to \~5 req/s.
 - [JPX TDnet official viewer](https://www.release.tdnet.info/inbs/I_main_00.html) (used, JPX terms): The URL pattern of the list pages is the public interface.
 - [GitHub search: tdnet scraper](https://github.com/search?q=tdnet+scraper&type=repositories) (not used, various): Several unofficial scrapers exist; none clearly licensed, so a small HTML parser was written for the public list pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

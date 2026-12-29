@@ -13,7 +13,7 @@ Open JSON API for the German political class: about 36,600 politicians and candi
 | Homepage | [https://www.abgeordnetenwatch.de/api](https://www.abgeordnetenwatch.de/api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (stated on the API documentation page) (redistribution: open) |
+| License | CC0 1.0 (stated on the API documentation page) (redistribution: open) |
 | Size (est.) | 648.0 MB; 190.0M tokens; tabular, medium confidence |
 | Coverage | 2005 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Open JSON API for the German political class: about 36,600 politicians and candi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (stated on the API documentation page)](https://www.abgeordnetenwatch.de/api). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: 30 requests per minute per IP; at most 1 per second; mass dumps shou
 - [okfde/fds-abgeordnetenwatch\_polls\_scraper](https://github.com/okfde/fds-abgeordnetenwatch_polls_scraper) (consulted, not stated): Scraper for the polls endpoint.
 - [abgeordnetenwatch API documentation](https://www.abgeordnetenwatch.de/api) (used, CC0 data): Paging (page, pager\_limit up to 1000), filters and rate limit follow the official page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per ArcGIS Hub dataset (feature layers and tables from thousands of c
 | Homepage | [https://hub.arcgis.com/](https://hub.arcgis.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per-item licences (many 'none' or custom) (redistribution: unknown) |
+| License | Per-item licences (many 'none' or custom) (redistribution: unknown) |
 | Size (est.) | 380.0 MB; 0 tokens counted (113.1M raw; marginal content counts zero); text, low confidence |
 | Coverage | 2012 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record per ArcGIS Hub dataset (feature layers and tables from thousands of c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-item licences (many 'none' or custom)](https://hub.arcgis.com/). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: No documented limit; deep paging fails past \~page 100 (HTTP 500)
 - [ArcGIS Hub API v3 (observed)](https://hub.arcgis.com/api/v3/datasets) (used, public): JSON:API-style search; no official client needed.
 - [arcgis (Esri Python API)](https://github.com/Esri/arcgis-python-api) (not used, Apache-2.0): Heavy dependency; plain GET is enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

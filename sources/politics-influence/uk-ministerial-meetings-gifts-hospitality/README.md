@@ -13,7 +13,7 @@ The UK's de facto lobbying record: every ministerial department publishes quarte
 | Homepage | [https://www.gov.uk/search/transparency-and-freedom-of-information-releases?keywords=ministerial+gifts+hospitality](https://www.gov.uk/search/transparency-and-freedom-of-information-releases?keywords=ministerial+gifts+hospitality) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 100.0 MB; 8.0M tokens; tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ The UK's de facto lobbying record: every ministerial department publishes quarte
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: GOV.UK search/content APIs: 10 requests per second documented; throt
 - [GOV.UK Search API documentation](https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html) (used, MIT (docs repo)): Filters, fields, ordering and paging of search.json.
 - [GOV.UK Content API (content-store)](https://content-api.publishing.service.gov.uk/reference.html) (used, OGL v3.0): /api/content/\<base\_path\> returns the full document JSON including the body HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

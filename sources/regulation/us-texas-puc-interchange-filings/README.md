@@ -13,7 +13,7 @@ Every public filing in the PUCT docket system, organised by Control Number (dock
 | Homepage | [https://interchange.puc.texas.gov/](https://interchange.puc.texas.gov/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | Texas public information (no licence statement on the site) (redistribution: unknown) |
+| License | Texas public information (no licence statement on the site) (redistribution: unknown) |
 | Size (est.) | 1.3 TB; 470.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | daily |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** pdftotext (poppler, GPL-2.0, used as an external binary, not copied); ocrmypdf (MPL-2.0) for the scanned remainder, optional; CPU only: about 600,000 PDFs averaging 2 MB (1.3 TB raw), pdftotext about 0.2 s per file -\> roughly 35 CPU-hours; the download time (about two weeks at one request per second, faster with polite parallelism) dominates.
 
-## Licence
+## License
 
 [Texas public information (no licence statement on the site)](https://www.puc.texas.gov/agency/about/policies/Default.aspx). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: No robots.txt (404) and no stated limit; the fetcher keeps the helpe
 - [PUCT Interchange 'Export to Excel' per docket](https://interchange.puc.texas.gov/search/exportfilings/) (consulted, none stated (state public records)): The same item list as an .xlsx per control number; the HTML list is used instead because it needs no zip parser.
 - [Pile of Law (Henderson et al., NeurIPS 2022)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (consulted, CC BY-NC-SA 4.0): Built a 256 GB legal and administrative corpus by scraping agency document registers; confirms that docket-by-docket crawls of regulators are an accepted construction route. Contains no state utility commission dockets.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

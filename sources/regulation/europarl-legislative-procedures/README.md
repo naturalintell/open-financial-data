@@ -13,7 +13,7 @@ One record is a legislative procedure file such as 2021/0170(COD): its title in 
 | Homepage | [https://data.europarl.europa.eu/en/developer-corner/opendata-api](https://data.europarl.europa.eu/en/developer-corner/opendata-api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (European Parliament open data policy) (redistribution: conditional) |
+| License | CC BY 4.0 (European Parliament open data policy) (redistribution: conditional) |
 | Size (est.) | 134.0 MB; 27.3M tokens counted (39.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1995 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record is a legislative procedure file such as 2021/0170(COD): its title in 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (European Parliament open data policy)](https://www.europarl.europa.eu/legal-notice/en/). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: No key. The portal answers HTTP 429 when hit too fast (observed duri
 - [EP Open Data Portal developer corner (official API docs)](https://data.europarl.europa.eu/en/developer-corner/opendata-api) (used, CC BY 4.0): Endpoint, format and year filter.
 - [europarl/open-data (official GitHub org)](https://github.com/europarl/open-data) (consulted, not stated): Official sample queries; the earlier URL github.com/europarl/open-data-portal does not exist.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

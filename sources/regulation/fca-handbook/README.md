@@ -13,7 +13,7 @@ The FCA's complete rulebook for conduct and prudential regulation of UK financia
 | Homepage | [https://handbook.fca.org.uk/handbook-api](https://handbook.fca.org.uk/handbook-api) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Open Government Licence v3.0 (via FCA Handbook Terms & Conditions) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (via FCA Handbook Terms & Conditions) (redistribution: conditional) |
 | Size (est.) | 80.0 MB; 15.0M tokens; text, low confidence |
 | Coverage | current Handbook only (the API serves the latest version) to present |
 | Updated | monthly (at least 10 Handbook Notices a year) |
@@ -40,7 +40,7 @@ The FCA's complete rulebook for conduct and prudential regulation of UK financia
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (via FCA Handbook Terms & Conditions)](https://handbook.fca.org.uk/footer-widget/terms-and-conditions). Redistribution: **conditional**.
 
@@ -111,7 +111,7 @@ Rate limit: Not published; terms require securing the API token. The website doe
 - [FCA Handbook sitemap (public)](https://www.handbook.fca.org.uk/assets/sitemapfile/sitemap.xml) (used, n/a): Complete list of Handbook page URLs, used to size the corpus and cross-check API coverage.
 - [GitHub search: fca-handbook](https://github.com/search?q=fca-handbook&type=repositories) (not used, various): Only RAG demos (MIT) over downloaded Handbook text; no maintained API client.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

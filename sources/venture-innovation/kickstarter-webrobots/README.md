@@ -13,7 +13,7 @@ A monthly crawl of Kickstarter's project directory: each row is one reward-crowd
 | Homepage | [https://webrobots.io/kickstarter-datasets/](https://webrobots.io/kickstarter-datasets/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated by Web Robots; underlying data are public Kickstarter pages (redistribution: unknown) |
+| License | No licence stated by Web Robots; underlying data are public Kickstarter pages (redistribution: unknown) |
 | Size (est.) | 688.6 MB; 90.0M tokens; mixed, low confidence |
 | Coverage | 2009 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ A monthly crawl of Kickstarter's project directory: each row is one reward-crowd
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated by Web Robots; underlying data are public Kickstarter pages](https://webrobots.io/terms-and-conditions/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Static files on S3; no limit documented.
 - [Web Robots Kickstarter datasets page](https://webrobots.io/kickstarter-datasets/) (used, none stated): The fetcher parses the S3 links from this page.
 - [Kaggle Kickstarter Projects (older Web Robots derivative)](https://www.kaggle.com/datasets/kemical/kickstarter-projects) (consulted, CC BY-NC-SA 4.0): 2018 cleaned subset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

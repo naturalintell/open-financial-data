@@ -13,7 +13,7 @@ Metadata for every prediction market on Polymarket: the question, resolution rul
 | Homepage | [https://docs.polymarket.com/](https://docs.polymarket.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Polymarket Terms of Use (no data licence stated) (redistribution: unknown) |
+| License | Polymarket Terms of Use (no data licence stated) (redistribution: unknown) |
 | Size (est.) | 870.0 MB; 260.0M tokens; mixed, low confidence |
 | Coverage | 2020 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Metadata for every prediction market on Polymarket: the question, resolution rul
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Polymarket Terms of Use (no data licence stated)](https://polymarket.com/tos). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None published for read endpoints; page size is capped at 100 and of
 - [Polymarket/py-clob-client](https://github.com/Polymarket/py-clob-client) (consulted, MIT): Official CLOB trading client (archived); not needed for read-only metadata.
 - [0xJord4n/polymarket-gamma](https://github.com/0xJord4n/polymarket-gamma) (consulted, MIT): TypeScript Gamma client showing query parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The continuously updated, unofficial editorial compilation of every US federal r
 | Homepage | [https://www.ecfr.gov/developers/documentation/api/v1](https://www.ecfr.gov/developers/documentation/api/v1) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 860.0 MB; 40.0M tokens; text, medium confidence |
 | Coverage | 2017 (daily point-in-time versions); current text for all titles to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ The continuously updated, unofficial editorial compilation of every US federal r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ecfr.gov/reader-aids/using-ecfr/ecfr-developer-resources). Redistribution: **open**.
 
@@ -208,7 +208,7 @@ Rate limit: No key. Requests must accept gzip (HTTP 406 otherwise). Be polite: o
 - [unitedstates/citation](https://github.com/unitedstates/citation) (consulted, CC0-1.0): Extracts CFR, US Code and Statutes at Large citations from text; useful for the later linking stage. (The earlier reference to a unitedstates/cfr repository was wrong: no such repository exists.)
 - [AlextheYounga/ecfr](https://github.com/AlextheYounga/ecfr) (not used, other (unclear)): Small community eCFR API wrapper; licence unclear and the official API needs no wrapper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Public API to every financial statement, annual report and audit report deposite
 | Homepage | [https://www.registeruz.sk/cruz-public/home/api](https://www.registeruz.sk/cruz-public/home/api) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons CC0 1.0 (stated on the RUZ Open API page) (redistribution: open) |
+| License | Creative Commons CC0 1.0 (stated on the RUZ Open API page) (redistribution: open) |
 | Size (est.) | 21.0 GB; 7.0B tokens; tabular, low confidence |
 | Coverage | 2009 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Public API to every financial statement, annual report and audit report deposite
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons CC0 1.0 (stated on the RUZ Open API page)](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: None stated; list calls return up to 10,000 ids per request, detail 
 - [RegisterUZ API documentation (official)](https://www.registeruz.sk/cruz-public/home/api) (used, n/a): List/detail endpoint design, zmenene-od and pokracovat-za-id parameters.
 - [Slovak open-data community scrapers (ico.rpo, finstat clones)](https://github.com/search?q=registeruz) (not used, varies): GitHub search for registeruz returned no maintained, licensed client; the official API is simple enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

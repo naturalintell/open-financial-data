@@ -13,7 +13,7 @@ Determinations of the UK Pensions Ombudsman from 2001 to date: one page and one 
 | Homepage | [https://www.pensions-ombudsman.org.uk/decisions](https://www.pensions-ombudsman.org.uk/decisions) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Pensions Ombudsman website re-use terms (copyright TPO; attribution, no fee, no alteration) (redistribution: conditional) |
+| License | Pensions Ombudsman website re-use terms (copyright TPO; attribution, no fee, no alteration) (redistribution: conditional) |
 | Size (est.) | 7.0 GB; 18.0M tokens; text, medium confidence |
 | Coverage | 2001 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Determinations of the UK Pensions Ombudsman from 2001 to date: one page and one 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Pensions Ombudsman website re-use terms (copyright TPO; attribution, no fee, no alteration)](https://www.pensions-ombudsman.org.uk/terms-and-conditions). Redistribution: **conditional**.
 

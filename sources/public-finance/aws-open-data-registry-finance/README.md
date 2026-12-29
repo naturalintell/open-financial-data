@@ -13,7 +13,7 @@ One record per Registry of Open Data on AWS entry (about 1,500 YAML files in aws
 | Homepage | [https://registry.opendata.aws/](https://registry.opendata.aws/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Registry content is under the repository licence (Apache-2.0); each dataset has its own licence in the YAML (redistribution: conditional) |
+| License | Registry content is under the repository licence (Apache-2.0); each dataset has its own licence in the YAML (redistribution: conditional) |
 | Size (est.) | 16.3 MB; 172.0K tokens; text, medium confidence |
 | Coverage | 2018 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ One record per Registry of Open Data on AWS entry (about 1,500 YAML files in aws
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Registry content is under the repository licence (Apache-2.0); each dataset has its own licence in the YAML](https://github.com/awslabs/open-data-registry/blob/main/LICENSE). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: One 2.5 MB tarball download from codeload.github.com; no GitHub API 
 
 - [awslabs/open-data-registry](https://github.com/awslabs/open-data-registry) (used, Apache-2.0): The registry itself is the data source; the fetcher reads its datasets/\*.yaml.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

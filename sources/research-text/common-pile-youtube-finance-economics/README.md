@@ -13,7 +13,7 @@ Whisper transcripts of 1.13 million CC BY-licensed YouTube videos (470,000 hours
 | Homepage | [https://huggingface.co/datasets/common-pile/youtube](https://huggingface.co/datasets/common-pile/youtube) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 per video (metadata.license on every row); transcripts released by Common Pile under the same terms (redistribution: conditional) |
+| License | CC BY 4.0 per video (metadata.license on every row); transcripts released by Common Pile under the same terms (redistribution: conditional) |
 | Size (est.) | 970.0 MB; 250.0M tokens; text, low confidence |
 | Coverage | 2006 to 2024 |
 | Updated | static release (v0.1, 2025) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library (gzip, json, re); OpenAI Whisper (MIT), applied upstream; 8 GB download and a single pass of CPU filtering, about an hour; no GPU
 
-## Licence
+## License
 
 [CC BY 4.0 per video (metadata.license on every row); transcripts released by Common Pile under the same terms](https://huggingface.co/datasets/common-pile/youtube). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: Hugging Face anonymous download; shared 0.2 s per-host pace, the hel
 - [The Common Pile v0.1: An 8TB Dataset of Public Domain and Openly Licensed Text (Kandpal et al., 2025, arXiv 2506.05209)](https://arxiv.org/abs/2506.05209) (consulted, CC BY 4.0): Data section and appendix on the YouTube component, licence-laundering risk and per-source statistics.
 - [PleIAs/YouTube-Commons](https://huggingface.co/datasets/PleIAs/YouTube-Commons) (not used, CC BY 4.0): A separate, larger multilingual set of CC BY YouTube transcripts (3.16M videos, parquet); partial overlap with this one cannot be measured without a parquet reader. Listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

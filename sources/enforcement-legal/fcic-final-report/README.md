@@ -13,7 +13,7 @@ The official 662-page January 2011 report of the Financial Crisis Inquiry Commis
 | Homepage | [https://www.govinfo.gov/app/details/GPO-FCIC](https://www.govinfo.gov/app/details/GPO-FCIC) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US government work (public domain); dissents are commission documents (redistribution: open) |
+| License | US government work (public domain); dissents are commission documents (redistribution: open) |
 | Size (est.) | 7.0 MB; 480.0K tokens counted (600.0K raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2000 to 2010 |
 | Updated | static |
@@ -31,7 +31,7 @@ The official 662-page January 2011 report of the Financial Crisis Inquiry Commis
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government work (public domain); dissents are commission documents](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: none documented
 
 - [GovInfo package GPO-FCIC](https://www.govinfo.gov/app/details/GPO-FCIC) (used, public domain): PDF link used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

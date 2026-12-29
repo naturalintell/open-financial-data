@@ -13,7 +13,7 @@ The SEC Division of Investment Management's investment adviser statistics: a PDF
 | Homepage | [https://www.sec.gov/data-research/investment-management-data/division-investment-management-investment-adviser-statistics](https://www.sec.gov/data-research/investment-management-data/division-investment-management-investment-adviser-statistics) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 600.0 KB; 20.0K tokens counted (40.0K raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2024 to 2024 (one edition live; older editions archived) |
 | Updated | annual (page shows period ending December 2024, published April 2025) |
@@ -37,7 +37,7 @@ The SEC Division of Investment Management's investment adviser statistics: a PDF
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: SEC fair access: 10 requests/second max
 
 None found. Searched: No third-party scrapers found; static file links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ HTML text of RBA Board meeting minutes (2006-), the quarterly Statement on Monet
 | Homepage | [https://www.rba.gov.au/monetary-policy/](https://www.rba.gov.au/monetary-policy/) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | RBA copyright notice (CC BY 4.0 for most content) (redistribution: open) |
+| License | RBA copyright notice (CC BY 4.0 for most content) (redistribution: open) |
 | Size (est.) | 150.0 MB; 6.4M tokens counted (9.1M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | per Board meeting (monthly except January) and as speeches are given |
@@ -31,7 +31,7 @@ HTML text of RBA Board meeting minutes (2006-), the quarterly Statement on Monet
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [RBA copyright notice (CC BY 4.0 for most content)](https://www.rba.gov.au/copyright/). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; CDN rejects a User-Agent containing 'corpora' (HTTP
 
 - [readrba (R package)](https://github.com/MattCowgill/readrba) (consulted, MIT): Covers RBA tables; not text. Confirms CDN behaviour with scripted clients.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every OFAC enforcement release since 2003 (current year read from the index page
 | Homepage | [https://ofac.treasury.gov/civil-penalties-and-enforcement-information](https://ofac.treasury.gov/civil-penalties-and-enforcement-information) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 96.0 MB; 1.3M tokens; text, medium confidence |
 | Coverage | 2003 to present |
 | Updated | as actions are published (about 12-20 a year) |
@@ -31,7 +31,7 @@ Every OFAC enforcement release since 2003 (current year read from the index page
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://ofac.treasury.gov/). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented.
 
 - [OFAC recent actions / enforcement pages](https://ofac.treasury.gov/civil-penalties-and-enforcement-information) (used, public domain): Year pages parsed directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

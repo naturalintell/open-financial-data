@@ -13,7 +13,7 @@ One record is a CFTC staff letter, a PDF in which a division (Market Participant
 | Homepage | [https://www.cftc.gov/LawRegulation/CFTCStaffLetters/index.htm](https://www.cftc.gov/LawRegulation/CFTCStaffLetters/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 290.0 MB; 20.7M tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | continuous (several per month) |
@@ -31,7 +31,7 @@ One record is a CFTC staff letter, a PDF in which a division (Market Participant
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cftc.gov/webpolicy/index.htm). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No key; none published. About 96 list pages and 1,000 to 1,900 PDFs.
 - [CFTC staff letter archive (official)](https://www.cftc.gov/LawRegulation/CFTCStaffLetters/index.htm) (used, public domain): Table structure and PDF link patterns read from the live page.
 - [CFTC Staff Letter Archive (pre-2008)](https://www.cftc.gov/LawRegulation/CFTCStaffLetters/archive.htm) (consulted, public domain): Older letters live on a separate archive page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

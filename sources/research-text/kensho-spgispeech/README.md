@@ -13,7 +13,7 @@ Kensho Technologies (S&P Global) · US · [Research, news & financial text](../)
 | Homepage | [https://huggingface.co/datasets/kensho/spgispeech](https://huggingface.co/datasets/kensho/spgispeech) |
 | Access | bulk, registration |
 | Difficulty | 3 of 5 |
-| Licence | Kensho SPGISpeech user agreement (non-commercial research) (redistribution: not allowed) |
+| License | Kensho SPGISpeech user agreement (non-commercial research) (redistribution: not allowed) |
 | Size (est.) | 50.0 GB; 33.6M tokens counted (56.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2007 to 2020 |
 | Updated | static (2021 release, updated 2022) |
@@ -54,7 +54,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** pyarrow (Apache-2.0); huggingface\_hub (Apache-2.0); Full-shard download 579 GB, or a few hundred MB with column-only range reads; a CPU pass of minutes.
 
-## Licence
+## License
 
 [Kensho SPGISpeech user agreement (non-commercial research)](https://datasets.kensho.com/datasets/scribe). Redistribution: **not allowed**.
 
@@ -93,7 +93,7 @@ Rate limit: Hugging Face file hosting; gated repo needs an HF token whose accoun
 - [kensho/spgispeech on Hugging Face](https://huggingface.co/datasets/kensho/spgispeech) (used, Kensho user agreement): Repo layout (configs L, M, S; train/test parquet shards) used for the fetcher.
 - [NVIDIA NeMo SPGISpeech recipe](https://github.com/NVIDIA/NeMo) (consulted, Apache-2.0): NeMo ships SPGISpeech data-processing support; not inspected in detail.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

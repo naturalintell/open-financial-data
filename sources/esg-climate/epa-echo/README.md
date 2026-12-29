@@ -13,7 +13,7 @@ Enforcement and Compliance History Online bulk tables: the ECHO\_EXPORTER facili
 | Homepage | [https://echo.epa.gov/tools/data-downloads](https://echo.epa.gov/tools/data-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 13.8 GB; 4.8B tokens counted (5.4B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1970s (program dependent; cases from 1990) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Enforcement and Compliance History Online bulk tables: the ECHO\_EXPORTER facili
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/web-policies-and-notices). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; static zip files.
 - [edgi-govdata-archiving/ECHO-Pipeline](https://github.com/edgi-govdata-archiving/ECHO-Pipeline) (consulted, see repository): EDGI's archiver scans the same downloads page and mirrors the zips; confirms the file list and the schema JSON approach.
 - [edgi-govdata-archiving/ECHO\_modules](https://github.com/edgi-govdata-archiving/echo_modules) (consulted, see repository): Analysis package over a Postgres copy of the same tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

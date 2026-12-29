@@ -13,7 +13,7 @@ Every AIIB project (approved, proposed, on hold, cancelled): economy, sector, so
 | Homepage | [https://www.aiib.org/en/projects/list/index.html](https://www.aiib.org/en/projects/list/index.html) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY-NC-ND 3.0 IGO (AIIB copyright notice: personal and non-commercial use, no derivative works) (redistribution: not allowed) |
+| License | CC BY-NC-ND 3.0 IGO (AIIB copyright notice: personal and non-commercial use, no derivative works) (redistribution: not allowed) |
 | Size (est.) | 5.0 GB; 60.0M tokens; text, low confidence |
 | Coverage | 2016 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Every AIIB project (approved, proposed, on hold, cancelled): economy, sector, so
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-ND 3.0 IGO (AIIB copyright notice: personal and non-commercial use, no derivative works)](https://www.aiib.org/en/general/copyright/index.html). Redistribution: **not allowed**.
 
@@ -79,7 +79,7 @@ Rate limit: None stated; 0.2 s pacing. The WAF rejects the stock python-urllib U
 
 None found. Searched: GitHub and PyPI for 'aiib projects scraper'; AIIB site map and robots.txt; none found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

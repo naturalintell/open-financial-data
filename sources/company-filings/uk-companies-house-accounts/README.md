@@ -13,7 +13,7 @@ Daily zip files holding the machine-readable annual accounts (inline XBRL .html,
 | Homepage | [https://download.companieshouse.gov.uk/en\_accountsdata.html](https://download.companieshouse.gov.uk/en_accountsdata.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (as for Companies House open data) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (as for Companies House open data) (redistribution: conditional) |
 | Size (est.) | 8.0 GB; 115.0M tokens; text, medium confidence |
 | Coverage | rolling window only (7 days since 8 Dec 2026); full history is no longer online to present |
 | Updated | daily (Tuesday-Saturday) |
@@ -31,7 +31,7 @@ Daily zip files holding the machine-readable annual accounts (inline XBRL .html,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (as for Companies House open data)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; files are 90-140 MB each and can take minutes to do
 - [drkane/ixbrl-parse](https://github.com/drkane/ixbrl-parse) (consulted, see repository): iXBRL parser mentioned in community write-ups of this product.
 - [ONSBigData/parsing\_company\_accounts](https://github.com/ONSBigData/parsing_company_accounts) (consulted, see repository): ONS parser for the older XBRL and iXBRL files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

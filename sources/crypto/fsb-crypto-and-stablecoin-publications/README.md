@@ -13,7 +13,7 @@ The 31 report PDFs the FSB lists under crypto-assets and global stablecoins: the
 | Homepage | [https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/crypto-assets-and-global-stablecoins/](https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/crypto-assets-and-global-stablecoins/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FSB website terms: reproduction allowed for non-commercial purposes with the FSB cited as source (redistribution: conditional) |
+| License | FSB website terms: reproduction allowed for non-commercial purposes with the FSB cited as source (redistribution: conditional) |
 | Size (est.) | 32.6 MB; 519.5K tokens counted (546.8K raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2018 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ The 31 report PDFs the FSB lists under crypto-assets and global stablecoins: the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSB website terms: reproduction allowed for non-commercial purposes with the FSB cited as source](https://www.fsb.org/terms_conditions/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: none stated; robots.txt allows crawling (only /wp-json/metrics/ disa
 
 None found. Searched: GitHub and PyPI searches for FSB publication scrapers; none maintained. FSB sitemap and topic page are plain HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

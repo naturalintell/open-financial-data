@@ -13,7 +13,7 @@ The plain-English narrative brochure every registered adviser must file and upda
 | Homepage | [https://www.sec.gov/foia-services/frequently-requested-documents/form-adv-data](https://www.sec.gov/foia-services/frequently-requested-documents/form-adv-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 60.0 GB; 2.4B tokens; text, low confidence |
 | Coverage | 2007 to 2024-12 (bulk); 2025+ via IAPD |
 | Updated | monthly until Dec 2024; since Jan 2025 only per-firm on IAPD |
@@ -37,7 +37,7 @@ The plain-English narrative brochure every registered adviser must file and upda
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 - [SEC Form ADV Part 2 data archive (official)](https://www.sec.gov/foia/form-adv-part-2-data-archive) (used, US public domain): Fetcher reads the file links from this page and the newer Form ADV data page.
 - [Apify IAPD scrapers returning Part 2A PDF links](https://apify.com/automation-lab/sec-investment-adviser-public-disclosure-scraper) (not used, commercial): Per-firm link harvesters; bulk zips make them unnecessary through 2024.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

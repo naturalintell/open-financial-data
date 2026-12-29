@@ -13,7 +13,7 @@ The canonical open table of every US senator, representative, delegate and execu
 | Homepage | [https://github.com/unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (public domain dedication) (redistribution: open) |
+| License | CC0 1.0 (public domain dedication) (redistribution: open) |
 | Size (est.) | 12.8 MB; 3.7M tokens; mixed, high confidence |
 | Coverage | 1789 to present |
 | Updated | as members change (several commits per month) |
@@ -31,7 +31,7 @@ The canonical open table of every US senator, representative, delegate and execu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (public domain dedication)](https://github.com/unitedstates/congress-legislators/blob/main/LICENSE). Redistribution: **open**.
 
@@ -92,7 +92,7 @@ Rate limit: Static GitHub Pages files.
 - [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) (used, CC0-1.0): The dataset itself; fetcher pulls its published files from GitHub Pages.
 - [unitedstates/congress](https://github.com/unitedstates/congress) (consulted, CC0-1.0): Scrapers for bills, votes and amendments from govinfo/congress.gov.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

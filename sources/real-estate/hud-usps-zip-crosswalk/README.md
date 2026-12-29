@@ -13,7 +13,7 @@ Quarterly crosswalks built from USPS delivery-address counts that split every ZI
 | Homepage | [https://www.huduser.gov/portal/dataset/uspszip-api.html](https://www.huduser.gov/portal/dataset/uspszip-api.html) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain); HUD USER terms of use (redistribution: open) |
+| License | US Government work (public domain); HUD USER terms of use (redistribution: open) |
 | Size (est.) | 180.0 MB; 60.0M tokens; tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | quarterly |
@@ -39,7 +39,7 @@ Quarterly crosswalks built from USPS delivery-address counts that split every ZI
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); HUD USER terms of use](https://www.huduser.gov/portal/datasets/usps_crosswalk.html). Redistribution: **open**.
 
@@ -92,7 +92,7 @@ Rate limit: HUD documents a limit of 60 queries per minute per token
 - [hud-usps-crosswalk style clients (R: zipcodeR, python: hud-api wrappers)](https://www.huduser.gov/portal/dataset/uspszip-api.html) (consulted, public domain docs): Official API documentation for type codes and query parameters.
 - [hantswilliams/hud\_usps\_crosswalk\_files (community copy of HUD files)](https://github.com/hantswilliams/hud_usps_crosswalk_files) (consulted, none stated): Several repos re-host older quarterly xlsx; not used (redistribution unclear).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

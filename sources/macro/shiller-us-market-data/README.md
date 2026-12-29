@@ -13,7 +13,7 @@ Two workbooks with the long-run US series behind Irrational Exuberance: monthly 
 | Homepage | [http://www.econ.yale.edu/\~shiller/data.htm](http://www.econ.yale.edu/~shiller/data.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Academic data, free to use with citation (no explicit licence) (redistribution: unknown) |
+| License | Academic data, free to use with citation (no explicit licence) (redistribution: unknown) |
 | Size (est.) | 2.1 MB; 480.0K tokens counted (600.0K raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1871 to present |
 | Updated | irregular (ie\_data.xls last saved Sept 2023) |
@@ -31,7 +31,7 @@ Two workbooks with the long-run US series behind Irrational Exuberance: monthly 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Academic data, free to use with citation (no explicit licence)](http://www.econ.yale.edu/~shiller/data.htm). Redistribution: **unknown**.
 
@@ -79,7 +79,7 @@ Rate limit: None
 - [shillerdata.com](https://shillerdata.com/) (consulted, unknown): Newer home of the updated data, with a download form; not scraped.
 - [pandas-datareader / community notebooks reading ie\_data.xls](https://github.com/pydata/pandas-datareader) (not used, BSD-3-Clause): Loaders for the same file; the download is a single GET.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

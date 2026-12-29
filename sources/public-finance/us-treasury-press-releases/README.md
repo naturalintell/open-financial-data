@@ -13,7 +13,7 @@ About 15,500 press releases and 770 media advisories from Treasury (sanctions de
 | Homepage | [https://home.treasury.gov/news/press-releases](https://home.treasury.gov/news/press-releases) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | U.S. Government work (public domain, 17 U.S.C. 105) (redistribution: open) |
+| License | U.S. Government work (public domain, 17 U.S.C. 105) (redistribution: open) |
 | Size (est.) | 92.0 MB; 22.0M tokens; text, medium confidence |
 | Coverage | 1996 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 15,500 press releases and 770 media advisories from Treasury (sanctions de
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. Government work (public domain, 17 U.S.C. 105)](https://www.usa.gov/government-works). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No published limit; robots.txt allows everything. The harness thrott
 
 - [Treasury XML sitemap](https://home.treasury.gov/sitemap.xml) (used, public domain): Full index of press-release and media-advisory URLs with lastmod; the old /news/rss URL returns 404, so it was dropped.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ PDFs attached to the roughly 930 dated pages of fsb.org: reports to the G20, pol
 | Homepage | [https://www.fsb.org/publications/](https://www.fsb.org/publications/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FSB terms of use (reproduction with acknowledgement) (redistribution: conditional) |
+| License | FSB terms of use (reproduction with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 2.0 GB; 13.3M tokens counted (15.7M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2009 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ PDFs attached to the roughly 930 dated pages of fsb.org: reports to the G20, pol
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSB terms of use (reproduction with acknowledgement)](https://www.fsb.org/terms_conditions/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated; robots.txt only disallows wp-admin and /wp-json/metrics
 
 None found. Searched: GitHub for FSB scrapers; FSB sitemap and RSS (RSS carries only recent items).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

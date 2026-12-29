@@ -13,7 +13,7 @@ Security-level holdings of the five NYC public retirement systems (NYCERS, Teach
 | Homepage | [https://data.cityofnewyork.us/browse?q=Office%20of%20The%20Comptroller%20holdings](https://data.cityofnewyork.us/browse?q=Office%20of%20The%20Comptroller%20holdings) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NYC Open Data Terms of Use (redistribution: open) |
+| License | NYC Open Data Terms of Use (redistribution: open) |
 | Size (est.) | 1.4 GB; 571.0M tokens; mixed, medium confidence |
 | Coverage | 2017 to present |
 | Updated | quarterly (holdings), annual (votes) |
@@ -31,7 +31,7 @@ Security-level holdings of the five NYC public retirement systems (NYCERS, Teach
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data Terms of Use](https://opendata.cityofnewyork.us/overview/). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: Socrata unauthenticated throttling applies (shared pool); the fetche
 - [Socrata SODA API](https://dev.socrata.com/docs/queries/) (used, n/a): \$limit/\$offset/\$order paging pattern; no third-party scraper needed.
 - [NYC Comptroller pension holdings pages](https://comptroller.nyc.gov/services/financial-matters/pension/) (consulted, n/a): Publisher site that links the same Open Data tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ OECD Centre for Tax Policy and Administration · Global · [Public finance, tax 
 
 The OECD's tax policy corpus: BEPS Action reports, Pillar Two GloBE model rules and commentary, Transfer Pricing Guidelines, Model Tax Convention, Tax Policy Reforms, Revenue Statistics and the Corporate Tax Statistics database (including anonymised country-by-country report aggregates). It is the global rulebook behind national minimum-tax and transfer-pricing laws and the statistical base for cross-country tax comparison.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.oecd.org/en/topics/policy-areas/tax.html](https://www.oecd.org/en/topics/policy-areas/tax.html) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | OECD terms and conditions (CC BY 4.0 for most data, publications vary) (redistribution: conditional) |
+| License | OECD terms and conditions (CC BY 4.0 for most data, publications vary) (redistribution: conditional) |
 | Size (est.) | 2.0 GB; 27.0M tokens counted (30.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The OECD's tax policy corpus: BEPS Action reports, Pillar Two GloBE model rules 
 
 There is no fetcher. oecd.org serves a Cloudflare challenge (HTTP 403) to non-browser clients, and its robots.txt disallows /content/dam/oecd/ (where publication PDFs are served) for all crawlers; oecd-ilibrary.org and web-archive.oecd.org also return 403. A human could download BEPS reports and the Corporate Tax Statistics Excel files in a browser. The statistical part is already reachable: the keyless SDMX API at sdmx.oecd.org carries Corporate Tax Statistics (DSD\_CBCR country-by-country aggregates, DSD\_ETR effective tax rates, DSD\_WHT withholding rates, DSD\_QDD\_\* rules), Revenue Statistics (DSD\_REV\_\*, DSD\_REF\_\*), tax rates (DSD\_TAX\_CIT, DSD\_TAX\_PIT) and labour taxation (DSD\_TAX\_WAGES\_\*), collected by oecd-data.
 
-## Licence
+## License
 
 [OECD terms and conditions (CC BY 4.0 for most data, publications vary)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -66,7 +66,7 @@ Rate limit: oecd.org returns a Cloudflare challenge (HTTP 403) to automated clie
 
 None found. Searched: Direct fetch of oecd.org (challenge page); SDMX API checked and its tax dataflows fall under oecd-data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The full database of individuals and businesses excluded from Medicare, Medicaid
 | Homepage | [https://oig.hhs.gov/exclusions/exclusions\_list.asp](https://oig.hhs.gov/exclusions/exclusions_list.asp) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 15.7 MB; 6.2M tokens; tabular, high confidence |
 | Coverage | 1977 to present |
 | Updated | monthly (by the 10th) |
@@ -31,7 +31,7 @@ The full database of individuals and businesses excluded from Medicare, Medicaid
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://oig.hhs.gov/exclusions/exclusions_list.asp). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented.
 
 - [OpenSanctions us\_hhs\_exclusions](https://www.opensanctions.org/datasets/us_hhs_exclusions/) (consulted, CC BY-NC 4.0 derived): Derived copy inside OpenSanctions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

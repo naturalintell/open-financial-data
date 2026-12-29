@@ -6,14 +6,14 @@ Freddie Mac Capital Markets · US · [Fixed income & securitization](../)
 
 218 documents from the /mbs/docs/ area of Freddie Mac Capital Markets: current and historical offering circulars and trust agreements for UMBS, participation certificates, Giant and Supers, Mirror, multiclass REMICs and exchangeable securities (including 176 historical versions back to the 1980s), the MBS disclosure guide, pool-level and loan-level disclosure glossaries, single-security playbooks, the pool prefix library, and the historical Daily Prepayment Report file (cohort-level SMM and CPR by coupon and vintage, 2019-2023). Together they define every pool-level field and legal term for agency MBS and give a cohort prepayment history.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://capitalmarkets.freddiemac.com/mbs/legal](https://capitalmarkets.freddiemac.com/mbs/legal) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
+| License | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
 | Size (est.) | 145.0 MB; 14.2M tokens counted (17.7M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1988 to present |
 | Updated | irregular (documents), static (HDPR history) |
@@ -24,7 +24,7 @@ Freddie Mac Capital Markets · US · [Fixed income & securitization](../)
 
 There is no fetcher. Freddie Mac's website terms (https://www.freddiemac.com/terms, last updated 2026-09-11, checked 2026-12) bar automated access: 'You may not use any automated means (including bots, scrapers, spiders, crawlers, scripts, or other programmatic tools) to access, extract, copy, monitor, or collect any Content ... except to the extent expressly authorized in writing by Freddie Mac', limit use to internal business or personal use, and forbid redistribution. The links are publicly reachable and robots.txt allows the document paths, but the terms govern. No fetcher is shipped. A human can request written authorization from Freddie Mac, or download the documents by hand for internal use.
 
-## Licence
+## License
 
 [Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: None published; robots.txt allows /mbs/docs/ and disallows /mbs/data
 
 None found. Searched: Freddie Mac Capital Markets site, GitHub (no scrapers; community notebooks parse the /mbs/data files, which are disallowed here).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

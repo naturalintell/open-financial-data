@@ -13,7 +13,7 @@ Forum threads (topics and replies, as markdown) from 130 Discourse communities t
 | Homepage | [https://hub.snapshot.org/graphql](https://hub.snapshot.org/graphql) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | User-contributed forum content; no blanket licence (redistribution: unknown) |
+| License | User-contributed forum content; no blanket licence (redistribution: unknown) |
 | Size (est.) | 450.0 MB; 60.0M tokens; text, low confidence |
 | Coverage | 2018-01-01 to present |
 | Updated | continuous |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; about 80,000 requests at 0.7 s = 16 hours single-threaded; parallel by host
 
-## Licence
+## License
 
 [User-contributed forum content; no blanket licence](https://meta.discourse.org/). Redistribution: **unknown**.
 
@@ -89,7 +89,7 @@ Rate limit: Discourse default per-IP limits; the shared http helper paces one re
 - [SciEcon/BlockchainSentiment2023](https://github.com/SciEcon/BlockchainSentiment2023) (consulted, see repo): Forum discourse scraping for Aave, Uniswap, Curve
 - [Discourse API](https://docs.discourse.org/) (used, public docs): Endpoints
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

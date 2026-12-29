@@ -13,7 +13,7 @@ Every public Federal Open Market Committee document: post-meeting statements, mi
 | Homepage | [https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.7 GB; 87.2M tokens counted (89.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1936 to present |
 | Updated | per FOMC meeting (8 per year); historical releases with a 5-year lag |
@@ -31,7 +31,7 @@ Every public Federal Open Market Committee document: post-meeting statements, mi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -145,7 +145,7 @@ Rate limit: None documented; fetcher throttles to one request per 0.2 s per host
 - [FedTools (PyPI)](https://github.com/David-Woroniuk/FedTools) (consulted, unverified): Library returning FOMC statements and minutes as DataFrames; narrower than the archive.
 - [vtasca/fed-statement-scraping](https://github.com/vtasca/fed-statement-scraping) (consulted, unverified): Statement and minutes scraper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

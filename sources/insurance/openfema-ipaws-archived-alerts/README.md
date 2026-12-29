@@ -13,7 +13,7 @@ Archive of Common Alerting Protocol messages sent through IPAWS since 2012: Nati
 | Homepage | [https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1](https://www.fema.gov/openfema-data-page/ipaws-archived-alerts-v1) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
+| License | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
 | Size (est.) | 45.8 GB; 0 tokens counted (3.9B raw; marginal content counts zero); text, low confidence |
 | Coverage | 2012 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Archive of Common Alerting Protocol messages sent through IPAWS since 2012: Nati
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenFEMA terms of use (US Government data)](https://www.fema.gov/about/openfema/terms-conditions). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: Keyless; deep \$skip (beyond \~1-2M) returns 503, so the fetcher fil
 - [OpenFEMA metadata API (OpenFemaDataSets)](https://www.fema.gov/api/open/v1/OpenFemaDataSets) (used, US Gov): Entity names, versions and record counts used below.
 - [FEMA IPAWS-OPEN CAP specification](https://www.fema.gov/emergency-managers/practitioners/integrated-public-alert-warning-system) (consulted, US Gov): CAP 1.2 element meanings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

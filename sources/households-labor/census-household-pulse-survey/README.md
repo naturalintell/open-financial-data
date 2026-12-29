@@ -13,7 +13,7 @@ Respondent-level files from the Census Bureau's fast-turnaround household survey
 | Homepage | [https://www.census.gov/programs-surveys/household-pulse-survey/datasets.html](https://www.census.gov/programs-surveys/household-pulse-survey/datasets.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 3.0 GB; 1.5B tokens; tabular, low confidence |
 | Coverage | 2020-04 to 2026-09 |
 | Updated | biweekly during 2020-2024; periodic cycles since |
@@ -31,7 +31,7 @@ Respondent-level files from the Census Bureau's fast-turnaround household survey
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; static files on www2.census.gov
 
 - [Census Household Pulse Survey data tables and PUF pages (official)](https://www.census.gov/programs-surveys/household-pulse-survey/datasets.html) (used, public domain): Folder layout of the file server taken from live listings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

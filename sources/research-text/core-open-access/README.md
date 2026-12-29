@@ -13,7 +13,7 @@ The world's largest aggregator of open-access research: metadata for 300M+ works
 | Homepage | [https://core.ac.uk/](https://core.ac.uk/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | CORE terms and conditions; each record keeps its repository licence (redistribution: conditional) |
+| License | CORE terms and conditions; each record keeps its repository licence (redistribution: conditional) |
 | Size (est.) | 2.7 TB; 256.0B tokens counted (640.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1800s (mostly 1990s-) to present |
 | Updated | continuous (dataset dumps every 1-2 years) |
@@ -39,7 +39,7 @@ The world's largest aggregator of open-access research: metadata for 300M+ works
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CORE terms and conditions; each record keeps its repository licence](https://core.ac.uk/terms). Redistribution: **conditional**.
 
@@ -96,7 +96,7 @@ Rate limit: Free API key: limited by CORE's fair-use policy (about 1,000 request
 - [CORE dataset page (official)](https://core.ac.uk/documentation/dataset) (consulted, CORE terms): Bulk dump sizes, structure and download method (credentials by email).
 - [oacore GitHub organisation](https://github.com/oacore) (consulted, various): Official clients and tools; no maintained Python bulk client found, so a small direct client was written.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

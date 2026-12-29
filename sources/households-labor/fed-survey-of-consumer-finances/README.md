@@ -13,7 +13,7 @@ The triennial survey of about 4,500-6,000 US families (oversampling the wealthy)
 | Homepage | [https://www.federalreserve.gov/econres/scfindex.htm](https://www.federalreserve.gov/econres/scfindex.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 13.0 GB; 2.3B tokens; tabular, medium confidence |
 | Coverage | 1989 to 2025 |
 | Updated | every three years (2025 survey released 2026) |
@@ -31,7 +31,7 @@ The triennial survey of about 4,500-6,000 US families (oversampling the wealthy)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/econres/scfindex.htm). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; static files on federalreserve.gov
 - [Federal Reserve SCF data and documentation pages (official)](https://www.federalreserve.gov/econres/scfindex.htm) (used, public domain): File names per survey year taken from the live pages and verified by HEAD requests.
 - [crafkin/scfses](https://github.com/crafkin/scfses) (consulted, see repo): Stata code for SCF point estimates and standard errors; shows how the implicates and replicate weights are used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

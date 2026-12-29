@@ -13,7 +13,7 @@ Aggregate fails-to-deliver positions in US equities from the NSCC Continuous Net
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work published by the SEC (no separate licence) (redistribution: open) |
+| License | US Government work published by the SEC (no separate licence) (redistribution: open) |
 | Size (est.) | 2.8 GB; 930.0M tokens; tabular, low confidence |
 | Coverage | 2004-02 to 2026-11 (first half of November) |
 | Updated | twice monthly (first half at month end, second half about the 15th) |
@@ -37,7 +37,7 @@ Aggregate fails-to-deliver positions in US equities from the NSCC Continuous Net
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work published by the SEC (no separate licence)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC fails-to-deliver page (official)](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) (used, public domain): URL patterns and column list taken from the page; hrefs confirmed by reading the live page.
 - [GitHub search: cnsfails downloaders](https://github.com/search?q=cnsfails&type=code) (consulted, various): Several short scripts loop over the same filenames.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

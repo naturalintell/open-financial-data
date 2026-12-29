@@ -13,7 +13,7 @@ About 6 million rows, one per conventional single-family mortgage closed in the 
 | Homepage | [https://www.fhfa.gov/data/mirs](https://www.fhfa.gov/data/mirs) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (FHFA) (redistribution: open) |
+| License | US Government work (FHFA) (redistribution: open) |
 | Size (est.) | 628.1 MB; 308.0M tokens; tabular, medium confidence |
 | Coverage | 1973-06 to 2019-05 |
 | Updated | discontinued (final survey May 2019); MIRS Transition Index published monthly |
@@ -31,7 +31,7 @@ About 6 million rows, one per conventional single-family mortgage closed in the 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (FHFA)](https://www.fhfa.gov/data/mirs). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None published.
 
 None found. Searched: FHFA page, data.gov, GitHub (no loaders found).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

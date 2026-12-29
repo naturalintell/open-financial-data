@@ -13,7 +13,7 @@ Open data on every EU-funded research and innovation project since 1990 (FP4, FP
 | Homepage | [https://cordis.europa.eu/about/datasets](https://cordis.europa.eu/about/datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (EU Open Data Portal reuse policy) (redistribution: conditional) |
+| License | CC BY 4.0 (EU Open Data Portal reuse policy) (redistribution: conditional) |
 | Size (est.) | 1.0 GB; 257.0M tokens; mixed, medium confidence |
 | Coverage | 1990 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Open data on every EU-funded research and innovation project since 1990 (FP4, FP
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (EU Open Data Portal reuse policy)](https://data.europa.eu/data/datasets/cordis-eu-research-projects). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented for static zips
 - [CORDIS open data on the EU Open Data Portal](https://data.europa.eu/data/datasets/cordis-eu-research-projects) (used, CC BY 4.0): File naming (cordis-\<programme\>\<table\>-\<format\>.zip) taken from the dataset's distribution list and confirmed live.
 - [CORDIS datasets page](https://cordis.europa.eu/about/datasets) (consulted, CC BY 4.0): Documents the tables and the data dictionary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

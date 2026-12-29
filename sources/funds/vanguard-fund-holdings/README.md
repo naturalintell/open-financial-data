@@ -6,14 +6,14 @@ The Vanguard Group · US · [Funds & asset management](../)
 
 Per-fund JSON of every stock and bond position (name, ticker, ISIN, CUSIP, SEDOL, shares, market value, percent weight, and for bonds coupon, maturity and face amount) behind the holdings tab of Vanguard's public fund pages, for about 90 ETFs and mutual funds (about 157k positions in all). Vanguard is the second-largest asset manager and index-fund holdings are the base of passive ownership of US and world equity and bond markets.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://investor.vanguard.com/](https://investor.vanguard.com/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Vanguard website Terms of Use (personal, non-commercial use only; automated access and copying prohibited) (redistribution: not allowed) |
+| License | Vanguard website Terms of Use (personal, non-commercial use only; automated access and copying prohibited) (redistribution: not allowed) |
 | Size (est.) | 61.0 MB; 3.4M tokens counted (19.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2026 to present |
 | Updated | monthly or quarterly snapshots (asOfDate in each response) |
@@ -24,7 +24,7 @@ Per-fund JSON of every stock and bond position (name, ticker, ISIN, CUSIP, SEDOL
 
 There is no fetcher. Vanguard's Terms of Use prohibit repeated automated access to investor.vanguard.com and copying of its data. Route that is permitted: the same fund holdings are public, lagged monthly, in SEC Form N-PORT (catalogued as sec-nport-data-sets, public domain), and Vanguard itself publishes holdings via its fund pages for individual viewing. A human could ask Vanguard for written permission or a data licence.
 
-## Licence
+## License
 
 [Vanguard website Terms of Use (personal, non-commercial use only; automated access and copying prohibited)](https://investor.vanguard.com/terms-conditions). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: None documented; fetcher throttles at 0.2 s per request
 - [etf-scraper (PyPI)](https://github.com/nikulpatel3141/ETF-Scraper) (consulted, MIT): Documents Vanguard as one of its supported issuers via the same vmf endpoint style.
 - [Vanguard public fund pages (network calls)](https://investor.vanguard.com/investment-products/etfs/profile/vti) (used, Vanguard terms): Endpoint pattern observed and confirmed live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ The National Archives (UK) · GB · [Enforcement, sanctions & courts](../)
 
 The official open archive of UK court and tribunal judgments, held as Akoma Ntoso XML with PDFs and an Atom API: UKSC, Court of Appeal, High Court (including Commercial, Chancery and Financial List), employment, tax and upper tribunals, from 2001 with some earlier decisions. A key source for English-law finance disputes, insolvency and FCA/tax appeals.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://caselaw.nationalarchives.gov.uk/](https://caselaw.nationalarchives.gov.uk/) |
 | Access | api, registration |
 | Difficulty | 5 of 5 |
-| Licence | Open Justice Licence (computational analysis needs a separate transactional licence) (redistribution: conditional) |
+| License | Open Justice Licence (computational analysis needs a separate transactional licence) (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 800.0M tokens; text, low confidence |
 | Coverage | 2001 (selected earlier) to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Wait for approval; the National Archives confirm by email with the permitted usage.
 3. 3. Write sources/enforcement-legal/uk-find-case-law/fetch.py to page https://caselaw.nationalarchives.gov.uk/atom.xml?page=N and download each entry's .../data.xml link, using the licence-holder's identification as the National Archives instruct (do not reuse a browser User-Agent).
 
-## Licence
+## License
 
 [Open Justice Licence (computational analysis needs a separate transactional licence)](https://caselaw.nationalarchives.gov.uk/open-justice-licence). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: API rate-limited (documented 1,000 requests per 5 minutes); computat
 - [nationalarchives/ds-caselaw-public-ui](https://github.com/nationalarchives/ds-caselaw-public-ui) (consulted, MIT): Shows URI structure.
 - [HF dataset 'nationalarchives/find-case-law'-style derivatives](https://huggingface.co/datasets) (not used, varies): Not used; licence status of derivatives unclear.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

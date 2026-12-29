@@ -13,7 +13,7 @@ Two OCC periodicals. The quarterly derivatives report gives each quarter's notio
 | Homepage | [https://www.occ.gov/publications-and-resources/publications/quarterly-report-on-bank-trading-and-derivatives-activities/index-quarterly-report-on-bank-trading-and-derivatives-activities.html](https://www.occ.gov/publications-and-resources/publications/quarterly-report-on-bank-trading-and-derivatives-activities/index-quarterly-report-on-bank-trading-and-derivatives-activities.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 330.0 MB; 11.0M tokens counted (22.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1995 to present |
 | Updated | quarterly (derivatives) and semiannual (risk perspective) |
@@ -31,7 +31,7 @@ Two OCC periodicals. The quarterly derivatives report gives each quarter's notio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/policies/index-policies.html). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; 123 + 30 edition pages and about 300 attachments.
 
 - [OCC open data catalogue (data.json)](https://www.occ.gov/data.json) (consulted, US Government work): Lists the derivatives report as an XML/PDF dataset; confirms the file pattern dq\<q\>\<yy\>.xml.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

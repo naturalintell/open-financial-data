@@ -13,7 +13,7 @@ OCR text of about 1,700 Comprehensive Annual Financial Reports (CAFR, now ACFR) 
 | Homepage | [https://archive.org/details/financialaudits](https://archive.org/details/financialaudits) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US state government publications (mostly public domain or open government); per-item rights vary (redistribution: conditional) |
+| License | US state government publications (mostly public domain or open government); per-item rights vary (redistribution: conditional) |
 | Size (est.) | 741.0 MB; 170.0M tokens; text, medium confidence |
 | Coverage | 1990 to 2026 |
 | Updated | irregular |
@@ -31,7 +31,7 @@ OCR text of about 1,700 Comprehensive Annual Financial Reports (CAFR, now ACFR) 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US state government publications (mostly public domain or open government); per-item rights vary](https://archive.org/about/terms.php). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: archive.org asks for polite use; the helper throttles per host. Abou
 - [internetarchive (Python client)](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Official CLI and library; not copied (AGPL). The plain advancedsearch + download endpoints are used directly.
 - [archive-org-us-treasury-and-regulator-annual-reports (this directory)](https://archive.org/advancedsearch.php) (used, n/a): Same search and OCR-text download pattern.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ SAOS republishes Polish judgments with a documented open REST dump API: 546,559 
 | Homepage | [https://www.saos.org.pl/](https://www.saos.org.pl/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public domain judgments (Polish Copyright Act art. 4); SAOS service data open (redistribution: conditional) |
+| License | Public domain judgments (Polish Copyright Act art. 4); SAOS service data open (redistribution: conditional) |
 | Size (est.) | 13.7 GB; 1.2B tokens; text, low confidence |
 | Coverage | 1990s (dense from 2000) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ SAOS republishes Polish judgments with a documented open REST dump API: 546,559 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain judgments (Polish Copyright Act art. 4); SAOS service data open](https://www.saos.org.pl/help/index.php/dokumentacja-api/api-pobierania-danych). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None published; requests of 100 judgments take 5-25 seconds. www.sao
 - [SAOS API documentation (official)](https://www.saos.org.pl/help/index.php/dokumentacja-api) (used, open): Dump API paging (pageSize min 10, max 100) and field list.
 - [JuDDGES/pl-court-raw and pl-nsa (Hugging Face)](https://huggingface.co/datasets/JuDDGES/pl-court-raw) (consulted, CC-BY-4.0): Re-publications of common-court and administrative-court judgments from other official portals.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

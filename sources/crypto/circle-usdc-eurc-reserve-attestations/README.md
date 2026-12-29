@@ -13,7 +13,7 @@ About 150 monthly 'Examination Report' PDFs published by Circle on its transpare
 | Homepage | [https://www.circle.com/transparency](https://www.circle.com/transparency) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Circle website terms, no explicit reuse licence (redistribution: unknown) |
+| License | Circle website terms, no explicit reuse licence (redistribution: unknown) |
 | Size (est.) | 52.0 MB; 240.0K tokens; mixed, medium confidence |
 | Coverage | 2021 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ About 150 monthly 'Examination Report' PDFs published by Circle on its transpare
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Circle website terms, no explicit reuse licence](https://www.circle.com/legal). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: none stated
 
 None found. Searched: GitHub and PyPI search for 'circle usdc attestation scraper' and 'circle transparency'; none maintained. Links are plain anchors in the page HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

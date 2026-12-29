@@ -13,7 +13,7 @@ The XBRL taxonomy suites that UK and Irish companies use to tag annual accounts:
 | Homepage | [https://www.frc.org.uk/library/standards-codes-policy/accounting-and-reporting/frc-taxonomies/](https://www.frc.org.uk/library/standards-codes-policy/accounting-and-reporting/frc-taxonomies/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FRC copyright (Copyright (c) The Financial Reporting Council and its licensors) (redistribution: unknown) |
+| License | FRC copyright (Copyright (c) The Financial Reporting Council and its licensors) (redistribution: unknown) |
 | Size (est.) | 900.0 MB; 28.0M tokens counted (35.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2014 to 2027 |
 | Updated | annual |
@@ -31,7 +31,7 @@ The XBRL taxonomy suites that UK and Irish companies use to tag annual accounts:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRC copyright (Copyright (c) The Financial Reporting Council and its licensors)](https://www.frc.org.uk/library/standards-codes-policy/accounting-and-reporting/frc-taxonomies/current-uk-and-irish-digital-reporting-taxonomies/xbrl-legal/). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; 10 suite pages and 33 zips
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loads the FRC taxonomy packages.
 - [Companies House iXBRL accounts tooling (see uk-companies-house-accounts)](https://github.com/ukcompanieshouse) (consulted, various): Consumers of this taxonomy.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

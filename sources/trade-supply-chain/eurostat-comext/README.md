@@ -13,7 +13,7 @@ Monthly EU member-state and extra-EU trade in goods: one row per reporting membe
 | Homepage | [https://ec.europa.eu/eurostat/web/international-trade-in-goods](https://ec.europa.eu/eurostat/web/international-trade-in-goods) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Eurostat reuse policy (CC BY 4.0) (redistribution: open) |
+| License | Eurostat reuse policy (CC BY 4.0) (redistribution: open) |
 | Size (est.) | 91.0 GB; 39.6B tokens counted (44.0B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2002-01 to present |
 | Updated | monthly (about 7 weeks after reference month) |
@@ -31,7 +31,7 @@ Monthly EU member-state and extra-EU trade in goods: one row per reporting membe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Eurostat reuse policy (CC BY 4.0)](https://ec.europa.eu/eurostat/help/copyright-notice). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented; files are 25-45 MB each, fetcher throttles to \~5 r
 - [Eurostat bulk download facility and Comext user guide](https://ec.europa.eu/eurostat/web/international-trade-in-goods/methodology) (used, CC BY 4.0): File naming full\_v2\_YYYYMM.7z and CSV column list taken from the Eurostat documentation and verified by decompressing one month.
 - [eurostat (R package) / eurostat (PyPI)](https://github.com/rOpenGov/eurostat) (not used, BSD/GPL-2): Wrappers for the main Eurostat dissemination API; they do not cover the Comext bulk files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

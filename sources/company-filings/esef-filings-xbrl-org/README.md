@@ -13,7 +13,7 @@ Open repository of annual financial reports of listed issuers filed in the Europ
 | Homepage | [https://filings.xbrl.org/](https://filings.xbrl.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated per filing; index and viewer by XBRL International, reports are issuers' public regulated information (redistribution: unknown) |
+| License | Not stated per filing; index and viewer by XBRL International, reports are issuers' public regulated information (redistribution: unknown) |
 | Size (est.) | 280.0 GB; 4.2B tokens; text, medium confidence |
 | Coverage | 2020 (first ESEF reports for FY2020) to present |
 | Updated | continuous (new filings added daily during reporting season) |
@@ -31,7 +31,7 @@ Open repository of annual financial reports of listed issuers filed in the Europ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated per filing; index and viewer by XBRL International, reports are issuers' public regulated information](https://filings.xbrl.org/). Redistribution: **unknown**.
 
@@ -117,7 +117,7 @@ Rate limit: None documented; the server is slow (several seconds per large repor
 - [filings.xbrl.org JSON:API (official)](https://filings.xbrl.org/docs/api) (used, n/a): Endpoint and field names.
 - [Arelle](https://github.com/Arelle/Arelle) (not used, Apache-2.0): Full XBRL processor for the later parsing stage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

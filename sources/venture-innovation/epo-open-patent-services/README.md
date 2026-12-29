@@ -13,7 +13,7 @@ The EPO's REST web service over its DOCDB master database: bibliographic data, a
 | Homepage | [https://www.epo.org/en/searching-for-patents/data/web-services/ops](https://www.epo.org/en/searching-for-patents/data/web-services/ops) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | EPO OPS terms and conditions (non-exclusive licence) (redistribution: not allowed) |
+| License | EPO OPS terms and conditions (non-exclusive licence) (redistribution: not allowed) |
 | Size (est.) | 250.0 GB; 21.0B tokens counted (70.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1782 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The EPO's REST web service over its DOCDB master database: bibliographic data, a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EPO OPS terms and conditions (non-exclusive licence)](https://www.epo.org/en/service-support/ordering/terms-and-conditions/ops-terms-and-conditions). Redistribution: **not allowed**.
 
@@ -99,7 +99,7 @@ Rate limit: Free 'non-paying' use up to 4 GB per calendar week; fair-use charter
 - [EPO OPS reference guide and Swagger (developers.epo.org)](https://developers.epo.org/) (used, EPO terms): Endpoint list and CQL fields (pd, pn, ap, pa, cpc).
 - [epo-cli (smcronin)](https://github.com/smcronin/epo-cli) (consulted, see repository): CLI covering both OPS and the keyless European Publication Server.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

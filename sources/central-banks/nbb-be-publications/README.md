@@ -13,7 +13,7 @@ About 1,250 English publication pages of the National Bank of Belgium, each with
 | Homepage | [https://www.nbb.be/en/publications-research](https://www.nbb.be/en/publications-research) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | National Bank of Belgium disclaimer and legal information (copyright and use of information) (redistribution: unknown) |
+| License | National Bank of Belgium disclaimer and legal information (copyright and use of information) (redistribution: unknown) |
 | Size (est.) | 1.0 GB; 43.7M tokens counted (46.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 1,250 English publication pages of the National Bank of Belgium, each with
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [National Bank of Belgium disclaimer and legal information (copyright and use of information)](https://www.nbb.be/en/disclaimer-and-legal-information). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: None documented; shared 0.2 s throttle.
 
 - [NBB Drupal sitemap](https://www.nbb.be/sitemap.xml) (used, publisher terms): Used as the frontier; robots.txt disallows only admin and jsonapi paths.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per retraction, correction or expression of concern across all scholarly
 | Homepage | [https://gitlab.com/crossref/retraction-watch-data](https://gitlab.com/crossref/retraction-watch-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (Crossref open dataset) (redistribution: open) |
+| License | CC0 1.0 (Crossref open dataset) (redistribution: open) |
 | Size (est.) | 68.8 MB; 850.0K tokens; tabular, low confidence |
 | Coverage | 1927 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One row per retraction, correction or expression of concern across all scholarly
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Crossref open dataset)](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None; single static file on GitLab
 - [Crossref Retraction Watch data repository](https://gitlab.com/crossref/retraction-watch-data) (used, CC0): Official file; fetcher downloads it directly.
 - [Crossref REST API (update-type filter)](https://api.crossref.org/works?filter=update-type:retraction) (consulted, CC0 metadata): Equivalent per-DOI retraction links in crossref-works.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

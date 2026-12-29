@@ -13,7 +13,7 @@ The UK's official legislation database: Acts of Parliament and the Scottish, Wel
 | Homepage | [https://www.legislation.gov.uk/developer](https://www.legislation.gov.uk/developer) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 9.1 GB; 101.2M tokens counted (135.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1267 (Statutes of the Realm); UK SIs from 1948 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The UK's official legislation database: Acts of Parliament and the Scottish, Wel
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -153,7 +153,7 @@ Rate limit: No key. Documented fair-use guidance at legislation.gov.uk/developer
 - [legislation/data-documentation](https://github.com/legislation/data-documentation) (consulted, not asserted (NOASSERTION on GitHub)): The National Archives' own documentation of the data model and public APIs.
 - [legislation/data-documentation](https://github.com/legislation/data-documentation) (consulted, not asserted (NOASSERTION on GitHub)): The National Archives' own documentation of the data model and public APIs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

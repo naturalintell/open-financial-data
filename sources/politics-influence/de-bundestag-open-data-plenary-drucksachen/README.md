@@ -13,7 +13,7 @@ Full text in XML of every plenary protocol of the Bundestag since 1949 (1st to 2
 | Homepage | [https://www.bundestag.de/services/opendata](https://www.bundestag.de/services/opendata) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bundestag open data terms (free reuse with source attribution) (redistribution: conditional) |
+| License | Bundestag open data terms (free reuse with source attribution) (redistribution: conditional) |
 | Size (est.) | 8.8 GB; 410.0M tokens; text, low confidence |
 | Coverage | 1949 to present |
 | Updated | after each sitting for the current term; zips per finished term |
@@ -31,7 +31,7 @@ Full text in XML of every plenary protocol of the Bundestag since 1949 (1st to 2
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bundestag open data terms (free reuse with source attribution)](https://www.bundestag.de/services/opendata). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: None published; static blobs.
 - [DIP API (dip.bundestag.de)](https://dip.bundestag.de/) (consulted, CC BY-SA 4.0 data, API key required): Richer metadata API for processes and documents; needs a key obtained from the Bundestag, so not used.
 - [open-discourse/open-discourse](https://github.com/open-discourse/open-discourse) (consulted, MIT): Parses the same plenary protocol XML into a speeches database.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

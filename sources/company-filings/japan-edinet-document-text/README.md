@@ -13,7 +13,7 @@ The long Japanese prose filings of EDINET: annual securities reports (有価証�
 | Homepage | [https://disclosure2.edinet-fsa.go.jp/](https://disclosure2.edinet-fsa.go.jp/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | Public Data License v1.0 (EDINET Terms of Use) (redistribution: conditional) |
+| License | Public Data License v1.0 (EDINET Terms of Use) (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 3.0B tokens; text, low confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ The long Japanese prose filings of EDINET: annual securities reports (有価証�
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License v1.0 (EDINET Terms of Use)](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: Not formally published; FSA asks for moderate use. One list call per
 - [matthelmer/edinet-tools](https://github.com/matthelmer/edinet-tools) (consulted, MIT): v2 client; docTypeCode list checked against it.
 - [SakanaAI/EDINET-Bench](https://github.com/SakanaAI/EDINET-Bench) (consulted, Apache-2.0): Shows the per-section text extraction of yuho used for benchmarking.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

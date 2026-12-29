@@ -13,7 +13,7 @@ Complete register of Israeli companies: company number, Hebrew and English name,
 | Homepage | [https://data.gov.il/dataset/ica\_companies](https://data.gov.il/dataset/ica_companies) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Other (Open) per data.gov.il package metadata (redistribution: unknown) |
+| License | Other (Open) per data.gov.il package metadata (redistribution: unknown) |
 | Size (est.) | 256.3 MB; 83.0M tokens; tabular, medium confidence |
 | Coverage | 1900s to present |
 | Updated | weekly to monthly |
@@ -31,7 +31,7 @@ Complete register of Israeli companies: company number, Hebrew and English name,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Other (Open) per data.gov.il package metadata](https://data.gov.il/dataset/ica_companies). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: CKAN datastore API; static CSV download.
 
 - [data.gov.il CKAN API](https://data.gov.il/api/3/action/help_show?name=datastore_search) (used, open): Official datastore\_search for sampling and static CSV for full.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

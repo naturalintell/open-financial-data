@@ -13,7 +13,7 @@ Preprints posted to SocArXiv and tagged with the Economics subject: about 3,400 
 | Homepage | [https://osf.io/preprints/socarxiv/](https://osf.io/preprints/socarxiv/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-paper licence chosen by the author (CC BY 4.0 default on SocArXiv); metadata CC0 (redistribution: conditional) |
+| License | Per-paper licence chosen by the author (CC BY 4.0 default on SocArXiv); metadata CC0 (redistribution: conditional) |
 | Size (est.) | 3.7 GB; 44.0M tokens counted (55.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Preprints posted to SocArXiv and tagged with the Economics subject: about 3,400 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-paper licence chosen by the author (CC BY 4.0 default on SocArXiv); metadata CC0](https://help.osf.io/article/376-licensing). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: OSF allows 10,000 requests per day unauthenticated; shared 0.2 s per
 - [osfclient](https://github.com/osfclient/osfclient) (consulted, BSD-3-Clause): Python client; not needed for read-only keyless access.
 - [OAI-PMH endpoint for OSF Preprints](https://api.osf.io/v2/preprint_providers/socarxiv/) (not used, open): The API filter is simpler than OAI sets.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

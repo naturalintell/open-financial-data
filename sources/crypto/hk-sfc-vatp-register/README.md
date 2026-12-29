@@ -13,7 +13,7 @@ The SFC's published lists of licensed virtual asset trading platforms (13 operat
 | Homepage | [https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | SFC website disclaimer: copyright reserved; downloads for personal or internal use only, other reproduction needs permission (redistribution: not allowed) |
+| License | SFC website disclaimer: copyright reserved; downloads for personal or internal use only, other reproduction needs permission (redistribution: not allowed) |
 | Size (est.) | 142.9 KB; 8.2K tokens; tabular, medium confidence |
 | Coverage | 2020 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The SFC's published lists of licensed virtual asset trading platforms (13 operat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SFC website disclaimer: copyright reserved; downloads for personal or internal use only, other reproduction needs permission](https://www.sfc.hk/en/Quick-links/Others/Disclaimer). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: none stated
 
 None found. Searched: GitHub and PyPI searches for 'sfc.hk virtual asset trading platform' and SFC public register scrapers; found none. The SFC Public Register (apps.sfc.hk/publicregWeb) is a separate JavaScript application.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

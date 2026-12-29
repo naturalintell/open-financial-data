@@ -13,7 +13,7 @@ Loan-level acquisition and monthly performance data for Fannie Mae single-family
 | Homepage | [https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/fannie-mae-single-family-loan-performance-data](https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/fannie-mae-single-family-loan-performance-data) |
 | Access | portal, registration |
 | Difficulty | 3 of 5 |
-| Licence | Fannie Mae Data Dynamics Terms and Conditions (no redistribution or external commercial use without written consent) (redistribution: not allowed) |
+| License | Fannie Mae Data Dynamics Terms and Conditions (no redistribution or external commercial use without written consent) (redistribution: not allowed) |
 | Size (est.) | 270.0 GB; 77.0B tokens; tabular, low confidence |
 | Coverage | 2000 to 2026 |
 | Updated | quarterly |
@@ -40,7 +40,7 @@ Loan-level acquisition and monthly performance data for Fannie Mae single-family
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Fannie Mae Data Dynamics Terms and Conditions (no redistribution or external commercial use without written consent)](https://www.fanniemae.com/about-us/legal-disclosure). Redistribution: **not allowed**.
 
@@ -99,7 +99,7 @@ Rate limit: Data Dynamics: one-click download of all files; individual downloads
 - [Apify 'fanniemae-scraper'](https://apify.com/quarterly_jingo/fanniemae-scraper) (not used, commercial actor): Third-party paid scraper; not evaluated.
 - [dataquestio/loan-prediction](https://github.com/dataquestio/loan-prediction) (consulted, MIT): Shows manual download and column names of the acquisition/performance files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

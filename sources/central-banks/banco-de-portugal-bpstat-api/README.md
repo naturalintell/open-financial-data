@@ -13,7 +13,7 @@ Keyless JSON-stat API of the Portuguese central bank's statistics portal: 75 dom
 | Homepage | [https://bpstat.bportugal.pt/](https://bpstat.bportugal.pt/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Banco de Portugal BPstat terms of use (reuse with source credited) (redistribution: conditional) |
+| License | Banco de Portugal BPstat terms of use (reuse with source credited) (redistribution: conditional) |
 | Size (est.) | 370.0 MB; 108.0M tokens counted (135.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950 to present |
 | Updated | daily to quarterly by dataset |
@@ -31,7 +31,7 @@ Keyless JSON-stat API of the Portuguese central bank's statistics portal: 75 dom
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Banco de Portugal BPstat terms of use (reuse with source credited)](https://bpstat.bportugal.pt/terms). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; fetcher throttles per host. Large cubes are served 
 - [BPstat API documentation](https://bpstat.bportugal.pt/data/docs) (used, Banco de Portugal): domains/datasets/series endpoints and next\_page paging.
 - [bpstat Python / R wrappers](https://github.com/search?q=bpstat) (consulted, various): Community wrappers exist; not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

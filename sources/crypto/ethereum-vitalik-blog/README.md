@@ -13,7 +13,7 @@ The markdown source of about 180 long-form essays by Ethereum's co-founder (2013
 | Homepage | [https://vitalik.eth.limo/](https://vitalik.eth.limo/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence file in the repository; no reuse terms found on vitalik.eth.limo (redistribution: unknown) |
+| License | No licence file in the repository; no reuse terms found on vitalik.eth.limo (redistribution: unknown) |
 | Size (est.) | 6.2 MB; 1.9M tokens; text, high confidence |
 | Coverage | 2013 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The markdown source of about 180 long-form essays by Ethereum's co-founder (2013
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence file in the repository; no reuse terms found on vitalik.eth.limo](https://github.com/vbuterin/blog). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - [vbuterin/blog repository](https://github.com/vbuterin/blog) (used, none stated): Source repository of the site; markdown posts are read directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

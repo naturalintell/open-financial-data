@@ -13,7 +13,7 @@ The Investment Company Institute's annual Fact Book (full PDF plus Excel data ta
 | Homepage | [https://www.icifactbook.org/](https://www.icifactbook.org/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Copyright Investment Company Institute, all rights reserved (redistribution: not allowed) |
+| License | Copyright Investment Company Institute, all rights reserved (redistribution: not allowed) |
 | Size (est.) | 28.0 MB; 360.0K tokens counted (1.2M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2024 (three editions online on icifactbook.org; older editions are only on blocked ici.org) to present |
 | Updated | annual (Fact Book); weekly/monthly series blocked |
@@ -31,7 +31,7 @@ The Investment Company Institute's annual Fact Book (full PDF plus Excel data ta
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Copyright Investment Company Institute, all rights reserved](https://www.ici.org/permissions). Redistribution: **not allowed**.
 
@@ -66,7 +66,7 @@ Rate limit: None documented; fetcher uses the shared 0.2 s throttle. www.ici.org
 
 None found. Searched: GitHub and PyPI search for ICI statistics scrapers found nothing maintained; icifactbook.org was found via the site's own links (re-check).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

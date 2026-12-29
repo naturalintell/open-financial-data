@@ -13,7 +13,7 @@ The markdown/MDX source of the developer and protocol documentation of seven maj
 | Homepage | [https://docs.uniswap.org/](https://docs.uniswap.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (Uniswap docs, Chainlink docs), CC0 (ENS docs); Lido, Balancer, Arbitrum and Optimism docs repositories carry no licence file in the tarball (redistribution: conditional) |
+| License | MIT (Uniswap docs, Chainlink docs), CC0 (ENS docs); Lido, Balancer, Arbitrum and Optimism docs repositories carry no licence file in the tarball (redistribution: conditional) |
 | Size (est.) | 30.1 MB; 6.4M tokens counted (7.1M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2018 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The markdown/MDX source of the developer and protocol documentation of seven maj
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (Uniswap docs, Chainlink docs), CC0 (ENS docs); Lido, Balancer, Arbitrum and Optimism docs repositories carry no licence file in the tarball](https://github.com/Uniswap/docs/blob/main/LICENSE). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [ethereum-optimism/docs repository](https://github.com/ethereum-optimism/docs) (used, none stated)
 - [smartcontractkit/documentation repository](https://github.com/smartcontractkit/documentation) (used, MIT)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

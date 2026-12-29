@@ -13,7 +13,7 @@ The December 2015 Crunchbase open data export, republished as CSV by a community
 | Homepage | [https://github.com/notpeter/crunchbase-data](https://github.com/notpeter/crunchbase-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (Crunchbase licensing guidelines) (redistribution: conditional) |
+| License | CC BY-NC 4.0 (Crunchbase licensing guidelines) (redistribution: conditional) |
 | Size (est.) | 75.4 MB; 24.0M tokens; tabular, medium confidence |
 | Coverage | 1900s (mostly 2000) to 2015-12 |
 | Updated | static snapshot (December 2015; repo last pushed January 2016) |
@@ -31,7 +31,7 @@ The December 2015 Crunchbase open data export, republished as CSV by a community
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0 (Crunchbase licensing guidelines)](https://raw.githubusercontent.com/notpeter/crunchbase-data/master/LICENSE). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: GitHub raw and API unauthenticated limits (60 API calls/hour); fetch
 - [notpeter/crunchbase-data](https://github.com/notpeter/crunchbase-data) (used, MIT (script); data CC-BY-NC): This is the dataset itself; the fetcher downloads the CSVs it publishes.
 - [Crunchbase Open Data Map (official, paid API)](https://data.crunchbase.com/) (not used, proprietary): Requires an API key and a commercial agreement for anything beyond basic.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

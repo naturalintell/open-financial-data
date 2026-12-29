@@ -13,7 +13,7 @@ Financial Services Commission, Republic of Korea · KR · [Enforcement, sanction
 | Homepage | [https://www.fsc.go.kr/eng/pr010101](https://www.fsc.go.kr/eng/pr010101) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | No licence notice found on fsc.go.kr/eng (Korean government work; KOGL type unverified) (redistribution: unknown) |
+| License | No licence notice found on fsc.go.kr/eng (Korean government work; KOGL type unverified) (redistribution: unknown) |
 | Size (est.) | 11.0 MB; 2.4M tokens; text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Financial Services Commission, Republic of Korea · KR · [Enforcement, sanction
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence notice found on fsc.go.kr/eng (Korean government work; KOGL type unverified)](https://www.fsc.go.kr/eng/pr010101). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: No documented limit (robots.txt allows all); about 1.7 s per request
 
 - [fsc.go.kr English press release list/detail](https://www.fsc.go.kr/eng/pr010101) (used, KOGL): Paging parameter curPage and detail ids found live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Aggregate statistics from US tax returns since the 1910s: individual income by A
 | Homepage | [https://www.irs.gov/statistics](https://www.irs.gov/statistics) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 18.0 GB; 2.1B tokens counted (3.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1916 (historical tables); detailed files from 1990s to present |
 | Updated | annual, with some quarterly and weekly series |
@@ -31,7 +31,7 @@ Aggregate statistics from US tax returns since the 1910s: individual income by A
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/statistics/soi-tax-stats-about-soi). Redistribution: **open**.
 
@@ -109,7 +109,7 @@ Rate limit: None published; /pub/irs-soi/ directory listing is blocked (403), fi
 - [NBER IRS SOI data mirror and Tax Foundation SOI notes](https://www.nber.org/research/data/irs-individual-income-tax-statistics-zip-code-data) (consulted, see site): Cleaned ZIP-code file mirrors; shows file naming over time.
 - [Urban Institute NCCS (exempt organisation SOI extracts)](https://nccs.urban.org/) (not used, see site): Processed SOI EO extracts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

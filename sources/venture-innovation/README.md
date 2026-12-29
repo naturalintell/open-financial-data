@@ -57,4 +57,4 @@ Startups, grants, patents and research funding: where new companies and technolo
 | [DPMA Germany patent full text (DPMAdatenabgabe / DPMAconnect plus: Offenlegungsschriften and Patentschriften in XML)](patents-dpma-germany-fulltext-datenabgabe/) | The German patent office sells the full text of its published applications (Offenlegungsschriften) and granted patents (Patentschriften, B and C… | Blocked | 5 | not allowed | 4.0 GB | 0 |
 | [EPO EP full-text data (bulk data set: all EP A and B publications since 1978, XML ST36 and PDF/A)](patents-epo-ep-fulltext-bulk-data-set/) | The EPO's official bulk product with the full text in machine-readable XML (and PDF/A) of every EP application (A) since 1978 and every granted… | Blocked | 5 | not allowed | 376.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

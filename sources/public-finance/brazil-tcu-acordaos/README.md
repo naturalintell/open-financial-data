@@ -13,7 +13,7 @@ Every decision (acordao) of Brazil's federal audit court, as full-text CSV files
 | Homepage | [https://sites.tcu.gov.br/dados-abertos/jurisprudencia/](https://sites.tcu.gov.br/dados-abertos/jurisprudencia/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | TCU open data (attribution; share-alike per the Open Knowledge definition quoted on the dados abertos page) (redistribution: conditional) |
+| License | TCU open data (attribution; share-alike per the Open Knowledge definition quoted on the dados abertos page) (redistribution: conditional) |
 | Size (est.) | 7.8 GB; 1.1B tokens; text, low confidence |
 | Coverage | 1992 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every decision (acordao) of Brazil's federal audit court, as full-text CSV files
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [TCU open data (attribution; share-alike per the Open Knowledge definition quoted on the dados abertos page)](https://sites.tcu.gov.br/dados-abertos/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None published; static files on the TCU site. Helper throttle applie
 
 None found. Searched: GitHub search for TCU acordaos open data (only small analysis repos); the TCU publishes the bulk files itself, which is the supported route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

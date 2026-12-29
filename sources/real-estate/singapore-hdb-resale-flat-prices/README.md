@@ -13,7 +13,7 @@ Every registered resale transaction of public (HDB) flats in Singapore from 1990
 | Homepage | [https://data.gov.sg/collections/189/view](https://data.gov.sg/collections/189/view) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Singapore Open Data Licence v1.0 (redistribution: open) |
+| License | Singapore Open Data Licence v1.0 (redistribution: open) |
 | Size (est.) | 83.7 MB; 29.5M tokens; tabular, high confidence |
 | Coverage | 1990 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Every registered resale transaction of public (HDB) flats in Singapore from 1990
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: data.gov.sg throttles heavy use (HTTP 429); the helper backs off and
 - [data.gov.sg download API](https://guide.data.gov.sg/developer-guide/dataset-apis) (used, SODL 1.0): poll-download endpoint used by the fetcher.
 - [caalberts/hdb-flats](https://github.com/caalberts/hdb-flats) (consulted, ISC): Analysis of the same resale data; confirms the dataset layout. Fetch logic is original.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

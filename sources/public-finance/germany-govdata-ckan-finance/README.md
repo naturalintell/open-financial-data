@@ -13,7 +13,7 @@ One record per dataset in the German national open-data portal (CKAN, \~151k dat
 | Homepage | [https://www.govdata.de/](https://www.govdata.de/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Data licence Germany (dl-de/by-2-0, dl-de/zero-2-0) and others per dataset (redistribution: conditional) |
+| License | Data licence Germany (dl-de/by-2-0, dl-de/zero-2-0) and others per dataset (redistribution: conditional) |
 | Size (est.) | 32.3 MB; 9.2M tokens; text, high confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in the German national open-data portal (CKAN, \~151k dat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Data licence Germany (dl-de/by-2-0, dl-de/zero-2-0) and others per dataset](https://www.govdata.de/informationen/lizenzen). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [CKAN Action API documentation](https://docs.ckan.org/en/latest/api/index.html) (used, CC-BY-SA): package\_search endpoint, 1,000-row page cap and 10,000-row start+rows window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

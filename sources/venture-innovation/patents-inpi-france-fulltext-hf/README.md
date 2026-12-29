@@ -13,7 +13,7 @@ Full text (claims and description, one row per document) of 822,310 French paten
 | Homepage | [https://huggingface.co/datasets/INPI-France/Brevets-Francais-1981-2026-Raw](https://huggingface.co/datasets/INPI-France/Brevets-Francais-1981-2026-Raw) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (declared by the publisher on the dataset card) (redistribution: conditional) |
+| License | Apache-2.0 (declared by the publisher on the dataset card) (redistribution: conditional) |
 | Size (est.) | 21.3 GB; 5.2B tokens counted (5.8B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1970 to 2026 |
 | Updated | periodic (last modified 2026-04) |
@@ -31,7 +31,7 @@ Full text (claims and description, one row per document) of 822,310 French paten
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (declared by the publisher on the dataset card)](https://huggingface.co/datasets/INPI-France/Brevets-Francais-1981-2026-Raw). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face CDN; anonymous downloads
 - [INPI-France Brevets-Francais datasets (Hugging Face)](https://huggingface.co/INPI-France) (used, Apache-2.0): Layout and listing endpoint; the fetcher also reads Parquet pages with a stdlib-only reader.
 - [INPI open data / data.gouv.fr patent datasets](https://www.data.gouv.fr/organizations/institut-national-de-la-propriete-industrielle-inpi/) (consulted, Licence Ouverte (various)): Official publishing channel for the underlying bibliographic data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

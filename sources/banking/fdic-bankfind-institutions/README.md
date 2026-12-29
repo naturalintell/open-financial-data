@@ -13,7 +13,7 @@ One record per FDIC-insured bank or thrift, active and inactive, back to 1934: n
 | Homepage | [https://banks.data.fdic.gov/docs/](https://banks.data.fdic.gov/docs/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 64.8 MB; 23.8M tokens; tabular, high confidence |
 | Coverage | 1934 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ One record per FDIC-insured bank or thrift, active and inactive, back to 1934: n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 

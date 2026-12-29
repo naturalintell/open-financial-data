@@ -13,7 +13,7 @@ The annual Medicare Trustees Reports (2022 to 2026) giving 75-year projections o
 | Homepage | [https://www.cms.gov/data-research/statistics-trends-and-reports/trustees-report-trust-funds](https://www.cms.gov/data-research/statistics-trends-and-reports/trustees-report-trust-funds) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 17.0 MB; 950.0K tokens; mixed, low confidence |
 | Coverage | 2022 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ The annual Medicare Trustees Reports (2022 to 2026) giving 75-year projections o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; fetcher throttles per host
 
 None found. Searched: GitHub (medicare trustees report data scraper), CMS OACT site; no scraper found. Older reports (before 2022) are on the CMS Wayback/archive pages and are a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

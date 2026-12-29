@@ -13,7 +13,7 @@ HUD's annual Fair Market Rents (the 40th or 50th percentile gross rent for effic
 | Homepage | [https://www.huduser.gov/portal/dataset/fmr-api.html](https://www.huduser.gov/portal/dataset/fmr-api.html) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 70.0 MB; 15.0M tokens counted (25.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2017 (unverified) to present |
 | Updated | annual (new fiscal year each autumn) |
@@ -38,7 +38,7 @@ HUD's annual Fair Market Rents (the 40th or 50th percentile gross rent for effic
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.huduser.gov/portal/dataset/fmr-api.html). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: Documented as 1,200 requests per minute per token; the fetcher makes
 - [HUD USER FMR and Income Limits API documentation](https://www.huduser.gov/portal/dataset/fmr-api.html) (used, public domain): Endpoint names, state-level data calls and bearer token authentication.
 - [mimilabs/mimi-huduser (HUD USER ingestion scripts)](https://github.com/mimilabs/mimi-huduser) (consulted, Apache-2.0): Ingests HUD USER crosswalks and related files, not the FMR/IL API; used only as a pointer to community code.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

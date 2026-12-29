@@ -6,14 +6,14 @@ European Patent Office · EU · [Venture, startups & innovation](../)
 
 The EPO's official bulk product with the full text in machine-readable XML (and PDF/A) of every EP application (A) since 1978 and every granted patent (B) since 1980: titles, abstracts, descriptions, claims in English, German and French, plus search reports. Weekly frontfile of about 4 GB zipped and a backfile of about 3.5 TB zipped (includes PDF/A). The earlier free text-analytics subset (about 210 GB, CC BY 4.0, Google Cloud bucket) is no longer online.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.epo.org/en/searching-for-patents/data/bulk-data-sets/data](https://www.epo.org/en/searching-for-patents/data/bulk-data-sets/data) |
 | Access | bulk, paid |
 | Difficulty | 5 of 5 |
-| Licence | EPO terms and conditions for the licensing of EPO databases (redistribution: not allowed) |
+| License | EPO terms and conditions for the licensing of EPO databases (redistribution: not allowed) |
 | Size (est.) | 376.0 GB; 0 tokens counted (67.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1978 to present |
 | Updated | weekly (Wednesdays 14:00 CET) |
@@ -30,7 +30,7 @@ What a person can do:
 2. Order the product through the EPO order page linked from the EP full-text data page (a company contract is required; the EPO accepts by email).
 3. After acceptance the EPO supplies download credentials; download the weekly frontfile and backfile zips, then parse with parseEPO.
 
-## Licence
+## License
 
 [EPO terms and conditions for the licensing of EPO databases](https://www.epo.org/en/service-support/ordering/raw-data-terms-and-conditions). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: download area after contract
 
 - [parseEPO](https://cverluise.github.io/parseEPO/) (consulted, MIT): Parser for the EPO bulk XML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 200k rows pairing a Reddit post (title and selftext, at least 250 characte
 | Homepage | [https://huggingface.co/datasets/winddude/reddit\_finance\_43\_250k](https://huggingface.co/datasets/winddude/reddit_finance_43_250k) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | GPL-3.0 (Hugging Face card label); Reddit user content under Reddit terms (redistribution: unknown) |
+| License | GPL-3.0 (Hugging Face card label); Reddit user content under Reddit terms (redistribution: unknown) |
 | Size (est.) | 680.0 MB; 120.0M tokens; text, low confidence |
 | Coverage | 2008 to 2023 |
 | Updated | static (2023 build) |
@@ -31,7 +31,7 @@ About 200k rows pairing a Reddit post (title and selftext, at least 250 characte
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GPL-3.0 (Hugging Face card label); Reddit user content under Reddit terms](https://huggingface.co/datasets/winddude/reddit_finance_43_250k). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: Hugging Face CDN; no key for public datasets.
 - [ProfitsBot\_V0\_OLLM ds\_builder](https://github.com/getorca/ProfitsBot_V0_OLLM/tree/main/ds_builder) (consulted, see repo): Code that built the dataset from Pushshift; not needed.
 - [Hugging Face Hub file resolve URLs](https://huggingface.co/docs/hub/datasets-downloading) (used, n/a): Direct resolve/main/\<file\> download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

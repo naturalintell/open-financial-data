@@ -13,7 +13,7 @@ The official public extracts of the EU ETS: installations, aircraft operators an
 | Homepage | [https://union-registry-data.ec.europa.eu/](https://union-registry-data.ec.europa.eu/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (EU legal notice) (redistribution: conditional) |
+| License | CC BY 4.0 (EU legal notice) (redistribution: conditional) |
 | Size (est.) | 514.0 MB; 183.5M tokens; tabular, medium confidence |
 | Coverage | 2005 to present |
 | Updated | daily extracts; yearly compliance reports (April/May) |
@@ -31,7 +31,7 @@ The official public extracts of the EU ETS: installations, aircraft operators an
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (EU legal notice)](https://commission.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; Azure blob and climate.ec.europa.eu downloads (HEAD
 - [jabrell/eutl\_scraper (EUETS.INFO)](https://github.com/jabrell/eutl_scraper) (consulted, see repository): Scrapy spiders for the EUTL web pages and the pipeline that now reads the same Azure blob extracts; also publishes a processed Zenodo data package (CC BY 4.0).
 - [Keremozdemirra/eu-ets-mcp](https://github.com/Keremozdemirra/eu-ets-mcp) (used, see repository): Documents the union-registry-data.ec.europa.eu/api/data-download listing and the daily CSV extracts; this fetcher follows the same listing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

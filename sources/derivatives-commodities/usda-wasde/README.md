@@ -13,7 +13,7 @@ The monthly WASDE: USDA's official forecasts of production, trade, use, ending s
 | Homepage | [https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates](https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 680.0 MB; 57.0M tokens; mixed, low confidence |
 | Coverage | 1973-09 to present |
 | Updated | monthly (around the 10th-12th, 12:00 ET) |
@@ -31,7 +31,7 @@ The monthly WASDE: USDA's official forecasts of production, trade, use, ending s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usda.gov/about-usda/policies-and-links). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None documented; fetcher throttles to 5 requests/s per host
 - [USDA ESMIS (Cornell archive, now NAL)](https://esmis.nal.usda.gov/) (used, US Government work): The listing pages and release-file URL scheme are used directly; the Cornell host usda.library.cornell.edu now redirects here.
 - [usda-esmis / esmis-api clients](https://github.com/search?q=esmis+usda+api&type=repositories) (consulted, various): Community clients use the keyed ESMIS API; page scraping chosen to stay keyless.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

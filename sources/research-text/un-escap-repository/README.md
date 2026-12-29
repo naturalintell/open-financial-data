@@ -13,7 +13,7 @@ About 10,400 items in the ESCAP DSpace 7 repository: Economic and Social Survey 
 | Homepage | [https://repository.unescap.org/](https://repository.unescap.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | UN Terms of Use / per-item rights (many CC BY 3.0 IGO) (redistribution: conditional) |
+| License | UN Terms of Use / per-item rights (many CC BY 3.0 IGO) (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 60.0M tokens; text, low confidence |
 | Coverage | 1947 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 10,400 items in the ESCAP DSpace 7 repository: Economic and Social Survey 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [UN Terms of Use / per-item rights (many CC BY 3.0 IGO)](https://www.un.org/en/about-us/terms-of-use). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None stated; robots.txt disallows only /search and admin paths. Sear
 
 - [DSpace 7 REST API contract](https://wiki.lyrasis.org/display/DSDOC7x/REST+API) (consulted, BSD): discover/search/objects with embed parameter, same approach as the repository sampling script used for other DSpace sites.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Russian open-access scholarly platform (3.87 M articles) whose article pages car
 | Homepage | [https://cyberleninka.ru/](https://cyberleninka.ru/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons per article (mostly CC BY; some CC BY-NC and CC BY-NC-ND), as labelled on each article page (redistribution: conditional) |
+| License | Creative Commons per article (mostly CC BY; some CC BY-NC and CC BY-NC-ND), as labelled on each article page (redistribution: conditional) |
 | Size (est.) | 33.0 GB; 1.4B tokens counted (2.8B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Russian open-access scholarly platform (3.87 M articles) whose article pages car
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons per article (mostly CC BY; some CC BY-NC and CC BY-NC-ND), as labelled on each article page](https://cyberleninka.ru/about). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No limit published. robots.txt allows /article/c/\<section\>/\<page\
 
 - [lawful-good-project/cyberleninka-law-30k (Hugging Face)](https://huggingface.co/datasets/lawful-good-project/cyberleninka-law-30k) (consulted, see dataset card): 30,000 law articles scraped from CyberLeninka; shows the article-page route works, covers only a small part of the Law section.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

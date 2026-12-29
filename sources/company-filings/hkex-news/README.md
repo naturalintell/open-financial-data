@@ -6,14 +6,14 @@ Hong Kong Exchanges and Clearing Limited (HKEX) · HK · [Company filings & regi
 
 Every announcement, circular, annual and interim report, prospectus, listing document, proxy form and monthly return published by issuers on the Hong Kong exchanges since April 1999. One metadata record per document (stock code, headline category, title, timestamp, file link, size) plus the PDF/HTM document itself, in English and Chinese. This is the primary disclosure channel for HK-listed and most large China H-share and red-chip issuers.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.hkexnews.hk/](https://www.hkexnews.hk/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | HKEX Terms of Use (copyright HKEX / issuers; automated access and TDM/AI use prohibited without written consent) (redistribution: not allowed) |
+| License | HKEX Terms of Use (copyright HKEX / issuers; automated access and TDM/AI use prohibited without written consent) (redistribution: not allowed) |
 | Size (est.) | 290.0 GB; 5.8B tokens; text, low confidence |
 | Coverage | 1999-04 to present |
 | Updated | continuous (daily) |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Contact: info@hkex.com.hk (HKEX) for written permission to collect HKEXnews disclosures, or buy a licensed feed from HKEX; alternative: issuers' own investor-relations pages and the SFC/CSRC cross-listing filings.
 
-## Licence
+## License
 
 [HKEX Terms of Use (copyright HKEX / issuers; automated access and TDM/AI use prohibited without written consent)](https://www.hkex.com.hk/Global/Exchange/Terms-of-Use). Redistribution: **not allowed**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented; keep to \~1 request per 0.2 s. Server returns at mo
 - [simonplmak-cloud/hkex-filing-scraper](https://github.com/simonplmak-cloud/hkex-filing-scraper) (used, MIT): Documents the titleSearchServlet.do JSON endpoint and its parameters; this fetcher re-implements the day-window loop with the shared http helper.
 - [mikeyee Selenium gist (2019)](https://gist.github.com/mikeyee/a6588d0209076c33bf699c62006a192a) (not used, unknown): Obsolete browser-driven approach.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

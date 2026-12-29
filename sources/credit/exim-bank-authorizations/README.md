@@ -13,7 +13,7 @@ Every loan, loan guarantee, insurance policy and working-capital guarantee EXIM 
 | Homepage | [https://www.exim.gov/open-government-data](https://www.exim.gov/open-government-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (redistribution: open) |
+| License | US Government work (redistribution: open) |
 | Size (est.) | 19.4 MB; 6.0M tokens; tabular, high confidence |
 | Coverage | 2006-10 to 2026-06 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Every loan, loan guarantee, insurance policy and working-capital guarantee EXIM 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work](https://www.exim.gov/open-government-data). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None published.
 
 - [EXIM Open Data catalogue (DCAT)](https://img.exim.gov/s3fs-public/dataset/vbhv-d8am/data.json) (used, US Government work): Fetcher reads the current CSV URL from this catalogue.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

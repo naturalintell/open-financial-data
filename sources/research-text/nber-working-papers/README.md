@@ -13,7 +13,7 @@ Metadata for the \~36,600 NBER working papers (w1 to w3xxxx) plus NBER books, ch
 | Homepage | [https://www.nber.org/papers](https://www.nber.org/papers) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Copyright held by authors; NBER terms of use (redistribution: not allowed) |
+| License | Copyright held by authors; NBER terms of use (redistribution: not allowed) |
 | Size (est.) | 66.7 MB; 0 tokens counted (15.9M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1973 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Metadata for the \~36,600 NBER working papers (w1 to w3xxxx) plus NBER books, ch
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Copyright held by authors; NBER terms of use](https://www.nber.org/subscribe/information-libraries). Redistribution: **not allowed**.
 
@@ -89,7 +89,7 @@ Rate limit: rsync mirror; no documented limit. nber.org itself is slow and flaky
 - [tamnd/nber-cli](https://github.com/tamnd/nber-cli) (consulted, Apache-2.0): Community command-line client against the same nber.org listing API (not used).
 - [lohyeulam-stack/NBER-Working-Papers-Scraper](https://github.com/lohyeulam-stack/NBER-Working-Papers-Scraper) (not used, MIT): Small scraper of paper pages; no maintained pattern beyond what the listing API gives.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

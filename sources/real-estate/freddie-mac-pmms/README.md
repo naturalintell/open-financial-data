@@ -6,14 +6,14 @@ Freddie Mac · US · [Real estate & housing](../)
 
 Weekly average US mortgage rates and points from April 1971: 30-year fixed, 15-year fixed and the 5/1 ARM, with margin and spread. About 2,900 weekly observations. It is the standard benchmark mortgage rate, used in affordability, refinancing and housing demand models.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.freddiemac.com/pmms](https://www.freddiemac.com/pmms) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms: PMMS may be published as automatically updated data content; automated collection and redistribution of Data need written permission (redistribution: not allowed) |
+| License | Freddie Mac website terms: PMMS may be published as automatically updated data content; automated collection and redistribution of Data need written permission (redistribution: not allowed) |
 | Size (est.) | 97.8 KB; 22.4K tokens counted (44.8K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1971 to present |
 | Updated | weekly (Thursday) |
@@ -24,7 +24,7 @@ Weekly average US mortgage rates and points from April 1971: 30-year fixed, 15-y
 
 There is no fetcher. Freddie Mac Terms of Use prohibit any automated means (bots, scrapers, scripts, programmatic tools) to access, extract or collect Content from a Freddie Mac website without prior written consent. The Content Use Policy only permits republishing Automatically Updated Data on another site, not scripted collection. A human could (a) download PMMS\_history.csv by hand from https://www.freddiemac.com/pmms and place it in the corpus, (b) ask Freddie Mac in writing for permission to collect it programmatically (contact via https://www.freddiemac.com/terms), or (c) use the FRED series MORTGAGE30US / MORTGAGE15US / MORTGAGE5US, covered by the fred source.
 
-## Licence
+## License
 
 [Freddie Mac website terms: PMMS may be published as automatically updated data content; automated collection and redistribution of Data need written permission](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented
 - [Freddie Mac PMMS (official)](https://www.freddiemac.com/pmms) (used, Freddie Mac terms): Official CSV.
 - [FRED MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US) (consulted, as published): Mirror.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

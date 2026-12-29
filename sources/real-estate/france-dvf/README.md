@@ -13,7 +13,7 @@ Every property sale notarised in France (except Alsace-Moselle and Mayotte) in a
 | Homepage | [https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 4.0 GB; 1.7B tokens; tabular, medium confidence |
 | Coverage | 2021-07 to present |
 | Updated | semi-annual |
@@ -31,7 +31,7 @@ Every property sale notarised in France (except Alsace-Moselle and Mayotte) in a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; static files on static.data.gouv.fr
 - [data.gouv.fr DVF geolocated dataset (official)](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees) (used, Licence Ouverte 2.0): Resource list via the data.gouv.fr API.
 - [cquest/dvf\_as\_api](https://github.com/cquest/dvf_as_api) (consulted, unknown): Proof-of-concept micro API over the same DVF data; not needed for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

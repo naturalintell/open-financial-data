@@ -13,7 +13,7 @@ The SEC staff's annual public report to Congress on the use of Form PF data (201
 | Homepage | [https://www.sec.gov/investment/annual-staff-reports-form-pf-data](https://www.sec.gov/investment/annual-staff-reports-form-pf-data) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 5.0 MB; 175.0K tokens counted (250.0K raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2022 |
 | Updated | annual (irregular; latest listed December 2022) |
@@ -37,7 +37,7 @@ The SEC staff's annual public report to Congress on the use of Form PF data (201
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: SEC fair access: 10 requests/second max
 
 None found. Searched: Web search for Form PF report downloaders: none; static PDF links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

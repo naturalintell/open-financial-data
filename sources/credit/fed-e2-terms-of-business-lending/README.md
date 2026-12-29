@@ -13,7 +13,7 @@ Federal Reserve E.2 Survey of Terms of Business Lending: a quarterly sample of c
 | Homepage | [https://www.federalreserve.gov/releases/e2/default.htm](https://www.federalreserve.gov/releases/e2/default.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 19.8 MB; 2.7M tokens counted (5.4M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1997-Q2 to 2017-Q2 |
 | Updated | discontinued (final survey May 2017) |
@@ -31,7 +31,7 @@ Federal Reserve E.2 Survey of Terms of Business Lending: a quarterly sample of c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 

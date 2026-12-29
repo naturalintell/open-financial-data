@@ -13,7 +13,7 @@ Quarterly flat-file extracts of all Section 16 insider ownership filings: report
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 7.0 GB; 0 tokens counted (2.4B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2006 Q1 to 2026 Q3 |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Quarterly flat-file extracts of all Section 16 insider ownership filings: report
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -87,7 +87,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it.
 - [secfsdstools](https://github.com/HansjoergW/sec-fincancial-statement-data-set) (consulted, Apache-2.0): Python tooling to download, index and query the DERA Financial Statement data sets; confirms URL patterns and table layouts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

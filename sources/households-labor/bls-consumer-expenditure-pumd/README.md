@@ -6,14 +6,14 @@ US Bureau of Labor Statistics (collected by the Census Bureau) · US · [Househo
 
 Household (consumer unit) microdata on spending, income, assets and liabilities, and demographics from the quarterly Interview Survey and the two-week Diary Survey, with detailed UCC expenditure categories, member files and expense files, 1980-2025. One row is a consumer unit-quarter (FMLI), member, income (ITBI/ITII) or itemised expense (MTBI) record. It is the only public source linking household spending categories to income and demographics, and underlies the CPI weights.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.bls.gov/cex/pumd\_data.htm](https://www.bls.gov/cex/pumd_data.htm) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain); BLS data may be reused with citation (redistribution: open) |
+| License | US Government work (public domain); BLS data may be reused with citation (redistribution: open) |
 | Size (est.) | 16.0 GB; 5.5B tokens; tabular, low confidence |
 | Coverage | 1980 to 2025 |
 | Updated | annual (released each September-October) |
@@ -31,7 +31,7 @@ What a person can do:
 3. Place them in .cache/bls-consumer-expenditure-pumd/ (no env var needed).
 4. Alternatively email cexinfo@bls.gov asking for bulk access.
 
-## Licence
+## License
 
 [US Government work (public domain); BLS data may be reused with citation](https://www.bls.gov/opub/copyright-information.htm). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: Not applicable: www.bls.gov returns HTTP 403 (Akamai) to scripted cl
 - [arcenis-r/cepumd](https://github.com/arcenis-r/cepumd) (consulted, see repo (CRAN package)): R package that downloads and tabulates CE PUMD; it fetches the same BLS zips, so it hits the same bot filter outside a browser-like client.
 - [BLS CE PUMD Getting Started Guide](https://www.bls.gov/cex/pumd-getting-started-guide.htm) (consulted, public domain): File structure and naming conventions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

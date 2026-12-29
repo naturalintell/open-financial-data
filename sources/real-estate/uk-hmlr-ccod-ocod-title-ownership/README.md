@@ -13,7 +13,7 @@ HM Land Registry's monthly lists of every property title in England and Wales ow
 | Homepage | [https://use-land-property-data.service.gov.uk/datasets/ccod](https://use-land-property-data.service.gov.uk/datasets/ccod) |
 | Access | api, registration |
 | Difficulty | 2 of 5 |
-| Licence | HMLR licence for CCOD and OCOD (Open Government Licence v3.0 with the data licence terms) (redistribution: conditional) |
+| License | HMLR licence for CCOD and OCOD (Open Government Licence v3.0 with the data licence terms) (redistribution: conditional) |
 | Size (est.) | 1.4 GB; 470.0M tokens; tabular, low confidence |
 | Coverage | 2017 to present |
 | Updated | monthly |
@@ -39,7 +39,7 @@ HM Land Registry's monthly lists of every property title in England and Wales ow
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [HMLR licence for CCOD and OCOD (Open Government Licence v3.0 with the data licence terms)](https://use-land-property-data.service.gov.uk/datasets/ccod/licence/view). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; one zip per dataset per month.
 
 - [Use land and property data API (HMLR)](https://use-land-property-data.service.gov.uk/api-information) (used, OGL v3.0 (service pages)): Base URL and dataset list (CCOD, OCOD, NPS, restrictive covenants, leases); technical docs sit behind a Cloudflare challenge so exact response keys were not verified.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

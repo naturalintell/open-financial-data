@@ -13,7 +13,7 @@ A monthly pg\_dump of the openparliament.ca database: every Hansard speech since
 | Homepage | [https://openparliament.ca/data-download/](https://openparliament.ca/data-download/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (Hansard content); site code AGPL (redistribution: conditional) |
+| License | Open Government Licence - Canada (Hansard content); site code AGPL (redistribution: conditional) |
 | Size (est.) | 7.5 GB; 171.0M tokens counted (180.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1994 to present |
 | Updated | monthly (dump regenerated on the 1st); API live |
@@ -31,7 +31,7 @@ A monthly pg\_dump of the openparliament.ca database: every Hansard speech since
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada (Hansard content); site code AGPL](https://openparliament.ca/about/). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: Dump: single file. API: undisclosed rate limit with HTTP 429; site a
 - [openparliament.ca database dump](https://openparliament.ca/data-download/) (used, OGL-Canada content): Official monthly dump; Range-prefix sampling verified.
 - [michaelmulley/openparliament](https://github.com/michaelmulley/openparliament) (consulted, AGPL-3.0): Site source with the scrapers for ourcommons.ca; AGPL so only referenced.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

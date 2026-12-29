@@ -13,7 +13,7 @@ The standard rural-urban classifications of US places: Rural-Urban Continuum Cod
 | Homepage | [https://www.ers.usda.gov/data-products/rural-urban-continuum-codes](https://www.ers.usda.gov/data-products/rural-urban-continuum-codes) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 80.7 MB; 22.0M tokens; tabular, low confidence |
 | Coverage | 1974 to 2025 |
 | Updated | RUCC/UIC decennial with census-based updates; RUCA each census; typology every \~5 years |
@@ -31,7 +31,7 @@ The standard rural-urban classifications of US places: Rural-Urban Continuum Cod
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usda.gov/policies-and-links). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; static files
 - [ERS data product pages](https://www.ers.usda.gov/data-products/) (consulted, public domain): Layout of data-product pages.
 - [ruralurbancodes R/python packages](https://github.com/topics/rural-urban-continuum-codes) (not used, various): Wrappers over the same downloads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

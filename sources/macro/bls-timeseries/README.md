@@ -13,7 +13,7 @@ The complete BLS series database as tab-separated flat files, one directory per 
 | Homepage | [https://download.bls.gov/pub/time.series/](https://download.bls.gov/pub/time.series/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 50.0 GB; 7.7B tokens counted (9.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1913 to present |
 | Updated | daily (per release calendar) |
@@ -37,7 +37,7 @@ The complete BLS series database as tab-separated flat files, one directory per 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bls.gov/opub/copyright-information.htm). Redistribution: **open**.
 
@@ -113,7 +113,7 @@ Rate limit: No numeric limit published for flat files; BLS blocks anonymous clie
 - [BLS Public Data API v2](https://www.bls.gov/developers/) (not used, US Government work): Keyless v1 works (25 queries/day, 10 years; tested) and v2 needs a free key (500 queries/day, 50 series per query); both far too small for the full database.
 - [FRED (BLS series mirrors)](https://fred.stlouisfed.org/) (consulted, site terms): Republishes headline BLS series.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

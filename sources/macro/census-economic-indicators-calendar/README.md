@@ -13,7 +13,7 @@ For every economic indicator the Census Bureau publishes (advance retail sales, 
 | Homepage | [https://www.census.gov/economic-indicators/calendar-listview.html](https://www.census.gov/economic-indicators/calendar-listview.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | U.S. government work, public domain (redistribution: open) |
+| License | U.S. government work, public domain (redistribution: open) |
 | Size (est.) | 300.0 KB; 35.0K tokens; tabular, medium confidence |
 | Coverage | 2020 to present |
 | Updated | annual schedule with revisions |
@@ -31,7 +31,7 @@ For every economic indicator the Census Bureau publishes (advance retail sales, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work, public domain](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: Static pages.
 - [Census Economic Indicators calendar (official)](https://www.census.gov/economic-indicators/calendar-listview.html) (used, public domain): Table layout and year URL pattern.
 - [Census EITS API (timeseries/eits)](https://www.census.gov/data/developers/data-sets/economic-indicators.html) (consulted, public domain): Values of the indicators; see census-economic-indicators.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

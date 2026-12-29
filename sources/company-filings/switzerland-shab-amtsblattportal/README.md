@@ -13,7 +13,7 @@ The Swiss Official Gazette of Commerce (SHAB / FOSC) and the cantonal official g
 | Homepage | [https://amtsblattportal.ch/docs/api/](https://amtsblattportal.ch/docs/api/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Amtsblattportal terms of use (free API access, commercial reuse allowed with source attribution) (redistribution: conditional) |
+| License | Amtsblattportal terms of use (free API access, commercial reuse allowed with source attribution) (redistribution: conditional) |
 | Size (est.) | 5.3 GB; 1.4B tokens; text, low confidence |
 | Coverage | 2018 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Swiss Official Gazette of Commerce (SHAB / FOSC) and the cantonal official g
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Amtsblattportal terms of use (free API access, commercial reuse allowed with source attribution)](https://amtsblattportal.ch/docs/api/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No key and no stated limit; the terms say the API may not return eve
 - [prospex.ch SHAB-API guide](https://prospex.ch/de/guides/shab-api-schnittstelle/) (consulted, n/a (guide)): Confirms robots.txt applies to website crawling, not the API.
 - [OpenData.ch / Zefix and SHAB wrappers](https://github.com/search?q=amtsblattportal+shab&type=repositories) (not used, various): A GitHub search link, not a specific project; no client was reviewed or reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

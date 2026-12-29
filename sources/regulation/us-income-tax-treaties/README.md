@@ -13,7 +13,7 @@ The full text of every US bilateral income tax treaty in force, with its protoco
 | Homepage | [https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z](https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 61.6 MB; 3.3M tokens; text, medium confidence |
 | Coverage | 1940s (earliest treaties still in force) to 2023 protocols to present |
 | Updated | irregular (a few new treaties or protocols per year) |
@@ -31,7 +31,7 @@ The full text of every US bilateral income tax treaty in force, with its protoco
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No documented limit; throttled to 5 req/s. IRS pages are Akamai-fron
 
 None found. Searched: GitHub (US tax treaties scrapers), IRS and Treasury treaty pages. Existing projects (e.g. the UN and OECD treaty databases) are paywalled or per-country; none bulk-fetches the US set.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

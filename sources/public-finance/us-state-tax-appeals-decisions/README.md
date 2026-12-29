@@ -13,7 +13,7 @@ Written decisions of two state tax tribunals as PDFs: about 4,300 OTA opinions (
 | Homepage | [https://ota.ca.gov/opinions/](https://ota.ca.gov/opinions/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | California state website: content considered public domain unless otherwise indicated (OTA Conditions of Use, Ownership); NY DTA states no licence (redistribution: conditional) |
+| License | California state website: content considered public domain unless otherwise indicated (OTA Conditions of Use, Ownership); NY DTA states no licence (redistribution: conditional) |
 | Size (est.) | 3.5 GB; 31.0M tokens; text, medium confidence |
 | Coverage | 1950 to present |
 | Updated | continuous (OTA and DTA post new opinions weekly) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, used as an external command, not linked); CPU only; about 9,000 PDFs convert in under 10 minutes
 
-## Licence
+## License
 
 [California state website: content considered public domain unless otherwise indicated (OTA Conditions of Use, Ownership); NY DTA states no licence](https://ota.ca.gov/conditions-of-use/). Redistribution: **conditional**.
 
@@ -93,7 +93,7 @@ Rate limit: ota.ca.gov robots.txt: Crawl-delay 10 seconds. dta.ny.gov robots.txt
 
 - [OTA and DTA own opinion indexes](https://ota.ca.gov/opinions/) (used, none stated): The fetcher walks these index pages; no bulk file or API exists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

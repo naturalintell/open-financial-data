@@ -6,14 +6,14 @@ State Regulatory Registry LLC (CSBS) · US · [Entities, ownership & governance]
 
 The public lookup of the Nationwide Multistate Licensing System: for each licensed mortgage loan originator, mortgage company, consumer lender, debt collector and money transmitter, the NMLS id, state licences, employment history, and public regulatory actions. It links people to the firms they originate loans for and to state enforcement.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.nmlsconsumeraccess.org/](https://www.nmlsconsumeraccess.org/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | NMLS Consumer Access terms of use (page not retrievable by script) (redistribution: unknown) |
+| License | NMLS Consumer Access terms of use (page not retrievable by script) (redistribution: unknown) |
 | Size (est.) | 3.0 GB; 900.0M tokens; mixed, low confidence |
 | Coverage | 2008 to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. Ask CSBS / State Regulatory Registry about a data licence.
 3. In parallel, harvest state-published licensee lists (state regulator open-data portals).
 
-## Licence
+## License
 
 [NMLS Consumer Access terms of use (page not retrievable by script)](https://www.nmlsconsumeraccess.org/TermsOfUse.aspx). Redistribution: **unknown**.
 
@@ -65,7 +65,7 @@ Rate limit: Not documented.
 
 None found. Searched: NMLS Consumer Access (403), GitHub; no feed found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Weekly extract of the public ABN Lookup data: every Australian Business Number (
 | Homepage | [https://data.gov.au/data/dataset/abn-bulk-extract](https://data.gov.au/data/dataset/abn-bulk-extract) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 3.0 Australia (redistribution: conditional) |
+| License | Creative Commons Attribution 3.0 Australia (redistribution: conditional) |
 | Size (est.) | 12.8 GB; 2.8B tokens; tabular, medium confidence |
 | Coverage | 1999-11 (GST/ABN introduction) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Weekly extract of the public ABN Lookup data: every Australian Business Number (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None; static zips from data.gov.au.
 - [ABN Bulk Extract readme and XSD (official)](https://data.gov.au/data/dataset/abn-bulk-extract) (consulted, CC BY 3.0 AU): Schema of the \<ABR\> record.
 - [abn-lookup (various community clients)](https://github.com/search?q=abn+bulk+extract) (not used, varies): Mostly loaders into databases; fetching is trivial.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

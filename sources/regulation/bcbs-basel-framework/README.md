@@ -13,7 +13,7 @@ The consolidated rulebook of global bank regulation: capital definition and requ
 | Homepage | [https://www.bis.org/basel\_framework/](https://www.bis.org/basel_framework/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | BIS terms of use (all rights reserved; non-commercial use free) (redistribution: conditional) |
+| License | BIS terms of use (all rights reserved; non-commercial use free) (redistribution: conditional) |
 | Size (est.) | 42.0 MB; 1.2M tokens; text, medium confidence |
 | Coverage | 2019 (consolidated framework; underlying Basel II/III texts go back to 1988) to present |
 | Updated | several times a year (as the Committee revises standards) |
@@ -31,7 +31,7 @@ The consolidated rulebook of global bank regulation: capital definition and requ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of use (all rights reserved; non-commercial use free)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -106,7 +106,7 @@ Rate limit: No key and no documented limit; the framework is 124 chapter pages a
 - [GitHub searches: basel framework / BIS scraper](https://github.com/search?q=basel-framework&type=repositories) (not used, various): Searched GitHub; found a few small one-off scrapers of the older JS-rendered site that no longer work; the new server-rendered pages do not need them.
 - [BCBS publications list (bis.org/bcbs/publications.htm)](https://www.bis.org/bcbs/publications.htm) (consulted, BIS terms): All underlying consultative documents and standards as PDFs; see leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

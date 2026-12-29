@@ -13,7 +13,7 @@ Annual national tab-delimited files giving the GEOID, land and water area and in
 | Homepage | [https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 470.0 MB; 25.0M tokens; tabular, low confidence |
 | Coverage | 2012 to 2026 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual national tab-delimited files giving the GEOID, land and water area and in
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -87,7 +87,7 @@ Rate limit: None documented; static files
 - [Census Gazetteer documentation](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html) (consulted, public domain): Column definitions.
 - [uszipcode](https://github.com/MacHu-GWU/uszipcode-project) (not used, MIT): Wrap the same ZCTA gazetteer plus GeoNames; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

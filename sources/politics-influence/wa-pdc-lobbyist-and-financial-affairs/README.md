@@ -13,7 +13,7 @@ Three open-data tables from the Washington state ethics and campaign disclosure 
 | Homepage | [https://www.pdc.wa.gov/](https://www.pdc.wa.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Washington state open data (public records; commercial-use limits on lists of individuals) (redistribution: conditional) |
+| License | Washington state open data (public records; commercial-use limits on lists of individuals) (redistribution: conditional) |
 | Size (est.) | 2.0 GB; 730.0M tokens; mixed, medium confidence |
 | Coverage | 2005 (lobbyist) / 2010s (financial affairs) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Three open-data tables from the Washington state ethics and campaign disclosure 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Washington state open data (public records; commercial-use limits on lists of individuals)](https://data.wa.gov/). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Socrata anonymous throttle.
 - [afeld/sodapy](https://github.com/afeld/sodapy) (consulted, MIT): Socrata client; the fetcher uses the plain SODA endpoints.
 - [PDC open data catalogue](https://www.pdc.wa.gov/political-disclosure-reporting-data/open-data) (used, WA PDC): Dataset ids and descriptions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

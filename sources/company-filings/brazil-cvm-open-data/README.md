@@ -13,7 +13,7 @@ Yearly CSV bundles of everything Brazilian listed companies file with CVM: annua
 | Homepage | [https://dados.cvm.gov.br/](https://dados.cvm.gov.br/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) / CVM open data policy (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) / CVM open data policy (redistribution: conditional) |
 | Size (est.) | 17.4 GB; 5.1B tokens; mixed, medium confidence |
 | Coverage | 2003 to present |
 | Updated | daily (DFP/ITR/FRE/IPE refreshed as filings arrive) |
@@ -31,7 +31,7 @@ Yearly CSV bundles of everything Brazilian listed companies file with CVM: annua
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) / CVM open data policy](https://dados.cvm.gov.br/). Redistribution: **conditional**.
 
@@ -100,7 +100,7 @@ Rate limit: None documented; files served from a plain nginx index
 - [CVM official dados abertos portal](https://dados.cvm.gov.br/) (used, ODbL): The directory layout and zip names are the official bulk interface; fetcher just lists each DADOS/ index and downloads.
 - [GabrielFrat/CVM-Dados-Abertos](https://github.com/GabrielFrat/CVM-Dados-Abertos) (consulted, unknown): Documentation notes only; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

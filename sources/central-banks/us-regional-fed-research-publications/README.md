@@ -13,7 +13,7 @@ About 8,100 research and policy pages with linked PDFs from three Reserve Banks:
 | Homepage | [https://www.richmondfed.org/publications/research](https://www.richmondfed.org/publications/research) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank website terms (Richmond verified; copyright retained) (redistribution: conditional) |
+| License | Federal Reserve Bank website terms (Richmond verified; copyright retained) (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 83.3M tokens counted (98.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1977 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 8,100 research and policy pages with linked PDFs from three Reserve Banks:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank website terms (Richmond verified; copyright retained)](https://www.richmondfed.org/terms_and_conditions). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented; Richmond robots.txt disallows URLs with query strin
 
 - [Reserve Bank sitemap.xml files](https://www.chicagofed.org/sitemap.xml) (used, publisher terms): Public sitemaps used as the frontier.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

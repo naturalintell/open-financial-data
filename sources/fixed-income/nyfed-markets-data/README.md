@@ -13,7 +13,7 @@ Keyless JSON API with the New York Fed's market data: SOFR/EFFR/OBFR/TGCR/BGCR r
 | Homepage | [https://markets.newyorkfed.org/static/docs/markets-api.html](https://markets.newyorkfed.org/static/docs/markets-api.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NY Fed Terms of Use (redistribution: conditional) |
+| License | NY Fed Terms of Use (redistribution: conditional) |
 | Size (est.) | 6.3 GB; 1.6B tokens; tabular, medium confidence |
 | Coverage | 2000 (rates); 2003 (SOMA); 2013 (primary dealers series break SBN2013+) to present |
 | Updated | daily (rates, operations); weekly (SOMA, primary dealers) |
@@ -31,7 +31,7 @@ Keyless JSON API with the New York Fed's market data: SOFR/EFFR/OBFR/TGCR/BGCR r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NY Fed Terms of Use](https://www.newyorkfed.org/privacy/termsofuse). Redistribution: **conditional**.
 
@@ -105,7 +105,7 @@ Rate limit: None documented; one request per 0.2 s used
 - [alejandroBallesterosC/nyfed-markets-client](https://github.com/alejandroBallesterosC/nyfed-markets-client) (consulted, unspecified): Another client around the same REST paths.
 - [NY Fed Markets API swagger spec](https://markets.newyorkfed.org/static/docs/markets-api.yml) (used, publisher docs): Official OpenAPI file; endpoint paths follow it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Monthly snapshot of every Brazilian legal entity: Empresas (name, legal nature, 
 | Homepage | [https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Brazilian open data (Receita Federal), licence not stated (redistribution: conditional) |
+| License | Brazilian open data (Receita Federal), licence not stated (redistribution: conditional) |
 | Size (est.) | 28.4 GB; 12.2B tokens; tabular, medium confidence |
 | Coverage | 2005 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly snapshot of every Brazilian legal entity: Empresas (name, legal nature, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Brazilian open data (Receita Federal), licence not stated](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cadastros/consultas/dados-publicos-cnpj). Redistribution: **conditional**.
 
@@ -91,7 +91,7 @@ Rate limit: No limit documented; use one connection.
 - [RFBpy](https://pypi.org/project/rfbpy) (consulted, MIT): Downloader/loader.
 - [OpenCNPJ downloader](https://github.com/hitmasu/opencnpj) (used, unknown): Docs mention the WebDAV route over the Nextcloud share, which this fetcher uses.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

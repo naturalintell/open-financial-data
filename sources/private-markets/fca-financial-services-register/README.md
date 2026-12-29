@@ -13,7 +13,7 @@ The FCA's public register of authorised firms, their regulated permissions, cont
 | Homepage | [https://register.fca.org.uk/](https://register.fca.org.uk/) |
 | Access | api, free API key |
 | Difficulty | 4 of 5 |
-| Licence | FCA Register terms: re-use of extracts requires an FCA licence (redistribution: not allowed) |
+| License | FCA Register terms: re-use of extracts requires an FCA licence (redistribution: not allowed) |
 | Size (est.) | 600.0 MB; 150.0M tokens; mixed, low confidence |
 | Coverage | current to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ The FCA's public register of authorised firms, their regulated permissions, cont
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FCA Register terms: re-use of extracts requires an FCA licence](https://www.fca.org.uk/legal/re-use-public-sector-information-regulations). Redistribution: **not allowed**.
 
@@ -108,7 +108,7 @@ Rate limit: FCA says the API is not designed for bulk querying (documented about
 - [financial-services-register-api (sr-murthy)](https://github.com/sr-murthy/financial-services-register-api) (not used, GPL-3.0): GPL, so not adapted.
 - [FCA Register API developer portal](https://register.fca.org.uk/Developer/s/) (consulted, FCA terms): Registration and key; page was in maintenance mode when first checked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

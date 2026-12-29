@@ -13,7 +13,7 @@ Every public procurement notice published in the Official Journal supplement by 
 | Homepage | [https://ted.europa.eu/en/simap/xml-bulk-download](https://ted.europa.eu/en/simap/xml-bulk-download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EU Commission reuse policy (Decision 2011/833/EU): free reuse, commercial or not, with source acknowledgement; TED editorial pages CC BY 4.0, system metadata CC0 (redistribution: conditional) |
+| License | EU Commission reuse policy (Decision 2011/833/EU): free reuse, commercial or not, with source acknowledgement; TED editorial pages CC BY 4.0, system metadata CC0 (redistribution: conditional) |
 | Size (est.) | 290.0 GB; 58.4B tokens; mixed, low confidence |
 | Coverage | 2011 (daily packages); 2010 in the search API to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ Every public procurement notice published in the Official Journal supplement by 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EU Commission reuse policy (Decision 2011/833/EU): free reuse, commercial or not, with source acknowledgement; TED editorial pages CC BY 4.0, system metadata CC0](https://ted.europa.eu/en/legal-notice). Redistribution: **conditional**.
 
@@ -114,7 +114,7 @@ Rate limit: No key. Search API is throttled per IP; packages are static download
 - [OP-TED/ted-open-data](https://github.com/OP-TED/ted-open-data) (consulted, EUPL-1.2): EU's TED RDF/knowledge-graph project (mapping of notices to ePO); not copied.
 - [digiwhist/opentender-data (DIGIWHIST / Opentender.eu)](https://github.com/digiwhist) (consulted, see repo): Cleaned multi-country tender database built partly from TED; useful for parser design.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

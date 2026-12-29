@@ -13,7 +13,7 @@ Biennial household survey of about 90,000 Mexican households: income by source (
 | Homepage | [https://www.inegi.org.mx/programas/enigh/nc/2024/](https://www.inegi.org.mx/programas/enigh/nc/2024/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | INEGI Terminos de Libre Uso de la Informacion (redistribution: conditional) |
+| License | INEGI Terminos de Libre Uso de la Informacion (redistribution: conditional) |
 | Size (est.) | 3.7 GB; 1.7B tokens; tabular, medium confidence |
 | Coverage | 2016 to 2024 |
 | Updated | biennial (even years, released mid-following year) |
@@ -31,7 +31,7 @@ Biennial household survey of about 90,000 Mexican households: income by source (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [INEGI Terminos de Libre Uso de la Informacion](https://www.inegi.org.mx/inegi/terminos.html). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static files on www.inegi.org.mx (HEAD requests ret
 - [INEGI ENIGH microdata pages (official)](https://www.inegi.org.mx/programas/enigh/nc/2024/#microdatos) (used, open): Table and file naming.
 - [ENIGH Python/R loaders (e.g. github.com/topics/enigh)](https://github.com/topics/enigh) (consulted, various): Variable dictionaries; not needed for raw download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

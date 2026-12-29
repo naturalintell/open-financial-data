@@ -13,7 +13,7 @@ About 19 million judgments and orders from India's \~25 High Courts as PDFs, wit
 | Homepage | [https://registry.opendata.aws/indian-high-court-judgments/](https://registry.opendata.aws/indian-high-court-judgments/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 (compilation); judgments are public records (redistribution: conditional) |
+| License | CC-BY-4.0 (compilation); judgments are public records (redistribution: conditional) |
 | Size (est.) | 1.6 TB; 4.0B tokens; text, low confidence |
 | Coverage | 1950 to present |
 | Updated | periodic (new part-\*.tar files) |
@@ -31,7 +31,7 @@ About 19 million judgments and orders from India's \~25 High Courts as PDFs, wit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (compilation); judgments are public records](https://registry.opendata.aws/indian-high-court-judgments/). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Public S3 bucket; no limit documented.
 - [AWS Open Data Registry entry](https://registry.opendata.aws/indian-high-court-judgments/) (used, CC-BY-4.0): Bucket layout (data/tar, metadata/json\|parquet\|tar).
 - [vanga/indian-high-court-judgments (builder)](https://github.com/vanga/indian-high-court-judgments) (consulted, MIT): Scraper for eCourts that produces the bucket; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

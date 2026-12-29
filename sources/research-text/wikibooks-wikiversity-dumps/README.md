@@ -13,7 +13,7 @@ Full wikitext dumps of English Wikibooks (collaborative open textbooks, with boo
 | Homepage | [https://dumps.wikimedia.org/enwikibooks/](https://dumps.wikimedia.org/enwikibooks/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 and GFDL (redistribution: conditional) |
+| License | CC BY-SA 4.0 and GFDL (redistribution: conditional) |
 | Size (est.) | 1.6 GB; 13.0M tokens; text, low confidence |
 | Coverage | 2003 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Full wikitext dumps of English Wikibooks (collaborative open textbooks, with boo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 and GFDL](https://dumps.wikimedia.org/legal.html). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Wikimedia asks for at most 2 parallel connections; shared 0.2 s per-
 - [Wikimedia dumps (enwikibooks, enwikiversity)](https://dumps.wikimedia.org/) (used, CC BY-SA 4.0): Official bulk; same approach as wikipedia-dumps.
 - [WikiExtractor](https://github.com/attardi/wikiextractor) (not used, AGPL-3.0): AGPL, so not copied; recommended only as an external tool for the later parsing stage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

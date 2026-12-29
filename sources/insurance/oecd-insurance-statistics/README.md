@@ -13,7 +13,7 @@ Annual cross-country insurance sector statistics from national supervisors, via 
 | Homepage | [https://www.oecd.org/en/topics/sub-issues/insurance-statistics.html](https://www.oecd.org/en/topics/sub-issues/insurance-statistics.html) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OECD Terms and Conditions (open data, attribution) (redistribution: conditional) |
+| License | OECD Terms and Conditions (open data, attribution) (redistribution: conditional) |
 | Size (est.) | 192.5 MB; 0 tokens counted (50.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1983 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual cross-country insurance sector statistics from national supervisors, via 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (open data, attribution)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: OECD SDMX API: public documented limit of roughly 60 data queries pe
 - [sdmx1 (khaeru/sdmx)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with an OECD source; the fetcher calls the REST URL directly with csvfile format.
 - [OECD Data Explorer API documentation](https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html) (used, OECD): Query syntax and the per-hour query limit.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

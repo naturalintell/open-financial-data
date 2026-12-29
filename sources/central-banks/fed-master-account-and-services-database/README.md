@@ -13,7 +13,7 @@ Quarterly disclosure of which institutions hold Federal Reserve Bank master acco
 | Homepage | [https://www.federalreserve.gov/paymentsystems/master-account-and-services-database-about.htm](https://www.federalreserve.gov/paymentsystems/master-account-and-services-database-about.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (Federal Reserve Board website policies) (redistribution: open) |
+| License | US federal government work (Federal Reserve Board website policies) (redistribution: open) |
 | Size (est.) | 2.0 MB; 600.0K tokens; tabular, high confidence |
 | Coverage | 2023 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly disclosure of which institutions hold Federal Reserve Bank master acco
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (Federal Reserve Board website policies)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None
 
 - [Federal Reserve master account disclosure page](https://www.federalreserve.gov/paymentsystems/master-account-and-services-database-about.htm) (used, US government): The page loads holder-data.json and requestor-data.json through /config/app-config.json.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

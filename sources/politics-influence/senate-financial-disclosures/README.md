@@ -13,7 +13,7 @@ Annual financial disclosure reports and STOCK Act periodic transaction reports o
 | Homepage | [https://efdsearch.senate.gov/search/home/](https://efdsearch.senate.gov/search/home/) |
 | Access | bulk, no key |
 | Difficulty | 4 of 5 |
-| Licence | Public record with use restrictions (Ethics in Government Act, 5 U.S.C. 13107); mirrors: none stated / CC0-1.0 (redistribution: conditional) |
+| License | Public record with use restrictions (Ethics in Government Act, 5 U.S.C. 13107); mirrors: none stated / CC0-1.0 (redistribution: conditional) |
 | Size (est.) | 3.2 MB; 1.2M tokens; tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Annual financial disclosure reports and STOCK Act periodic transaction reports o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public record with use restrictions (Ethics in Government Act, 5 U.S.C. 13107); mirrors: none stated / CC0-1.0](https://efdsearch.senate.gov/search/home/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: Primary efdsearch.senate.gov: terms click-through, session cookie an
 - [LuxAlgo/market-trackers-data](https://github.com/LuxAlgo/market-trackers-data) (used, CC0-1.0): Daily CC0 dumps; congress/trades snapshot filtered to chamber=senate. Starts Aug 2026.
 - [DMulajkar/Quantgress](https://github.com/DMulajkar/Quantgress) (consulted, MIT): Scrapes Senate and House PTRs through the eFD click-through.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

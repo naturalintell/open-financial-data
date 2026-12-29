@@ -13,7 +13,7 @@ Official API of law.go.kr: current and historical Korean statutes, presidential 
 | Homepage | [https://open.law.go.kr/](https://open.law.go.kr/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Korean Copyright Act art. 7 (statutes and court decisions are not protected works); API use requires registration under the open.law.go.kr terms (redistribution: conditional) |
+| License | Korean Copyright Act art. 7 (statutes and court decisions are not protected works); API use requires registration under the open.law.go.kr terms (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 600.0M tokens; text, low confidence |
 | Coverage | 1948 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ Official API of law.go.kr: current and historical Korean statutes, presidential 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Korean Copyright Act art. 7 (statutes and court decisions are not protected works); API use requires registration under the open.law.go.kr terms](https://open.law.go.kr/LSO/openApi/guideList.do). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Not published; fetcher throttles 0.2 s
 
 - [law.go.kr DRF API guide](https://open.law.go.kr/LSO/openApi/guideList.do) (used, KOGL): Endpoint and parameter names written from the guide; the keyless probe returns the documented 'required input missing' JSON error confirming the endpoint is live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

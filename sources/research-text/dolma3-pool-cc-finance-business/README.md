@@ -13,7 +13,7 @@ The Common Crawl part of Ai2's Dolma 3 pretraining pool, already split by WebOrg
 | Homepage | [https://huggingface.co/datasets/allenai/dolma3\_pool](https://huggingface.co/datasets/allenai/dolma3_pool) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (Dolma 3); page text remains the copyright of the sites (redistribution: conditional) |
+| License | ODC-By 1.0 (Dolma 3); page text remains the copyright of the sites (redistribution: conditional) |
 | Size (est.) | 1.4 TB; 330.0B tokens; text, medium confidence |
 | Coverage | 2013 to 2024-12 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ The Common Crawl part of Ai2's Dolma 3 pretraining pool, already split by WebOrg
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (Dolma 3); page text remains the copyright of the sites](https://huggingface.co/datasets/allenai/dolma3_pool). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: No key. Hugging Face resolve URLs; listing via the tree API (1,000 e
 - [WebOrganizer (Wettig et al., arXiv 2502.10341)](https://arxiv.org/abs/2502.10341) (consulted, MIT): Defines the finance\_and\_business topic class.
 - [huggingface\_hub / datasets streaming](https://huggingface.co/docs/huggingface_hub) (consulted, Apache-2.0): Official way to pull a folder; the fetcher here uses the same tree and resolve URLs with the stdlib helper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

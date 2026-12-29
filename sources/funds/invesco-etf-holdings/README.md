@@ -13,7 +13,7 @@ Full constituent list of every Invesco US-listed ETF (about 250 funds including 
 | Homepage | [https://www.invesco.com/us/financial-products/etfs](https://www.invesco.com/us/financial-products/etfs) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Invesco website terms (redistribution: unknown) |
+| License | Invesco website terms (redistribution: unknown) |
 | Size (est.) | 32.3 MB; 2.5M tokens counted (8.5M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2026 to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ Full constituent list of every Invesco US-listed ETF (about 250 funds including 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Invesco website terms](https://www.invesco.com/us/legal). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; fetcher throttles per host
 - [invesco.com product pages (solrApiUrl and cachingLayerApiUrl config)](https://www.invesco.com/us/financial-products/etfs) (used, Invesco terms): Endpoint names read from the page's embedded config, then verified live.
 - [PyPI/GitHub search for invesco holdings scrapers](https://github.com/search?q=invesco+etf+holdings+dng-api&type=code) (not used, various): No maintained client found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The New York Fed's Survey of Consumer Expectations Credit Access Survey, fielded
 | Homepage | [https://www.newyorkfed.org/microeconomics/sce/credit-access](https://www.newyorkfed.org/microeconomics/sce/credit-access) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank of New York terms of use (redistribution: conditional) |
+| License | Federal Reserve Bank of New York terms of use (redistribution: conditional) |
 | Size (est.) | 21.6 MB; 6.5M tokens; tabular, low confidence |
 | Coverage | 2013-10 to present |
 | Updated | every four months (Feb, Jun, Oct waves) |
@@ -31,7 +31,7 @@ The New York Fed's Survey of Consumer Expectations Credit Access Survey, fielded
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of New York terms of use](https://www.newyorkfed.org/terms-of-use). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented.
 
 None found. Searched: NY Fed SCE credit access page, GitHub search 'sce credit access survey' (none).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

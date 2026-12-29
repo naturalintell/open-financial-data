@@ -13,7 +13,7 @@ About 65 billion tokens of text extracted by olmOCR from publicly crawled PDFs (
 | Homepage | [https://huggingface.co/datasets/allenai/dolma3\_pool/tree/main/data/olmocr\_science\_pdfs-finance\_and\_business](https://huggingface.co/datasets/allenai/dolma3_pool/tree/main/data/olmocr_science_pdfs-finance_and_business) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright (redistribution: conditional) |
+| License | ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright (redistribution: conditional) |
 | Size (est.) | 268.0 GB; 0 tokens counted (29.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2000 to 2025 |
 | Updated | static (Olmo 3 release, late 2025) |
@@ -31,7 +31,7 @@ About 65 billion tokens of text extracted by olmOCR from publicly crawled PDFs (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright](https://huggingface.co/datasets/allenai/dolma3_pool). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Keyless Hugging Face resolve URLs; plain GET.
 - [WebOrganizer (Wettig et al.)](https://github.com/CodeCreator/WebOrganizer) (consulted, MIT): Topic classifier whose 'finance\_and\_business' label (one of 24) is used to split the pool.
 - [allenai/olmocr](https://github.com/allenai/olmocr) (consulted, Apache-2.0): PDF-to-text toolkit that produced the text; not needed to read the released files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

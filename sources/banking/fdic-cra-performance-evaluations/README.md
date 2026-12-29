@@ -13,7 +13,7 @@ CRA rating rows (overall and lending/investment/service ratings, exam type, asse
 | Homepage | [https://crapes.fdic.gov/](https://crapes.fdic.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 8.1 GB; 360.0M tokens; text, medium confidence |
 | Coverage | 1990 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ CRA rating rows (overall and lending/investment/service ratings, exam type, asse
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about-fdic/website-policies). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; 500 rows returned per search, so monthly windows ar
 
 - [Jaypatel1511/cra-scraper](https://github.com/jaypatel1511/cra-scraper) (consulted, MIT): Lists CRAPES as a data source but scrapes the FFIEC site; the JSON endpoints here were read from the CRAPES Angular bundle.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

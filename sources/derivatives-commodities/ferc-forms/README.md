@@ -13,7 +13,7 @@ Annual and quarterly regulatory filings of FERC-jurisdictional utilities: Form 1
 | Homepage | [https://catalystcoop-pudl.readthedocs.io/en/latest/data\_sources/ferc1.html](https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc1.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC-BY-4.0 (PUDL conversion of public FERC filings) (redistribution: open) |
+| License | CC-BY-4.0 (PUDL conversion of public FERC filings) (redistribution: open) |
 | Size (est.) | 5.9 GB; 1.5B tokens; tabular, low confidence |
 | Coverage | 1994 to present |
 | Updated | nightly build; filings are annual (Form 1/2/6), quarterly (Form 6, 60) and annual (Form 714) |
@@ -31,7 +31,7 @@ Annual and quarterly regulatory filings of FERC-jurisdictional utilities: Form 1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (PUDL conversion of public FERC filings)](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None documented; public S3 bucket
 - [catalyst-cooperative/pudl-archiver](https://github.com/catalyst-cooperative/pudl-archiver) (consulted, MIT): Scrapers that archive FERC's raw Form 1/2/6/60/714 files to Zenodo; the upstream route if raw FERC files are wanted.
 - [FERC Form 1 historical VFP data page](https://www.ferc.gov/industries-data/electric/general-information/electric-industry-forms/form-1-1-f-3-q-electric-historical-vfp-data) (consulted, US Government work): Official DBF zips; page layout was not machine-readable (JS-built), hence PUDL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

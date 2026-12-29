@@ -13,7 +13,7 @@ The Emissions Database for Global Atmospheric Research: annual emissions of CO2,
 | Homepage | [https://edgar.jrc.ec.europa.eu/](https://edgar.jrc.ec.europa.eu/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 for EU-owned material; IEA-derived data (IEA-EDGAR CO2, IEA activity data) CC BY-NC-ND 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 for EU-owned material; IEA-derived data (IEA-EDGAR CO2, IEA activity data) CC BY-NC-ND 4.0 (redistribution: conditional) |
 | Size (est.) | 160.0 MB; 5.1M tokens counted (17.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1970 to 2024 |
 | Updated | annual (EDGAR 2025 released 2025; editions each year) |
@@ -31,7 +31,7 @@ The Emissions Database for Global Atmospheric Research: annual emissions of CO2,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 for EU-owned material; IEA-derived data (IEA-EDGAR CO2, IEA activity data) CC BY-NC-ND 4.0](https://edgar.jrc.ec.europa.eu/dataset_ghg2025). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None stated; static files on the JRC open data FTP-over-HTTP server.
 - [JRC EDGAR download page](https://edgar.jrc.ec.europa.eu/dataset_ghg2025) (used, CC BY 4.0): Zip names on the JRC open data server.
 - [JRC Data Catalogue: EDGAR](https://data.jrc.ec.europa.eu/collection/edgar) (consulted, CC BY 4.0): Dataset metadata and versions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

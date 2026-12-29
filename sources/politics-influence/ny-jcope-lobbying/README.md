@@ -13,7 +13,7 @@ New York State lobbying disclosure from the Commission on Ethics and Lobbying in
 | Homepage | [https://data.ny.gov](https://data.ny.gov) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | NY Open Data terms of use (redistribution: open) |
+| License | NY Open Data terms of use (redistribution: open) |
 | Size (est.) | 440.0 GB; 4.6B tokens; tabular, low confidence |
 | Coverage | 2019 to present |
 | Updated | bi-monthly and semi-annual filing cycles; dataset refreshed about weekly |
@@ -31,7 +31,7 @@ New York State lobbying disclosure from the Commission on Ethics and Lobbying in
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NY Open Data terms of use](https://data.ny.gov/stories/s/Open-Data-Terms-of-Use/zgvj-aqgv). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: Anonymous Socrata SODA: throttled, no key needed; deep \$offset pagi
 
 - [NY COELIG Lobbying open data portal](https://data.ny.gov/browse?q=lobbyist) (consulted, NY Open Data): Official Socrata datasets; the SODA API is used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

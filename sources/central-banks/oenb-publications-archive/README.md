@@ -13,7 +13,7 @@ About 1,900 OeNB publication-series pages (German and English) with their PDFs: 
 | Homepage | [https://www.oenb.at/en/Publications.html](https://www.oenb.at/en/Publications.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | OeNB imprint and liability notice (copyright retained) (redistribution: unknown) |
+| License | OeNB imprint and liability notice (copyright retained) (redistribution: unknown) |
 | Size (est.) | 2.0 GB; 47.5M tokens counted (50.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ About 1,900 OeNB publication-series pages (German and English) with their PDFs: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OeNB imprint and liability notice (copyright retained)](https://www.oenb.at/serviceportal/impressum-und-haftung.html). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: None documented (no robots.txt); shared 0.2 s throttle.
 
 - [OeNB sitemap.xml](https://www.oenb.at/sitemap.xml) (used, publisher terms): Used as the frontier.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

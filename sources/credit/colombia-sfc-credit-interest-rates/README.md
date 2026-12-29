@@ -13,7 +13,7 @@ Colombia's Superintendencia Financiera publishes the effective interest rate and
 | Homepage | [https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-Hist-r/w9zh-vetq](https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-Hist-r/w9zh-vetq) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here) (redistribution: conditional) |
 | Size (est.) | 38.1 GB; 14.2B tokens; tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Colombia's Superintendencia Financiera publishes the effective interest rate and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here)](https://creativecommons.org/licenses/by-sa/4.0/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Socrata SODA without app token is throttled by IP; the fetcher pages
 - [Socrata SODA API](https://dev.socrata.com/) (used, public): \$limit, \$offset, \$order paging.
 - [datos.gov.co dataset w9zh-vetq metadata](https://www.datos.gov.co/Econom-a-y-Finanzas/Tasas-de-inter-s-activas-por-tipo-de-cr-dito-Hist-r/w9zh-vetq) (consulted, open data): Column definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ JuDDGES project (Wroclaw University of Science and Technology), from orzeczenia.
 | Homepage | [https://huggingface.co/datasets/JuDDGES/pl-nsa](https://huggingface.co/datasets/JuDDGES/pl-nsa) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | No licence on the dataset card (a 2026 derivative card of this data states CC-BY-4.0) (redistribution: unknown) |
+| License | No licence on the dataset card (a 2026 derivative card of this data states CC-BY-4.0) (redistribution: unknown) |
 | Size (est.) | 48.0 GB; 2.9B tokens; text, low confidence |
 | Coverage | 2004 to 2025-03 |
 | Updated | static snapshot (to 2025-03-05); official CBOSA is continuous |
@@ -31,7 +31,7 @@ JuDDGES project (Wroclaw University of Science and Technology), from orzeczenia.
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence on the dataset card (a 2026 derivative card of this data states CC-BY-4.0)](https://huggingface.co/datasets/JuDDGES/pl-nsa). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face CDN, ungated; the datasets-server row API indexes only 
 - [JuDDGES/pl-nsa dataset card](https://huggingface.co/datasets/JuDDGES/pl-nsa) (used, unstated): Shard layout and schema.
 - [pwr-ai/JuDDGES (scrapers for CBOSA and other portals)](https://github.com/pwr-ai/JuDDGES) (consulted, see repository): Crawler of orzeczenia.nsa.gov.pl used to build the dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

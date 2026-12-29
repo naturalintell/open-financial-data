@@ -13,7 +13,7 @@ Chapter-level plain text of English open textbooks from Pressbooks (over 8,000 C
 | Homepage | [https://huggingface.co/datasets/common-pile/pressbooks](https://huggingface.co/datasets/common-pile/pressbooks) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0, CC BY-SA 4.0 or public domain per document (metadata.license on every row) (redistribution: conditional) |
+| License | CC BY 4.0, CC BY-SA 4.0 or public domain per document (metadata.license on every row) (redistribution: conditional) |
 | Size (est.) | 106.0 MB; 21.2M tokens counted (25.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2010 to 2025 |
 | Updated | static release (v0.1, 2025) |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; 450 MB download and a few minutes of CPU
 
-## Licence
+## License
 
 [CC BY 4.0, CC BY-SA 4.0 or public domain per document (metadata.license on every row)](https://huggingface.co/datasets/common-pile/pressbooks). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: Hugging Face anonymous download; shared 0.2 s per-host pace
 - [r-three/common-pile (crawlers for Pressbooks directory and OER Commons)](https://github.com/r-three/common-pile) (consulted, MIT): Search-query construction (English, CC BY / CC BY-SA / public domain) and HTML-to-text conversion.
 - [The Common Pile v0.1 (Kandpal et al., 2025, arXiv 2506.05209)](https://arxiv.org/abs/2506.05209) (consulted, CC BY 4.0): Data section on the OER sources and the licence-laundering caveat.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

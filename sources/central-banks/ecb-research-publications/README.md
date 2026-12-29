@@ -13,7 +13,7 @@ The ECB's research and flagship analysis publications: about 3,230 numbered Work
 | Homepage | [https://www.ecb.europa.eu/pub/research/working-papers/html/index.en.html](https://www.ecb.europa.eu/pub/research/working-papers/html/index.en.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | ECB copyright notice (free use with ECB cited; named working papers need permission to reproduce in other publications) (redistribution: conditional) |
+| License | ECB copyright notice (free use with ECB cited; named working papers need permission to reproduce in other publications) (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 71.0M tokens; text, medium confidence |
 | Coverage | 1999 to present |
 | Updated | weekly (working papers), 8 per year (Economic Bulletin), 2 per year (FSR) |
@@ -31,7 +31,7 @@ The ECB's research and flagship analysis publications: about 3,230 numbered Work
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB copyright notice (free use with ECB cited; named working papers need permission to reproduce in other publications)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -94,7 +94,7 @@ Rate limit: None documented; fetcher throttles per host (about 0.2-0.5 s).
 - [ECB research working paper list (IDEAS/RePEc series ecbwps)](https://ideas.repec.org/s/ecb/ecbwps.html) (consulted, RePEc terms): Alternative metadata route; the ECB's own year fragments carry abstracts and JEL directly so were used.
 - [ECB Data Portal and website open data](https://data.ecb.europa.eu/) (not used, ECB): Numeric data only; no publication API found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

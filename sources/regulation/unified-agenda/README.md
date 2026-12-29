@@ -13,7 +13,7 @@ The semi-annual government-wide plan of every rule that federal agencies expect 
 | Homepage | [https://www.reginfo.gov/public/do/eAgendaXmlReport](https://www.reginfo.gov/public/do/eAgendaXmlReport) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.0 GB; 76.0M tokens; mixed, medium confidence |
 | Coverage | 1995 to 2025 (Fall edition) |
 | Updated | semi-annual (Spring and Fall editions) |
@@ -31,7 +31,7 @@ The semi-annual government-wide plan of every rule that federal agencies expect 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.reginfo.gov/public/jsp/Utilities/faq.myjsp). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: No key and no documented limit; each file is 14-19 MB.
 - [Unified Agenda XML schema](https://www.reginfo.gov/public/xml/REGINFO_XML_Ver10262011.xsd) (consulted, public domain): Official XSD for parsing.
 - [GitHub search: reginfo unified agenda xml](https://github.com/search?q=reginfo&type=repositories) (not used, various): Searched 'reginfo' and 'unified agenda': only unrelated repositories (GSA/just\_inform, hardware register dumps). No maintained parser; the official XML is complete.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

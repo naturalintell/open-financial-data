@@ -13,7 +13,7 @@ One record per shareholder meeting at which the Norwegian sovereign wealth fund 
 | Homepage | [https://www.nbim.no/en/responsible-investment/voting/our-voting-records/](https://www.nbim.no/en/responsible-investment/voting/our-voting-records/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | NBIM API legal disclaimer and conditions (redistribution: unknown) |
+| License | NBIM API legal disclaimer and conditions (redistribution: unknown) |
 | Size (est.) | 600.0 MB; 150.0M tokens; mixed, low confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -40,7 +40,7 @@ One record per shareholder meeting at which the Norwegian sovereign wealth fund 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NBIM API legal disclaimer and conditions](https://www.nbim.no/en/responsible-investment/voting/our-voting-records/api-access-to-our-voting/). Redistribution: **unknown**.
 
@@ -88,7 +88,7 @@ Rate limit: Undocumented; community reports a key is blocked for 24 h after seve
 - [omerfarukdemir/nbimvr](https://github.com/omerfarukdemir/nbimvr) (consulted, none stated): Python client; source of the base URL https://vd.a.nbim.no/v1, x-api-key header and query endpoints. No licence so no code copied.
 - [bardlahn/nbim-voting](https://github.com/bardlahn/nbim-voting) (consulted, unspecified): Adds chunking and DB storage on top; confirms the rate-limit behaviour.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

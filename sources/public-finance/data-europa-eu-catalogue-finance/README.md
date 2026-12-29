@@ -13,7 +13,7 @@ One record per dataset in the European data portal (it harvests \~2M datasets fr
 | Homepage | [https://data.europa.eu/](https://data.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences; portal metadata under the European Commission reuse policy (generally CC BY 4.0) (redistribution: conditional) |
+| License | Per-dataset licences; portal metadata under the European Commission reuse policy (generally CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 325.0 MB; 50.1M tokens counted (111.3M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in the European data portal (it harvests \~2M datasets fr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences; portal metadata under the European Commission reuse policy (generally CC BY 4.0)](https://data.europa.eu/api/hub/search/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No documented limit; fetcher throttles per host
 
 - [data.europa.eu Search API docs](https://data.europa.eu/api/hub/search/) (used, public): Swagger for /search (q, limit, page, filter).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

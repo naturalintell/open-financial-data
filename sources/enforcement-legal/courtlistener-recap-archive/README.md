@@ -13,7 +13,7 @@ Millions of federal court filings (complaints, motions, orders, proofs of claim,
 | Homepage | [https://free.law/recap/](https://free.law/recap/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | No licence stated for the archive; US court filings (judicial orders are federal government works, party filings may carry author copyright) (redistribution: conditional) |
+| License | No licence stated for the archive; US court filings (judicial orders are federal government works, party filings may carry author copyright) (redistribution: conditional) |
 | Size (est.) | 4.9 TB; 21.6B tokens counted (24.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1980s (sparse), dense from 2009 to present |
 | Updated | continuous (crowd-sourced uploads) |
@@ -31,7 +31,7 @@ Millions of federal court filings (complaints, motions, orders, proofs of claim,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated for the archive; US court filings (judicial orders are federal government works, party filings may carry author copyright)](https://free.law/recap/). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: Anonymous S3 listing and GET, 1,000 keys per list call; no documente
 - [freelawproject/recap](https://github.com/freelawproject/recap) (consulted, BSD-2-Clause): RECAP extension and upload API (not needed for read access).
 - [CourtListener RECAP REST API v4](https://www.courtlistener.com/help/api/rest/recap/) (not used, public): Needs a free API token; S3 path is keyless.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Quarterly flattened extracts of every Form C submission (offering statements, am
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets](https://www.sec.gov/data-research/sec-markets-data/crowdfunding-offerings-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 65.0 MB; 22.0M tokens; tabular, low confidence |
 | Coverage | 2016-05 to present |
 | Updated | quarterly |
@@ -38,7 +38,7 @@ Quarterly flattened extracts of every Form C submission (offering statements, am
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -93,7 +93,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [data.gov catalogue record with the zip URLs](https://catalog.data.gov/dataset/crowdfunding-offerings-data-sets) (used, US Government): Source of the dcm.sec.gov/files/dera/data/crowdfunding-offerings-data-sets/\{yyyy\}q\{q\}\_cf.zip pattern.
 - [EDGAR Form C XML technical specification](https://www.sec.gov/edgar/filer-information/current-edgar-technical-specifications) (consulted, US Government): Schema of the underlying XML if the flattened tables are insufficient.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

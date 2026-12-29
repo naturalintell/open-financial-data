@@ -13,7 +13,7 @@ Daily risk-neutral probability distributions for average SOFR (a proxy for the p
 | Homepage | [https://www.atlantafed.org/cenfis/market-probability-tracker](https://www.atlantafed.org/cenfis/market-probability-tracker) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank of Atlanta terms of use (redistribution: unknown) |
+| License | Federal Reserve Bank of Atlanta terms of use (redistribution: unknown) |
 | Size (est.) | 8.5 MB; 4.0M tokens; tabular, medium confidence |
 | Coverage | 2023-06 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily risk-neutral probability distributions for average SOFR (a proxy for the p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of Atlanta terms of use](https://www.atlantafed.org/terms-of-use). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: Static files.
 
 - [Atlanta Fed Market Probability Tracker page and mpt\_source.zip](https://www.atlantafed.org/cenfis/market-probability-tracker) (used, Fed terms): Official data and code.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

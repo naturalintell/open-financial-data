@@ -13,7 +13,7 @@ Monthly reports of every Brazilian FIDC (Fundo de Investimento em Direitos Credi
 | Homepage | [https://dados.cvm.gov.br/dataset/fidc-doc-inf\_mensal](https://dados.cvm.gov.br/dataset/fidc-doc-inf_mensal) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page (redistribution: conditional) |
+| License | Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page (redistribution: conditional) |
 | Size (est.) | 1.9 GB; 694.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly reports of every Brazilian FIDC (Fundo de Investimento em Direitos Credi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page](http://www.opendefinition.org/licenses/odc-odbl). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; fetcher throttles per host
 - [CVM Dados Abertos portal (CKAN API and directory listings)](https://dados.cvm.gov.br/) (used, ODbL): Directory listings under /dados/FIDC/ used directly; confirmed by live fetch.
 - [Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')](https://github.com/search?q=dados.cvm.gov.br&type=repositories) (consulted, various): Confirm the directory layout; none needed beyond the official files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

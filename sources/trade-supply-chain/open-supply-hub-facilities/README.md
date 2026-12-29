@@ -13,7 +13,7 @@ A community-contributed registry of over 2.5 million production locations: facil
 | Homepage | [https://opensupplyhub.org/](https://opensupplyhub.org/) |
 | Access | api, free API key |
 | Difficulty | 5 of 5 |
-| Licence | CC BY-SA 4.0 for Facility Information (OS Hub Terms of Service s.2.2); software MIT (redistribution: conditional) |
+| License | CC BY-SA 4.0 for Facility Information (OS Hub Terms of Service s.2.2); software MIT (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 735.0M tokens; mixed, low confidence |
 | Coverage | 2016 to present |
 | Updated | continuous |
@@ -39,7 +39,7 @@ A community-contributed registry of over 2.5 million production locations: facil
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 for Facility Information (OS Hub Terms of Service s.2.2); software MIT](https://info.opensupplyhub.org/terms-of-service). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: API token required; usage tiers and request limits set per account i
 - [opensupplyhub/open-supply-hub-api-examples](https://github.com/opensupplyhub/open-supply-hub-api-examples) (consulted, unspecified): Example calls with the Authorization: Token header.
 - [OS Hub OpenAPI spec](https://opensupplyhub.org/api/docs/?format=openapi) (used, n/a): Parameters page, pageSize, detail, countries; securityDefinitions Authorization header.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

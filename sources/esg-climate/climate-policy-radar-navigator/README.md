@@ -13,7 +13,7 @@ About 21,700 'families' of climate-related documents for almost every country: n
 | Homepage | [https://app.climatepolicyradar.org/](https://app.climatepolicyradar.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (third-party terms apply to some corpora) (redistribution: conditional) |
+| License | CC BY 4.0 (third-party terms apply to some corpora) (redistribution: conditional) |
 | Size (est.) | 130.0 MB; 5.5M tokens; text, medium confidence |
 | Coverage | 1947 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ About 21,700 'families' of climate-related documents for almost every country: n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (third-party terms apply to some corpora)](https://app.climatepolicyradar.org/terms-of-use). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None published for the public API behind the Navigator app; the fetc
 - [ClimatePolicyRadar/all-document-text-data (Hugging Face)](https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data) (consulted, CC BY 4.0, gated): Parsed full text of all documents; access needs a Hugging Face login and acceptance of terms, so it is only a lead.
 - [ClimatePolicyRadar/national-climate-targets (Hugging Face)](https://huggingface.co/datasets/ClimatePolicyRadar/national-climate-targets) (consulted, CC BY 4.0): Annotated target statements from national documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Government 'checkbooks': one row per payment to a vendor by a US city or state. 
 | Homepage | [https://controllerdata.lacity.org/Payments/Checkbook-L-A-Data/pggv-e4fn](https://controllerdata.lacity.org/Payments/Checkbook-L-A-Data/pggv-e4fn) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Varies by portal: Los Angeles CC BY 4.0, Delaware and Kansas City Public Domain, Austin none stated (redistribution: conditional) |
+| License | Varies by portal: Los Angeles CC BY 4.0, Delaware and Kansas City Public Domain, Austin none stated (redistribution: conditional) |
 | Size (est.) | 11.2 GB; 4.0B tokens; tabular, low confidence |
 | Coverage | 2016 to present |
 | Updated | daily to monthly |
@@ -31,7 +31,7 @@ Government 'checkbooks': one row per payment to a vendor by a US city or state. 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Varies by portal: Los Angeles CC BY 4.0, Delaware and Kansas City Public Domain, Austin none stated](https://controllerdata.lacity.org/Purchasing/Checkbook-L-A-Data/pggv-e4fn). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

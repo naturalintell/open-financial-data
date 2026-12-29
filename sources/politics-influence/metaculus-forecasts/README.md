@@ -13,7 +13,7 @@ One record is a Metaculus post: a forecasting question with its text, resolution
 | Homepage | [https://www.metaculus.com/api/](https://www.metaculus.com/api/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Metaculus Terms of Use (redistribution: unknown) |
+| License | Metaculus Terms of Use (redistribution: unknown) |
 | Size (est.) | 120.0 MB; 34.0M tokens; mixed, low confidence |
 | Coverage | 2015 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record is a Metaculus post: a forecasting question with its text, resolution
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Metaculus Terms of Use](https://www.metaculus.com/terms-of-use/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Anonymous read is allowed; Metaculus throttles heavy callers (HTTP 4
 - [Metaculus API docs (swagger)](https://www.metaculus.com/api/) (used, n/a): Posts endpoint, limit/offset and order\_by verified live.
 - [metaculus public datasets / forecast-data repos](https://github.com/Metaculus) (consulted, varies): Official org repos; no maintained bulk export found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

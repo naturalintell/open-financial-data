@@ -13,7 +13,7 @@ Dong, Fan and Peng (FNSPID authors), hosted on Hugging Face · US · [Research, 
 | Homepage | [https://huggingface.co/datasets/Zihan1004/FNSPID](https://huggingface.co/datasets/Zihan1004/FNSPID) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (redistribution: conditional) |
+| License | CC BY-NC 4.0 (redistribution: conditional) |
 | Size (est.) | 29.0 GB; 3.2B tokens; text, medium confidence |
 | Coverage | 1999 to 2023 |
 | Updated | static (one release, 2024) |
@@ -31,7 +31,7 @@ Dong, Fan and Peng (FNSPID authors), hosted on Hugging Face · US · [Research, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Keyless Hugging Face downloads.
 - [Zdong104/FNSPID\_Financial\_News\_Dataset](https://github.com/Zdong104/FNSPID_Financial_News_Dataset) (consulted, CC BY-NC 4.0 (stated)): Authors' scraper and processing code; the published files are used directly.
 - [FNSPID paper (arXiv 2402.06698)](https://arxiv.org/abs/2402.06698) (consulted, CC BY): Describes construction and Nasdaq/Benzinga sources.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

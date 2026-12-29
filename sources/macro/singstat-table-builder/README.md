@@ -13,7 +13,7 @@ About 2,800 tables of Singapore statistics (1,050 of them time series): GDP, CPI
 | Homepage | [https://tablebuilder.singstat.gov.sg/](https://tablebuilder.singstat.gov.sg/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Singapore Open Data Licence v1.0 (redistribution: conditional) |
+| License | Singapore Open Data Licence v1.0 (redistribution: conditional) |
 | Size (est.) | 198.7 MB; 67.4M tokens; tabular, low confidence |
 | Coverage | 1960s to present |
 | Updated | monthly to annual per table |
@@ -31,7 +31,7 @@ About 2,800 tables of Singapore statistics (1,050 of them time series): GDP, CPI
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: the gateway returns 403 above a few requests per second; fetcher wai
 
 - [SingStat Table Builder API](https://tablebuilder.singstat.gov.sg/view-api/for-developers) (used, Singapore Open Data Licence v1.0): Official documentation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

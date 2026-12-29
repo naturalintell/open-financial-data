@@ -13,7 +13,7 @@ A frozen open-data snapshot of about 5.1 million German companies and their offi
 | Homepage | [https://offeneregister.de/daten/](https://offeneregister.de/daten/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 (as stated by OpenCorporates; not to be marketed as 'Handelsregister') (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (as stated by OpenCorporates; not to be marketed as 'Handelsregister') (redistribution: open) |
 | Size (est.) | 4.3 GB; 1.3B tokens; mixed, medium confidence |
 | Coverage | register state as of 2017-2019 to 2019-01 |
 | Updated | none (static snapshot, last modified February 2019) |
@@ -31,7 +31,7 @@ A frozen open-data snapshot of about 5.1 million German companies and their offi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (as stated by OpenCorporates; not to be marketed as 'Handelsregister')](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None; static file on a plain web server (observed slow, about 1 MB/s
 - [OffeneRegister data README (official)](https://offeneregister.de/daten/) (used, CC BY 4.0): File list and schema description.
 - [bundesAPI (community German open-data APIs)](https://github.com/bundesAPI) (consulted, various): Community wrappers for Handelsregister/Bundesanzeiger; their terms warn about rate limits and CAPTCHAs, so not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

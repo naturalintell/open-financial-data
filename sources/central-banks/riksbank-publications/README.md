@@ -13,7 +13,7 @@ About 1,550 English pages from the Swedish central bank's site: policy-rate pres
 | Homepage | [https://www.riksbank.se/en-gb/press-and-published/](https://www.riksbank.se/en-gb/press-and-published/) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Riksbank website terms (reuse with source credited) (redistribution: conditional) |
+| License | Riksbank website terms (reuse with source credited) (redistribution: conditional) |
 | Size (est.) | 760.0 MB; 968.0K tokens counted (1.1M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2000 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 1,550 English pages from the Swedish central bank's site: policy-rate pres
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Riksbank website terms (reuse with source credited)](https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; fetcher throttles per host.
 - [Riksbank sitemap.xml](https://www.riksbank.se/sitemap.xml) (used, Riksbank terms): URL enumeration.
 - [Riksbank SWEA API (sibling source)](https://developer.api.riksbank.se/) (not used, Riksbank terms): Numeric series, catalogued as riksbank-swea-api.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

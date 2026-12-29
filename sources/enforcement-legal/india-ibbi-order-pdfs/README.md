@@ -13,7 +13,7 @@ The order documents themselves behind the IBBI order registers: about 32,000 NCL
 | Homepage | [https://ibbi.gov.in/orders](https://ibbi.gov.in/orders) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | IBBI Website Policy: Copyright Policy (free reproduction with acknowledgement) (redistribution: conditional) |
+| License | IBBI Website Policy: Copyright Policy (free reproduction with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 34.0 GB; 240.0M tokens counted (250.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The order documents themselves behind the IBBI order registers: about 32,000 NCL
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IBBI Website Policy: Copyright Policy (free reproduction with acknowledgement)](https://ibbi.gov.in/home/website-policy). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: robots.txt disallows only login areas; fetcher throttles 0.2 s; serv
 
 - [indian-ibbi-insolvency (catalogue source of the register listings)](https://ibbi.gov.in/orders/nclt) (consulted, n/a): Same list pages; this source adds the PDF bodies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

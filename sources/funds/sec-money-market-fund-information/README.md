@@ -13,7 +13,7 @@ Monthly CSV/XML snapshots (January 2013 onward) identifying every money market f
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/money-market-fund-information](https://www.sec.gov/data-research/sec-markets-data/money-market-fund-information) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (SEC website policy) (redistribution: open) |
+| License | US federal government work (SEC website policy) (redistribution: open) |
 | Size (est.) | 45.0 MB; 750.0K tokens counted (15.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2013 to present |
 | Updated | monthly |
@@ -38,7 +38,7 @@ Monthly CSV/XML snapshots (January 2013 onward) identifying every money market f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (SEC website policy)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 - [SEC money market fund information page](https://www.sec.gov/data-research/sec-markets-data/money-market-fund-information) (used, public domain): URL pattern and irregularities from the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

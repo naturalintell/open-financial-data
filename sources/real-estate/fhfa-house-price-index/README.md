@@ -13,7 +13,7 @@ Repeat-sales house price indexes built from Fannie Mae and Freddie Mac mortgage 
 | Homepage | [https://www.fhfa.gov/data/hpi/datasets](https://www.fhfa.gov/data/hpi/datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); FHFA trademark and endorsement notice applies (redistribution: open) |
+| License | US Government work (public domain); FHFA trademark and endorsement notice applies (redistribution: open) |
 | Size (est.) | 300.0 MB; 66.0M tokens counted (110.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1975 to present |
 | Updated | monthly (monthly index), quarterly (most files), annual (county/ZIP/tract) |
@@ -31,7 +31,7 @@ Repeat-sales house price indexes built from Fannie Mae and Freddie Mac mortgage 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); FHFA trademark and endorsement notice applies](https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy). Redistribution: **open**.
 
@@ -121,7 +121,7 @@ Rate limit: None documented; files are static downloads
 - [FHFA HPI downloads page (official)](https://www.fhfa.gov/data/hpi/datasets) (used, public domain): Official static files; fetcher scrapes the download links from this page.
 - [FRED series USSTHPI and state HPI](https://fred.stlouisfed.org/series/USSTHPI) (consulted, public domain): FRED mirrors headline FHFA series; the FHFA files are the more complete source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

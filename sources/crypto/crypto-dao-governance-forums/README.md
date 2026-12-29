@@ -13,7 +13,7 @@ Full-text archives of 13 public Discourse forums where Ethereum research and DeF
 | Homepage | [https://ethresear.ch/](https://ethresear.ch/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per-forum terms; user content generally under the forum's Discourse default (CC BY-NC-SA 4.0 on some, none stated on others) (redistribution: unknown) |
+| License | Per-forum terms; user content generally under the forum's Discourse default (CC BY-NC-SA 4.0 on some, none stated on others) (redistribution: unknown) |
 | Size (est.) | 874.0 MB; 226.0M tokens; text, medium confidence |
 | Coverage | 2017 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Full-text archives of 13 public Discourse forums where Ethereum research and DeF
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-forum terms; user content generally under the forum's Discourse default (CC BY-NC-SA 4.0 on some, none stated on others)](https://ethresear.ch/tos). Redistribution: **unknown**.
 
@@ -85,7 +85,7 @@ Rate limit: Discourse anonymous rate limits (HTTP 429 when exceeded); the fetche
 - [DiscourseDL / discourse-archiver tools](https://github.com/search?q=discourse+archive+topics) (not used, varies): Generic Discourse exporters; not needed for three plain endpoints.
 - [Hugging Face crypto-governance forum datasets](https://huggingface.co/datasets?search=ethresear) (not used, varies): Static derived copies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

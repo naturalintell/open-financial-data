@@ -6,14 +6,14 @@ ANES (University of Michigan / Stanford) · US · [Politics, lobbying & public o
 
 The reference academic survey of US voters since 1948: vote choice, party identification, ideology, trust in government, views on the economy, taxes and government spending, with cumulative time-series and election-year files, plus codebooks and open-ended responses. It supports analysis of how economic perceptions and policy preferences feed political outcomes.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://electionstudies.org/data-center/](https://electionstudies.org/data-center/) |
 | Access | portal, registration |
 | Difficulty | 5 of 5 |
-| Licence | ANES terms of use (free after registration, citation required) (redistribution: not allowed) |
+| License | ANES terms of use (free after registration, citation required) (redistribution: not allowed) |
 | Size (est.) | 200.0 MB; 60.0M tokens; tabular, low confidence |
 | Coverage | 1948 to 2024 |
 | Updated | every 4 years (presidential) plus pilot studies |
@@ -30,7 +30,7 @@ What a person can do:
 2. Open the Data Center and download the 'ANES Time Series Cumulative Data File' (csv or dta) and its codebook.
 3. Save the files under data/anes/ for later parsing.
 
-## Licence
+## License
 
 [ANES terms of use (free after registration, citation required)](https://electionstudies.org/data-center/). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: Downloads require a free account and agreement to terms of use; the 
 
 - [ANES data center](https://electionstudies.org/data-center/) (not used, terms apply): Registration gated; no fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

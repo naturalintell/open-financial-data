@@ -13,7 +13,7 @@ Record-level extract of fraud and cybercrime reports made to the Canadian Anti-F
 | Homepage | [https://open.canada.ca/data/en/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f](https://open.canada.ca/data/en/dataset/6a09c998-cddb-4a22-beff-4dca67ab892f) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 75.5 MB; 12.0M tokens; tabular, medium confidence |
 | Coverage | 2021-01 to 2025-09 |
 | Updated | quarterly (last file covers to 2025-09-30; a Q4 2025 update was delayed by a system change) |
@@ -31,7 +31,7 @@ Record-level extract of fraud and cybercrime reports made to the Canadian Anti-F
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None; one 75.5 MB CSV and two definition PDFs (English and French).
 
 - [PaulYYLin/Fraud-Pattern-Analysis](https://github.com/paulyylin/fraud-pattern-analysis) (consulted, unknown): Analysis notebook on this CSV; confirms 21 columns and how to drop the French duplicates.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ For about 250 million Crossref DOIs, Unpaywall records whether a free legal copy
 | Homepage | [https://unpaywall.org/](https://unpaywall.org/) |
 | Access | api, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | CC0 for the data feed and snapshot (redistribution: open) |
+| License | CC0 for the data feed and snapshot (redistribution: open) |
 | Size (est.) | 3.0 GB; 120.0M tokens counted (400.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1900 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ For about 250 million Crossref DOIs, Unpaywall records whether a free legal copy
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 for the data feed and snapshot](https://unpaywall.org/products/data-feed). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: 100,000 calls per day per email; the API and snapshot both require a
 - [unpywall](https://github.com/unpywall/unpywall) (consulted, MIT): Python client; not installable here.
 - [Unpaywall data format](https://unpaywall.org/data-format) (consulted, CC0): Field definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Monthly CSV of every entity ever issued a Singapore UEN by ACRA, including compa
 | Homepage | [https://data.gov.sg/datasets/d\_3f960c10fed6145404ca7b821f263b87/view](https://data.gov.sg/datasets/d_3f960c10fed6145404ca7b821f263b87/view) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Singapore Open Data Licence v1.0 (redistribution: open) |
+| License | Singapore Open Data Licence v1.0 (redistribution: open) |
 | Size (est.) | 234.9 MB; 65.0M tokens; tabular, high confidence |
 | Coverage | 1903 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly CSV of every entity ever issued a Singapore UEN by ACRA, including compa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: data.gov.sg open API: moderate anonymous limits.
 
 - [data.gov.sg developer API](https://guide.data.gov.sg/developer-guide/api-overview) (used, Singapore Open Data Licence): Official poll-download flow.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

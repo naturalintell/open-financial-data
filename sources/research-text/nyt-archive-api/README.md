@@ -13,7 +13,7 @@ One call per month returns every NYT article record for that month: headline, ab
 | Homepage | [https://developer.nytimes.com/docs/archive-product/1/overview](https://developer.nytimes.com/docs/archive-product/1/overview) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | NYT Developer Terms of Use (non-commercial API use; no wholesale storage or redistribution) (redistribution: not allowed) |
+| License | NYT Developer Terms of Use (non-commercial API use; no wholesale storage or redistribution) (redistribution: not allowed) |
 | Size (est.) | 1.9 GB; 90.0M tokens counted (150.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1851-09 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ One call per month returns every NYT article record for that month: headline, ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYT Developer Terms of Use (non-commercial API use; no wholesale storage or redistribution)](https://developer.nytimes.com/terms). Redistribution: **not allowed**.
 
@@ -78,7 +78,7 @@ Rate limit: Free key: 500 requests/day and 5 per minute (12 s spacing); about 2,
 - [NYT Developer Archive API docs](https://developer.nytimes.com/docs/archive-product/1/overview) (used, terms apply): Endpoint and field list.
 - [nytimesarticle / pynytimes](https://github.com/michadenheijer/pynytimes) (consulted, MIT): Community Python client for the NYT APIs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

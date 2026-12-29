@@ -13,7 +13,7 @@ Keyless JSON API with day-ahead spot prices for European bidding zones, public n
 | Homepage | [https://api.energy-charts.info/](https://api.energy-charts.info/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Fraunhofer ISE publishing notes) (redistribution: conditional) |
+| License | CC BY 4.0 (Fraunhofer ISE publishing notes) (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 220.0M tokens counted (550.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2015 to present |
 | Updated | 15-minute to daily |
@@ -31,7 +31,7 @@ Keyless JSON API with day-ahead spot prices for European bidding zones, public n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Fraunhofer ISE publishing notes)](https://energy-charts.info/publishing-notes.html). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Fair use; fetcher throttles to 5 requests/s
 - [Energy-Charts API docs](https://api.energy-charts.info/) (used, CC BY 4.0): Endpoints and parameters from openapi.json.
 - [entsoe-py](https://github.com/EnergieID/entsoe-py) (consulted, MIT): The ENTSO-E equivalent.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

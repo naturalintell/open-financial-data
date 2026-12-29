@@ -13,7 +13,7 @@ A weekly CSV listing every corporate bond held by the Eurosystem under CSPP and 
 | Homepage | [https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html](https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (CC BY 4.0 unless stated) (redistribution: conditional) |
+| License | ECB reuse policy (CC BY 4.0 unless stated) (redistribution: conditional) |
 | Size (est.) | 300.0 KB; 110.0K tokens; tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | weekly (holdings), monthly (breakdowns) |
@@ -31,7 +31,7 @@ A weekly CSV listing every corporate bond held by the Eurosystem under CSPP and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (CC BY 4.0 unless stated)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; fetcher throttles per host
 - [ECB Data Portal / SDMX for APP holdings aggregates](https://data.ecb.europa.eu/) (consulted, ECB): Aggregates are in SDMX; the ISIN-level CSV exists only as the linked file.
 - [GitHub search CSPP\_PEPP\_corporate\_bond\_holdings](https://github.com/search?q=CSPP_PEPP_corporate_bond_holdings&type=code) (consulted, various): A few notebooks download the same weekly file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

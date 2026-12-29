@@ -6,14 +6,14 @@ African Development Bank Group · Global · [Public finance, tax & spending](../
 
 AfDB's project portfolio and documents (appraisal reports, ESIA summaries, completion reports, loan and grant agreements, procurement notices) and the Africa Information Highway data portal. Key lender to African sovereigns (AfDB, ADF, Nigeria Trust Fund).
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.afdb.org/en/projects-and-operations/project-portfolio](https://www.afdb.org/en/projects-and-operations/project-portfolio) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | See publisher terms (redistribution: unknown) |
+| License | See publisher terms (redistribution: unknown) |
 | Size (est.) | —; 60.0M tokens; text, low confidence |
 | Coverage | present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. Project documents: in a normal browser open https://www.afdb.org/en/documents and https://projectsportal.afdb.org, filter by country and document type and download; or write to the AfDB disclosure unit via https://www.afdb.org/en/contact-us for a bulk archive. (Not verifiable from scripts: all return 403 or no connection.)
 3. Save downloads in data/afdb-project-portal/manual/ for the parsing stage.
 
-## Licence
+## License
 
 [See publisher terms](https://www.afdb.org/en/projects-and-operations/project-portfolio). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 - [IATI AfDB files (publisher afdb)](https://iatiregistry.org/publisher/afdb) (consulted, open): 57 packages, \~168 MB, reachable.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

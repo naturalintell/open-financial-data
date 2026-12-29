@@ -13,7 +13,7 @@ Quarterly and annual Excel reports from the Federal Student Aid Data Center: the
 | Homepage | [https://studentaid.gov/data-center](https://studentaid.gov/data-center) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (US Department of Education) (redistribution: open) |
+| License | US Government work (public domain) (US Department of Education) (redistribution: open) |
 | Size (est.) | 334.0 MB; 30.0M tokens; tabular, low confidence |
 | Coverage | 2007 to 2026-Q3 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly and annual Excel reports from the Federal Student Aid Data Center: the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) (US Department of Education)](https://studentaid.gov/data-center). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented. About 310 static workbooks and zips (334 MB).
 
 - [studentaid.gov Data Center (portfolio, Title IV, default, composite scores pages)](https://studentaid.gov/data-center) (used, US Government work): File names read from the rendered pages with a browser; the fetcher regenerates them from patterns.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The BIS Data Portal's bulk page offers 27 datasets as zipped flat CSV with full 
 | Homepage | [https://data.bis.org/bulkdownload](https://data.bis.org/bulkdownload) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms of use: non-commercial redistribution with source citation; BIS statistics have their own terms (redistribution: conditional) |
+| License | BIS terms of use: non-commercial redistribution with source citation; BIS statistics have their own terms (redistribution: conditional) |
 | Size (est.) | 38.2 GB; 861.0M tokens counted (12.3B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1940s (policy rates and exchange rates; series dependent) to present |
 | Updated | quarterly, monthly or daily depending on dataset |
@@ -31,7 +31,7 @@ The BIS Data Portal's bulk page offers 27 datasets as zipped flat CSV with full 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of use: non-commercial redistribution with source citation; BIS statistics have their own terms](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -131,7 +131,7 @@ Rate limit: No key; static zip files, no stated limit.
 - [BIS statistics SDMX API docs](https://stats.bis.org/api-doc/v2/) (consulted, BIS terms): Alternative per-dataflow API access.
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Includes a BIS source definition.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

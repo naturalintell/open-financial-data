@@ -13,7 +13,7 @@ The annual volume combining the President's economic message, the Council of Eco
 | Homepage | [https://www.govinfo.gov/app/collection/erp](https://www.govinfo.gov/app/collection/erp) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 307.5 MB; 12.2M tokens; mixed, medium confidence |
 | Coverage | 1996 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ The annual volume combining the President's economic message, the Council of Eco
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented
 - [govinfo API](https://api.govinfo.gov/docs/) (not used, US Government work): Needs an api.data.gov key; the sitemap route is keyless.
 - [FRASER Economic Report of the President](https://fraser.stlouisfed.org/title/economic-report-president-45) (consulted, site terms): Holds 1947 onwards; fraser.stlouisfed.org was unreachable when checked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

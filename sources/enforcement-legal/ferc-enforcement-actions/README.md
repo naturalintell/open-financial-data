@@ -13,7 +13,7 @@ FERC Office of Enforcement orders approving stipulation and consent agreements, 
 | Homepage | [https://www.ferc.gov/enforcement-legal/enforcement](https://www.ferc.gov/enforcement-legal/enforcement) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 150.0 MB; 3.5M tokens; text, low confidence |
 | Coverage | 2002 to present |
 | Updated | as issued |
@@ -31,7 +31,7 @@ FERC Office of Enforcement orders approving stipulation and consent agreements, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ferc.gov/). Redistribution: **open**.
 

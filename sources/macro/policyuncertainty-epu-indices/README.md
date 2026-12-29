@@ -13,7 +13,7 @@ News-based indices of economic policy uncertainty: the daily US index since 1985
 | Homepage | [https://www.policyuncertainty.com/](https://www.policyuncertainty.com/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 10.2 MB; 3.0M tokens; tabular, low confidence |
 | Coverage | 1900 to present |
 | Updated | monthly (daily series updated with a lag) |
@@ -31,7 +31,7 @@ News-based indices of economic policy uncertainty: the daily US index since 1985
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.policyuncertainty.com/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: Static files, none documented.
 - [Economic Policy Uncertainty (FRED series USEPUINDXD, USEPUINDXM)](https://fred.stlouisfed.org/series/USEPUINDXD) (consulted, CC BY (series notes)): Headline series only.
 - [policyuncertainty.com data pages](https://www.policyuncertainty.com/us_monthly.html) (used, citation requested): Link discovery is crawled from the site pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

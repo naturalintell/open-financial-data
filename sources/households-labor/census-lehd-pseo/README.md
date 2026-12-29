@@ -13,7 +13,7 @@ Earnings percentiles (p25/p50/p75 at 1, 5 and 10 years after graduation) and ind
 | Homepage | [https://lehd.ces.census.gov/data/\#pseo](https://lehd.ces.census.gov/data/#pseo) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.5 GB; 1.7B tokens; tabular, medium confidence |
 | Coverage | 2001 to 2021 graduating cohorts, release R2026Q2 |
 | Updated | annual (releases R\{year\}Q\{n\}) |
@@ -31,7 +31,7 @@ Earnings percentiles (p25/p50/p75 at 1, 5 and 10 years after graduation) and ind
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; static files on lehd.ces.census.gov
 - [Census LEHD PSEO page and schema (official)](https://lehd.ces.census.gov/data/#pseo) (used, public domain): File names from the live listing.
 - [PSEO Explorer](https://lehd.ces.census.gov/applications/pseo/) (not used, public domain): Interactive viewer.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

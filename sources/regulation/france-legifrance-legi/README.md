@@ -13,7 +13,7 @@ The full Legifrance consolidated-law database as XML: every article (LEGIARTI), 
 | Homepage | [https://echanges.dila.gouv.fr/OPENDATA/LEGI/](https://echanges.dila.gouv.fr/OPENDATA/LEGI/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 11.0 GB; 210.0M tokens; text, low confidence |
 | Coverage | 1789 (historic versions; most content from 1990s) to present |
 | Updated | daily increments; full archive refreshed about monthly |
@@ -31,7 +31,7 @@ The full Legifrance consolidated-law database as XML: every article (LEGIARTI), 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: None published. One large static file plus daily increments.
 - [Legifrance open data presentation (DILA)](https://echanges.dila.gouv.fr/OPENDATA/LEGI/DILA_LEGI_Presentation_20170824.pdf) (consulted, Licence Ouverte): Describes the tar layout and XML structure.
 - [Legilibre / legi.py (Changaco)](https://github.com/Legilibre/legi.py) (consulted, CC0): Maintained Python tool that downloads the Freemium archive plus increments and loads them into SQLite; the logic for applying increments follows it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

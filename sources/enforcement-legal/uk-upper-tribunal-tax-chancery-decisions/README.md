@@ -13,7 +13,7 @@ Decisions of the Upper Tribunal (Tax and Chancery Chamber) since 2009: appeals o
 | Homepage | [https://www.gov.uk/tax-and-chancery-tribunal-decisions](https://www.gov.uk/tax-and-chancery-tribunal-decisions) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 490.0 MB; 14.0M tokens; text, low confidence |
 | Coverage | 2009 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Decisions of the Upper Tribunal (Tax and Chancery Chamber) since 2009: appeals o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: GOV.UK documents 10 requests/second for search; fetcher is far slowe
 
 - [GOV.UK Search API and Content API](https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html) (used, OGL v3.0 / MIT docs): Same pattern as uk-sfo-cases.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

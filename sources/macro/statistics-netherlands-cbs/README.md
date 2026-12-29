@@ -13,7 +13,7 @@ CBS's OData v3 service exposes about 6,000 tables (4,900 Dutch, 1,080 English tr
 | Homepage | [https://opendata.cbs.nl](https://opendata.cbs.nl) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (CBS open data) (redistribution: open) |
+| License | CC BY 4.0 (CBS open data) (redistribution: open) |
 | Size (est.) | 853.0 GB; 276.0B tokens; tabular, medium confidence |
 | Coverage | 1900s (table dependent) to present |
 | Updated | daily to annual per table |
@@ -31,7 +31,7 @@ CBS's OData v3 service exposes about 6,000 tables (4,900 Dutch, 1,080 English tr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (CBS open data)](https://www.cbs.nl/en-gb/about-us/website/copyright). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: No key; OData v3 pages are 10,000 rows. CBS asks for friendly use; t
 - [DBnomics](https://db.nomics.world) (not used, per provider): Does not include CBS.
 - [CBS bulk CSV route datasets.cbs.nl/CSV/CBS/nl/\{id\} (as used by the official open-data portal)](https://datasets.cbs.nl/CSV/CBS/nl/83131NED) (used, CC BY 4.0): Found by a later check; one zip per table
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

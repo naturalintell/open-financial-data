@@ -13,7 +13,7 @@ Month-end zero-coupon risk-free curves for about 30 currencies, with and without
 | Homepage | [https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures\_en](https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 64.0 MB; 26.0M tokens; tabular, low confidence |
 | Coverage | 2023 monthly zips linked on the page; some 2020-2022 dual-run and ad-hoc archives are linked as separate files to present |
 | Updated | monthly (published about 5 working days after month end) |
@@ -31,7 +31,7 @@ Month-end zero-coupon risk-free curves for about 30 currencies, with and without
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with attribution)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: No key; static downloads from eiopa.europa.eu/document/download.
 - [open-source-modelling/EIOPA\_constant\_forward\_methodology](https://github.com/open-source-modelling/EIOPA_constant_forward_methodology) (consulted, MIT): Reference code for the new extrapolation method from 2027.
 - [EIOPA RFR page and technical documentation (official)](https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en) (used, EIOPA legal notice): Source of all links; the fetcher parses the download hrefs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

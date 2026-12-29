@@ -13,7 +13,7 @@ The CSRC-designated disclosure site for every company listed in Shanghai, Shenzh
 | Homepage | [https://www.cninfo.com.cn/](https://www.cninfo.com.cn/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CNINFO terms of use; issuer documents are issuer copyright (redistribution: unknown) |
+| License | CNINFO terms of use; issuer documents are issuer copyright (redistribution: unknown) |
 | Size (est.) | 4.0 TB; 200.0B tokens; text, low confidence |
 | Coverage | 2001 to present |
 | Updated | continuous (daily) |
@@ -31,7 +31,7 @@ The CSRC-designated disclosure site for every company listed in Shanghai, Shenzh
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CNINFO terms of use; issuer documents are issuer copyright](https://www.cninfo.com.cn/new/index). Redistribution: **unknown**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented; 30 rows per page, deep paging works (page 100+ retu
 - [QuickStars/Cninfo-announcement-crawler](https://github.com/QuickStars/Cninfo-announcement-crawler) (consulted, unknown): Older crawler of the same site.
 - [AKShare (stock\_zh\_a\_disclosure\_report\_cninfo)](https://github.com/akfamily/akshare) (consulted, MIT): Wraps the same endpoint with category codes (category\_ndbg\_szsh = annual report etc.); used to confirm parameter names.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

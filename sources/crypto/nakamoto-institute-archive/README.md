@@ -13,7 +13,7 @@ Content of nakamotoinstitute.org: Satoshi Nakamoto's complete emails and forum t
 | Homepage | [https://nakamotoinstitute.org/](https://nakamotoinstitute.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | AGPL-3.0 (site code); content licences vary per work (Satoshi's writings public record, essays by their authors) (redistribution: conditional) |
+| License | AGPL-3.0 (site code); content licences vary per work (Satoshi's writings public record, essays by their authors) (redistribution: conditional) |
 | Size (est.) | 7.6 MB; 1.8M tokens counted (1.9M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1992 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Content of nakamotoinstitute.org: Satoshi Nakamoto's complete emails and forum t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [AGPL-3.0 (site code); content licences vary per work (Satoshi's writings public record, essays by their authors)](https://github.com/nakamotoinstitute/nakamotoinstitute.org/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -66,7 +66,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - [nakamotoinstitute/nakamotoinstitute.org repository](https://github.com/nakamotoinstitute/nakamotoinstitute.org) (used, AGPL-3.0): Site source with all content as markdown/JSON.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

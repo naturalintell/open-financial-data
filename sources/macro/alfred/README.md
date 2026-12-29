@@ -13,7 +13,7 @@ The archive behind FRED: for each series, every value as it was first published 
 | Homepage | [https://alfred.stlouisfed.org/](https://alfred.stlouisfed.org/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | FRED API Terms of Use (attribution; third-party series keep their own copyright) (redistribution: conditional) |
+| License | FRED API Terms of Use (attribution; third-party series keep their own copyright) (redistribution: conditional) |
 | Size (est.) | 24.0 GB; 3.6B tokens counted (6.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1776 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The archive behind FRED: for each series, every value as it was first published 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRED API Terms of Use (attribution; third-party series keep their own copyright)](https://fred.stlouisfed.org/docs/api/terms_of_use.html). Redistribution: **conditional**.
 
@@ -96,7 +96,7 @@ Rate limit: 120 requests/minute per key
 - [ALFRED data download (xlsx/csv per series)](https://alfred.stlouisfed.org/) (consulted, site terms): Web downloads per series; alfred.stlouisfed.org was unreachable when checked, API route used instead.
 - [FRED API v1 realtime documentation](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) (used, site terms): Defines the real-time period parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per US public school district per year (about 13,000 districts, 1992 onw
 | Homepage | [https://www.census.gov/programs-surveys/school-finances.html](https://www.census.gov/programs-surveys/school-finances.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.1 GB; 169.0M tokens counted (1.7B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1992 to 2024 |
 | Updated | annual (final data about 18 months after fiscal year end) |
@@ -31,7 +31,7 @@ One row per US public school district per year (about 13,000 districts, 1992 onw
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None stated; static files on www2.census.gov.
 - [Census school finance data page (official)](https://www.census.gov/programs-surveys/school-finances/data/tables.html) (used, public domain): Directory layout and file names.
 - [Urban Institute Education Data Portal (F-33 endpoint)](https://educationdata.urban.org/documentation/school-districts.html) (consulted, ODC-By): Cleaned API on the same F-33 data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

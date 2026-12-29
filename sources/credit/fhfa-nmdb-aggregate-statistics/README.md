@@ -13,7 +13,7 @@ Aggregates from the National Mortgage Database, a 5 percent sample of US first-l
 | Homepage | [https://www.fhfa.gov/data/nmdb](https://www.fhfa.gov/data/nmdb) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.4 GB; 612.0M tokens; tabular, medium confidence |
 | Coverage | 1998 to 2026-Q2 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Aggregates from the National Mortgage Database, a 5 percent sample of US first-l
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fhfa.gov/about/privacy-policy). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented.
 
 - [FHFA NMDB data dictionary and technical notes](https://www.fhfa.gov/document/nmdb-aggregate-mortgage-statistics-data-dictionary-and-technical-notes) (consulted, public): Field layout (SOURCE, FREQUENCY, GEOLEVEL, GEOID, MARKET, PERIOD, SERIESID, VALUE1).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

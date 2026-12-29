@@ -13,7 +13,7 @@ Reported judgments of the Supreme Court of India from 1950 to the present as PDF
 | Homepage | [https://registry.opendata.aws/indian-supreme-court-judgments/](https://registry.opendata.aws/indian-supreme-court-judgments/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 (compilation); judgments are public records (redistribution: conditional) |
+| License | CC-BY-4.0 (compilation); judgments are public records (redistribution: conditional) |
 | Size (est.) | 22.7 GB; 49.0M tokens; text, low confidence |
 | Coverage | 1950 to present |
 | Updated | periodic (new tar parts as judgments are added) |
@@ -31,7 +31,7 @@ Reported judgments of the Supreme Court of India from 1950 to the present as PDF
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (compilation); judgments are public records](https://registry.opendata.aws/indian-supreme-court-judgments/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Public S3 bucket; no limit documented.
 - [AWS Open Data Registry entry](https://registry.opendata.aws/indian-supreme-court-judgments/) (used, CC-BY-4.0 (dataset); judgments public): Bucket layout and metadata schema; fetcher lists the bucket and reads tars by Range.
 - [vanga/indian-court-judgments (dataset builder)](https://github.com/vanga/indian-supreme-court-judgments) (consulted, MIT): The scraper that produces the bucket from eCourts / SC site; not needed since bucket is public.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

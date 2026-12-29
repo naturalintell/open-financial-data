@@ -13,7 +13,7 @@ Keyless directory of CSV and XML market reports for Ontario's electricity market
 | Homepage | [https://reports-public.ieso.ca/public/](https://reports-public.ieso.ca/public/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | IESO Terms of Use (limited licence, copyright notice required) (redistribution: conditional) |
+| License | IESO Terms of Use (limited licence, copyright notice required) (redistribution: conditional) |
 | Size (est.) | 1.3 GB; 540.0M tokens; tabular, medium confidence |
 | Coverage | 2002 (Demand); about 90 days of price files to present |
 | Updated | hourly to daily |
@@ -31,7 +31,7 @@ Keyless directory of CSV and XML market reports for Ontario's electricity market
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IESO Terms of Use (limited licence, copyright notice required)](https://www.ieso.ca/en/Terms-of-Use). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; fetcher 5 requests/s
 
 - [gridstatus](https://github.com/gridstatus/gridstatus) (used, BSD-3-Clause): IESO module shows the PUB\_\<report\> naming; fetcher written fresh.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

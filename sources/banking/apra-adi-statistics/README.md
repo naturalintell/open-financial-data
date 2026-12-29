@@ -13,7 +13,7 @@ Quarterly Excel statistics for every Australian bank, building society and credi
 | Homepage | [https://www.apra.gov.au/quarterly-authorised-deposit-taking-institution-statistics](https://www.apra.gov.au/quarterly-authorised-deposit-taking-institution-statistics) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (APRA website) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 International (APRA website) (redistribution: conditional) |
 | Size (est.) | 3.8 MB; 1.0M tokens; tabular, medium confidence |
 | Coverage | 2004-09 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly Excel statistics for every Australian bank, building society and credi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International (APRA website)](https://www.apra.gov.au/copyright). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None published.
 
 None found. Searched: GitHub for APRA ADI statistics scrapers; none found; APRA links the workbooks directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

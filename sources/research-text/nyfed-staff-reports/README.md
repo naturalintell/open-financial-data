@@ -13,7 +13,7 @@ The New York Fed's staff working paper series: about 1,217 numbered reports sinc
 | Homepage | [https://www.newyorkfed.org/research/staff\_reports/index.html](https://www.newyorkfed.org/research/staff_reports/index.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank of New York website terms; staff reports carry a disclaimer that views are the authors' own (redistribution: conditional) |
+| License | Federal Reserve Bank of New York website terms; staff reports carry a disclaimer that views are the authors' own (redistribution: conditional) |
 | Size (est.) | 1.9 GB; 27.0M tokens counted (30.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1995 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The New York Fed's staff working paper series: about 1,217 numbered reports sinc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of New York website terms; staff reports carry a disclaimer that views are the authors' own](https://www.newyorkfed.org/terms-of-use). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 - [RePEc series fip:fednsr](https://ideas.repec.org/s/fip/fednsr.html) (consulted, site terms): Metadata and abstracts for the same reports.
 - [fed-board-feds-working-papers fetcher in this repo](https://www.federalreserve.gov/econres/feds/index.htm) (used, in-repo): URL-template probing approach reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

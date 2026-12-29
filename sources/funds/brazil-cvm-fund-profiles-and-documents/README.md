@@ -13,7 +13,7 @@ Monthly investor-base profile (shareholders by type and share of net assets), th
 | Homepage | [https://dados.cvm.gov.br/dataset/](https://dados.cvm.gov.br/dataset/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
 | Size (est.) | 16.9 GB; 5.6B tokens; tabular, low confidence |
 | Coverage | 2015 to present |
 | Updated | daily to monthly (files rebuilt on a daily schedule) |
@@ -31,7 +31,7 @@ Monthly investor-base profile (shareholders by type and share of net assets), th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) 1.0](https://dados.cvm.gov.br/dataset/fi-doc-perfil_mensal). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; fetcher throttles to one request per 0.2 s
 - [eduresser/cvm-sqlite (PyPI cvm-sqlite)](https://github.com/eduresser/cvm-sqlite) (consulted, MIT): Downloads CVM datasets into SQLite; confirmed directory names, not adapted (the CVM files are plain static CSV/zip so no client is needed).
 - [lucasan93/dadosCVM (R)](https://github.com/lucasan93/dadosCVM) (not used, none declared on GitHub): R package for fund registration data; no licence, so not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The European Investment Bank's public project lists as full Excel exports: about
 | Homepage | [https://www.eib.org/en/publications-research/eib-open-data](https://www.eib.org/en/publications-research/eib-open-data) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | No open licence stated; EIB website terms of use apply (redistribution: unknown) |
+| License | No open licence stated; EIB website terms of use apply (redistribution: unknown) |
 | Size (est.) | 2.3 MB; 1.3M tokens; mixed, medium confidence |
 | Coverage | 1959 to present |
 | Updated | daily (new signatures and pipeline entries) |
@@ -31,7 +31,7 @@ The European Investment Bank's public project lists as full Excel exports: about
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No open licence stated; EIB website terms of use apply](https://www.eib.org/en/terms-of-use.htm). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: none published; one request per export, the loans export takes about
 - [data.europa.eu: Projects financed by the EIB](https://data.europa.eu/data/datasets/projects-financed-by-the-european-investment-bank) (consulted, EU reuse): The catalogue entry points at the same EIB project portal.
 - [Zenodo: EIB projects in ACP, OCT, Africa, Asia and Latin America 1975-2023](https://zenodo.org/records/10578601) (not used, see record): A researcher extract limited to non-EU regions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

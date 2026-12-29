@@ -13,7 +13,7 @@ One record is a PredictIt market (an election, nomination, legislative or policy
 | Homepage | [https://www.predictit.org/api/marketdata/all/](https://www.predictit.org/api/marketdata/all/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | PredictIt terms of use (market data feed) (redistribution: unknown) |
+| License | PredictIt terms of use (market data feed) (redistribution: unknown) |
 | Size (est.) | 372.0 KB; 118.0K tokens; tabular, high confidence |
 | Coverage | present snapshot to present |
 | Updated | live (documented as refreshed about once a minute) |
@@ -31,7 +31,7 @@ One record is a PredictIt market (an election, nomination, legislative or policy
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PredictIt terms of use (market data feed)](https://www.predictit.org/support/terms-and-conditions). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Documented as one request per minute for the all-markets feed.
 
 - [PredictIt Market Data API (official endpoint)](https://www.predictit.org/api/marketdata/all/) (used, see terms): Endpoint fetched directly; response schema inspected live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

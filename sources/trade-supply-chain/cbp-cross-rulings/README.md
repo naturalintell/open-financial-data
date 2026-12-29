@@ -6,14 +6,14 @@ US Customs and Border Protection (Office of Trade) · US · [Trade & supply chai
 
 Full text of about 220,000 US customs rulings (New York and Headquarters rulings, 1989 onward): tariff classification, country of origin, valuation and drawback decisions for named products, each citing the HTS heading and the legal reasoning. It is the richest public prose that explains how real goods are classified and which duties they attract, but the site now gates its search and bulk-download APIs behind reCAPTCHA.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://rulings.cbp.gov/](https://rulings.cbp.gov/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.1 GB; 400.0M tokens; text, low confidence |
 | Coverage | 1989 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ What a person can do:
 3. Alternatively request the ruling dataset from CBP's Rulings and Regulations Branch or via a FOIA request at https://www.cbp.gov/site-policy-notices/foia.
 4. For automated ingestion, check whether CBP has published the HTS rulings on data.gov or Federal Register notices (CBP publishes weekly Customs Bulletin PDFs at https://www.cbp.gov/trade/rulings/bulletin-decisions, which are fetchable).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cbp.gov/site-policy-notices). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: Angular app calling /api/search, /api/bulkDownload and /api/stat/rec
 - [Customs Bulletin and Decisions (cbp.gov)](https://www.cbp.gov/trade/rulings/bulletin-decisions) (consulted, public domain): Weekly bulletin PDFs reproduce selected rulings without a CAPTCHA; see leads.
 - [Hugging Face / GitHub CROSS ruling scrapes](https://github.com/search?q=rulings.cbp.gov+scraper&type=repositories) (not used, various): Older scrapers of the pre-reCAPTCHA site; not reliable against the current API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per registered clinical study (about 616,000): sponsor and collaborat
 | Homepage | [https://clinicaltrials.gov/data-api/api](https://clinicaltrials.gov/data-api/api) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work, with submitter-owned text (redistribution: open) |
+| License | US Government work, with submitter-owned text (redistribution: open) |
 | Size (est.) | 10.7 GB; 2.8B tokens; mixed, high confidence |
 | Coverage | 1999 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per registered clinical study (about 616,000): sponsor and collaborat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work, with submitter-owned text](https://clinicaltrials.gov/about-site/terms-conditions). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: About 50 requests per minute per IP documented; helper throttles to 
 - [ClinicalTrials.gov API v2 documentation and bulk download](https://clinicaltrials.gov/data-api/about-api) (used, US Government): pageSize/pageToken pagination and /stats/size confirmed live.
 - [AACT database (CTTI)](https://aact.ctti-clinicaltrials.org/) (consulted, public (no restrictions stated by CTTI)): Postgres snapshot of the same registry requiring a free account; not needed because the API is keyless.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

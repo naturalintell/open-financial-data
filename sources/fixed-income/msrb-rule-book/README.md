@@ -6,14 +6,14 @@ Municipal Securities Rulemaking Board · US · [Fixed income & securitization](.
 
 The MSRB rule book that governs municipal bond dealers and municipal advisors: 84 rule pages (General G-1 to G-48, Administrative A-series, Definitional D-series, Informational IF-series) (fair dealing G-17, trade reporting G-14, pricing G-30, new issue disclosure G-32, pay-to-play G-37, municipal advisor conduct G-42 and others), each with the full rule text, a plain-language summary, and links to the notices, SEC filings and interpretive guidance that created or amended it. These rules define what is reported into EMMA and TRACE-style municipal trade data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules](https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | MSRB website terms of use (scraping and systematic download prohibited) (redistribution: not allowed) |
+| License | MSRB website terms of use (scraping and systematic download prohibited) (redistribution: not allowed) |
 | Size (est.) | 15.4 MB; 980.0K tokens; text, medium confidence |
 | Coverage | 1975 (rule history in each page; current text) to present |
 | Updated | as amended (several rules each year) |
@@ -24,7 +24,7 @@ The MSRB rule book that governs municipal bond dealers and municipal advisors: 8
 
 There is no fetcher. MSRB website terms of use prohibit scraping, crawling and systematic download of site content without MSRB authorisation. No fetcher is shipped. A paged crawl worked technically (tested live: 84 rule pages, 15.4 MB, about 30 s); ask MSRB for written permission via the msrb.org contact. Alternative route: current rule text via the SEC-filed SR-MSRB proposed rule changes on sec.gov, or the SEC-posted PDF filings.
 
-## Licence
+## License
 
 [MSRB website terms of use (scraping and systematic download prohibited)](https://www.msrb.org/Municipal-Securities-Rulemaking-Boards-Website-Terms-Use). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: none documented; shared client throttles to 5 req/s
 - [MSRB rule book (PDF versions)](https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules) (consulted, MSRB terms): MSRB also posts the full rule book as PDFs; HTML pages are easier to link to notices.
 - [GitHub scrapers for MSRB rules](https://github.com/search?q=msrb+rules+scraper&type=repositories) (not used, various): No maintained scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

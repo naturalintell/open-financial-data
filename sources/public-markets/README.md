@@ -51,4 +51,4 @@ Prices, quotes, trades, short interest, listings and corporate actions from exch
 | [Nasdaq TotalView-ITCH 5.0 Historical Full-Depth Order Book Archive](nasdaq-itch-historical/) | Whole trading days of every Nasdaq order book event (add, execute, cancel, delete, replace, trade, stock directory, halts, LULD, short sale… | Tested live | 2 | unknown | 644.0 GB | 0 |
 | [Index constituent changes from Wikipedia: S&P 500, 400, 600, Dow Jones, Nasdaq-100, DAX, CAC 40, FTSE 100, EURO STOXX 50, Nikkei 225, Hang Seng, NIFTY 50](wikipedia-index-constituent-changes/) | Wikitext of the editor-maintained pages that record index membership changes: effective date, ticker added, ticker removed, reason (acquisition… | Tested live | 1 | conditional | 1.5 MB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

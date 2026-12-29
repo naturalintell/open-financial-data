@@ -13,7 +13,7 @@ CoinGecko's crypto asset directory: every listed coin and token (about 20,900) w
 | Homepage | [https://docs.coingecko.com/](https://docs.coingecko.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CoinGecko API Terms of Service (redistribution: conditional) |
+| License | CoinGecko API Terms of Service (redistribution: conditional) |
 | Size (est.) | 535.0 MB; 205.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to present |
 | Updated | continuous (prices every minute or so) |
@@ -31,7 +31,7 @@ CoinGecko's crypto asset directory: every listed coin and token (about 20,900) w
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CoinGecko API Terms of Service](https://www.coingecko.com/en/api_terms). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: Public keyless tier about 5-15 calls/min and 365 days of history; a 
 - [pycoingecko](https://github.com/man-c/pycoingecko) (consulted, MIT): Community wrapper; same endpoints.
 - [Kaggle CoinGecko historical datasets](https://www.kaggle.com/datasets?search=coingecko) (not used, varies): Static snapshots of older history; licences vary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

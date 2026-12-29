@@ -13,7 +13,7 @@ The central clearing house for all US listed options publishes daily cleared con
 | Homepage | [https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest](https://www.theocc.com/market-data/market-data-reports/volume-and-open-interest) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | OCC website terms of use (redistribution: unknown) |
+| License | OCC website terms of use (redistribution: unknown) |
 | Size (est.) | 71.0 MB; 20.4M tokens; tabular, medium confidence |
 | Coverage | 2008-01 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The central clearing house for all US listed options publishes daily cleared con
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OCC website terms of use](https://www.theocc.com/terms-and-conditions). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; helper throttles to 5 requests/s.
 - [OCC Market Data Center](https://marketdata.theocc.com/) (used, OCC terms): URL parameters read from the OCC volume query pages and verified live.
 - [GitHub search: marketdata.theocc.com scrapers](https://github.com/search?q=marketdata.theocc.com&type=code) (consulted, various): Small one-off scripts calling daily-volume-statistics; none maintained as a library.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

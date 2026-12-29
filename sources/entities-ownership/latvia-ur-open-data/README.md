@@ -13,7 +13,7 @@ Register of Enterprises of the Republic of Latvia (Uzņēmumu reģistrs) · LV �
 | Homepage | [https://data.gov.lv/dati/lv/organization/ur](https://data.gov.lv/dati/lv/organization/ur) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 785.0 MB; 279.4M tokens; tabular, medium confidence |
 | Coverage | 1990s to present |
 | Updated | daily to monthly depending on dataset |
@@ -31,7 +31,7 @@ Register of Enterprises of the Republic of Latvia (Uzņēmumu reģistrs) · LV �
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://data.gov.lv/dati/lv/organization/ur). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented (CKAN API and static files).
 - [data.gov.lv CKAN API (official)](https://data.gov.lv/dati/lv/api/3) (used, CC0): Standard CKAN package\_search and resource URLs.
 - [ckanapi / ckan-bulk tools](https://github.com/ckan/ckanapi) (consulted, MIT): Generic CKAN clients; the fetcher uses the same endpoints directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

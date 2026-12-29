@@ -13,7 +13,7 @@ PBGC's published statistics on the private-sector defined-benefit pension insura
 | Homepage | [https://www.pbgc.gov/open/index](https://www.pbgc.gov/open/index) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 98.3 MB; 7.0M tokens; mixed, low confidence |
 | Coverage | 1975 to 2025 |
 | Updated | annual (data tables), periodic (plan lists) |
@@ -31,7 +31,7 @@ PBGC's published statistics on the private-sector defined-benefit pension insura
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.pbgc.gov/about/policies/website). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented
 - [PBGC Open Government data sets](https://www.pbgc.gov/open/index) (used, US Gov): Official machine-readable list; link discovery follows it.
 - [catalog.data.gov PBGC datasets](https://catalog.data.gov/dataset/pension-insurance-data-table) (consulted, US Gov): Catalogue entry pointing to the same pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ KAP is the official platform where every Borsa Istanbul issuer, fund, intermedia
 | Homepage | [https://www.kap.org.tr/en/](https://www.kap.org.tr/en/) |
 | Access | scrape, no key |
 | Difficulty | 4 of 5 |
-| Licence | KAP / MKK terms (not retrievable) (redistribution: unknown) |
+| License | KAP / MKK terms (not retrievable) (redistribution: unknown) |
 | Size (est.) | 4.2 GB; 1.1B tokens; text, low confidence |
 | Coverage | 2009 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ KAP is the official platform where every Borsa Istanbul issuer, fund, intermedia
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [KAP / MKK terms (not retrievable)](https://www.kap.org.tr/en/). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; the fetcher keeps the shared 0.2 s per-host throttl
 
 - [kap-scraper / pykap community projects](https://github.com/search?q=kap.org.tr) (not used, various): Hobby scrapers that call the internal POST API; they break on site changes and were not verified. The per-disclosure page route used here is independent of them.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

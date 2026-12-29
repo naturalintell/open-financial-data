@@ -13,7 +13,7 @@ About 1,120 base dataflows (5,080 including pre-cut views) from ISTAT: national 
 | Homepage | [https://esploradati.istat.it/databrowser/](https://esploradati.istat.it/databrowser/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (some English pages still state CC BY 3.0 IT) (redistribution: conditional) |
+| License | CC BY 4.0 (some English pages still state CC BY 3.0 IT) (redistribution: conditional) |
 | Size (est.) | 5.6 GB; 2.0B tokens; tabular, low confidence |
 | Coverage | 1920s to present |
 | Updated | continuous per dataflow |
@@ -31,7 +31,7 @@ About 1,120 base dataflows (5,080 including pre-cut views) from ISTAT: national 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (some English pages still state CC BY 3.0 IT)](https://www.istat.it/note-legali/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: about 5 queries per minute (stated by ISTAT; heavier use gets blocke
 - [istatapi (PyPI)](https://github.com/Attol8/istatapi) (consulted, Apache-2.0): Confirms endpoint, 5/min limit and dataflow naming.
 - [ISTAT SDMX docs](https://www.istat.it/en/data/web-services/) (used, CC BY 4.0): REST syntax.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

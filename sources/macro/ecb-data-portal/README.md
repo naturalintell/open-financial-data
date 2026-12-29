@@ -13,7 +13,7 @@ The ECB Data Portal (successor of the Statistical Data Warehouse) serves about 1
 | Homepage | [https://data.ecb.europa.eu](https://data.ecb.europa.eu) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ECB copyright and reuse policy (free reuse with source citation; not CC BY 4.0) (redistribution: conditional) |
+| License | ECB copyright and reuse policy (free reuse with source citation; not CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 15.0 GB; 4.9B tokens counted (5.8B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1960s (series dependent) to present |
 | Updated | daily (EXR, EST) to quarterly |
@@ -31,7 +31,7 @@ The ECB Data Portal (successor of the Statistical Data Warehouse) serves about 1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB copyright and reuse policy (free reuse with source citation; not CC BY 4.0)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -137,7 +137,7 @@ Rate limit: No key. The server is slow on big flows: lastNObservations=1 on SPF 
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): SDMX client with an ECB source.
 - [opensdmx](https://github.com/ondata/opensdmx) (consulted, MIT): CLI supporting the ECB endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

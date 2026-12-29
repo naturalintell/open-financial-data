@@ -13,7 +13,7 @@ About 1,050 published audit report PDFs (plus \~300 Markdown reports): Sherlock'
 | Homepage | [https://github.com/sherlock-protocol/sherlock-reports](https://github.com/sherlock-protocol/sherlock-reports) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Trail of Bits publications CC-BY-SA-4.0; Sherlock and Pashov repositories have no licence file (redistribution: conditional) |
+| License | Trail of Bits publications CC-BY-SA-4.0; Sherlock and Pashov repositories have no licence file (redistribution: conditional) |
 | Size (est.) | 1.1 GB; 11.5M tokens; text, medium confidence |
 | Coverage | 2013 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 1,050 published audit report PDFs (plus \~300 Markdown reports): Sherlock'
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Trail of Bits publications CC-BY-SA-4.0; Sherlock and Pashov repositories have no licence file](https://github.com/trailofbits/publications/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [trailofbits/publications repository](https://github.com/trailofbits/publications) (used, CC-BY-SA-4.0)
 - [spearbit/portfolio](https://github.com/spearbit/portfolio) (not used, none): Holds only 12 slide decks now; reports moved to Cantina.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Company and organisation items from Wikidata reduced to a slim record: names, al
 | Homepage | [https://www.wikidata.org/](https://www.wikidata.org/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 910.0 MB; 379.2M tokens; tabular, low confidence |
 | Coverage | 2012 to present |
 | Updated | weekly dumps |
@@ -31,7 +31,7 @@ Company and organisation items from Wikidata reduced to a slim record: names, al
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing). Redistribution: **open**.
 
@@ -102,7 +102,7 @@ Rate limit: Dump servers allow a couple of connections; the query.wikidata.org S
 - [maxlath/wikibase-dump-filter](https://github.com/maxlath/wikibase-dump-filter) (consulted, MIT): Node CLI that filters the dump by claims; the same filter logic is reimplemented in Python here.
 - [Wikidata Toolkit](https://github.com/Wikidata/Wikidata-Toolkit) (not used, Apache-2.0): Java toolkit.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Bundesbank time-series dataflows downloaded as whole zips: BBSIS capital market 
 | Homepage | [https://www.bundesbank.de/en/statistics](https://www.bundesbank.de/en/statistics) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Deutsche Bundesbank website terms of use (source attribution) (redistribution: conditional) |
+| License | Deutsche Bundesbank website terms of use (source attribution) (redistribution: conditional) |
 | Size (est.) | 66.2 MB; 22.8M tokens; tabular, medium confidence |
 | Coverage | 1972 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Bundesbank time-series dataflows downloaded as whole zips: BBSIS capital market 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Deutsche Bundesbank website terms of use (source attribution)](https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented
 - [Bundesbank SDMX REST API docs](https://api.statistiken.bundesbank.de/doc/index.html) (used, Bundesbank terms): Documented Accept type application/vnd.bbk.data+csv-zip for whole dataflows.
 - [bundesbank-sdmx / pandasdmx Bundesbank source](https://github.com/dr-leo/pandaSDMX) (consulted, Apache-2.0): SDMX clients; Bundesbank API is its own dialect.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

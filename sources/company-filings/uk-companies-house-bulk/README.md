@@ -13,7 +13,7 @@ A CSV snapshot with one row per live company on the UK register (about 5.7 milli
 | Homepage | [https://download.companieshouse.gov.uk/en\_output.html](https://download.companieshouse.gov.uk/en_output.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 2.8 GB; 1.1B tokens; tabular, high confidence |
 | Coverage | current register (dissolved companies drop out after about 6 years) to present |
 | Updated | monthly snapshot (published within the first days of each month) |
@@ -31,7 +31,7 @@ A CSV snapshot with one row per live company on the UK register (about 5.7 milli
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -127,7 +127,7 @@ Rate limit: None documented; static files on S3. Files are only available for th
 
 - [Companies House Free Company Data Product docs (official)](https://resources.companieshouse.gov.uk/legacy/dataProducts.shtml) (used, OGL v3.0): Official listing page and file naming; fetcher reads the file name from the listing instead of hard-coding the date.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per World Bank document (financing and loan agreements, project appra
 | Homepage | [https://documents.worldbank.org/](https://documents.worldbank.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | World Bank terms and conditions: non-commercial use unless otherwise stated; many publications CC BY 4.0 (redistribution: conditional) |
+| License | World Bank terms and conditions: non-commercial use unless otherwise stated; many publications CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 44.0 GB; 5.7B tokens counted (7.2B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1950s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per World Bank document (financing and loan agreements, project appra
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [World Bank terms and conditions: non-commercial use unless otherwise stated; many publications CC BY 4.0](https://www.worldbank.org/en/about/legal/terms-and-conditions). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: No documented limit; the API refuses skip \> 100,000 so listing is p
 
 - [World Bank Documents & Reports API](https://documents.worldbank.org/en/publication/documents-reports/api) (used, public): Parameters rows, os, strdate, enddate, fl, srt documented there; skip cap observed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

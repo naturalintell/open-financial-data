@@ -48,4 +48,4 @@ Who a legal entity is and who stands behind it: identifiers, beneficial owners, 
 | [SEC Schedule 13D and 13G beneficial ownership filings](sec-13d-13g/) | Filings by anyone who acquires more than 5% of a class of voting equity: the filer(s), subject company, CUSIP, number of shares and percent of class… | Tested live | 3 | open | 37.5 GB | 0 |
 | [Wikidata full entity dump (general knowledge graph incl. companies, people, instruments)](wikidata-entity-dump/) | Every Wikidata item, property and lexeme-free entity as one JSON object per line: multilingual labels, descriptions and aliases, all statements with… | Tested live | 1 | open | 1.1 TB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

@@ -13,7 +13,7 @@ Two BIS data-portal datasets: daily policy rates for about 40 central banks goin
 | Homepage | [https://data.bis.org/topics/CBPOL](https://data.bis.org/topics/CBPOL) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS statistics terms (attribution) (redistribution: conditional) |
+| License | BIS statistics terms (attribution) (redistribution: conditional) |
 | Size (est.) | 741.8 MB; 29.2M tokens counted (195.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1946 to present |
 | Updated | daily (policy rates), annual (assets) |
@@ -31,7 +31,7 @@ Two BIS data-portal datasets: daily policy rates for about 40 central banks goin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS statistics terms (attribution)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -107,7 +107,7 @@ Rate limit: None documented; static zips
 - [BIS Data Portal bulk download](https://data.bis.org/bulkdownload) (used, BIS terms): Official flat CSV zips.
 - [BIS SDMX API v2](https://stats.bis.org/api-doc/v2/) (consulted, BIS terms): Keyless API; not needed for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

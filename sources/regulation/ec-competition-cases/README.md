@@ -13,7 +13,7 @@ The Commission's register of competition cases: antitrust and cartel decisions (
 | Homepage | [https://competition-cases.ec.europa.eu/](https://competition-cases.ec.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
+| License | CC BY 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 1.2 GB; 59.0M tokens; mixed, low confidence |
 | Coverage | 1990 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Commission's register of competition cases: antitrust and cartel decisions (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Commission reuse policy, Decision 2011/833/EU)](https://commission.europa.eu/legal-notice_en). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: No documented limit. The search service returns at most 10,000 resul
 - [Competition case search (the public web app)](https://competition-cases.ec.europa.eu/) (used, CC BY 4.0 (Commission reuse policy)): The fetcher calls the same search service the app calls; endpoint, query shape and the attachment URL pattern were read from the app's runtime configuration and published JavaScript.
 - [DG COMP case pages and decision PDFs](https://ec.europa.eu/competition/) (used, CC BY 4.0 (Commission reuse policy)): Host of the PDF documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

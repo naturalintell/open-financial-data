@@ -13,7 +13,7 @@ A registry that republishes national, regional and municipal public procurement 
 | Homepage | [https://data.open-contracting.org/](https://data.open-contracting.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Varies per publisher (mostly CC BY 4.0, CC0 or national open licences) (redistribution: conditional) |
+| License | Varies per publisher (mostly CC BY 4.0, CC0 or national open licences) (redistribution: conditional) |
 | Size (est.) | 315.0 GB; 53.9B tokens counted (98.0B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | varies by publisher (2007 onward) to present |
 | Updated | monthly-to-daily depending on publisher |
@@ -31,7 +31,7 @@ A registry that republishes national, regional and municipal public procurement 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Varies per publisher (mostly CC BY 4.0, CC0 or national open licences)](https://data.open-contracting.org/en/). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: None published; downloads redirect to a CDN. The registry says it ra
 - [open-contracting/kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): OCP's Scrapy-based collector for the original publisher APIs (one spider per country), for sources that need live collection rather than the registry copy.
 - [open-contracting/pelican / data-registry](https://github.com/open-contracting/data-registry) (consulted, BSD-3-Clause): Code of the registry itself.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

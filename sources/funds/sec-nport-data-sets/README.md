@@ -13,7 +13,7 @@ Structured extracts of Form N-PORT monthly portfolio reports that registered fun
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets](https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 67.2 GB; 2.2B tokens counted (22.4B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2019-10 to present |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Structured extracts of Form N-PORT monthly portfolio reports that registered fun
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -106,7 +106,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files.
 - [sec-nport (PyPI)](https://pypi.org/project/sec-nport) (consulted, unverified): Per-filing N-PORT downloader; not needed because bulk quarterly files exist.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

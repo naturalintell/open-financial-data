@@ -13,7 +13,7 @@ The WTO's statistical datasets: the OECD-WTO Balanced Trade in Services database
 | Homepage | [https://stats.wto.org/](https://stats.wto.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | WTO statistics: no reuse licence found on the data pages (redistribution: unknown) |
+| License | WTO statistics: no reuse licence found on the data pages (redistribution: unknown) |
 | Size (est.) | 3.2 GB; 1.3B tokens counted (1.9B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2005 to present |
 | Updated | annual (BaTIS each November); API updated as data arrive |
@@ -31,7 +31,7 @@ The WTO's statistical datasets: the OECD-WTO Balanced Trade in Services database
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [WTO statistics: no reuse licence found on the data pages](https://www.wto.org/english/res_e/statis_e/trade_datasets_e.htm). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: None for the bulk zips; the Time Series API needs a free subscriptio
 - [wtoapi / pywto wrappers on GitHub](https://github.com/search?q=api.wto.org+timeseries&type=code) (consulted, various): Small community wrappers around the same endpoints; not needed.
 - [OECD-WTO BaTIS methodology](https://www.wto.org/english/res_e/statis_e/trade_datasets_e.htm) (consulted, WTO terms): Bulk file layout and codes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per Form 8-K (and 8-K/A, 8-K12B) with CIK, company name, tickers, access
 | Homepage | [https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip](https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | U.S. government work, public domain (SEC.gov website policy) (redistribution: open) |
+| License | U.S. government work, public domain (SEC.gov website policy) (redistribution: open) |
 | Size (est.) | 520.0 MB; 22.9M tokens counted (153.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2001 to present |
 | Updated | daily (re-extract from the nightly submissions.zip) |
@@ -38,7 +38,7 @@ One row per Form 8-K (and 8-K/A, 8-K12B) with CIK, company name, tickers, access
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work, public domain (SEC.gov website policy)](https://www.sec.gov/privacy#dissemination). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: SEC fair access: 10 requests/second and a User-Agent with a contact 
 - [sec-edgar-company-submissions (this directory)](https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip) (used, public domain): Same zip; this source is the 8-K projection.
 - [sec-api.io / EDGAR 8-K item parsers](https://github.com/search?q=edgar+8-K+items+acceptanceDateTime) (consulted, various): Community parsers confirm the items field semantics.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

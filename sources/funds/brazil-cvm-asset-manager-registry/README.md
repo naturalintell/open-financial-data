@@ -13,7 +13,7 @@ Registers of every CVM-authorised portfolio manager and administrator (legal ent
 | Homepage | [https://dados.cvm.gov.br/dataset/adm\_cart-cad](https://dados.cvm.gov.br/dataset/adm_cart-cad) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page (redistribution: conditional) |
+| License | Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page (redistribution: conditional) |
 | Size (est.) | 4.3 MB; 1.4M tokens; tabular, medium confidence |
 | Coverage | historic register to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Registers of every CVM-authorised portfolio manager and administrator (legal ent
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Database License (ODbL) 1.0, as stated on each dados.cvm.gov.br dataset page](http://www.opendefinition.org/licenses/odc-odbl). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; fetcher throttles per host
 - [CVM Dados Abertos portal (CKAN API and directory listings)](https://dados.cvm.gov.br/) (used, ODbL): Directory listings under /dados/ADM\_CART/ used directly; confirmed by live fetch.
 - [Community CVM scrapers on GitHub/PyPI (e.g. search 'dados.cvm.gov.br informe diario')](https://github.com/search?q=dados.cvm.gov.br&type=repositories) (consulted, various): Confirm the directory layout; none needed beyond the official files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

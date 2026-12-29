@@ -13,7 +13,7 @@ The disclosure site of the New Third Board, China's over-the-counter market for 
 | Homepage | [https://www.neeq.com.cn/disclosure/announcement.html](https://www.neeq.com.cn/disclosure/announcement.html) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | NEEQ website terms (not stated for reuse) (redistribution: unknown) |
+| License | NEEQ website terms (not stated for reuse) (redistribution: unknown) |
 | Size (est.) | 11.3 GB; 7.5B tokens; text, low confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The disclosure site of the New Third Board, China's over-the-counter market for 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NEEQ website terms (not stated for reuse)](https://www.neeq.com.cn/). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented. Index returns a fixed 20 rows per page; the fetcher
 
 - [SenticNet/neeq-annual-reports](https://github.com/SenticNet/neeq-annual-reports) (consulted, none stated in the repository): Research dataset of NEEQ annual reports (repo exists, no licence file); size not checked, not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

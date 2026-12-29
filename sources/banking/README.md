@@ -73,4 +73,4 @@ Bank balance sheets, call reports, supervisory data, branch networks and deposit
 | [NCUA Letters to Credit Unions and Letters to Federal Credit Unions (full text)](ncua-letters-to-credit-unions/) | The NCUA's supervisory letters: guidance on examination priorities, third-party risk, cybersecurity incident notification, consumer lending and… | Tested live | 1 | open | 8.8 MB | 295.0K |
 | [IMF Financial Access Survey (FAS)](imf-financial-access-survey/) | Supply-side financial inclusion statistics for about 189 jurisdictions since 2004: commercial bank branches and ATMs, deposit and loan accounts and… | Blocked | 5 | conditional | 39.9 MB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

@@ -13,7 +13,7 @@ DOI metadata from DataCite, the registry used by university repositories, Zenodo
 | Homepage | [https://api.datacite.org/](https://api.datacite.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 for DataCite metadata (redistribution: open) |
+| License | CC0 1.0 for DataCite metadata (redistribution: open) |
 | Size (est.) | 1.8 GB; 123.0M tokens counted (410.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2011 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ DOI metadata from DataCite, the registry used by university repositories, Zenodo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 for DataCite metadata](https://support.datacite.org/docs/datacite-public-data-file). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: Public API, no key; shared 0.2 s per-host pace (DataCite documents 3
 - [DataCite Public Data File](https://support.datacite.org/docs/datacite-public-data-file) (consulted, CC0): Annual full dump of all 60M+ DOIs; the API filter avoids downloading everything but the dump is the route for a complete harvest.
 - [pydatacite / datacite-rest clients](https://pypi.org/project/datacite/) (not used, BSD): Not needed for read-only paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

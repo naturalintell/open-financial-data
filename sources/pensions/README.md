@@ -43,4 +43,4 @@ Pension plans, retirement systems and sovereign funds: filings, holdings, actuar
 | [OECD Global Pension Statistics and Pensions at a Glance](oecd-pension-statistics/) | Country-by-country statistics for 90+ jurisdictions on asset-backed pension arrangements: total assets by plan and vehicle type, asset allocation… | Tested live | 1 | conditional | 262.0 MB | 0 |
 | [Statistics Canada pension plan and pension fund tables](statcan-pension-statistics/) | 52 full-table CSVs on Canadian pensions: registered pension plans (members and assets by size, sector, industry, funding instrument, contribution… | Tested live | 1 | open | 155.5 MB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

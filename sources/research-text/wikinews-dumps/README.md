@@ -13,7 +13,7 @@ Wikitext XML dumps of the Wikinews editions (English plus 37 others: Russian, Fr
 | Homepage | [https://dumps.wikimedia.org/enwikinews/](https://dumps.wikimedia.org/enwikinews/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 2.5 (original Wikinews articles; some pages carry other CC versions or are public domain, see each page) (redistribution: conditional) |
+| License | CC BY 2.5 (original Wikinews articles; some pages carry other CC versions or are public domain, see each page) (redistribution: conditional) |
 | Size (est.) | 6.4 GB; 72.0M tokens; text, low confidence |
 | Coverage | 2004 to present |
 | Updated | twice monthly dumps |
@@ -31,7 +31,7 @@ Wikitext XML dumps of the Wikinews editions (English plus 37 others: Russian, Fr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 2.5 (original Wikinews articles; some pages carry other CC versions or are public domain, see each page)](https://en.wikinews.org/wiki/Wikinews:Copyright). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Keyless; Wikimedia asks for at most two parallel connections and an 
 - [Wikimedia dumps](https://dumps.wikimedia.org/) (used, CC BY-SA / public domain): URL scheme and latest-symlink layout taken from the official dump index.
 - [WikiExtractor](https://github.com/attardi/wikiextractor) (not used, AGPL-3.0): AGPL; mwparserfromhell (MIT) is the safe parser for the collection run.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

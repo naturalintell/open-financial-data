@@ -13,7 +13,7 @@ The ABS Data API serves about 1,230 dataflows as SDMX: monthly and quarterly CPI
 | Homepage | [https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide](https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis/data-api-user-guide) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (redistribution: open) |
+| License | Creative Commons Attribution 4.0 International (redistribution: open) |
 | Size (est.) | 24.0 GB; 10.4B tokens; tabular, low confidence |
 | Coverage | 1948 (series dependent) to present |
 | Updated | monthly to quinquennial per dataflow |
@@ -31,7 +31,7 @@ The ABS Data API serves about 1,230 dataflows as SDMX: monthly and quarterly CPI
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: No key; no hard limit stated in the user guide pages read; one HTTP/
 - [readabs (R)](https://github.com/MattCowgill/readabs) (consulted, GitHub shows NOASSERTION): R package for ABS time series (older catalogue-number route).
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): SDMX client that can address the ABS service.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

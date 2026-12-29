@@ -13,7 +13,7 @@ The documents themselves behind the CVM IPE index: about 750,000 PDFs (Fato Rele
 | Homepage | [https://dados.cvm.gov.br/dataset/cia\_aberta-doc-ipe](https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) 1.0 (index dataset, as stated on the CVM portal) (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) 1.0 (index dataset, as stated on the CVM portal) (redistribution: conditional) |
 | Size (est.) | 288.1 GB; 2.8B tokens; text, low confidence |
 | Coverage | 2003 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The documents themselves behind the CVM IPE index: about 750,000 PDFs (Fato Rele
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) 1.0 (index dataset, as stated on the CVM portal)](https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: dados.cvm.gov.br robots.txt asks Crawl-Delay 10 for the data portal 
 
 - [CVM Dados Abertos portal](https://dados.cvm.gov.br/dataset/cia_aberta-doc-ipe) (used, open data): Official bulk index; link pattern used as the download route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

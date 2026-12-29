@@ -13,7 +13,7 @@ Daily and weekly county, city and state series assembled from private-sector dat
 | Homepage | [https://tracktherecovery.org/](https://tracktherecovery.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Citation required (accompanying paper); no explicit open licence file in the repository (redistribution: conditional) |
+| License | Citation required (accompanying paper); no explicit open licence file in the repository (redistribution: conditional) |
 | Size (est.) | 790.0 MB; 450.0M tokens counted (600.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2020 to 2026 |
 | Updated | updated through the repository's last push (December 2026); some series ended 2022-2023 |
@@ -31,7 +31,7 @@ Daily and weekly county, city and state series assembled from private-sector dat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Citation required (accompanying paper); no explicit open licence file in the repository](https://github.com/OpportunityInsights/EconomicTracker). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: GitHub contents API 60 requests/hour unauthenticated (one call neede
 - [OpportunityInsights/EconomicTracker](https://github.com/OpportunityInsights/EconomicTracker) (used, citation requested (no licence file)): The data repository itself is the bulk source; the fetcher lists its data/ folder through the contents API.
 - [tracktherecovery.org methodology](https://tracktherecovery.org/) (consulted, citation requested): Series definitions and partner list.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

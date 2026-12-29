@@ -13,7 +13,7 @@ EIA's complete statistical series as keyless bulk downloads: 29 zips, each a lin
 | Homepage | [https://www.eia.gov/opendata/bulk/](https://www.eia.gov/opendata/bulk/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 10.2 GB; 5.2B tokens; tabular, medium confidence |
 | Coverage | 1949 to present |
 | Updated | daily to annual by dataset (most weekly/monthly) |
@@ -31,7 +31,7 @@ EIA's complete statistical series as keyless bulk downloads: 29 zips, each a lin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.eia.gov/about/copyrights_reuse.php). Redistribution: **open**.
 
@@ -112,7 +112,7 @@ Rate limit: None documented for bulk files
 - [systemcatch/eiapy](https://github.com/systemcatch/eiapy) (not used, MIT): Client for the keyed API v1/v2; not needed because the bulk files are keyless.
 - [EIA API v2 documentation](https://www.eia.gov/opendata/documentation.php) (consulted, US Government work): REST route (free key, 5,000 rows per request) for incremental updates.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

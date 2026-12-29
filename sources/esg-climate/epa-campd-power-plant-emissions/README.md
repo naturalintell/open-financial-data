@@ -13,7 +13,7 @@ Measured emissions of SO2, NOx and CO2 (mass and rate), gross load, steam load, 
 | Homepage | [https://campd.epa.gov/data/bulk-data-files](https://campd.epa.gov/data/bulk-data-files) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 155.0 GB; 0 tokens counted (50.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1995 to present |
 | Updated | quarterly (hourly and daily files updated with each quarterly submission) |
@@ -31,7 +31,7 @@ Measured emissions of SO2, NOx and CO2 (mass and rate), gross load, steam load, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://campd.epa.gov/data/bulk-data-files). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None stated. The bulk-files listing/metadata API needs a key; the CS
 - [US-EPA-CAMD/easey-campd-bulk-files / CAMD API](https://github.com/US-EPA-CAMD) (consulted, CC0): API source repositories; the keyed API is not used.
 - [Zenodo mirrors of CAMPD daily emissions by state](https://zenodo.org/records/15047671) (consulted, CC-BY): Third-party copies of the same files, confirming the file naming.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every quarterly report on Forms 10-Q and 10-QSB with amendments: unaudited state
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 200.0 GB; 0 tokens counted (22.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Every quarterly report on Forms 10-Q and 10-QSB with amendments: unaudited state
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Per-company filing downloader; confirms the Archives/edgar/data URL pattern. Per-ticker only, so not used for bulk.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

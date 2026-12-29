@@ -13,7 +13,7 @@ Structured extracts of the annual financial disclosure reports that US federal j
 | Homepage | [https://www.courtlistener.com/financial-disclosures/](https://www.courtlistener.com/financial-disclosures/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free Law Project bulk data terms (public records) (redistribution: conditional) |
+| License | Free Law Project bulk data terms (public records) (redistribution: conditional) |
 | Size (est.) | 385.5 MB; 155.0M tokens; tabular, medium confidence |
 | Coverage | 2005 to present |
 | Updated | quarterly snapshots |
@@ -31,7 +31,7 @@ Structured extracts of the annual financial disclosure reports that US federal j
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free Law Project bulk data terms (public records)](https://www.courtlistener.com/help/api/bulk-data/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: S3 public bucket; no documented limit.
 - [CourtListener bulk-data documentation](https://www.courtlistener.com/help/api/bulk-data/) (used, FLP): S3 layout and quarterly cadence.
 - [freelawproject/financial-disclosure-reports](https://github.com/freelawproject/financial-disclosure-reports) (consulted, GPL): FLP's extraction code for the PDF disclosures.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

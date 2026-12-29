@@ -13,7 +13,7 @@ Foreign holdings of US Treasury securities by country (major foreign holders fro
 | Homepage | [https://home.treasury.gov/data/treasury-international-capital-tic-system](https://home.treasury.gov/data/treasury-international-capital-tic-system) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (17 USC 105) (redistribution: open) |
+| License | US Government work (17 USC 105) (redistribution: open) |
 | Size (est.) | 6.7 MB; 2.8M tokens; tabular, high confidence |
 | Coverage | 1977 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Foreign holdings of US Treasury securities by country (major foreign holders fro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 USC 105)](https://home.treasury.gov/data/treasury-international-capital-tic-system). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None; 14 small files
 
 - [Treasury TIC data page](https://home.treasury.gov/data/treasury-international-capital-tic-system) (used, US Government): File names taken from the official TIC release pages and verified by HEAD requests.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

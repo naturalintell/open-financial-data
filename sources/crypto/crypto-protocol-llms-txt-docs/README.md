@@ -13,7 +13,7 @@ The complete documentation of a few hundred crypto projects as one markdown file
 | Homepage | [https://llmstxt.org/](https://llmstxt.org/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per project; most docs are published openly, some under MIT/CC (redistribution: unknown) |
+| License | Per project; most docs are published openly, some under MIT/CC (redistribution: unknown) |
 | Size (est.) | 100.0 MB; 27.0M tokens counted (30.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2024-01-01 to present |
 | Updated | continuous (docs sites rebuild on publish) |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; under two hours; about 15,000 requests plus about 100 MB of transfer
 
-## Licence
+## License
 
 [Per project; most docs are published openly, some under MIT/CC](https://llmstxt.org/). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: Plain static GETs, one request pair per host; no published limit
 - [DefiLlama API](https://api.llama.fi/protocols) (used, free API): Host list
 - [thedaviddias/llms-txt-hub](https://github.com/thedaviddias/llms-txt-hub) (consulted, see repo (no licence file found at a later check)): Directory of llms.txt sites; general, not crypto-specific
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

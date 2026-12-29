@@ -13,7 +13,7 @@ One record is one gazette issue or part (central Ordinary and Extraordinary issu
 | Homepage | [https://archive.org/details/gazetteofindia](https://archive.org/details/gazetteofindia) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Government works republished by Public Resource; collection note says posted for non-commercial purposes only (redistribution: conditional) |
+| License | Government works republished by Public Resource; collection note says posted for non-commercial purposes only (redistribution: conditional) |
 | Size (est.) | 57.0 GB; 441.0M tokens counted (490.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1860s (mostly 1947-present) to 2026-11 |
 | Updated | continuous (new central and state issues added within days) |
@@ -31,7 +31,7 @@ One record is one gazette issue or part (central Ordinary and Extraordinary issu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government works republished by Public Resource; collection note says posted for non-commercial purposes only](https://archive.org/details/gazetteofindia). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: archive.org asks for polite use; helper throttles per host
 - [sushant354/egazette (crawler that built the collection)](https://github.com/sushant354/egazette) (consulted, MIT or similar, check repo): Crawls egazette.nic.in and state sites; not needed because the Internet Archive copy is already bulk.
 - [Internet Archive scrape API](https://archive.org/developers/md-read.html) (used, service terms): Cursor enumeration and per-item metadata/download pattern, same as archive-org-commercial-financial-chronicle.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every recorded spoken contribution in the Scottish Parliament plenary and commit
 | Homepage | [https://doi.org/10.7910/DVN/EQ9WBE](https://doi.org/10.7910/DVN/EQ9WBE) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 100.0 MB; 15.6M tokens counted (24.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1999-05 to 2021 |
 | Updated | static (parlScot v1.1, Welsh 5th Senedd) |
@@ -31,7 +31,7 @@ Every recorded spoken contribution in the Scottish Parliament plenary and commit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None; static Dataverse files (about 5 MB/s).
 - [Scottish Parliament Official Report and open data](https://www.parliament.scot/about/open-data) (consulted, Open Parliament Licence): Source site for post-2021 debates, not bulk.
 - [ParlSpeech V2 (Rauh and Schwalbach)](https://doi.org/10.7910/DVN/L4OAKN) (consulted, CC0): Same project family for nine parliaments; shipped as R .rds files only, see leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

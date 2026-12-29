@@ -13,7 +13,7 @@ Loan-level origination and monthly performance data for about 56 million Freddie
 | Homepage | [https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset](https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset) |
 | Access | portal, registration |
 | Difficulty | 3 of 5 |
-| Licence | Freddie Mac Single-Family Loan-Level Dataset additional terms (redistribution: not allowed) |
+| License | Freddie Mac Single-Family Loan-Level Dataset additional terms (redistribution: not allowed) |
 | Size (est.) | 240.0 GB; 80.0B tokens; tabular, low confidence |
 | Coverage | 1999 to 2026-06 |
 | Updated | quarterly |
@@ -40,7 +40,7 @@ Loan-level origination and monthly performance data for about 56 million Freddie
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Freddie Mac Single-Family Loan-Level Dataset additional terms](https://capitalmarkets.freddiemac.com/crt/docs/pdfs/fre_terms_conditions_sflld.pdf). Redistribution: **not allowed**.
 
@@ -98,7 +98,7 @@ Rate limit: Clarity portal; no published limit.
 - [invertedv/freddie](https://github.com/invertedv/freddie) (consulted, unknown (not checked)): Loads the downloaded files into ClickHouse; shows layout handling, not the download.
 - [Freddie Mac user guide and file headers](https://www.freddiemac.com/fmac-resources/research/pdf/user_guide.pdf) (consulted, Freddie Mac): Official layout; headers zip provided on the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

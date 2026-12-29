@@ -4,11 +4,11 @@
 
 Sources whose content is mostly prose, that are easy to collect (difficulty 1 or 2) and hold at least 100 million tokens each: company filings, regulations, court opinions, central bank speeches, parliamentary records, working papers and news archives. Largest first.
 
-Token figures are estimates of unique, non-marginal text, with the arithmetic in each source's record. Check the redistribution column before you publish a corpus or a model trained on one: `open` means the licence allows it, `conditional` means read the notes, and public availability alone is not a licence. Some of these need a further step after download (OCR, transcription, text extraction); the source page says which.
+Token figures are estimates of unique, non-marginal text, with the arithmetic in each source's record. Check the redistribution column before you publish a corpus or a model trained on one: `open` means the license allows it, `conditional` means read the notes, and public availability alone is not a license. Some of these need a further step after download (OCR, transcription, text extraction); the source page says which.
 
 140 sources, about 94.0 TB and 1.4T tokens (estimates; largest first).
 
-| Source | Vertical | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
+| Source | Category | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|---|
 | [EDGAR full filing archive (indexes and daily feed)](../sources/company-filings/sec-edgar-filings/) | Company filings & registries | The complete archive of electronic SEC filings since 1993: quarterly full-index files (every filing's form, company, CIK, date, path), daily-index… | Tested live | 2 | open | 19.8 TB | 400.0B |
 | [Dolma 3 pool, Common Crawl web by topic: finance\_and\_business partitions](../sources/research-text/dolma3-pool-cc-finance-business/) | Research, news & financial text | The Common Crawl part of Ai2's Dolma 3 pretraining pool, already split by WebOrganizer topic: the folders… | Tested live | 2 | conditional | 1.4 TB | 330.0B |

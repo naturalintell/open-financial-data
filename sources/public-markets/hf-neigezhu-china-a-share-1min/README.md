@@ -13,7 +13,7 @@ neigezhu (Hugging Face user) · CN · [Public markets & trading](../)
 | Homepage | [https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv](https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Apache-2.0 (as declared by the uploader) (redistribution: conditional) |
+| License | Apache-2.0 (as declared by the uploader) (redistribution: conditional) |
 | Size (est.) | 226.0 GB; 74.0B tokens; tabular, medium confidence |
 | Coverage | 2010-01 to 2026-08 |
 | Updated | irregular snapshots |
@@ -31,7 +31,7 @@ neigezhu (Hugging Face user) · CN · [Public markets & trading](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (as declared by the uploader)](https://huggingface.co/datasets/neigezhu/china-a-share-1min-ohlcv). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face Hub CDN; no key for public datasets
 - [akshare](https://github.com/akfamily/akshare) (not used, MIT): Python client for live Chinese market data, the usual way to build such bars; not needed because the bars are already published here.
 - [Hugging Face datasets-server /rows API](https://huggingface.co/docs/dataset-viewer/rows) (used, n/a (documentation)): The fetcher reads sample rows as JSON through this keyless endpoint, because the stdlib cannot read Parquet.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

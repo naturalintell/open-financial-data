@@ -13,7 +13,7 @@ Scope 1 and scope 2 emissions and net energy use by controlling corporation (wit
 | Homepage | [https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers](https://cer.gov.au/markets/reports-and-data/nger-reporting-data-and-registers) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (CER website content, unless marked otherwise) (redistribution: conditional) |
+| License | CC BY 4.0 (CER website content, unless marked otherwise) (redistribution: conditional) |
 | Size (est.) | 1.6 MB; 550.0K tokens; tabular, high confidence |
 | Coverage | 2012-13 to 2024-25 |
 | Updated | annual (published end of February; republished on revision) |
@@ -31,7 +31,7 @@ Scope 1 and scope 2 emissions and net energy use by controlling corporation (wit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (CER website content, unless marked otherwise)](https://cer.gov.au/about-us/our-policies/copyright). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: cer.gov.au returns HTTP 429 to bursts; the fetcher waits 1.5 s betwe
 - [charlescoverdale/cer (R package)](https://github.com/charlescoverdale/cer) (consulted, see repository): R client that scrapes the same CER landing pages; documents that URLs are overwritten in place and schemas drift between years.
 - [CER Data Services (beta, official)](https://cer.gov.au/online-systems) (not used, see site): CSV/Parquet/API platform still in beta at the time of cataloguing; revisit.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

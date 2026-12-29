@@ -13,7 +13,7 @@ Structured CFPB credit card datasets that sit beside the agreement PDFs: the sem
 | Homepage | [https://www.consumerfinance.gov/data-research/credit-card-data/](https://www.consumerfinance.gov/data-research/credit-card-data/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 13.0 MB; 3.8M tokens; tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | semi-annual (TCCP), biennial (market report) |
@@ -31,7 +31,7 @@ Structured CFPB credit card datasets that sit beside the agreement PDFs: the sem
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.consumerfinance.gov/about-us/privacy/website-privacy-policy/). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Wayback Machine, no documented limit; the fetcher goes through the s
 
 - [Internet Archive Wayback Machine](https://web.archive.org/) (used, public (archive copies of US government works)): Used as the keyless route; id\_ URLs return the original bytes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Five ECB Data Portal flows covering the euro money market: the euro short-term r
 | Homepage | [https://data.ecb.europa.eu/data/datasets/EST](https://data.ecb.europa.eu/data/datasets/EST) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
+| License | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
 | Size (est.) | 34.6 MB; 12.6M tokens; tabular, high confidence |
 | Coverage | 1999 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Five ECB Data Portal flows covering the euro money market: the euro short-term r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistics reuse policy (CC BY 4.0 for most data)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: No documented hard limit; ECB asks for moderate use
 - [sdmx1 (khaeru/sdmx)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with an ECB source; not needed for plain CSV.
 - [ecbdata](https://pypi.org/project/ecbdata/) (consulted, MIT): Thin wrapper over the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

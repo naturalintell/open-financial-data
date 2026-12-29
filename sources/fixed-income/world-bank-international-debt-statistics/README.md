@@ -13,7 +13,7 @@ External debt of 120+ low- and middle-income countries reported through the Debt
 | Homepage | [https://www.worldbank.org/en/programs/debt-statistics/ids](https://www.worldbank.org/en/programs/debt-statistics/ids) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 (CC BY 4.0) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 (CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 35.1 MB; 9.7M tokens; tabular, high confidence |
 | Coverage | 1970 to 2033 (projections) |
 | Updated | annual (December), with interim updates |
@@ -31,7 +31,7 @@ External debt of 120+ low- and middle-income countries reported through the Debt
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (CC BY 4.0)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **conditional**.
 
@@ -100,7 +100,7 @@ Rate limit: None; one 12 MB file
 - [World Bank Data API v2 / DataBank bulk download](https://datahelpdesk.worldbank.org/knowledgebase/articles/889386) (used, World Bank terms): Official bulk zip used; no third-party scraper needed.
 - [wbdata / wbgapi (PyPI)](https://pypi.org/project/wbgapi/) (consulted, MIT): API clients that can read source 6; not needed for the bulk file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

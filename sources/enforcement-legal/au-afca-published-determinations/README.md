@@ -6,14 +6,14 @@ Australian Financial Complaints Authority · AU · [Enforcement, sanctions & cou
 
 Searchable database of the de-identified determinations of AFCA (since November 2018) and its predecessor schemes (Financial Ombudsman Service, Credit and Investments Ombudsman, Superannuation Complaints Tribunal): tens of thousands of PDFs with case number, financial firm, product line, issue and resolution date. Covers banking, credit, insurance, superannuation and investments, and names the financial firm in each decision.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.afca.org.au/what-to-expect/search-published-decisions](https://www.afca.org.au/what-to-expect/search-published-decisions) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | AFCA published-determination reproduction terms (redistribution: conditional) |
+| License | AFCA published-determination reproduction terms (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 150.0M tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. For a bulk copy ask AFCA through the contact page https://www.afca.org.au/about-afca/contact-us for permission or a data extract; there is no sanctioned bulk download.
 3. 3. Third-party coding of AFCA decisions exists (afcaopendata.org) but is itself derived and unlicensed for redistribution.
 
-## Licence
+## License
 
 [AFCA published-determination reproduction terms](https://my.afca.org.au/searchpublisheddecisions/). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: Cloudflare challenge on all afca.org.au hosts
 - [AFCA Open Data (afcaopendata.org)](https://www.afcaopendata.org/) (consulted, unknown): Third-party coded dataset of AFCA determinations, shows structure (firm, product line, issue, outcome, amount awarded).
 - [Notte 'search\_published\_decisions' browser function](https://anything.notte.cc/marketplace/afca-org-au) (not used, commercial): Paid browser-automation wrapper; relies on defeating the site's protections.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

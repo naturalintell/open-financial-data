@@ -13,7 +13,7 @@ Biweekly survey of about 1.2 million employer businesses: current and expected c
 | Homepage | [https://www.census.gov/hfp/btos/](https://www.census.gov/hfp/btos/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 8.5 MB; 3.0M tokens; tabular, medium confidence |
 | Coverage | 2022 (2023 for AI questions) to 2026 week 24 |
 | Updated | biweekly |
@@ -31,7 +31,7 @@ Biweekly survey of about 1.2 million employer businesses: current and expected c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 
 - [Census BTOS data page (official)](https://www.census.gov/hfp/btos/data_downloads) (used, public domain): Workbook names from the page bundle.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

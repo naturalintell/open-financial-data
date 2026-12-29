@@ -13,7 +13,7 @@ Monthly emissions estimates for agriculture (cropland and rice, manure, enteric 
 | Homepage | [https://climatetrace.org/data](https://climatetrace.org/data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 93.0 GB; 0 tokens counted (33.9B raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 2015 (annual) / 2021 (monthly) to 2025 |
 | Updated | monthly to quarterly |
@@ -31,7 +31,7 @@ Monthly emissions estimates for agriculture (cropland and rice, manure, enteric 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://climatetrace.org/terms). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented.
 - [liamlaverty/climate-trace-data-downloader](https://github.com/liamlaverty/climate-trace-data-downloader) (consulted, MIT): Confirms the downloads.climatetrace.org country\_packages / sector\_packages layout (the code predates the co2e\_100yr gas sub-folders, which were found by probing).
 - [climatetracecoalition/climate-trace-tools](https://github.com/climatetracecoalition/climate-trace-tools) (consulted, CC BY 4.0): Official coalition repo: common schema and Python client for the Climate TRACE REST API (api.climatetrace.org v6/v7).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

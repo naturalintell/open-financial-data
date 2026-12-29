@@ -13,7 +13,7 @@ World Bank · Global · [Banking](../)
 | Homepage | [https://www.worldbank.org/en/publication/gfdr/data/global-financial-development-database](https://www.worldbank.org/en/publication/gfdr/data/global-financial-development-database) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 (CC BY 4.0) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 (CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 33.0 MB; 9.0M tokens counted (11.3M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1960 to 2021 |
 | Updated | irregular (last updated 2022-09-23) |
@@ -31,7 +31,7 @@ World Bank · Global · [Banking](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (CC BY 4.0)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None enforced for modest use; one request per indicator at per\_page
 - [wbgapi (PyPI)](https://github.com/tgherzog/wbgapi) (consulted, MIT): Python client for the same Indicators API; confirmed source=32 selector and paging parameters.
 - [World Bank Indicators API documentation](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) (used, CC BY 4.0): Official API; v2 sources/indicators endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

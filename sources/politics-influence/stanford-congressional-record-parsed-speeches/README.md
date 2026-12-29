@@ -13,7 +13,7 @@ Every floor speech in the bound Congressional Record from 1873 to 2011 and the d
 | Homepage | [https://data.stanford.edu/congress\_text](https://data.stanford.edu/congress_text) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Data Commons Attribution License (ODC-By) v1.0 (redistribution: open) |
+| License | Open Data Commons Attribution License (ODC-By) v1.0 (redistribution: open) |
 | Size (est.) | 17.3 GB; 365.8M tokens counted (620.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1873 to 2017 |
 | Updated | static (extends to the 114th Congress, 2017) |
@@ -31,7 +31,7 @@ Every floor speech in the bound Congressional Record from 1873 to 2011 and the d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Attribution License (ODC-By) v1.0](https://data.stanford.edu/congress_text). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None published; the files are static on stacks.stanford.edu.
 - [Stanford congress\_text dataset page](https://data.stanford.edu/congress_text) (used, ODC-By): File names and layout from the page and the zip directories.
 - [Gentzkow, Shapiro and Taddy (2019), Measuring Group Differences in High-Dimensional Choices, Econometrica](https://data.stanford.edu/congress_text) (consulted, ODC-By): Paper that built the dataset; a later check could not find a public replication-code repo at the previously listed github.com/gentzkow/congress-text (404), so that entry was removed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

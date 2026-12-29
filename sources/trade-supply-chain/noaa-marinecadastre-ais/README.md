@@ -13,7 +13,7 @@ Daily CSV extracts of AIS transponder broadcasts received by the US Coast Guard 
 | Homepage | [https://marinecadastre.gov/ais/](https://marinecadastre.gov/ais/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.4 TB; 0 tokens counted (1.5T raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 2009 to 2024 |
 | Updated | annual releases of daily files (about 6-12 months lag) |
@@ -31,7 +31,7 @@ Daily CSV extracts of AIS transponder broadcasts received by the US Coast Guard 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://marinecadastre.gov/data/). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; plain HTTPS files of \~300 MB
 - [AISdb / ais-tools](https://github.com/AISViz/AISdb) (consulted, MIT): Parsing and database loading for AIS data, relevant to the later parsing stage.
 - [noaa-ais-downloader scripts on GitHub](https://github.com/search?q=AISDataHandler+coast.noaa.gov&type=code) (not used, various): Several short wget loops over the same URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

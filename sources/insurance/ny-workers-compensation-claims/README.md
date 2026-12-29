@@ -13,7 +13,7 @@ One row per assembled New York workers' compensation claim since 2000: 5.66 mill
 | Homepage | [https://data.ny.gov/Government-Finance/Assembled-Workers-Compensation-Claims-Beginning-200/jshw-gkgu](https://data.ny.gov/Government-Finance/Assembled-Workers-Compensation-Claims-Beginning-200/jshw-gkgu) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | No licence stated on dataset (attribution: New York State Workers' Compensation Board) (redistribution: unknown) |
+| License | No licence stated on dataset (attribution: New York State Workers' Compensation Board) (redistribution: unknown) |
 | Size (est.) | 2.8 GB; 1.1B tokens; tabular, medium confidence |
 | Coverage | 2000 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ One row per assembled New York workers' compensation claim since 2000: 5.66 mill
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated on dataset (attribution: New York State Workers' Compensation Board)](https://data.ny.gov/). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: Socrata SODA API without an app token is throttled per IP; the share
 - [Socrata SODA API (official)](https://dev.socrata.com/docs/queries/) (used, public): \$limit/\$offset/\$order paging pattern and count(\*) aggregation.
 - [NYS WCB data page](https://www.wcb.ny.gov/content/main/Research/research.jsp) (consulted, NY open data): Board research pages that describe the claim fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

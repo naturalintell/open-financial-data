@@ -13,7 +13,7 @@ Quarterly bulk CSV dumps of the largest open US court archive: about 9 million a
 | Homepage | [https://www.courtlistener.com/help/api/bulk-data/](https://www.courtlistener.com/help/api/bulk-data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free of known copyright restrictions (CC Public Domain Mark 1.0), per Free Law Project (redistribution: open) |
+| License | Free of known copyright restrictions (CC Public Domain Mark 1.0), per Free Law Project (redistribution: open) |
 | Size (est.) | 330.0 GB; 3.7B tokens; text, medium confidence |
 | Coverage | 1658 (colonial reports; bulk of data 1800s-present) to present |
 | Updated | quarterly (end of March/June/Sept/Dec) |
@@ -31,7 +31,7 @@ Quarterly bulk CSV dumps of the largest open US court archive: about 9 million a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free of known copyright restrictions (CC Public Domain Mark 1.0), per Free Law Project](https://www.courtlistener.com/help/api/bulk-data/). Redistribution: **open**.
 
@@ -117,7 +117,7 @@ Rate limit: Public S3 bucket, no limit documented; be polite with parallel downl
 - [freelawproject/eyecite](https://github.com/freelawproject/eyecite) (consulted, BSD-2-Clause): Citation extraction library; use in the parsing stage to link opinions to statutes and cases.
 - [HF free-law/Caselaw\_Access\_Project and common-pile/caselaw\_access\_project](https://huggingface.co/datasets/common-pile/caselaw_access_project) (consulted, public domain): Pre-processed derivative of CAP data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

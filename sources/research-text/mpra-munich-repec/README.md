@@ -13,7 +13,7 @@ An open repository where economists self-archive working papers, covering financ
 | Homepage | [https://mpra.ub.uni-muenchen.de/](https://mpra.ub.uni-muenchen.de/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Author-retained copyright; deposited with a non-exclusive licence to distribute; metadata freely reusable (redistribution: conditional) |
+| License | Author-retained copyright; deposited with a non-exclusive licence to distribute; metadata freely reusable (redistribution: conditional) |
 | Size (est.) | 65.0 GB; 615.0M tokens counted (820.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2006 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ An open repository where economists self-archive working papers, covering financ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Author-retained copyright; deposited with a non-exclusive licence to distribute; metadata freely reusable](https://mpra.ub.uni-muenchen.de/policies.html). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; shared 0.2 s per-host pace. OAI resumption tokens e
 - [Sickle OAI-PMH client](https://github.com/mloesch/sickle) (consulted, BSD-3-Clause): Not installable here; logic reimplemented with the shared helper.
 - [RePEc archive pra](https://ideas.repec.org/s/pra/mprapa.html) (consulted, site terms): Same papers as RePEc metadata.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

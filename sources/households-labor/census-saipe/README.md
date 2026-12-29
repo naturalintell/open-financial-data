@@ -13,7 +13,7 @@ Annual model-based estimates of poverty counts and rates (all ages, under 18, 5-
 | Homepage | [https://www.census.gov/programs-surveys/saipe.html](https://www.census.gov/programs-surveys/saipe.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 155.0 MB; 13.5M tokens counted (27.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1989 to 2025 |
 | Updated | annual (December) |
@@ -31,7 +31,7 @@ Annual model-based estimates of poverty counts and rates (all ages, under 18, 5-
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census SAIPE data files and readme (official)](https://www.census.gov/programs-surveys/saipe/data/datasets.html) (used, public domain): File naming and directory layout from the live www2 listing.
 - [Census Data API timeseries/poverty/saipe](https://api.census.gov/data/timeseries/poverty/saipe.html) (consulted, public domain): Keyed JSON API over the same estimates.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

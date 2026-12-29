@@ -13,7 +13,7 @@ The Prudential Regulation Authority's rulebook for UK banks, building societies,
 | Homepage | [https://www.prarulebook.co.uk/](https://www.prarulebook.co.uk/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Bank of England copyright, permission required for reproduction (redistribution: conditional) |
+| License | Bank of England copyright, permission required for reproduction (redistribution: conditional) |
 | Size (est.) | 300.0 MB; 2.1M tokens counted (14.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2014 to present |
 | Updated | continuous (new versions on each rule change, typically monthly) |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python standard library html parsing; minutes of CPU for about 2,700 HTML pages
 
-## Licence
+## License
 
 [Bank of England copyright, permission required for reproduction](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: No published limit; use the standard polite throttle. The CDN reject
 - [No maintained open scraper found for prarulebook.co.uk](https://www.prarulebook.co.uk/) (not used, n/a): The site publishes a sitemap, which is the route used.
 - [FCA Handbook API (sibling UK rulebook, already in the directory as fca-handbook)](https://www.handbook.fca.org.uk/) (consulted, n/a): The PRA has no equivalent API; HTML it is.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

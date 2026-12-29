@@ -13,7 +13,7 @@ Quarterly snapshot of the structural attributes of every FDIC-insured institutio
 | Homepage | [https://banks.data.fdic.gov/docs/](https://banks.data.fdic.gov/docs/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.6 GB; 422.8M tokens counted (604.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1984 to 2025 (index lags) |
 | Updated | quarterly (lags the financials by several quarters) |
@@ -31,7 +31,7 @@ Quarterly snapshot of the structural attributes of every FDIC-insured institutio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 

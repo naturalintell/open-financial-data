@@ -13,7 +13,7 @@ Per fiscal year since 1991, every NSERC award (applicant, institution, programme
 | Homepage | [https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e](https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 1.1 GB; 241.2M tokens counted (268.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1991 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Per fiscal year since 1991, every NSERC award (applicant, institution, programme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; static CSV files on nserc-crsng.gc.ca (HTTP Range s
 - [NSERC Awards Database open data](https://www.nserc-crsng.gc.ca/ase-oro/index_eng.asp) (used, OGL-Canada): File naming scheme and table definitions.
 - [Open Government Portal CKAN API](https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e) (used, OGL-Canada): The fetcher lists files through package\_show so new fiscal years appear automatically.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

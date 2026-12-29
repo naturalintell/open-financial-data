@@ -6,14 +6,14 @@ Japan Exchange Group (JPX) · JP · [Company filings & registries](../)
 
 Monthly XLSX of every TSE-listed issue with local code, English name, market segment, 33-sector and 17-sector classification and TOPIX size bucket (4,450 rows, effective 30 Nov 2026 in the tested sample), plus JPX's list of updated (corrected) issues for April 2022 as a stale side file. It is the key table for TDnet disclosures and EDINET filings, which are indexed by the same local (securities) code. The file carries no ISIN.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.jpx.co.jp/english/markets/statistics-equities/misc/01.html](https://www.jpx.co.jp/english/markets/statistics-equities/misc/01.html) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | JPX website terms (Copyrights/Disclaimer): all rights reserved (redistribution: not allowed) |
+| License | JPX website terms (Copyrights/Disclaimer): all rights reserved (redistribution: not allowed) |
 | Size (est.) | 320.0 KB; 100.0K tokens; tabular, medium confidence |
 | Coverage | current snapshot to present |
 | Updated | monthly |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Contact: prior permission from JPX or a paid JPX data contract; the listed-issuer list is also derivable from EDINET (japan-edinet) filer codes.
 
-## Licence
+## License
 
 [JPX website terms (Copyrights/Disclaimer): all rights reserved](https://www.jpx.co.jp/english/term-of-use/index.html). Redistribution: **not allowed**.
 
@@ -73,7 +73,7 @@ Rate limit: None published
 
 None found. Searched: GitHub jpx data\_j.xls scrapers (pandas read\_excel one-liners) and the JPX page itself.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

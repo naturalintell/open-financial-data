@@ -13,7 +13,7 @@ Every NLRB case on nlrb.gov (about 520,000): unfair labor practice charges (C ca
 | Homepage | [https://www.nlrb.gov/search/case](https://www.nlrb.gov/search/case) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 760.0 MB; 180.0M tokens; text, low confidence |
 | Coverage | 1999 (older case numbers exist) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every NLRB case on nlrb.gov (about 520,000): unfair labor practice charges (C ca
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.nlrb.gov/policies). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; the site is slow (about 1.7 s per case page in test
 - [labordata/nlrb-cases](https://github.com/labordata/nlrb-cases) (consulted, MIT): Scraper for representation cases.
 - [LexPredict/nlrb\_data](https://github.com/LexPredict/nlrb_data) (consulted, Apache-2.0): Python case list and case-detail scraper from the old site layout; page structure differs on the current Drupal site.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

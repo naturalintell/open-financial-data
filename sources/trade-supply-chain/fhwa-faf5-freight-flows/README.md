@@ -13,7 +13,7 @@ Origin-destination freight flow tables for 132 FAF zones (states and metro areas
 | Homepage | [https://www.bts.gov/faf](https://www.bts.gov/faf) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (redistribution: open) |
+| License | US federal government work (redistribution: open) |
 | Size (est.) | 3.0 GB; 938.0M tokens counted (1.3B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1997 to 2050 (forecast) |
 | Updated | periodic (annual data refresh, major version every five years) |
@@ -31,7 +31,7 @@ Origin-destination freight flow tables for 132 FAF zones (states and metro areas
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work](https://faf.ornl.gov/faf5/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: none documented
 - [FAF5 official downloads (ORNL)](https://faf.ornl.gov/faf5/Default.aspx) (used, US federal): Download file names and metadata workbook.
 - [4MaxR/us-freight-flows](https://github.com/4MaxR/us-freight-flows) (consulted, unspecified): Downstream analysis project that loads FAF5.7.1; no fetch logic to reuse.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

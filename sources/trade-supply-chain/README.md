@@ -46,4 +46,4 @@ Customs records, shipping, tariffs, freight flows and supply-chain disclosures.
 | [MarineCadastre US AIS vessel traffic (NOAA / BOEM)](noaa-marinecadastre-ais/) | Daily CSV extracts of AIS transponder broadcasts received by the US Coast Guard in US waters: one row per vessel position report with MMSI… | Tested live | 1 | open | 3.4 TB | 0 |
 | [Statistics Canada international merchandise trade cubes (CIMT)](statcan-international-merchandise-trade/) | Canada's customs-based merchandise trade in long-format cubes: imports and exports by HS commodity, principal trading partner, country, province… | Tested live | 1 | open | 65.8 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

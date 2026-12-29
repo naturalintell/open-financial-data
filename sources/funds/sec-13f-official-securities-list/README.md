@@ -13,7 +13,7 @@ The SEC's quarterly list of every security eligible to be reported on Form 13F (
 | Homepage | [https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/official-list-section-13f-securities](https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/official-list-section-13f-securities) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (SEC website policy) (redistribution: open) |
+| License | US federal government work (SEC website policy) (redistribution: open) |
 | Size (est.) | 90.0 MB; 4.2M tokens counted (28.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1996 to present |
 | Updated | quarterly |
@@ -38,7 +38,7 @@ The SEC's quarterly list of every security eligible to be reported on Form 13F (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (SEC website policy)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC official list page](https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/official-list-section-13f-securities) (used, public domain): File names taken from the page.
 - [13f list parsers on GitHub](https://github.com/search?q=13flist+cusip&type=code) (consulted, various): Fixed-width TXT parsing examples.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

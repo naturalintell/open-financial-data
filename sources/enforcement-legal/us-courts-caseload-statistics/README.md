@@ -13,7 +13,7 @@ About 50 Excel tables for the 12 months ended 30 September (plus the 30 June sta
 | Homepage | [https://www.uscourts.gov/statistics-reports/caseload-statistics-data-tables](https://www.uscourts.gov/statistics-reports/caseload-statistics-data-tables) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.3 MB; 400.0K tokens; tabular, low confidence |
 | Coverage | current year (older years on archive pages) to 2026-09 |
 | Updated | annual plus quarterly bankruptcy releases |
@@ -31,7 +31,7 @@ About 50 Excel tables for the 12 months ended 30 September (plus the 30 June sta
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.uscourts.gov/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented.
 
 - [uscourts.gov data tables](https://www.uscourts.gov/statistics-reports/caseload-statistics-data-tables) (used, public domain): Direct xlsx downloads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

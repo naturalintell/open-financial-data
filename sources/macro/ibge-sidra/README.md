@@ -13,7 +13,7 @@ About 9,400 tables from 70 IBGE surveys: IPCA/INPC inflation, quarterly national
 | Homepage | [https://sidra.ibge.gov.br/](https://sidra.ibge.gov.br/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | IBGE free use with attribution (redistribution: conditional) |
+| License | IBGE free use with attribution (redistribution: conditional) |
 | Size (est.) | 8.8 GB; 2.7B tokens; tabular, low confidence |
 | Coverage | 1930s to present |
 | Updated | monthly to annual per table |
@@ -31,7 +31,7 @@ About 9,400 tables from 70 IBGE surveys: IPCA/INPC inflation, quarterly national
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IBGE free use with attribution](https://www.ibge.gov.br/en/institutional/terms-of-use.html). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: no published limit; 100,000 values per request
 - [sidrapy](https://github.com/AlanTaranti/sidrapy) (consulted, MIT): Python SIDRA client.
 - [IBGE SIDRA API](https://apisidra.ibge.gov.br/) (used, IBGE terms): Official URL pattern; the host answers 403 to curl with a generic UA but works through the repo http helper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

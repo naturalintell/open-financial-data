@@ -13,7 +13,7 @@ Statistical releases on the revenue accounts of all English local authorities (a
 | Homepage | [https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing](https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 456.0 MB; 30.0M tokens; tabular, low confidence |
 | Coverage | 2000 to present |
 | Updated | annual (outturn) plus budget and quarterly returns |
@@ -31,7 +31,7 @@ Statistical releases on the revenue accounts of all English local authorities (a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated; GOV.UK Content API and static assets.
 - [MHCLG Revenue Outturn multi-year data set page](https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-revenue-outturn-multi-year-data-set) (used, OGL v3.0): Source of the time-series CSV and metadata.
 - [drkane/uk-local-authority-finance (various community projects)](https://github.com/search?q=local+authority+revenue+outturn&type=repositories) (not used, various): None verified as maintained; GOV.UK files are used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

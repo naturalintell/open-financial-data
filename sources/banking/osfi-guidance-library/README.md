@@ -13,7 +13,7 @@ About 300 OSFI documents as HTML pages: Capital Adequacy Requirements (by chapte
 | Homepage | [https://www.osfi-bsif.gc.ca/en/guidance/guidance-library](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Government of Canada terms (non-commercial reproduction without permission) (redistribution: conditional) |
+| License | Government of Canada terms (non-commercial reproduction without permission) (redistribution: conditional) |
 | Size (est.) | 80.0 MB; 12.0M tokens; text, low confidence |
 | Coverage | 2005 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 300 OSFI documents as HTML pages: Capital Adequacy Requirements (by chapte
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government of Canada terms (non-commercial reproduction without permission)](https://www.osfi-bsif.gc.ca/en/about-osfi/terms-conditions). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub for OSFI guidance scrapers; none found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The narrative actuarial publications of the US pension insurer: annual actuarial
 | Homepage | [https://www.pbgc.gov/about/annual-reports](https://www.pbgc.gov/about/annual-reports) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 35.4 MB; 700.0K tokens; text, medium confidence |
 | Coverage | 2012 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ The narrative actuarial publications of the US pension insurer: annual actuarial
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.pbgc.gov/about/policies/website). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; fetcher throttles per host
 
 None found. Searched: GitHub (pbgc projections report scraper), PBGC site; no maintained scraper. pbgc-data catalogues the xlsx data tables; these are the report PDFs it lists as leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The NYDFS virtual currency licensing page: the table of about 40 entities holdin
 | Homepage | [https://www.dfs.ny.gov/apps\_and\_licensing/virtual\_currency\_businesses](https://www.dfs.ny.gov/apps_and_licensing/virtual_currency_businesses) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | NY DFS website policy: reproduction and distribution permitted for non-commercial purposes if unaltered and attributed to the Department (redistribution: conditional) |
+| License | NY DFS website policy: reproduction and distribution permitted for non-commercial purposes if unaltered and attributed to the Department (redistribution: conditional) |
 | Size (est.) | 984.3 KB; 56.4K tokens; text, medium confidence |
 | Coverage | 2015 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The NYDFS virtual currency licensing page: the table of about 40 entities holdin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NY DFS website policy: reproduction and distribution permitted for non-commercial purposes if unaltered and attributed to the Department](https://www.dfs.ny.gov/disclaimer). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: none stated
 
 None found. Searched: GitHub and PyPI searches for 'bitlicense scraper' and NYDFS virtual currency; found none maintained. The page is plain HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ DBnomics mirrors time series from about 94 providers (IMF, World Bank, OECD, Eur
 | Homepage | [https://db.nomics.world](https://db.nomics.world) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per-provider terms (DBnomics software AGPL-3.0; data under each provider's licence) (redistribution: conditional) |
+| License | Per-provider terms (DBnomics software AGPL-3.0; data under each provider's licence) (redistribution: conditional) |
 | Size (est.) | 1.2 TB; 16.4B tokens counted (410.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | provider dependent to present |
 | Updated | daily to weekly per provider (some providers stale: e.g. the IMF CPI mirror was indexed Aug 2025) |
@@ -31,7 +31,7 @@ DBnomics mirrors time series from about 94 providers (IMF, World Bank, OECD, Eur
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-provider terms (DBnomics software AGPL-3.0; data under each provider's licence)](https://db.nomics.world/providers). Redistribution: **conditional**.
 
@@ -112,7 +112,7 @@ Rate limit: No key. Public GitLab at git.nomics.world; archive endpoints are gen
 - [DBnomics fetchers](https://git.nomics.world/dbnomics-fetchers) (consulted, AGPL-3.0): Provider-specific conversion code; AGPL so not copied.
 - [rdbnomics / dbnomics-python-client](https://db.nomics.world/docs/) (consulted, varies): Official API clients listed in DBnomics docs (R, Python, Stata, Julia); not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

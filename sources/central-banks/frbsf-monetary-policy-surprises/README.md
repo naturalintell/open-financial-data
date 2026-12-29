@@ -13,7 +13,7 @@ One row per FOMC announcement since 2012: the raw monetary policy surprise (firs
 | Homepage | [https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/](https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank terms of use (attribution to Bauer and Swanson 2023 requested) (redistribution: unknown) |
+| License | Federal Reserve Bank terms of use (attribution to Bauer and Swanson 2023 requested) (redistribution: unknown) |
 | Size (est.) | 420.0 KB; 90.0K tokens; tabular, medium confidence |
 | Coverage | 2012-01 to present |
 | Updated | after each FOMC meeting |
@@ -31,7 +31,7 @@ One row per FOMC announcement since 2012: the raw monetary policy surprise (firs
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank terms of use (attribution to Bauer and Swanson 2023 requested)](https://www.frbsf.org/privacy/). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: Static files.
 - [SF Fed Monetary Policy Surprises page](https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/) (used, Fed terms): File links.
 - [Bauer and Swanson (2023), A reassessment of monetary policy surprises and high-frequency identification](https://www.nber.org/papers/w29939) (consulted, NBER): Method.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

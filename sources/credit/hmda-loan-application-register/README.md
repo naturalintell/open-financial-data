@@ -13,7 +13,7 @@ One record per mortgage application or origination reported under the Home Mortg
 | Homepage | [https://ffiec.cfpb.gov/data-browser/](https://ffiec.cfpb.gov/data-browser/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) / public HMDA data (redistribution: open) |
+| License | US Government work (public domain) / public HMDA data (redistribution: open) |
 | Size (est.) | 53.0 GB; 21.2B tokens; tabular, high confidence |
 | Coverage | 2018 to 2025 |
 | Updated | annual (previous year published around May; a few quarterly files) |
@@ -31,7 +31,7 @@ One record per mortgage application or origination reported under the Home Mortg
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) / public HMDA data](https://ffiec.cfpb.gov/data-publication/). Redistribution: **open**.
 
@@ -146,7 +146,7 @@ Rate limit: None documented. Whole-year zips of 0.6-1.5 GB on files.ffiec.cfpb.g
 - [cfpb/HMDA\_Data\_Science\_Kit](https://github.com/cfpb/HMDA_Data_Science_Kit) (consulted, CC0-1.0): CFPB's toolkit for downloading and analysing HMDA data.
 - [cfpb/hmda-frontend](https://github.com/cfpb/hmda-frontend) (consulted, CC0-1.0): Data Browser front end; its API is documented but blocks unknown User-Agents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

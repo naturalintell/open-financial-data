@@ -13,7 +13,7 @@ Pseudonymised Dutch court decisions published since 1913, about 983,000 with ful
 | Homepage | [https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx](https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Unknown (no licence stated on the Open Data page) (redistribution: unknown) |
+| License | Unknown (no licence stated on the Open Data page) (redistribution: unknown) |
 | Size (est.) | 23.8 GB; 390.0M tokens; text, low confidence |
 | Coverage | 1913 (dense from about 1990) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Pseudonymised Dutch court decisions published since 1913, about 983,000 with ful
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown (no licence stated on the Open Data page)](https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx). Redistribution: **unknown**.
 
@@ -82,7 +82,7 @@ Rate limit: Publisher limit: at most 10 requests per second; no bulk download of
 - [Open Data Rechtspraak technical documentation v1.15 (official)](https://www.rechtspraak.nl/Uitspraken/Paginas/Open-Data.aspx) (used, open data): Two-step ECLI index then content; date, max, from and return parameters.
 - [maastrichtlawtech/rechtspraak-extractor (Python client for the same Open Data API)](https://github.com/maastrichtlawtech/rechtspraak-extractor) (consulted, Apache-2.0): Community client logic for the same ECLI index and content endpoints (reference only; this fetcher is standard library).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

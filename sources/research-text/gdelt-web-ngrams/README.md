@@ -13,7 +13,7 @@ Every 15 minutes GDELT publishes tab-separated counts of unigrams, bigrams and c
 | Homepage | [https://blog.gdeltproject.org/announcing-the-new-web-news-ngrams-3-0-dataset/](https://blog.gdeltproject.org/announcing-the-new-web-news-ngrams-3-0-dataset/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | GDELT open data: free use and redistribution with citation (redistribution: conditional) |
+| License | GDELT open data: free use and redistribution with citation (redistribution: conditional) |
 | Size (est.) | 33.0 TB; 0 tokens counted (8.0T raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2019-01-01 to present |
 | Updated | every 15 minutes |
@@ -31,7 +31,7 @@ Every 15 minutes GDELT publishes tab-separated counts of unigrams, bigrams and c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GDELT open data: free use and redistribution with citation](https://www.gdeltproject.org/about.html#termsofuse). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: No key; data.gdeltproject.org now serves TLS 1.3 only, which the mac
 - [GDELT Web NGrams 3.0 announcement](https://blog.gdeltproject.org/announcing-the-new-web-news-ngrams-3-0-dataset/) (consulted, open): Dataset description (the file layout was confirmed directly from the files).
 - [gdeltPyR](https://github.com/linwoodc3/gdeltPyR) (not used, GPL-3.0): GPL and covers the v1/v2 event tables, not ngrams.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

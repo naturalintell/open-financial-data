@@ -13,7 +13,7 @@ One record is one newspaper page (OCR text) from the Deutsche Digitale Bibliothe
 | Homepage | [https://huggingface.co/datasets/storytracer/German-PD-Newspapers](https://huggingface.co/datasets/storytracer/German-PD-Newspapers) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 dataset; texts marked Public Domain Mark by the DDB providers (redistribution: open) |
+| License | CC0 dataset; texts marked Public Domain Mark by the DDB providers (redistribution: open) |
 | Size (est.) | 75.5 GB; 0 tokens counted (110.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1700 to 1950 |
 | Updated | static snapshot (March 2024) |
@@ -31,7 +31,7 @@ One record is one newspaper page (OCR text) from the Deutsche Digitale Bibliothe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 dataset; texts marked Public Domain Mark by the DDB providers](https://huggingface.co/datasets/storytracer/German-PD-Newspapers). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: Hugging Face anonymous download limits
 - [Hugging Face Hub tree API and dataset viewer API (first-rows)](https://huggingface.co/docs/dataset-viewer/first_rows) (used, Apache-2.0 (docs)): The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

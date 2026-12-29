@@ -13,7 +13,7 @@ For each FSB consultation (resolution, non-bank financial intermediation leverag
 | Homepage | [https://www.fsb.org/consultations/responses-to-past-consultations/](https://www.fsb.org/consultations/responses-to-past-consultations/) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | FSB copyright and permissions (reproduce except for commercial purposes, with attribution) (redistribution: conditional) |
+| License | FSB copyright and permissions (reproduce except for commercial purposes, with attribution) (redistribution: conditional) |
 | Size (est.) | 190.0 MB; 5.6M tokens; text, medium confidence |
 | Coverage | 2016 to present |
 | Updated | per consultation |
@@ -31,7 +31,7 @@ For each FSB consultation (resolution, non-bank financial intermediation leverag
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSB copyright and permissions (reproduce except for commercial purposes, with attribution)](https://www.fsb.org/terms_conditions/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; WordPress site, wp-json is blocked (403) for bots, 
 
 None found. Searched: GitHub and PyPI for fsb.org scrapers: nothing found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

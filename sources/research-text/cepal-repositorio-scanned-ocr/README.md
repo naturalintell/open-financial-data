@@ -6,14 +6,14 @@ United Nations Economic Commission for Latin America and the Caribbean (ECLAC / 
 
 The CEPAL repository documents whose PDF is an image scan (the repository's own text extraction returned under 500 bytes), mostly 1948-1995 Spanish typescripts: country economic surveys, development plans, trade and fiscal studies, meeting reports. They hold the Latin American economic record before the digital era, and none of it is in the text layer served by cepal-repositorio-fulltext.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://repositorio.cepal.org](https://repositorio.cepal.org) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | UN ECLAC repository terms (free use with attribution) (redistribution: unknown) |
+| License | UN ECLAC repository terms (free use with attribution) (redistribution: unknown) |
 | Size (est.) | 1.0 GB; 58.5M tokens counted (65.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1948 to 2020 |
 | Updated | static (rarely added) |
@@ -40,7 +40,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftoppm (GPL, external); tesseract 5 (Apache-2.0) with spa and eng models; OCRmyPDF (MPL-2.0); about 500,000 pages at roughly 2 s per page per core = about 12 CPU-days.
 
-## Licence
+## License
 
 [UN ECLAC repository terms (free use with attribution)](https://repositorio.cepal.org). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: robots.txt: Crawl-delay 10; /server/ and query-string URLs disallowe
 - [Tesseract OCR with Spanish model (tesseract-ocr/tessdata\_fast spa)](https://github.com/tesseract-ocr/tesseract) (consulted, Apache-2.0): The OCR engine named in construction.steps.
 - [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) (consulted, MPL-2.0): Alternative wrapper for batch OCR of PDFs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

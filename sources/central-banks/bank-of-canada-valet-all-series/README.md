@@ -13,7 +13,7 @@ The full set of about 16,500 Valet series, one JSON per series with its complete
 | Homepage | [https://www.bankofcanada.ca/valet/docs](https://www.bankofcanada.ca/valet/docs) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Bank of Canada terms of use (redistribution: conditional) |
+| License | Bank of Canada terms of use (redistribution: conditional) |
 | Size (est.) | 400.0 MB; 126.3M tokens counted (133.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | daily to quarterly depending on series |
@@ -31,7 +31,7 @@ The full set of about 16,500 Valet series, one JSON per series with its complete
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Canada terms of use](https://www.bankofcanada.ca/terms/). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented (BoC asks users not to circumvent frequency limits)
 - [Bank of Canada Valet API docs](https://www.bankofcanada.ca/valet/docs) (used, BoC terms): lists/series and observations/\{series\} endpoints.
 - [valet (PyPI) / bank-of-canada community clients](https://pypi.org/search/?q=bank+of+canada+valet) (consulted, various): Thin wrappers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

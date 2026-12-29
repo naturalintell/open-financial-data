@@ -13,7 +13,7 @@ Ordinances, resolutions, council budget actions, contract approvals and clerk fi
 | Homepage | [https://webapi.legistar.com/](https://webapi.legistar.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Public records of US local governments (no copyright claimed in most cases) (redistribution: unknown) |
+| License | Public records of US local governments (no copyright claimed in most cases) (redistribution: unknown) |
 | Size (est.) | 1.1 GB; 40.0M tokens; text, low confidence |
 | Coverage | 1990s (varies by city) to present |
 | Updated | daily |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, separate binary); About 1.8M HTTP requests (matters pages, attachments, versions, texts per matter) at the 0.2 s per-host throttle on webapi.legistar.com, so about 100 hours of wall clock, no GPU; pdftotext only for the few permitted PDFs.
 
-## Licence
+## License
 
 [Public records of US local governments (no copyright claimed in most cases)](https://webapi.legistar.com/Home/Terms). Redistribution: **unknown**.
 
@@ -98,7 +98,7 @@ Rate limit: no documented limit; shared 0.2 s per-host throttle. Some cities (NY
 - [opencivicdata/python-legistar-scraper](https://github.com/opencivicdata/python-legistar-scraper) (consulted, BSD-3-Clause): Scraper for Legistar sites without a usable API.
 - [Council Data Project cdp-backend](https://github.com/CouncilDataProject/cdp-backend) (consulted, MIT): Ingests Legistar events for Seattle and other cities and attaches transcripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

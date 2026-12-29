@@ -13,7 +13,7 @@ All vehicle safety complaints received by NHTSA since 1995 (manufacturer, make, 
 | Homepage | [https://www.nhtsa.gov/nhtsa-datasets-and-apis](https://www.nhtsa.gov/nhtsa-datasets-and-apis) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.8 GB; 462.0M tokens; text, medium confidence |
 | Coverage | 1995 (complaints) / 1966 (recalls) to present |
 | Updated | daily (complaints), weekly (recalls) |
@@ -31,7 +31,7 @@ All vehicle safety complaints received by NHTSA since 1995 (manufacturer, make, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.nhtsa.gov/about-nhtsa/privacy-policy). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; the server does not support Range requests.
 - [NHTSA datasets and APIs (official)](https://www.nhtsa.gov/nhtsa-datasets-and-apis) (used, public domain): Flat file locations and layouts from the official ODI download page.
 - [NHTSA recalls and complaints APIs (official)](https://api.nhtsa.gov/) (consulted, public domain): Per-vehicle lookup APIs; flat files are better for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

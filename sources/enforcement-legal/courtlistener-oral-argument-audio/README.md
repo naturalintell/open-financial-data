@@ -13,7 +13,7 @@ One record is one recording of an oral argument before a US federal court of app
 | Homepage | [https://www.courtlistener.com/audio/](https://www.courtlistener.com/audio/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Domain Mark (CourtListener bulk-data page: 'free of known copyright restrictions'); underlying audio is US court public record (redistribution: open) |
+| License | Public Domain Mark (CourtListener bulk-data page: 'free of known copyright restrictions'); underlying audio is US court public record (redistribution: open) |
 | Size (est.) | 3.0 GB; 47.0M tokens; text, low confidence |
 | Coverage | 2013 for the Supreme Court; earlier for some circuits (court-dependent) to present |
 | Updated | Hourly from the courts' websites |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** openai-whisper (MIT); ffmpeg (LGPL); Python standard library; Bulk download 690 MB and one bz2 pass (about 5 CPU-minutes). Whisper only for gaps: negligible.
 
-## Licence
+## License
 
 [Public Domain Mark (CourtListener bulk-data page: 'free of known copyright restrictions'); underlying audio is US court public record](https://www.courtlistener.com/help/api/bulk-data/). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: Public S3 bucket, no documented limit; one 690 MB file. The REST API
 - [Oral Argument Transcripts are Now on CourtListener (Free Law Project, 2025)](https://free.law/2025/07/31/oral-argument-transcripts) (consulted, CC BY-ND 4.0 site): Announces the transcription partnership; says the archive holds over 3.2 million minutes and that transcripts are generated shortly after courts release audio.
 - [OpenAI Whisper](https://github.com/openai/whisper) (consulted, MIT): Fallback ASR for audio without a transcript.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

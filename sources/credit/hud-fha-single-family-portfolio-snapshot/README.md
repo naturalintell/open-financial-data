@@ -13,7 +13,7 @@ Monthly workbooks of newly endorsed FHA-insured single-family forward mortgages,
 | Homepage | [https://www.hud.gov/stat/sfh/fha-sf-portfolio-snapshot](https://www.hud.gov/stat/sfh/fha-sf-portfolio-snapshot) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (HUD); no restriction stated on the data page (redistribution: open) |
+| License | US Government work (HUD); no restriction stated on the data page (redistribution: open) |
 | Size (est.) | 1.8 GB; 300.0M tokens counted (600.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2010-02 to 2026-09 |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly workbooks of newly endorsed FHA-insured single-family forward mortgages,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (HUD); no restriction stated on the data page](https://www.usa.gov/government-works). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None published.
 
 None found. Searched: GitHub and the HUD data page; the DataLumos archive copy could not be opened (403) and is not listed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

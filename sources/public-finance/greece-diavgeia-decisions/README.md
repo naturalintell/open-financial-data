@@ -13,7 +13,7 @@ Every decision of Greek ministries, municipalities, regions, hospitals, universi
 | Homepage | [https://diavgeia.gov.gr/](https://diavgeia.gov.gr/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open data: Law 3861/2010 (Diavgeia) and Law 4305/2014 (open data); reuse allowed, source to be cited (redistribution: conditional) |
+| License | Open data: Law 3861/2010 (Diavgeia) and Law 4305/2014 (open data); reuse allowed, source to be cited (redistribution: conditional) |
 | Size (est.) | 276.0 GB; 46.0B tokens; text, low confidence |
 | Coverage | 2010-10 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every decision of Greek ministries, municipalities, regions, hospitals, universi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open data: Law 3861/2010 (Diavgeia) and Law 4305/2014 (open data); reuse allowed, source to be cited](https://diavgeia.gov.gr/api/help). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No key and no stated limit for the open API (https://diavgeia.gov.gr
 - [diavgeia-python clients on GitHub](https://github.com/search?q=diavgeia+opendata+python&type=repositories) (not used, various): A GitHub search link, not a specific project; no client was reviewed or reused.
 - [OpenGov/Diavgeia hackathon datasets](https://data.gov.gr/) (consulted, CC BY 4.0): data.gov.gr lists derived exports; the API is the complete source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

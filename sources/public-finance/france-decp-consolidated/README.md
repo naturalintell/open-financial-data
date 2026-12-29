@@ -13,7 +13,7 @@ One record per awarded French public contract or framework agreement above EUR 4
 | Homepage | [https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/](https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence (fr-lo) 2.0 (redistribution: open) |
+| License | Licence Ouverte / Open Licence (fr-lo) 2.0 (redistribution: open) |
 | Size (est.) | 3.0 GB; 430.9M tokens counted (507.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2015 to present |
 | Updated | monthly rebuild of the consolidated files (daily at times) |
@@ -31,7 +31,7 @@ One record per awarded French public contract or framework agreement above EUR 4
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence (fr-lo) 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated; static files on static.data.gouv.fr.
 - [data.gouv.fr dataset page (official)](https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-fichiers-consolides/) (used, Licence Ouverte): Resource list via the keyless API.
 - [decp.info](https://decp.info/) (not used, open): Web explorer on the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

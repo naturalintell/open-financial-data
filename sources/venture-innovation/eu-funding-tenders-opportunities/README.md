@@ -13,7 +13,7 @@ A daily JSON snapshot of every EU grant call topic and tender (about 10,000) sin
 | Homepage | [https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 equivalent (redistribution: conditional) |
+| License | Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 equivalent (redistribution: conditional) |
 | Size (est.) | 131.5 MB; 33.0M tokens; text, high confidence |
 | Coverage | 2014 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ A daily JSON snapshot of every EU grant call topic and tender (about 10,000) sin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 equivalent](https://commission.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: One static 131 MB file; no limit documented. HTTP Range is supported
 - [Funding & Tenders Portal reference data page](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis) (used, Commission reuse): Documents grantsTenders.json and the SEDIA search API.
 - [EU funding SEDIA search API clients on GitHub](https://github.com/search?q=SEDIA+api.tech.ec.europa.eu&type=code) (consulted, various): POST search API gives the same topics page by page; the bulk file is simpler.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

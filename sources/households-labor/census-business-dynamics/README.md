@@ -13,7 +13,7 @@ Three Census series on the US business population: BDS (establishment and firm b
 | Homepage | [https://www.census.gov/programs-surveys/bds.html](https://www.census.gov/programs-surveys/bds.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 16.0 GB; 9.1B tokens; tabular, medium confidence |
 | Coverage | 1978 (BDS), 1986 (CBP), 2004 (BFS) to 2023 (BDS, CBP); 2026 (BFS) |
 | Updated | BDS annual; CBP annual; BFS monthly |
@@ -31,7 +31,7 @@ Three Census series on the US business population: BDS (establishment and firm b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented; static files
 - [Census Business Formation Statistics (official CSV)](https://www.census.gov/econ/bfs/index.html) (used, public domain): Monthly CSV endpoint.
 - [eloualiche/entrydatar](https://github.com/eloualiche/entrydatar) (consulted, see repo): R package that packages BDS, CBP and QCEW firm-entry data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Full text of about 20,900 speeches, testimonies and articles by governors and se
 | Homepage | [https://www.bis.org/speeches/central-bank/download](https://www.bis.org/speeches/central-bank/download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms of use (attribution; copyright remains with the speaking institution) (redistribution: conditional) |
+| License | BIS terms of use (attribution; copyright remains with the speaking institution) (redistribution: conditional) |
 | Size (est.) | 393.0 MB; 83.0M tokens; text, high confidence |
 | Coverage | 1996 to present |
 | Updated | daily to weekly (bulk zip refreshed regularly) |
@@ -31,7 +31,7 @@ Full text of about 20,900 speeches, testimonies and articles by governors and se
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of use (attribution; copyright remains with the speaking institution)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -99,7 +99,7 @@ Rate limit: None documented; static files
 - [BIS official download page](https://www.bis.org/speeches/central-bank/download) (used, BIS terms): Official bulk zip; the fetcher reads it directly (Range read in sample mode).
 - [CB-speeches / central bank communication datasets (HF, Kaggle)](https://huggingface.co/datasets?search=central%20bank%20speeches) (consulted, various): Mostly derived from this BIS file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

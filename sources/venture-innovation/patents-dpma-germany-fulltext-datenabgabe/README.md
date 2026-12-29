@@ -6,14 +6,14 @@ Deutsches Patent- und Markenamt (DPMA) · DE · [Venture, startups & innovation]
 
 The German patent office sells the full text of its published applications (Offenlegungsschriften) and granted patents (Patentschriften, B and C documents) as weekly XML packages (DPMAdatenabgabe) or through the DPMAconnect plus web service, with older text in a separate backfile (bibliographic text 1987-2003 and others). It is the official German patent text, not available through any open mirror.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.dpma.de/en/ip-search/data-supply-services/dpmaconnectplus](https://www.dpma.de/en/ip-search/data-supply-services/dpmaconnectplus) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | DPMA data supply contract (DPMAdatenabgabe terms) (redistribution: not allowed) |
+| License | DPMA data supply contract (DPMAdatenabgabe terms) (redistribution: not allowed) |
 | Size (est.) | 4.0 GB; 0 tokens counted (1.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1987 to present |
 | Updated | weekly |
@@ -30,7 +30,7 @@ What a person can do:
 2. Pay per category and publication week as quoted, or arrange a backfile order.
 3. Download the weekly XML packages through the DPMAconnect plus interface with the credentials supplied.
 
-## Licence
+## License
 
 [DPMA data supply contract (DPMAdatenabgabe terms)](https://www.dpma.de/en/ip-search/data-supply-services/dpmaconnectplus). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: contractual
 
 - [DPMAconnect plus interface description](https://www.dpma.de/fileadmin/user_upload/Dokumente/Recherchieren/DPMAconnect_API.pdf) (consulted, DPMA): Describes the weekly XML download calls.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

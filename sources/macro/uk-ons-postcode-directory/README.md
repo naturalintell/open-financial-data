@@ -13,7 +13,7 @@ The National Statistics Postcode Directory: about 2.7 million live and terminate
 | Homepage | [https://geoportal.statistics.gov.uk/](https://geoportal.statistics.gov.uk/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (contains OS and Royal Mail data) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (contains OS and Royal Mail data) (redistribution: conditional) |
 | Size (est.) | 3.5 GB; 397.5M tokens counted (1.6B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1980 to present |
 | Updated | quarterly (February, May, August, November) |
@@ -31,7 +31,7 @@ The National Statistics Postcode Directory: about 2.7 million live and terminate
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (contains OS and Royal Mail data)](https://www.ons.gov.uk/methodology/geography/licences). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; 2,000 records per request, about 1,370 requests for
 - [ONSPD user guide](https://geoportal.statistics.gov.uk/documents/ons-postcode-directory-user-guide) (consulted, OGL v3.0): Field definitions.
 - [postcodes.io](https://github.com/ideal-postcodes/postcodes.io) (not used, MIT): Open-source API server loaded from ONSPD; not needed for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Verbatim minutes of every plenary and committee meeting of the House of Represen
 | Homepage | [https://kokkai.ndl.go.jp/](https://kokkai.ndl.go.jp/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NDL Kokkai API terms (free use with source credit; speeches are public records) (redistribution: conditional) |
+| License | NDL Kokkai API terms (free use with source credit; speeches are public records) (redistribution: conditional) |
 | Size (est.) | 20.8 GB; 780.0M tokens; text, low confidence |
 | Coverage | 1947 to present |
 | Updated | daily during Diet sessions |
@@ -31,7 +31,7 @@ Verbatim minutes of every plenary and committee meeting of the House of Represen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NDL Kokkai API terms (free use with source credit; speeches are public records)](https://kokkai.ndl.go.jp/api.html). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: NDL asks for gentle use; fetcher throttles to one request per 0.2 s;
 
 - [NDL Kokkai API official specification](https://kokkai.ndl.go.jp/api.html) (used, NDL terms): Endpoint and parameters taken from the spec.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

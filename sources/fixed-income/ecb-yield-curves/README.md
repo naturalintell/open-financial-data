@@ -13,7 +13,7 @@ Two ECB Data Portal dataflows fetched in full through the keyless SDMX REST API:
 | Homepage | [https://data.ecb.europa.eu/data/datasets/YC](https://data.ecb.europa.eu/data/datasets/YC) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB data reuse policy (redistribution: conditional) |
+| License | ECB data reuse policy (redistribution: conditional) |
 | Size (est.) | 10.5 GB; 1.3B tokens counted (3.3B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990 (SEC); 2004-09-06 (YC) to present |
 | Updated | daily (YC); monthly (SEC, frozen after 2022) |
@@ -31,7 +31,7 @@ Two ECB Data Portal dataflows fetched in full through the keyless SDMX REST API:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB data reuse policy](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented; large responses (27 MB per month of YC) so use mont
 - [sdmx1 (khaeru/sdmx)](https://github.com/khaeru/sdmx/) (consulted, Apache-2.0): SDMX client with an ECB source definition; confirms endpoint base data-api.ecb.europa.eu/service.
 - [ECB Data Portal API docs](https://data.ecb.europa.eu/help/api/data) (used, ECB terms): Official REST syntax with startPeriod/endPeriod and format=csvdata used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

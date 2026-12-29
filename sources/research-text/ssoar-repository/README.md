@@ -13,7 +13,7 @@ Open repository of \~103,000 social-science papers, mostly German and English. D
 | Homepage | [https://www.ssoar.info](https://www.ssoar.info) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per document: CC BY / CC BY-NC-ND / SSOAR 'Deposit Licence - no redistribution, no modifications' (redistribution: conditional) |
+| License | Per document: CC BY / CC BY-NC-ND / SSOAR 'Deposit Licence - no redistribution, no modifications' (redistribution: conditional) |
 | Size (est.) | 1.0 GB; 114.0M tokens counted (190.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1950s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Open repository of \~103,000 social-science papers, mostly German and English. D
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per document: CC BY / CC BY-NC-ND / SSOAR 'Deposit Licence - no redistribution, no modifications'](https://www.ssoar.info). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: OAI-PMH \~1 request per second.
 - [Sickle (OAI-PMH client)](https://github.com/mloesch/sickle) (consulted, BSD-3-Clause): Resumption-token loop re-implemented with http helpers.
 - [oai-pmh protocol spec](https://www.openarchives.org/OAI/openarchivesprotocol.html) (consulted, open standard): verb=ListRecords with resumptionToken.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

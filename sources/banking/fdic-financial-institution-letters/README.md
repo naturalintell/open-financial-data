@@ -13,7 +13,7 @@ The FDIC's numbered letters to insured banks announcing final and proposed rules
 | Homepage | [https://www.fdic.gov/news/financial-institution-letters](https://www.fdic.gov/news/financial-institution-letters) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 290.0 MB; 11.2M tokens counted (14.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | weekly to monthly |
@@ -31,7 +31,7 @@ The FDIC's numbered letters to insured banks announcing final and proposed rules
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: fdic.gov answers 403 to scripted clients, so files are read from the
 - [fdic-risk-management-manual (this repo)](https://www.fdic.gov/risk-management-manual-examination-policies) (used, US Government work): Same Wayback id\_ capture approach and gzip / truncated-PDF handling.
 - [Wayback CDX Server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, Apache-2.0 (documentation)): CDX listing with collapse=urlkey and statuscode filter.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

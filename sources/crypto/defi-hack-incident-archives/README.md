@@ -13,7 +13,7 @@ The DeFiHackLabs incident table (hundreds of reproduced DeFi hacks with date, pr
 | Homepage | [https://github.com/SunWeb3Sec/DeFiHackLabs](https://github.com/SunWeb3Sec/DeFiHackLabs) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (DeFiHackLabs, not-so-smart-contracts), MIT (SWC registry, vulnerabilities catalogue) (redistribution: open) |
+| License | Apache-2.0 (DeFiHackLabs, not-so-smart-contracts), MIT (SWC registry, vulnerabilities catalogue) (redistribution: open) |
 | Size (est.) | 6.9 MB; 1.6M tokens counted (1.8M raw; the rest overlaps another source); mixed, high confidence |
 | Coverage | 2017 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The DeFiHackLabs incident table (hundreds of reproduced DeFi hacks with date, pr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (DeFiHackLabs, not-so-smart-contracts), MIT (SWC registry, vulnerabilities catalogue)](https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/LICENSE). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [crytic/not-so-smart-contracts repository](https://github.com/crytic/not-so-smart-contracts) (used, Apache-2.0)
 - [SmartContractSecurity/SWC-registry repository](https://github.com/SmartContractSecurity/SWC-registry) (used, MIT): No longer maintained since 2020, still a standard reference.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

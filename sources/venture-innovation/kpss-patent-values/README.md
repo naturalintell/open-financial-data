@@ -13,7 +13,7 @@ Patent-level panel (about 3.8 million US patents granted 1926-2025 that could be
 | Homepage | [https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data](https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence file; academic data release, citation requested (redistribution: unknown) |
+| License | No licence file; academic data release, citation requested (redistribution: unknown) |
 | Size (est.) | 625.5 MB; 190.4M tokens counted (272.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1926 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Patent-level panel (about 3.8 million US patents granted 1926-2025 that could be
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence file; academic data release, citation requested](https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: GitHub raw file hosting; the contents API allows 60 unauthenticated 
 - [KPSS2017 Extended Data repository](https://github.com/KPSS2017/Technological-Innovation-Resource-Allocation-and-Growth-Extended-Data) (used, none stated): The data release itself; the fetcher reads its zips directly.
 - [Stoffman patent data page](https://github.com/KPSS2017) (consulted, none stated): Original 1926-2010 release.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

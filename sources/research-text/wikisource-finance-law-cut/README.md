@@ -13,7 +13,7 @@ Full texts of historical and legal works held on English Wikisource that deal wi
 | Homepage | [https://en.wikisource.org/](https://en.wikisource.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY-SA 4.0 for Wikisource text and metadata; the transcribed works are public domain or carry their own terms stated on the page (redistribution: conditional) |
+| License | CC BY-SA 4.0 for Wikisource text and metadata; the transcribed works are public domain or carry their own terms stated on the page (redistribution: conditional) |
 | Size (est.) | 40.0 MB; 9.0M tokens; text, low confidence |
 | Coverage | 1700 to 2020s |
 | Updated | continuous (MediaWiki) |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; MediaWiki Action API; about 10,000 serial API renders, 10 to 20 hours of wall clock, negligible CPU
 
-## Licence
+## License
 
 [CC BY-SA 4.0 for Wikisource text and metadata; the transcribed works are public domain or carry their own terms stated on the page](https://wikisource.org/wiki/Wikisource:Copyright_policy). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: MediaWiki API etiquette: serial requests, descriptive User-Agent (th
 - [Common Pile v0.1 wikimedia component (wtf\_wikipedia conversion of the March 2025 dumps incl. Wikisource)](https://huggingface.co/datasets/common-pile/wikimedia) (consulted, CC BY-SA): Converts wikitext only; read from the dataset card, not measured. Wikisource main pages that only transclude Page: content are likely to come out as shells.
 - [spencermountain/wtf\_wikipedia](https://github.com/spencermountain/wtf_wikipedia) (not used, MIT): Wikitext to plain text; unnecessary because the parse API returns rendered HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Official daily end-of-day record for every KOSPI, KOSDAQ and KONEX security: clo
 | Homepage | [https://www.data.go.kr/data/15094808/openapi.do](https://www.data.go.kr/data/15094808/openapi.do) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | KOGL Type 4 (Korea Open Government Licence: attribution, no commercial use, no derivatives) (redistribution: not allowed) |
+| License | KOGL Type 4 (Korea Open Government Licence: attribution, no commercial use, no derivatives) (redistribution: not allowed) |
 | Size (est.) | 2.7 GB; 1.1B tokens; tabular, low confidence |
 | Coverage | 2013-01-01 to present |
 | Updated | daily (next business day) |
@@ -40,7 +40,7 @@ Official daily end-of-day record for every KOSPI, KOSDAQ and KONEX security: clo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [KOGL Type 4 (Korea Open Government Licence: attribution, no commercial use, no derivatives)](https://www.data.go.kr/data/15094808/openapi.do). Redistribution: **not allowed**.
 
@@ -83,7 +83,7 @@ Rate limit: Free development key: 10,000 calls per day (production account can b
 - [Public Data Portal dataset 15094808 (official)](https://www.data.go.kr/data/15094808/openapi.do) (used, Korea Open Government Licence): Endpoint, parameters and field names from the portal's swagger spec for GetStockSecuritiesInfoService\_V2.
 - [FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) (consulted, MIT): Community client for KRX prices; different upstream.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

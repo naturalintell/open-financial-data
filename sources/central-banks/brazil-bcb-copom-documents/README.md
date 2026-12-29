@@ -13,7 +13,7 @@ Minutes (atas) and post-meeting statements (comunicados) of the Monetary Policy 
 | Homepage | [https://www.bcb.gov.br/controleinflacao/historicotaxasjuros](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Banco Central do Brasil site terms (reuse with citation) (redistribution: unknown) |
+| License | Banco Central do Brasil site terms (reuse with citation) (redistribution: unknown) |
 | Size (est.) | 8.0 MB; 1.5M tokens; text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | per Copom meeting (8 per year) |
@@ -31,7 +31,7 @@ Minutes (atas) and post-meeting statements (comunicados) of the Monetary Policy 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Banco Central do Brasil site terms (reuse with citation)](https://dadosabertos.bcb.gov.br/pages/sobre-o-portal). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented
 - [python-bcb](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Client for SGS and Olinda (Focus) APIs, not for Copom text.
 - [BCB site API (endpoints seen in the site's own network calls)](https://www.bcb.gov.br/publicacoes/atascopom) (used, BCB site terms): Endpoints taken from the page's own XHR calls.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

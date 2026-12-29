@@ -13,7 +13,7 @@ The BLS schedule of principal economic indicators and news releases (Employment 
 | Homepage | [https://www.bls.gov/schedule/news\_release/](https://www.bls.gov/schedule/news_release/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | U.S. government work, public domain (redistribution: open) |
+| License | U.S. government work, public domain (redistribution: open) |
 | Size (est.) | 2.5 MB; 150.0K tokens; tabular, low confidence |
 | Coverage | 2008 to present |
 | Updated | annual schedule |
@@ -31,7 +31,7 @@ The BLS schedule of principal economic indicators and news releases (Employment 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work, public domain](https://www.bls.gov/opub/copyright-information.htm). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: Internet Archive public endpoints; the harness throttles per host. b
 - [FRED API releases/dates](https://fred.stlouisfed.org/docs/api/fred/releases_dates.html) (consulted, FRED terms): Keyed route to historical BLS and BEA release dates; catalogued as fred-release-calendar.
 - [Internet Archive Wayback availability API](https://archive.org/help/wayback_api.php) (used, Archive terms of use; snapshots of public-domain BLS pages): Used as the keyless route to bls.gov schedule pages that return 403 directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

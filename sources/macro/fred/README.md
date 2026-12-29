@@ -13,7 +13,7 @@ About 840,000 US and international economic time series from about 120 sources (
 | Homepage | [https://fred.stlouisfed.org/](https://fred.stlouisfed.org/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | FRED API Terms of Use (free, attribution; third-party series carry their own copyright) (redistribution: conditional) |
+| License | FRED API Terms of Use (free, attribution; third-party series carry their own copyright) (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 1.7B tokens counted (2.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1776 to present |
 | Updated | daily (as sources release) |
@@ -38,7 +38,7 @@ About 840,000 US and international economic time series from about 120 sources (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRED API Terms of Use (free, attribution; third-party series carry their own copyright)](https://fred.stlouisfed.org/docs/api/terms_of_use.html). Redistribution: **conditional**.
 
@@ -210,7 +210,7 @@ Rate limit: 120 requests/minute per key
 - [FRED API v1 documentation](https://fred.stlouisfed.org/docs/api/fred/) (used, site terms): Official endpoint reference and rate limit.
 - [fred.stlouisfed.org/graph/fredgraph.csv?id=](https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE) (consulted, site terms): Keyless per-series CSV; could not be tested because fred.stlouisfed.org timed out from the build machine. Useful fallback for known series ids.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

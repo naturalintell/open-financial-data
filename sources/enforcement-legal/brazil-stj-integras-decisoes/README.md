@@ -13,7 +13,7 @@ Full texts and metadata of decisions and acordaos of Brazil's Superior Court of 
 | Homepage | [https://dadosabertos.web.stj.jus.br/dataset/integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica](https://dadosabertos.web.stj.jus.br/dataset/integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution (CC-BY), per the CKAN dataset record (redistribution: open) |
+| License | Creative Commons Attribution (CC-BY), per the CKAN dataset record (redistribution: open) |
 | Size (est.) | 51.0 GB; 2.7B tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Full texts and metadata of decisions and acordaos of Brazil's Superior Court of 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (CC-BY), per the CKAN dataset record](https://dadosabertos.web.stj.jus.br/dataset/integras-de-decisoes-terminativas-e-acordaos-do-diario-da-justica). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None published. The CKAN download host is slow at times; one request
 
 - [STJ Dados Abertos portal (official CKAN)](https://dadosabertos.web.stj.jus.br/) (used, CC-BY): CKAN package\_show lists every per-day resource; fetcher loops it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

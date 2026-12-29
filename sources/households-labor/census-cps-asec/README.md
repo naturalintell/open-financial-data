@@ -13,7 +13,7 @@ The Annual Social and Economic Supplement to the Current Population Survey: abou
 | Homepage | [https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.7 GB; 1.2B tokens counted (1.4B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2019 (csv zips; older years are fixed-width dat.gz) to 2026 |
 | Updated | annual (September) |
@@ -31,7 +31,7 @@ The Annual Social and Economic Supplement to the Current Population Survey: abou
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census CPS ASEC datasets page (official)](https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html) (used, public domain): File names from the live listing.
 - [ipumsr / IPUMS CPS](https://cps.ipums.org/cps/) (not used, free registration): Harmonised alternative needing an account.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

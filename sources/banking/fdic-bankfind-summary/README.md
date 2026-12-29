@@ -13,7 +13,7 @@ Annual aggregates of FDIC-insured institutions: for each year since 1934, state 
 | Homepage | [https://banks.data.fdic.gov/docs/](https://banks.data.fdic.gov/docs/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 39.9 MB; 1.4M tokens counted (13.9M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1934 to 2025 |
 | Updated | annual (index rebuilt each year) |
@@ -31,7 +31,7 @@ Annual aggregates of FDIC-insured institutions: for each year since 1934, state 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No documented limit; up to 10,000 rows per request.
 - [bankfind (PyPI)](https://github.com/dpguthrie/bankfind) (consulted, MIT): Confirms the endpoint family; the summary endpoint is plain GET with filters/limit/offset.
 - [FDIC BankFind Suite API documentation](https://banks.data.fdic.gov/docs/) (used, US Government work): Official API; /summary parameters and field list.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

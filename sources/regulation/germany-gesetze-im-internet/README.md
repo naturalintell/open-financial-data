@@ -13,7 +13,7 @@ The current consolidated text of German federal law, one XML file per law or ord
 | Homepage | [https://www.gesetze-im-internet.de/](https://www.gesetze-im-internet.de/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Official works (UrhG s.5); no explicit licence on the site (redistribution: conditional) |
+| License | Official works (UrhG s.5); no explicit licence on the site (redistribution: conditional) |
 | Size (est.) | 225.0 MB; 9.0M tokens; text, low confidence |
 | Coverage | current consolidated text; amendment history only as footnotes to present |
 | Updated | continuous (updated as laws are amended) |
@@ -31,7 +31,7 @@ The current consolidated text of German federal law, one XML file per law or ord
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Official works (UrhG s.5); no explicit licence on the site](https://www.gesetze-im-internet.de/hinweise.html). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: No key; the site asks for moderate use. Each file is a small zip.
 - [bundestag/gesetze (GitHub)](https://github.com/bundestag/gesetze) (consulted, Unlicense): Community repository of all federal laws as markdown with git history; last push 2022-11, so stale as a live source but useful for amendment history.
 - [gesetze-im-internet.de table of contents](https://www.gesetze-im-internet.de/gii-toc.xml) (used, BMJ/juris): Official machine-readable index of all XML zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

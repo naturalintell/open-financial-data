@@ -13,7 +13,7 @@ Open REST API of the Swedish central bank (SWEA, Statistics and Wealth data): ab
 | Homepage | [https://developer.api.riksbank.se/](https://developer.api.riksbank.se/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Riksbank open data terms (free use incl. commercial, "Source: Sveriges Riksbank") (redistribution: conditional) |
+| License | Riksbank open data terms (free use incl. commercial, "Source: Sveriges Riksbank") (redistribution: conditional) |
 | Size (est.) | 37.0 MB; 12.8M tokens counted (15.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1987 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Open REST API of the Swedish central bank (SWEA, Statistics and Wealth data): ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Riksbank open data terms (free use incl. commercial, "Source: Sveriges Riksbank")](https://www.riksbank.se/en-gb/about-the-riksbank/about-the-website/open-data--information-available-for-re-use/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: About 5 requests per minute and 1,000 per day without a key (HTTP 42
 - [riksbanken/swea-api-examples and riksbankspy-style clients](https://github.com/Riksbanken) (consulted, unknown): Official Riksbank GitHub organisation documents the API; endpoint layout taken from the OpenAPI description at developer.api.riksbank.se.
 - [DBnomics Riksbank provider](https://db.nomics.world/) (not used, various): Mirror only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

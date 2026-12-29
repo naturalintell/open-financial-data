@@ -13,7 +13,7 @@ Ten CC0 datasets behind atlas.hks.harvard.edu: cleaned bilateral and country-pro
 | Homepage | [https://dataverse.harvard.edu/dataverse/atlas](https://dataverse.harvard.edu/dataverse/atlas) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 55.7 GB; 1.2B tokens counted (24.1B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1962 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Ten CC0 datasets behind atlas.hks.harvard.edu: cleaned bilateral and country-pro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: none documented; Harvard's WAF rejects the stock python-urllib User-
 - [Harvard Dataverse native API](https://guides.dataverse.org/en/latest/api/native-api.html) (used, documentation): Dataset version listing and /api/access/datafile download.
 - [Atlas of Economic Complexity data downloads page](https://atlas.hks.harvard.edu/data-downloads) (consulted, CC0 data): Describes the datasets and the Dataverse deposit.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

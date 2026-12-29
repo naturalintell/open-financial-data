@@ -6,14 +6,14 @@ Crunchbase, Inc. · Global · [Private markets](../)
 
 Funding rounds, investors, acquisitions and company profiles for startups. A basic CSV export and API exist but the bulk and API tiers are paid and the terms prohibit scraping.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.crunchbase.com/](https://www.crunchbase.com/) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Proprietary commercial licence (redistribution: not allowed) |
+| License | Proprietary commercial licence (redistribution: not allowed) |
 | Size (est.) | —; 1 tokens; tabular, low confidence |
 | Coverage | 1990s to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. Check that the licence allows programmatic export and research use; scraping the website is prohibited.
 3. Then write a fetcher against the vendor's licensed API or export and replace fetch.declared='blocked'.
 
-## Licence
+## License
 
 [Proprietary commercial licence](https://www.crunchbase.com/). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: licence-defined
 
 None found. Searched: Reviewed the vendor's public terms and developer docs; no open bulk route found. Commercial scraper wrappers exist (Apify, Bright Data) but violate vendor terms and are not used. Open substitutes are catalogued as sec-form-d-data-sets, sec-form-adv, sec-reg-a-data-sets and sba-sbic.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

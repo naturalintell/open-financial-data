@@ -13,7 +13,7 @@ Open Legal Data e.V. (openlegaldata.io) · DE · [Enforcement, sanctions & court
 | Homepage | [https://huggingface.co/datasets/openlegaldata/court-decisions-germany](https://huggingface.co/datasets/openlegaldata/court-decisions-germany) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | Unknown (gated; terms shown on the dataset page after login) (redistribution: unknown) |
+| License | Unknown (gated; terms shown on the dataset page after login) (redistribution: unknown) |
 | Size (est.) | 26.7 GB; 293.2M tokens counted (345.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1950s (dense from 2000) to 2026-05 |
 | Updated | irregular (2022-10-18 and 2026-05-20 dumps) |
@@ -39,7 +39,7 @@ Open Legal Data e.V. (openlegaldata.io) · DE · [Enforcement, sanctions & court
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown (gated; terms shown on the dataset page after login)](https://huggingface.co/datasets/openlegaldata/court-decisions-germany). Redistribution: **unknown**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face Hub fair use. Needs a read token.
 - [openlegaldata/oldp (Open Legal Data platform)](https://github.com/openlegaldata/oldp) (consulted, MIT): Platform behind the dumps; defines the case schema.
 - [Hugging Face dataset card](https://huggingface.co/datasets/openlegaldata/court-decisions-germany) (used, gated): Dump layout (dump-YYYYMMDD, -10k, -1k subsets) from the readable file listing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

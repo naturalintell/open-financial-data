@@ -13,7 +13,7 @@ Parquet tables of Indian Act and rule text: central legislation, 30+ states and 
 | Homepage | [https://huggingface.co/datasets/vaquill/open-india-law](https://huggingface.co/datasets/vaquill/open-india-law) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (dataset card); underlying texts are Indian government publications (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); underlying texts are Indian government publications (redistribution: conditional) |
 | Size (est.) | 1.4 GB; 61.0M tokens counted (122.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1860 to 2026 |
 | Updated | irregular (last modified 2026-08) |
@@ -39,7 +39,7 @@ Parquet tables of Indian Act and rule text: central legislation, 30+ states and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); underlying texts are Indian government publications](https://huggingface.co/datasets/vaquill/open-india-law). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face CDN.
 
 - [India Code (indiacode.nic.in)](https://www.indiacode.nic.in/) (consulted, Government of India): Primary source of central Act text; the site is a DSpace portal.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

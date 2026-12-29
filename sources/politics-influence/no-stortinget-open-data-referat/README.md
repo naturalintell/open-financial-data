@@ -13,7 +13,7 @@ Verbatim transcripts of every Storting plenary sitting (ids refs-\*/older s-\*),
 | Homepage | [https://data.stortinget.no/](https://data.stortinget.no/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: conditional) |
+| License | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: conditional) |
 | Size (est.) | 300.0 MB; 30.0M tokens counted (40.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | after each sitting |
@@ -31,7 +31,7 @@ Verbatim transcripts of every Storting plenary sitting (ids refs-\*/older s-\*),
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norwegian Licence for Open Government Data (NLOD) 2.0](https://data.stortinget.no/om-datatjenesten/bruksvilkar/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: 100 API calls per minute per client (Stortinget terms of use); above
 - [Stortinget open data documentation](https://data.stortinget.no/dokumentasjon-og-hjelp/) (used, NLOD): Endpoint and publication type documentation.
 - [Holder/Storting open data scrapers on GitHub (e.g. stortingsdata clients)](https://github.com/search?q=data.stortinget.no) (consulted, various): Several small clients exist; the API is simple enough to call directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

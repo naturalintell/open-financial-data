@@ -13,7 +13,7 @@ Every residential property sale in England and Wales registered since 1995: pric
 | Homepage | [https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (contains HM Land Registry data; Royal Mail address data caveat) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (contains HM Land Registry data; Royal Mail address data caveat) (redistribution: conditional) |
 | Size (est.) | 5.6 GB; 2.5B tokens; tabular, high confidence |
 | Coverage | 1995 to present |
 | Updated | monthly (monthly update file, full file refreshed monthly) |
@@ -31,7 +31,7 @@ Every residential property sale in England and Wales registered since 1995: pric
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (contains HM Land Registry data; Royal Mail address data caveat)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -99,7 +99,7 @@ Rate limit: None documented; static files on S3
 - [dalepotter/uk\_property\_price\_data](https://github.com/dalepotter/uk_property_price_data) (consulted, unknown): Documents column order of the headerless CSV.
 - [vladignatyev/uk-land-registry-price-paid](https://github.com/vladignatyev/uk-land-registry-price-paid) (not used, unknown): Export tool; redundant with the official bulk file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

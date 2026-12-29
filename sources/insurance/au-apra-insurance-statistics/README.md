@@ -13,7 +13,7 @@ Excel databases of regulated Australian insurers by quarter: general insurers (p
 | Homepage | [https://www.apra.gov.au/statistics](https://www.apra.gov.au/statistics) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 International (redistribution: conditional) |
 | Size (est.) | 66.0 MB; 20.0M tokens; tabular, medium confidence |
 | Coverage | 2008 (life), 2023 (general database; older general series in other files), 2018 (claims and disputes) to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Excel databases of regulated Australian insurers by quarter: general insurers (p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International](https://www.apra.gov.au/copyright). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: No key; five HTML pages and static .xlsx files.
 - [APRA statistics pages (official)](https://www.apra.gov.au/statistics) (used, CC BY (see copyright page)): Fetcher scrapes the five publication pages for .xlsx links.
 - [data.gov.au APRA datasets](https://data.gov.au/organization/australian-prudential-regulation-authority) (consulted, CC BY): CKAN catalogue entries for some APRA publications (mostly banking and super).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

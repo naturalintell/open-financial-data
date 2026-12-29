@@ -13,7 +13,7 @@ The Spanish daily official gazette item by item: section I laws and general prov
 | Homepage | [https://www.boe.es/datosabiertos/](https://www.boe.es/datosabiertos/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | BOE reuse conditions (Orden PRE/2724/2009; reuse free with source attribution) (redistribution: conditional) |
+| License | BOE reuse conditions (Orden PRE/2724/2009; reuse free with source attribution) (redistribution: conditional) |
 | Size (est.) | 20.0 GB; 576.0M tokens counted (640.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1965 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Spanish daily official gazette item by item: section I laws and general prov
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BOE reuse conditions (Orden PRE/2724/2009; reuse free with source attribution)](https://www.boe.es/informacion/aviso_legal/). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No key and no stated limit; the API asks for reasonable use. The fet
 - [legalize-dev/legalize-es (consolidated BOE legislation as git history)](https://github.com/legalize-dev/legalize-es) (consulted, MIT): Works on consolidated legislation, not the daily gazette.
 - [BOE-datosabiertos community scrapers on GitHub](https://github.com/search?q=boe+datosabiertos+sumario&type=repositories) (not used, various): A GitHub search link, not a specific project; no client was reviewed or reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

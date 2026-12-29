@@ -6,14 +6,14 @@ Inter-American Development Bank · Global · [Research, news & financial text](.
 
 A DSpace 7 repository of about 30,000 IDB publications in English, Spanish and Portuguese: Working Papers, Discussion Papers, Macroeconomic Report on LAC, Development in the Americas, sector and country studies.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://publications.iadb.org/](https://publications.iadb.org/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | CC BY-NC-ND 3.0 IGO (most IDB publications; check per item) (redistribution: not allowed) |
+| License | CC BY-NC-ND 3.0 IGO (most IDB publications; check per item) (redistribution: not allowed) |
 | Size (est.) | 45.0 GB; 600.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ A DSpace 7 repository of about 30,000 IDB publications in English, Spanish and P
 
 There is no fetcher. publications.iadb.org/server/api/discover/search/objects returned HTTP 403 with a Cloudflare challenge page to a plain client on 2026-12-11. The IDB data portal (data.iadb.org) is open and in idb-projects-procurement-and-public-debt.
 
-## Licence
+## License
 
 [CC BY-NC-ND 3.0 IGO (most IDB publications; check per item)](https://publications.iadb.org/en/terms). Redistribution: **not allowed**.
 
@@ -62,7 +62,7 @@ Rate limit: Blocked for automated clients.
 
 None found. Searched: Probed the host directly with the honest open-financial-data User-Agent on 2026-12-11; searched for official bulk dumps and public scrapers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

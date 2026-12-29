@@ -13,7 +13,7 @@ One record per Form 10-K filing (filename, accession-style id, year, CIK, full t
 | Homepage | [https://huggingface.co/datasets/PleIAs/SEC](https://huggingface.co/datasets/PleIAs/SEC) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (dataset card); underlying filings are US public records (redistribution: open) |
+| License | CC0 1.0 (dataset card); underlying filings are US public records (redistribution: open) |
 | Size (est.) | 47.7 GB; 0 tokens counted (11.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1993 to present |
 | Updated | static (no scheduled updates) |
@@ -31,7 +31,7 @@ One record per Form 10-K filing (filename, accession-style id, year, CIK, full t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (dataset card); underlying filings are US public records](https://huggingface.co/datasets/PleIAs/SEC). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: Hub and datasets-server are keyless; datasets-server returns HTTP 42
 - [Hugging Face datasets-server API (official)](https://huggingface.co/docs/dataset-viewer) (used, Apache-2.0): /size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): hf\_hub\_download and load\_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Per-fiscal-year bulk files covering every NIH-funded project since FY1985: proje
 | Homepage | [https://reporter.nih.gov/exporter](https://reporter.nih.gov/exporter) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 12.7 GB; 2.8B tokens; mixed, medium confidence |
 | Coverage | 1985 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Per-fiscal-year bulk files covering every NIH-funded project since FY1985: proje
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://reporter.nih.gov/about/website-policies). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: No documented limit; files are 20-230 MB each, served via a signed r
 - [NIH RePORTER API v2 (official)](https://api.reporter.nih.gov/) (consulted, US Government): Keyless POST JSON search used to verify field names and counts; not used in the fetcher because bulk files are simpler.
 - [nihexporter (R package) / community loaders](https://github.com/jayhesselberth/nihexporter) (consulted, MIT): Shows the table layout of ExPORTER files; not needed for download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

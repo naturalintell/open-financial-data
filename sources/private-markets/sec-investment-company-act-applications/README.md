@@ -13,7 +13,7 @@ Applications to the SEC for exemption from the Investment Company Act (Form 40-A
 | Homepage | [https://www.sec.gov/rules-regulations/exemptive-applications-orders](https://www.sec.gov/rules-regulations/exemptive-applications-orders) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.2 GB; 0 tokens counted (170.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Applications to the SEC for exemption from the Investment Company Act (Form 40-A
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 - [SEC exemptive applications and orders index](https://www.sec.gov/rules-regulations/exemptive-applications-orders) (consulted, US public domain): Lists the orders (IC releases); a future fetcher can scrape it.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): EDGAR folder pattern reference.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

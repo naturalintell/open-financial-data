@@ -13,7 +13,7 @@ Plan-level actuarial data for every Connecticut municipal defined-benefit pensio
 | Homepage | [https://data.ct.gov/Government/Municipal-Fiscal-Indicators-Pension-Funding-Informa/73q3-sgr8](https://data.ct.gov/Government/Municipal-Fiscal-Indicators-Pension-Funding-Informa/73q3-sgr8) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Domain (as declared on data.ct.gov) (redistribution: open) |
+| License | Public Domain (as declared on data.ct.gov) (redistribution: open) |
 | Size (est.) | 1.8 MB; 620.0K tokens; tabular, medium confidence |
 | Coverage | 2019 to 2023 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Plan-level actuarial data for every Connecticut municipal defined-benefit pensio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Domain (as declared on data.ct.gov)](https://data.ct.gov/api/views/73q3-sgr8.json). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: Socrata anonymous throttling
 
 - [Socrata SODA API](https://dev.socrata.com/docs/queries/) (used, Socrata docs): \$limit/\$offset paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

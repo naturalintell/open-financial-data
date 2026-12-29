@@ -13,7 +13,7 @@ Public sections of the Dodd-Frank resolution plans filed by large US and foreign
 | Homepage | [https://www.federalreserve.gov/supervisionreg/resolution-plans.htm](https://www.federalreserve.gov/supervisionreg/resolution-plans.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 650.0 MB; 11.0M tokens; text, medium confidence |
 | Coverage | 2012 to present |
 | Updated | annual or triennial by filer group |
@@ -31,7 +31,7 @@ Public sections of the Dodd-Frank resolution plans filed by large US and foreign
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub and web search for resolution plan scrapers; the single listing page needs none
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

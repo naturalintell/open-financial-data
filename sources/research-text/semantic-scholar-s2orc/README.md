@@ -13,7 +13,7 @@ Release-based bulk datasets of the Semantic Scholar corpus: 200M papers, 100M ab
 | Homepage | [https://api.semanticscholar.org/api-docs/datasets](https://api.semanticscholar.org/api-docs/datasets) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-BY 1.0 (dataset) with Semantic Scholar API licence; S2ORC text from open-access papers keeps their licences (redistribution: conditional) |
+| License | ODC-BY 1.0 (dataset) with Semantic Scholar API licence; S2ORC text from open-access papers keeps their licences (redistribution: conditional) |
 | Size (est.) | 19.0 GB; 2.8B tokens counted (4.6B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1900s to present |
 | Updated | release every few weeks (latest 2026-12-08) |
@@ -39,7 +39,7 @@ Release-based bulk datasets of the Semantic Scholar corpus: 200M papers, 100M ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-BY 1.0 (dataset) with Semantic Scholar API licence; S2ORC text from open-access papers keeps their licences](https://api.semanticscholar.org/api-docs/datasets). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: Free key by form; Datasets API listing needs the x-api-key header (H
 - [s2orc-doc2json (allenai)](https://github.com/allenai/s2orc-doc2json) (consulted, Apache-2.0): Converts PDFs to the S2ORC JSON schema; documents the schema of the s2orc records.
 - [semanticscholar Python client](https://github.com/danielnsilva/semanticscholar) (not used, MIT): Covers the Graph API, not the bulk datasets.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 5,800 audit reports of the New York State Comptroller: 4,270 audits of cou
 | Homepage | [https://www.osc.ny.gov/local-government/audits](https://www.osc.ny.gov/local-government/audits) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | New York State website terms (no explicit open licence found) (redistribution: unknown) |
+| License | New York State website terms (no explicit open licence found) (redistribution: unknown) |
 | Size (est.) | 2.0 GB; 22.0M tokens; text, low confidence |
 | Coverage | 2013 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 5,800 audit reports of the New York State Comptroller: 4,270 audits of cou
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [New York State website terms (no explicit open licence found)](https://www.osc.ny.gov/). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: No published limit; robots.txt does not disallow /local-government o
 
 None found. Searched: GitHub for osc.ny.gov audit scrapers and the NY open data portal (data.ny.gov holds the structured local government financial data, not the audit PDFs); none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

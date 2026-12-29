@@ -13,7 +13,7 @@ About 59,000 fossil-fuel, steel, cement and bioenergy assets (coal plants and mi
 | Homepage | [https://globalenergymonitor.org/](https://globalenergymonitor.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (GEM tracker data, unless otherwise noted) (redistribution: conditional) |
+| License | CC BY 4.0 (GEM tracker data, unless otherwise noted) (redistribution: conditional) |
 | Size (est.) | 255.0 MB; 80.7M tokens; mixed, medium confidence |
 | Coverage | current to present |
 | Updated | continuous (trackers released two to four times a year) |
@@ -31,7 +31,7 @@ About 59,000 fossil-fuel, steel, cement and bioenergy assets (coal plants and mi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (GEM tracker data, unless otherwise noted)](https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; limit capped at 500 rows per page (422 above).
 - [GEM interim maps data on public CDN](https://globalenergymonitor.github.io/interim-maps/trackers/gcpt/) (consulted, unknown): Per-tracker GeoJSON (publicgemdata.nyc3.cdn.digitaloceanspaces.com/interim\_maps/\*.geojson) used by GEM's own map pages; alternative to the API for bulk.
 - [GEM spreadsheet downloads](https://globalenergymonitor.org/projects/global-coal-plant-tracker/download-data/) (not used, form-gated): Download goes through a request form, so not scripted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

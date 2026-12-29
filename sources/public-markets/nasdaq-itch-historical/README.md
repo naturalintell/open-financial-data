@@ -13,7 +13,7 @@ Whole trading days of every Nasdaq order book event (add, execute, cancel, delet
 | Homepage | [https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/](https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | No licence stated (Nasdaq sample data on the EMI server) (redistribution: unknown) |
+| License | No licence stated (Nasdaq sample data on the EMI server) (redistribution: unknown) |
 | Size (est.) | 644.0 GB; 0 tokens counted (290.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2019-01-30 (earliest .gz present; 2018 entries are md5 files only) to 2026-12 (about 22 sampled trading days, not every day) |
 | Updated | irregular: about 20 whole-day files, new days added every few weeks in 2025-2026 |
@@ -31,7 +31,7 @@ Whole trading days of every Nasdaq order book event (add, execute, cancel, delet
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated (Nasdaq sample data on the EMI server)](https://emi.nasdaq.com/ITCH/). Redistribution: **unknown**.
 
@@ -80,7 +80,7 @@ Rate limit: No limit documented on the IIS directory; files are 3.5-18 GB each a
 - [GitHub: rorydriscoll/NasdaqITCH / ITCH parsers (Python: itch, pyitch)](https://github.com/search?q=itch+5.0+parser&type=repositories) (consulted, various): Many parsers exist; none is needed for fetching because the files are plain HTTP downloads.
 - [Stefan Jansen, Machine Learning for Trading (market microstructure chapter, ITCH order book notebooks)](https://github.com/stefan-jansen/machine-learning-for-trading) (consulted, MIT): Notebooks that download and parse a Nasdaq ITCH 5.0 sample from the same EMI server; folder layout moved between editions (03\_market\_microstructure in the current edition), so only the repo root is linked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

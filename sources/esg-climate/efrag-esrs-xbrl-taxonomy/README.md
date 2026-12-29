@@ -13,7 +13,7 @@ The XBRL taxonomy for the ESRS disclosure requirements that CSRD reporters must 
 | Homepage | [https://www.efrag.org/en/projects/esrs-xbrl-taxonomy](https://www.efrag.org/en/projects/esrs-xbrl-taxonomy) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EFRAG copyright (taxonomy published for use by reporting entities) (redistribution: unknown) |
+| License | EFRAG copyright (taxonomy published for use by reporting entities) (redistribution: unknown) |
 | Size (est.) | 24.7 MB; 6.6M tokens; mixed, high confidence |
 | Coverage | 2023-12 to 2023-12 |
 | Updated | irregular (Set 1 release 2023-12-22) |
@@ -31,7 +31,7 @@ The XBRL taxonomy for the ESRS disclosure requirements that CSRD reporters must 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EFRAG copyright (taxonomy published for use by reporting entities)](https://www.efrag.org/en/about-us/legal-policies). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static files on xbrl.efrag.org
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loads the ESRS taxonomy; later parsing.
 - [EFRAG ESRS Set 1 XBRL Taxonomy pages](https://www.efrag.org/en/projects/esrs-xbrl-taxonomy) (consulted, EFRAG): Release notes and explanatory documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

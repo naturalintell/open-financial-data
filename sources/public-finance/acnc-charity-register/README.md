@@ -13,7 +13,7 @@ The register of every ACNC-registered Australian charity (ABN, name, size, subty
 | Homepage | [https://data.gov.au/data/organization/acnc](https://data.gov.au/data/organization/acnc) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 3.0 Australia (register, AIS 2023-2024); CC BY 2.5 Australia (AIS 2019-2022) (redistribution: open) |
+| License | Creative Commons Attribution 3.0 Australia (register, AIS 2023-2024); CC BY 2.5 Australia (AIS 2019-2022) (redistribution: open) |
 | Size (est.) | 365.0 MB; 144.0M tokens; tabular, medium confidence |
 | Coverage | 2019 to present |
 | Updated | register weekly; AIS annually |
@@ -31,7 +31,7 @@ The register of every ACNC-registered Australian charity (ABN, name, size, subty
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 3.0 Australia (register, AIS 2023-2024); CC BY 2.5 Australia (AIS 2019-2022)](https://creativecommons.org/licenses/by/3.0/au/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None stated; CKAN API and static CSVs on data.gov.au.
 - [ACNC data.gov.au datasets (official)](https://data.gov.au/data/organization/acnc) (used, CC BY): CKAN package list drives the fetcher.
 - [ACNC Register dataset on data.gov.au (data dictionary resource)](https://data.gov.au/data/dataset/acnc-register) (consulted, CC BY 3.0 AU): Field definitions. The ACNC's own data guide page did not respond when checked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

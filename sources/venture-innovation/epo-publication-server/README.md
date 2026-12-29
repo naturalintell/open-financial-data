@@ -13,7 +13,7 @@ Every European patent application (A documents) and granted European patent (B d
 | Homepage | [https://data.epo.org/publication-server/](https://data.epo.org/publication-server/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | EPO website terms of use (patent documents are public record) (redistribution: conditional) |
+| License | EPO website terms of use (patent documents are public record) (redistribution: conditional) |
 | Size (est.) | 376.0 GB; 33.5B tokens counted (67.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1978 to present |
 | Updated | weekly (Wednesdays) |
@@ -31,7 +31,7 @@ Every European patent application (A documents) and granted European patent (B d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EPO website terms of use (patent documents are public record)](https://www.epo.org/en/legal/terms-of-use). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: Fair use: 10 GB per IP in any sliding 7-day window (EPS REST guide v
 - [EPS REST services reference guide (EPO)](https://data.epo.org/publication-server/doc/EPS%20REST%20services.pdf) (used, EPO terms): Endpoint templates and the 10 GB/7 day fair-use limit.
 - [epo-cli (smcronin) EPS bulk download guide](https://github.com/smcronin/epo-cli/blob/master/docs/guides/eps-bulk-download.md) (consulted, see repository): Confirms the date -\> patents -\> document workflow and resume strategy; code not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

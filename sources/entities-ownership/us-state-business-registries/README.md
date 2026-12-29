@@ -13,7 +13,7 @@ Bulk company-register data from the handful of US states that publish it on Socr
 | Homepage | [https://data.ny.gov/Economic-Development/Active-Corporations-Beginning-1800/n9v6-gdp6](https://data.ny.gov/Economic-Development/Active-Corporations-Beginning-1800/n9v6-gdp6) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public records published as open data (state open-data terms; no uniform licence) (redistribution: unknown) |
+| License | Public records published as open data (state open-data terms; no uniform licence) (redistribution: unknown) |
 | Size (est.) | 8.0 GB; 3.0B tokens; tabular, medium confidence |
 | Coverage | 1800s (NY), varies to present |
 | Updated | daily to weekly |
@@ -31,7 +31,7 @@ Bulk company-register data from the handful of US states that publish it on Socr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public records published as open data (state open-data terms; no uniform licence)](https://data.ny.gov/). Redistribution: **unknown**.
 
@@ -96,7 +96,7 @@ Rate limit: Socrata SODA without app token: throttled per IP but fine at one req
 - [sodapy](https://github.com/xmunoz/sodapy) (consulted, Apache-2.0): Python client; the same endpoint calls are made with the stdlib helper.
 - [OpenCorporates state scrapers (retired)](https://github.com/openc) (not used, varies): Per-state scrapers for states without open data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

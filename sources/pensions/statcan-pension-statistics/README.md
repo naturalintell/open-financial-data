@@ -13,7 +13,7 @@ Statistics Canada · CA · [Pensions & retirement](../)
 | Homepage | [https://www150.statcan.gc.ca/n1/en/type/data?text=pension](https://www150.statcan.gc.ca/n1/en/type/data?text=pension) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Statistics Canada Open Licence (redistribution: open) |
+| License | Statistics Canada Open Licence (redistribution: open) |
 | Size (est.) | 155.5 MB; 0 tokens counted (58.7M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1960 to 2026 |
 | Updated | quarterly / annual |
@@ -31,7 +31,7 @@ Statistics Canada · CA · [Pensions & retirement](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; StatCan WDS asks for reasonable use
 - [Statistics Canada Web Data Service (WDS) user guide](https://www.statcan.gc.ca/en/developers/wds/user-guide) (used, Open Government Licence - Canada): getAllCubesListLite for discovery and the documented full-table CSV download path.
 - [stats\_can (PyPI)](https://github.com/ianepreston/stats_can) (not used, GPL-3.0): Community client for the same WDS; GPL so not copied; the endpoints are documented by StatCan.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

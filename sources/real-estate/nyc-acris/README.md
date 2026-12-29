@@ -13,7 +13,7 @@ Every recorded real property document in New York City since 1966: deeds, mortga
 | Homepage | [https://data.cityofnewyork.us/browse?q=acris](https://data.cityofnewyork.us/browse?q=acris) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
+| License | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
 | Size (est.) | 28.0 GB; 10.0B tokens; tabular, medium confidence |
 | Coverage | 1966 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every recorded real property document in New York City since 1966: deeds, mortga
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: Socrata throttles anonymous clients; optional free app token raises 
 - [nycdb](https://github.com/nycdb/nycdb) (consulted, AGPL-3.0): Loads ACRIS and other NYC housing datasets into Postgres; confirmed dataset ids and join pattern. AGPL so no code copied.
 - [sodapy](https://github.com/xmunoz/sodapy) (not used, Apache-2.0): Unmaintained since 2022; the SODA API is plain paged GETs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

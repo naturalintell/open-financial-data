@@ -13,7 +13,7 @@ Monthly and year-to-date counts of new privately-owned residential building perm
 | Homepage | [https://www.census.gov/construction/bps/](https://www.census.gov/construction/bps/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.6 GB; 1.3B tokens counted (1.6B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1980 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly and year-to-date counts of new privately-owned residential building perm
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented
 - [Census BPS Master Data Set (official)](https://www2.census.gov/econ/bps/Master%20Data%20Set/) (used, public domain): Official compiled file; fetcher discovers the current dated zip from the directory listing and samples it via HTTP Range.
 - [Census construction data API / FRED permit series](https://fred.stlouisfed.org/series/PERMIT) (consulted, public domain): National series only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

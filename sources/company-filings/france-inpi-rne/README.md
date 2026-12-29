@@ -13,7 +13,7 @@ France's single company register since 2023 (successor of the RNCS): for every l
 | Homepage | [https://data.inpi.fr/](https://data.inpi.fr/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) with INPI re-use conditions (redistribution: conditional) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) with INPI re-use conditions (redistribution: conditional) |
 | Size (est.) | 100.0 GB; 21.0B tokens counted (30.0B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1993 (deeds); accounts from 2017; RNE from 2023 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ France's single company register since 2023 (successor of the RNCS): for every l
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab) with INPI re-use conditions](https://www.inpi.fr/ressources/formalites-dentreprises/RNE). Redistribution: **conditional**.
 
@@ -97,7 +97,7 @@ Rate limit: Per-account quotas apply (INPI documents a daily call limit per acco
 - [gilles13/apiinpirne](https://github.com/gilles13/apiinpirne) (consulted, other): R package for the same API.
 - [INPI RNE API documentation (official PDFs)](https://www.inpi.fr/ressources/formalites-dentreprises/RNE) (consulted, n/a): Endpoint definitions. (Re-check: the old direct PDF link returned 404; this is the INPI RNE resources page.)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

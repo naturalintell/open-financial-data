@@ -13,7 +13,7 @@ Congress.gov API v3 from the Library of Congress: the structured legislative rec
 | Homepage | [https://api.congress.gov/](https://api.congress.gov/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work / Library of Congress terms (redistribution: open) |
+| License | US Government work / Library of Congress terms (redistribution: open) |
 | Size (est.) | 450.0 MB; 52.0M tokens counted (130.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1973 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Congress.gov API v3 from the Library of Congress: the structured legislative rec
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work / Library of Congress terms](https://github.com/LibraryOfCongress/api.congress.gov). Redistribution: **open**.
 
@@ -90,7 +90,7 @@ Rate limit: 5,000 requests per hour per api.data.gov key (documented); 250 rows 
 - [LibraryOfCongress/api.congress.gov](https://github.com/LibraryOfCongress/api.congress.gov) (used, CC0-1.0): Official API documentation and examples; endpoint and param names taken from it.
 - [unitedstates/congress](https://github.com/unitedstates/congress) (consulted, CC0-1.0): Older scrapers of the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

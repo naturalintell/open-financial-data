@@ -13,7 +13,7 @@ Average interest rates charged by each Brazilian financial institution in every 
 | Homepage | [https://www.bcb.gov.br/estatisticas/reporttxjuros](https://www.bcb.gov.br/estatisticas/reporttxjuros) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC Open Database License (ODbL), as declared on the BCB open data portal (redistribution: conditional) |
+| License | ODC Open Database License (ODbL), as declared on the BCB open data portal (redistribution: conditional) |
 | Size (est.) | 1.1 GB; 146.0M tokens counted (292.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2012-01 to present |
 | Updated | daily (weekly windows rolled daily) |
@@ -31,7 +31,7 @@ Average interest rates charged by each Brazilian financial institution in every 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC Open Database License (ODbL), as declared on the BCB open data portal](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; the fetcher issues one request per window (about 3,
 - [python-bcb (wilsonfreitas)](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Client for the BCB Olinda services; confirms the OData layout.
 - [BCB Taxas de juros service documentation](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao) (used, public): Entity sets and parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

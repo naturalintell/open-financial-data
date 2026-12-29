@@ -13,7 +13,7 @@ About 15,100 decisions of the Dutch financial services complaints institute on b
 | Homepage | [https://www.kifid.nl/kifid-kennis-en-uitspraken/uitspraken/](https://www.kifid.nl/kifid-kennis-en-uitspraken/uitspraken/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Kifid website terms (reuse with attribution) (redistribution: conditional) |
+| License | Kifid website terms (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 237.0 MB; 51.0M tokens; text, medium confidence |
 | Coverage | 2000 to present |
 | Updated | continuous (daily new decisions) |
@@ -31,7 +31,7 @@ About 15,100 decisions of the Dutch financial services complaints institute on b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Kifid website terms (reuse with attribution)](https://www.kifid.nl/colofon/). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; fetcher uses 50 per page, about 303 requests for th
 - [Klachtwijzer](https://klachtwijzer.nl/over) (consulted, unknown): Re-publisher of the Kifid register by company; confirms reuse with attribution is permitted and 15,125 decisions.
 - [Zenodo: Who Pressed the Button? Kifid 2023-2026 decision-level coding](https://doi.org/10.5281/zenodo.24976456) (consulted, see record): Research coding of Kifid decisions, no decision texts included.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

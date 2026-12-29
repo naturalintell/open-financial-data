@@ -13,7 +13,7 @@ Speech-level XML of the UK House of Commons and Lords debates, Westminster Hall,
 | Homepage | [https://parser.theyworkforyou.com/](https://parser.theyworkforyou.com/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Parliament Licence v3.0 (source) / mySociety data terms (redistribution: conditional) |
+| License | Open Parliament Licence v3.0 (source) / mySociety data terms (redistribution: conditional) |
 | Size (est.) | 18.5 GB; 294.0M tokens; text, low confidence |
 | Coverage | 1918 (Commons debates, earlier volumes in separate sets); 1999 devolved parliaments to present |
 | Updated | daily when Parliament sits |
@@ -31,7 +31,7 @@ Speech-level XML of the UK House of Commons and Lords debates, Westminster Hall,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0 (source) / mySociety data terms](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **conditional**.
 
@@ -96,7 +96,7 @@ Rate limit: None stated; directory-listing HTTP.
 - [mysociety/theyworkforyou](https://github.com/mysociety/theyworkforyou) (consulted, AGPL (NOASSERTION in API)): Website code; not used.
 - [UK Parliament Hansard API](https://hansard-api.parliament.uk/swagger/ui/index) (consulted, OPL v3.0): Keyless JSON search API for contributions; verified live; not used for bulk because parlparse gives complete sitting-day files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

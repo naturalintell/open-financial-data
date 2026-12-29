@@ -6,14 +6,14 @@ International Public Sector Accounting Standards Board (IPSASB, IFAC) · Global 
 
 The accrual accounting standards for national and local governments worldwide (IPSAS 1-48), with Conceptual Framework and cash-basis guidance. Used for central government reporting by the EU institutions, UN, many OECD countries and international organisations.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ipsasb.org/publications](https://www.ipsasb.org/publications) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | IFAC copyright (permission needed to reproduce) (redistribution: not allowed) |
+| License | IFAC copyright (permission needed to reproduce) (redistribution: not allowed) |
 | Size (est.) | 50.0 MB; 3.5M tokens; text, low confidence |
 | Coverage | 2000 to present |
 | Updated | irregular |
@@ -24,7 +24,7 @@ The accrual accounting standards for national and local governments worldwide (I
 
 There is no fetcher. The IPSAS handbooks are free to read as PDFs but the copyright notice (all rights reserved IFAC) and permissions policy forbid reproduction or redistribution; bulk collection into a corpus needs IFAC's written permission, so it is catalogued rather than fetched.
 
-## Licence
+## License
 
 [IFAC copyright (permission needed to reproduce)](https://www.ifac.org/about-ifac/copyright-permissions). Redistribution: **not allowed**.
 
@@ -59,7 +59,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

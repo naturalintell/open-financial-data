@@ -13,7 +13,7 @@ Full text of Court of Justice of the EU case law from the Cellar repository: Cou
 | Homepage | [https://eur-lex.europa.eu/](https://eur-lex.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 2.3 GB; 64.0M tokens; text, low confidence |
 | Coverage | 1954 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Full text of Court of Justice of the EU case law from the Cellar repository: Cou
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: No key. Throttled by the shared helper (0.2 s per request). SPARQL r
 - [coastalcph/eu-court-cases and LexGLUE ECtHR/ECJ datasets](https://huggingface.co/datasets/coastalcph/eu_court_cases) (not used, CC BY 4.0): Static research snapshot; the fetcher builds the full and current corpus from Cellar.
 - [michalovadek/eurlex (R)](https://github.com/michalovadek/eurlex) (consulted, GPL-3 (do not copy code)): Confirms Cellar SPARQL properties for case law.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

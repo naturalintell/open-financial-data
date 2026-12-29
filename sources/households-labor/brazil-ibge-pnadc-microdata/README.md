@@ -13,7 +13,7 @@ Person-level microdata from Brazil's continuous household sample survey (about 2
 | Homepage | [https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html](https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | IBGE open data (Brazil federal open-data policy, Decreto 8.777/2016); no explicit licence text confirmed (redistribution: conditional) |
+| License | IBGE open data (Brazil federal open-data policy, Decreto 8.777/2016); no explicit licence text confirmed (redistribution: conditional) |
 | Size (est.) | 112.0 GB; 42.0B tokens; tabular, low confidence |
 | Coverage | 2012 Q1 to 2026 Q3 |
 | Updated | quarterly (about 7 weeks after quarter end) |
@@ -31,7 +31,7 @@ Person-level microdata from Brazil's continuous household sample survey (about 2
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IBGE open data (Brazil federal open-data policy, Decreto 8.777/2016); no explicit licence text confirmed](https://www.ibge.gov.br/en/access-to-information/institutional/documents/national-infrastructure-of-open-data-inda.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; public FTP over HTTPS
 - [datazoompuc/datazoom.social](https://github.com/datazoompuc/datazoom.social) (consulted, see repo): R package for downloading IBGE household surveys with panel identification.
 - [IBGE FTP and PNADC documentation (official)](https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/Documentacao/) (used, IBGE open data): Paths and the input-layout scripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

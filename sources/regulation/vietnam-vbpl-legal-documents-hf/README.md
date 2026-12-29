@@ -13,7 +13,7 @@ Every document the national Government Legal Document Portal exposes: constituti
 | Homepage | [https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents](https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (dataset card); Vietnamese legal normative documents (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); Vietnamese legal normative documents (redistribution: conditional) |
 | Size (est.) | 5.6 GB; 105.0M tokens; text, low confidence |
 | Coverage | 1945 to 2026 |
 | Updated | snapshot refreshed 2026-07-23 |
@@ -31,7 +31,7 @@ Every document the national Government Legal Document Portal exposes: constituti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); Vietnamese legal normative documents](https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face CDN.
 - [vbpl Scrapy crawler (crawler/ inside the dataset repo)](https://huggingface.co/datasets/th1nhng0/vietnamese-legal-documents/tree/main/crawler) (consulted, CC-BY-4.0): Shows the vbpl.vn public JSON gateway (vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/\{id\}) and catalog pagination for updating the snapshot.
 - [doanhieung/vbpl](https://huggingface.co/datasets/doanhieung/vbpl) (not used, other): Markdown rendition of the same portal (1992 onwards), 0.68 GB.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

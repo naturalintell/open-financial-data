@@ -13,7 +13,7 @@ The annual report and accounts, resource accounts and statements of accounts tha
 | Homepage | [https://www.gov.uk/search/research-and-statistics?content\_store\_document\_type=corporate\_reports](https://www.gov.uk/search/research-and-statistics?content_store_document_type=corporate_reports) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (Crown copyright; some third-party material excluded) (redistribution: open) |
+| License | Open Government Licence v3.0 (Crown copyright; some third-party material excluded) (redistribution: open) |
 | Size (est.) | 100.0 GB; 223.1M tokens counted (230.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2001 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The annual report and accounts, resource accounts and statements of accounts tha
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (Crown copyright; some third-party material excluded)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: GOV.UK API guidance: no key; the search API caps start at 10,000 so 
 - [GOV.UK search API documentation](https://docs.publishing.service.gov.uk/repos/search-api.html) (used, MIT (code), OGL (content)): Search API parameters and filter syntax; the content API for attachment URLs.
 - [alphagov/content-store (public /api/content endpoint documentation)](https://docs.publishing.service.gov.uk/repos/content-store.html) (consulted, MIT): Content API schema, attachments array.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

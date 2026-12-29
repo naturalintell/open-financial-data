@@ -6,14 +6,14 @@ Financial Conduct Authority · GB · [Enforcement, sanctions & courts](../)
 
 The FCA's formal enforcement record: about 3,600 Final Notices (fines, prohibitions, cancellations of permission), 1,900 Decision Notices, 330 Supervisory Notices and warning notices, each a short PDF naming the firm or individual, FRN, the rule breached and the penalty with reasons. Final Notices are the primary source for UK conduct and market-abuse enforcement and the UK counterpart of SEC and FINRA actions.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fca.org.uk/publications](https://www.fca.org.uk/publications) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FCA website copyright notice (personal or internal use only) (redistribution: not allowed) |
+| License | FCA website copyright notice (personal or internal use only) (redistribution: not allowed) |
 | Size (est.) | 1.4 GB; 24.0M tokens; text, medium confidence |
 | Coverage | 2002 (sitemap lists PDFs back to the FSA era) to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. If consent is given, fetch https://www.fca.org.uk/sitemap-main.xml?page=1 and page=2, keep the URLs under /publication/final-notices/, /publication/decision-notices/, /publication/supervisory-notices/ and /publication/warning-notices/, and download each PDF at a polite rate (about 5,900 PDFs, 1.4 GB).
 3. 3. Alternative without consent: use the OpenSanctions gb\_fca\_notices dataset (derived, see the opensanctions source) for names and dates only.
 
-## Licence
+## License
 
 [FCA website copyright notice (personal or internal use only)](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -87,7 +87,7 @@ Rate limit: No published limit; the helper throttles per host. The search pages 
 
 - [FCA sitemap-main.xml (allowed in robots.txt)](https://www.fca.org.uk/sitemap.xml) (used, n/a): Enumerates every /publication/final-notices\|decision-notices PDF.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

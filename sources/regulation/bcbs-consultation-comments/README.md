@@ -13,7 +13,7 @@ For each Basel Committee consultative document (Basel III finalisation, crypto-a
 | Homepage | [https://www.bis.org/bcbs/publications.htm](https://www.bis.org/bcbs/publications.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | BIS copyright and permissions (non-commercial redistribution, limited extracts with attribution) (redistribution: conditional) |
+| License | BIS copyright and permissions (non-commercial redistribution, limited extracts with attribution) (redistribution: conditional) |
 | Size (est.) | 835.0 MB; 11.0M tokens; text, medium confidence |
 | Coverage | 2014 to present |
 | Updated | per consultation |
@@ -31,7 +31,7 @@ For each Basel Committee consultative document (Basel III finalisation, crypto-a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS copyright and permissions (non-commercial redistribution, limited extracts with attribution)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; fetcher uses shared throttle.
 
 None found. Searched: GitHub/PyPI for BIS/BCBS comment scrapers: only generic BIS statistics clients; nothing for comment letters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

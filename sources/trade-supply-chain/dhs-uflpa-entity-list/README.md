@@ -13,7 +13,7 @@ The list of about 210 entities (with aliases) whose goods are presumed made with
 | Homepage | [https://www.dhs.gov/uflpa-entity-list](https://www.dhs.gov/uflpa-entity-list) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (redistribution: open) |
+| License | US federal government work (redistribution: open) |
 | Size (est.) | 174.0 KB; 14.0K tokens; text, high confidence |
 | Coverage | 2022-06 to present |
 | Updated | irregular (additions several times a year) |
@@ -31,7 +31,7 @@ The list of about 210 entities (with aliases) whose goods are presumed made with
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: none documented
 - [DHS UFLPA Entity List page](https://www.dhs.gov/uflpa-entity-list) (used, US federal): Source page, parsed with a standard-library HTML table reader.
 - [OpenSanctions UFLPA dataset](https://www.opensanctions.org/datasets/us_dhs_uflpa/) (consulted, CC BY-NC 4.0 data): Normalised third-party copy with entity ids; the opensanctions source covers it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

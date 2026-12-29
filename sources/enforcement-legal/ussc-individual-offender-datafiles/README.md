@@ -13,7 +13,7 @@ One row per federal offender sentenced in each fiscal year (about 63,000 a year)
 | Homepage | [https://www.ussc.gov/research/datafiles/commission-datafiles](https://www.ussc.gov/research/datafiles/commission-datafiles) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 22.0 GB; 310.0M tokens; tabular, low confidence |
 | Coverage | FY2012 (CSV; FY2002 in SAS/SPSS) to FY2025 |
 | Updated | annual (fiscal-year file each year) |
@@ -31,7 +31,7 @@ One row per federal offender sentenced in each fiscal year (about 63,000 a year)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ussc.gov/). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented.
 
 - [USSC datafile creation instructions and codebooks](https://www.ussc.gov/research/datafiles/commission-datafiles) (consulted, public): Codebooks for decoding columns.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

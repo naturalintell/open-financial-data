@@ -13,7 +13,7 @@ BACI reconciles the importer and exporter declarations in UN Comtrade into a sin
 | Homepage | [https://www.cepii.fr/CEPII/en/bdd\_modele/bdd\_modele\_item.asp?id=37](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CEPII Etalab Open Licence 2.0 (with attribution) (redistribution: conditional) |
+| License | CEPII Etalab Open Licence 2.0 (with attribution) (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 1.3B tokens counted (4.4B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1995 to 2024 |
 | Updated | annual (BACI each January; Gravity irregular) |
@@ -31,7 +31,7 @@ BACI reconciles the importer and exporter declarations in UN Comtrade into a sin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CEPII Etalab Open Licence 2.0 (with attribution)](https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: None documented; plain HTTPS files
 - [baci (R package, tradestatistics)](https://github.com/pachadotdev/tradestatistics) (not used, GPL-3.0): R toolchain on top of the same files; GPL, not adapted.
 - [cepiigeodist / gravity data wrappers](https://github.com/pachadotdev/cepiigravity) (not used, GPL-3.0): R packaging of the Gravity data; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

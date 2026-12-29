@@ -13,7 +13,7 @@ Subapplication-level records for FEMA mitigation grants (HMGP, BRIC, FMA, PDM): 
 | Homepage | [https://www.fema.gov/about/openfema/data-sets](https://www.fema.gov/about/openfema/data-sets) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
+| License | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
 | Size (est.) | 611.1 MB; 132.3M tokens; tabular, low confidence |
 | Coverage | 1989 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Subapplication-level records for FEMA mitigation grants (HMGP, BRIC, FMA, PDM): 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenFEMA terms of use (US Government data)](https://www.fema.gov/about/openfema/terms-conditions). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Keyless; \$top up to 10000 per call.
 - [FEMA/openfema-samples](https://github.com/FEMA/openfema-samples) (consulted, see repo): Official examples for the paged OpenFEMA API (\$top/\$skip, \$inlinecount).
 - [OpenFEMA metadata API (OpenFemaDataSets)](https://www.fema.gov/api/open/v1/OpenFemaDataSets) (used, US Gov): Entity names, versions and record counts used below.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

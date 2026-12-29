@@ -13,7 +13,7 @@ An open web directory of about 1.34 million Swiss court and tribunal decisions i
 | Homepage | [https://entscheidsuche.ch/](https://entscheidsuche.ch/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | Not stated by the project; Swiss court decisions are public (no copyright under Swiss law, URG art. 5) (redistribution: unknown) |
+| License | Not stated by the project; Swiss court decisions are public (no copyright under Swiss law, URG art. 5) (redistribution: unknown) |
 | Size (est.) | 197.6 GB; 1.4B tokens; text, low confidence |
 | Coverage | 1990s-2000s (varies by court; leading cases BGE older) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ An open web directory of about 1.34 million Swiss court and tribunal decisions i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated by the project; Swiss court decisions are public (no copyright under Swiss law, URG art. 5)](https://entscheidsuche.ch/). Redistribution: **unknown**.
 
@@ -79,7 +79,7 @@ Rate limit: None stated. Open nginx directory listings and sitemaps; keep to a f
 - [entscheidsuche/scraper and Neue Scraper (project GitHub)](https://github.com/entscheidsuche/scraper) (consulted, see repo): Spiders that fill the directory; shows spider names.
 - [rnckp/awesome-open-legal-switzerland](https://github.com/rnckp/awesome-open-legal-switzerland) (consulted, CC0): Index of Swiss open legal data incl. Zenodo dumps.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

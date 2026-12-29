@@ -13,7 +13,7 @@ Entity-level and fund-level statistics on Australia's roughly AUD 4.3 trillion s
 | Homepage | [https://www.apra.gov.au/annual-superannuation-bulletin](https://www.apra.gov.au/annual-superannuation-bulletin) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (APRA website content) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 International (APRA website content) (redistribution: open) |
 | Size (est.) | 341.0 MB; 30.0M tokens; tabular, low confidence |
 | Coverage | 2004 to 2026 |
 | Updated | quarterly and annual |
@@ -31,7 +31,7 @@ Entity-level and fund-level statistics on Australia's roughly AUD 4.3 trillion s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International (APRA website content)](https://www.apra.gov.au/copyright). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 - [APRA statistics pages](https://www.apra.gov.au/statistics) (used, CC BY): Official file links discovered per page each run.
 - [data.gov.au APRA datasets](https://data.gov.au/data/organization/australian-prudential-regulation-authority) (consulted, CC BY): Catalogue mirrors of the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

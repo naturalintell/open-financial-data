@@ -13,7 +13,7 @@ DSpace repository of \~59,700 peer-reviewed open-access books and chapters with 
 | Homepage | [https://library.oapen.org](https://library.oapen.org) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Mostly CC BY, CC BY-SA, CC BY-NC(-ND); per-record licence in oaire:licenseCondition (redistribution: conditional) |
+| License | Mostly CC BY, CC BY-SA, CC BY-NC(-ND); per-record licence in oaire:licenseCondition (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 180.0M tokens counted (200.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous (new titles weekly) |
@@ -31,7 +31,7 @@ DSpace repository of \~59,700 peer-reviewed open-access books and chapters with 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mostly CC BY, CC BY-SA, CC BY-NC(-ND); per-record licence in oaire:licenseCondition](https://library.oapen.org/page/oapen-open-access-policy). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: OAI-PMH fine at \~1 request per 1.5 s; bitstream downloads answer 42
 - [Sickle (OAI-PMH client)](https://github.com/mloesch/sickle) (consulted, BSD-3-Clause): Resumption-token loop re-implemented with http helpers.
 - [oai-pmh protocol spec](https://www.openarchives.org/OAI/openarchivesprotocol.html) (consulted, open standard): verb=ListRecords with resumptionToken.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

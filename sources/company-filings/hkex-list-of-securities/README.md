@@ -6,14 +6,14 @@ Hong Kong Exchanges and Clearing (HKEX) · HK · [Company filings & registries](
 
 The HKEX security master: stock code, name, category (equity, REIT, ETF, warrants, CBBC, bonds), board lot, ISIN, expiry date, currency and Stock Connect eligibility flags for roughly 17,000 instruments. It is the join table between HKEX stock codes, ISINs and the announcements in HKEXnews.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.hkex.com.hk/Services/Trading/Securities/Securities-Lists/Securities-Lists](https://www.hkex.com.hk/Services/Trading/Securities/Securities-Lists/Securities-Lists) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | HKEX website terms of use: all rights reserved, text and data mining prohibited (redistribution: not allowed) |
+| License | HKEX website terms of use: all rights reserved, text and data mining prohibited (redistribution: not allowed) |
 | Size (est.) | 1.5 MB; 570.0K tokens; tabular, medium confidence |
 | Coverage | current snapshot to present |
 | Updated | daily |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Contact: written permission from HKEX, or a licensed HKEX securities-reference-data product.
 
-## Licence
+## License
 
 [HKEX website terms of use: all rights reserved, text and data mining prohibited](https://www.hkex.com.hk/Global/Exchange/Terms-of-Use?sc_lang=en). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ Rate limit: None published
 
 None found. Searched: GitHub 'ListOfSecurities.xlsx' scrapers (many pandas one-liners); the file is a single stable URL so no client library is needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

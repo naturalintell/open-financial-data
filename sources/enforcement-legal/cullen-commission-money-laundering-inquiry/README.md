@@ -13,7 +13,7 @@ Daily transcripts (144 hearing days, 2020-2021) and about 1,040 exhibits of the 
 | Homepage | [https://cullencommission.ca/](https://cullencommission.ca/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Commission-owned material: permission granted for use by the public, government and non-government organisations; evidence exhibits are third-party copyright (redistribution: conditional) |
+| License | Commission-owned material: permission granted for use by the public, government and non-government organisations; evidence exhibits are third-party copyright (redistribution: conditional) |
 | Size (est.) | 1.3 GB; 6.4M tokens; text, medium confidence |
 | Coverage | 2019 to 2022 |
 | Updated | static (inquiry closed June 2022) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, used as an external binary only); OCRmyPDF (MPL-2.0) with Tesseract (Apache-2.0); pdftotext about 10 CPU-minutes; OCR of roughly 500 scanned exhibits (about 6,000 pages) about 3 CPU-hours.
 
-## Licence
+## License
 
 [Commission-owned material: permission granted for use by the public, government and non-government organisations; evidence exhibits are third-party copyright](https://cullencommission.ca/files/DisclaimerV.4-22-Oct-2019-002.pdf). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: none documented; robots.txt absent
 - [Cullen Commission official site](https://cullencommission.ca/transcripts/) (used, n/a): The index pages are the manifest; the fetcher parses their PDF links.
 - [EleutherAI The Pile / Pile of Law (Henderson et al. 2022)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (consulted, CC BY-NC-SA 4.0 (dataset card)): Shows the pattern of collecting government inquiry and hearing material as plain text; contains US sources only, nothing from Canadian public inquiries.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Single structured workbook of about 2,800 administrative actions (business impro
 | Homepage | [https://www.fsa.go.jp/status/s\_jirei/kouhyou.html](https://www.fsa.go.jp/status/s_jirei/kouhyou.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (FSA website rules) (redistribution: conditional) |
+| License | Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (FSA website rules) (redistribution: conditional) |
 | Size (est.) | 912.0 KB; 260.0K tokens; tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Single structured workbook of about 2,800 administrative actions (business impro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (FSA website rules)](https://www.fsa.go.jp/rules/index.html). Redistribution: **conditional**.
 
@@ -59,7 +59,7 @@ Rate limit: None; one file
 - implements [Japan e-Gov Law API: statutes, cabinet orders and ministerial ordinances (Japanese XML)](../../regulation/japan-egov-laws/) — statute name (Banking Act, FIEA, Insurance Business Act)
 - complements [Federal Reserve Board enforcement actions (full table + orders)](../../enforcement-legal/fed-enforcement-actions/) — jurisdiction counterpart
 - complements [OCC enforcement actions search (orders against national banks and individuals)](../../enforcement-legal/occ-enforcement-actions/) — jurisdiction counterpart
-- joins on `japan-nta-corporate-number` (not yet catalogued) — corporate number (法人番号)
+- joins on `japan-nta-corporate-number` (not yet listed) — corporate number (法人番号)
 - joins on [GLEIF LEI Golden Copy (Level 1 entity reference data)](../../entities-ownership/gleif-lei/) — corporate number via GLEIF Japan registration authority (RA000413)
 - [EDINET annual, semi-annual and quarterly securities reports as text (10-year archive via the EDINET API v2)](../../company-filings/japan-edinet-document-text/) reports on this source — company name
 - [Japanese court judgments (hanrei), 1.65 GB of text, financial and tax share (geniacllm/hanrei\_v2, Hugging Face)](../../enforcement-legal/hf-geniacllm-hanrei-v2/) reports on this source — administrative disposition cases
@@ -72,7 +72,7 @@ Rate limit: None; one file
 
 - [FSA casebook usage guide](https://www.fsa.go.jp/status/s_jirei/use00.html) (consulted, Gov Standard Terms): Column definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

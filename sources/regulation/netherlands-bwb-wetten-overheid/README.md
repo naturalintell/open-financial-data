@@ -13,7 +13,7 @@ The Basis Wetten Bestand: every Dutch national regulation (laws, general adminis
 | Homepage | [https://wetten.overheid.nl/](https://wetten.overheid.nl/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (Dutch government open data) (redistribution: open) |
+| License | CC0 1.0 (Dutch government open data) (redistribution: open) |
 | Size (est.) | 3.4 GB; 22.0M tokens; text, low confidence |
 | Coverage | 1800s (oldest laws in force) with versions from 1990s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Basis Wetten Bestand: every Dutch national regulation (laws, general adminis
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Dutch government open data)](https://data.overheid.nl/dataset/basis-wetten-bestand). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No key. SRU index pages of 1,000 records take 2 to 5 seconds; the re
 - [SRU for BWB (official documentation)](https://data.overheid.nl/dataset/basis-wetten-bestand) (used, CC0): Index and repository URL patterns.
 - [wetten.overheid.nl developer notes (KOOP)](https://www.koopoverheid.nl/) (consulted, CC0): Schema documentation for toestand XML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

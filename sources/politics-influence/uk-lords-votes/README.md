@@ -13,7 +13,7 @@ One record is a Lords division with the full lists of Content and Not Content pe
 | Homepage | [https://lordsvotes-api.parliament.uk/index.html](https://lordsvotes-api.parliament.uk/index.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 193.0 MB; 54.0M tokens; tabular, low confidence |
 | Coverage | 1999 to present |
 | Updated | after each division |
@@ -31,7 +31,7 @@ One record is a Lords division with the full lists of Content and Not Content pe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published; helper throttles per host.
 
 - [Lords Votes API (official swagger)](https://lordsvotes-api.parliament.uk/swagger/v1/swagger.json) (used, OGL v3): take/skip paging parameters verified live (the Commons API uses queryParameters.\* names instead).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

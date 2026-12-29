@@ -13,7 +13,7 @@ Daily full-holdings CSVs for about 56 Global X US ETFs (covered-call income fund
 | Homepage | [https://www.globalxetfs.com/funds/](https://www.globalxetfs.com/funds/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Global X website terms of use (redistribution: unknown) |
+| License | Global X website terms of use (redistribution: unknown) |
 | Size (est.) | 404.0 KB; 47.7K tokens counted (159.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2024 to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ Daily full-holdings CSVs for about 56 Global X US ETFs (covered-call income fund
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Global X website terms of use](https://www.globalxetfs.com/terms-of-use/). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: None documented; fetcher throttles per host. The www.globalxetfs.com
 
 - [assets.globalxetfs.com holdings URL pattern](https://www.globalxetfs.com/funds/qyld/) (used, Global X terms): The fund page's Download Full Holdings link resolves to this static CSV path (the older ?download\_full\_holdings=true query on the page itself now hits the Vercel checkpoint). Verified by live requests for 56 funds and 2024-2026 dates.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

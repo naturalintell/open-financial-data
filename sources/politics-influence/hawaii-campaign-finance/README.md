@@ -13,7 +13,7 @@ Itemised campaign money for Hawaii State and county candidates from 2015, plus o
 | Homepage | [https://hicscdata.hawaii.gov/](https://hicscdata.hawaii.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public Domain (per portal metadata; contributions dataset) (redistribution: open) |
+| License | Public Domain (per portal metadata; contributions dataset) (redistribution: open) |
 | Size (est.) | 96.2 MB; 34.9M tokens; tabular, medium confidence |
 | Coverage | 2015 (rows dated 2006-2014 only where amended reports were filed) to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Itemised campaign money for Hawaii State and county candidates from 2015, plus o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Domain (per portal metadata; contributions dataset)](https://hicscdata.hawaii.gov/api/views/jexd-xbcg.json). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

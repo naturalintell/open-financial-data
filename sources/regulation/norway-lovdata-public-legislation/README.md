@@ -13,7 +13,7 @@ The free public data feed of Norwegian law: every Act currently in force with al
 | Homepage | [https://api.lovdata.no/](https://api.lovdata.no/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
+| License | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
 | Size (est.) | 1.1 GB; 14.0M tokens; text, low confidence |
 | Coverage | 1687 (oldest Act in force); gazette 2001 to present |
 | Updated | daily for current-law archives; annual and current-year archives for the gazette |
@@ -31,7 +31,7 @@ The free public data feed of Norwegian law: every Act currently in force with al
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norwegian Licence for Open Government Data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No key. Six archives from a documented public API; Lovdata asks for 
 
 - [Lovdata public data API documentation](https://api.lovdata.no/publicData) (used, NLOD 2.0): Endpoints and archive naming.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

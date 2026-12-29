@@ -13,7 +13,7 @@ Comprehensive Earthquake Catalog: one row per earthquake with origin time, latit
 | Homepage | [https://earthquake.usgs.gov/fdsnws/event/1/](https://earthquake.usgs.gov/fdsnws/event/1/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (USGS), public domain (redistribution: open) |
+| License | US Government work (USGS), public domain (redistribution: open) |
 | Size (est.) | 59.8 MB; 25.8M tokens; tabular, medium confidence |
 | Coverage | 1900 to present |
 | Updated | continuous (minutes), with reviewed status updated later |
@@ -31,7 +31,7 @@ Comprehensive Earthquake Catalog: one row per earthquake with origin time, latit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (USGS), public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: Keyless FDSN web service; a query may return at most 20,000 events, 
 - [usgs/libcomcat](https://github.com/usgs/libcomcat) (consulted, public domain / USGS terms): USGS library for ComCat queries; confirmed the 20,000-event cap and the time-window approach.
 - [USGS FDSN event web service docs](https://earthquake.usgs.gov/fdsnws/event/1/) (used, US Gov): Parameter names and CSV output used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Wikitext of the editor-maintained pages that record index membership changes: ef
 | Homepage | [https://en.wikipedia.org/wiki/Historical\_components\_of\_the\_S%26P\_500](https://en.wikipedia.org/wiki/Historical_components_of_the_S%26P_500) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (Wikipedia text) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (Wikipedia text) (redistribution: conditional) |
 | Size (est.) | 1.5 MB; 0 tokens counted (450.0K raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1957 to present |
 | Updated | as changes are announced (editors update within days) |
@@ -31,7 +31,7 @@ Wikitext of the editor-maintained pages that record index membership changes: ef
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (Wikipedia text)](https://creativecommons.org/licenses/by-sa/4.0/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Wikimedia API etiquette: identify the client, one request at a time;
 - [MediaWiki Action API: parse](https://www.mediawiki.org/wiki/API:Parse) (used, CC BY-SA): Endpoint and parameters.
 - [fja05680/sp500 (historical S&P 500 components)](https://github.com/fja05680/sp500) (consulted, MIT): Community CSV built from these changes; useful validation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Raw text of Brazilian public procurement tender documents (editais de licitacao)
 | Homepage | [https://huggingface.co/datasets/tcepi/bidCorpus](https://huggingface.co/datasets/tcepi/bidCorpus) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (dataset card); underlying editais are Brazilian public documents (redistribution: open) |
+| License | Apache-2.0 (dataset card); underlying editais are Brazilian public documents (redistribution: open) |
 | Size (est.) | 4.2 GB; 265.0M tokens; text, low confidence |
 | Coverage | not stated (editais from Brazilian public bodies) to 2024 |
 | Updated | static (published 2024, last revised 2025) |
@@ -31,7 +31,7 @@ Raw text of Brazilian public procurement tender documents (editais de licitacao)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (dataset card); underlying editais are Brazilian public documents](https://huggingface.co/datasets/tcepi/bidCorpus). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face CDN; no key for public datasets.
 
 - [tcepi/bidCorpus cleaner.py and paper](https://huggingface.co/datasets/tcepi/bidCorpus) (consulted, apache-2.0): Publisher's own cleaning script ships with the dataset; fetcher takes the raw shards unchanged.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

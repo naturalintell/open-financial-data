@@ -13,7 +13,7 @@ Project Gutenberg · US · [Research, news & financial text](../)
 | Homepage | [https://www.gutenberg.org](https://www.gutenberg.org) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain in the US (Project Gutenberg licence applies to the trademark and header) (redistribution: open) |
+| License | Public domain in the US (Project Gutenberg licence applies to the trademark and header) (redistribution: open) |
 | Size (est.) | 214.0 MB; 56.0M tokens; text, medium confidence |
 | Coverage | 1700s to 1929 |
 | Updated | daily catalogue |
@@ -31,7 +31,7 @@ Project Gutenberg · US · [Research, news & financial text](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain in the US (Project Gutenberg licence applies to the trademark and header)](https://www.gutenberg.org/policy/permission.html). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: \~1 request per second on gutenberg.org; mirrors preferred for more 
 - [Project Gutenberg offline catalogue feeds](https://www.gutenberg.org/ebooks/offline_catalogs.html) (used, n/a): pg\_catalog.csv
 - [gutenbergpy](https://github.com/raduangelescu/gutenbergpy) (not used, GPL): GPL, not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

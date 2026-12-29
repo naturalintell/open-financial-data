@@ -13,7 +13,7 @@ One record per Small Business Innovation Research or Technology Transfer award m
 | Homepage | [https://www.sbir.gov/data-resources](https://www.sbir.gov/data-resources) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government data (no restriction stated) (redistribution: open) |
+| License | US Government data (no restriction stated) (redistribution: open) |
 | Size (est.) | 367.6 MB; 61.1M tokens counted (87.3M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1983 to present |
 | Updated | monthly (file regenerated; full-abstract file observed refreshed on a monthly-to-annual cadence) |
@@ -31,7 +31,7 @@ One record per Small Business Innovation Research or Technology Transfer award m
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government data (no restriction stated)](https://www.sbir.gov/data-resources). Redistribution: **open**.
 
@@ -103,7 +103,7 @@ Rate limit: None documented for static files
 - [SBIR.gov official data files and API docs](https://www.sbir.gov/api) (used, US Government): The bulk CSV URL comes from the Data Resources page; the API was tested and returns 403 for non-browser clients.
 - [SBIR Awards dataset on data.gov / GitHub community loaders](https://github.com/search?q=sbir+award_data.csv&type=code) (consulted, various): Many projects simply download award\_data.csv; no extra scraper is required.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

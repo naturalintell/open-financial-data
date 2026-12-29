@@ -13,7 +13,7 @@ Final and proposed rules from the financial regulators that deal substantively w
 | Homepage | [https://www.federalregister.gov/](https://www.federalregister.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 56.0 MB; 650.0K tokens counted (13.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1994 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Final and proposed rules from the financial regulators that deal substantively w
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalregister.gov/reader-aids/policy). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: federalregister.gov returns 429 'High endpoint volume' under load; t
 
 - [Federal Register API v1](https://www.federalregister.gov/developers/documentation/api/v1) (used, public domain): documents.json search conditions, fields and raw\_text\_url.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

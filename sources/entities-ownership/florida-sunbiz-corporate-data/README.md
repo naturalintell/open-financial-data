@@ -6,14 +6,14 @@ Florida Department of State, Division of Corporations · US-FL · [Entities, own
 
 Quarterly fixed-width extracts of Florida corporations, LLCs, LPs, fictitious names and federal liens (UCC): entity name, document number, FEI/EIN, status, filing date, principal address, registered agent and officers. Florida is one of the few large states that gives away its whole register, and the extracts include UCC lien indices as well, so it covers incorporation and security interests in one place.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://dos.fl.gov/sunbiz/other-services/data-downloads/](https://dos.fl.gov/sunbiz/other-services/data-downloads/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Florida public records (Chapter 119) (redistribution: unknown) |
+| License | Florida public records (Chapter 119) (redistribution: unknown) |
 | Size (est.) | 8.0 GB; 2.0B tokens; mixed, low confidence |
 | Coverage | 1990s to present |
 | Updated | quarterly |
@@ -24,7 +24,7 @@ Quarterly fixed-width extracts of Florida corporations, LLCs, LPs, fictitious na
 
 There is no fetcher. Sunbiz documents bulk files on a public SFTP server using shared credentials posted on the Division's data-download page, and the page is behind a Cloudflare challenge (HTTP 403 'Just a moment') for a declared non-browser client. Standard-library Python has no SFTP client and the guide forbids typing credentials from a page into a client, so this is catalogued as blocked pending a human step.
 
-## Licence
+## License
 
 [Florida public records (Chapter 119)](https://dos.fl.gov/sunbiz/other-services/data-downloads/). Redistribution: **unknown**.
 
@@ -60,7 +60,7 @@ Rate limit: n/a
 
 - [Florida Sunbiz data-download page (official)](https://dos.fl.gov/sunbiz/other-services/data-downloads/) (consulted, public record): Describes the SFTP files and record layouts; blocked from automated reading.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

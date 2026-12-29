@@ -13,7 +13,7 @@ Every public Manifold market (a forecasting question with creator, close time, o
 | Homepage | [https://docs.manifold.markets/api](https://docs.manifold.markets/api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Manifold terms of service (redistribution: unknown) |
+| License | Manifold terms of service (redistribution: unknown) |
 | Size (est.) | 18.0 GB; 0 tokens counted (5.5B raw; marginal content counts zero); mixed, low confidence |
 | Coverage | 2021-12 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Every public Manifold market (a forecasting question with creator, close time, o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Manifold terms of service](https://manifold.markets/terms). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: Documented limit 500 requests/minute per IP; the harness throttles b
 - [Manifold API docs](https://docs.manifold.markets/api) (used, Manifold terms): Endpoints and before-cursor pagination.
 - [manifoldmarkets/manifold (platform source)](https://github.com/manifoldmarkets/manifold) (consulted, MIT): Documents bet and contract schemas.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

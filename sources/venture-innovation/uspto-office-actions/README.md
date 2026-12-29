@@ -13,7 +13,7 @@ Full text of public Office Actions issued by patent examiners (rejections, objec
 | Homepage | [https://data.uspto.gov/bulkdata/datasets/oact](https://data.uspto.gov/bulkdata/datasets/oact) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain mark) (redistribution: open) |
+| License | US Government work (public domain mark) (redistribution: open) |
 | Size (est.) | 70.0 GB; 15.0B tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | weekly |
@@ -40,7 +40,7 @@ Full text of public Office Actions issued by patent examiners (rejections, objec
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain mark)](https://www.uspto.gov/terms-use-uspto-websites). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: ODP per-key fair-use thresholds; bulk files are large single downloa
 - [USPTO ODP Bulk Data API documentation](https://data.uspto.gov/apis/bulk-data/product) (used, US Government): Product metadata schema (productFileBag.fileDataBag, fileDownloadURI).
 - [BDSS to ODP mapping (USPTO)](https://data.uspto.gov/documents/documents/BDSS-to-ODP-API-Mapping.pdf) (consulted, US Government): Maps retired bulkdata.uspto.gov (BDSS) product names to ODP product IDs. The BDSS host no longer answers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

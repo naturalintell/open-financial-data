@@ -6,14 +6,14 @@ Cayman Islands Monetary Authority · KY · [Private markets](../)
 
 CIMA's register of regulated investment funds in the Cayman Islands: registered mutual funds, licensed mutual funds, administered funds and registered private funds (Private Funds Act 2020), with fund name, registration number, status and administrator. Cayman is the dominant domicile for hedge funds, private equity and credit feeder funds, so this register is the offshore anchor of the global private fund universe.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.cima.ky/investment-funds](https://www.cima.ky/investment-funds) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Not stated (redistribution: unknown) |
+| License | Not stated (redistribution: unknown) |
 | Size (est.) | 8.0 MB; 700.0K tokens; tabular, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuously |
@@ -24,7 +24,7 @@ CIMA's register of regulated investment funds in the Cayman Islands: registered 
 
 There is no fetcher. CIMA's regulated-entity search is guarded by reCAPTCHA and a CSRF token and there is no bulk download. A human can use the search page one query at a time, ask CIMA's Investments Division for a register extract, or use the periodic 'Investments Statistical Digest' PDFs for aggregates.
 
-## Licence
+## License
 
 [Not stated](https://www.cima.ky/). Redistribution: **unknown**.
 
@@ -64,7 +64,7 @@ Rate limit: n/a
 
 None found. Searched: GitHub and web search for CIMA entity search scrapers and open data; none found. Regulated-entity searches on cima.ky need the reCAPTCHA token.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

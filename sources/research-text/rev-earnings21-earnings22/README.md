@@ -13,7 +13,7 @@ Rev.com (revdotcom/speech-datasets on GitHub) · Global · [Research, news & fin
 | Homepage | [https://github.com/revdotcom/speech-datasets](https://github.com/revdotcom/speech-datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (redistribution: conditional) |
+| License | CC BY-SA 4.0 (redistribution: conditional) |
 | Size (est.) | 7.8 MB; 1.9M tokens counted (2.0M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2020 to 2021 |
 | Updated | static (last release 202408) |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; Seconds on a laptop; no GPU.
 
-## Licence
+## License
 
 [CC BY-SA 4.0](https://github.com/revdotcom/speech-datasets/blob/main/earnings21/LICENSE.md). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: GitHub raw: no key; the fetcher issues about 170 requests and one AP
 - [Earnings-22 (Del Rio et al. 2022)](https://arxiv.org/abs/2203.15591) (consulted, arXiv): 125 calls, 119 hours of accented English from global companies, to evaluate ASR.
 - [distil-whisper/earnings22 (Hugging Face)](https://huggingface.co/datasets/distil-whisper/earnings22) (not used, CC BY-SA 4.0 (inherited)): Chunked audio and text re-package of Earnings-22; no new transcripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

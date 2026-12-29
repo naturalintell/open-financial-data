@@ -13,7 +13,7 @@ Three streams of ECB monetary policy communication: decision press releases (199
 | Homepage | [https://www.ecb.europa.eu/press/accounts/html/index.en.html](https://www.ecb.europa.eu/press/accounts/html/index.en.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB website terms (free use with ECB cited as source) (redistribution: conditional) |
+| License | ECB website terms (free use with ECB cited as source) (redistribution: conditional) |
 | Size (est.) | 95.0 MB; 3.1M tokens counted (3.5M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | per Governing Council meeting (about every six weeks) |
@@ -31,7 +31,7 @@ Three streams of ECB monetary policy communication: decision press releases (199
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB website terms (free use with ECB cited as source)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; fetcher throttles 0.2 s per request
 - [ECB website index\_include fragments](https://www.ecb.europa.eu/press/accounts/html/index.en.html) (used, ECB reuse policy): The pages load year lists from these fragments; discovered from the page source.
 - [ECB-Speeches / ecbspeech datasets and ECB press conference scrapers](https://github.com/topics/ecb) (consulted, various): Searched; no maintained scraper for accounts and statements found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

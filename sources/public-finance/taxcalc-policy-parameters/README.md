@@ -13,7 +13,7 @@ A maintained, machine-readable encoding of US federal tax law: about 240 paramet
 | Homepage | [https://github.com/PSLmodels/Tax-Calculator](https://github.com/PSLmodels/Tax-Calculator) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 / public domain (redistribution: open) |
+| License | CC0 1.0 / public domain (redistribution: open) |
 | Size (est.) | 1.3 MB; 244.0K tokens; mixed, high confidence |
 | Coverage | 2013 to 2035 (projected indexing) |
 | Updated | several releases a year (adds new-year parameters and new legislation) |
@@ -31,7 +31,7 @@ A maintained, machine-readable encoding of US federal tax law: about 240 paramet
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 / public domain](https://github.com/PSLmodels/Tax-Calculator/blob/master/docs/about/LICENSE.md). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: GitHub raw and tree API (60 unauthenticated tree calls per hour per 
 - [PSLmodels/Tax-Calculator](https://github.com/PSLmodels/Tax-Calculator) (used, CC0 / public domain): The dataset itself; fetcher reads its repo tree. The Python package can compute taxes from these parameters if a later stage needs it.
 - [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) (not used, AGPL-3.0): Broader benefit and tax rules model; AGPL so not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

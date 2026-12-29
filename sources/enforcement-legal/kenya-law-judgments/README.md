@@ -6,14 +6,14 @@ National Council for Law Reporting (Kenya Law) · KE · [Enforcement, sanctions 
 
 Kenya Law's open-access database of judgments of the Supreme Court, Court of Appeal, High Court (including commercial and tax divisions), Employment and Land Court and tribunals including the Tax Appeals Tribunal and the Competition Tribunal, from 1930 to date, about 301,000 judgments in 2026-12. Valuable for African commercial, banking, tax and insolvency case law, but the site terms forbid scraping and AI training.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://new.kenyalaw.org/judgments/](https://new.kenyalaw.org/judgments/) |
 | Access | portal, registration |
 | Difficulty | 5 of 5 |
-| Licence | Kenya Law terms of use: raw documents CC BY-NC 4.0; scraping, bulk extraction and AI training prohibited without a licence (redistribution: conditional) |
+| License | Kenya Law terms of use: raw documents CC BY-NC 4.0; scraping, bulk extraction and AI training prohibited without a licence (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 240.0M tokens; text, low confidence |
 | Coverage | 1930 to present |
 | Updated | daily |
@@ -29,7 +29,7 @@ What a person can do:
 1. Email the National Council for Law Reporting using the contact address on https://kenyalaw.org/terms-of-use/ and request a bulk data or API licence for AI/text-mining use.
 2. Until a written licence is granted, do not crawl new.kenyalaw.org.
 
-## Licence
+## License
 
 [Kenya Law terms of use: raw documents CC BY-NC 4.0; scraping, bulk extraction and AI training prohibited without a licence](https://kenyalaw.org/terms-of-use/). Redistribution: **conditional**.
 
@@ -65,7 +65,7 @@ Rate limit: Terms prohibit scraping, bots and bulk downloading; bulk data and AP
 
 None found. Searched: Kenya Law terms page and web search; a third-party Hugging Face Kenya Law corpus exists under CC BY-NC 4.0 (not used: provenance and terms conflict with the publisher's).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

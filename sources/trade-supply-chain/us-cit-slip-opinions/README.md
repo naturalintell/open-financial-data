@@ -13,7 +13,7 @@ The court's own archive of about 150-190 slip opinions a year since 1999: antidu
 | Homepage | [https://www.cit.uscourts.gov/slip-opinions](https://www.cit.uscourts.gov/slip-opinions) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal court record (public domain) (redistribution: open) |
+| License | US federal court record (public domain) (redistribution: open) |
 | Size (est.) | 1.6 GB; 10.2M tokens counted (34.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1999 to present |
 | Updated | daily as opinions issue |
@@ -31,7 +31,7 @@ The court's own archive of about 150-190 slip opinions a year since 1999: antidu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal court record (public domain)](https://www.cit.uscourts.gov/). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: none documented; the project throttle of 0.2 s per request is kept
 - [CourtListener / Free Law Project (court 'cit')](https://www.courtlistener.com/?court=cit) (consulted, public domain data, free): Duplicate coverage via the courtlistener source; this scraper takes the court's own index.
 - [Court of International Trade slip opinion pages](https://www.cit.uscourts.gov/opinions-year) (used, public): Yearly tables parsed for caption, date, judge and statute.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

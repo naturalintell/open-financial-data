@@ -13,7 +13,7 @@ One row per taxable parcel per roll year (roll years 2021 to 2025): county, muni
 | Homepage | [https://data.ny.gov/Government-Finance/Property-Assessment-Data-from-Local-Assessment-Rolls/7vem-aaz7](https://data.ny.gov/Government-Finance/Property-Assessment-Data-from-Local-Assessment-Rolls/7vem-aaz7) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
+| License | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
 | Size (est.) | 9.5 GB; 4.3B tokens; tabular, medium confidence |
 | Coverage | 2021 (roll years 2021-2025; one stray 2-digit roll year row) to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per taxable parcel per roll year (roll years 2021 to 2025): county, muni
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)](https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

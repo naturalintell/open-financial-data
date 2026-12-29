@@ -6,14 +6,14 @@ Freddie Mac · US · [Fixed income & securitization](../)
 
 Monthly PDF tables of Freddie Mac's total mortgage portfolio, mortgage-related investments, guaranteed mortgage securities issued and liquidated, refinance share, and single-family and multifamily serious-delinquency rates, plus yearly summary PDFs. It is the time series that sizes agency MBS issuance by one guarantor and ties pool-level data to the company's reported credit performance.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.freddiemac.com/investors/financials/monthly-volume-summaries](https://www.freddiemac.com/investors/financials/monthly-volume-summaries) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
+| License | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
 | Size (est.) | 60.0 MB; 850.0K tokens; tabular, medium confidence |
 | Coverage | 2013-01 to present |
 | Updated | monthly |
@@ -24,7 +24,7 @@ Monthly PDF tables of Freddie Mac's total mortgage portfolio, mortgage-related i
 
 There is no fetcher. Freddie Mac's website terms (https://www.freddiemac.com/terms, last updated 2026-09-11, checked 2026-12) bar automated access: 'You may not use any automated means (including bots, scrapers, spiders, crawlers, scripts, or other programmatic tools) to access, extract, copy, monitor, or collect any Content ... except to the extent expressly authorized in writing by Freddie Mac', limit use to internal business or personal use, and forbid redistribution. The links are publicly reachable and robots.txt allows the document paths, but the terms govern. No fetcher is shipped. A human can request written authorization from Freddie Mac, or download the documents by hand for internal use.
 
-## Licence
+## License
 
 [Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -66,7 +66,7 @@ Rate limit: None published.
 
 None found. Searched: Freddie Mac investor pages, GitHub search for monthly volume summary parsers (none).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

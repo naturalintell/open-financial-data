@@ -13,7 +13,7 @@ About 5,500 Bundesbank pages with linked PDFs: the Monatsbericht / Monthly Repor
 | Homepage | [https://www.bundesbank.de/en/publications](https://www.bundesbank.de/en/publications) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Deutsche Bundesbank website terms (copyright retained by the publisher) (redistribution: unknown) |
+| License | Deutsche Bundesbank website terms (copyright retained by the publisher) (redistribution: unknown) |
 | Size (est.) | 7.0 GB; 228.0M tokens counted (240.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1948 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 5,500 Bundesbank pages with linked PDFs: the Monatsbericht / Monthly Repor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Deutsche Bundesbank website terms (copyright retained by the publisher)](https://www.bundesbank.de/en/homepage/imprint-and-legal-notice-615866). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; robots.txt disallows only /.enodia/challenge. Share
 
 - [Bundesbank XML sitemap indexes](https://www.bundesbank.de/robots.txt) (used, publisher terms): Two sitemap indexes (de and en) are declared in robots.txt; used as the crawl frontier.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

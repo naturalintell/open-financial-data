@@ -13,7 +13,7 @@ RedPajama-V2 is CCNet-processed Common Crawl text from 84 dumps (2014-2023) in f
 | Homepage | [https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2](https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Apache-2.0 for the code and processing; the data carries Common Crawl Terms of Use (redistribution: conditional) |
+| License | Apache-2.0 for the code and processing; the data carries Common Crawl Terms of Use (redistribution: conditional) |
 | Size (est.) | 1.7 TB; 12.6B tokens counted (420.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2014 to 2023 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ RedPajama-V2 is CCNet-processed Common Crawl text from 84 dumps (2014-2023) in f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 for the code and processing; the data carries Common Crawl Terms of Use](https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: No key. data.together.xyz static files; the all-language urls/docume
 - [togethercomputer/RedPajama-Data](https://github.com/togethercomputer/RedPajama-Data) (used, Apache-2.0): Listing layout and snapshot ids (\_CC\_SNAPSHOT\_IDS) read from the dataset loader script.
 - [cc\_net](https://github.com/facebookresearch/cc_net) (consulted, MIT): Extraction and language-ID pipeline behind the text.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Centre for Economic Policy Research (CEPR) · EU · [Research, news & financial 
 
 VoxEU is CEPR's policy portal: about 5,000 short columns (800 to 1,500 words) by leading economists on macro, finance, trade and regulation, summarising CEPR discussion papers. One record is one column. It is high-density, citable economics commentary linked to the CEPR discussion paper series, which is mostly paywalled for non-members.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://cepr.org/voxeu](https://cepr.org/voxeu) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | CEPR terms of use (all rights reserved, columns freely readable) (redistribution: not allowed) |
+| License | CEPR terms of use (all rights reserved, columns freely readable) (redistribution: not allowed) |
 | Size (est.) | 40.0 MB; 8.0M tokens; text, low confidence |
 | Coverage | 2007 to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ VoxEU is CEPR's policy portal: about 5,000 short columns (800 to 1,500 words) by
 
 There is no fetcher. cepr.org and voxeu.org return HTTP 403 to non-browser clients (bot protection), and the terms reserve content rights. A human route: request a data licence from CEPR (https://cepr.org/about/contact) or read the RePEc metadata for series cpr:ceprdp; the columns are not open data. Re-check: cepr.org/robots.txt also carries a Cloudflare content signal 'ai-train=no' plus an express reservation of rights under EU Directive 2019/790 art. 4, so the block is policy as well as technical; only the generic site RSS (/rss.xml, no columns) is reachable.
 
-## Licence
+## License
 
 [CEPR terms of use (all rights reserved, columns freely readable)](https://cepr.org/terms-and-conditions). Redistribution: **not allowed**.
 
@@ -63,7 +63,7 @@ Rate limit: Requests from scripts receive HTTP 403 (verified with the shared fet
 
 - [RePEc cpr archive](https://ideas.repec.org/s/cpr/ceprdp.html) (consulted, site terms): Metadata route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

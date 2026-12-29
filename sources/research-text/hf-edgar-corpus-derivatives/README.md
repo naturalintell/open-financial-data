@@ -13,7 +13,7 @@ Two community datasets built on EDGAR-CORPUS: kritsadaK EDGAR-CORPUS-Financial-S
 | Homepage | [https://huggingface.co/datasets/kritsadaK/EDGAR-CORPUS-Financial-Summarization](https://huggingface.co/datasets/kritsadaK/EDGAR-CORPUS-Financial-Summarization) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (dataset cards); underlying filings are US public records (redistribution: open) |
+| License | Apache-2.0 (dataset cards); underlying filings are US public records (redistribution: open) |
 | Size (est.) | 1.6 GB; 0 tokens counted (341.0M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1993 to present |
 | Updated | static (no scheduled updates) |
@@ -31,7 +31,7 @@ Two community datasets built on EDGAR-CORPUS: kritsadaK EDGAR-CORPUS-Financial-S
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (dataset cards); underlying filings are US public records](https://huggingface.co/datasets/kritsadaK/EDGAR-CORPUS-Financial-Summarization). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: Hub and datasets-server are keyless; datasets-server returns HTTP 42
 - [Hugging Face datasets-server API (official)](https://huggingface.co/docs/dataset-viewer) (used, Apache-2.0): /size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): hf\_hub\_download and load\_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

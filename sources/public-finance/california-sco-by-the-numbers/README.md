@@ -13,7 +13,7 @@ About 100 Socrata datasets and 8.1M rows of audited Financial Transactions Repor
 | Homepage | [https://bythenumbers.sco.ca.gov/](https://bythenumbers.sco.ca.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated; State Controller public records (redistribution: unknown) |
+| License | No licence stated; State Controller public records (redistribution: unknown) |
 | Size (est.) | 2.2 GB; 595.1M tokens counted (601.1M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ About 100 Socrata datasets and 8.1M rows of audited Financial Transactions Repor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated; State Controller public records](https://bythenumbers.sco.ca.gov/). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Unauthenticated SODA throttling; fetcher pages 50,000 rows with \$or
 - [sodapy](https://github.com/xmunoz/sodapy) (consulted, MIT): SODA client; plain GETs used.
 - [Socrata SODA API docs](https://dev.socrata.com/docs/queries/offset.html) (used, public): \$limit/\$offset with \$order=:id for stable paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Freddie Mac Multifamily · US · [Fixed income & securitization](../)
 
 97 files from Freddie Mac Multifamily's investor pages: offering circulars and master trust agreements for multifamily certificates (K-series CMBS, ML, Q, SB, MSCR notes, PCs, WI), investor presentations and term sheets, deal-performance reports, the securities pricing workbook and the SPC-to-CUSIP mapping workbook. It documents the largest agency commercial-mortgage securitisation programme, links deals to CUSIPs, and explains the credit structure behind multifamily loan performance.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://mf.freddiemac.com/investors/securities-crt-products/k-deals](https://mf.freddiemac.com/investors/securities-crt-products/k-deals) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
+| License | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
 | Size (est.) | 66.0 MB; 2.6M tokens counted (3.7M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2004 to present |
 | Updated | per deal and monthly performance |
@@ -24,7 +24,7 @@ Freddie Mac Multifamily · US · [Fixed income & securitization](../)
 
 There is no fetcher. Freddie Mac's website terms (https://www.freddiemac.com/terms, last updated 2026-09-11, checked 2026-12) bar automated access: 'You may not use any automated means (including bots, scrapers, spiders, crawlers, scripts, or other programmatic tools) to access, extract, copy, monitor, or collect any Content ... except to the extent expressly authorized in writing by Freddie Mac', limit use to internal business or personal use, and forbid redistribution. The links are publicly reachable and robots.txt allows the document paths, but the terms govern. No fetcher is shipped. A human can request written authorization from Freddie Mac, or download the documents by hand for internal use.
 
-## Licence
+## License
 
 [Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: None published.
 
 None found. Searched: Freddie Mac multifamily site, GitHub (no scrapers for these documents).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The full text of Ethereum improvement proposals: protocol EIPs (about 990), appl
 | Homepage | [https://eips.ethereum.org/](https://eips.ethereum.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 Universal (redistribution: open) |
+| License | CC0 1.0 Universal (redistribution: open) |
 | Size (est.) | 23.6 MB; 5.6M tokens; text, high confidence |
 | Coverage | 2015 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The full text of Ethereum improvement proposals: protocol EIPs (about 990), appl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: GitHub unauthenticated API: 60 requests/hour for the tree calls (4 n
 - [ethereum/ERCs repository](https://github.com/ethereum/ERCs) (used, CC0-1.0): ERCs moved out of the EIPs repo in 2024; fetched separately.
 - [EIP-fetching datasets on Hugging Face and Kaggle](https://huggingface.co/datasets?search=eip) (not used, varies): Derived snapshots; the repository is primary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

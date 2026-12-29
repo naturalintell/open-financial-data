@@ -13,7 +13,7 @@ FIRDS: reference data for every financial instrument (equities, bonds, funds, li
 | Homepage | [https://registers.esma.europa.eu/publication/](https://registers.esma.europa.eu/publication/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ESMA legal notice (reuse with attribution) (redistribution: conditional) |
+| License | ESMA legal notice (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 6.5 TB; 400.0B tokens; tabular, low confidence |
 | Coverage | 2017-11 to present |
 | Updated | daily (deltas), weekly (full snapshots); FITRS daily/quarterly |
@@ -31,7 +31,7 @@ FIRDS: reference data for every financial instrument (equities, bonds, funds, li
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice (reuse with attribution)](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -101,7 +101,7 @@ Rate limit: None documented; fetcher throttles to 5 requests/s per host
 - [esma-firds / firds-parser style projects on GitHub](https://github.com/search?q=esma+firds+download&type=repositories) (consulted, various): Several small downloaders use the same Solr query (fq=file\_type:FULINS) - confirmed the endpoint and parameters; none maintained enough to reuse.
 - [OpenFIGI / GLEIF ISIN-LEI mapping](https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files) (consulted, CC0): Complementary identifier maps for FIRDS ISINs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

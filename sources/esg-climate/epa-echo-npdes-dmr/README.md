@@ -13,7 +13,7 @@ Every monthly effluent measurement (parameter, value, limit, statistical base, e
 | Homepage | [https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set](https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 164.3 GB; 0 tokens counted (80.1B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | FY2009 (prefy2009 archive older) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every monthly effluent measurement (parameter, value, limit, statistical base, e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/web-policies-and-notices). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; static zips of 250 MB to 1.4 GB.
 - [EPA ECHO ICIS-NPDES DMR and limit data set (official)](https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set) (used, public domain): File names and layout from the official page.
 - [edgi-govdata-archiving/ECHO-Pipeline](https://github.com/edgi-govdata-archiving/ECHO-Pipeline) (consulted, see repository): Archiver for the ECHO downloads page, includes DMR files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

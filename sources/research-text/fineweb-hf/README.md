@@ -13,7 +13,7 @@ Hugging Face (HuggingFaceFW) · Global · [Research, news & financial text](../)
 | Homepage | [https://huggingface.co/datasets/HuggingFaceFW/fineweb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use (redistribution: conditional) |
+| License | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use (redistribution: conditional) |
 | Size (est.) | 1.9 TB; 0 tokens counted (462.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2026 |
 | Updated | irregular (new snapshots added occasionally) |
@@ -31,7 +31,7 @@ Hugging Face (HuggingFaceFW) · Global · [Research, news & financial text](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use](https://opendatacommons.org/licenses/by/1-0/). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: Keyless Hugging Face downloads; datasets-server rows API is limited 
 - [HuggingFace datatrove / FineWeb recipe](https://github.com/huggingface/datatrove) (consulted, Apache-2.0): Pipeline that produced the dataset; the processing code is not needed to download it.
 - [huggingface\_hub / datasets-server REST API](https://huggingface.co/docs/dataset-viewer/rows) (used, Apache-2.0): Rows and size endpoints used for the sample; tree API for shard listing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

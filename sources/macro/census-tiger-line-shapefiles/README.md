@@ -13,7 +13,7 @@ The authoritative polygon boundaries of every US statistical and administrative 
 | Homepage | [https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.8 GB; 15.0M tokens counted (30.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2007 to 2026 |
 | Updated | annual (boundaries as of January 1) |
@@ -31,7 +31,7 @@ The authoritative polygon boundaries of every US statistical and administrative 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; static files
 - [Census TIGER/Line technical documentation](https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/tiger-geo-line.html) (consulted, public domain): Layer and attribute definitions.
 - [pygris / tigris (R)](https://github.com/walkerke/pygris) (consulted, MIT): Confirmed the TIGERyyyy/\<LAYER\> file naming; the fetcher uses plain downloads and a stdlib dbf reader.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

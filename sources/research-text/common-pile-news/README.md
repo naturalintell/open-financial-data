@@ -13,7 +13,7 @@ EleutherAI / Common Pile (r-three, with Hugging Face, Allen AI and others) · Gl
 | Homepage | [https://huggingface.co/datasets/common-pile/news](https://huggingface.co/datasets/common-pile/news) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 / CC BY-SA 4.0 and earlier CC versions, per document (redistribution: conditional) |
+| License | CC BY 4.0 / CC BY-SA 4.0 and earlier CC versions, per document (redistribution: conditional) |
 | Size (est.) | 16.0 MB; 4.0M tokens; text, low confidence |
 | Coverage | 2008 to 2025 |
 | Updated | one release (2025) |
@@ -31,7 +31,7 @@ EleutherAI / Common Pile (r-three, with Hugging Face, Allen AI and others) · Gl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 / CC BY-SA 4.0 and earlier CC versions, per document](https://huggingface.co/datasets/common-pile/news). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Keyless Hugging Face downloads.
 - [Common Pile code (r-three/common-pile)](https://github.com/r-three/common-pile) (consulted, MIT): Scraper and licence-detection code that built the set; not needed to download it.
 - [opennewswire feed](https://feed.opennewswire.org/) (consulted, varies): Registry of CC-licensed news sites used to choose the outlets.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

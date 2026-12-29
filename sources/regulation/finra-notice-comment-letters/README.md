@@ -6,14 +6,14 @@ Financial Industry Regulatory Authority · US · [Laws, rules & rulemaking](../)
 
 Public comment letters submitted on FINRA Regulatory Notices that request comment (rules for broker-dealers on capital formation, best interest, margin, short selling, outside business activities, crypto and more). Each notice page lists the letters as PDFs under /sites/default/files/NoticeComment/. The letters come from member firms, trade associations, law firms, investor advocates and individual registered representatives.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/rules-guidance/requests-for-comments](https://www.finra.org/rules-guidance/requests-for-comments) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA website terms of use (no bulk copying or scraping, no machine learning use) (redistribution: not allowed) |
+| License | FINRA website terms of use (no bulk copying or scraping, no machine learning use) (redistribution: not allowed) |
 | Size (est.) | 1.5 GB; 10.0M tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | per notice |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked. Ask FINRA for written permission to collect and use the notice comment letters (form: https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material). Once permission is in hand, the comment-letter PDFs are linked from each Regulatory Notice page under https://www.finra.org/rules-guidance/notices and the request-for-comment pages at https://www.finra.org/rules-guidance/requests-for-comments; rewrite a fetcher from those pages. The same letters for SEC-filed FINRA rule changes are also on sec.gov (see sec-rulemaking-comments).
 
-## Licence
+## License
 
 [FINRA website terms of use (no bulk copying or scraping, no machine learning use)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and PyPI for FINRA notice comment scrapers; found only generic FINRA API clients (BrokerCheck), which do not cover notices.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

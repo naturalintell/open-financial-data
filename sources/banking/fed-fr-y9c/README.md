@@ -13,7 +13,7 @@ Quarterly consolidated balance sheets, income statements and regulatory-capital 
 | Homepage | [https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload](https://www.ffiec.gov/npw/FinancialReport/FinancialDataDownload) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank of Chicago website legal notices (no data licence stated) (redistribution: unknown) |
+| License | Federal Reserve Bank of Chicago website legal notices (no data licence stated) (redistribution: unknown) |
 | Size (est.) | 1.8 GB; 953.0M tokens; tabular, medium confidence |
 | Coverage | 1986-Q3 to 2021-Q1 (open mirror; later quarters blocked) |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly consolidated balance sheets, income statements and regulatory-capital 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of Chicago website legal notices (no data licence stated)](https://www.chicagofed.org/utilities/legal-notices). Redistribution: **unknown**.
 
@@ -98,7 +98,7 @@ Rate limit: No published limit; default helper throttle (0.2 s) is enough for 13
 - [Federal Reserve Bank of Chicago BHC data page](https://www.chicagofed.org/banking/financial-institution-reports/bhc-data) (used, Chicago Fed legal notices): Serves every quarterly BHCF CSV 1986Q3-2021Q1 as a direct link; the fetcher scrapes the page.
 - [pipeworx-io/mcp-ffiec-call-reports](https://github.com/pipeworx-io/mcp-ffiec-call-reports) (consulted, unknown): Confirms www.ffiec.gov/npw returns 403 to scripted clients.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

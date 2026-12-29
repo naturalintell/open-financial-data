@@ -13,7 +13,7 @@ Every Australian Government contract notice above AUD 10,000 (AUD 400,000 for so
 | Homepage | [https://www.tenders.gov.au/](https://www.tenders.gov.au/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 3.0 Australia (redistribution: conditional) |
+| License | Creative Commons Attribution 3.0 Australia (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 440.0M tokens; mixed, low confidence |
 | Coverage | 2007 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every Australian Government contract notice above AUD 10,000 (AUD 400,000 for so
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 3.0 Australia](https://www.tenders.gov.au/Help/Open-Data). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; fetcher spaces requests at 0.2 s.
 - [AusTender OCDS API (official)](https://api.tenders.gov.au/) (used, CC BY 3.0 AU): Endpoints and cursor paging.
 - [open-contracting/kingfisher-collect (Australia spiders)](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): Collector patterns for the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

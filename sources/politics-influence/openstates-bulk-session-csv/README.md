@@ -13,7 +13,7 @@ Open States (Plural Policy) scrapes every US state legislature: bills with title
 | Homepage | [https://open.pluralpolicy.com/data/](https://open.pluralpolicy.com/data/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public domain dedication (CC0) per Open States bulk data page (redistribution: open) |
+| License | Public domain dedication (CC0) per Open States bulk data page (redistribution: open) |
 | Size (est.) | 38.0 GB; 5.0B tokens; tabular, low confidence |
 | Coverage | 2009 to present |
 | Updated | daily (API) / monthly (bulk archives) |
@@ -31,7 +31,7 @@ Open States (Plural Policy) scrapes every US state legislature: bills with title
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain dedication (CC0) per Open States bulk data page](https://open.pluralpolicy.com/data/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None published; S3 hosted. The dump page says it is "only supported 
 - [Open States API v3 docs](https://docs.openstates.org/api-v3/) (used, CC0): Endpoint and parameter names.
 - [Open States bulk data page (Postgres dump)](https://open.pluralpolicy.com/data/) (used, public domain dedication): Dump URL pattern and restore docs; fetch.py reads the custom-format TOC with the standard library.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

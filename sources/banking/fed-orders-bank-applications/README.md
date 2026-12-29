@@ -13,7 +13,7 @@ The Board's published orders approving (or denying) bank and holding-company mer
 | Homepage | [https://www.federalreserve.gov/supervisionreg/ordersbhc.htm](https://www.federalreserve.gov/supervisionreg/ordersbhc.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 500.0 MB; 7.2M tokens counted (8.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1997 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The Board's published orders approving (or denying) bank and holding-company mer
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; shared 0.2 s per-host throttle
 
 None found. Searched: GitHub and web search for Federal Reserve order scrapers; the Board's year pages are plain HTML so no client is needed
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

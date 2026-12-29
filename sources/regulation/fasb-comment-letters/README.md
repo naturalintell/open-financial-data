@@ -6,14 +6,14 @@ Financial Accounting Standards Board · US · [Laws, rules & rulemaking](../)
 
 Comment letters received on every FASB exposure draft and proposed Accounting Standards Update, grouped by project, with the commenter and PDF. They show how preparers, auditors and investors argue for or against US GAAP changes (credit losses, leases, crypto assets, segment reporting).
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fasb.org/commentletters](https://www.fasb.org/commentletters) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (redistribution: unknown) |
+| License | Publisher terms (redistribution: unknown) |
 | Size (est.) | —; 4.0M tokens; text, low confidence |
 | Coverage | 2000 to present |
 | Updated | per rulemaking |
@@ -24,7 +24,7 @@ Comment letters received on every FASB exposure draft and proposed Accounting St
 
 There is no fetcher. fasb.org (all paths, including /commentletters, /sitemap.xml and the page-content endpoints) answers HTTP 403 with a Cloudflare challenge to a plain client, and the robots.txt URL returns a 404 page, so no sitemap route exists (re-checked later). No alternative host publishes FASB letters. A human could save the letters per project from a normal browser session, or ask FASB staff.
 
-## Licence
+## License
 
 [Publisher terms](https://www.fasb.org/). Redistribution: **unknown**.
 
@@ -63,7 +63,7 @@ Rate limit: Anti-bot protection at test time.
 
 None found. Searched: Re-check: re-tested fasb.org pages and sitemap (403 behind Cloudflare). No public bulk source or scraper identified.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

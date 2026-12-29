@@ -6,14 +6,14 @@ Fannie Mae (Federal National Mortgage Association) · US · [Laws, rules & rulem
 
 Every topic page of Fannie Mae's Selling Guide (eligibility, underwriting, appraisal, delivery, representations and warranties, repurchase and make-whole remedies, pooling and MBS issuance) and Servicing Guide (investor reporting, delinquency management, loss mitigation, foreclosure, REO), 731 pages in total. These are the contractual rules that define which loans can enter Fannie Mae MBS pools, what a lender must repurchase, and how loans are serviced and liquidated, so they explain the fields and outcomes in the loan-performance data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://selling-guide.fanniemae.com/](https://selling-guide.fanniemae.com/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Fannie Mae website terms (copyright Fannie Mae; no scraping or AI-training use without written consent) (redistribution: not allowed) |
+| License | Fannie Mae website terms (copyright Fannie Mae; no scraping or AI-training use without written consent) (redistribution: not allowed) |
 | Size (est.) | 4.4 MB; 1.1M tokens; text, high confidence |
 | Coverage | current edition (history in topic headers) to present |
 | Updated | monthly (Guide updates and Lender Letters) |
@@ -24,7 +24,7 @@ Every topic page of Fannie Mae's Selling Guide (eligibility, underwriting, appra
 
 There is no fetcher. Fannie Mae's website terms (https://www.fanniemae.com/about-us/legal-disclosure, checked 2026-12) state that without prior written consent a user may not 'access, extract, scrape, collect, copy, aggregate' the Contents, may not use them other than for internal business purposes, and may not use Contents as AI training data. The Guide pages are publicly reachable and robots.txt does not disallow them, but the terms govern. No fetcher is shipped. A human can request written consent from Fannie Mae or read the Guides online.
 
-## Licence
+## License
 
 [Fannie Mae website terms (copyright Fannie Mae; no scraping or AI-training use without written consent)](https://www.fanniemae.com/about-us/legal-disclosure). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: None published; fetcher throttles per host. About 0.2 s per page obs
 
 None found. Searched: GitHub and PyPI for selling-guide.fanniemae.com scrapers; none found. Sitemap-driven crawl written from scratch.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

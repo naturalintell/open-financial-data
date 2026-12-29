@@ -13,7 +13,7 @@ The daily journal of the US government: every proposed rule, final rule, notice 
 | Homepage | [https://www.federalregister.gov/developers/documentation/api/v1](https://www.federalregister.gov/developers/documentation/api/v1) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 20.2 GB; 470.0M tokens; text, medium confidence |
 | Coverage | 2000 (bulk XML); 1994 (API metadata and text) to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ The daily journal of the US government: every proposed rule, final rule, notice 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalregister.gov/reader-aids/developer-resources). Redistribution: **open**.
 

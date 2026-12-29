@@ -13,7 +13,7 @@ Anonymised person- and household-level records from the American Community Surve
 | Homepage | [https://www.census.gov/programs-surveys/acs/microdata.html](https://www.census.gov/programs-surveys/acs/microdata.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 280.0 GB; 33.0B tokens; tabular, low confidence |
 | Coverage | 2007 (1-Year), 2005-2009 (first 5-Year) to 2024 |
 | Updated | annual (1-Year each September, 5-Year each December) |
@@ -31,7 +31,7 @@ Anonymised person- and household-level records from the American Community Surve
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/data/developers/about/terms-of-service.html). Redistribution: **open**.
 
@@ -107,7 +107,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [censusdis/censusdis](https://github.com/censusdis/censusdis) (consulted, see repo): Python client for Census data including PUMS.
 - [Census PUMS documentation and FTP directory (official)](https://www2.census.gov/programs-surveys/acs/data/pums/) (used, public domain): File layout taken from the live directory listings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

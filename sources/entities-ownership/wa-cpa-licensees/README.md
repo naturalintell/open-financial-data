@@ -13,7 +13,7 @@ Two open-data tables of the state CPA regulator: about 51,800 individual CPAs (n
 | Homepage | [https://data.wa.gov/](https://data.wa.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Washington state open data (public records; commercial-use limits on lists of individuals) (redistribution: conditional) |
+| License | Washington state open data (public records; commercial-use limits on lists of individuals) (redistribution: conditional) |
 | Size (est.) | 14.3 MB; 4.7M tokens; tabular, high confidence |
 | Coverage | licence histories since the 1930s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Two open-data tables of the state CPA regulator: about 51,800 individual CPAs (n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Washington state open data (public records; commercial-use limits on lists of individuals)](https://data.wa.gov/). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Socrata anonymous throttle.
 - [afeld/sodapy](https://github.com/afeld/sodapy) (consulted, MIT): Socrata client; not needed.
 - [NASBA CPAverify](https://cpaverify.org/) (not used, NASBA terms): National licence lookup; blocked from scripted access (see nasba-cpaverify).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

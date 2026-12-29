@@ -13,7 +13,7 @@ The FDIC's quarterly narrative and tables on the condition of all FDIC-insured i
 | Homepage | [https://www.fdic.gov/quarterly-banking-profile](https://www.fdic.gov/quarterly-banking-profile) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 250.0 MB; 3.2M tokens counted (6.5M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1984 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ The FDIC's quarterly narrative and tables on the condition of all FDIC-insured i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: fdic.gov answers 403 to scripted clients, so files are read from the
 - [fdic-risk-management-manual (this repo)](https://www.fdic.gov/risk-management-manual-examination-policies) (used, US Government work): Same Wayback id\_ capture approach and gzip / truncated-PDF handling.
 - [Wayback CDX Server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, Apache-2.0 (documentation)): CDX listing with collapse=urlkey and statuscode filter.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

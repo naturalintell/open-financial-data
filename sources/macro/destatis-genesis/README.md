@@ -13,7 +13,7 @@ About 20,000 tables of German federal statistics: national accounts, CPI, labour
 | Homepage | [https://www-genesis.destatis.de/](https://www-genesis.destatis.de/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Data licence Germany - attribution - 2.0 (dl-de/by-2-0) (redistribution: conditional) |
+| License | Data licence Germany - attribution - 2.0 (dl-de/by-2-0) (redistribution: conditional) |
 | Size (est.) | 60.0 GB; 20.0B tokens; tabular, low confidence |
 | Coverage | 1950 to present |
 | Updated | continuous per table |
@@ -38,7 +38,7 @@ About 20,000 tables of German federal statistics: national accounts, CPI, labour
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Data licence Germany - attribution - 2.0 (dl-de/by-2-0)](https://www.destatis.de/EN/Service/Legal-Notice/CopyrightGENESISOnlineDatabase.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: fair use; large tables need asynchronous jobs
 - [pystatis](https://github.com/CorrelAid/pystatis) (consulted, MIT): Maintained client for GENESIS/Regionalstatistik/Zensus; credentials as headers username/password, API token as username.
 - [Destatis web service docs](https://www.destatis.de/EN/Service/OpenData/api-webservice.html) (used, dl-de/by-2-0): REST 2020 method names.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

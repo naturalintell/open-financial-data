@@ -13,7 +13,7 @@ About 5,700 publications of the Scottish public audit bodies: the annual audit r
 | Homepage | [https://audit.scot/publications](https://audit.scot/publications) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence (version not stated on site; v3.0 assumed) (redistribution: open) |
+| License | Open Government Licence (version not stated on site; v3.0 assumed) (redistribution: open) |
 | Size (est.) | 20.0 GB; 37.0M tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 5,700 publications of the Scottish public audit bodies: the annual audit r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence (version not stated on site; v3.0 assumed)](https://audit.scot/copyright). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: No published limit; robots.txt disallows only Drupal internals. Help
 
 None found. Searched: GitHub for audit.scot / audit-scotland.gov.uk scrapers; none found. The sitemap is the supported route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

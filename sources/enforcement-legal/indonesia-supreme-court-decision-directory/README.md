@@ -6,14 +6,14 @@ Mahkamah Agung Republik Indonesia (Supreme Court of Indonesia) · ID · [Enforce
 
 The official public register of Indonesian court decisions since 2007: first-instance (district, commercial, tax, religious and administrative) courts, appeals, cassation and judicial review, each as a PDF with an HTML summary page and metadata (court, case classification, parties, outcome). It holds the commercial-court bankruptcy and debt-postponement (PKPU) cases, tax court and banking, insurance and capital-market disputes of South-East Asia's largest economy.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://putusan3.mahkamahagung.go.id/](https://putusan3.mahkamahagung.go.id/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Not stated; public court decisions published by the Supreme Court of Indonesia (redistribution: unknown) |
+| License | Not stated; public court decisions published by the Supreme Court of Indonesia (redistribution: unknown) |
 | Size (est.) | —; 2.2B tokens; text, low confidence |
 | Coverage | 2007 to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. A person could ask the Supreme Court's Registry (Kepaniteraan MA) for a bulk data extract or an API arrangement through https://kepaniteraan.mahkamahagung.go.id/, or browse decisions manually.
 3. Existing derived datasets exist on GitHub and Kaggle (for example ir-nlp-csui/indo-law, 22,630 criminal decisions as XML) but cover small subsets.
 
-## Licence
+## License
 
 [Not stated; public court decisions published by the Supreme Court of Indonesia](https://putusan3.mahkamahagung.go.id/). Redistribution: **unknown**.
 
@@ -57,7 +57,7 @@ Rate limit: Cloudflare interactive challenge in front of every page (tested 2026
 - complements [Thai Legal Corpus v1: Supreme Court (Dika) rulings and Thai statutes, 1874-2026 (phoneee, Hugging Face)](../../enforcement-legal/thailand-legal-corpus-hf/) — court decisions
 - complements [Canada: A2AJ Canadian Case Law (courts and tribunals, English and French, with citation network)](../../enforcement-legal/canada-a2aj-case-law/) — case law
 - complements [CourtListener / RECAP bulk data (opinions, dockets, citations, judges)](../../enforcement-legal/courtlistener/) — court opinions
-- governs `indonesia-ojk-regulations` (not yet catalogued) — OJK regulation
+- governs `indonesia-ojk-regulations` (not yet listed) — OJK regulation
 - complements [India IBBI: corporate insolvency public announcements and NCLT/NCLAT/Supreme Court orders](../../enforcement-legal/indian-ibbi-insolvency/) — bankruptcy and insolvency decisions
 - complements [Vietnam national legal documents portal vbpl.vn: 171k laws, decrees, circulars and decisions with HTML full text and amendment graph (Hugging Face)](../../regulation/vietnam-vbpl-legal-documents-hf/) — legal text
 
@@ -67,7 +67,7 @@ Rate limit: Cloudflare interactive challenge in front of every page (tested 2026
 
 - [ir-nlp-csui/indo-law](https://github.com/ir-nlp-csui/indo-law) (consulted, unverified): 22,630 general criminal decisions as XML, extracted from the directory PDFs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

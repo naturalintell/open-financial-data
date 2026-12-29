@@ -13,7 +13,7 @@ Beneficial ownership data from official registers converted to the Beneficial Ow
 | Homepage | [https://bods-data.openownership.org/](https://bods-data.openownership.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (as labelled on the BODS conversions); GLEIF source CC0, UK PSC source licence unresolved (redistribution: conditional) |
+| License | CC0 1.0 (as labelled on the BODS conversions); GLEIF source CC0, UK PSC source licence unresolved (redistribution: conditional) |
 | Size (est.) | 61.9 GB; 0 tokens counted (19.6B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | periodic (GLEIF and UK pipelines re-run roughly monthly to quarterly) |
@@ -31,7 +31,7 @@ Beneficial ownership data from official registers converted to the Beneficial Ow
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (as labelled on the BODS conversions); GLEIF source CC0, UK PSC source licence unresolved](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **conditional**.
 
@@ -93,7 +93,7 @@ Rate limit: None documented; static files on public S3 (the register.openownersh
 - [openownership/bods-uk-psc-pipeline](https://github.com/openownership/bods-uk-psc-pipeline) (consulted, MIT): Produces the uk dataset.
 - [openownership/data-standard](https://github.com/openownership/data-standard) (consulted, CC-BY-4.0): BODS schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Thirty-two Socrata datasets from the State Controller (GASB 68 and 75 disclosure
 | Homepage | [https://bythenumbers.sco.ca.gov/](https://bythenumbers.sco.ca.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | California State Controller open data (no explicit licence; public records) (redistribution: unknown) |
+| License | California State Controller open data (no explicit licence; public records) (redistribution: unknown) |
 | Size (est.) | 22.0 MB; 6.3M tokens; tabular, medium confidence |
 | Coverage | 2017 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Thirty-two Socrata datasets from the State Controller (GASB 68 and 75 disclosure
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [California State Controller open data (no explicit licence; public records)](https://bythenumbers.sco.ca.gov/stories/s/Terms-of-Use/6zc3-hyg4). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Socrata anonymous throttling; fetcher pages 50,000 rows per request
 - [Socrata SODA API / Discovery API](https://dev.socrata.com/docs/queries/) (used, Socrata docs): Catalog discovery and \$limit/\$offset paging.
 - [sodapy](https://github.com/xmunoz/sodapy) (consulted, MIT): Python client; plain HTTP is enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

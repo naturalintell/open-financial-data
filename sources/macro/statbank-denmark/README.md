@@ -13,7 +13,7 @@ About 2,300 tables of Danish statistics: CPI and prices, national accounts, labo
 | Homepage | [https://www.statbank.dk/](https://www.statbank.dk/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (free reuse with source credit) (redistribution: conditional) |
+| License | CC BY 4.0 (free reuse with source credit) (redistribution: conditional) |
 | Size (est.) | 38.6 GB; 8.9B tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | continuous per table |
@@ -31,7 +31,7 @@ About 2,300 tables of Danish statistics: CPI and prices, national accounts, labo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (free reuse with source credit)](https://www.dst.dk/en/Statistik/brug-statistikken/kildeangivelse). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: no published limit; 1,000,000 values per BULK request
 - [dstapi](https://github.com/alemartinello/dstapi) (consulted, MIT): Python wrapper for the StatBank API.
 - [Statbank API docs](https://www.dst.dk/en/Statistik/brug-statistikken/muligheder-i-statistikbanken/api) (used, DST terms): Endpoints and BULK format.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

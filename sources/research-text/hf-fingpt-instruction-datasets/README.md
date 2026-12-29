@@ -13,7 +13,7 @@ Eight of AI4Finance's FinGPT task datasets in instruction format: sentiment-trai
 | Homepage | [https://huggingface.co/datasets/FinGPT/fingpt-sentiment-train](https://huggingface.co/datasets/FinGPT/fingpt-sentiment-train) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Not stated on the dataset cards (no licence tag); inputs have their own licences (redistribution: unknown) |
+| License | Not stated on the dataset cards (no licence tag); inputs have their own licences (redistribution: unknown) |
 | Size (est.) | 156.2 MB; 4.1M tokens counted (40.6M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2023 to present |
 | Updated | static (no scheduled updates) |
@@ -31,7 +31,7 @@ Eight of AI4Finance's FinGPT task datasets in instruction format: sentiment-trai
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated on the dataset cards (no licence tag); inputs have their own licences](https://huggingface.co/FinGPT). Redistribution: **unknown**.
 
@@ -81,7 +81,7 @@ Rate limit: Hub and datasets-server are keyless; datasets-server returns HTTP 42
 - [Hugging Face datasets-server API (official)](https://huggingface.co/docs/dataset-viewer) (used, Apache-2.0): /size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): hf\_hub\_download and load\_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

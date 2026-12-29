@@ -13,7 +13,7 @@ Seven sentiment-labelled sets: zeroshot twitter-financial-news-sentiment (11.9k)
 | Homepage | [https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Mixed per repo: MIT, ODC-By, none stated (redistribution: conditional) |
+| License | Mixed per repo: MIT, ODC-By, none stated (redistribution: conditional) |
 | Size (est.) | 87.3 MB; 15.1M tokens counted (25.2M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2013 to present |
 | Updated | static (no scheduled updates) |
@@ -31,7 +31,7 @@ Seven sentiment-labelled sets: zeroshot twitter-financial-news-sentiment (11.9k)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed per repo: MIT, ODC-By, none stated](https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hub and datasets-server are keyless; datasets-server returns HTTP 42
 - [Hugging Face datasets-server API (official)](https://huggingface.co/docs/dataset-viewer) (used, Apache-2.0): /size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): hf\_hub\_download and load\_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

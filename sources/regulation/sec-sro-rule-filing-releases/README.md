@@ -13,7 +13,7 @@ The SEC's own register of every proposed rule change by a self-regulatory organi
 | Homepage | [https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking](https://www.sec.gov/rules-regulations/self-regulatory-organization-rulemaking) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (SEC releases); exhibits are SRO-authored public filings (redistribution: open) |
+| License | US federal government work (SEC releases); exhibits are SRO-authored public filings (redistribution: open) |
 | Size (est.) | 5.8 GB; 22.5M tokens counted (150.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2006 to present |
 | Updated | daily (about 1,500 to 2,500 releases a year) |
@@ -50,7 +50,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, used as a separate tool); minutes of CPU per 10,000 PDFs
 
-## Licence
+## License
 
 [US federal government work (SEC releases); exhibits are SRO-authored public filings](https://www.sec.gov/about/privacy-information#copyright). Redistribution: **open**.
 
@@ -95,7 +95,7 @@ Rate limit: SEC fair access: at most 10 requests a second with a declared contac
 - [sec-api.io SRO / rule filings endpoints (commercial)](https://sec-api.io) (not used, commercial): Paid wrapper; the SEC tables are open.
 - [EDGAR-CORPUS (Loukas et al.) data section](https://github.com/nlpaueb/edgar-crawler) (not used, GPL-3.0): Shows the pdf/html to text route for filings; GPL code not copied. Does not cover SRO rule filings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

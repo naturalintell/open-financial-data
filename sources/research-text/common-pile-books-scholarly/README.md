@@ -13,7 +13,7 @@ Raw releases of five components of the Common Pile v0.1 openly licensed text col
 | Homepage | [https://huggingface.co/common-pile](https://huggingface.co/common-pile) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per document: public domain or CC BY / CC BY-SA (field metadata.license) (redistribution: conditional) |
+| License | Per document: public domain or CC BY / CC BY-SA (field metadata.license) (redistribution: conditional) |
 | Size (est.) | 140.0 GB; 420.0M tokens counted (2.8B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1700s to 2025 |
 | Updated | static (v0.1, 2025) |
@@ -31,7 +31,7 @@ Raw releases of five components of the Common Pile v0.1 openly licensed text col
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per document: public domain or CC BY / CC BY-SA (field metadata.license)](https://huggingface.co/papers/2506.05209). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: Hub standard.
 - [common-pile code](https://github.com/r-three/common-pile) (consulted, MIT): Collection and filtering code.
 - [Common Pile paper](https://arxiv.org/abs/2506.05209) (consulted, CC BY): Dataset statistics.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

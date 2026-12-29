@@ -13,7 +13,7 @@ Extracted markdown text of council papers from about 390 Dutch local governments
 | Homepage | [https://openbesluitvorming.nl/docs/api](https://openbesluitvorming.nl/docs/api) |
 | Access | api, no key |
 | Difficulty | 4 of 5 |
-| Licence | CC0 1.0 (dataset entry on data.overheid.nl); underlying documents are Dutch government records (redistribution: open) |
+| License | CC0 1.0 (dataset entry on data.overheid.nl); underlying documents are Dutch government records (redistribution: open) |
 | Size (est.) | 88.0 GB; 3.2B tokens; text, low confidence |
 | Coverage | about 2010 (varies by municipality) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Extracted markdown text of council papers from about 390 Dutch local governments
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (dataset entry on data.overheid.nl); underlying documents are Dutch government records](https://data.overheid.nl/en/dataset/openbesluitvorming-nl). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: 60 units per minute token bucket; an entity costs 1 unit, a snapshot
 - [openstate/open-raadsinformatie](https://github.com/openstate/open-raadsinformatie/) (consulted, unknown): Predecessor project with per-vendor importers (Notubiz, iBabs, GemeenteOplossingen); API at api.openraadsinformatie.nl no longer answers.
 - [ontola/ori-search](https://github.com/ontola/ori-search) (not used, unknown): Elasticsearch front end for the old ORI index.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

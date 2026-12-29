@@ -175,7 +175,7 @@ def _status_cell(n: Dict[str, Any]) -> str:
 def _source_table(nodes: List[Dict[str, Any]], prefix: str, with_vertical: Optional[Dict[str, str]] = None) -> List[str]:
     head = ["Source", "What it is", "Status", "Difficulty", "Redistribution", "Size", "Tokens (est.)"]
     if with_vertical:
-        head.insert(1, "Vertical")
+        head.insert(1, "Category")
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for n in nodes:
         lic = n.get("license") or {}
@@ -206,13 +206,13 @@ def sources_index(g: Dict[str, Any]) -> str:
         "",
         GENERATED,
         "",
-        "%s public financial data sources in %d verticals. %s have a fetcher and %s of those passed their last live test."
+        "%s public financial data sources in %d categories. %s have a fetcher and %s of those passed their last live test."
         % ("{:,}".format(h["sources"]), h["verticals"], "{:,}".format(h["fetchers"]), "{:,}".format(h["tested"])),
         "",
-        "Each vertical is a folder; each source is a folder inside it with a page, the record (`source.json`), "
+        "Each category is a folder; each source is a folder inside it with a page, the record (`source.json`), "
         "the fetcher (`fetch.py`) and the evidence from its last live test (`test.json`).",
         "",
-        "| Vertical | Sources | Tested live | Size (est.) | Tokens (est.) | Of which text |",
+        "| Category | Sources | Tested live | Size (est.) | Tokens (est.) | Of which text |",
         "|---|---|---|---|---|---|",
     ]
     for v in g["taxonomy"]["verticals"]:
@@ -265,7 +265,7 @@ def vertical_page(g: Dict[str, Any], vertical: Dict[str, Any]) -> str:
     lines += [
         "",
         "Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with "
-        "`./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)",
+        "`./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)",
         "",
     ]
     return "\n".join(lines)
@@ -289,8 +289,8 @@ def _test_line(n: Dict[str, Any]) -> str:
     if n["status"] == "failed":
         return "**Failing**: the last live test (%s) did not return data. The error is in `test.json`." % day
     if n["status"] == "blocked":
-        return "**Blocked**: there is no automated route to this source. It is catalogued so the map is complete."
-    return "**Untested**: catalogued, not yet verified live."
+        return "**Blocked**: there is no automated route to this source. It is listed so that the map is complete."
+    return "**Untested**: listed, not yet verified live."
 
 
 def source_page(
@@ -302,7 +302,7 @@ def source_page(
 
     def ref(other: str) -> str:
         t = names.get(other)
-        return "[%s](../../%s/%s/)" % (md(t.get("name") or other), t["vertical"], other) if t else "%s (not yet catalogued)" % code(other)
+        return "[%s](../../%s/%s/)" % (md(t.get("name") or other), t["vertical"], other) if t else "%s (not yet listed)" % code(other)
 
     lines = [
         "# %s" % md(n.get("name") or sid),
@@ -328,7 +328,7 @@ def source_page(
         ("Homepage", link(str(n.get("homepage") or ""), n.get("homepage"))),
         ("Access", "%s, %s" % (md(acc.get("method")), AUTH_LABEL.get(acc.get("auth"), md(acc.get("auth"))))),
         ("Difficulty", "%s of 5" % diff.get("level", "?")),
-        ("Licence", "%s (redistribution: %s)" % (md(lic.get("name")), REDISTRIBUTION_LABEL.get(lic.get("redistribution"), "unknown"))),
+        ("License", "%s (redistribution: %s)" % (md(lic.get("name")), REDISTRIBUTION_LABEL.get(lic.get("redistribution"), "unknown"))),
         ("Size (est.)", "%s; %s; %s, %s confidence" % (size_of(n), tokens_cell, md(size.get("kind")), md(size.get("confidence")))),
         ("Coverage", " to ".join(md(x) for x in (cov.get("start"), cov.get("end")) if x) or "—"),
         ("Updated", md(n.get("update_frequency")) or "—"),
@@ -379,7 +379,7 @@ def source_page(
             lines += ["**Tools and compute:** " + "; ".join(extra), ""]
 
     lines += [
-        "## Licence",
+        "## License",
         "",
         "%s. Redistribution: **%s**."
         % (link(str(lic.get("name") or "Unknown"), lic.get("url")), REDISTRIBUTION_LABEL.get(lic.get("redistribution"), "unknown")),
@@ -446,7 +446,7 @@ def source_page(
     leads = [lead for lead in n.get("leads") or [] if isinstance(lead, dict) and lead.get("name")]
     if leads:
         lines += [
-            "## Not yet catalogued",
+            "## Not yet listed",
             "",
             "Related datasets noticed while building this source. Each is an open invitation: "
             "see [CONTRIBUTING](../../../CONTRIBUTING.md).",
@@ -527,6 +527,13 @@ def load_collections() -> List[Dict[str, Any]]:
     return json.loads(config.COLLECTIONS.read_text(encoding="utf-8"))["collections"]
 
 
+def featured() -> List[str]:
+    """The well-known sources that lists open with (``featured`` in collections.json)."""
+    if not config.COLLECTIONS.exists():
+        return []
+    return list(json.loads(config.COLLECTIONS.read_text(encoding="utf-8")).get("featured") or [])
+
+
 def collection_page(c: Dict[str, Any], nodes: List[Dict[str, Any]], labels: Dict[str, str]) -> str:
     open_nodes = [n for n in nodes if n["status"] != "blocked"]
     lines = ["# %s" % md(c["title"]), "", GENERATED.replace("source.json and test.json", "collections.json and the sources"), ""]
@@ -556,7 +563,7 @@ def collections_index(pages: List[Tuple[Dict[str, Any], List[Dict[str, Any]]]]) 
         "",
         GENERATED.replace("source.json and test.json", "collections.json and the sources"),
         "",
-        "Cuts across the directory for common needs. Each page lists the matching sources with status, licence and size.",
+        "Cuts across the directory for common needs. Each page lists the matching sources with status, license and size.",
         "",
         "| Collection | Sources | Tokens (est.) | For |",
         "|---|---|---|---|",
@@ -657,7 +664,7 @@ def credits_page(real: List[Dict[str, Any]]) -> str:
         "",
         "Fetchers in this repo are written against the publishers' own files and documented endpoints. Many follow a "
         "route that someone else documented first: an official API guide, a maintained client, a public mirror. "
-        "Every such project is recorded in the source's `prior_art` with the licence it states, and listed here. "
+        "Every such project is recorded in the source's `prior_art` with the license it states, and listed here. "
         "`used: yes` means the fetcher relies on it, either as the upstream it downloads from or for its documented "
         "endpoints and file layout.",
         "",
@@ -672,7 +679,7 @@ def credits_page(real: List[Dict[str, Any]]) -> str:
             if p.get("used") == "yes" and p.get("name"):
                 entry = seen.setdefault((str(p.get("url") or ""), str(p["name"])), {"p": p, "ids": []})
                 entry["ids"].append(n)
-    lines += ["| Project | Licence (as stated) | Used by |", "|---|---|---|"]
+    lines += ["| Project | License (as stated) | Used by |", "|---|---|---|"]
     for (_, name), entry in sorted(seen.items(), key=lambda kv: kv[0][1].lower()):
         users = entry["ids"]
         shown = ", ".join("[%s](../%s/)" % (code(n["id"]), n["path"]) for n in users[:4]) + (
@@ -690,28 +697,37 @@ def stats_block(g: Dict[str, Any]) -> str:
         STATS_START,
         "| | |",
         "|---|---|",
-        "| **Sources** | **%s** in %d verticals and %d countries |" % ("{:,}".format(h["sources"]), h["verticals"], h["countries"]),
-        "| **Python fetchers** | **%s**: %s pass a live test, %d need a free key, %d failing |"
-        % ("{:,}".format(h["fetchers"]), "{:,}".format(h["tested"]), h["needs_setup"], h["failed"]),
-        "| **Blocked** | %d (paywalled, or forbidden by the publisher's terms); no fetcher |" % h["blocked"],
+        "| **Sources** | **%s** in %d categories and %d countries |" % ("{:,}".format(h["sources"]), h["verticals"], h["countries"]),
         "| **Raw data** | about **%s** |" % human_bytes(h["bytes"]).replace(".0 ", " "),
-        "| **Tokens** | about **%s**, of which **%s** is prose (filings, rules, speeches, research, news) |"
+        "| **Tokens** | about **%s**, of which **%s** is text: filings, rules, speeches, research, news |"
         % (human(h["tokens"]), human(h["text_tokens"])),
-        "| **Relationships** | %s typed links between sources |" % "{:,}".format(h["edges"]),
+        "| **Python downloaders** | **%s**: %s passed their last live test, %d need a free key, %d are failing |"
+        % ("{:,}".format(h["fetchers"]), "{:,}".format(h["tested"]), h["needs_setup"], h["failed"]),
+        "| **Listed only** | %s: paywalled, or closed to automatic download by the publisher's terms |" % "{:,}".format(h["blocked"]),
+        "| **Links between sources** | %s |" % "{:,}".format(h["edges"]),
         STATS_END,
     ]
     return "\n".join(lines)
 
 
 def headline_block(g: Dict[str, Any]) -> str:
-    """The one-sentence summary under the README title."""
+    """The claim and the figures under the README title."""
     h = headline(g["stats"])
     return "\n".join(
         [
             HEADLINE_START,
-            "**The most comprehensive open directory of financial datasets.** %s public data sources in %d countries, "
-            "each with its licence, size and Python fetch code. About %s and %s tokens mapped."
-            % ("{:,}".format(h["sources"]), h["countries"], human_bytes(h["bytes"]).replace(".0 ", " "), human(h["tokens"])),
+            '<p align="center">',
+            "  <b>The largest open financial dataset.</b><br>",
+            "  %s public sources in %d countries: %s of raw data and %s tokens.<br>"
+            % (
+                "{:,}".format(h["sources"]),
+                h["countries"],
+                human_bytes(h["bytes"]).replace(".0 ", " "),
+                human(h["tokens"]).replace("T", " trillion"),
+            ),
+            "  Each one lists its license, its size and how to get it. %s come with Python code that downloads the data."
+            % "{:,}".format(h["fetchers"]),
+            "</p>",
             HEADLINE_END,
         ]
     )

@@ -13,7 +13,7 @@ One record per World Bank (IBRD, IDA, trust-fund) project: P-number, borrower co
 | Homepage | [https://projects.worldbank.org/en/projects-operations/projects-home](https://projects.worldbank.org/en/projects-operations/projects-home) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (World Bank Terms of Use for Datasets) (redistribution: conditional) |
+| License | CC BY 4.0 (World Bank Terms of Use for Datasets) (redistribution: conditional) |
 | Size (est.) | 84.0 MB; 28.0M tokens; tabular, medium confidence |
 | Coverage | 1947 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per World Bank (IBRD, IDA, trust-fund) project: P-number, borrower co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (World Bank Terms of Use for Datasets)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **conditional**.
 
@@ -102,7 +102,7 @@ Rate limit: None published; fetcher paces 0.2 s/request, 500 records per request
 - [wbgapi / wbdata (PyPI)](https://pypi.org/project/wbgapi/) (consulted, MIT): Clients for the indicators API, not the projects search API.
 - [World Bank Projects API docs](https://documents.worldbank.org/en/publication/documents-reports/api) (used, World Bank terms): Official search.worldbank.org projects endpoint used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

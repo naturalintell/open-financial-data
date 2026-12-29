@@ -6,14 +6,14 @@ IFRS Foundation / IASB · Global · [Laws, rules & rulemaking](../)
 
 The full text of International Financial Reporting Standards as issued by the IASB: IAS 1-41, IFRS 1-19, IFRIC and SIC Interpretations, Conceptual Framework, basis for conclusions and illustrative examples. These are the accounting rules for the consolidated statements of listed groups in the EU, UK, Australia, Canada, Korea and most of the world.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ifrs.org/issued-standards/list-of-standards/](https://www.ifrs.org/issued-standards/list-of-standards/) |
 | Access | portal, paid |
 | Difficulty | 5 of 5 |
-| Licence | IFRS Foundation copyright (all rights reserved); eIFRS subscription (redistribution: not allowed) |
+| License | IFRS Foundation copyright (all rights reserved); eIFRS subscription (redistribution: not allowed) |
 | Size (est.) | 90.0 MB; 6.0M tokens; text, low confidence |
 | Coverage | 1973 to present |
 | Updated | irregular |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked; see fetch.full\_fetch\_notes for the licence or manual download route.
 
-## Licence
+## License
 
 [IFRS Foundation copyright (all rights reserved); eIFRS subscription](https://www.ifrs.org/legal/terms-and-conditions/). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

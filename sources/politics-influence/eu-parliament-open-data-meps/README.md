@@ -13,7 +13,7 @@ Linked-data API records for every Member of the European Parliament since 1952 (
 | Homepage | [https://data.europarl.europa.eu/](https://data.europarl.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (EP Open Data Portal) (redistribution: conditional) |
+| License | CC BY 4.0 (EP Open Data Portal) (redistribution: conditional) |
 | Size (est.) | 45.3 MB; 13.7M tokens; tabular, low confidence |
 | Coverage | 1952 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Linked-data API records for every Member of the European Parliament since 1952 (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (EP Open Data Portal)](https://data.europarl.europa.eu/en/terms-and-conditions). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Undocumented; the portal answers HTTP 429 after bursts, so keep to a
 - [EP Open Data Portal developer corner](https://data.europarl.europa.eu/en/developer-corner) (used, EP reuse terms): Endpoint names and the format=application/ld+json parameter.
 - [GitHub search: europarl api](https://github.com/search?q=europarl+open+data+api) (not used, n/a): Nothing maintained found for api/v2.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

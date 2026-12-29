@@ -13,7 +13,7 @@ Yearly CSV dumps of every bill and motion filed (summary text, keywords, authors
 | Homepage | [https://dadosabertos.camara.leg.br/](https://dadosabertos.camara.leg.br/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No explicit licence found (Brazilian public open data: Lei de Acesso a Informacao 12.527/2011; Decreto 8.777/2016 open data policy) (redistribution: unknown) |
+| License | No explicit licence found (Brazilian public open data: Lei de Acesso a Informacao 12.527/2011; Decreto 8.777/2016 open data policy) (redistribution: unknown) |
 | Size (est.) | 2.7 GB; 930.0M tokens; mixed, medium confidence |
 | Coverage | 1934 (bills); 2001 (votes); 2013+ (events) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Yearly CSV dumps of every bill and motion filed (summary text, keywords, authors
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence found (Brazilian public open data: Lei de Acesso a Informacao 12.527/2011; Decreto 8.777/2016 open data policy)](https://dadosabertos.camara.leg.br/). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: None stated.
 - [dcardosos/speechbr](https://github.com/dcardosos/speechbr) (consulted, other): Scraper for speeches (discursos) and stenographic notes.
 - [vitorbaptista/dados-abertos-camara.gov.br](https://github.com/vitorbaptista/dados-abertos-camara.gov.br) (consulted, MIT): Older dumps of the same service.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

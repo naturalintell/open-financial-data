@@ -13,7 +13,7 @@ Daily-refreshed CSV of French portfolio management companies in good standing: A
 | Homepage | [https://www.data.gouv.fr/datasets/liste-des-societes-de-gestion-de-portefeuille-sgp-agreees-par-lamf](https://www.data.gouv.fr/datasets/liste-des-societes-de-gestion-de-portefeuille-sgp-agreees-par-lamf) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 1.7 MB; 290.0K tokens counted (580.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | current register to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily-refreshed CSV of French portfolio management companies in good standing: A
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented
 
 - [data.gouv.fr dataset page and API](https://www.data.gouv.fr/api/1/datasets/651427eaf6eab90fa3db2da3/) (used, Licence Ouverte 2.0): API gives the current resource URL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Operational data that every EU gas transmission operator must publish under Regu
 | Homepage | [https://transparency.entsog.eu/](https://transparency.entsog.eu/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ENTSOG Transparency Platform terms (free use with attribution) (redistribution: conditional) |
+| License | ENTSOG Transparency Platform terms (free use with attribution) (redistribution: conditional) |
 | Size (est.) | 45.6 GB; 5.3B tokens; tabular, low confidence |
 | Coverage | rolling 5 years (2021-01 at test date) to present |
 | Updated | hourly to daily |
@@ -31,7 +31,7 @@ Operational data that every EU gas transmission operator must publish under Regu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ENTSOG Transparency Platform terms (free use with attribution)](https://transparency.entsog.eu/#/legal). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Heavy queries are slow (about 40 s per gas day); fetcher issues one 
 - [nhcb/entsog-py](https://github.com/nhcb/entsog-py) (consulted, MIT): Python client for the ENTSOG API (MIT); confirmed endpoint names and parameters (periodType, indicator, limit=-1). Fetcher written fresh with stdlib only.
 - [ENTSOG Transparency Platform API manual (v2.1)](https://transparency.entsog.eu/api/archiveDirectories/8/api-manual/TP_REG715_Documentation_TP_API%20-%20v2.1.pdf) (used, ENTSOG): Parameter reference.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

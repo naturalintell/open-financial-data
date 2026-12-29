@@ -6,14 +6,14 @@ California Secretary of State · US-CA · [Entities, ownership & governance](../
 
 Registry of California corporations, LLCs, LPs and foreign entities qualified to do business in California: entity name, number, status, formation date, agent for service, addresses, and statements of information naming officers. California hosts the largest number of venture-backed startups and is the biggest US state register after Delaware.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://bizfileonline.sos.ca.gov/search/business](https://bizfileonline.sos.ca.gov/search/business) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | California public records (no open data licence) (redistribution: unknown) |
+| License | California public records (no open data licence) (redistribution: unknown) |
 | Size (est.) | 1.5 GB; 600.0M tokens; mixed, low confidence |
 | Coverage | 1850s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ Registry of California corporations, LLCs, LPs and foreign entities qualified to
 
 There is no fetcher. bizfile Online is a JavaScript single-page application with per-entity search; the bulk 'Business Entities data' product is sold by subscription or request through the Secretary of State's Business Programs Division, not published as open data. No API.
 
-## Licence
+## License
 
 [California public records (no open data licence)](https://www.sos.ca.gov/). Redistribution: **unknown**.
 
@@ -60,7 +60,7 @@ Rate limit: n/a
 
 None found. Searched: sos.ca.gov, bizfileonline.sos.ca.gov, GitHub search for bizfile scrapers (fragile browser automation only).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

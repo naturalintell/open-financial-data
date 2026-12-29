@@ -13,7 +13,7 @@ Plan-by-plan annual data, 2001 to 2025, for more than 250 large US state and loc
 | Homepage | [https://publicplansdata.org/](https://publicplansdata.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CRR Public Plans Database terms (citation required) (redistribution: conditional) |
+| License | CRR Public Plans Database terms (citation required) (redistribution: conditional) |
 | Size (est.) | 18.7 MB; 8.1M tokens; tabular, high confidence |
 | Coverage | 2001 to 2025 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Plan-by-plan annual data, 2001 to 2025, for more than 250 large US state and loc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CRR Public Plans Database terms (citation required)](https://publicplansdata.org/terms-of-use). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented
 - [PPD API documentation](https://publicplansdata.org/public-plans-database/api/) (used, n/a): Official API; query types ListDataSets, ListVariables, QDataSet, QVariables drive the fetcher.
 - [donboyd5/pdata](https://github.com/donboyd5/pdata) (consulted, unspecified): R package that bundles a cleaned PPD extract; confirms the full-data-set CSV download and the data codebook.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

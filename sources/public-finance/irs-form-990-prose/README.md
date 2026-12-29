@@ -13,7 +13,7 @@ The prose slice of the Form 990, 990-EZ and 990-PF e-file XML: organisation miss
 | Homepage | [https://www.irs.gov/charities-non-profits/form-990-series-downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 10.0 GB; 660.0M tokens counted (1.1B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2017 to present |
 | Updated | monthly |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib xml.etree; About 35 GB download and 8 to 12 CPU-hours (about 1 MB/s of XML in the pure-Python Deflate64 path, about 5 MB/s otherwise).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/charities-non-profits/form-990-series-downloads). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: Static files on apps.irs.gov; no published limit.
 - [Nonprofit Open Data Collective irs990efile](https://github.com/Nonprofit-Open-Data-Collective/irs990efile) (consulted, MIT): R package building a research database from the same e-file XML.
 - [IRS 990 on AWS Open Data / GivingTuesday 990 data lake](https://registry.opendata.aws/irs990/) (consulted, public domain): Same returns as individual S3 objects; alternative route if the zips are slow.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

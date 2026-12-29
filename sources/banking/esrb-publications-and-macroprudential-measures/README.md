@@ -13,7 +13,7 @@ Every publication of the EU macroprudential authority since 2009 (about 550: wor
 | Homepage | [https://www.esrb.europa.eu/pub/pubbydate/html/index.en.html](https://www.esrb.europa.eu/pub/pubbydate/html/index.en.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | ESRB website disclaimer & copyright (free use with source citation; author-named documents need authorisation) (redistribution: conditional) |
+| License | ESRB website disclaimer & copyright (free use with source citation; author-named documents need authorisation) (redistribution: conditional) |
 | Size (est.) | 770.0 MB; 12.0M tokens; text, low confidence |
 | Coverage | 2009 to present |
 | Updated | weekly to quarterly |
@@ -31,7 +31,7 @@ Every publication of the EU macroprudential authority since 2009 (about 550: wor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESRB website disclaimer & copyright (free use with source citation; author-named documents need authorisation)](https://www.esrb.europa.eu/home/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; 18 yearly index fragments plus about 550 documents.
 
 None found. Searched: GitHub for ESRB scrapers: none; the by-date page is built from public include fragments, which the fetcher reads directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

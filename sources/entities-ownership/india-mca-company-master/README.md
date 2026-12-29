@@ -6,14 +6,14 @@ Ministry of Corporate Affairs, Government of India · IN · [Entities, ownership
 
 The register of Indian companies and LLPs: CIN, name, class, registration date, authorised and paid-up capital, registered office, status (active, struck off, under liquidation), directors with DIN, charges and annual filings. The CIN encodes listing status, state, year of incorporation and industry, and the register records strike-offs and IBC liquidations, so it covers the whole lifecycle for India.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html](https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Government of India data (National Data Sharing and Accessibility Policy) (redistribution: unknown) |
+| License | Government of India data (National Data Sharing and Accessibility Policy) (redistribution: unknown) |
 | Size (est.) | 1.0 GB; 400.0M tokens; mixed, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The register of Indian companies and LLPs: CIN, name, class, registration date, 
 
 There is no fetcher. mca.gov.in returns HTTP 403 to a declared client; company master data lookups are per-entity behind captcha and login, and the filings (financials, charges) are sold per document through MCA21 V3. Open datasets on data.gov.in exist only as old partial state-wise snapshots (unreachable when checked).
 
-## Licence
+## License
 
 [Government of India data (National Data Sharing and Accessibility Policy)](https://www.mca.gov.in/). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: n/a
 
 None found. Searched: mca.gov.in, data.gov.in, GitHub search for MCA scrapers (captcha-bound).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

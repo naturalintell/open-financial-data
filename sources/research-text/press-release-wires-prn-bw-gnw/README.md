@@ -6,14 +6,14 @@ Cision (PR Newswire), Berkshire Hathaway (Business Wire), Notified / Intrado (Gl
 
 The three main commercial wires on which listed companies issue earnings, guidance, dividend, financing, M&A and management-change releases; much of the same content is later filed as an SEC Form 8-K exhibit 99 or a UK RNS. Each record is one release with date, issuer, ticker and full text. Catalogued as blocked: Business Wire and GlobeNewswire answer automated clients with an Akamai access-denied wall, and none of the three publishes a bulk archive.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.prnewswire.com/](https://www.prnewswire.com/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Issuer-owned releases distributed under each wire's terms of use (redistribution: not allowed) |
+| License | Issuer-owned releases distributed under each wire's terms of use (redistribution: not allowed) |
 | Size (est.) | 30.0 GB; 4.0B tokens counted (8.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The three main commercial wires on which listed companies issue earnings, guidan
 
 There is no fetcher. Business Wire and GlobeNewswire return Akamai 'Access Denied' to a non-browser client even for robots.txt and RSS; PR Newswire exposes only a rolling latest-release sitemap with no archive; releases are issuer-owned and terms do not allow bulk collection. A human could buy a feed (Cision, Business Wire, Dow Jones, LSEG), or take the same releases from SEC 8-K exhibit 99.1 and from UK RNS (uk-fca-national-storage-mechanism).
 
-## Licence
+## License
 
 [Issuer-owned releases distributed under each wire's terms of use](https://www.prnewswire.com/terms-of-use/). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: Not published; Business Wire and GlobeNewswire block non-browser cli
 - [PR Newswire news sitemap](https://www.prnewswire.com/sitemap-news.xml) (consulted, n/a): Lists the latest 100 releases per page; no archive.
 - [EDGAR 8-K exhibits 99.1](https://www.sec.gov/edgar/search/) (consulted, public domain): The open route to most US issuer press releases.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Peer-reviewed open college textbooks relevant to finance: Principles of Finance 
 | Homepage | [https://openstax.org/subjects/business](https://openstax.org/subjects/business) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 for 14 of the 15 selected books; CC BY 4.0 for Statistics (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 for 14 of the 15 selected books; CC BY 4.0 for Statistics (redistribution: conditional) |
 | Size (est.) | 67.0 MB; 8.1M tokens; text, medium confidence |
 | Coverage | 2012 to present |
 | Updated | per edition (irregular) |
@@ -31,7 +31,7 @@ Peer-reviewed open college textbooks relevant to finance: Principles of Finance 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 for 14 of the 15 selected books; CC BY 4.0 for Statistics](https://openstax.org/license). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: No documented limit; same archive that serves openstax.org (CloudFro
 - [OpenStax GitHub organisation (CNXML / Kitchen sources)](https://github.com/openstax) (consulted, various (CC BY for content repos)): Book source repositories and the Kitchen/Enki build tools; heavier than the archive JSON for plain text extraction.
 - [tamnd/openstax-cli](https://github.com/tamnd/openstax-cli) (consulted, Apache-2.0): Community CLI over the same CMS API; confirms the endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

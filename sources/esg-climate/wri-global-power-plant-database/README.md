@@ -13,7 +13,7 @@ About 35,000 power plants in 167 countries with name, country, capacity (MW), fu
 | Homepage | [https://datasets.wri.org/dataset/globalpowerplantdatabase](https://datasets.wri.org/dataset/globalpowerplantdatabase) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 11.9 MB; 2.8M tokens counted (4.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2013 (generation) to 2019 |
 | Updated | static (last release 2021) |
@@ -31,7 +31,7 @@ About 35,000 power plants in 167 countries with name, country, capacity (MW), fu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://datasets.wri.org/dataset/globalpowerplantdatabase). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None.
 
 - [wri/global-power-plant-database (official GitHub)](https://github.com/wri/global-power-plant-database) (consulted, MIT (code) / CC BY 4.0 (data)): Build code and the same data release.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

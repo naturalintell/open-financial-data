@@ -13,7 +13,7 @@ Monthly tilde-delimited files with every FDA-approved small-molecule product (ab
 | Homepage | [https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (FDA), public domain (redistribution: open) |
+| License | US Government work (FDA), public domain (redistribution: open) |
 | Size (est.) | 8.9 MB; 2.2M tokens counted (3.1M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1982 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly tilde-delimited files with every FDA-approved small-molecule product (ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (FDA), public domain](https://www.fda.gov/about-fda/about-website/website-policies#linking). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; one 1.1 MB zip.
 - [FDA Orange Book data files page](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files) (used, public domain): File URL and layout.
 - [openFDA orangebook dataset](https://open.fda.gov/data/downloads/) (consulted, CC0): Same products as JSON (drug/orangebook partition).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

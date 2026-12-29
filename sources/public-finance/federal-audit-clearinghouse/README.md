@@ -13,7 +13,7 @@ Every Single Audit (Uniform Guidance) submitted by US states, local governments,
 | Homepage | [https://www.fac.gov/data/](https://www.fac.gov/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.0 GB; 2.4B tokens; tabular, medium confidence |
 | Coverage | 1998 to present |
 | Updated | daily (full CSVs regenerated daily) |
@@ -31,7 +31,7 @@ Every Single Audit (Uniform Guidance) submitted by US states, local governments,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fac.gov/data/). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: No key for the CSV downloads; the REST API (api.fac.gov) needs a fre
 - [FAC bulk downloads and data dictionary (official)](https://www.fac.gov/data/) (used, public domain): Download links parsed from the official pages.
 - [GSA-TTS/FAC (source of the new FAC)](https://github.com/GSA-TTS/FAC) (consulted, CC0-1.0): Schema and API (PostgREST) definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

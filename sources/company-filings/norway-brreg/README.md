@@ -13,7 +13,7 @@ Complete bulk dumps of the Norwegian Central Coordinating Register for Legal Ent
 | Homepage | [https://data.brreg.no/enhetsregisteret/api/docs/index.html](https://data.brreg.no/enhetsregisteret/api/docs/index.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
+| License | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
 | Size (est.) | 5.3 GB; 1.2B tokens; tabular, medium confidence |
 | Coverage | current register with history of names and status to present |
 | Updated | daily (files regenerated nightly) |
@@ -31,7 +31,7 @@ Complete bulk dumps of the Norwegian Central Coordinating Register for Legal Ent
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norwegian Licence for Open Government Data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None stated for bulk files; the REST API has a fair-use limit (about
 - [Brreg open data API and bulk file docs (official)](https://data.brreg.no/enhetsregisteret/oppslag/api-docs) (used, NLOD 2.0): Bulk file names and vendor Accept headers.
 - [brreg/ca\_regnskapsregisteret\_api](https://github.com/brreg) (consulted, see repository): Publisher's own GitHub org; no separate bulk client needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

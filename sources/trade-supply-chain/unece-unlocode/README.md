@@ -13,7 +13,7 @@ About 116,000 five-character location codes (country plus three letters) for por
 | Homepage | [https://unece.org/trade/cefact/unlocode-code-list-country-and-territory](https://unece.org/trade/cefact/unlocode-code-list-country-and-territory) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | UNECE terms unclear; mirror scripts ODC-PDDL-1.0 (redistribution: unknown) |
+| License | UNECE terms unclear; mirror scripts ODC-PDDL-1.0 (redistribution: unknown) |
 | Size (est.) | 7.5 MB; 2.4M tokens; tabular, high confidence |
 | Coverage | 1980 to present |
 | Updated | twice yearly |
@@ -31,7 +31,7 @@ About 116,000 five-character location codes (country plus three letters) for por
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [UNECE terms unclear; mirror scripts ODC-PDDL-1.0](https://github.com/datasets/un-locode). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: GitHub raw: generous; UNECE's own site blocks scripted access (HTTP 
 - [datasets/un-locode](https://github.com/datasets/un-locode) (used, ODC-PDDL-1.0 (scripts only)): Maintained CSV build of UNECE's release files; the fetcher reads its data directory.
 - [UNECE UN/LOCODE publications](https://unlocode.unece.org/publications) (consulted, unclear): Official source; scripted access returns 403.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

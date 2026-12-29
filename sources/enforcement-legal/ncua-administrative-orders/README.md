@@ -13,7 +13,7 @@ Table and order pages for about 1,450 NCUA orders prohibiting former credit-unio
 | Homepage | [https://ncua.gov/news/enforcement-actions/administrative-orders](https://ncua.gov/news/enforcement-actions/administrative-orders) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 80.0 MB; 1.7M tokens; text, medium confidence |
 | Coverage | 2000s to present |
 | Updated | weekly-monthly |
@@ -31,7 +31,7 @@ Table and order pages for about 1,450 NCUA orders prohibiting former credit-unio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://ncua.gov/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented.
 
 - [NCUA enforcement actions page CSV export](https://ncua.gov/news/enforcement-actions/administrative-orders) (used, public domain): Official CSV linked on the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

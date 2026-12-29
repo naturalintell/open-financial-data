@@ -6,14 +6,14 @@ National Library of Australia · AU · [Research, news & financial text](../)
 
 Article-level OCR text and metadata for the digitised Australian newspapers in Trove (1803 to the 1950s, with some later titles): market reports, bank failures such as the 1890s Australian banking crisis, share market commentary, government finance and general news. Whole-archive coverage is general interest; the finance share is reached by query.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://trove.nla.gov.au/](https://trove.nla.gov.au/) |
 | Access | request, registration |
 | Difficulty | 5 of 5 |
-| Licence | Trove API Terms of Use (NLA); pre-1955 article text largely out of copyright in Australia (redistribution: conditional) |
+| License | Trove API Terms of Use (NLA); pre-1955 article text largely out of copyright in Australia (redistribution: conditional) |
 | Size (est.) | 16.0 GB; 4.0B tokens; text, low confidence |
 | Coverage | 1803 to 1955 |
 | Updated | continuous (new titles added) |
@@ -32,7 +32,7 @@ What a person can do:
 4. 4. Wait for the NLA decision; no key is issued automatically. If refused, the source stays blocked.
 5. 5. If approved, the fetcher would be rewritten against the v3 result endpoint (category=newspaper, include=articletext, cursor paging); there is no fetch.py at present.
 
-## Licence
+## License
 
 [Trove API Terms of Use (NLA); pre-1955 article text largely out of copyright in Australia](https://trove.nla.gov.au/about/create-something/using-api). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Trove API terms: free key, fair use
 - [Trove API v3 documentation](https://trove.nla.gov.au/about/create-something/using-api) (used, NLA terms): Endpoint and cursor scheme.
 - [GLAM Workbench Trove newspapers harvester](https://github.com/GLAM-Workbench/trove-newspaper-harvester) (consulted, MIT): Maintained harvest notebooks and cursor logic.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The second-largest US public pension fund's own investment disclosures: the fund
 | Homepage | [https://www.calstrs.com/private-equity-portfolio-performance](https://www.calstrs.com/private-equity-portfolio-performance) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | California public agency publication; no explicit licence (redistribution: unknown) |
+| License | California public agency publication; no explicit licence (redistribution: unknown) |
 | Size (est.) | 13.9 MB; 400.0K tokens; mixed, medium confidence |
 | Coverage | 2022 to present |
 | Updated | annual (private equity, ACFR), quarterly (real estate) |
@@ -31,7 +31,7 @@ The second-largest US public pension fund's own investment disclosures: the fund
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [California public agency publication; no explicit licence](https://www.calstrs.com/privacy). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; fetcher throttles per host
 
 None found. Searched: GitHub (calstrs private equity performance scraper), CalSTRS site; none found. Older annual PE reports are not linked from the current page (lead).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

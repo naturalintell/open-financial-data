@@ -13,7 +13,7 @@ Loan-level data on every disbursed PPP loan (2020-2021), about 11.8 million rows
 | Homepage | [https://data.sba.gov/dataset/ppp-foia](https://data.sba.gov/dataset/ppp-foia) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | U.S. Government Works (redistribution: open) |
+| License | U.S. Government Works (redistribution: open) |
 | Size (est.) | 5.2 GB; 1.0B tokens counted (1.7B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2020-04 to 2024-09 |
 | Updated | irregular (last modified Oct 2024, as of 2024-09-30) |
@@ -31,7 +31,7 @@ Loan-level data on every disbursed PPP loan (2020-2021), about 11.8 million rows
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. Government Works](https://data.sba.gov/dataset/ppp-foia). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented. 13 files of 0.27-0.45 GB.
 - [SBA data.sba.gov PPP FOIA page](https://data.sba.gov/dataset/ppp-foia) (used, US Government Works): Official files; link discovery from the page.
 - [USAspending PPP awards](https://www.usaspending.gov/) (consulted, US Government Works): Alternative route to the same loans via award data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

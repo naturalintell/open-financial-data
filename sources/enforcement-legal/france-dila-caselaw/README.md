@@ -13,7 +13,7 @@ Open XML dumps of French judicial and regulatory decisions: Cour de cassation (p
 | Homepage | [https://echanges.dila.gouv.fr/OPENDATA/](https://echanges.dila.gouv.fr/OPENDATA/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 12.8 GB; 520.0M tokens; text, medium confidence |
 | Coverage | 1800s (Cass. bulletin); most volume 1980s-present to present |
 | Updated | daily incrementals; global dump re-issued periodically |
@@ -31,7 +31,7 @@ Open XML dumps of French judicial and regulatory decisions: Cour de cassation (p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented; Apache directory listing.
 - [Cour de cassation Judilibre API (PISTE)](https://www.courdecassation.fr/acces-rapide-judilibre) (not used, Licence Ouverte 2.0): Needs PISTE OAuth credentials; bulk dumps avoid it.
 - [HF dataset Cour de cassation / LegalKit](https://huggingface.co/datasets/louisbrulenaudet/legalkit) (consulted, varies): Pre-processed derivatives of these dumps.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

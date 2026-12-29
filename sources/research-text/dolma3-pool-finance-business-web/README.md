@@ -13,7 +13,7 @@ English Common Crawl pages (2013-2025 dumps, language-filtered, deduplicated, wi
 | Homepage | [https://huggingface.co/datasets/allenai/dolma3\_pool/tree/main/data](https://huggingface.co/datasets/allenai/dolma3_pool/tree/main/data) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright (redistribution: conditional) |
+| License | ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright (redistribution: conditional) |
 | Size (est.) | 3.9 TB; 0 tokens counted (260.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2013 to 2025 |
 | Updated | static (Olmo 3 release, late 2025) |
@@ -31,7 +31,7 @@ English Common Crawl pages (2013-2025 dumps, language-filtered, deduplicated, wi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (compilation); page and PDF text remain the publishers' copyright](https://huggingface.co/datasets/allenai/dolma3_pool). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Keyless Hugging Face resolve URLs; plain GET.
 - [allenai/dolma3 (pool and mix recipes, topic and quality tagging)](https://github.com/allenai/dolma3) (consulted, Apache-2.0): Documents the 9T pool, the WebOrganizer topic tags and the quality vigintiles; the data is read straight from the Hugging Face file tree.
 - [WebOrganizer (Wettig et al.)](https://github.com/CodeCreator/WebOrganizer) (consulted, MIT): Topic classifier whose 'finance\_and\_business' label (one of 24) is used to split the pool.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

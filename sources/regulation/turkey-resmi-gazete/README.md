@@ -13,7 +13,7 @@ One record is one daily issue (Turkish). The executive part holds presidential d
 | Homepage | [https://www.resmigazete.gov.tr/](https://www.resmigazete.gov.tr/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | Government publication; site carries a 'Gizlilik, Kullanim ve Telif Haklari' notice that could not be read (redistribution: unknown) |
+| License | Government publication; site carries a 'Gizlilik, Kullanim ve Telif Haklari' notice that could not be read (redistribution: unknown) |
 | Size (est.) | 2.0 GB; 28.0M tokens; text, low confidence |
 | Coverage | 2011 (HTML notices); whole-issue PDFs from about 2014 to present |
 | Updated | daily (plus extra mukerrer issues) |
@@ -31,7 +31,7 @@ One record is one daily issue (Turkish). The executive part holds presidential d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government publication; site carries a 'Gizlilik, Kullanim ve Telif Haklari' notice that could not be read](https://www.resmigazete.gov.tr/). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: none documented; 0.2 s throttle used
 - [resmigazete.gov.tr date URL pattern](https://www.resmigazete.gov.tr/) (used, n/a): URL patterns observed on the site itself.
 - [mevzuat.gov.tr (consolidated legislation)](https://www.mevzuat.gov.tr/) (consulted, n/a): Consolidated laws; separate source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ State insurance regulator records from one of the largest US insurance markets: 
 | Homepage | [https://data.texas.gov/](https://data.texas.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Texas open data portal terms (public information); no explicit open licence (redistribution: conditional) |
+| License | Texas open data portal terms (public information); no explicit open licence (redistribution: conditional) |
 | Size (est.) | 199.8 MB; 54.0M tokens; tabular, medium confidence |
 | Coverage | 2012 (complaints), earlier for filings to present |
 | Updated | daily to monthly depending on dataset |
@@ -31,7 +31,7 @@ State insurance regulator records from one of the largest US insurance markets: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Texas open data portal terms (public information); no explicit open licence](https://www.texas.gov/about/site-policies). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: Socrata SODA 2.1 keyless: shared throttling for unauthenticated clie
 - [sodapy](https://github.com/afeld/sodapy) (consulted, MIT): Python Socrata client; the fetcher uses the plain CSV endpoint with \$limit/\$offset/\$order instead.
 - [Socrata SODA API docs](https://dev.socrata.com/docs/queries/) (used, Socrata terms): Paging syntax.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

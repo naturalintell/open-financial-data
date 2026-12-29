@@ -13,7 +13,7 @@ One XML document per House roll call since 1990: Congress, session, legis-num (e
 | Homepage | [https://clerk.house.gov/Votes](https://clerk.house.gov/Votes) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (House Clerk), no licence stated (redistribution: open) |
+| License | US Government work (House Clerk), no licence stated (redistribution: open) |
 | Size (est.) | 1.8 GB; 125.0M tokens counted (500.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | same day as each vote |
@@ -31,7 +31,7 @@ One XML document per House roll call since 1990: Congress, session, legis-num (e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (House Clerk), no licence stated](https://clerk.house.gov/Votes). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None published; helper throttles per host. Past the last roll of a y
 - [unitedstates/congress (votes task)](https://github.com/unitedstates/congress) (consulted, CC0-1.0): Python scrapers that read the same Clerk XML (and Senate LIS XML) into JSON; URL pattern confirmed against it.
 - [govtrack bulk votes](https://www.govtrack.us/developers/data) (not used, public domain): Derived JSON of the same votes; GovTrack returned HTTP 403 to automated clients during testing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

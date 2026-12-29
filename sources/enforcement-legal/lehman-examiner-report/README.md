@@ -13,7 +13,7 @@ Anton Valukas's 2,200-page report as Examiner in Lehman Brothers' bankruptcy, wi
 | Homepage | [https://web.stanford.edu/\~jbulow/Lehmandocs/menu.html](https://web.stanford.edu/~jbulow/Lehmandocs/menu.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Court-filed public record; no licence stated (redistribution: unknown) |
+| License | Court-filed public record; no licence stated (redistribution: unknown) |
 | Size (est.) | 43.0 MB; 2.0M tokens; text, low confidence |
 | Coverage | 2005 to 2010 |
 | Updated | static |
@@ -31,7 +31,7 @@ Anton Valukas's 2,200-page report as Examiner in Lehman Brothers' bankruptcy, wi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Court-filed public record; no licence stated](https://web.stanford.edu/~jbulow/Lehmandocs/menu.html). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: none documented
 - [Stanford Lehman Examiner's Report mirror](https://web.stanford.edu/~jbulow/Lehmandocs/menu.html) (used, n/a): Direct links to all nine volumes.
 - [Yale Program on Financial Stability archive](https://elischolar.library.yale.edu/ypfs-documents/1377) (consulted, n/a): Alternate copy.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

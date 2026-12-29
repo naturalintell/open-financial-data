@@ -13,7 +13,7 @@ Every roll-call vote in the US House and Senate since 1789 (rollcall metadata, b
 | Homepage | [https://voteview.com/data](https://voteview.com/data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free for research use; cite the authors (redistribution: conditional) |
+| License | Free for research use; cite the authors (redistribution: conditional) |
 | Size (est.) | 738.0 MB; 276.0M tokens; tabular, high confidence |
 | Coverage | 1789 to present |
 | Updated | daily to weekly |
@@ -31,7 +31,7 @@ Every roll-call vote in the US House and Senate since 1789 (rollcall metadata, b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free for research use; cite the authors](https://voteview.com/about). Redistribution: **conditional**.
 
@@ -95,7 +95,7 @@ Rate limit: None stated.
 - [voteview/Rvoteview](https://github.com/voteview/Rvoteview) (consulted, none stated): R client for the same API; the bulk CSVs are simpler.
 - [r-congress/voteviewr](https://github.com/r-congress/voteviewr) (consulted, other): R import helper for the download files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

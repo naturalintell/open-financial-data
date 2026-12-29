@@ -13,7 +13,7 @@ Daily gas storage inventories, injections, withdrawals, working gas volume and f
 | Homepage | [https://agsi.gie.eu/](https://agsi.gie.eu/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | GIE AGSI/ALSI data usage rules (free reuse, GIE credit mandatory) (redistribution: conditional) |
+| License | GIE AGSI/ALSI data usage rules (free reuse, GIE credit mandatory) (redistribution: conditional) |
 | Size (est.) | 530.0 MB; 105.0M tokens counted (150.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2011 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ Daily gas storage inventories, injections, withdrawals, working gas volume and f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GIE AGSI/ALSI data usage rules (free reuse, GIE credit mandatory)](https://agsi.gie.eu/data-usage). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Documented per-minute limit; fetcher throttles
 - [gie-py](https://github.com/fboerman/gie-py) (consulted, MIT): Python client for AGSI and ALSI; shows the x-key header and paging.
 - [gie (R)](https://github.com/cran/gie) (not used, MIT): R wrapper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

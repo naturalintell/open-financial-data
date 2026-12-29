@@ -13,7 +13,7 @@ Annual accounts published in the Journal officiel (JOAFE) by French associations
 | Homepage | [https://echanges.dila.gouv.fr/OPENDATA/COMPTES\_DES\_ASSOCIATIONS/](https://echanges.dila.gouv.fr/OPENDATA/COMPTES_DES_ASSOCIATIONS/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: conditional) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: conditional) |
 | Size (est.) | 485.0 GB; 470.0M tokens; mixed, low confidence |
 | Coverage | 2006 to present |
 | Updated | daily deltas, yearly consolidated tarballs |
@@ -31,7 +31,7 @@ Annual accounts published in the Journal officiel (JOAFE) by French associations
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: Static file server; no documented limit.
 - [DILA open data portal (official)](https://echanges.dila.gouv.fr/OPENDATA/COMPTES_DES_ASSOCIATIONS/) (used, Etalab Open Licence): Directory layout and the documentation PDFs (DILA\_COMPTES-ASSOCIATIONS\_Presentation) describe the nested tarballs; unpacking logic written for this source.
 - [data.gouv.fr: Comptes annuels des associations](https://www.data.gouv.fr/datasets/comptes-associations) (consulted, Etalab Open Licence): Catalogue entry for the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

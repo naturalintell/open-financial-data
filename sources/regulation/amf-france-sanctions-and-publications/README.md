@@ -13,7 +13,7 @@ About 3,300 AMF pages with linked PDFs: Commission des sanctions decisions (456)
 | Homepage | [https://www.amf-france.org/fr/sanctions-transactions/decisions-de-la-commission-des-sanctions](https://www.amf-france.org/fr/sanctions-transactions/decisions-de-la-commission-des-sanctions) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | AMF mentions legales (reproduction allowed with attribution and integrity; commercial use excluded) (redistribution: conditional) |
+| License | AMF mentions legales (reproduction allowed with attribution and integrity; commercial use excluded) (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 21.0M tokens counted (70.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2003 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 3,300 AMF pages with linked PDFs: Commission des sanctions decisions (456)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [AMF mentions legales (reproduction allowed with attribution and integrity; commercial use excluded)](https://www.amf-france.org/fr/mentions-legales-et-editoriales). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: The Drupal site answers HTTP 429 to fast clients: the fetcher sleeps
 
 - [AMF sitemap.xml](https://www.amf-france.org/sitemap.xml) (used, publisher terms): Listed in robots.txt; used as the frontier. The AMF BDIF open-data feed of regulated information is a different dataset (france-amf-bdif-regulated-information).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every real estate sale of \$2,000 or more reported by Connecticut towns to the O
 | Homepage | [https://data.ct.gov/Housing-and-Development/Real-Estate-Sales-2001-2022-GL/5mzw-sjtu](https://data.ct.gov/Housing-and-Development/Real-Estate-Sales-2001-2022-GL/5mzw-sjtu) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | State of Connecticut open data terms (redistribution: open) |
+| License | State of Connecticut open data terms (redistribution: open) |
 | Size (est.) | 273.8 MB; 86.6M tokens; tabular, high confidence |
 | Coverage | 2001 to present |
 | Updated | annual (monthly refresh) |
@@ -31,7 +31,7 @@ Every real estate sale of \$2,000 or more reported by Connecticut towns to the O
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [State of Connecticut open data terms](https://data.ct.gov/stories/s/Terms-of-Use/6n5s-jxaf). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: Socrata throttles by IP without an app token.
 
 - [Socrata SODA API](https://dev.socrata.com/foundry/data.ct.gov/5mzw-sjtu) (used, terms of use): Official endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

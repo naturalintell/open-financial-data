@@ -13,7 +13,7 @@ Two ECB Data Portal flows on euro-area debt securities: SHSS records who holds d
 | Homepage | [https://data.ecb.europa.eu/data/datasets/SHSS](https://data.ecb.europa.eu/data/datasets/SHSS) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
+| License | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
 | Size (est.) | 7.4 GB; 520.0M tokens counted (5.2B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1989 to present |
 | Updated | monthly (CSEC), quarterly (SHSS) |
@@ -31,7 +31,7 @@ Two ECB Data Portal flows on euro-area debt securities: SHSS records who holds d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistics reuse policy (CC BY 4.0 for most data)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -62,8 +62,8 @@ Rate limit: No documented limit; the server is slow (1-3 minutes) for year-sized
 - part of [ECB Data Portal (SDMX 2.1 REST, \~100 dataflows)](../../macro/ecb-data-portal/) — SDMX flow
 - complements [Federal Reserve Z.1 Financial Accounts of the United States](../../macro/fed-z1-financial-accounts/) — holder sector
 - complements [ECB Financial Vehicle Corporation (securitisation SPV) statistics, euro area by country](../../fixed-income/ecb-fvc-securitisation-statistics/) — issuer sector, ABS
-- complements `covered-bond-label-htt-database` (not yet catalogued) — issuer country
-- complements `esma-sts-securitisation-register` (not yet catalogued) — securitisation
+- complements `covered-bond-label-htt-database` (not yet listed) — issuer country
+- complements `esma-sts-securitisation-register` (not yet listed) — securitisation
 - complements [ECB Investment Fund Statistics (IVF): euro-area investment fund balance sheets and flows by country, fund type and instrument](../../funds/ecb-investment-fund-statistics/) — holder sector (S124 investment funds), ESA 2010 sector code
 - complements [ECB euro-area pension fund statistics (PFB, PFBM, PFBR)](../../pensions/ecb-pension-fund-statistics/) — holder sector (S129 pension funds), ESA 2010 sector code
 - [ECB Financial Vehicle Corporation (securitisation SPV) statistics, euro area by country](../../fixed-income/ecb-fvc-securitisation-statistics/) complements this source — REF\_AREA / sector / instrument
@@ -79,7 +79,7 @@ Rate limit: No documented limit; the server is slow (1-3 minutes) for year-sized
 - [sdmx1 (khaeru/sdmx)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with an ECB source.
 - [ecbdata](https://pypi.org/project/ecbdata/) (consulted, MIT): Thin ECB API wrapper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

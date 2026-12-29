@@ -13,7 +13,7 @@ Full bulk dataflows from the BIS Data Portal for the global derivatives market: 
 | Homepage | [https://data.bis.org/topics/OTC\_DER](https://data.bis.org/topics/OTC_DER) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms and conditions (reuse with attribution) (redistribution: conditional) |
+| License | BIS terms and conditions (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 920.0 MB; 0 tokens counted (277.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1986 to present |
 | Updated | semi-annual (OTC outstanding), triennial (turnover), quarterly (exchange-traded) |
@@ -31,7 +31,7 @@ Full bulk dataflows from the BIS Data Portal for the global derivatives market: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms and conditions (reuse with attribution)](https://www.bis.org/about/terms-conditions). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): SDMX client that can read the BIS API; the bulk zips avoid it.
 - [BIS R package](https://cran.r-project.org/package=BIS) (not used, GPL-3): GPL; not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

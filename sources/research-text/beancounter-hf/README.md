@@ -13,7 +13,7 @@ Plain text extracted from every text and HTML attachment of every filing submitt
 | Homepage | [https://huggingface.co/datasets/bradfordlevy/BeanCounter](https://huggingface.co/datasets/bradfordlevy/BeanCounter) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (Open Data Commons Attribution); underlying SEC filings are US government public records (redistribution: open) |
+| License | ODC-By 1.0 (Open Data Commons Attribution); underlying SEC filings are US government public records (redistribution: open) |
 | Size (est.) | 865.2 GB; 0 tokens counted (159.4B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1996 to 2024-02 |
 | Updated | static (last updated 2025-03) |
@@ -31,7 +31,7 @@ Plain text extracted from every text and HTML attachment of every filing submitt
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (Open Data Commons Attribution); underlying SEC filings are US government public records](https://huggingface.co/datasets/bradfordlevy/BeanCounter). Redistribution: **open**.
 

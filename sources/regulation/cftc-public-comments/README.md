@@ -6,14 +6,14 @@ Commodity Futures Trading Commission · US · [Laws, rules & rulemaking](../)
 
 The CFTC's own public comment system: every comment letter on CFTC proposed rules, concept releases and exemption petitions (swaps, position limits, crypto, event contracts), with commenter name and PDF attachment. Dominant source for how derivatives dealers, exchanges, farm groups and retail traders argued over CFTC rules.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://comments.cftc.gov/](https://comments.cftc.gov/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (redistribution: unknown) |
+| License | Publisher terms (redistribution: unknown) |
 | Size (est.) | —; 5.0M tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | per rulemaking |
@@ -24,7 +24,7 @@ The CFTC's own public comment system: every comment letter on CFTC proposed rule
 
 There is no fetcher. comments.cftc.gov and the www.cftc.gov public-comment pages answer HTTP 403 with a Cloudflare challenge to a plain client, even with an honest User-Agent (re-checked later); www.cftc.gov itself loads, but its robots.txt carries 'Content-Signal: search=yes,ai-train=no', an express reservation against AI training use. regulations.gov is not an alternative: of 61 CFTC proposed rules published in the Federal Register since 2022, only 2 point to regulations.gov for comments (checked with the Federal Register API), so the regulations-gov source does not hold them. A human could use a normal browser to export the per-release comment lists, ask the CFTC for the files, or request permission for text-and-data-mining use.
 
-## Licence
+## License
 
 [Publisher terms](https://www.cftc.gov/). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: Anti-bot protection at test time.
 
 None found. Searched: Re-check: checked comments.cftc.gov, cftc.gov comment pages and robots.txt for a keyless or bulk route (none), and the Federal Register API for CFTC dockets on regulations.gov (2 of 61 since 2022). No public scraper checked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

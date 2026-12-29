@@ -6,14 +6,14 @@ Organisation for Economic Co-operation and Development · Global · [Research, n
 
 Open-access OECD publications since 2024 (CC BY 4.0 for most): Economic Surveys by country, Economic Outlook, Employment Outlook, Pensions at a Glance, tax policy studies, working papers and policy papers. Roughly 25,000 publications.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.oecd.org/en/publications.html](https://www.oecd.org/en/publications.html) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | CC BY 4.0 (most publications) with OECD terms (redistribution: conditional) |
+| License | CC BY 4.0 (most publications) with OECD terms (redistribution: conditional) |
 | Size (est.) | 37.5 GB; 1.2B tokens counted (1.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ Open-access OECD publications since 2024 (CC BY 4.0 for most): Economic Surveys 
 
 There is no fetcher. oecd.org returns a Cloudflare JavaScript challenge (HTTP 403) to non-browser clients and robots.txt contains 'Disallow: /content/dam/oecd/' and '/adobe/dynamicmedia/deliver/', which covers every PDF. oecd-ilibrary.org is also 403. Data (sdmx.oecd.org) is open and in oecd-data.
 
-## Licence
+## License
 
 [CC BY 4.0 (most publications) with OECD terms](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -62,7 +62,7 @@ Rate limit: Blocked for automated clients.
 
 None found. Searched: Probed the host directly with the honest open-financial-data User-Agent on 2026-12-11; searched for official bulk dumps and public scrapers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

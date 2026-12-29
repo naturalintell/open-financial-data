@@ -6,14 +6,14 @@ The Fin AI (Open-FinLLMs authors) · Global · [Research, news & financial text]
 
 The continual pre-training corpus of FinLLaMA (Xie et al., 2024), seven sources totalling 52B tokens: historical stock data 13B, technical indicators 12B, news and social media 7B (1999-2021), SEC filings 6B (1994-2023), conference calls 5B, company annual and quarterly reports 5B, and 4B tokens from papers (SSRN and others). No web data. The models and instruction sets are open, but the 52B-token pre-training corpus was not published; a search of TheFinAI's Hub datasets finds only gated Common Corpus reshards.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://arxiv.org/abs/2408.11878](https://arxiv.org/abs/2408.11878) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Corpus not released (redistribution: not allowed) |
+| License | Corpus not released (redistribution: not allowed) |
 | Size (est.) | —; 39.0B tokens counted (52.0B raw; the rest overlaps another source); mixed, high confidence |
 | Coverage | 1994 to 2023 |
 | Updated | static (training snapshot) |
@@ -29,7 +29,7 @@ What a person can do:
 1. Nothing to download for the corpus. Open parts can be rebuilt from this directory: SEC filings (sec-edgar-filings), prices (hf-defeatbeta-yahoo-finance-data), news and calls (hf-earnings-call-transcripts, fnspid-financial-news).
 2. Models and instruction sets: https://huggingface.co/TheFinAI
 
-## Licence
+## License
 
 [Corpus not released](https://arxiv.org/abs/2408.11878). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 None found. Searched: Paper text, authors' repositories and Hugging Face Hub search for a release; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

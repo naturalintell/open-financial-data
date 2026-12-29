@@ -13,7 +13,7 @@ The federal official gazette. Section 1 carries laws, decrees, ministerial, Cent
 | Homepage | [https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados](https://www.in.gov.br/acesso-a-informacao/dados-abertos/base-de-dados) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Mirror repo declares MIT; underlying acts are Brazilian official acts (CC0 on dados.gov.br monthly datasets, INLABS terms for the daily service) (redistribution: conditional) |
+| License | Mirror repo declares MIT; underlying acts are Brazilian official acts (CC0 on dados.gov.br monthly datasets, INLABS terms for the daily service) (redistribution: conditional) |
 | Size (est.) | 2.1 GB; 20.0M tokens; text, low confidence |
 | Coverage | 2024 (mirror); 2002 official open-data zips and last four months on INLABS not fetched to 2024 (mirror) |
 | Updated | daily |
@@ -31,7 +31,7 @@ The federal official gazette. Section 1 carries laws, decrees, ministerial, Cent
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mirror repo declares MIT; underlying acts are Brazilian official acts (CC0 on dados.gov.br monthly datasets, INLABS terms for the daily service)](https://huggingface.co/datasets/gerson-vfs/dou-brazil-dataset). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face CDN, no limit that matters for one 2 GB file
 - [gestaogovbr/Ro-dou](https://github.com/gestaogovbr/Ro-dou) (consulted, per repo): Airflow clipping of the DOU through INLABS.
 - [Base dos Dados DOU table 2019-2024](https://basedosdados.org/dataset/0bd844d9-454a-4c47-83e2-fc15df4f5ed7) (consulted, unknown): BigQuery copy; needs a Google Cloud account.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Ginnie Mae's bulk disclosure files for government-guaranteed MBS (FHA, VA, USDA 
 | Homepage | [https://bulk.ginniemae.gov/](https://bulk.ginniemae.gov/) |
 | Access | portal, registration |
 | Difficulty | 4 of 5 |
-| Licence | Ginnie Mae disclosure terms of use (redistribution: conditional) |
+| License | Ginnie Mae disclosure terms of use (redistribution: conditional) |
 | Size (est.) | 190.0 GB; 24.0B tokens; tabular, low confidence |
 | Coverage | 2012 to present |
 | Updated | daily and monthly |
@@ -39,7 +39,7 @@ Ginnie Mae's bulk disclosure files for government-guaranteed MBS (FHA, VA, USDA 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Ginnie Mae disclosure terms of use](https://www.ginniemae.gov/disclosure/disclosure-resources/terms-data-use). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: Not published. Download endpoint returns 401 without the session tok
 - [Ginnie Mae Automating File Download Guide](https://www.ginniemae.gov/investors/disclosures_and_reports/Lists/Bulletins/Attachments/570/Automating_File_Download_Guide_03222022_v2.pdf) (used, Ginnie Mae): Describes replaying the session cookie; the fetcher sends gm\_up\_token as cookie and bearer.
 - [bulk.ginniemae.gov front end](https://bulk.ginniemae.gov/) (consulted, Ginnie Mae): Its config.prod.json exposed the catalogue and download API roots.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Open repository of \~322,500 economics and business working papers, journal arti
 | Homepage | [https://www.econstor.eu](https://www.econstor.eu) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per document: mostly CC BY / other CC and ZBW 'EconStor Nutzungsbedingungen' (private and educational use) for older papers (redistribution: conditional) |
+| License | Per document: mostly CC BY / other CC and ZBW 'EconStor Nutzungsbedingungen' (private and educational use) for older papers (redistribution: conditional) |
 | Size (est.) | 21.5 GB; 3.4B tokens counted (4.9B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1960s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Open repository of \~322,500 economics and business working papers, journal arti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per document: mostly CC BY / other CC and ZBW 'EconStor Nutzungsbedingungen' (private and educational use) for older papers](https://www.econstor.eu/dspace/Nutzungsbedingungen). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: OAI-PMH \~1 request per second; no stated limit for bitstreams.
 - [oai-pmh protocol spec](https://www.openarchives.org/OAI/openarchivesprotocol.html) (consulted, open standard): verb=ListRecords with resumptionToken.
 - [EconStor OAI-PMH docs](https://www.econstor.eu/oai/request?verb=Identify) (consulted, n/a): Live OAI-PMH Identify response; sets by ddc, doc-type, JEL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

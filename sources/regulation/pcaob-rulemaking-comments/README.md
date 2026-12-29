@@ -6,14 +6,14 @@ Public Company Accounting Oversight Board · US · [Laws, rules & rulemaking](..
 
 Comment letters on PCAOB rulemaking dockets (auditor independence, NOCLAR, firm and engagement metrics, quality control, going concern): audit firms, preparers, investors and audit committees arguing over audit regulation.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pcaobus.org/oversight/standards/rulemaking-dockets](https://pcaobus.org/oversight/standards/rulemaking-dockets) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (redistribution: unknown) |
+| License | Publisher terms (redistribution: unknown) |
 | Size (est.) | —; 2.0M tokens; text, low confidence |
 | Coverage | 2003 to present |
 | Updated | per rulemaking |
@@ -24,7 +24,7 @@ Comment letters on PCAOB rulemaking dockets (auditor independence, NOCLAR, firm 
 
 There is no fetcher. pcaobus.org (including /sitemap.xml and the rulemaking-docket pages) answers HTTP 403 with a Cloudflare 'Just a moment' challenge to a plain client, although its robots.txt is open (re-checked later). The letters are filed again on sec.gov when the SEC considers each rule, but that second copy covers only rules that reached the SEC and is the territory of sec-rulemaking-comments. A human could save each docket's letters from a normal browser or ask the PCAOB.
 
-## Licence
+## License
 
 [Publisher terms](https://pcaobus.org/). Redistribution: **unknown**.
 

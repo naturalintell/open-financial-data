@@ -13,7 +13,7 @@ Activity-level reporting of official development finance by donors and multilate
 | Homepage | [https://www.oecd.org/en/data/datasets/creditor-reporting-system.html](https://www.oecd.org/en/data/datasets/creditor-reporting-system.html) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | OECD Terms and Conditions (official files); CC BY 4.0 (Zenodo copy) (redistribution: conditional) |
+| License | OECD Terms and Conditions (official files); CC BY 4.0 (Zenodo copy) (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 1.8B tokens; mixed, low confidence |
 | Coverage | 2000 to 2022 (Zenodo copy); 2018-2019 (official CRS-IATI XML) |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Activity-level reporting of official development finance by donors and multilate
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (official files); CC BY 4.0 (Zenodo copy)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: None stated; fetcher paces 0.2 s/request. The official CRS.parquet b
 - [Zenodo: OECD CRS flows 2000-2022 merged, cleaned, English project descriptions](https://zenodo.org/records/18498599) (used, CC BY 4.0): 3.26 GB crs\_en.parquet, 5.0M projects; downloaded in full mode, probed (PAR1 magic) in sample mode. Third-party derivative with machine-translated text.
 - [OECD CRS-IATI XML conversion](https://webfs.oecd.org/crs-iati-xml/Donors/) (used, OECD terms): Official keyless per-donor zips of 2018-19 flows.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

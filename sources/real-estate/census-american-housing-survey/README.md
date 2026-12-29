@@ -13,7 +13,7 @@ Household-level responses of the American Housing Survey: unit characteristics, 
 | Homepage | [https://www.census.gov/programs-surveys/ahs.html](https://www.census.gov/programs-surveys/ahs.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.4 GB; 1.4B tokens counted (1.6B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2015 to 2023 |
 | Updated | biennial |
@@ -31,7 +31,7 @@ Household-level responses of the American Housing Survey: unit characteristics, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented
 - [Census AHS PUF downloads (official)](https://www.census.gov/programs-surveys/ahs/data.html) (used, public domain): Official zips; layout from directory listings.
 - [ahsr / AHS R tools](https://github.com/search?q=american+housing+survey+puf) (consulted, various): Community loaders; unnecessary for raw download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

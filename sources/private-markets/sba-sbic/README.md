@@ -13,7 +13,7 @@ Public directory of every SBIC fund the SBA has licensed: fund name, manager, ci
 | Homepage | [https://www.sba.gov/funding-programs/investment-capital/sbic-directory](https://www.sba.gov/funding-programs/investment-capital/sbic-directory) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 114.0 KB; 35.0K tokens; tabular, high confidence |
 | Coverage | 1958 (vintage years) to present |
 | Updated | continuously (directory page) |
@@ -31,7 +31,7 @@ Public directory of every SBIC fund the SBA has licensed: fund name, manager, ci
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sba.gov/about-sba/open-government/about-sbagov-website/disclaimer). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: none published; fetcher waits 0.2 s per request
 
 None found. Searched: Web search for SBIC directory scrapers on GitHub/PyPI and SBA open data (data.sba.gov lists no SBIC directory dataset); none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The World Bank's open-access repository on DSpace 7: about 42,000 publications (
 | Homepage | [https://openknowledge.worldbank.org/](https://openknowledge.worldbank.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 3.0 IGO for most items; some CC BY-NC-ND 3.0 IGO or no stated licence (per-item dc.rights) (redistribution: conditional) |
+| License | CC BY 3.0 IGO for most items; some CC BY-NC-ND 3.0 IGO or no stated licence (per-item dc.rights) (redistribution: conditional) |
 | Size (est.) | 105.0 GB; 1.5B tokens; text, low confidence |
 | Coverage | 1940s (most 1990s-) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The World Bank's open-access repository on DSpace 7: about 42,000 publications (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 3.0 IGO for most items; some CC BY-NC-ND 3.0 IGO or no stated licence (per-item dc.rights)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: No documented limit; DSpace REST. Search size above 100 with embeds 
 - [World Bank Documents & Reports API](https://documents.worldbank.org/en/publication/documents-reports/api) (consulted, World Bank terms): Alternative keyless search API on documents.worldbank.org that also exposes text-file URLs; noted as a lead for plain-text versions.
 - [OKR OAI-PMH endpoint](https://openknowledge.worldbank.org/server/oai/request?verb=Identify) (consulted, World Bank terms): Standard OAI route for metadata only; the REST route was chosen because it exposes bitstreams.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

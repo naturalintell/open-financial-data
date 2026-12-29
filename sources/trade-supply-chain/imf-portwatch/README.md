@@ -13,7 +13,7 @@ Daily estimates, derived from satellite AIS vessel tracking, of port calls and i
 | Homepage | [https://portwatch.imf.org/](https://portwatch.imf.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | IMF Copyright and Usage (terms for published statistical data) (redistribution: conditional) |
+| License | IMF Copyright and Usage (terms for published statistical data) (redistribution: conditional) |
 | Size (est.) | 3.7 GB; 1.2B tokens; tabular, medium confidence |
 | Coverage | 2019-01-01 to present |
 | Updated | weekly (data lag about 4 to 7 days) |
@@ -31,7 +31,7 @@ Daily estimates, derived from satellite AIS vessel tracking, of port calls and i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IMF Copyright and Usage (terms for published statistical data)](https://www.imf.org/en/about/copyright-and-terms). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: No documented limit; ArcGIS Online serves 1,000 rows per request
 - [IMF PortWatch data download (official)](https://portwatch.imf.org/pages/data-and-methodology) (consulted, CC BY 4.0): Official page links the same ArcGIS feature services and CSV downloads; the fetcher pages the FeatureServer directly.
 - [portwatch API examples on GitHub](https://github.com/search?q=portwatch+arcgis+Daily_Ports_Data&type=code) (not used, various): Several small community scripts call the same Daily\_Ports\_Data query endpoint; none maintained enough to depend on.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

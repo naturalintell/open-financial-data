@@ -6,14 +6,14 @@ U.S. Commodity Futures Trading Commission · US · [Laws, rules & rulemaking](..
 
 The CFTC's Industry Filings search tool: every rule and rule amendment, new product certification and clearing submission filed by designated contract markets (CME, ICE, Cboe, Nodal, MIAX and others), swap execution facilities, derivatives clearing organisations and swap data repositories. Each filing has a detail page with its PDF attachments (the submission letter, the amended rule text with redlines, contract specifications, fee schedules). Together they are the version history of every US futures and swaps rulebook.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.cftc.gov/IndustryOversight/IndustryFilings/index.htm](https://www.cftc.gov/IndustryOversight/IndustryFilings/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (CFTC website) (redistribution: unknown) |
+| License | Publisher terms (CFTC website) (redistribution: unknown) |
 | Size (est.) | 15.0 GB; 350.0M tokens; text, low confidence |
 | Coverage | 2000 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, used as a separate tool); minutes of CPU per 10,000 PDFs; about 15 GB of downloads
 
-## Licence
+## License
 
 [Publisher terms (CFTC website)](https://www.cftc.gov/robots.txt). Redistribution: **unknown**.
 
@@ -81,7 +81,7 @@ Rate limit: No published limit; robots.txt reserves rights against AI training.
 
 - [No public scraper found for the Industry Filings tool](https://www.cftc.gov/IndustryOversight/IndustryFilings/index.htm) (not used, n/a): Searched GitHub and PyPI; none.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

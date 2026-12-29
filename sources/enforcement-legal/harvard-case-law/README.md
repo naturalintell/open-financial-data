@@ -13,7 +13,7 @@ Every published US state and federal court decision from 1658 to 2020 digitised 
 | Homepage | [https://case.law/](https://case.law/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (since 2024 open release) (redistribution: open) |
+| License | CC0 1.0 (since 2024 open release) (redistribution: open) |
 | Size (est.) | 95.0 GB; 765.0M tokens counted (2.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1658 to 2020 |
 | Updated | static (final 2024 release) |
@@ -31,7 +31,7 @@ Every published US state and federal court decision from 1658 to 2020 digitised 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (since 2024 open release)](https://case.law/about/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None documented; static file host.
 - [harvard-lil/capstone](https://github.com/harvard-lil/capstone) (consulted, MIT): Original CAP codebase and data model.
 - [HF common-pile/caselaw\_access\_project](https://huggingface.co/datasets/common-pile/caselaw_access_project) (consulted, public domain): Pre-cleaned text of the same cases.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

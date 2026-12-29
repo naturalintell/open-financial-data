@@ -13,7 +13,7 @@ Everything the EBA (and its predecessor CEBS) published for each EU-wide bank st
 | Homepage | [https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-stress-testing](https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-stress-testing) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EBA legal notice (reuse with acknowledgement) (redistribution: conditional) |
+| License | EBA legal notice (reuse with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 2.0 GB; 290.0M tokens; tabular, low confidence |
 | Coverage | 2010 to 2027 |
 | Updated | biennial (exercise years) |
@@ -31,7 +31,7 @@ Everything the EBA (and its predecessor CEBS) published for each EU-wide bank st
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBA legal notice (reuse with acknowledgement)](https://www.eba.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; about 620 files per full run.
 - [EBA stress test data portal (full\_database CSV guide)](https://www.eba.europa.eu/assets/st25/full_database/763451/CSV_guide.pdf) (consulted, EBA legal notice): Describes the CSV result files and data dictionary; downloaded with the full run.
 - [eba-transparency-exercise fetcher (this repo)](https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise) (consulted, n/a): Same site and same 403 behaviour for the stock python-urllib User-Agent.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

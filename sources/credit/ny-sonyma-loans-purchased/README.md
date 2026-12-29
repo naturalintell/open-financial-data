@@ -13,7 +13,7 @@ One row per mortgage purchased by SONYMA: bond series, original loan amount, pur
 | Homepage | [https://data.ny.gov/Housing-Development/State-of-New-York-Mortgage-Agency-SONYMA-Loans-Purchas/22ew-dxez](https://data.ny.gov/Housing-Development/State-of-New-York-Mortgage-Agency-SONYMA-Loans-Purchas/22ew-dxez) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
+| License | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
 | Size (est.) | 4.2 MB; 1.6M tokens; tabular, high confidence |
 | Coverage | 2004 to 2016 |
 | Updated | static (portal data last updated July 2016) |
@@ -31,7 +31,7 @@ One row per mortgage purchased by SONYMA: bond series, original loan amount, pur
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)](https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

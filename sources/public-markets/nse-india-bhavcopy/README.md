@@ -6,14 +6,14 @@ National Stock Exchange of India · IN · [Public markets & trading](../)
 
 One zipped CSV per trading day listing every security traded on NSE's capital market: open, high, low, close, last, previous close, traded quantity and value, number of trades and ISIN. It is the primary open price history for the Indian equity market (stocks, ETFs, bonds, SME and debt series) back to 1994.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.nseindia.com/all-reports](https://www.nseindia.com/all-reports) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | NSE Terms of Use and Data Sharing & Usage Policy (no automated collection, no redistribution) (redistribution: not allowed) |
+| License | NSE Terms of Use and Data Sharing & Usage Policy (no automated collection, no redistribution) (redistribution: not allowed) |
 | Size (est.) | 1.1 GB; 500.0M tokens; tabular, medium confidence |
 | Coverage | 1994-11-07 to present |
 | Updated | daily after the close (about 6pm IST) |
@@ -24,7 +24,7 @@ One zipped CSV per trading day listing every security traded on NSE's capital ma
 
 There is no fetcher. NSE's Terms of Use (updated 2025-10-29) prohibit any systematic or automated data collection (scraping, data mining, extraction, harvesting) on the website, and NSE's Data Sharing and Usage Policy requires a signed agreement for any redistribution of market data including end-of-day files. Human route: download individual bhavcopy files manually from https://www.nseindia.com/all-reports for personal use, or license history from NSE Data & Analytics.
 
-## Licence
+## License
 
 [NSE Terms of Use and Data Sharing & Usage Policy (no automated collection, no redistribution)](https://www.nseindia.in/static/nse-terms-of-use). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: No published limit, but NSE's edge (Akamai) rejects bursts; fetch.py
 - [GitHub: BennyThadikaran/NseIndiaApi](https://github.com/BennyThadikaran/NseIndiaApi) (consulted, MIT): Maintained Python client for NSE bhavcopy and API endpoints; shows the UDiFF cut-over and header handling.
 - [GitHub: vsjha18/nsepy and jugaad-data](https://github.com/jugaad-py/jugaad-data) (consulted, MIT): Popular libraries that download the same legacy bhavcopy zips; reimplemented minimally here on the shared HTTP helper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

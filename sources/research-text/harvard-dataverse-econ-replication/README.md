@@ -13,7 +13,7 @@ Largest open Dataverse installation (309k datasets). Selecting subject Business 
 | Homepage | [https://dataverse.harvard.edu](https://dataverse.harvard.edu) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 for metadata; per dataset licence or terms of use (CC0 default) (redistribution: conditional) |
+| License | CC0 1.0 for metadata; per dataset licence or terms of use (CC0 default) (redistribution: conditional) |
 | Size (est.) | 150.0 MB; 33.6M tokens counted (42.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 2007 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Largest open Dataverse installation (309k datasets). Selecting subject Business 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 for metadata; per dataset licence or terms of use (CC0 default)](https://support.dataverse.harvard.edu/harvard-dataverse-general-terms-use). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: No key for public datasets; Harvard's firewall answers 403 to the st
 - [pyDataverse](https://github.com/gdcc/pyDataverse) (consulted, MIT): Search and dataset API usage patterns.
 - [Dataverse API guide](https://guides.dataverse.org/en/latest/api/search.html) (used, n/a): Search parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

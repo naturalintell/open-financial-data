@@ -13,7 +13,7 @@ Full XML of every electronically filed Form 990, 990-EZ, 990-PF and 990-T return
 | Homepage | [https://www.irs.gov/charities-non-profits/form-990-series-downloads](https://www.irs.gov/charities-non-profits/form-990-series-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 204.0 GB; 32.7B tokens; mixed, medium confidence |
 | Coverage | 2017 (2011-2016 e-files were on a retired AWS bucket, now empty) to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Full XML of every electronically filed Form 990, 990-EZ, 990-PF and 990-T return
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/charities-non-profits/form-990-series-downloads). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: No published limit; irs.gov/apps.irs.gov static files.
 - [CharityNavigator/990\_long](https://github.com/CharityNavigator/990_long) (consulted, see repo): Flattening of 990 XML into long tables, for the later parse stage.
 - [Nonprofit Open Data Collective (NODC) 990 concordance](https://github.com/Nonprofit-Open-Data-Collective/irs-efile-master-concordance-file) (consulted, see repo): Variable concordance across 990 versions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

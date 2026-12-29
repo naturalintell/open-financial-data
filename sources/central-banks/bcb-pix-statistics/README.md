@@ -13,7 +13,7 @@ Monthly statistics on Pix, Brazil's instant payment system: transaction counts a
 | Homepage | [https://dadosabertos.bcb.gov.br/dataset/pix](https://dadosabertos.bcb.gov.br/dataset/pix) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
 | Size (est.) | 400.0 MB; 125.0M tokens; tabular, low confidence |
 | Coverage | 2020-11 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly statistics on Pix, Brazil's instant payment system: transaction counts a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) 1.0](https://dadosabertos.bcb.gov.br/dataset/pix). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; the Olinda service rejects very large responses so 
 - [python-bcb](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Wrapper for the Olinda OData services; confirmed endpoint names. The Pix functions need hand-built query strings.
 - [BCB Pix open data documentation](https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao) (used, ODbL): Function and field names.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

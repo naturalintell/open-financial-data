@@ -13,7 +13,7 @@ One record per Hub dataset repo returned by 30 finance-related searches (financi
 | Homepage | [https://huggingface.co/datasets?search=financial](https://huggingface.co/datasets?search=financial) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Catalogue metadata (facts); each dataset has its own licence listed in its tags (redistribution: open) |
+| License | Catalogue metadata (facts); each dataset has its own licence listed in its tags (redistribution: open) |
 | Size (est.) | 4.0 MB; 1.2M tokens; mixed, low confidence |
 | Coverage | 2020 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per Hub dataset repo returned by 30 finance-related searches (financi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Catalogue metadata (facts); each dataset has its own licence listed in its tags](https://huggingface.co/terms-of-service). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: Hub API is keyless for public metadata, rate-limited per IP (hundred
 - [Hugging Face Hub API (official)](https://huggingface.co/docs/hub/api) (used, Apache-2.0): GET /api/datasets with search, sort, full and Link-header pagination.
 - [huggingface\_hub Python client](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): list\_datasets wraps the same endpoint; not needed (stdlib only).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

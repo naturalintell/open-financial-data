@@ -13,7 +13,7 @@ Verbatim transcripts of 99 recorded Yale lectures (75 in the finance courses, 24
 | Homepage | [https://oyc.yale.edu/economics](https://oyc.yale.edu/economics) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 3.0 US (Open Yale Courses terms) (redistribution: conditional) |
+| License | CC BY-NC-SA 3.0 US (Open Yale Courses terms) (redistribution: conditional) |
 | Size (est.) | 5.5 MB; 1.5M tokens; text, high confidence |
 | Coverage | 2008 to 2011 |
 | Updated | static (courses recorded 2008-2011) |
@@ -43,7 +43,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; About 100 requests, under a minute.
 
-## Licence
+## License
 
 [CC BY-NC-SA 3.0 US (Open Yale Courses terms)](https://oyc.yale.edu/terms). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; fetcher paces 0.2 s per request. robots.txt disallo
 - [Open Yale Courses site and terms](https://oyc.yale.edu/terms) (consulted, CC BY-NC-SA 3.0 US): Terms read for licence and attribution; no public scraper found, transcripts are plain HTML.
 - [MIT OpenCourseWare transcripts (existing source mit-ocw-econ-finance)](https://ocw.mit.edu/) (consulted, CC BY-NC-SA 4.0): Same genre; this source adds the Yale finance courses.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every Finnish company and organisation (about 595,000 records): business ID, nam
 | Homepage | [https://avoindata.prh.fi/en](https://avoindata.prh.fi/en) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | PRH open data (reported as CC BY 4.0) (redistribution: conditional) |
+| License | PRH open data (reported as CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 2.4 GB; 654.0M tokens; mixed, medium confidence |
 | Coverage | 1978 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every Finnish company and organisation (about 595,000 records): business ID, nam
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PRH open data (reported as CC BY 4.0)](https://prh.fi/en/companiesandorganisations/tietopalvelut/prhopendata.html). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: No numeric limit published; helper throttles to about 5 requests per
 - [PRH open data API docs](https://avoindata.prh.fi/en/info/swagger-ui) (used, CC BY 4.0): Endpoint and date filters.
 - [ivuorinen/business-data-fetcher](https://packagist.org/packages/ivuorinen/business-data-fetcher) (consulted, unknown): PHP client with bulk download of all companies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

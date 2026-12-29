@@ -13,7 +13,7 @@ Pre-generated files from EPA's Air Quality System: every regulatory air monitor 
 | Homepage | [https://aqs.epa.gov/aqsweb/airdata/download\_files.html](https://aqs.epa.gov/aqsweb/airdata/download_files.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.7 GB; 0 tokens counted (2.4B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1980 to present |
 | Updated | twice yearly for the full data; current-year files updated more often |
@@ -31,7 +31,7 @@ Pre-generated files from EPA's Air Quality System: every regulatory air monitor 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://aqs.epa.gov/aqsweb/airdata/download_files.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None stated, but the server is slow (about 65 KB/s measured); downlo
 - [EPA AirData download page](https://aqs.epa.gov/aqsweb/airdata/download_files.html) (used, public domain): File naming scheme and the file-type list.
 - [EPA AQS Data Mart API](https://aqs.epa.gov/aqsweb/documents/data_api.html) (not used, public domain): Needs an emailed key; the bulk files hold the same summaries.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

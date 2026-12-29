@@ -13,7 +13,7 @@ Every Commission initiative (roadmap, call for evidence, public consultation, dr
 | Homepage | [https://ec.europa.eu/info/law/better-regulation/have-your-say](https://ec.europa.eu/info/law/better-regulation/have-your-say) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content (redistribution: conditional) |
+| License | Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content (redistribution: conditional) |
 | Size (est.) | 60.0 GB; 127.5M tokens counted (170.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2012 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Every Commission initiative (roadmap, call for evidence, public consultation, dr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content](https://commission.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: No documented limit; fetcher uses the shared host throttle. The lang
 
 - [No maintained public scraper found](https://github.com/search?q=brpapi+better-regulation&type=code) (not used, n/a): Endpoints were read from the portal's own JavaScript bundle (main-\*.js, ApiService).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

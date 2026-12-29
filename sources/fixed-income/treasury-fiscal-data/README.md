@@ -13,7 +13,7 @@ About 190 tables from 56 datasets in one keyless REST API: debt to the penny, Mo
 | Homepage | [https://fiscaldata.treasury.gov/api-documentation/](https://fiscaldata.treasury.gov/api-documentation/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Fiscal Data open licence (US Treasury; no copyright claimed) (redistribution: open) |
+| License | Fiscal Data open licence (US Treasury; no copyright claimed) (redistribution: open) |
 | Size (est.) | 12.7 GB; 3.8B tokens counted (3.9B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1790 (public debt series; most tables 2001-) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 190 tables from 56 datasets in one keyless REST API: debt to the penny, Mo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Fiscal Data open licence (US Treasury; no copyright claimed)](https://fiscaldata.treasury.gov/about-us/). Redistribution: **open**.
 
@@ -109,7 +109,7 @@ Rate limit: No key; 10,000 rows per page; Akamai fronted and returned HTTP 403 t
 - [areed1192/us-federal-treasury-python-api](https://github.com/areed1192/us-federal-treasury-python-api) (consulted, MIT): Daily Treasury Statement and public debt wrappers; endpoint list cross-checked.
 - [Jaldekoa/fiscaldataapi](https://github.com/Jaldekoa/fiscaldataapi) (not used, MIT): pandas wrapper; no extra coverage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

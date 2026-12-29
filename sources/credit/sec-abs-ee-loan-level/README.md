@@ -13,7 +13,7 @@ Loan-by-loan XML exhibits (EX-102) filed with Form ABS-EE for registered securit
 | Homepage | [https://www.sec.gov/rules-regulations/staff-guidance/division-corporation-finance-guidance/information-form-abs-ee-filings](https://www.sec.gov/rules-regulations/staff-guidance/division-corporation-finance-guidance/information-form-abs-ee-filings) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) for the filing structure; issuer data (redistribution: open) |
+| License | US Government work (public domain) for the filing structure; issuer data (redistribution: open) |
 | Size (est.) | 3.9 TB; 184.0B tokens counted (230.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2016-11 to present |
 | Updated | monthly per trust (with each 10-D) |
@@ -37,7 +37,7 @@ Loan-by-loan XML exhibits (EX-102) filed with Form ABS-EE for registered securit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) for the filing structure; issuer data](https://www.sec.gov/privacy.htm#dissemination). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC ABS XML Technical Specification](https://www.sec.gov/info/edgar/specifications/absxml-1.8_d.htm) (consulted, US Government work): Authoritative XSDs per asset class.
 - [sec-api.io ABS-EE dataset and tutorial](https://sec-api.io/datasets/form-absee-files) (not used, commercial): Paid index of ABS-EE files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

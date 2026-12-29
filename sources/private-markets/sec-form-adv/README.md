@@ -13,7 +13,7 @@ Monthly compilations of Form ADV Part 1A answers for every SEC-registered invest
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/information-about-registered-investment-advisers-exempt-reporting-advisers](https://www.sec.gov/data-research/sec-markets-data/information-about-registered-investment-advisers-exempt-reporting-advisers) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 10.0 GB; 300.0M tokens; tabular, low confidence |
 | Coverage | 2006-06 to present |
 | Updated | monthly |
@@ -37,7 +37,7 @@ Monthly compilations of Form ADV Part 1A answers for every SEC-registered invest
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -123,7 +123,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [Form ADV Data (2005-present) on data.gov](https://catalog.data.gov/dataset/form-adv-data-2005-present) (consulted, US public domain): Catalogue entry that points back at the SEC files.
 - [Apify actors for IAPD / Form ADV (jungle\_synthesizer, crawlerbros, parseforge)](https://apify.com/jungle_synthesizer/sec-form-adv-iapd-crawler) (not used, commercial): Paid wrappers around the IAPD JSON API; the bulk files already contain the same fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

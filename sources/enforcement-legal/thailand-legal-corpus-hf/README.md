@@ -13,7 +13,7 @@ phoneee (Hugging Face), from Supreme Court of Thailand rulings, Office of the Co
 | Homepage | [https://huggingface.co/datasets/phoneee/thai-legal-corpus](https://huggingface.co/datasets/phoneee/thai-legal-corpus) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (dataset card); underlying rulings are Thai court and government publications (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); underlying rulings are Thai court and government publications (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 184.0M tokens counted (230.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1874 to 2026 |
 | Updated | snapshot (built 2026-03-10) |
@@ -31,7 +31,7 @@ phoneee (Hugging Face), from Supreme Court of Thailand rulings, Office of the Co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); underlying rulings are Thai court and government publications](https://huggingface.co/datasets/phoneee/thai-legal-corpus). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face CDN.
 - [pythainlp/thailaw](https://huggingface.co/datasets/pythainlp/thailaw) (consulted, CC0): Statute text only (Council of State).
 - [open-law-data-thailand/soc-ratchakitcha](https://huggingface.co/datasets/open-law-data-thailand/soc-ratchakitcha) (consulted, CC-BY-4.0): Gazette announcements; complementary, sibling source in this directory.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

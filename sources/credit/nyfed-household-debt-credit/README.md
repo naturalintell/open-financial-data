@@ -13,7 +13,7 @@ Quarterly Excel tables and PDF report from the NY Fed Consumer Credit Panel: tot
 | Homepage | [https://www.newyorkfed.org/microeconomics/hhdc](https://www.newyorkfed.org/microeconomics/hhdc) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | New York Fed content policy (free use with attribution) (redistribution: conditional) |
+| License | New York Fed content policy (free use with attribution) (redistribution: conditional) |
 | Size (est.) | 150.0 MB; 2.4M tokens counted (3.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2003 to 2026-Q3 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly Excel tables and PDF report from the NY Fed Consumer Credit Panel: tot
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [New York Fed content policy (free use with attribution)](https://www.newyorkfed.org/privacy/termsofuse). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; 1 MB workbooks.
 
 - [NY Fed HHDC page](https://www.newyorkfed.org/microeconomics/hhdc) (used, NY Fed terms): File name patterns confirmed against quarters 2012 Q4 to 2026 Q3.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Federal Deposit Insurance Corporation · US · [Laws, rules & rulemaking](../)
 
 Public comments on FDIC proposed rules (brokered deposits, resolution plans, Basel III endgame, bank mergers) as posted on the FDIC site per proposal. Shows the banking industry's reaction to deposit insurance and prudential rules.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fdic.gov/federal-register-publications](https://www.fdic.gov/federal-register-publications) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (redistribution: unknown) |
+| License | Publisher terms (redistribution: unknown) |
 | Size (est.) | —; 3.0M tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | per rulemaking |
@@ -24,7 +24,7 @@ Public comments on FDIC proposed rules (brokered deposits, resolution plans, Bas
 
 There is no fetcher. www.fdic.gov, including robots.txt and the sitemap, answers HTTP 403 'Access Denied' (Akamai) to a plain client and to the honest open-financial-data User-Agent (re-checked later). regulations.gov is not a substitute: of 65 FDIC proposed rules in the Federal Register since 2022, only 1 sends comments to regulations.gov (Federal Register API), so the regulations-gov source holds almost none of them. A human could download each proposal's comment files in a normal browser or ask the FDIC.
 
-## Licence
+## License
 
 [Publisher terms](https://www.fdic.gov/). Redistribution: **unknown**.
 

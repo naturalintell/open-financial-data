@@ -13,7 +13,7 @@ Written opinions that federal courts publish under the E-Government Act: distric
 | Homepage | [https://www.govinfo.gov/app/collection/uscourts](https://www.govinfo.gov/app/collection/uscourts) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain); party names may be sealed or redacted by the court (redistribution: open) |
+| License | US Government work (public domain); party names may be sealed or redacted by the court (redistribution: open) |
 | Size (est.) | 470.0 GB; 52.5M tokens counted (350.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2004 (a few earlier) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Written opinions that federal courts publish under the E-Government Act: distric
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); party names may be sealed or redacted by the court](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: No key. Be gentle: the shared throttle sends about 5 requests per se
 - [GovInfo API (collections/USCOURTS)](https://api.govinfo.gov/docs/) (consulted, public domain): Needs a free api.data.gov key; the sitemap route avoids it.
 - [freelawproject/juriscraper and CourtListener](https://github.com/freelawproject/juriscraper) (consulted, BSD-2-Clause): CourtListener already ingests these opinions; see the courtlistener node.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

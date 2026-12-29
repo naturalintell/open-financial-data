@@ -13,7 +13,7 @@ Construction activity in New York City: every job application filing (legacy BIS
 | Homepage | [https://data.cityofnewyork.us/browse?q=DOB](https://data.cityofnewyork.us/browse?q=DOB) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
+| License | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
 | Size (est.) | 13.8 GB; 3.2B tokens counted (4.6B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1989 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Construction activity in New York City: every job application filing (legacy BIS
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: Socrata anonymous throttling; optional SOCRATA\_APP\_TOKEN
 - [nycdb](https://github.com/nycdb/nycdb) (consulted, AGPL-3.0): Loads DOB jobs and permits; confirmed dataset ids; no code copied.
 - [NYC Open Data SODA API](https://dev.socrata.com/foundry/data.cityofnewyork.us/ic3t-wcy2) (used, documentation): Paging pattern.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

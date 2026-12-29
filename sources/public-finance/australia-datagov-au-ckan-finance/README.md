@@ -13,7 +13,7 @@ One record per dataset in the Australian open-data catalogue (CKAN, \~143k datas
 | Homepage | [https://data.gov.au/](https://data.gov.au/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences (mostly Creative Commons Attribution 4.0) (redistribution: conditional) |
+| License | Per-dataset licences (mostly Creative Commons Attribution 4.0) (redistribution: conditional) |
 | Size (est.) | 59.3 MB; 0 tokens counted (18.2M raw; marginal content counts zero); text, high confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in the Australian open-data catalogue (CKAN, \~143k datas
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences (mostly Creative Commons Attribution 4.0)](https://data.gov.au/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [CKAN Action API documentation](https://docs.ckan.org/en/latest/api/index.html) (used, CC-BY-SA): package\_search endpoint, 1,000-row page cap and 10,000-row start+rows window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

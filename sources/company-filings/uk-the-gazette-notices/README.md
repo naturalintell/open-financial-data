@@ -13,7 +13,7 @@ The UK's official public record, with a keyless data feed of about 9.4 million n
 | Homepage | [https://www.thegazette.co.uk/data](https://www.thegazette.co.uk/data) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Government Licence v3.0 (The Gazette data service) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (The Gazette data service) (redistribution: conditional) |
 | Size (est.) | 19.7 GB; 5.5B tokens; text, medium confidence |
 | Coverage | 1998 (electronic feed); the archive goes back to 1665 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The UK's official public record, with a keyless data feed of about 9.4 million n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (The Gazette data service)](https://www.thegazette.co.uk/data). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: robots.txt: Crawl-delay 10 seconds. Feed pages hold at most 100 entr
 - [The Gazette Data Service documentation (official)](https://www.thegazette.co.uk/data) (used, OGL v3.0): Feed URL, date parameters and linked-data representations.
 - [tsosrmr/DevDocs](https://github.com/tsosrmr/DevDocs) (consulted, none stated): Developer documentation for the Gazette API (official publisher's docs mirror).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

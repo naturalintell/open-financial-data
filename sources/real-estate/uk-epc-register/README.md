@@ -13,7 +13,7 @@ Every Energy Performance Certificate lodged for a dwelling or non-domestic build
 | Homepage | [https://get-energy-performance-data.communities.gov.uk/](https://get-energy-performance-data.communities.gov.uk/) |
 | Access | api, registration |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (with address data conditions) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (with address data conditions) (redistribution: conditional) |
 | Size (est.) | 25.0 GB; 5.0B tokens counted (8.3B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly (bulk files regenerated on the 1st) |
@@ -38,7 +38,7 @@ Every Energy Performance Certificate lodged for a dwelling or non-domestic build
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (with address data conditions)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: 6,000 requests per 5 minutes per IP and token
 - [Energy certificate data API documentation (official)](https://get-energy-performance-data.communities.gov.uk/api-technical-documentation) (used, OGL v3.0): File endpoints and bearer-token header taken from the documentation; redirect to a signed S3 URL is handled without forwarding the token.
 - [epc-api / community EPC clients](https://github.com/search?q=epc+opendatacommunities) (consulted, various): Clients target the old epc.opendatacommunities.org API, which has been replaced.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

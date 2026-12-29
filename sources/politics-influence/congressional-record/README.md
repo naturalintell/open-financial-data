@@ -13,7 +13,7 @@ The verbatim daily record of floor proceedings, debates, extensions of remarks a
 | Homepage | [https://www.govinfo.gov/app/collection/crec](https://www.govinfo.gov/app/collection/crec) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 9.2 GB; 565.0M tokens; text, low confidence |
 | Coverage | 1994 to present |
 | Updated | daily when Congress sits |
@@ -31,7 +31,7 @@ The verbatim daily record of floor proceedings, debates, extensions of remarks a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None stated; govinfo asks bulk users to be polite. Keyless sitemaps 
 - [judgelord/congressionalrecord](https://github.com/judgelord/congressionalrecord) (consulted, other): R scraper/parser for the Record from govinfo.
 - [propublica/Capitol-Words](https://github.com/propublica/Capitol-Words) (consulted, BSD-3-Clause): Older scraper of Record text.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

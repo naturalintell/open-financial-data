@@ -13,7 +13,7 @@ Annual issuer-level filings under the ACA 80/85 percent rule: for every health i
 | Homepage | [https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources](https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.1 GB; 960.0M tokens; tabular, medium confidence |
 | Coverage | 2011 to 2024 reporting year |
 | Updated | annual (published around autumn for the prior reporting year) |
@@ -31,7 +31,7 @@ Annual issuer-level filings under the ACA 80/85 percent rule: for every health i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cms.gov/about-cms/agency-information/aboutwebsite). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: No key; static files on cms.gov.
 - [CMS MLR data dictionary and PUF page (official)](https://www.cms.gov/marketplace/resources/data/medical-loss-ratio-data-systems-resources) (used, US Gov): The fetcher parses the page's zip links; the dictionary PDF ships inside each zip.
 - [CMS MLR search app](https://www.cms.gov/apps/mlr/mlr-search.aspx) (not used, US Gov): Interactive per-issuer search; the bulk zips are the complete data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

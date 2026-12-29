@@ -13,7 +13,7 @@ Every federal lobbying registration (LD-1), quarterly activity report (LD-2) and
 | Homepage | [https://lda.gov/api/redoc/v1/](https://lda.gov/api/redoc/v1/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal public record (no stated licence) (redistribution: open) |
+| License | US federal public record (no stated licence) (redistribution: open) |
 | Size (est.) | 9.2 GB; 2.9B tokens; mixed, medium confidence |
 | Coverage | 1999 to present |
 | Updated | daily (filings post as received; quarterly deadlines) |
@@ -31,7 +31,7 @@ Every federal lobbying registration (LD-1), quarterly activity report (LD-2) and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal public record (no stated licence)](https://lda.gov/api/redoc/v1/). Redistribution: **open**.
 
@@ -127,7 +127,7 @@ Rate limit: Anonymous: 25 rows per page, throttled (HTTP 429 handled by backoff 
 - [PublicI/ld203-loader](https://github.com/PublicI/ld203-loader) (consulted, GPL-3.0): Loads LD-203 forms into Postgres; GPL so logic not copied.
 - [The-Politico/scraper\_senate-lobbying-disclosures](https://github.com/The-Politico/scraper_senate-lobbying-disclosures) (not used, none stated): Scrapes the old HTML search; superseded by the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

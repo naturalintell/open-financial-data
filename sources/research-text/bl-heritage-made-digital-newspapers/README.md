@@ -13,7 +13,7 @@ One record is a newspaper article, advertisement or other item from 14 British l
 | Homepage | [https://zenodo.org/records/15056046](https://zenodo.org/records/15056046) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Zenodo record); the British Library release is CC0 for the HF copy (redistribution: open) |
+| License | CC BY 4.0 (Zenodo record); the British Library release is CC0 for the HF copy (redistribution: open) |
 | Size (est.) | 12.6 GB; 57.0M tokens; text, low confidence |
 | Coverage | 1801 to 1871 |
 | Updated | static (Zenodo version of 2025-03-20) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** alto2txt and alto2txt2csv (MIT) produced the CSVs; Python csv module reads them; download 6 GB through about 750 Range requests, then about 20 to 30 CPU-minutes to scan 13.9 GB of CSV.
 
-## Licence
+## License
 
 [CC BY 4.0 (Zenodo record); the British Library release is CC0 for the HF copy](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: none documented
 - [biglam/hmd\_newspapers (Hugging Face)](https://huggingface.co/datasets/biglam/hmd_newspapers) (consulted, CC0-1.0): Parquet copy: 12 titles, 3,065,408 articles to 1896, 14.3 GB text. Not used because Hugging Face rate-limited anonymous access during testing and the Zenodo zip is readable with the standard library.
 - [Living with Machines project (British Library, Alan Turing Institute)](https://github.com/Living-with-machines/alto2txt2csv/blob/dev/README.md) (consulted, MIT): README documents the CSV columns and how the Heritage Made Digital newspapers were converted from METS/ALTO; the project's own papers describe the newspaper digitisation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Workbook of every EBRD operation since 1991 with country, sector, signing date, 
 | Homepage | [https://www.ebrd.com/home/what-we-do/projects.html](https://www.ebrd.com/home/what-we-do/projects.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EBRD website terms: personal, non-commercial use only (redistribution: not allowed) |
+| License | EBRD website terms: personal, non-commercial use only (redistribution: not allowed) |
 | Size (est.) | 5.1 MB; 1.5M tokens; tabular, low confidence |
 | Coverage | 1991 to 2025 |
 | Updated | annual (as at 31 December) |
@@ -31,7 +31,7 @@ Workbook of every EBRD operation since 1991 with country, sector, signing date, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBRD website terms: personal, non-commercial use only](https://www.ebrd.com/terms-and-conditions.html). Redistribution: **not allowed**.
 
@@ -77,7 +77,7 @@ Rate limit: None
 
 - [EBRD Project Summary Documents](https://www.ebrd.com/work-with-us/project-finance/project-summary-documents.html) (consulted, EBRD terms): Per-project PSDs are a richer lead; the search page needs JS.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

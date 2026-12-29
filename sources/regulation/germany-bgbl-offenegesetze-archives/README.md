@@ -13,7 +13,7 @@ Every issue of the German Federal Law Gazette as published: Part I (federal stat
 | Homepage | [https://offenegesetze.de/daten](https://offenegesetze.de/daten) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Official works, no copyright (Urheberrechtsgesetz section 5); archive compiled by OffeneGesetze.de (redistribution: open) |
+| License | Official works, no copyright (Urheberrechtsgesetz section 5); archive compiled by OffeneGesetze.de (redistribution: open) |
 | Size (est.) | 1.4 GB; 40.6M tokens counted (58.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1949 to 2021 |
 | Updated | irregular (archives frozen at 2021; the official platform recht.bund.de carries 2023 onwards) |
@@ -31,7 +31,7 @@ Every issue of the German Federal Law Gazette as published: Part I (federal stat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Official works, no copyright (Urheberrechtsgesetz section 5); archive compiled by OffeneGesetze.de](https://offenegesetze.de/). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None stated; static file server with 144 archives.
 - [bundestag/gesetze-tools (bgbl\_scraper.py, banz\_scraper.py)](https://github.com/bundestag/gesetze-tools) (consulted, LGPL-3.0 (checked in repo LICENSE; earlier recorded as MIT)): Scrapers for Bundesgesetzblatt and Bundesanzeiger tables of contents; not needed when the archives exist.
 - [recht.bund.de Verkuendungsplattform data access page](https://www.recht.bund.de/de/service/webservice/webservice_node.html) (consulted, official work): Documents the ELI permalink pattern for 2023-onwards issues (see leads).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

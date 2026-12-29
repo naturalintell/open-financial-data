@@ -13,7 +13,7 @@ Sentence-per-line news text extracted from online newspapers for the WMT shared 
 | Homepage | [https://data.statmt.org/news-crawl/](https://data.statmt.org/news-crawl/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 for the packaging; underlying article text is not owned by the compilers (redistribution: unknown) |
+| License | CC0 for the packaging; underlying article text is not owned by the compilers (redistribution: unknown) |
 | Size (est.) | 85.0 GB; 144.0M tokens counted (360.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2007 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Sentence-per-line news text extracted from online newspapers for the WMT shared 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 for the packaging; underlying article text is not owned by the compilers](https://data.statmt.org/news-crawl/README). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 - [news-crawl README and tooling](https://github.com/fhamborg/news-please) (consulted, Apache-2.0): The crawl uses news-please; the fetcher only downloads the published results.
 - [statmt.org News Crawl page](https://www.statmt.org/wmt22/translation-task.html) (consulted, CC0 packaging): WMT task description.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

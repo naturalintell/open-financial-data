@@ -13,7 +13,7 @@ The Fed's catalogue of about 140 regulatory reporting forms (FR Y-9C, Y-9LP, Y-9
 | Homepage | [https://www.federalreserve.gov/apps/reportingforms/](https://www.federalreserve.gov/apps/reportingforms/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.4 GB; 21.0M tokens counted (84.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | about 2000 (older editions) to present |
 | Updated | quarterly (instruction updates) |
@@ -31,7 +31,7 @@ The Fed's catalogue of about 140 regulatory reporting forms (FR Y-9C, Y-9LP, Y-9
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: No limit documented; the helper throttles to about 5 requests per se
 
 - [Federal Reserve reporting forms site (official)](https://www.federalreserve.gov/apps/reportingforms/) (used, public domain): Server-rendered; crawl follows its own links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

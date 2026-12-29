@@ -13,7 +13,7 @@ Annual zips of the survey workbooks behind US electricity statistics: EIA-860 (e
 | Homepage | [https://www.eia.gov/electricity/data.php](https://www.eia.gov/electricity/data.php) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US government work, public domain (redistribution: open) |
+| License | US government work, public domain (redistribution: open) |
 | Size (est.) | 851.0 MB; 203.0M tokens counted (290.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1989 to present |
 | Updated | annual and monthly |
@@ -31,7 +31,7 @@ Annual zips of the survey workbooks behind US electricity statistics: EIA-860 (e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government work, public domain](https://www.eia.gov/about/copyrights_reuse.php). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented
 
 - [PUDL (Catalyst Cooperative)](https://github.com/catalyst-cooperative/pudl) (consulted, MIT): Cleans EIA-860/861/923; its extraction logic informs the later parsing stage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Keyless REST API returning machine-readable annual accounts (profit and loss, as
 | Homepage | [https://data.brreg.no/regnskapsregisteret/regnskap/swagger-ui/index.html](https://data.brreg.no/regnskapsregisteret/regnskap/swagger-ui/index.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
+| License | Norwegian Licence for Open Government Data (NLOD) 2.0 (redistribution: open) |
 | Size (est.) | 2.3 GB; 550.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Keyless REST API returning machine-readable annual accounts (profit and loss, as
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norwegian Licence for Open Government Data (NLOD) 2.0](https://data.norge.no/nlod/en/2.0). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None stated; fair use. About 1 request per second was comfortable.
 - [sondreskarsten/regnskapsregisteret-dataset](https://github.com/sondreskarsten/regnskapsregisteret-dataset) (consulted, other (see repo)): Cloud Run job fetching the same API for a manifest of organisation numbers; confirms the per-org approach.
 - [Regnskapsregisteret API docs (official)](https://data.brreg.no/regnskapsregisteret/regnskap/swagger-ui/index.html) (used, NLOD 2.0): Endpoint and filters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Monthly statistics from the Brazilian Credit Information System (SCR), covering 
 | Homepage | [https://dadosabertos.bcb.gov.br/dataset/scr\_data](https://dadosabertos.bcb.gov.br/dataset/scr_data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Database License (ODbL) (redistribution: conditional) |
+| License | Open Database License (ODbL) (redistribution: conditional) |
 | Size (est.) | 14.0 GB; 5.4B tokens; tabular, medium confidence |
 | Coverage | 2012 to 2026-10 |
 | Updated | monthly (30-day lag) |
@@ -31,7 +31,7 @@ Monthly statistics from the Brazilian Credit Information System (SCR), covering 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented. 15 yearly zips of 57-180 MB.
 - [BCB Dados Abertos SCR.data resource notes](https://dadosabertos.bcb.gov.br/dataset/scr_data) (used, ODbL): URL pattern stated in the resource description.
 - [python-bcb](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Client for BCB SGS/Olinda APIs; does not cover the SCR.data zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

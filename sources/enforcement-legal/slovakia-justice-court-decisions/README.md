@@ -13,7 +13,7 @@ The Slovak judiciary's public register of decisions: 4.73 million decisions of d
 | Homepage | [https://obcan.justice.sk/rozhodnutia](https://obcan.justice.sk/rozhodnutia) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Not stated on the portal (redistribution: unknown) |
+| License | Not stated on the portal (redistribution: unknown) |
 | Size (est.) | 16.4 GB; 4.8B tokens; text, low confidence |
 | Coverage | 2012 (dense), earlier sparse to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Slovak judiciary's public register of decisions: 4.73 million decisions of d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated on the portal](https://obcan.justice.sk/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None published; fetcher uses the shared 5 requests per second thrott
 
 - [Slovak Ministry of Justice open API (OpenAPI at /pilot/api/ress-isu-service/v3/api-docs)](https://obcan.justice.sk/pilot/api/ress-isu-service/v3/api-docs) (used, unspecified): Parameters vydaniaOd/Do, facet filters, page, size; PDF URL taken from the content uuid.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

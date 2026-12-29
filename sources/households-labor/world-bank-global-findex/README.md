@@ -13,7 +13,7 @@ Survey-based indicators of how adults in 140+ economies save, borrow, make payme
 | Homepage | [https://www.worldbank.org/en/publication/globalfindex](https://www.worldbank.org/en/publication/globalfindex) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 574.0 MB; 183.6M tokens counted (204.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2011 to 2024 |
 | Updated | every 3 years |
@@ -31,7 +31,7 @@ Survey-based indicators of how adults in 140+ economies save, borrow, make payme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; the API is occasionally slow (about 25 s per call)
 - [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) (used, CC BY 4.0): Multi-indicator query syntax with source=28.
 - [wbgapi (PyPI)](https://github.com/tgherzog/wbgapi) (consulted, MIT): Confirms source ids; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

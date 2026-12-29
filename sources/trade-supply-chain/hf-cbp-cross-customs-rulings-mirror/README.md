@@ -13,7 +13,7 @@ The verbatim text of 54,558 CBP binding rulings (New York 'NY' tariff-classifica
 | Homepage | [https://huggingface.co/datasets/orlandowhite/hts-cross-rulings](https://huggingface.co/datasets/orlandowhite/hts-cross-rulings) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence on the Hugging Face repository; underlying rulings are US federal government works (redistribution: unknown) |
+| License | No licence on the Hugging Face repository; underlying rulings are US federal government works (redistribution: unknown) |
 | Size (est.) | 221.4 MB; 0 tokens counted (52.6M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2000 to 2025 |
 | Updated | one-off snapshot (Feb 2026) |
@@ -31,7 +31,7 @@ The verbatim text of 54,558 CBP binding rulings (New York 'NY' tariff-classifica
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence on the Hugging Face repository; underlying rulings are US federal government works](https://huggingface.co/datasets/orlandowhite/hts-cross-rulings). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: Hugging Face resolve URL, no key.
 - [ATLAS: Benchmarking and Adapting LLMs for Global Trade via HTS Classification (Flexify.AI)](https://huggingface.co/papers/2509.18400) (consulted, paper; dataset Dayanand314Krishna/cross\_rulings\_hts\_dataset\_for\_tariffs is Apache-2.0): Built an 18,731-ruling benchmark from CROSS; shows rulings were collected from the CROSS site by the authors. Its structured JSONL is a smaller derivative and is not used.
 - [CBP CROSS rulings online search](https://rulings.cbp.gov/) (not used, US government work): Search and bulk APIs require a reCAPTCHA token; not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -43,4 +43,4 @@ Emissions, environmental compliance, climate risk and sustainability disclosures
 | [USGS Water Data OGC API: monitoring locations, daily streamflow and water values, time-series metadata, peaks and field measurements](usgs-water-data/) | The USGS National Water Information System served through the new OGC API: about 1.9 million monitoring locations (surface water, groundwater… | Tested live | 3 | open | 420.0 GB | 0 |
 | [Water Quality Portal (USGS NWIS, EPA WQX and USDA STORET): sample results and monitoring locations](wqp-water-quality-portal/) | The largest open collection of US water-quality measurements: each row is one measurement of a chemical, physical or biological characteristic at a… | Tested live | 2 | open | 148.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

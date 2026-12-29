@@ -13,8 +13,8 @@ PARTS = (("value", 30), ("access", 25), ("verification", 20), ("licence", 15), (
 GRADES = (("A", 90), ("B", 75), ("C", 60), ("D", 45), ("E", 0))
 MEANING = {
     "A": "Ready: open, verified live, high value.",
-    "B": "Good: one caveat (a free key, licence conditions or a rough size estimate).",
-    "C": "Usable with effort: harder collection, unclear licence or supporting content.",
+    "B": "Good: one caveat (a free key, license conditions or a rough size estimate).",
+    "C": "Usable with effort: harder collection, unclear license or supporting content.",
     "D": "Weak: marginal or duplicate content, or significant barriers.",
     "E": "Not usable now: blocked, failing or forbidden.",
 }

@@ -13,7 +13,7 @@ The DOJ's full FARA database: every registered foreign agent (registrant), each 
 | Homepage | [https://efile.fara.gov/ords/fara/f?p=1235:10](https://efile.fara.gov/ords/fara/f?p=1235:10) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US federal public record (redistribution: open) |
+| License | US federal public record (redistribution: open) |
 | Size (est.) | 320.0 GB; 280.0M tokens; mixed, low confidence |
 | Coverage | 1942 (index); electronic filings from the 1990s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The DOJ's full FARA database: every registered foreign agent (registrant), each 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal public record](https://www.justice.gov/nsd-fara). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated; the http helper throttles per host.
 - [FARA bulk data page (official)](https://efile.fara.gov/ords/fara/f?p=API:BULKDATA) (used, US government work): Zip names and CSV columns.
 - [Quick Check: FARA eFile API](https://efile.fara.gov/api/) (consulted, US government work): Per-registrant JSON API; not required because bulk covers it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

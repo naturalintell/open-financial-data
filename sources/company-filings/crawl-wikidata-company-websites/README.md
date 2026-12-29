@@ -13,7 +13,7 @@ Investor-relations pages, annual and sustainability reports (PDF), press release
 | Homepage | [https://query.wikidata.org/](https://query.wikidata.org/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Mixed: registry list public; page text is each publisher's copyright (redistribution: conditional) |
+| License | Mixed: registry list public; page text is each publisher's copyright (redistribution: conditional) |
 | Size (est.) | 300.0 GB; 5.8B tokens counted (19.2B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to present |
 | Updated | Common Crawl: a new crawl about every 4-5 weeks; host list: as its registry |
@@ -48,7 +48,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** DuckDB (MIT) or AWS Athena over the Common Crawl columnar index; curl or boto3 (anonymous s3://commoncrawl) for range reads; trafilatura (Apache-2.0) or the html\_text() in fetch.py for HTML; poppler pdftotext (GPL, used as an external binary only); datatrove MinHash (Apache-2.0) for near-duplicate removal; About 54M range requests (cap 2,000 URLs per domain) plus parsing: roughly 600 CPU-hours; with 256 threads in AWS us-east-1 about a day. Start with the pages whose URL contains /investor, /ir/, /press, /news, /reports to take the finance part first.
 
-## Licence
+## License
 
 [Mixed: registry list public; page text is each publisher's copyright](https://commoncrawl.org/terms-of-use). Redistribution: **conditional**.
 
@@ -98,7 +98,7 @@ Rate limit: Wikidata query service: keyless, paged by 10,000 rows with ORDER BY 
 - [FinTral (Bhatia et al. 2024): pretraining data includes the top 5,000 company websites](https://arxiv.org/abs/2402.10986) (consulted, paper): Precedent for company-website text in finance LLM pretraining; selection method not documented there.
 - [Kinne and Axenbeck, Web mining of firm websites (ZEW DP 18-033) and the ARGUS crawler](https://ftp.zew.de/pub/zew-docs/dp/dp18033.pdf) (consulted, paper; crawler licence not verified): Builds a firm-website corpus from a business register's URL field and crawls it, the same registry-to-crawl-list construction done here through an open archive instead of live crawling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

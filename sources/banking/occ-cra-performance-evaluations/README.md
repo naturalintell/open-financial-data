@@ -13,7 +13,7 @@ One record per public CRA performance evaluation of an OCC-supervised bank: an e
 | Homepage | [https://www.occ.gov/topics/consumers-and-communities/cra/perfomance-evaluations-by-month/index-cra-ratings-and-performance-evaluations.html](https://www.occ.gov/topics/consumers-and-communities/cra/perfomance-evaluations-by-month/index-cra-ratings-and-performance-evaluations.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.8 GB; 90.0M tokens; text, medium confidence |
 | Coverage | 2005 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ One record per public CRA performance evaluation of an OCC-supervised bank: an e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/connect-with-us/foia/index-foia.html). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; fetcher keeps the shared 0.2 s per-host throttle
 - [Jaypatel1511/cra-scraper](https://github.com/jaypatel1511/cra-scraper) (consulted, MIT): Scrapes the FFIEC ratings search (Cloudflare-blocked from datacenter IPs) and parses PE PDFs; confirmed the OCC/FDIC/Fed PE sources. This fetcher goes straight to the OCC monthly pages instead.
 - [kevinw26/bk-community-reinvestment-act](https://github.com/kevinw26/bk-community-reinvestment-act) (not used, not stated): Parses FFIEC CRA flat files, not the evaluation PDFs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

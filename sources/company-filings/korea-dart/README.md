@@ -13,7 +13,7 @@ DART holds every statutory disclosure of Korean listed and externally audited co
 | Homepage | [https://opendart.fss.or.kr/](https://opendart.fss.or.kr/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | OpenDART terms of use (Korea Open Government License-style, source attribution) (redistribution: conditional) |
+| License | OpenDART terms of use (Korea Open Government License-style, source attribution) (redistribution: conditional) |
 | Size (est.) | 120.0 GB; 25.0B tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | continuous (daily) |
@@ -39,7 +39,7 @@ DART holds every statutory disclosure of Korean listed and externally audited co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenDART terms of use (Korea Open Government License-style, source attribution)](https://opendart.fss.or.kr/intro/main.do). Redistribution: **conditional**.
 
@@ -91,7 +91,7 @@ Rate limit: 20,000 requests per day per key (status 020 when exceeded); list que
 - [opendart-fss / opendart-client (PyPI)](https://pypi.org/project/opendart-client/) (not used, unknown): Alternative thin clients.
 - [OpenDART developer guide](https://opendart.fss.or.kr/guide/main.do) (used, FSS terms): Official API definitions the fetcher follows.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

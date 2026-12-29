@@ -13,7 +13,7 @@ EVDS is the CBRT's statistics database: datagroups and series for exchange rates
 | Homepage | [https://evds2.tcmb.gov.tr/](https://evds2.tcmb.gov.tr/) |
 | Access | api, registration |
 | Difficulty | 2 of 5 |
-| Licence | CBRT EVDS terms of use (accepted at registration) (redistribution: unknown) |
+| License | CBRT EVDS terms of use (accepted at registration) (redistribution: unknown) |
 | Size (est.) | 800.0 MB; 150.0M tokens; tabular, low confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | daily to quarterly depending on series |
@@ -39,7 +39,7 @@ EVDS is the CBRT's statistics database: datagroups and series for exchange rates
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CBRT EVDS terms of use (accepted at registration)](https://evds3.tcmb.gov.tr/). Redistribution: **unknown**.
 
@@ -83,7 +83,7 @@ Rate limit: Not published; batches of up to 20 series per call. Every route answ
 - [evds (fatihmete/evds, PyPI) v0.4.0](https://github.com/fatihmete/evds) (used, MIT): Feb 2026 release moved the base URL to evds3.tcmb.gov.tr/igmevdsms-dis/ and sends the key as a header; URL grammar (categories/, datagroups/mode=&code=, serieList/, series=) taken from it.
 - [EVDS API usage guide](https://evds2.tcmb.gov.tr/help/videos/EVDS_Web_Service_Usage_Guide.pdf) (consulted, CBRT): Original EVDS2 documentation; the host now redirects to EVDS3, so the PDF may no longer resolve.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

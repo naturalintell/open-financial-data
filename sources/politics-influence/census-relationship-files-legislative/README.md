@@ -13,7 +13,7 @@ Pipe-delimited files that split every 118th and 119th Congress district and ever
 | Homepage | [https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 246.8 MB; 96.8M tokens; tabular, high confidence |
 | Coverage | 2022 to 2024 district vintage |
 | Updated | after each redistricting cycle and new Congress (CD119 published 2024, SLD 2024) |
@@ -31,7 +31,7 @@ Pipe-delimited files that split every 118th and 119th Congress district and ever
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census 2020 CD/SLD relationship file record layout](https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout/2020-CD-SLD-record-layout.html) (consulted, public domain): Column definitions.
 - [Redistricting Data Hub](https://redistrictingdatahub.org/) (not used, varied): Re-hosts district files, some behind registration.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

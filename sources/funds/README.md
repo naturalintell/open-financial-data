@@ -46,4 +46,4 @@ Mutual funds, ETFs, hedge funds and institutional managers: holdings, flows, fee
 | [SEC Fund Shareholder Reports (Forms N-CSR and N-CSRS)](sec-fund-shareholder-reports-ncsr/) | Certified annual (N-CSR) and semi-annual (N-CSRS) shareholder reports of registered management investment companies: manager letters and market… | Tested live | 3 | open | 320.0 GB | 0 |
 | [SEC Form N-PX: Fund and Manager Proxy Voting Records](sec-npx-proxy-votes/) | Annual Form N-PX reports in which every registered fund family (and since 2024 every institutional manager for Say-on-Pay votes) discloses how it… | Tested live | 3 | open | 27.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

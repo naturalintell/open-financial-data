@@ -13,7 +13,7 @@ About 4,900 English works of the EU institutions and agencies listed in Cellar a
 | Homepage | [https://op.europa.eu/en/web/general-publications/publications](https://op.europa.eu/en/web/general-publications/publications) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | EU Publications Office reuse with attribution (Decision 2011/833/EU; site content CC BY 4.0); per-publication notices apply (redistribution: conditional) |
+| License | EU Publications Office reuse with attribution (Decision 2011/833/EU; site content CC BY 4.0); per-publication notices apply (redistribution: conditional) |
 | Size (est.) | 8.0 GB; 67.2M tokens counted (84.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ About 4,900 English works of the EU institutions and agencies listed in Cellar a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EU Publications Office reuse with attribution (Decision 2011/833/EU; site content CC BY 4.0); per-publication notices apply](https://op.europa.eu/en/web/about-us/legal-notices/publications-office-of-the-european-union-copyright). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No documented limit; the http helper throttles to 5 requests per sec
 - [ec-commission-proposals-cellar (this repo)](https://publications.europa.eu/webapi/rdf/sparql) (used, EU reuse): Same SPARQL and content-negotiation pattern, different resource types.
 - [EU Publications Office Cellar SPARQL docs](https://op.europa.eu/en/web/cellar/cellar-data/metadata) (consulted, EU reuse): CDM ontology: cdm:work\_created\_by\_agent, cdm:work\_has\_resource-type.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

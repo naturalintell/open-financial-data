@@ -13,7 +13,7 @@ One record is a declared interest of a member of the House of Commons: paid empl
 | Homepage | [https://interests-api.parliament.uk/](https://interests-api.parliament.uk/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 105.0 MB; 9.0M tokens counted (30.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2024 to present |
 | Updated | fortnightly register; API updates when published |
@@ -31,7 +31,7 @@ One record is a declared interest of a member of the House of Commons: paid empl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None published; pages are capped at 20 items.
 - [Interests API (official swagger)](https://interests-api.parliament.uk/index.html) (used, OGL v3): Interests, Registers and csv export endpoints verified live.
 - [mySociety parlparse regmem](https://github.com/mysociety/parlparse) (consulted, AGPL-3.0): Historic registers as scraped XML; already referenced by the Hansard source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The EU-mandated (Regulation 543/2013) transparency platform for electricity: act
 | Homepage | [https://transparency.entsoe.eu/](https://transparency.entsoe.eu/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | ENTSO-E Transparency Platform terms (free reuse with attribution) (redistribution: conditional) |
+| License | ENTSO-E Transparency Platform terms (free reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 5.4 GB; 1.5B tokens; tabular, low confidence |
 | Coverage | 2015-01 to present |
 | Updated | hourly to daily |
@@ -39,7 +39,7 @@ The EU-mandated (Regulation 543/2013) transparency platform for electricity: act
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ENTSO-E Transparency Platform terms (free reuse with attribution)](https://www.entsoe.eu/data/transparency-platform/). Redistribution: **conditional**.
 
@@ -91,7 +91,7 @@ Rate limit: 400 requests per minute per token
 - [ENTSO-E Transparency RESTful API guide](https://documenter.getpostman.com/view/7009892/2s93JtP3F6) (used, ENTSO-E): Request parameter reference.
 - [ENTSO-E SFTP / bulk file service](https://transparencyplatform.zendesk.com/hc/en-us/articles/12845911031188) (consulted, ENTSO-E terms): Bulk CSV via SFTP for registered users; alternative to the API for the full archive.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

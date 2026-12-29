@@ -13,7 +13,7 @@ The Danish Central Business Register as an Elasticsearch index: every company an
 | Homepage | [https://datacvr.virk.dk/](https://datacvr.virk.dk/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Danish open data (no explicit licence found) (redistribution: unknown) |
+| License | Danish open data (no explicit licence found) (redistribution: unknown) |
 | Size (est.) | 10.0 GB; 2.9B tokens; mixed, low confidence |
 | Coverage | 1999 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The Danish Central Business Register as an Elasticsearch index: every company an
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Danish open data (no explicit licence found)](https://datacvr.virk.dk/). Redistribution: **unknown**.
 

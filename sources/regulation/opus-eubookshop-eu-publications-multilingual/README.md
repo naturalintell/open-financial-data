@@ -13,7 +13,7 @@ Text extracted from the PDF publications of the EU Bookshop (annual reports, eco
 | Homepage | [https://opus.nlpl.eu/legacy/EUbookshop.php](https://opus.nlpl.eu/legacy/EUbookshop.php) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EU reuse policy (Commission Decision 2011/833/EU); OPUS distributes it free for research (redistribution: conditional) |
+| License | EU reuse policy (Commission Decision 2011/833/EU); OPUS distributes it free for research (redistribution: conditional) |
 | Size (est.) | 17.4 GB; 697.0M tokens counted (820.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to 2014 |
 | Updated | static (2014 snapshot, OPUS v2) |
@@ -31,7 +31,7 @@ Text extracted from the PDF publications of the EU Bookshop (annual reports, eco
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EU reuse policy (Commission Decision 2011/833/EU); OPUS distributes it free for research](https://opus.nlpl.eu/legacy/EUbookshop.php). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: static object storage, no key
 - [opustools (PyPI)](https://pypi.org/project/opustools/) (consulted, MIT): Official OPUS reader and downloader; not needed for the plain mono gzip files.
 - [Skadina et al., EU Bookshop corpus paper (LREC 2014)](https://aclanthology.org/L14-1235/) (consulted, paper): Describes the PDF extraction from the EU Bookshop.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

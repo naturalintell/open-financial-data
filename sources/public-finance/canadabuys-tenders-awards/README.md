@@ -13,7 +13,7 @@ The Government of Canada's electronic tendering service as open CSV: every tende
 | Homepage | [https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/open-data](https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/open-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 2.0 GB; 441.8M tokens counted (589.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 2009 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Government of Canada's electronic tendering service as open CSV: every tende
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None stated. The WAF blocks the stock python-urllib User-Agent (403)
 - [open.canada.ca CKAN API](https://open.canada.ca/data/api/3/action/package_search?q=canadabuys) (used, OGL-Canada): Resource URLs resolved from CKAN.
 - [open-contracting/kingfisher-collect (CanadaBuys OCDS spider)](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): OCDS-format variant of this feed is listed in the OCP registry.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

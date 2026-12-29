@@ -13,7 +13,7 @@ Selected groups of the Bank of Canada's keyless Valet API: Government of Canada 
 | Homepage | [https://www.bankofcanada.ca/valet/docs](https://www.bankofcanada.ca/valet/docs) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of Canada terms of use (redistribution: conditional) |
+| License | Bank of Canada terms of use (redistribution: conditional) |
 | Size (est.) | 144.1 MB; 31.8M tokens; tabular, high confidence |
 | Coverage | 1986 (yields); 1990s (auctions) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Selected groups of the Bank of Canada's keyless Valet API: Government of Canada 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Canada terms of use](https://www.bankofcanada.ca/terms/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented
 - [Bank of Canada Valet API docs](https://www.bankofcanada.ca/valet/docs) (used, BoC terms): Group and observation endpoints.
 - [valet (PyPI) / bank-of-canada-valet clients](https://pypi.org/search/?q=bank+of+canada+valet) (consulted, various): Thin wrappers around the same endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

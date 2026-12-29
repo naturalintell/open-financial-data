@@ -13,7 +13,7 @@ Open data on Brazil's retail government bond programme: daily prices and rates o
 | Homepage | [https://www.tesourotransparente.gov.br/ckan/dataset?q=tesouro+direto](https://www.tesourotransparente.gov.br/ckan/dataset?q=tesouro+direto) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) 1.0, as stated in the CKAN catalogue (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) 1.0, as stated in the CKAN catalogue (redistribution: conditional) |
 | Size (est.) | 12.8 GB; 2.7B tokens; tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | daily (prices), monthly (operations, investors) |
@@ -31,7 +31,7 @@ Open data on Brazil's retail government bond programme: daily prices and rates o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) 1.0, as stated in the CKAN catalogue](https://opendatacommons.org/licenses/odbl/1-0/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented, but the server resets long transfers and rejects Ra
 - [Tesouro Transparente CKAN API](https://www.tesourotransparente.gov.br/ckan/api/3/action/package_search) (used, ODbL): The catalogue lists every resource and its size; fetcher walks package\_search and downloads the files.
 - [tesouro-direto Python/R packages (e.g. rtesouro, tesouro-direto on PyPI)](https://pypi.org/search/?q=tesouro+direto) (consulted, various): Community readers of precotaxatesourodireto.csv; the CSV URLs are the same.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

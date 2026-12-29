@@ -13,7 +13,7 @@ Every OCC Bulletin: the agency's numbered notices of final rules, proposed rules
 | Homepage | [https://www.occ.gov/news-events/newsroom/news-issuances-by-year/bulletins/index-bulletins.html](https://www.occ.gov/news-events/newsroom/news-issuances-by-year/bulletins/index-bulletins.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 42.0 MB; 1.2M tokens; text, medium confidence |
 | Coverage | 1994 to present |
 | Updated | weekly to monthly (about 25-60 per year) |
@@ -31,7 +31,7 @@ Every OCC Bulletin: the agency's numbered notices of final rules, proposed rules
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/policies/index-policies.html). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; about 33 year-listing pages and 623 bulletin pages.
 
 - [OCC open data catalogue (data.json)](https://www.occ.gov/data.json) (consulted, US Government work): Lists OCC datasets (financial institution lists, derivatives report); bulletins are not in it, so the year pages are scraped.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

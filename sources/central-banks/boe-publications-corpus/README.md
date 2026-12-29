@@ -13,7 +13,7 @@ About 5,400 Bank of England pages (speeches from 1997, Staff Working Papers from
 | Homepage | [https://www.bankofengland.co.uk/news/speeches](https://www.bankofengland.co.uk/news/speeches) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Bank of England website terms (copyright retained by the Bank) (redistribution: not allowed) |
+| License | Bank of England website terms (copyright retained by the Bank) (redistribution: not allowed) |
 | Size (est.) | 5.5 GB; 48.6M tokens counted (54.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1960 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 5,400 Bank of England pages (speeches from 1997, Staff Working Papers from
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England website terms (copyright retained by the Bank)](https://www.bankofengland.co.uk/legal). Redistribution: **not allowed**.
 
@@ -95,7 +95,7 @@ Rate limit: None documented; fetcher throttles 0.2 s per request; the stock pyth
 - [Bank of England XML sitemap](https://www.bankofengland.co.uk/_api/sitemap/getsitemap) (used, Bank of England copyright and terms): Listed in robots.txt; used as the crawl frontier instead of paging the dynamic search lists.
 - [BoE Statistical Interactive Database (IADB)](https://www.bankofengland.co.uk/boeapps/database/) (not used, Bank of England terms): robots.txt disallows /boeapps/iadb, so it is not crawled; only listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

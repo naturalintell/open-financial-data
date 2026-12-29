@@ -6,14 +6,14 @@ Italaw (open-access investment treaty arbitration library) · Global · [Enforce
 
 The open library of investor-state dispute settlement (ISDS) records: for roughly 1,000 ICSID, UNCITRAL, PCA and SCC cases, the notices of arbitration, memorials, expert damages reports (valuation and discount-rate evidence), tribunal decisions and final awards, mostly as PDFs. Verbatim, long financial-economic prose on valuation of investments and sovereign liability, otherwise scattered across tribunal and party sites.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.italaw.com/](https://www.italaw.com/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Italaw site terms; robots.txt content signal ai-train=no (redistribution: not allowed) |
+| License | Italaw site terms; robots.txt content signal ai-train=no (redistribution: not allowed) |
 | Size (est.) | —; 150.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The open library of investor-state dispute settlement (ISDS) records: for roughl
 
 There is no fetcher. Cloudflare managed challenge (HTTP 403) on all content pages and an express ai-train=no content signal in robots.txt; bypassing the challenge or training against the reservation is not permitted. A human could request a data licence from Italaw, or use the publishers of the same awards: ICSID (icsid.worldbank.org case database, awards in PDF), the Permanent Court of Arbitration case repository, UNCTAD's Investment Dispute Settlement Navigator links, and the UN Commission on International Trade Law. Each needs its own terms check (PCA was also behind Cloudflare on test day). Re-check 2026-12-12: re-tested; italaw /cases/1 and /sitemap.xml still 403, robots.txt still carries ai-train=no. No open ISDS award full-text corpus found (only a 75-award Mendeley set and the PITAD metadata database).
 
-## Licence
+## License
 
 [Italaw site terms; robots.txt content signal ai-train=no](https://www.italaw.com/robots.txt). Redistribution: **not allowed**.
 
@@ -60,7 +60,7 @@ Rate limit: Blocked: every page, robots.txt excepted, answers HTTP 403 with a Cl
 
 - [ICSID case database](https://icsid.worldbank.org/cases/case-database) (not used, ICSID site terms (not read)): Reachable (HTTP 200) but dynamic; awards are published only with party consent. Candidate for a lead, not tested.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

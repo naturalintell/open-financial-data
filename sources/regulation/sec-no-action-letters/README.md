@@ -13,7 +13,7 @@ The staff's written positions on how securities rules apply to specific facts: n
 | Homepage | [https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters](https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.2 GB; 85.0M tokens; text, low confidence |
 | Coverage | 1971 (Corporation Finance letters from 1971; IM from 1970s) to present |
 | Updated | continuous (several per week; heavy in Jan-Apr for 14a-8 season) |
@@ -38,7 +38,7 @@ The staff's written positions on how securities rules apply to specific facts: n
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: SEC fair access: 10 requests per second maximum, User-Agent must dec
 - [Pile of Law: SEC no-action letters subset](https://huggingface.co/datasets/pile-of-law/pile-of-law) (not used, CC-BY-NC-SA 4.0): Includes a no-action subset as text; non-commercial licence and not complete.
 - [GitHub search: SEC no-action letter scraper](https://github.com/search?q=sec+no-action+letters+scraper&type=repositories) (not used, various): Searched GitHub; found small academic scripts for 14a-8 letters only, not maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

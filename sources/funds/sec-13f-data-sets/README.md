@@ -13,7 +13,7 @@ Structured extracts of every Form 13F-HR filing: the quarter-end US equity, opti
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets](https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 20.4 GB; 679.0M tokens counted (6.8B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2013-04 to present |
 | Updated | quarterly (from 2024 in rolling multi-month windows) |
@@ -37,7 +37,7 @@ Structured extracts of every Form 13F-HR filing: the quarter-end US equity, opti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -113,7 +113,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [holdingsparser (PyPI)](https://pypi.org/project/holdingsparser/) (consulted, unverified): Per-filer 13F downloader; unnecessary because SEC publishes the extracts in bulk.
 - [Edgar13F (PyPI)](https://pypi.org/project/Edgar13F) (not used, unverified): Per-CIK scraper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

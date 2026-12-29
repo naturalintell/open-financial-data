@@ -13,7 +13,7 @@ Annual bank-by-bank disclosure of about 120 large EU/EEA banks: capital and leve
 | Homepage | [https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise](https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EBA legal notice (reuse with acknowledgement of source) (redistribution: conditional) |
+| License | EBA legal notice (reuse with acknowledgement of source) (redistribution: conditional) |
 | Size (est.) | 2.3 GB; 869.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to 2025 |
 | Updated | annual (December) |
@@ -31,7 +31,7 @@ Annual bank-by-bank disclosure of about 120 large EU/EEA banks: capital and leve
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBA legal notice (reuse with acknowledgement of source)](https://www.eba.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: No published limit; the host rejects the stock python-urllib User-Ag
 
 None found. Searched: GitHub (EBA transparency exercise download) and the EBA site; no maintained scraper found, the year pages link plain CSVs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Office of the Commissioner of Lobbying of Canada · CA · [Politics, lobbying & 
 
 Open data from the federal Registry of Lobbyists: every lobbying registration (client, lobbyist, subject matters, targeted institutions, funding) and the monthly communication reports listing meetings and calls with designated public office holders. It shows who lobbies Canadian finance, tax and securities policy and which officials they reached.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://lobbycanada.gc.ca/en/open-data/](https://lobbycanada.gc.ca/en/open-data/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Open Government Licence - Canada / Lobbying Registrations Open Data Licence Agreement (redistribution: conditional) |
+| License | Open Government Licence - Canada / Lobbying Registrations Open Data Licence Agreement (redistribution: conditional) |
 | Size (est.) | 800.0 MB; 200.0M tokens; tabular, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly (open-data refresh) |
@@ -24,7 +24,7 @@ Open data from the federal Registry of Lobbyists: every lobbying registration (c
 
 There is no fetcher. HTTP 403 Cloudflare managed challenge on lobbycanada.gc.ca (cf-mitigated: challenge), which needs a real browser. A human can open the Open Canada dataset page, download the two zips in a browser and drop them into a local folder; or ask the Commissioner's office for a data extract.
 
-## Licence
+## License
 
 [Open Government Licence - Canada / Lobbying Registrations Open Data Licence Agreement](https://lobbycanada.gc.ca/en/open-data/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: lobbycanada.gc.ca is behind a Cloudflare managed challenge: plain HT
 - [Open Canada catalogue records](https://open.canada.ca/data/en/dataset/70ef2117-1095-4d77-80eb-b87f2bada2a4) (consulted, OGL-Canada): Gives resource URLs; the files themselves are challenge-protected.
 - [Registry of Lobbyists public search](https://lobbycanada.gc.ca/app/secure/ocl/lrs/do/guest) (not used, terms apply): Interactive search; no scraper attempted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

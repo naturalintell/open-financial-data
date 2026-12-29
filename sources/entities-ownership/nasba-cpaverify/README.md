@@ -6,14 +6,14 @@ National Association of State Boards of Accountancy (NASBA) · US · [Entities, 
 
 NASBA's national lookup of CPA licences, status and disciplinary actions from the state boards of accountancy that participate. It is the one place to check a CPA across states, covering the auditors, tax advisers and CFOs behind financial statements.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://cpaverify.org/](https://cpaverify.org/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | NASBA CPAverify terms (page not retrievable by script) (redistribution: unknown) |
+| License | NASBA CPAverify terms (page not retrievable by script) (redistribution: unknown) |
 | Size (est.) | 400.0 MB; 60.0M tokens counted (120.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | unknown to present |
 | Updated | as participating boards report |
@@ -30,7 +30,7 @@ What a person can do:
 2. Ask NASBA (contact page) whether a data licence exists for bulk access.
 3. Meanwhile collect state boards' open data: search each state's Socrata portal for 'CPA' or 'accountancy'.
 
-## Licence
+## License
 
 [NASBA CPAverify terms (page not retrievable by script)](https://cpaverify.org/). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: Not documented.
 
 None found. Searched: NASBA site (403 to scripts), GitHub; no feed found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

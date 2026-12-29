@@ -13,7 +13,7 @@ SDMX 2.1 REST service of the Norwegian central bank with 23 dataflows holding da
 | Homepage | [https://app.norges-bank.no/query/index.html\#/en/](https://app.norges-bank.no/query/index.html#/en/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Norges Bank data terms (free reuse with source attribution) (redistribution: unknown) |
+| License | Norges Bank data terms (free reuse with source attribution) (redistribution: unknown) |
 | Size (est.) | 1.2 GB; 270.9M tokens counted (387.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1986 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ SDMX 2.1 REST service of the Norwegian central bank with 23 dataflows holding da
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norges Bank data terms (free reuse with source attribution)](https://www.norges-bank.no/en/topics/Statistics/open-data/). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; whole-dataflow downloads complete in seconds to \~4
 - [Norges Bank open data API documentation](https://app.norges-bank.no/query/index.html#/en/) (used, Norges Bank terms): SDMX endpoint pattern and format=sdmx-csv option.
 - [sdmx1 / pandasdmx Norges Bank source](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Lists NB as a known source; fetcher uses plain REST instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

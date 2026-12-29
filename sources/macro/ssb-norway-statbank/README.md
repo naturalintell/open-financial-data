@@ -13,7 +13,7 @@ About 3,800 English-language tables of Norwegian official statistics: national a
 | Homepage | [https://www.ssb.no/en/statbank](https://www.ssb.no/en/statbank) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 2.3 GB; 824.4M tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | continuous (per table) |
@@ -31,7 +31,7 @@ About 3,800 English-language tables of Norwegian official statistics: national a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.ssb.no/en/diverse/lisens). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: 30 queries per minute, 800,000 cells per query
 - [pyjstat](https://github.com/predicador37/pyjstat) (consulted, Apache-2.0): JSON-stat client; not used (stdlib only).
 - [SSB PxWebApi](https://www.ssb.no/en/api/pxwebapi) (used, CC BY 4.0 (data)): Official API documentation; v0 table endpoints used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

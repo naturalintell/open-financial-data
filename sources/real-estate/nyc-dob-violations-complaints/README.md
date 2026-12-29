@@ -13,7 +13,7 @@ Department of Buildings violations, Environmental Control Board (ECB) violations
 | Homepage | [https://data.cityofnewyork.us/browse?q=DOB%20violations](https://data.cityofnewyork.us/browse?q=DOB%20violations) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data terms of use (redistribution: open) |
+| License | NYC Open Data terms of use (redistribution: open) |
 | Size (est.) | 4.7 GB; 1.4B tokens; tabular, medium confidence |
 | Coverage | 1989 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Department of Buildings violations, Environmental Control Board (ECB) violations
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data terms of use](https://opendata.cityofnewyork.us/overview/#termsofuse). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Socrata throttles by IP without an app token; optional SOCRATA\_APP\
 
 - [NYC Open Data Socrata API](https://dev.socrata.com/foundry/data.cityofnewyork.us/3h2n-5cm9) (used, terms of use): Official SODA endpoints; paged by :id.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The three authoritative non-US consolidated sanctions lists: the EU Financial Sa
 | Homepage | [https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions](https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EU: reuse authorised with source acknowledgement (Commission decision 2011/833/EU); UN: public; UK: Open Government Licence v3.0 (redistribution: conditional) |
+| License | EU: reuse authorised with source acknowledgement (Commission decision 2011/833/EU); UN: public; UK: Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 51.0 MB; 13.0M tokens; mixed, high confidence |
 | Coverage | current listings to present |
 | Updated | daily (as designations change) |
@@ -31,7 +31,7 @@ The three authoritative non-US consolidated sanctions lists: the EU Financial Sa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EU: reuse authorised with source acknowledgement (Commission decision 2011/833/EU); UN: public; UK: Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented. EU URL carries the public anonymous token published
 - [EU Financial Sanctions Files guidance](https://webgate.ec.europa.eu/fsd/fsf) (used, EU reuse): Official XML download URL pattern with public token.
 - [OpenSanctions crawlers (eu\_fsf, un\_sc\_sanctions, gb\_fcdo\_sanctions)](https://github.com/opensanctions/opensanctions/tree/main/datasets) (consulted, MIT): Parsers and field mappings for all three lists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

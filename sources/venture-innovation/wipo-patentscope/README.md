@@ -6,14 +6,14 @@ World Intellectual Property Organization · Global · [Venture, startups & innov
 
 PCT international applications since 1978 (\~4.5M publications) with full text in publication languages and national phase entries. Search is open on the web; bulk full text and the web-service API are sold as PCT data products under annual subscription and licence conditions.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://patentscope.wipo.int](https://patentscope.wipo.int) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | WIPO PATENTSCOPE terms of use and general conditions for PCT data products (Nov 2025) (redistribution: not allowed) |
+| License | WIPO PATENTSCOPE terms of use and general conditions for PCT data products (Nov 2025) (redistribution: not allowed) |
 | Size (est.) | 100.0 GB; 7.5B tokens counted (25.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1978 to present |
 | Updated | weekly |
@@ -29,7 +29,7 @@ What a person can do:
 1. Buy a PCT full-text data subscription via https://www.wipo.int/en/web/patentscope/data/subscribe-pct-data-products-services (pricing and licence type listed there).
 2. Place the delivered XML under a directory outside the repository and point a custom fetcher at it.
 
-## Licence
+## License
 
 [WIPO PATENTSCOPE terms of use and general conditions for PCT data products (Nov 2025)](https://www.wipo.int/en/web/patentscope/data/terms). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: Web interface has anti-automation; bulk data by subscription.
 
 - [WIPO PATENTSCOPE data page](https://www.wipo.int/en/web/patentscope/data) (consulted, n/a): Product list and prices (CHF 400-8,000 per year or backfile depending on product, conflicting between page versions).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Daily JGB benchmark par yields for 1-, 2-, 3-, 4-, 5-, 6-, 7-, 8-, 9-, 10-, 15-,
 | Homepage | [https://www.mof.go.jp/english/policy/jgbs/reference/interest\_rate/index.htm](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Data License (PDL) 1.0, Government of Japan (MOF notice) (redistribution: conditional) |
+| License | Public Data License (PDL) 1.0, Government of Japan (MOF notice) (redistribution: conditional) |
 | Size (est.) | 1.2 MB; 560.0K tokens; tabular, high confidence |
 | Coverage | 1974-09-24 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily JGB benchmark par yields for 1-, 2-, 3-, 4-, 5-, 6-, 7-, 8-, 9-, 10-, 15-,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License (PDL) 1.0, Government of Japan (MOF notice)](https://www.mof.go.jp/english/about_mof/notice/index.html). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None; two files
 
 - [MOF JGB interest rate page](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm) (used, PDL 1.0 per MOF notice): Official CSV links used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

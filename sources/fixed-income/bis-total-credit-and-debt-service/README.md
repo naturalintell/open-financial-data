@@ -13,7 +13,7 @@ Four BIS bulk datasets on how much debt economies carry: total credit to househo
 | Homepage | [https://data.bis.org/bulkdownload](https://data.bis.org/bulkdownload) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS Data Portal terms of permitted use of BIS statistics (redistribution: conditional) |
+| License | BIS Data Portal terms of permitted use of BIS statistics (redistribution: conditional) |
 | Size (est.) | 92.2 MB; 27.2M tokens counted (30.2M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1940 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Four BIS bulk datasets on how much debt economies carry: total credit to househo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS Data Portal terms of permitted use of BIS statistics](https://data.bis.org/help/legal). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: none documented
 - [BIS Data Portal bulk download page](https://data.bis.org/bulkdownload) (used, BIS terms): Official flat CSV zips; same URL pattern as the existing BIS debt securities fetcher.
 - [BIS SDMX API (stats.bis.org/api)](https://stats.bis.org/api-doc/v2/) (consulted, BIS terms): Per-series alternative to the bulk zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

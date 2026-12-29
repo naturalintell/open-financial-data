@@ -13,7 +13,7 @@ Socrata datasets published by the Colombian financial supervisor: CUIF superviso
 | Homepage | [https://www.datos.gov.co/](https://www.datos.gov.co/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (Socrata licence field of the SFC datasets) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (Socrata licence field of the SFC datasets) (redistribution: conditional) |
 | Size (est.) | 2.2 GB; 800.0M tokens; tabular, medium confidence |
 | Coverage | 2017 (CUIF); varies to present |
 | Updated | monthly to daily by dataset |
@@ -31,7 +31,7 @@ Socrata datasets published by the Colombian financial supervisor: CUIF superviso
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (Socrata licence field of the SFC datasets)](http://creativecommons.org/licenses/by-sa/4.0/legalcode). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Anonymous Socrata throttling applies (use the full export or page 50
 - [Socrata SODA API docs](https://dev.socrata.com/docs/queries/) (used, Socrata): Resource and views export endpoints.
 - [sodapy (Python Socrata client)](https://github.com/xmunoz/sodapy) (consulted, MIT): Client for the same API; plain urllib is enough here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

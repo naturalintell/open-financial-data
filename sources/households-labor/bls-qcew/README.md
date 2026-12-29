@@ -13,7 +13,7 @@ Near-universe count of US establishments, employment and wages built from state 
 | Homepage | [https://www.bls.gov/cew/](https://www.bls.gov/cew/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); BLS data may be reused with citation (redistribution: open) |
+| License | US Government work (public domain); BLS data may be reused with citation (redistribution: open) |
 | Size (est.) | 80.0 GB; 31.5B tokens; tabular, medium confidence |
 | Coverage | 1990 (singlefiles); 1975 via by-area/by-industry slices to 2026 Q2 as of test |
 | Updated | quarterly (about 5 months after quarter end) |
@@ -31,7 +31,7 @@ Near-universe count of US establishments, employment and wages built from state 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); BLS data may be reused with citation](https://www.bls.gov/opub/copyright-information.htm). Redistribution: **open**.
 
@@ -96,7 +96,7 @@ Rate limit: None documented for data.bls.gov/cew. NOTE www.bls.gov and download.
 - [benzipperer/qcew](https://github.com/benzipperer/qcew) (consulted, see repo): Scripts that process the QCEW public-use files; confirms the singlefile layout.
 - [armollica/qcew-data](https://github.com/armollica/qcew-data) (consulted, see repo): Downloads QCEW into a database.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

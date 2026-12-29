@@ -13,7 +13,7 @@ Statistics Canada's Web Data Service publishes about 8,300 data tables as full-t
 | Homepage | [https://www150.statcan.gc.ca/n1/en/type/data](https://www150.statcan.gc.ca/n1/en/type/data) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Statistics Canada Open Licence (redistribution: open) |
+| License | Statistics Canada Open Licence (redistribution: open) |
 | Size (est.) | 3.1 TB; 413.0B tokens; tabular, medium confidence |
 | Coverage | 1900s (table dependent) to present |
 | Updated | daily (tables release on a published calendar) |
@@ -31,7 +31,7 @@ Statistics Canada's Web Data Service publishes about 8,300 data tables as full-t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: No key. No limit hit on static zip downloads in testing (the fetcher
 - [stats\_can](https://github.com/ianepreston/stats_can) (consulted, GPL-3.0): Python client for the WDS; GPL so not copied.
 - [cansim (mountainMath)](https://github.com/mountainMath/cansim) (consulted, GitHub shows NOASSERTION): R package for the same tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

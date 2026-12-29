@@ -13,7 +13,7 @@ One record is the transcript of one CC-BY-licensed YouTube video (title, channel
 | Homepage | [https://huggingface.co/datasets/PleIAs/YouTube-Commons](https://huggingface.co/datasets/PleIAs/YouTube-Commons) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (dataset card); each transcript belongs to a video its channel published under CC BY (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); each transcript belongs to a video its channel published under CC BY (redistribution: conditional) |
 | Size (est.) | 520.0 MB; 42.0M tokens counted (120.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2006 to 2024 |
 | Updated | static (2024 release) |
@@ -47,7 +47,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** pyarrow (Apache-2.0); Python re; One pass over 163 GB parquet: about 3 CPU-hours, no GPU.
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); each transcript belongs to a video its channel published under CC BY](https://huggingface.co/datasets/PleIAs/YouTube-Commons). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: Hugging Face CDN; the file tree is keyless. Anonymous API calls were
 - [Common Pile v0.1 (youtube subset)](https://huggingface.co/datasets/common-pile/youtube) (consulted, CC BY 4.0 per video): Whisper-transcribed 1.13M videos from 2,000 curated CC BY channels (470,000 hours, 21.5 GB). Another source covers its finance share; overlap with this one is partial.
 - [espnet/yodas2 (Hugging Face)](https://huggingface.co/datasets/espnet/yodas2) (not used, CC BY 3.0 per video): Audio plus subtitles from CC YouTube videos for ASR, same raw material; transcripts overlap this set.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

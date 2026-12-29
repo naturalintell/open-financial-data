@@ -13,7 +13,7 @@ A GitHub repository holding about 10,900 Chinese legal instruments as clean Mark
 | Homepage | [https://github.com/LawRefBook/Laws](https://github.com/LawRefBook/Laws) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence file in the repo; the texts are PRC legal instruments (redistribution: conditional) |
+| License | No licence file in the repo; the texts are PRC legal instruments (redistribution: conditional) |
 | Size (est.) | 19.4 MB; 3.6M tokens counted (4.5M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1954 to present |
 | Updated | continuous (commits through 2026-11) |
@@ -31,7 +31,7 @@ A GitHub repository holding about 10,900 Chinese legal instruments as clean Mark
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence file in the repo; the texts are PRC legal instruments](https://github.com/LawRefBook/Laws). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: GitHub unauthenticated API 60 requests/hour for the tree call (one c
 - [LawRefBook/Laws scripts (laws CLI)](https://github.com/LawRefBook/Laws/tree/master/scripts) (consulted, unknown): The repo's own \`laws download-all\` scrapes flk.npc.gov.cn; not used, the mirror is fetched instead.
 - [RanKKI/LawRefBook iOS app](https://github.com/RanKKI/LawRefBook) (not used, unknown): Consumer of the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

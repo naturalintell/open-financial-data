@@ -13,7 +13,7 @@ overthelex (Hugging Face), compiled from the State Register of Court Decisions o
 | Homepage | [https://huggingface.co/datasets/overthelex/ua-case-outcome-6m](https://huggingface.co/datasets/overthelex/ua-case-outcome-6m) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 (compiler's dataset card); source decisions are public by Ukrainian law (redistribution: conditional) |
+| License | CC-BY-4.0 (compiler's dataset card); source decisions are public by Ukrainian law (redistribution: conditional) |
 | Size (est.) | 100.0 GB; 4.7B tokens; text, low confidence |
 | Coverage | 2008 to 2026 |
 | Updated | irregular (dataset snapshots) |
@@ -31,7 +31,7 @@ overthelex (Hugging Face), compiled from the State Register of Court Decisions o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (compiler's dataset card); source decisions are public by Ukrainian law](https://huggingface.co/datasets/overthelex/ua-case-outcome-6m). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Hugging Face CDN, ungated. The datasets-server row API rate-limits (
 - [overthelex/ua-case-outcome-6m dataset card](https://huggingface.co/datasets/overthelex/ua-case-outcome-6m) (used, CC-BY-4.0): Config and shard layout; fetcher lists shards through the Hub tree API.
 - [Unified State Register of Court Decisions (EDRSR)](https://reyestr.court.gov.ua/) (consulted, open access by law): Official register: per-document search portal, no bulk dump found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

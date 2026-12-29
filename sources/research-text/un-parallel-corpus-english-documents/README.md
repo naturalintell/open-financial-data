@@ -13,7 +13,7 @@ Official records and parliamentary documents of the United Nations released as a
 | Homepage | [https://www.un.org/dgacm/en/content/uncorpus](https://www.un.org/dgacm/en/content/uncorpus) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (UN official documents); acknowledge the UN as source (redistribution: open) |
+| License | Public domain (UN official documents); acknowledge the UN as source (redistribution: open) |
 | Size (est.) | 4.6 GB; 132.0M tokens counted (165.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to 2014 |
 | Updated | static |
@@ -31,7 +31,7 @@ Official records and parliamentary documents of the United Nations released as a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (UN official documents); acknowledge the UN as source](https://www.un.org/dgacm/en/content/uncorpus). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None; static files on un.org.
 - [Ziemski, Junczys-Dowmunt, Pouliquen: The United Nations Parallel Corpus v1.0 (LREC 2016)](https://conferences.unite.un.org/UNCorpus) (consulted, public domain): Official distribution and TEI format description.
 - [Helsinki-NLP/un\_pc and OPUS MultiUN](https://huggingface.co/datasets/Helsinki-NLP/un_pc) (not used, derived): Sentence-pair derivatives; the TEI files keep document structure and symbols.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

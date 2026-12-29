@@ -13,7 +13,7 @@ The Specially Designated Nationals and Blocked Persons list plus the non-SDN con
 | Homepage | [https://ofac.treasury.gov/sanctions-list-service](https://ofac.treasury.gov/sanctions-list-service) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 134.0 MB; 29.0M tokens; mixed, medium confidence |
 | Coverage | 1990s (current listings) to present |
 | Updated | several times a week (ad hoc) |
@@ -31,7 +31,7 @@ The Specially Designated Nationals and Blocked Persons list plus the non-SDN con
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://ofac.treasury.gov/faqs/topic/1601). Redistribution: **open**.
 
@@ -92,7 +92,7 @@ Rate limit: None documented; static export endpoints.
 - [OpenSanctions us\_ofac\_sdn crawler](https://github.com/opensanctions/opensanctions/tree/main/datasets/us/ofac) (consulted, MIT): Shows ADVANCED\_XML parsing into a graph; use in the parsing stage.
 - [0xB10C/ofac-sdn-parser style repos / sdnparser (PyPI)](https://pypi.org/project/sdnparser/) (not used, MIT): Parsers only; not needed for raw collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

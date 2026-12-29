@@ -13,7 +13,7 @@ Page-level machine transcriptions (Markdown with speaker turns, column and page 
 | Homepage | [https://huggingface.co/datasets/bebhuvan/sansad-debates](https://huggingface.co/datasets/bebhuvan/sansad-debates) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (dataset card); transcribed from Indian government publications (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); transcribed from Indian government publications (redistribution: conditional) |
 | Size (est.) | 19.4 GB; 190.0M tokens; text, low confidence |
 | Coverage | 1854 to 2026 |
 | Updated | continuous (repo updated 2026-12-12; Lok Sabha and report collections still in progress) |
@@ -31,7 +31,7 @@ Page-level machine transcriptions (Markdown with speaker turns, column and page 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); transcribed from Indian government publications](https://huggingface.co/datasets/bebhuvan/sansad-debates). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face CDN; the tree API listing needs about 25 paginated call
 - [opensansad/lok-sabha-dataset](https://github.com/sammitjain/lok-sabha-dataset) (consulted, MIT): Lok Sabha question and answer extraction from sansad.in JSON API.
 - [Zenodo: Indian parliament proceedings raw dataset](https://zenodo.org/records/18146342) (not used, CC-BY-4.0): Metadata and question text spreadsheets only (small).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

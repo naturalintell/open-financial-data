@@ -13,7 +13,7 @@ Quarterly flat-file extracts of every Form D and D/A notice of an exempt securit
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets](https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.0 GB; 100.0M tokens counted (1.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2008 Q1 to present |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Quarterly flat-file extracts of every Form D and D/A notice of an exempt securit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 

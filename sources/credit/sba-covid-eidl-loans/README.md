@@ -13,7 +13,7 @@ DATA Act-format records of COVID-19 EIDL loans and EIDL advance grants made Apri
 | Homepage | [https://data.sba.gov/dataset/covid-19-eidl](https://data.sba.gov/dataset/covid-19-eidl) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | U.S. Government Works (redistribution: open) |
+| License | U.S. Government Works (redistribution: open) |
 | Size (est.) | 1.2 GB; 250.8M tokens counted (418.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2020-04 to 2020-11 |
 | Updated | static (as of 2020-11-15; later data on USAspending) |
@@ -31,7 +31,7 @@ DATA Act-format records of COVID-19 EIDL loans and EIDL advance grants made Apri
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. Government Works](https://data.sba.gov/dataset/covid-19-eidl). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented. One 231 MB zip.
 
 - [data.sba.gov COVID-19 EIDL page](https://data.sba.gov/dataset/covid-19-eidl) (used, US Government Works): Official file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

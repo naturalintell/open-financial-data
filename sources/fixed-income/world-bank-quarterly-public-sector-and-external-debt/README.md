@@ -13,7 +13,7 @@ Two quarterly sovereign-debt databases published as bulk CSV: QPSD gives gross a
 | Homepage | [https://datatopics.worldbank.org/debt/qpsd/](https://datatopics.worldbank.org/debt/qpsd/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (World Bank Open Data) (redistribution: open) |
+| License | CC BY 4.0 (World Bank Open Data) (redistribution: open) |
 | Size (est.) | 121.1 MB; 34.5M tokens counted (40.6M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1995 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Two quarterly sovereign-debt databases published as bulk CSV: QPSD gives gross a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (World Bank Open Data)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: none documented
 - [World Bank Data360/DataBank QPSD page](https://datatopics.worldbank.org/debt/qpsd/) (used, CC BY 4.0): Bulk download links come from the DataBank download service.
 - [wbgapi / wbdata](https://github.com/tgherzog/wbgapi) (consulted, MIT): Python clients for the WB API (source=20 queries); the bulk zip route is cheaper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

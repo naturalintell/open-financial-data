@@ -13,7 +13,7 @@ About 277,000 press releases from DOJ divisions and all 94 US Attorney offices: 
 | Homepage | [https://www.justice.gov/news](https://www.justice.gov/news) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.5 GB; 38.0M tokens; text, medium confidence |
 | Coverage | 2009 (earlier releases sparse) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 277,000 press releases from DOJ divisions and all 94 US Attorney offices: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.justice.gov/legalpolicies). Redistribution: **open**.
 
@@ -102,7 +102,7 @@ Rate limit: None documented; 50 results per page max. Fetcher paces at the share
 - [DOJ FCPA enforcement actions page](https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act) (consulted, public domain): Curated FCPA case list; case documents can be followed from release URLs.
 - [Stanford FCPA Clearinghouse](https://fcpa.stanford.edu/) (not used, CC BY-NC-ND (site terms)): Curated FCPA dataset; terms restrict redistribution, so catalogued as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

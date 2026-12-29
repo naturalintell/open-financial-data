@@ -13,7 +13,7 @@ One record per publicly launched Y Combinator company (about 6,400 across 51 bat
 | Homepage | [https://github.com/yc-oss/api](https://github.com/yc-oss/api) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated (unofficial mirror of public YC directory data) (redistribution: unknown) |
+| License | No licence stated (unofficial mirror of public YC directory data) (redistribution: unknown) |
 | Size (est.) | 11.0 MB; 3.4M tokens; mixed, high confidence |
 | Coverage | 2005 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per publicly launched Y Combinator company (about 6,400 across 51 bat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated (unofficial mirror of public YC directory data)](https://github.com/yc-oss/api). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: Static files on GitHub Pages; no limit documented
 
 - [yc-oss/api](https://github.com/yc-oss/api) (used, none stated): Provides the static JSON API this fetcher reads; it is itself the maintained scraper of YC's search index, so no custom crawler is needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

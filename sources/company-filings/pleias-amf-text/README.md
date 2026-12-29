@@ -13,7 +13,7 @@ One record is one French regulated-information document filed by a listed issuer
 | Homepage | [https://huggingface.co/datasets/PleIAs/AMF-Text](https://huggingface.co/datasets/PleIAs/AMF-Text) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Licence v2.0 (Etalab) for the AMF/DILA data; PleIAs repo has no licence card (redistribution: conditional) |
+| License | Open Licence v2.0 (Etalab) for the AMF/DILA data; PleIAs repo has no licence card (redistribution: conditional) |
 | Size (est.) | 37.1 GB; 8.8B tokens counted (9.8B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2008 to 2024 |
 | Updated | static snapshot (PleIAs release of July 2024) |
@@ -31,7 +31,7 @@ One record is one French regulated-information document filed by a listed issuer
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Licence v2.0 (Etalab) for the AMF/DILA data; PleIAs repo has no licence card](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: Hugging Face anonymous download limits; no documented per-file quota
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 - [AMF open data page (official)](https://www.amf-france.org/en/news-publications/publications/open-data) (consulted, Open Licence 2.0): Official source of the underlying BDIF documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ FINRA Investor Education Foundation · US · [Households, labor & consumers](../
 
 Respondent-level microdata from the triennial NFCS: 25,000+ US adults per wave (2009, 2012, 2015, 2018, 2021, 2024; over 150,000 in total) on financial literacy, debt, credit card behaviour, payday and alternative borrowing, savings and investing, with national and state weights, plus the Investor Survey linked by NFCSID. It is the main public survey linking household financial behaviour and knowledge to credit product use, and is an input to consumer protection research.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://finrafoundation.org/nfcs-data-and-downloads](https://finrafoundation.org/nfcs-data-and-downloads) |
 | Access | portal, registration |
 | Difficulty | 5 of 5 |
-| Licence | NFCS Terms of Use (academic non-commercial, no redistribution) (redistribution: not allowed) |
+| License | NFCS Terms of Use (academic non-commercial, no redistribution) (redistribution: not allowed) |
 | Size (est.) | 400.0 MB; 60.0M tokens; tabular, low confidence |
 | Coverage | 2009 to 2024 |
 | Updated | every three years |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. For a corpus use, ask the FINRA Foundation for written approval (contact listed at https://finrafoundation.org/national-financial-capability-study).
 3. 3. If approved, download each wave's zip (csv/dta/sav + codebook) from https://finrafoundation.org/nfcs-data-and-downloads and place them under data/us-finra-foundation-nfcs/.
 
-## Licence
+## License
 
 [NFCS Terms of Use (academic non-commercial, no redistribution)](https://www.finrafoundation.org/modal/node/1686). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: Each zip download goes through a terms-of-use modal.
 
 - [asdfree: National Financial Capability Study](https://asdfree.com/national-financial-capability-study-nfcs.html) (consulted, CC0 (code)): R recipe that downloads the 2021 zip from the Foundation URL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

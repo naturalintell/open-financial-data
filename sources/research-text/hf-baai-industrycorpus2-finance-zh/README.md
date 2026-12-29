@@ -13,7 +13,7 @@ The finance-and-economics domain slice of BAAI's IndustryCorpus2, built by class
 | Homepage | [https://huggingface.co/datasets/BAAI/IndustryCorpus2\_finance\_economics](https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (dataset card) (redistribution: conditional) |
+| License | Apache-2.0 (dataset card) (redistribution: conditional) |
 | Size (est.) | 65.0 GB; 0 tokens counted (17.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2000s to 2024 |
 | Updated | static (repo last modified 2026-08) |
@@ -31,7 +31,7 @@ The finance-and-economics domain slice of BAAI's IndustryCorpus2, built by class
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (dataset card)](https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face CDN, keyless; fetcher uses the throttled helper.
 - [huggingface\_hub / datasets / pyarrow](https://github.com/huggingface/datasets) (consulted, Apache-2.0): load\_dataset or pq.read\_table does the full read; fetcher is stdlib only and downloads raw parquet.
 - [BAAI IndustryCorpus2 parent dataset](https://huggingface.co/datasets/BAAI/IndustryCorpus2) (consulted, Apache-2.0 (gated)): All 31 industries; the finance subset is the ungated standalone repo used here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

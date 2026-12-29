@@ -13,7 +13,7 @@ Pages from The Pensions Regulator's site: codes of practice (funding and investm
 | Homepage | [https://www.thepensionsregulator.gov.uk/en/document-library](https://www.thepensionsregulator.gov.uk/en/document-library) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | TPR website terms (no open licence stated) (redistribution: unknown) |
+| License | TPR website terms (no open licence stated) (redistribution: unknown) |
 | Size (est.) | 88.0 MB; 3.3M tokens; text, medium confidence |
 | Coverage | 2005 (TPR guidance archive) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Pages from The Pensions Regulator's site: codes of practice (funding and investm
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [TPR website terms (no open licence stated)](https://www.thepensionsregulator.gov.uk/website-policies/terms-and-conditions). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: No published limit; per-host throttle in the helper. The stock pytho
 
 None found. Searched: GitHub and PyPI (thepensionsregulator scraper); TPR publishes an XML sitemap and no API or bulk dataset for these documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

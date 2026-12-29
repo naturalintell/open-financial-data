@@ -13,7 +13,7 @@ The french\_admin\_site part of Pleias' Open Government dataset: about 8.2 milli
 | Homepage | [https://huggingface.co/datasets/AgentPublic/open\_government](https://huggingface.co/datasets/AgentPublic/open_government) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 on the dataset card; documents are French public-sector open data (Licence Ouverte 2.0 or public domain) per Pleias (redistribution: conditional) |
+| License | Apache-2.0 on the dataset card; documents are French public-sector open data (Licence Ouverte 2.0 or public domain) per Pleias (redistribution: conditional) |
 | Size (est.) | 100.0 GB; 1.9B tokens counted (2.3B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to 2024 |
 | Updated | static snapshot (Open Government v1, 2025) |
@@ -31,7 +31,7 @@ The french\_admin\_site part of Pleias' Open Government dataset: about 8.2 milli
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 on the dataset card; documents are French public-sector open data (Licence Ouverte 2.0 or public domain) per Pleias](https://huggingface.co/datasets/AgentPublic/open_government). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face CDN, no key
 - [Pleias Common Corpus paper (arXiv 2506.01732)](https://arxiv.org/abs/2506.01732) (consulted, CC BY 4.0): Documents the OpenGovernment collection and its token counts.
 - [DINUM / data.gouv.fr French public-sector sites](https://www.data.gouv.fr/) (not used, Licence Ouverte 2.0): Original publishers; a re-crawl of 370 hosts would be difficulty 3 or 4.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

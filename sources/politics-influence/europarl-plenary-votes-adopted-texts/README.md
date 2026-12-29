@@ -13,7 +13,7 @@ European Parliament plenary sittings and what happened in them: every vote resul
 | Homepage | [https://data.europarl.europa.eu/](https://data.europarl.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (EP Open Data Portal) (redistribution: conditional) |
+| License | CC BY 4.0 (EP Open Data Portal) (redistribution: conditional) |
 | Size (est.) | 450.0 MB; 120.0M tokens counted (150.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2004 to present |
 | Updated | after each plenary session |
@@ -31,7 +31,7 @@ European Parliament plenary sittings and what happened in them: every vote resul
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (EP Open Data Portal)](https://data.europarl.europa.eu/en/terms-and-conditions). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: The API limits requests per endpoint; the http helper throttles and 
 - [EP Open Data Portal API documentation](https://data.europarl.europa.eu/en/developer-corner/opendata-api) (used, CC BY 4.0): OpenAPI v2 specification.
 - [HowTheyVote.eu](https://github.com/HowTheyVote/data) (consulted, CC BY-SA / ODbL): Community-maintained dataset of EP roll-call votes with MEP positions (parsed from the same plenary minutes).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

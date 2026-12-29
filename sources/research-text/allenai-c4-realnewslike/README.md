@@ -13,7 +13,7 @@ About 13.8 million cleaned English news-style pages (body text, URL and crawl ti
 | Homepage | [https://huggingface.co/datasets/allenai/c4](https://huggingface.co/datasets/allenai/c4) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (compilation); article text remains the publishers' copyright (redistribution: conditional) |
+| License | ODC-By 1.0 (compilation); article text remains the publishers' copyright (redistribution: conditional) |
 | Size (est.) | 36.5 GB; 0 tokens counted (610.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2018 to 2019 |
 | Updated | static (one 2019 snapshot) |
@@ -31,7 +31,7 @@ About 13.8 million cleaned English news-style pages (body text, URL and crawl ti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (compilation); article text remains the publishers' copyright](https://huggingface.co/datasets/allenai/c4). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: Keyless Hugging Face resolve URLs; no published per-file limit; the 
 - [allenai/c4 dataset card and loader](https://huggingface.co/datasets/allenai/c4) (consulted, ODC-By 1.0): Documents the realnewslike variant; the fetcher lists the tree API and downloads shards directly, no loader needed.
 - [Raffel et al. C4 / T5 preprocessing (tensorflow\_datasets c4)](https://www.tensorflow.org/datasets/catalog/c4) (consulted, Apache-2.0): Source of the document counts per variant and of the RealNews domain filter.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

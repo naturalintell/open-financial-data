@@ -6,14 +6,14 @@ Council of the Inspectors General on Integrity and Efficiency (CIGIE) · US · [
 
 The single repository for reports of about 70 federal Offices of Inspector General: audits, inspections, evaluations, investigations summaries, semiannual reports and open recommendations, with monetary findings (questioned costs, funds put to better use). For financial agencies it covers Treasury, SEC, FDIC, Fed/CFPB, FHFA, SBA, HUD and Education OIGs, so it is the best single index of agency failures and fraud findings. Tens of thousands of reports.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.oversight.gov/reports](https://www.oversight.gov/reports) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.0 GB; 21.5M tokens counted (43.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Ask CIGIE (https://www.oversight.gov/contact) for a bulk export or API access for research use.
 3. 3. Alternatively collect per-OIG pages directly (SEC OIG, FDIC OIG, Treasury OIG, FHFA OIG); fdic-oig-reports and fed-oig-reports already do this for two of them.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.oversight.gov/about). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Not usable: the site answers HTTP 406 to scripted clients.
 - [Internet Archive us-inspectors-general bulk collection (via Pile of Law)](https://archive.org/details/us-inspectors-general.bulk) (consulted, public domain): 2014-era snapshot of IG reports; fetched by pile-of-law-oig-reports.
 - [Oversight.gov data documentation](https://www.oversight.gov/) (consulted, public domain): No public API documented.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

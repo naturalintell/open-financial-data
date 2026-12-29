@@ -13,7 +13,7 @@ Entity-level tax data for large companies, named: total income, taxable income a
 | Homepage | [https://data.gov.au/data/dataset/corporate-transparency](https://data.gov.au/data/dataset/corporate-transparency) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution (3.0 AU for corporate-transparency; 2.5 AU for public CbC) (redistribution: open) |
+| License | Creative Commons Attribution (3.0 AU for corporate-transparency; 2.5 AU for public CbC) (redistribution: open) |
 | Size (est.) | 40.0 MB; 2.7M tokens; tabular, high confidence |
 | Coverage | 2013-14 to 2024-25 (public CbC: 2025) |
 | Updated | annual (corporate transparency report each autumn; public CbC annual from 2025) |
@@ -31,7 +31,7 @@ Entity-level tax data for large companies, named: total income, taxable income a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (3.0 AU for corporate-transparency; 2.5 AU for public CbC)](https://creativecommons.org/licenses/by/3.0/au/). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; CKAN package\_show on data.gov.au is keyless. Files
 - [charlievo/ato-corporate-tax-analysis](https://github.com/charlievo/ato-corporate-tax-analysis) (consulted, none stated): Analysis of the 2023-24 file; confirms the column layout (Name, ABN, Total income, Taxable income, Tax payable).
 - [data.gov.au CKAN API (official)](https://data.gov.au/data/api/3/action/package_show?id=corporate-transparency) (used, CC-BY): Resource list read from package\_show so new years are picked up automatically.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

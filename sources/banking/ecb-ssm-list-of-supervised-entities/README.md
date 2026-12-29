@@ -13,7 +13,7 @@ Dated Excel snapshots of every significant supervised entity and group directly 
 | Homepage | [https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html](https://www.bankingsupervision.europa.eu/banking/list/html/index.en.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (acknowledge source) (redistribution: conditional) |
+| License | ECB reuse policy (acknowledge source) (redistribution: conditional) |
 | Size (est.) | 17.0 MB; 384.0K tokens counted (3.2M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2020 to present |
 | Updated | several times a year |
@@ -31,7 +31,7 @@ Dated Excel snapshots of every significant supervised entity and group directly 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (acknowledge source)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented
 
 - [7feilee/eufinreg](https://github.com/7feilee/eufinreg) (consulted, see repo): Notes that the ECB list is published at a URL whose date segment changes each release; confirms no bulk API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

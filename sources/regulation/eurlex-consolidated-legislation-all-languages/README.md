@@ -13,7 +13,7 @@ Consolidated versions of regulations, directives and decisions: the text of an a
 | Homepage | [https://eur-lex.europa.eu/collection/eu-law/consol-act.html](https://eur-lex.europa.eu/collection/eu-law/consol-act.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (EUR-Lex reuse) / Commission Decision 2011/833/EU (redistribution: open) |
+| License | CC BY 4.0 (EUR-Lex reuse) / Commission Decision 2011/833/EU (redistribution: open) |
 | Size (est.) | 38.0 GB; 135.0M tokens counted (1.4B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1952 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Consolidated versions of regulations, directives and decisions: the text of an a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (EUR-Lex reuse) / Commission Decision 2011/833/EU](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Cellar is open; no stated limit
 - [EUR-Lex data dump](https://datadump.publications.europa.eu/) (not used, CC BY 4.0): EU Login required; sector 3 acts in force only.
 - [michalovadek/eurlex (R package)](https://github.com/michalovadek/eurlex) (consulted, GPL-3 (do not copy code)): R client for the same SPARQL and Cellar routes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

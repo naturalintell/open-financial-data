@@ -13,7 +13,7 @@ Quarterly aggregate data on authorised push payment (APP) scam claims and reimbu
 | Homepage | [https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/](https://www.psr.org.uk/information-for-consumers/app-scams-reimbursement-dashboard/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | PSR website copyright terms (PSR-owned; personal or internal organisational use) (redistribution: not allowed) |
+| License | PSR website copyright terms (PSR-owned; personal or internal organisational use) (redistribution: not allowed) |
 | Size (est.) | 5.5 MB; 35.0K tokens; mixed, low confidence |
 | Coverage | 2022 to 2026-Q2 |
 | Updated | quarterly (dashboard); annual (firm-level reports) |
@@ -31,7 +31,7 @@ Quarterly aggregate data on authorised push payment (APP) scam claims and reimbu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PSR website copyright terms (PSR-owned; personal or internal organisational use)](https://www.psr.org.uk/copyright/). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; about 6 pages and 4-6 PDFs.
 - [PSR APP scams publications](https://www.psr.org.uk/our-work/app-scams/app-scams-publications/) (used, n/a): Pages and PDFs fetched directly.
 - [Business Expert UK fraud reimbursement statistics](https://www.businessexpert.co.uk/data/payments/fraud-reimbursement-statistics/) (consulted, unknown): Third-party CSV transcription of the PSR figures; useful to check parsing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

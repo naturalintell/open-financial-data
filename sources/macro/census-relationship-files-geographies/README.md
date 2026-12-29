@@ -13,7 +13,7 @@ Pipe-delimited relationship (crosswalk) files that pair every 2020 census geogra
 | Homepage | [https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.2 GB; 477.0M tokens; tabular, medium confidence |
 | Coverage | 2010 to 2020 geography (ACS 2023 CBSA vintage) |
 | Updated | decennial vintages, with occasional refreshes (CBSA files follow ACS vintages) |
@@ -31,7 +31,7 @@ Pipe-delimited relationship (crosswalk) files that pair every 2020 census geogra
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -92,7 +92,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census relationship file documentation](https://www.census.gov/programs-surveys/geography/technical-documentation/records-layout.html) (consulted, public domain): Record layouts confirmed the column set; the files themselves are the bulk source.
 - [uscensusbureau/geocorr style crosswalk tools (MCDC Geocorr)](https://mcdc.missouri.edu/applications/geocorr2022.html) (not used, free to use): Population-weighted alternative; catalogued separately as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

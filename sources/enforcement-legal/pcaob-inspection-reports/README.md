@@ -6,14 +6,14 @@ Public Company Accounting Oversight Board (PCAOB) · US · [Enforcement, sanctio
 
 Per-firm inspection reports from 2004 on (annual for the largest firms, triennial for others): audit deficiencies by auditing standard and issuer, the share of audits reviewed with deficiencies, and Part II quality-control criticisms once public. Since April 2025 the PCAOB also posts the findings as CSV, XML and JSON datasets (Part I.A, Part I.B, firm level), refreshed quarterly.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pcaobus.org/oversight/inspections/firm-inspection-reports](https://pcaobus.org/oversight/inspections/firm-inspection-reports) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | PCAOB website terms of use (redistribution: unknown) |
+| License | PCAOB website terms of use (redistribution: unknown) |
 | Size (est.) | 110.0 MB; 8.0M tokens; mixed, low confidence |
 | Coverage | 2004 to present |
 | Updated | quarterly |
@@ -24,7 +24,7 @@ Per-firm inspection reports from 2004 on (annual for the largest firms, triennia
 
 There is no fetcher. pcaobus.org (including the firm-inspection-reports page and dataset links) returns an HTTP 403 Cloudflare challenge to scripted clients, and the direct file URLs of the datasets could not be discovered without the page. Passing the challenge would be bot-detection bypass. A third-party Hugging Face card (emperor-mew/pcaob-inspections) points to a commercial API of unverified accuracy and was not used.
 
-## Licence
+## License
 
 [PCAOB website terms of use](https://pcaobus.org/about/terms-of-use). Redistribution: **unknown**.
 
@@ -62,7 +62,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

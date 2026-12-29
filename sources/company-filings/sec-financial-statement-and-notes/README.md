@@ -13,7 +13,7 @@ Extension of the Financial Statement Data Sets that adds the footnote text block
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets](https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 156.0 GB; 25.2B tokens counted (42.0B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2009 Q1 to 2026-11 |
 | Updated | monthly (quarterly before 2025 Q4) |
@@ -37,7 +37,7 @@ Extension of the Financial Statement Data Sets that adds the footnote text block
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [secfsdstools](https://github.com/HansjoergW/sec-fincancial-statement-data-set) (consulted, Apache-2.0): Python tooling to download, index and query the DERA Financial Statement data sets; confirms URL patterns and table layouts.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

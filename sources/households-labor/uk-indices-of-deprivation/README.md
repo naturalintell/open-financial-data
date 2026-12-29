@@ -13,7 +13,7 @@ The official relative measure of deprivation for each of England's roughly 33,00
 | Homepage | [https://www.gov.uk/government/collections/english-indices-of-deprivation](https://www.gov.uk/government/collections/english-indices-of-deprivation) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 37.3 MB; 11.7M tokens; tabular, high confidence |
 | Coverage | 2010 to 2025 |
 | Updated | every 4-6 years (2010, 2015, 2019, 2025) |
@@ -31,7 +31,7 @@ The official relative measure of deprivation for each of England's roughly 33,00
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; GOV.UK content API plus assets.publishing.service.g
 - [GOV.UK content API](https://content-api.publishing.service.gov.uk/reference.html) (used, OGL v3.0): Used to enumerate attachments per release instead of scraping the HTML page.
 - [mySociety composite IMD (UK-wide)](https://github.com/mysociety/composite_uk_imd) (consulted, MIT): UK-wide composite across England, Wales, Scotland and Northern Ireland; lead for non-English indices.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

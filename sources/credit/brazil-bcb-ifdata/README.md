@@ -13,7 +13,7 @@ IF.data publishes quarterly reports (since 2000) for each Brazilian prudential c
 | Homepage | [https://www3.bcb.gov.br/ifdata/](https://www3.bcb.gov.br/ifdata/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC Open Database License (ODbL), as declared on the BCB open data portal (redistribution: conditional) |
+| License | ODC Open Database License (ODbL), as declared on the BCB open data portal (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 800.0M tokens; tabular, low confidence |
 | Coverage | 2000-Q1 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ IF.data publishes quarterly reports (since 2000) for each Brazilian prudential c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC Open Database License (ODbL), as declared on the BCB open data portal](https://dadosabertos.bcb.gov.br/dataset/ifdata---dados-selecionados-de-instituies-financeiras). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Not documented.
 - [python-bcb IFDATA module](https://wilsonfreitas.github.io/python-bcb/ifdata.html) (used, MIT): Parameter conventions (AnoMes, TipoInstituicao 1\|2\|3, Relatorio as string).
 - [enzoomoreira/ifdata-bcb](https://github.com/enzoomoreira/ifdata-bcb) (consulted, unknown): Downloads IFDATA as CSV via \$format=text/csv with parameter aliases; documentation read, code not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

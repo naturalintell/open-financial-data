@@ -13,7 +13,7 @@ Keyless API over Brazil's modern public-procurement data: one record per purchas
 | Homepage | [https://dadosabertos.compras.gov.br/swagger-ui/index.html](https://dadosabertos.compras.gov.br/swagger-ui/index.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Brazilian federal open data policy (Decreto 8.777/2016; free reuse with source attribution) (redistribution: open) |
+| License | Brazilian federal open data policy (Decreto 8.777/2016; free reuse with source attribution) (redistribution: open) |
 | Size (est.) | 67.0 GB; 15.0B tokens; tabular, low confidence |
 | Coverage | 2021-10 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Keyless API over Brazil's modern public-procurement data: one record per purchas
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Brazilian federal open data policy (Decreto 8.777/2016; free reuse with source attribution)](https://dados.gov.br/dados/conjuntos-dados/compras-gov-br-modulo-contratacoes). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None stated; the service returned empty responses when probed in rap
 - [PNCP consulta API](https://pncp.gov.br/api/consulta/swagger-ui/index.html) (not used, open data): The broader national portal API (all government levels); timed out when checked, a lead.
 - [open-contracting/kingfisher-collect](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): Has Brazil spiders; none for this API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

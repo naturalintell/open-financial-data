@@ -13,7 +13,7 @@ Course materials from about 80 MIT economics (14.xx), finance (15.40x to 15.45x)
 | Homepage | [https://ocw.mit.edu/](https://ocw.mit.edu/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-NC-SA 4.0 (unless a file states otherwise) (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 (unless a file states otherwise) (redistribution: conditional) |
 | Size (est.) | 800.0 MB; 6.0M tokens; text, low confidence |
 | Coverage | 2002 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Course materials from about 80 MIT economics (14.xx), finance (15.40x to 15.45x)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 (unless a file states otherwise)](https://ocw.mit.edu/pages/privacy-and-terms-of-use/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 - [OCW course download zips](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/download/) (used, CC BY-NC-SA): Official bulk download per course, read with Range requests.
 - [mitodl ocw-data and ocw-hugo-themes](https://github.com/mitodl/ocw-hugo-themes) (consulted, BSD-3-Clause): Structure of the exported course site (data.json, resources/).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Certified Financial Planner Board of Standards, Inc. · US · [Entities, ownersh
 
 The CFP Board's public lookup of individuals who hold or held the CFP certification: certification status, firm, and the public record of sanctions and disciplinary actions CFP Board has published. The professional-credential layer for personal financial advisers, which sits above SEC/FINRA registration and joins to them by name and firm.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.cfp.net/verify-a-cfp-professional](https://www.cfp.net/verify-a-cfp-professional) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | CFP Board website terms (not reviewed in full) (redistribution: unknown) |
+| License | CFP Board website terms (not reviewed in full) (redistribution: unknown) |
 | Size (est.) | 100.0 MB; 30.0M tokens; tabular, low confidence |
 | Coverage | unknown to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. If granted, record the delivery method here and implement the fetcher against it.
 3. Otherwise use the SEC IAPD feeds (sec-iapd-compilation-feeds) and FINRA data, which carry the same advisers with CRD numbers.
 
-## Licence
+## License
 
 [CFP Board website terms (not reviewed in full)](https://www.cfp.net/terms-of-use). Redistribution: **unknown**.
 
@@ -64,7 +64,7 @@ Rate limit: Not documented.
 
 - [CFP Board Terms of Use (read in full by a later check)](https://www.cfp.net/terms-of-use) (consulted, proprietary): Prohibits copying/republishing site content without written consent and any use for machine learning or AI model training; bulk collection is therefore not permitted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

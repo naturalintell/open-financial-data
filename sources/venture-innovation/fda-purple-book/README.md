@@ -13,7 +13,7 @@ Monthly CSV snapshots since January 2020 of every FDA-licensed biological produc
 | Homepage | [https://purplebooksearch.fda.gov/downloads](https://purplebooksearch.fda.gov/downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (FDA), public domain (redistribution: open) |
+| License | US Government work (FDA), public domain (redistribution: open) |
 | Size (est.) | 39.0 MB; 600.0K tokens; tabular, low confidence |
 | Coverage | 2020 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly CSV snapshots since January 2020 of every FDA-licensed biological produc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (FDA), public domain](https://www.fda.gov/about-fda/about-website/website-policies). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; static CSVs of about 0.5 MB.
 - [FDA Purple Book download page](https://purplebooksearch.fda.gov/downloads) (used, public domain): File naming scheme.
 - [openFDA (no Purple Book endpoint)](https://open.fda.gov/data/downloads/) (not used, CC0): openFDA does not carry the Purple Book.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

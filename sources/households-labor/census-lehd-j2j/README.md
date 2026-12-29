@@ -13,7 +13,7 @@ Quarterly flows of workers between employers, industries, states and metros, bui
 | Homepage | [https://lehd.ces.census.gov/data/\#j2j](https://lehd.ces.census.gov/data/#j2j) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 1.9 TB; 108.0B tokens counted (1.1T raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2000 (state dependent) to 2026 Q2 |
 | Updated | quarterly (R\{year\}Q\{n\} folders) |
@@ -31,7 +31,7 @@ Quarterly flows of workers between employers, industries, states and metros, bui
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; static files on lehd.ces.census.gov
 - [Census LEHD J2J download pages and schema (official)](https://lehd.ces.census.gov/data/) (used, public domain): Folder and file naming from the live listings.
 - [Census J2J Explorer](https://j2jexplorer.ces.census.gov/) (not used, public domain): Interactive viewer over the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

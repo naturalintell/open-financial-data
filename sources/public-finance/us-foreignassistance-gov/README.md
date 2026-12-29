@@ -6,14 +6,14 @@ U.S. Department of State / USAID · US · [Public finance, tax & spending](../)
 
 US government-wide foreign assistance transaction data (obligations and disbursements) by agency, country, sector and implementing partner since 2001, including loan and DFC activity. A bilateral aid and concessional-lending ledger complementary to USAspending.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.foreignassistance.gov/data](https://www.foreignassistance.gov/data) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | See publisher terms (redistribution: unknown) |
+| License | See publisher terms (redistribution: unknown) |
 | Size (est.) | —; 300.0M tokens counted (600.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. Full ForeignAssistance.gov dataset: in a normal browser open https://foreignassistance.gov/data and download the complete dataset (CSV or Excel). (Not verifiable from scripts: the page returns 403.)
 3. Place the download in data/us-foreignassistance-gov/manual/ and cross-check totals against usaspending assistance awards.
 
-## Licence
+## License
 
 [See publisher terms](https://www.foreignassistance.gov/data). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 - [IATI Registry publishers usaid, state, dfc, millenniumchallenge](https://iatiregistry.org/publisher/usaid) (consulted, per package (open)): Verified: 208 USAID and 207 State packages in the registry; covered by iati-registry-activity-files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

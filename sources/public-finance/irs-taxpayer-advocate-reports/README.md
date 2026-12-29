@@ -13,7 +13,7 @@ The independent National Taxpayer Advocate's annual reports to Congress (2000-pr
 | Homepage | [https://www.taxpayeradvocate.irs.gov/reports/](https://www.taxpayeradvocate.irs.gov/reports/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.2 GB; 10.0M tokens; text, low confidence |
 | Coverage | 2000 to present |
 | Updated | annual (annual report Dec/Jan, objectives report June, Purple Book Dec) |
@@ -31,7 +31,7 @@ The independent National Taxpayer Advocate's annual reports to Congress (2000-pr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: robots.txt allows all; throttled to 5 req/s.
 
 None found. Searched: GitHub search for taxpayer advocate report scrapers (none); site sitemap used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

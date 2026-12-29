@@ -13,7 +13,7 @@ Tables covering every Canadian patent document since 1869: master record with fi
 | Homepage | [https://open.canada.ca/data/en/dataset/fe1dfbb9-0fc3-42ca-b2a9-6ca4c05dbac9](https://open.canada.ca/data/en/dataset/fe1dfbb9-0fc3-42ca-b2a9-6ca4c05dbac9) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 109.0 GB; 16.4B tokens counted (27.3B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1869 to 2024-10 |
 | Updated | quarterly (CIPO paused the Jan-Mar 2025 refresh; latest snapshot on the portal is 2024-10-11) |
@@ -31,7 +31,7 @@ Tables covering every Canadian patent document since 1869: master record with fi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; static files at opic-cipo.ca, Range supported
 - [CIPO IP Horizons researcher datasets and data dictionary](https://www.ised-isde.canada.ca/site/canadian-intellectual-property-office/en/canadian-intellectual-property-statistics/patent-data-bibliographic-and-full-text-csv-and-txt) (used, OGL-Canada): File naming and table layout (PT\_main, PT\_claim, PT\_disclosure, ...) from the official page and data dictionary.
 - [Open Government Portal CKAN API record](https://open.canada.ca/data/en/dataset/fe1dfbb9-0fc3-42ca-b2a9-6ca4c05dbac9) (used, OGL-Canada): package\_show returns the current resource URLs, which the fetcher uses.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Johannesburg Stock Exchange (JSE) · ZA · [Company filings & registries](../)
 
 SENS is the JSE's regulatory news service: results, trading statements, dealings in securities, director changes, corporate actions and cautionary notices of every JSE issuer, with PDF attachments. English. The main continuous-disclosure stream for South African equities.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.jse.co.za/](https://www.jse.co.za/) |
 | Access | portal, paid |
 | Difficulty | 5 of 5 |
-| Licence | JSE market data licence (commercial) (redistribution: not allowed) |
+| License | JSE market data licence (commercial) (redistribution: not allowed) |
 | Size (est.) | 5.0 GB; 1.0B tokens; text, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. State the intended use (corpus building) and ask explicitly whether redistribution of derived text is permitted.
 3. Once files arrive, place them under .cache/south-africa-jse-sens/ and write a loader; no fetcher is possible without a licence.
 
-## Licence
+## License
 
 [JSE market data licence (commercial)](https://www.jse.co.za/services/market-data). Redistribution: **not allowed**.
 
@@ -73,7 +73,7 @@ Rate limit: Unknown
 
 - [SENS aggregators (Moneyweb, Sharenet, Profile Data)](https://www.moneyweb.co.za/) (not used, commercial/terms prohibit scraping): Re-publish SENS; not an open mirror.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

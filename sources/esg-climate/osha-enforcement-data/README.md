@@ -13,7 +13,7 @@ OSHA inspection case details (establishment, NAICS/SIC, inspection type and scop
 | Homepage | [https://data.dol.gov/data-catalog/OSHA/inspection](https://data.dol.gov/data-catalog/OSHA/inspection) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 9.0 GB; 3.0B tokens; mixed, low confidence |
 | Coverage | 1972 to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ OSHA inspection case details (establishment, NAICS/SIC, inspection type and scop
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: Free key. DOL v4 returns at most 10,000 records or 5 MB per request,
 - [storydrivendatasets-pre-2022-archive/osha-enforcement-wrangler](https://github.com/storydrivendatasets-pre-2022-archive/osha-enforcement-wrangler) (consulted, see repository): Mirror/wrangler of all enforcement catalogue CSVs into SQLite.
 - [PublicI/osha-fatality-inspections](https://github.com/PublicI/osha-fatality-inspections) (consulted, see repository): Center for Public Integrity's fatality inspection pipeline using the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

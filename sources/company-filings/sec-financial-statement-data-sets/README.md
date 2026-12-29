@@ -13,7 +13,7 @@ Quarterly zips of numeric data extracted from every XBRL financial statement: SU
 | Homepage | [https://www.sec.gov/dera/data/financial-statement-data-sets.html](https://www.sec.gov/dera/data/financial-statement-data-sets.html) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 30.0 GB; 1.0B tokens counted (10.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2009 Q1 to 2026 Q3 |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Quarterly zips of numeric data extracted from every XBRL financial statement: SU
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [secfsdstools](https://github.com/HansjoergW/sec-fincancial-statement-data-set) (consulted, Apache-2.0): Python tooling to download, index and query the DERA Financial Statement data sets; confirms URL patterns and table layouts.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

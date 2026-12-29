@@ -13,7 +13,7 @@ The Bank of England's long-run UK dataset: hundreds of annual and higher-frequen
 | Homepage | [https://www.bankofengland.co.uk/statistics/research-datasets](https://www.bankofengland.co.uk/statistics/research-datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of England website terms (BoE copyright; non-commercial use; some third-party series) (redistribution: conditional) |
+| License | Bank of England website terms (BoE copyright; non-commercial use; some third-party series) (redistribution: conditional) |
 | Size (est.) | 150.0 MB; 7.5M tokens; tabular, medium confidence |
 | Coverage | 1086 to 2016 |
 | Updated | periodic versions (V3.1 current at test time) |
@@ -31,7 +31,7 @@ The Bank of England's long-run UK dataset: hundreds of annual and higher-frequen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England website terms (BoE copyright; non-commercial use; some third-party series)](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: none documented
 
 - [Bank of England research datasets page](https://www.bankofengland.co.uk/statistics/research-datasets) (used, BoE): Official host.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

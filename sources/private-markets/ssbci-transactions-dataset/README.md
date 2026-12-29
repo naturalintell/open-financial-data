@@ -13,7 +13,7 @@ Transaction-level data on every loan, loan guarantee, collateral support and ven
 | Homepage | [https://catalog.data.gov/dataset/state-small-business-credit-initiative-ssbci-transactions-dataset](https://catalog.data.gov/dataset/state-small-business-credit-initiative-ssbci-transactions-dataset) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.4 MB; 2.4M tokens; tabular, high confidence |
 | Coverage | 2011 to 2016-12-31 |
 | Updated | static (released with the 2016 annual report, 19 October 2016) |
@@ -31,7 +31,7 @@ Transaction-level data on every loan, loan guarantee, collateral support and ven
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usa.gov/government-works). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: none
 
 None found. Searched: GitHub and data.gov searches for SSBCI transaction dataset loaders; Treasury's own data.gov listing is the only access path and the file is a plain CSV, so no scraper is needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

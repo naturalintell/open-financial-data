@@ -13,7 +13,7 @@ Annual and per-commodity ScienceBase data releases behind the Mineral Commodity 
 | Homepage | [https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries](https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US government work, public domain (redistribution: open) |
+| License | US government work, public domain (redistribution: open) |
 | Size (est.) | 4.1 MB; 1.4M tokens; tabular, medium confidence |
 | Coverage | 2022 (MCS editions) to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual and per-commodity ScienceBase data releases behind the Mineral Commodity 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government work, public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 
 - [sciencebasepy](https://github.com/usgs/sciencebasepy) (consulted, CC0-1.0): Official client; catalogue REST API used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

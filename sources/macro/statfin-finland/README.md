@@ -13,7 +13,7 @@ About 1,500 StatFin tables: national accounts, prices, labour, balance of paymen
 | Homepage | [https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/](https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 2.8 GB; 1.0B tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | continuous (per table) |
@@ -31,7 +31,7 @@ About 1,500 StatFin tables: national accounts, prices, labour, balance of paymen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: 10 requests per 10 seconds; 120,000 cells per query
 
 - [PxWeb API documentation](https://pxdata.stat.fi/api1.html) (used, CC BY 4.0): Query format and limits.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

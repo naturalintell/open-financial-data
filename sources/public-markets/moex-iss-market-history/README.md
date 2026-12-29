@@ -13,7 +13,7 @@ MOEX's Informational and Statistical Server (ISS) is a keyless web API that serv
 | Homepage | [https://www.moex.com/a2920](https://www.moex.com/a2920) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | MOEX website agreement and market data policy (archive data for individual use) (redistribution: not allowed) |
+| License | MOEX website agreement and market data policy (archive data for individual use) (redistribution: not allowed) |
 | Size (est.) | 2.6 GB; 1.1B tokens; tabular, low confidence |
 | Coverage | 1997-03 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ MOEX's Informational and Statistical Server (ISS) is a keyless web API that serv
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MOEX website agreement and market data policy (archive data for individual use)](https://www.moex.com/en/datapolicy/). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: Not published; the server is slow from outside Russia (about 2-5 s p
 - [WLM1ke/apimoex](https://github.com/WLM1ke/apimoex) (consulted, MIT): Community Python client for ISS; confirmed endpoint shapes and history paging.
 - [finmap-org/data-russia](https://github.com/finmap-org/data-russia) (not used, unknown): Mirror of MOEX data in a GitHub repo; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

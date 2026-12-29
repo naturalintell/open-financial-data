@@ -13,7 +13,7 @@ Six-hourly best-track records (position, maximum wind, central pressure, wind ra
 | Homepage | [https://www.nhc.noaa.gov/data/\#hurdat](https://www.nhc.noaa.gov/data/#hurdat) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (NOAA), public domain (redistribution: open) |
+| License | US Government work (NOAA), public domain (redistribution: open) |
 | Size (est.) | 11.2 MB; 4.4M tokens; tabular, high confidence |
 | Coverage | 1851 (Atlantic), 1949 (Pacific) to 2025 season |
 | Updated | annual (post-season best-track release, dated files) |
@@ -31,7 +31,7 @@ Six-hourly best-track records (position, maximum wind, central pressure, wind ra
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (NOAA), public domain](https://www.weather.gov/disclaimer). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published; two small text files.
 - [tropycal](https://github.com/tropycal/tropycal) (consulted, MIT): Python reader for HURDAT2 and IBTrACS; confirmed the file layout (header line plus data lines, N/S/E/W coordinates, -999 for missing).
 - [NHC HURDAT2 format documentation](https://www.nhc.noaa.gov/data/hurdat/hurdat2-format-atlantic.pdf) (consulted, US Gov): Field definitions for the data lines.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

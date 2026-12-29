@@ -13,7 +13,7 @@ Plain-text releases of the market-moving USDA statistical reports: Crop Producti
 | Homepage | [https://esmis.nal.usda.gov/](https://esmis.nal.usda.gov/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US government work, public domain (redistribution: open) |
+| License | US government work, public domain (redistribution: open) |
 | Size (est.) | 360.0 MB; 43.8M tokens counted (73.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1960s to present |
 | Updated | weekly to annual |
@@ -31,7 +31,7 @@ Plain-text releases of the market-moving USDA statistical reports: Crop Producti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government work, public domain](https://www.usda.gov/policies-and-links). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; 5 requests/s
 
 - [ESMIS API (Cornell)](https://usda.library.cornell.edu/) (not used, n/a): Old API returns 410; keyed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

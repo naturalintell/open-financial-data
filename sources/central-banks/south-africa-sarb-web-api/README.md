@@ -13,7 +13,7 @@ Keyless JSON endpoints behind resbank.co.za: the headline indicators (SARB polic
 | Homepage | [https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query](https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | SARB website disclaimer: all rights reserved, no copying without written consent (redistribution: not allowed) |
+| License | SARB website disclaimer: all rights reserved, no copying without written consent (redistribution: not allowed) |
 | Size (est.) | 45.0 MB; 13.5M tokens; tabular, medium confidence |
 | Coverage | 1970 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Keyless JSON endpoints behind resbank.co.za: the headline indicators (SARB polic
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SARB website disclaimer: all rights reserved, no copying without written consent](https://www.resbank.co.za/en/home/quick-links/disclaimer). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 - [SARB Online Statistical Query](https://www.resbank.co.za/en/home/what-we-do/statistics/releases/online-statistical-query) (used, SARB terms): The page calls the SarbWebApi endpoints used here.
 - [sarb / rsarb community clients](https://github.com/search?q=SarbWebApi) (consulted, various): Hobby wrappers around GetTimeseriesObservations.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

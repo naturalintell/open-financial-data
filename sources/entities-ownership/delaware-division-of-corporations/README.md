@@ -6,14 +6,14 @@ State of Delaware, Department of State, Division of Corporations · US-DE · [En
 
 The register of every Delaware corporation, LLC and LP: entity name, file number, incorporation or formation date, entity kind, residency and registered agent, and (by paid request) certified charters, amendments, mergers and good-standing status. Delaware is the legal home of the majority of US public companies and a large share of venture-backed startups, so it is the single most important incorporation record, and the one US state that does not publish it in bulk.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx](https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Delaware public records (no open data licence) (redistribution: unknown) |
+| License | Delaware public records (no open data licence) (redistribution: unknown) |
 | Size (est.) | 500.0 MB; 25.0M tokens; mixed, low confidence |
 | Coverage | 1800s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The register of every Delaware corporation, LLC and LP: entity name, file number
 
 There is no fetcher. No bulk file and no API. The public entity search (icis.corp.delaware.gov) returns one entity per query behind a form and captcha and shows only name, file number, incorporation date, kind and registered agent. Delaware sells certified documents and charter images per request. Automated crawling is not permitted.
 
-## Licence
+## License
 
 [Delaware public records (no open data licence)](https://corp.delaware.gov/). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: n/a
 
 None found. Searched: corp.delaware.gov, data.delaware.gov (only business licences are open), GitHub scrapers for icis.corp.delaware.gov (all single-entity, captcha-bound).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

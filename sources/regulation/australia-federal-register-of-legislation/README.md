@@ -13,7 +13,7 @@ Official register of Commonwealth legislation: about 51,700 in-force titles (4,8
 | Homepage | [https://www.legislation.gov.au/](https://www.legislation.gov.au/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Federal Register of Legislation terms of use) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 (Federal Register of Legislation terms of use) (redistribution: conditional) |
 | Size (est.) | 1.1 GB; 250.0M tokens; text, low confidence |
 | Coverage | 1901 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Official register of Commonwealth legislation: about 51,700 in-force titles (4,8
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Federal Register of Legislation terms of use)](https://www.legislation.gov.au/terms-of-use). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No documented limit; throttled 0.2 s per request, \$top max 500
 - [Federal Register of Legislation API (OData metadata)](https://api.prod.legislation.gov.au/v1/$metadata) (used, CC BY 4.0): Entity sets and document key format used directly.
 - [Open Australian Legal Corpus creator (isaacus-dev)](https://github.com/isaacus-dev/open-australian-legal-corpus-creator) (consulted, MIT (see repo)): Scrapes the same register plus state sites and courts; not used because the API gives authorised EPUB.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

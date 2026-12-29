@@ -13,7 +13,7 @@ Every published and memorandum opinion of the US Tax Court since the court's DAW
 | Homepage | [https://www.ustaxcourt.gov/](https://www.ustaxcourt.gov/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 7.5 GB; 136.0M tokens counted (170.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1986 (API window); about 17,000 opinions, dense from 1995 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every published and memorandum opinion of the US Tax Court since the court's DAW
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ustaxcourt.gov/). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: None published; the fetcher spaces requests at 0.2 s.
 - [InternationalTaxAttorney/tax\_court\_opinion\_search](https://github.com/InternationalTaxAttorney/tax_court_opinion_search) (consulted, see repo): Community Hugging Face dataset of about 14,800 opinions converted to text.
 - [CourtListener bulk data (Free Law Project)](https://www.courtlistener.com/help/api/bulk-data/) (consulted, CC0 / public domain): Court id tax; full-database bulk files only, API requires a token.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

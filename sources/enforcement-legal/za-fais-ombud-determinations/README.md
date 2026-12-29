@@ -13,7 +13,7 @@ About 550 published determinations of the FAIS Ombud against licensed financial 
 | Homepage | [https://www.faisombud.co.za/determinations/](https://www.faisombud.co.za/determinations/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | FAIS Ombud website terms (public determinations) (redistribution: unknown) |
+| License | FAIS Ombud website terms (public determinations) (redistribution: unknown) |
 | Size (est.) | 780.0 MB; 1.8M tokens; text, low confidence |
 | Coverage | 2005/06 to 2025/26 |
 | Updated | irregular (a few per month in the latest years) |
@@ -31,7 +31,7 @@ About 550 published determinations of the FAIS Ombud against licensed financial 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FAIS Ombud website terms (public determinations)](https://www.faisombud.co.za/terms-and-conditions/). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented; one list page and about 540 PDFs (about 780 MB).
 
 - [FAIS Ombud determinations page](https://www.faisombud.co.za/determinations/) (used, n/a): Single-page table scraped directly; no third-party scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

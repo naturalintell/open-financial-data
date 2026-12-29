@@ -13,7 +13,7 @@ Monthly series of outstanding revolving and non-revolving consumer credit, seaso
 | Homepage | [https://www.federalreserve.gov/releases/g19/current/default.htm](https://www.federalreserve.gov/releases/g19/current/default.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (Federal Reserve Board website policy); cite the Board as source (redistribution: open) |
+| License | Public domain (Federal Reserve Board website policy); cite the Board as source (redistribution: open) |
 | Size (est.) | 6.4 MB; 690.0K tokens counted (2.3M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1943 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly series of outstanding revolving and non-revolving consumer credit, seaso
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (Federal Reserve Board website policy); cite the Board as source](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented.
 - [Fed Data Download Program](https://www.federalreserve.gov/datadownload/) (used, public): The documented zip output.
 - [FRED API (G19 series)](https://fred.stlouisfed.org/release?rid=14) (consulted, public): Same data, needs a key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

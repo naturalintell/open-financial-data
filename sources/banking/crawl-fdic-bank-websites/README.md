@@ -13,7 +13,7 @@ What US banks publish about themselves on their own sites: deposit and loan prod
 | Homepage | [https://banks.data.fdic.gov/docs/](https://banks.data.fdic.gov/docs/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Mixed: registry list public; page text is each publisher's copyright (redistribution: conditional) |
+| License | Mixed: registry list public; page text is each publisher's copyright (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 122.9M tokens counted (647.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to present |
 | Updated | Common Crawl: a new crawl about every 4-5 weeks; host list: as its registry |
@@ -48,7 +48,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** DuckDB (MIT) or AWS Athena over the Common Crawl columnar index; curl or boto3 (anonymous s3://commoncrawl) for range reads; trafilatura (Apache-2.0) or the html\_text() in fetch.py for HTML; poppler pdftotext (GPL, used as an external binary only); datatrove MinHash (Apache-2.0) for near-duplicate removal; About 1.5M range requests plus HTML/PDF parsing: roughly 20 CPU-hours; a 32-thread AWS us-east-1 job finishes in an afternoon. The columnar join reads about 10-20 GB of Parquet column chunks per crawl.
 
-## Licence
+## License
 
 [Mixed: registry list public; page text is each publisher's copyright](https://commoncrawl.org/terms-of-use). Redistribution: **conditional**.
 
@@ -100,7 +100,7 @@ Rate limit: data.commoncrawl.org (S3) answers 503 SlowDown when asked too fast: 
 - [FinTral (Bhatia et al. 2024): pretraining data includes the top 5,000 company websites](https://arxiv.org/abs/2402.10986) (consulted, paper): Precedent for company-website text in finance LLM pretraining; selection method not documented there.
 - [Kinne and Axenbeck, Web mining of firm websites (ZEW DP 18-033) and the ARGUS crawler](https://ftp.zew.de/pub/zew-docs/dp/dp18033.pdf) (consulted, paper; crawler licence not verified): Builds a firm-website corpus from a business register's URL field and crawls it, the same registry-to-crawl-list construction done here through an open archive instead of live crawling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

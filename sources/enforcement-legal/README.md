@@ -119,4 +119,4 @@ Enforcement actions, sanctions lists, court opinions, dockets and bankruptcy rec
 | [US Tax Court opinions 1986-2026: 14,914 full texts (Hugging Face andrew-mitchel/tax-court-opinions)](hf-mitchel-us-tax-court-opinions/) | The text of 14,914 opinions of the US Tax Court (regular T.C. opinions, memorandum opinions and summary opinions), primarily 1995 to November 2026… | Tested live | 1 | open | 367.9 MB | 0 |
 | [UK FCA Final Notices and Decision Notices (enforcement outcomes)](uk-fca-final-notices/) | The FCA's statutory notices: \~3,600 Final Notices (fines, bans, withdrawals of authorisation, with statements of facts and breaches) and \~1,900… | Blocked | 5 | not allowed | 1.4 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

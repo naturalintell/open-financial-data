@@ -13,7 +13,7 @@ Annual national survey of 50,000 to 60,000 US adults (about 64,000 in 2020 to 20
 | Homepage | [https://dataverse.harvard.edu/dataverse/cces](https://dataverse.harvard.edu/dataverse/cces) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (Harvard Dataverse default for these datasets) (redistribution: open) |
+| License | CC0 1.0 (Harvard Dataverse default for these datasets) (redistribution: open) |
 | Size (est.) | 1.8 GB; 352.0M tokens counted (440.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2006 to 2025 |
 | Updated | annual (new wave each year, common content released the following spring) |
@@ -31,7 +31,7 @@ Annual national survey of 50,000 to 60,000 US adults (about 64,000 in 2020 to 20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Harvard Dataverse default for these datasets)](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Dataverse default; the host's firewall returns 403 for the stock pyt
 - [Harvard Dataverse API](https://guides.dataverse.org/en/latest/api/) (used, n/a): Search, file-list and datafile access endpoints.
 - [kuriwaki/cces\_cumulative](https://github.com/kuriwaki/cces_cumulative) (consulted, MIT): Builds the cumulative file from yearly files; not needed since the cumulative file itself is on Dataverse.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

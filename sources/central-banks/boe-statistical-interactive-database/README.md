@@ -6,14 +6,14 @@ Bank of England · GB · [Central banks & monetary policy](../)
 
 The Bank of England Statistical Interactive Database (IADB): tens of thousands of series on Bank Rate, SONIA and market rates, sterling exchange rates, gilt yields, effective interest rates on mortgages and deposits, monetary and credit aggregates, bank and building society balance sheets and international reserves. It is the UK counterpart of FRED for money, credit and rates.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.bankofengland.co.uk/boeapps/database/](https://www.bankofengland.co.uk/boeapps/database/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Bank of England Database terms (reproduction under OGL) (redistribution: conditional) |
+| License | Bank of England Database terms (reproduction under OGL) (redistribution: conditional) |
 | Size (est.) | 600.0 MB; 80.0M tokens counted (200.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1694 (some series) to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. For bulk use, take the statistical releases that the Bank publishes as files under https://www.bankofengland.co.uk/statistics (Bankstats, Effective interest rates, Money and credit, Capital issuance), whose pages and files are not covered by the IADB disallow.
 3. 3. Alternatively consume the Bank series republished on DBnomics (id: dbnomics) which is keyless.
 
-## Licence
+## License
 
 [Bank of England Database terms (reproduction under OGL)](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Unknown.
 
 None found. Searched: GitHub/PyPI BoE IADB clients; all call the CSV endpoint that robots.txt disallows, so none are used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

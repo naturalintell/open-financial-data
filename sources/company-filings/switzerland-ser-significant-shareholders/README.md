@@ -13,7 +13,7 @@ Every disclosure notification of significant shareholdings in Swiss-listed compa
 | Homepage | [https://www.ser-ag.com/en/resources/notifications-market-participants/significant-shareholders.html](https://www.ser-ag.com/en/resources/notifications-market-participants/significant-shareholders.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | SIX Exchange Regulation website disclaimer: all rights reserved (redistribution: not allowed) |
+| License | SIX Exchange Regulation website disclaimer: all rights reserved (redistribution: not allowed) |
 | Size (est.) | 112.0 MB; 26.1M tokens; mixed, medium confidence |
 | Coverage | 1998 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every disclosure notification of significant shareholdings in Swiss-listed compa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SIX Exchange Regulation website disclaimer: all rights reserved](https://www.ser-ag.com/en/legal/disclaimer.html). Redistribution: **not allowed**.
 

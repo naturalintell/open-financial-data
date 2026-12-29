@@ -13,7 +13,7 @@ All prepaid account agreements, short-form and long-form fee disclosures that is
 | Homepage | [https://www.consumerfinance.gov/data-research/prepaid-accounts/](https://www.consumerfinance.gov/data-research/prepaid-accounts/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US federal agency publication; underlying agreements are issuer documents (redistribution: unknown) |
+| License | US federal agency publication; underlying agreements are issuer documents (redistribution: unknown) |
 | Size (est.) | 6.1 GB; 50.0M tokens; text, low confidence |
 | Coverage | 2018 (agreement dates; database from 2019) to present |
 | Updated | nightly |
@@ -31,7 +31,7 @@ All prepaid account agreements, short-form and long-form fee disclosures that is
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal agency publication; underlying agreements are issuer documents](https://www.consumerfinance.gov/about-us/privacy/website-privacy-policy/). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented. Akamai edge intermittently answers 403 to scripted 
 - [DataLumos copy of the Prepaid Product Agreements Database (ICPSR project 235681)](https://www.datalumos.org/datalumos/project/235681/version/V1/view) (consulted, see record): Archive of bulk.zip (1.7 GB) and metadata CSV from July 2025; needs a login to download.
 - [CFPB download page](https://www.consumerfinance.gov/data-research/prepaid-accounts/download-agreements/) (used, n/a): Documents the zip, CSV and field definitions; fetcher reads the zip by Range.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

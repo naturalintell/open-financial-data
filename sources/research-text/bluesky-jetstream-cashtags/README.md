@@ -13,7 +13,7 @@ Live public Bluesky posts filtered for cashtags (\$AAPL, \$BTC) and finance keyw
 | Homepage | [https://github.com/bluesky-social/jetstream](https://github.com/bluesky-social/jetstream) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | User-generated content, public AT Protocol; Bluesky Terms of Service and each author's copyright (redistribution: conditional) |
+| License | User-generated content, public AT Protocol; Bluesky Terms of Service and each author's copyright (redistribution: conditional) |
 | Size (est.) | 400.0 MB; 130.0M tokens; text, low confidence |
 | Coverage | 2024 (collection starts when run) to present |
 | Updated | real time (collect continuously; cursor replay is limited to about 72 hours) |
@@ -31,7 +31,7 @@ Live public Bluesky posts filtered for cashtags (\$AAPL, \$BTC) and finance keyw
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [User-generated content, public AT Protocol; Bluesky Terms of Service and each author's copyright](https://bsky.social/about/support/tos). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Public Jetstream instances (jetstream1/2.us-east/us-west.bsky.networ
 - [bluesky-social/jetstream](https://github.com/bluesky-social/jetstream) (used, MIT): Event format, endpoints and cursor semantics.
 - [Bluesky firehose research datasets on Hugging Face (e.g. alpindale/two-million-bluesky-posts, CC0)](https://huggingface.co/datasets/alpindale/two-million-bluesky-posts) (consulted, CC0-1.0): Static samples of the same stream; too small and undated for finance use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

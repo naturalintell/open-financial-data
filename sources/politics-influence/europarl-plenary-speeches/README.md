@@ -13,7 +13,7 @@ Every speech given in European Parliament plenary debates since mid-2021, as a r
 | Homepage | [https://data.europarl.europa.eu/en/developer-corner/opendata-api](https://data.europarl.europa.eu/en/developer-corner/opendata-api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | European Parliament legal notice (CC BY 4.0 for Open Data Portal datasets) (redistribution: open) |
+| License | European Parliament legal notice (CC BY 4.0 for Open Data Portal datasets) (redistribution: open) |
 | Size (est.) | 357.0 MB; 2.1M tokens; text, low confidence |
 | Coverage | 2021-07 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every speech given in European Parliament plenary debates since mid-2021, as a r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [European Parliament legal notice (CC BY 4.0 for Open Data Portal datasets)](https://www.europarl.europa.eu/legal-notice/en/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No key, no documented quota; the API throttles heavy parallelism. A 
 - [European Parliament Open Data Portal API (official)](https://data.europarl.europa.eu/en/developer-corner/opendata-api) (used, CC BY 4.0): OpenAPI spec read directly (speeches endpoint, include-output=xml\_fragment).
 - [EuroParlTextAnalysis / Europarl corpus (Koehn)](https://www.statmt.org/europarl/) (not used, free for research): Static parallel corpus 1996-2011; this source is the current API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Complete official database of Republic of China (Taiwan) laws (1,351 acts) and a
 | Homepage | [https://law.moj.gov.tw/](https://law.moj.gov.tw/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Taiwan Government Open Data License 1.0 (redistribution: conditional) |
+| License | Taiwan Government Open Data License 1.0 (redistribution: conditional) |
 | Size (est.) | 214.0 MB; 12.0M tokens; text, low confidence |
 | Coverage | 1947 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Complete official database of Republic of China (Taiwan) laws (1,351 acts) and a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Taiwan Government Open Data License 1.0](https://data.gov.tw/license). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None; four bulk downloads
 - [MOJ Laws and Regulations Database open data page](https://law.moj.gov.tw/api/swagger/index.html) (used, Government Open Data License 1.0): Official bundle URLs used directly.
 - [g0v law-related projects (e.g. LawsTW, kong0107/mojLawSplitJSON)](https://github.com/kong0107/mojLawSplitJSON) (consulted, MIT-style / see repo): Splits the same MOJ bundle per law; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

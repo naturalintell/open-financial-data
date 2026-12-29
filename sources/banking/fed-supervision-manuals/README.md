@@ -13,7 +13,7 @@ The Fed's examiner manuals: Bank Holding Company Supervision Manual, Commercial 
 | Homepage | [https://www.federalreserve.gov/publications/supmanual.htm](https://www.federalreserve.gov/publications/supmanual.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 29.2 MB; 2.1M tokens; text, medium confidence |
 | Coverage | current editions to present |
 | Updated | semiannual |
@@ -31,7 +31,7 @@ The Fed's examiner manuals: Bank Holding Company Supervision Manual, Commercial 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: No limit documented; about 8 whole-manual PDFs.
 
 - [Fed supervision manuals page (official)](https://www.federalreserve.gov/publications/supmanual.htm) (used, public domain): Direct PDF links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

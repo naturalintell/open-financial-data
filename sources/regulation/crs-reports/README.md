@@ -13,7 +13,7 @@ Nonpartisan analyst reports, issue briefs (In Focus), insights and legal sidebar
 | Homepage | [https://www.everycrsreport.com/download.html](https://www.everycrsreport.com/download.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Congress work product; CRS reports are not copyrighted but may include third-party material (redistribution: conditional) |
+| License | US Congress work product; CRS reports are not copyrighted but may include third-party material (redistribution: conditional) |
 | Size (est.) | 12.3 GB; 120.0M tokens; text, low confidence |
 | Coverage | 1970s (mostly 1996-present; a few pre-1990) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Nonpartisan analyst reports, issue briefs (In Focus), insights and legal sidebar
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Congress work product; CRS reports are not copyrighted but may include third-party material](https://www.everycrsreport.com/about.html). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: No key; the archive is static files on a CDN. Use the listed bulk sc
 - [alexanderfurnas/Every\_CRS\_scraper](https://github.com/alexanderfurnas/Every_CRS_scraper) (not used, MIT): 2018 scraper of the same archive; stale.
 - [alexanderfurnas/Every\_CRS\_scraper](https://github.com/alexanderfurnas/Every_CRS_scraper) (not used, MIT): 2018 scraper of the same archive; stale.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

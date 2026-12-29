@@ -13,7 +13,7 @@ Every line of the US tariff schedule (about 36,000 rows from 2-digit chapter hea
 | Homepage | [https://hts.usitc.gov/](https://hts.usitc.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 12.9 MB; 3.5M tokens; mixed, high confidence |
 | Coverage | 2018 to present |
 | Updated | irregular, 20-30 revisions per year (187 releases listed) |
@@ -31,7 +31,7 @@ Every line of the US tariff schedule (about 36,000 rows from 2-digit chapter hea
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usitc.gov/policies/). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; whole schedule is a single 12.6 MB response
 - [USITC HTS REST API (official, used by hts.usitc.gov)](https://hts.usitc.gov/reststop/) (used, public domain): exportList and releaseList endpoints found from the site's own REST routes and verified live.
 - [hts-api / usitc-hts wrappers on GitHub](https://github.com/search?q=hts.usitc.gov+reststop&type=code) (consulted, various): Several small scripts use exportList the same way; none needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

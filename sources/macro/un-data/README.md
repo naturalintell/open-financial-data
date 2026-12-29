@@ -13,7 +13,7 @@ The official UN database behind the 17 Sustainable Development Goals: about 710 
 | Homepage | [https://unstats.un.org/sdgs/dataportal](https://unstats.un.org/sdgs/dataportal) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | UN terms of use (attribution required) (redistribution: conditional) |
+| License | UN terms of use (attribution required) (redistribution: conditional) |
 | Size (est.) | 640.0 MB; 160.3M tokens counted (229.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990 (series dependent) to present |
 | Updated | two releases a year (2026.Q3.G.01 live) with periodic corrections |
@@ -31,7 +31,7 @@ The official UN database behind the 17 Sustainable Development Goals: about 710 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [UN terms of use (attribution required)](https://www.un.org/en/about-us/copyright). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: No key; polite client spacing of 0.2 s. The CSV endpoint pads respon
 - [SDG Global Database bulk export (official)](https://unstats.un.org/sdgs/dataportal/database) (consulted, UN terms): Portal for the same data; the API is easier to automate.
 - [cwtravisyip/unsd\_global\_database](https://github.com/cwtravisyip/unsd_global_database) (not used, none stated): Small personal scraper of the same API; no licence, so only referenced.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

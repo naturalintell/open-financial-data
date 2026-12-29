@@ -13,7 +13,7 @@ Static CSV reference files on nsearchives.nseindia.com: every listed equity with
 | Homepage | [https://www.nseindia.com/market-data/securities-available-for-trading](https://www.nseindia.com/market-data/securities-available-for-trading) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | NSE terms of use (redistribution: unknown) |
+| License | NSE terms of use (redistribution: unknown) |
 | Size (est.) | 1.0 MB; 368.0K tokens; tabular, high confidence |
 | Coverage | current snapshot to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Static CSV reference files on nsearchives.nseindia.com: every listed equity with
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NSE terms of use](https://www.nseindia.com/regulations/terms-and-conditions). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: None published; NSE blocks aggressive scraping of nseindia.com APIs 
 
 - [jugaad-data / nsepython](https://github.com/jugaad-py/jugaad-data) (consulted, MIT): Confirmed archive URL patterns; these libraries mostly wrap the cookie-protected nseindia.com API, which is not needed here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

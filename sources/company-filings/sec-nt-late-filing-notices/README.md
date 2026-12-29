@@ -13,7 +13,7 @@ Notifications of late filing under Exchange Act Rule 12b-25: a company states th
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/edgar-form-types](https://www.sec.gov/search-filings/edgar-search-assistance/edgar-form-types) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.6 GB; 0 tokens counted (620.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Notifications of late filing under Exchange Act Rule 12b-25: a company states th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 - [sec-form-25-delistings (this repo)](https://www.sec.gov/Archives/edgar/full-index/) (used, public domain): Same quarterly form.idx plus complete submission text method; prefix match on 'NT '.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

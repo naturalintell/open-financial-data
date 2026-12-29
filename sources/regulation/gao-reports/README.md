@@ -13,7 +13,7 @@ Audit, evaluation and investigative reports and congressional testimony from the
 | Homepage | [https://www.govinfo.gov/app/collection/gaoreports](https://www.govinfo.gov/app/collection/gaoreports) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 900.0 MB; 215.0M tokens; text, medium confidence |
 | Coverage | 1989 to 2008 (full text via GovInfo); RSS covers the most recent weeks |
 | Updated | daily at gao.gov; GovInfo collection is closed at 2008 |
@@ -31,7 +31,7 @@ Audit, evaluation and investigative reports and congressional testimony from the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.gao.gov/copyright). Redistribution: **open**.
 
@@ -100,7 +100,7 @@ Rate limit: GovInfo content: no key, no documented limit. www.gao.gov returns 40
 - [GAO website](https://www.gao.gov/reports-testimonies) (not used, public domain): Returns 403 Access Denied to all non-browser clients tested (HTML, PDF, robots.txt); not bypassed.
 - [GitHub search: GAO reports scraper](https://github.com/search?q=gao.gov+reports+scraper&type=repositories) (not used, various): Community scrapers target gao.gov directly with browser headers, which this project does not copy.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

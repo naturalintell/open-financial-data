@@ -13,7 +13,7 @@ About 64,000 RBI press releases by sequential id: monetary policy statements and
 | Homepage | [https://www.rbi.org.in/Scripts/BS\_PressReleaseDisplay.aspx](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | RBI website terms (reproduction with acknowledgement, no alteration) (redistribution: conditional) |
+| License | RBI website terms (reproduction with acknowledgement, no alteration) (redistribution: conditional) |
 | Size (est.) | 245.0 MB; 57.0M tokens; text, low confidence |
 | Coverage | 1998 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 64,000 RBI press releases by sequential id: monetary policy statements and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [RBI website terms (reproduction with acknowledgement, no alteration)](https://www.rbi.org.in/Scripts/Disclaimer.aspx). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: No documented limit; observed about 1.8 s per page response, fetcher
 
 - [RBI press release display pages (sequential prid)](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx) (used, RBI terms): ID enumeration confirmed live for ids 1, 500, 5000, 20000, 60000, 64189.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

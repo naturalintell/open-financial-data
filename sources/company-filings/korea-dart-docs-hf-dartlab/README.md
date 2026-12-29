@@ -13,7 +13,7 @@ Section-by-section text of every business report (사업보고서), half-year re
 | Homepage | [https://huggingface.co/datasets/eddmpython/dartlab-data](https://huggingface.co/datasets/eddmpython/dartlab-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (dataset card); underlying DART disclosures are public filings (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); underlying DART disclosures are public filings (redistribution: conditional) |
 | Size (est.) | 42.5 GB; 4.5B tokens; text, medium confidence |
 | Coverage | 2015 to 2026 |
 | Updated | rolling (dataset last modified 2026-12) |
@@ -31,7 +31,7 @@ Section-by-section text of every business report (사업보고서), half-year re
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); underlying DART disclosures are public filings](https://huggingface.co/datasets/eddmpython/dartlab-data). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face CDN; no stated limit.
 - [OpenDART document.xml API](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003) (consulted, OpenDART terms): The original, key-gated per-filing route (see korea-dart).
 - [HF dataset-viewer / Hub file API](https://huggingface.co/docs/hub/api) (used, Apache-2.0): ?blobs=true listing and resolve URLs drive the fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

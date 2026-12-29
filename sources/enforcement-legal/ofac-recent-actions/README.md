@@ -13,7 +13,7 @@ One page per OFAC action date (about 3,300): release date, heading naming the sa
 | Homepage | [https://ofac.treasury.gov/recent-actions](https://ofac.treasury.gov/recent-actions) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | U.S. government work, public domain (redistribution: open) |
+| License | U.S. government work, public domain (redistribution: open) |
 | Size (est.) | 40.0 MB; 2.0M tokens counted (4.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2002 to present |
 | Updated | as actions are issued (several per week) |
@@ -31,7 +31,7 @@ One page per OFAC action date (about 3,300): release date, heading naming the sa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work, public domain](https://ofac.treasury.gov/). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: No documented limit; the harness throttles to 5 requests/second.
 - [OFAC recent actions RSS](https://ofac.treasury.gov/rss.xml) (consulted, public domain): Recent items only.
 - [OFAC Sanctions List Service](https://sanctionslist.ofac.treas.gov/) (consulted, public domain): Structured list, see ofac-sdn.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

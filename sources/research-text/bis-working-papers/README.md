@@ -13,7 +13,7 @@ Research papers by BIS staff and visitors on monetary policy, banking, financial
 | Homepage | [https://www.bis.org/publ/index.htm?m=1%7C22](https://www.bis.org/publ/index.htm?m=1%7C22) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | BIS terms of use: all rights reserved, with non-commercial redistribution and limited cited extracts allowed (redistribution: conditional) |
+| License | BIS terms of use: all rights reserved, with non-commercial redistribution and limited cited extracts allowed (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 25.2M tokens counted (28.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1981 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Research papers by BIS staff and visitors on monetary policy, banking, financial
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of use: all rights reserved, with non-commercial redistribution and limited cited extracts allowed](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 - [BIS sitemap and RSS (doclist/wppubls.rss)](https://www.bis.org/doclist/wppubls.rss) (used, BIS terms): The RSS only carries the 25 newest papers, so the fetcher uses the sitemap for the full list.
 - [RePEc series bis:biswps](https://ideas.repec.org/s/bis/biswps.html) (consulted, site terms): Metadata mirror of the same series.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

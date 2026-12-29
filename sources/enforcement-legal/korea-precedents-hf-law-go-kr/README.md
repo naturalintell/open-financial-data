@@ -13,7 +13,7 @@ Full text of every precedent in the Korean national law information centre: 89,6
 | Homepage | [https://huggingface.co/datasets/joonhok-exo-ai/korean\_law\_open\_data\_precedents](https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | OpenRAIL (dataset card) over Korean public data (law.go.kr open data, KOGL-style public use) (redistribution: conditional) |
+| License | OpenRAIL (dataset card) over Korean public data (law.go.kr open data, KOGL-style public use) (redistribution: conditional) |
 | Size (est.) | 1.6 GB; 319.0M tokens; text, medium confidence |
 | Coverage | 1947 to 2026-10 |
 | Updated | periodic re-snapshots by the maintainer (Oct 2026 latest) |
@@ -31,7 +31,7 @@ Full text of every precedent in the Korean national law information centre: 89,6
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenRAIL (dataset card) over Korean public data (law.go.kr open data, KOGL-style public use)](https://open.law.go.kr/LSO/openApi/guideList.do). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN, no stated limit; datasets-server /rows API (used f
 - [joonhok-exo-ai/korean\_law\_open\_data\_precedents](https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents) (used, OpenRAIL): The dataset itself; card documents sources, counts and removed ids.
 - [law.go.kr Open API (prec target)](https://open.law.go.kr/LSO/openApi/guideList.do) (consulted, Korean public data terms): Original per-case API (needs OC key); see korea-law-go-kr-open-api.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

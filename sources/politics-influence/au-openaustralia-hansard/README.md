@@ -13,7 +13,7 @@ Every sitting day of the Australian House of Representatives and Senate since 20
 | Homepage | [https://data.openaustralia.org.au/](https://data.openaustralia.org.au/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-ND 3.0 (Copyright Commonwealth of Australia; as stated on the OpenAustralia API page) (redistribution: not allowed) |
+| License | CC BY-NC-ND 3.0 (Copyright Commonwealth of Australia; as stated on the OpenAustralia API page) (redistribution: not allowed) |
 | Size (est.) | 1.8 GB; 58.0M tokens; text, medium confidence |
 | Coverage | 2006-02 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every sitting day of the Australian House of Representatives and Senate since 20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-ND 3.0 (Copyright Commonwealth of Australia; as stated on the OpenAustralia API page)](https://www.openaustralia.org.au/api/). Redistribution: **not allowed**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; static Apache file listing. The open-financial-data
 - [openaustralia-parser (OpenAustralia Foundation)](https://github.com/openaustralia/openaustralia-parser) (consulted, AGPL-3.0): Ruby scraper that builds these XML files from ParlInfo; the fetcher reads its published output instead of reimplementing it (AGPL code not copied).
 - [Open Australian Legal Corpus (existing source)](https://huggingface.co/datasets/isaacus/open-australian-legal-corpus) (not used, mixed): Covers legislation and decisions, not Hansard.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Annual CRA data from every reporting bank: small-business and small-farm loan co
 | Homepage | [https://www.ffiec.gov/data/cra/flat-files](https://www.ffiec.gov/data/cra/flat-files) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 8.3 GB; 2.9B tokens; tabular, low confidence |
 | Coverage | 1996 to 2023 |
 | Updated | annual (published each summer for the prior year) |
@@ -31,7 +31,7 @@ Annual CRA data from every reporting bank: small-business and small-farm loan co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ffiec.gov/). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None for the Internet Archive CDX and snapshot endpoints beyond poli
 - [FFIEC CRA data documentation and record layouts](https://www.ffiec.gov/data/cra) (consulted, public domain): Blocked to automated clients (403); layouts are read by a human.
 - [Internet Archive Wayback CDX server](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, documentation): CDX query and id\_ raw-replay URL pattern used to list and fetch the snapshots.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per business day with the OFR Financial Stress Index (a composite of 33 
 | Homepage | [https://www.financialresearch.gov/financial-stress-index/](https://www.financialresearch.gov/financial-stress-index/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (OFR); site terms (redistribution: open) |
+| License | US Government work (OFR); site terms (redistribution: open) |
 | Size (est.) | 519.3 KB; 235.0K tokens; tabular, high confidence |
 | Coverage | 2000-01-03 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One row per business day with the OFR Financial Stress Index (a composite of 33 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (OFR); site terms](https://www.financialresearch.gov/about/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: none documented
 - [OFR FSI page (official CSV link)](https://www.financialresearch.gov/financial-stress-index/) (used, US Government): The CSV URL is linked from the official page; no community client needed.
 - [FRED series STLFSI4 / OFR FSI mirrors](https://fred.stlouisfed.org/series/STLFSI4) (not used, public): St. Louis Fed stress index is a different construction; not the OFR series.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

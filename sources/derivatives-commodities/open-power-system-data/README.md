@@ -13,7 +13,7 @@ Curated open packages for European electricity: hourly, 30-minute and 15-minute 
 | Homepage | [https://open-power-system-data.org/](https://open-power-system-data.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open licences per package (attribution) (redistribution: conditional) |
+| License | Open licences per package (attribution) (redistribution: conditional) |
 | Size (est.) | 868.0 MB; 100.0M tokens counted (250.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2014-12 to 2020-09 |
 | Updated | frozen (last release 2020-10) |
@@ -31,7 +31,7 @@ Curated open packages for European electricity: hourly, 30-minute and 15-minute 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open licences per package (attribution)](https://open-power-system-data.org/legal/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented
 
 - [Open-Power-System-Data GitHub](https://github.com/Open-Power-System-Data) (consulted, MIT): Package builders; the compiled CSVs are fetched directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

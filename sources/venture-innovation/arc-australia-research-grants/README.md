@@ -13,7 +13,7 @@ Every ARC National Competitive Grants Program award since the mid-1990s (about 3
 | Homepage | [https://dataportal.arc.gov.au/NCGP/Web/Grant/Grants](https://dataportal.arc.gov.au/NCGP/Web/Grant/Grants) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated on the API; ARC publishes the data as open government data (redistribution: unknown) |
+| License | Not stated on the API; ARC publishes the data as open government data (redistribution: unknown) |
 | Size (est.) | 108.0 MB; 23.3M tokens; mixed, medium confidence |
 | Coverage | 1990s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every ARC National Competitive Grants Program award since the mid-1990s (about 3
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated on the API; ARC publishes the data as open government data](https://dataportal.arc.gov.au/). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented. Pages above about 250 records time out server-side 
 - [ARC Data Portal (NCGP) API documentation](https://dataportal.arc.gov.au/NCGP/API) (used, unknown): JSON:API endpoint shape.
 - [GitHub search 'ARC grants dataportal scraper'](https://github.com/search?q=dataportal.arc.gov.au&type=code) (not used, various): Only small ad-hoc scripts; the API makes a scraper unnecessary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

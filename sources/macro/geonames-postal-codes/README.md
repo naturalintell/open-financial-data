@@ -13,7 +13,7 @@ Tab-delimited list of postal codes for about 120 countries giving place name, up
 | Homepage | [https://www.geonames.org/postal-codes/](https://www.geonames.org/postal-codes/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 (redistribution: conditional) |
 | Size (est.) | 411.0 MB; 66.3M tokens counted (120.5M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | present snapshot to present |
 | Updated | weekly to monthly |
@@ -31,7 +31,7 @@ Tab-delimited list of postal codes for about 120 countries giving place name, up
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; static files, one download is enough
 - [GeoNames postal code readme](https://download.geonames.org/export/zip/readme.txt) (consulted, CC BY 4.0): Field layout and country caveats.
 - [pgeocode (PyPI)](https://github.com/symerio/pgeocode) (consulted, BSD-3-Clause): Downloads the same per-country GeoNames zips; confirmed URL pattern.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

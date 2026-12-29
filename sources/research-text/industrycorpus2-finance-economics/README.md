@@ -13,7 +13,7 @@ Beijing Academy of Artificial Intelligence (BAAI) · Global · [Research, news &
 | Homepage | [https://huggingface.co/datasets/BAAI/IndustryCorpus2\_finance\_economics](https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Apache-2.0 (compilation); page text remains the original publishers' copyright (redistribution: conditional) |
+| License | Apache-2.0 (compilation); page text remains the original publishers' copyright (redistribution: conditional) |
 | Size (est.) | 145.0 GB; 12.0B tokens counted (24.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2024 |
 | Updated | static (2024 release) |
@@ -31,7 +31,7 @@ Beijing Academy of Artificial Intelligence (BAAI) · Global · [Research, news &
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (compilation); page text remains the original publishers' copyright](https://huggingface.co/datasets/BAAI/IndustryCorpus2_finance_economics). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Keyless Hugging Face resolve URLs; the datasets-server /rows API ref
 - [BAAI/IndustryCorpus2 dataset card (gated parent)](https://huggingface.co/datasets/BAAI/IndustryCorpus2) (consulted, Apache-2.0): Describes the 31-industry split and quality tiers; the ungated per-industry mirror BAAI/IndustryCorpus2\_finance\_economics is used instead so no login is needed.
 - [FlagData (BAAI data-processing toolkit)](https://github.com/FlagOpen/FlagData) (consulted, Apache-2.0): Pipeline that produced the quality, perplexity and repetition fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

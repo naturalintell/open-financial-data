@@ -13,7 +13,7 @@ The IRS compilation of every tax-exempt bond issue reported on Forms 8038, 8038-
 | Homepage | [https://www.irs.gov/statistics/soi-tax-stats-tax-exempt-bond-statistics](https://www.irs.gov/statistics/soi-tax-stats-tax-exempt-bond-statistics) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (17 USC 105) (redistribution: open) |
+| License | US Government work (17 USC 105) (redistribution: open) |
 | Size (est.) | 18.4 MB; 600.0K tokens counted (750.0K raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1986 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ The IRS compilation of every tax-exempt bond issue reported on Forms 8038, 8038-
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 USC 105)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: none documented
 - [IRS SOI tax-exempt bond statistics page](https://www.irs.gov/statistics/soi-tax-stats-tax-exempt-bond-statistics) (used, US Government): Official file listing parsed by the fetcher.
 - [MSRB / SIFMA issuance statistics](https://www.sifma.org/resources/research/) (consulted, proprietary): Industry issuance totals to compare against IRS figures.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

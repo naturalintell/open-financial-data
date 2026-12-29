@@ -6,14 +6,14 @@ Israel Securities Authority (ISA); Tel Aviv Stock Exchange (TASE) · IL · [Comp
 
 MAGNA is the ISA's electronic filing system for Israeli public companies (periodic and immediate reports, prospectuses, financial statements) and TASE MAYA mirrors the same reports for listed issuers. Reports are in Hebrew, with some English translations. The Israeli counterpart of EDGAR.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.isa.gov.il/](https://www.isa.gov.il/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | ISA / TASE terms (not accessible to automated clients) (redistribution: unknown) |
+| License | ISA / TASE terms (not accessible to automated clients) (redistribution: unknown) |
 | Size (est.) | 6.0 GB; 1.0B tokens; text, low confidence |
 | Coverage | 2000s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ MAGNA is the ISA's electronic filing system for Israeli public companies (period
 
 There is no fetcher. Bot protection, not a missing route. www.magna.isa.gov.il answers 403 to automated clients (and did not resolve from the first host). TASE MAYA does have keyless per-report endpoints: GET https://maya.tase.co.il/api/v1/reports/\<id\> returns JSON (title, publishDate, formId, companies, attachments\[\].url) and the attachment HTML is served from https://mayafiles.tase.co.il/\<url\>; both answered 200 for single requests in testing (report 1500000 of Jan 2023, 1600000, 1700000 of Oct 2025; ids stop between 1.70M and 1.80M). But a burst of about 45 sequential id requests at the shared 5-per-second throttle was followed by HTTP 403 (WAF page) from the same host for every client, curl included, so a crawl of about 1.7M ids would be refused or banned, and bypassing it is not allowed. A human could (a) ask TASE for a data licence (TASE data products are commercial) or (b) agree a low-rate, permitted crawl of the id endpoint with TASE/ISA, then implement it as a sequential id walk with gzip shards (see turkey-kap-disclosures/fetch.py for the pattern).
 
-## Licence
+## License
 
 [ISA / TASE terms (not accessible to automated clients)](https://www.isa.gov.il/). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: Unknown
 
 - [maya-api / tase-scraper community projects](https://github.com/search?q=maya.tase.co.il) (not used, various): Reverse-engineered MAYA wrappers; unverified and subject to the bot protection seen (403 after a short burst).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

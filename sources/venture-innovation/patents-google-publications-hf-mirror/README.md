@@ -13,7 +13,7 @@ The patents.publications table of Google Patents Public Data as 56 Parquet files
 | Homepage | [https://huggingface.co/datasets/labofsahil/patents-publications-dataset](https://huggingface.co/datasets/labofsahil/patents-publications-dataset) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Google Patents Public Data); underlying texts are patent office publications (redistribution: conditional) |
+| License | CC BY 4.0 (Google Patents Public Data); underlying texts are patent office publications (redistribution: conditional) |
 | Size (est.) | 1.4 TB; 35.1B tokens counted (351.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1782 to 2025 |
 | Updated | static snapshot (file dates to 2026-01) |
@@ -31,7 +31,7 @@ The patents.publications table of Google Patents Public Data as 56 Parquet files
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Google Patents Public Data); underlying texts are patent office publications](https://support.google.com/faqs/answer/7049585). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face CDN; anonymous downloads of public datasets, no documen
 - [Google Patents Public Data (BigQuery patents-public-data.patents.publications)](https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data) (consulted, CC BY 4.0): Upstream table; needs a Google Cloud project, which is why google-patents-public-data is difficulty 3.
 - [google/patents-public-data (GitHub)](https://github.com/google/patents-public-data) (consulted, Apache-2.0): Schema documentation and example queries for the same table.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

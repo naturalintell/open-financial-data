@@ -13,7 +13,7 @@ Registry of about 148,000 research-active organisations (universities, institute
 | Homepage | [https://ror.org/](https://ror.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 341.7 MB; 45.6M tokens counted (57.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2018 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Registry of about 148,000 research-active organisations (universities, institute
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://ror.org/about/faqs/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Zenodo file download; the live REST API (api.ror.org/v2) is also key
 - [ror-community/ror-data / ROR data dump docs](https://ror.org/docs/data-dump/) (used, CC0): Zenodo concept DOI 10.5281/zenodo.6347574 resolves to the latest dump.
 - [ror-api](https://github.com/ror-community/ror-api) (consulted, MIT): REST API implementation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

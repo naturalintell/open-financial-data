@@ -13,7 +13,7 @@ Every weekly issue of the Commercial and Financial Chronicle, the main US financ
 | Homepage | [https://archive.org/details/pub\_commercial-and-financial-chronicle](https://archive.org/details/pub_commercial-and-financial-chronicle) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated; pre-1929 issues public domain in the US, later issues copyright status unevaluated (redistribution: unknown) |
+| License | Not stated; pre-1929 issues public domain in the US, later issues copyright status unevaluated (redistribution: unknown) |
 | Size (est.) | 7.8 GB; 1.7B tokens counted (1.9B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1865 to 1973 |
 | Updated | static |
@@ -31,7 +31,7 @@ Every weekly issue of the Commercial and Financial Chronicle, the main US financ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated; pre-1929 issues public domain in the US, later issues copyright status unevaluated](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -93,7 +93,7 @@ Rate limit: none documented; polite single-threaded access
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL). The fetcher uses the documented advancedsearch and download endpoints directly.
 - [Internet Archive advancedsearch and download API](https://archive.org/developers/) (used, n/a): Endpoints and paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Common Pile (EleutherAI, University of Toronto, Vector Institute and others); te
 | Homepage | [https://huggingface.co/datasets/common-pile/regulations](https://huggingface.co/datasets/common-pile/regulations) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (US federal government works), compiled by Common Pile (redistribution: open) |
+| License | Public domain (US federal government works), compiled by Common Pile (redistribution: open) |
 | Size (est.) | 6.1 GB; 0 tokens counted (330.0M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1995 to 2024 |
 | Updated | static snapshot (v0, 2024-06) |
@@ -31,7 +31,7 @@ Common Pile (EleutherAI, University of Toronto, Vector Institute and others); te
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (US federal government works), compiled by Common Pile](https://huggingface.co/datasets/common-pile/regulations). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face CDN; no key needed for public files
 - [Common Pile (r-three/common-pile) data-preparation code](https://github.com/r-three/common-pile) (consulted, MIT): Shows how the regulations dataset was built from the regulations.gov bulk download interface.
 - [Mirrulations (MoravianUniversity)](https://github.com/MoravianUniversity/mirrulations) (consulted, MIT): The S3 mirror behind the directory's regulations-gov source; includes comments, which this dataset does not.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

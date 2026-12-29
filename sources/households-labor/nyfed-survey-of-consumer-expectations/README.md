@@ -13,7 +13,7 @@ Monthly rotating-panel survey of about 1,300 US household heads: point and densi
 | Homepage | [https://www.newyorkfed.org/microeconomics/sce](https://www.newyorkfed.org/microeconomics/sce) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | FRBNY Terms of Use (non-exclusive licence to access, copy, distribute and modify with attribution) (redistribution: conditional) |
+| License | FRBNY Terms of Use (non-exclusive licence to access, copy, distribute and modify with attribution) (redistribution: conditional) |
 | Size (est.) | 205.0 MB; 94.0M tokens; tabular, medium confidence |
 | Coverage | 2013-06 to 2026 |
 | Updated | monthly (microdata refreshed with each release); modules at their own cadence |
@@ -31,7 +31,7 @@ Monthly rotating-panel survey of about 1,300 US household heads: point and densi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRBNY Terms of Use (non-exclusive licence to access, copy, distribute and modify with attribution)](https://www.newyorkfed.org/privacy/termsofuse). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: None documented; static workbooks on newyorkfed.org
 - [NY Fed SCE data pages (official)](https://www.newyorkfed.org/microeconomics/sce) (used, FRBNY terms): Workbook URLs are scraped from the live page.
 - [FRBNY microeconomics data bank (official)](https://www.newyorkfed.org/microeconomics/databank.html) (used, FRBNY terms): Lists the credit-access, housing, job-search and informal-work module files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

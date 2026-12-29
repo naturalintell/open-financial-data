@@ -13,7 +13,7 @@ Zenodo holds several million records. A subject-keyword selection of publication
 | Homepage | [https://zenodo.org](https://zenodo.org) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per record (CC BY 4.0 most common; others incl. restricted-access records) (redistribution: conditional) |
+| License | Per record (CC BY 4.0 most common; others incl. restricted-access records) (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 150.0M tokens counted (300.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Zenodo holds several million records. A subject-keyword selection of publication
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per record (CC BY 4.0 most common; others incl. restricted-access records)](https://about.zenodo.org/terms/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: 60 requests/minute and 25 records per page anonymous; search results
 - [zenodo\_get](https://github.com/dvolgyes/zenodo_get) (not used, AGPL-3.0): AGPL: logic referenced only (files links in the record JSON).
 - [Zenodo REST API docs](https://developers.zenodo.org) (used, n/a): Query, paging and file links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

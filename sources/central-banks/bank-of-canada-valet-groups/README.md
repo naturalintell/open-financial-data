@@ -13,7 +13,7 @@ Full export of the Bank of Canada's Valet API: about 2,650 series groups holding
 | Homepage | [https://www.bankofcanada.ca/valet/docs](https://www.bankofcanada.ca/valet/docs) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of Canada Terms and Conditions (redistribution: conditional) |
+| License | Bank of Canada Terms and Conditions (redistribution: conditional) |
 | Size (est.) | 106.0 MB; 2.5M tokens counted (51.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1934 to present |
 | Updated | daily to monthly |
@@ -31,7 +31,7 @@ Full export of the Bank of Canada's Valet API: about 2,650 series groups holding
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Canada Terms and Conditions](https://www.bankofcanada.ca/terms/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Documented fair-use limit of 10,000 requests per hour
 - [Valet API documentation](https://www.bankofcanada.ca/valet/docs) (used, BoC terms): Official endpoints for lists and group observations.
 - [valet (R package) / bankofcanada PyPI clients](https://pypi.org/project/bankofcanada/) (consulted, unverified): Thin wrappers around the same endpoints; plain GETs used here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

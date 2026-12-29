@@ -13,7 +13,7 @@ About 278.7 million 5-minute OHLCV bars for roughly 13,300 US-listed tickers fro
 | Homepage | [https://huggingface.co/datasets/fabhaus/equities\_5m\_stockprices](https://huggingface.co/datasets/fabhaus/equities_5m_stockprices) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Hugging Face card: license other (upstream terms apply) (redistribution: unknown) |
+| License | Hugging Face card: license other (upstream terms apply) (redistribution: unknown) |
 | Size (est.) | 478.0 GB; 5.2B tokens counted (175.0B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2024-01 to 2026-03 |
 | Updated | irregular (monthly shards, last shard 2026-03) |
@@ -31,7 +31,7 @@ About 278.7 million 5-minute OHLCV bars for roughly 13,300 US-listed tickers fro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Hugging Face card: license other (upstream terms apply)](https://huggingface.co/datasets/fabhaus/equities_5m_stockprices). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: Hugging Face Hub CDN; no key for public datasets
 - [huggingface\_hub / datasets library](https://huggingface.co/docs/huggingface_hub) (consulted, Apache-2.0): Official client; the fetcher uses the same keyless tree and resolve endpoints directly.
 - [fabhaus/equities\_5m\_options (companion dataset)](https://huggingface.co/datasets/fabhaus/equities_5m_options) (not used, other): Options companion; listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

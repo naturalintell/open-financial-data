@@ -13,7 +13,7 @@ Form 18-K and 18-K/A filings by sovereigns and sub-sovereigns that issue debt in
 | Homepage | [https://www.sec.gov/divisions/corpfin/internatl/foreign-private-issuers.htm](https://www.sec.gov/divisions/corpfin/internatl/foreign-private-issuers.htm) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal public record (SEC EDGAR) (redistribution: open) |
+| License | US federal public record (SEC EDGAR) (redistribution: open) |
 | Size (est.) | 1.2 GB; 0 tokens counted (300.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | daily (filed annually per sovereign) |
@@ -37,7 +37,7 @@ Form 18-K and 18-K/A filings by sovereigns and sub-sovereigns that issue debt in
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal public record (SEC EDGAR)](https://www.sec.gov/privacy.htm#dissemination). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: SEC fair access: 10 requests/second; User-Agent must declare a conta
 - [EDGAR full-index form.idx](https://www.sec.gov/Archives/edgar/full-index/) (used, US public): Index format parsed (fixed-width: form type, company, CIK, date, file name).
 - [sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Generic filing downloader; not needed for the index route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

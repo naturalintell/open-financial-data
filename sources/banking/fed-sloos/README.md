@@ -13,7 +13,7 @@ Quarterly survey of about 80 US banks on changes in credit standards and loan de
 | Homepage | [https://www.federalreserve.gov/data/sloos.htm](https://www.federalreserve.gov/data/sloos.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (Board of Governors) (redistribution: open) |
+| License | US Government work (Board of Governors) (redistribution: open) |
 | Size (est.) | 9.5 MB; 1.8M tokens; mixed, medium confidence |
 | Coverage | 1990 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly survey of about 80 US banks on changes in credit standards and loan de
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (Board of Governors)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None published.
 
 None found. Searched: GitHub for SLOOS scrapers; the Fed publishes the zip and the Data Download Program.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 
