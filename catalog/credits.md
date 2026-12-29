@@ -985,6 +985,7 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [XRPLF/XRPL-Standards repository](https://github.com/XRPLF/XRPL-Standards) | MIT | [`chain-improvement-proposals-non-evm`](../sources/crypto/chain-improvement-proposals-non-evm/) |
 | [yc-oss/api](https://github.com/yc-oss/api) | none stated | [`yc-oss-companies`](../sources/venture-innovation/yc-oss-companies/) |
 | [yearn/yips repository](https://github.com/yearn/yips) | CC0-1.0 | [`dao-governance-github-repos`](../sources/crypto/dao-governance-github-repos/) |
+| [YieldScope stablecoin rate archive and methodology](https://huggingface.co/datasets/Yieldscope/stablecoin-yield-rates-with-safety-grades) | CC BY 4.0 | [`yieldscope-stablecoin-rates`](../sources/crypto/yieldscope-stablecoin-rates/) |
 | [Zenodo REST API](https://developers.zenodo.org/) | n/a | [`zenodo-bitcointalk-board1-scrape`](../sources/crypto/zenodo-bitcointalk-board1-scrape/), [`zenodo-bitcointalk-bounties-altcoins`](../sources/crypto/zenodo-bitcointalk-bounties-altcoins/) |
 | [Zenodo REST API docs](https://developers.zenodo.org) | n/a | [`zenodo-econ-finance-records`](../sources/research-text/zenodo-econ-finance-records/) |
 | [Zenodo: OECD CRS flows 2000-2022 merged, cleaned, English project descriptions](https://zenodo.org/records/18498599) | CC BY 4.0 | [`oecd-dac-crs-bulk`](../sources/public-finance/oecd-dac-crs-bulk/) |

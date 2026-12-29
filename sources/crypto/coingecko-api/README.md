@@ -73,6 +73,7 @@ Rate limit: Public keyless tier about 5-15 calls/min and 365 days of history; a 
 - [ETHBEAT (formerly L2BEAT): layer-2, bridge, privacy and DeFi risk analytics](../../crypto/ethbeat-l2beat/) complements this source — Token prices behind TVS valuations.
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — token address
 - [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) complements this source — Governance token prices and market caps.
+- [Stablecoin flexible rates and venue grades](../../crypto/yieldscope-stablecoin-rates/) complements this source — Price history helps distinguish changes in the quoted rate from moves in a token's dollar value. Confirm token identity before matching tickers.
 - [Bitcointalk.org 'Bitcoin Discussion' board scrape (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-board1-scrape/) influences this source — date, coin
 - [Bitcointalk Bounties(Altcoins) subforum comments and events (Zenodo, CC-BY 4.0)](../../crypto/zenodo-bitcointalk-bounties-altcoins/) influences this source — token name, date
 - [OFAC Recent Actions: dated sanctions designations, delistings, general licenses and advisories (about 2002-present)](../../enforcement-legal/ofac-recent-actions/) complements this source — date and address

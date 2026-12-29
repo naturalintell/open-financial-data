@@ -92,6 +92,7 @@ Rate limit: Free API, no key; DefiLlama documents a fair-use limit and returns 4
 - [Smart-contract audit report archive (Hugging Face mirror of 35 firms, excluding Code4rena, Sherlock, Pashov and Trail of Bits)](../../crypto/hf-audit-report-archive/) joins on this source — protocol name
 - [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) reports on this source — protocol
 - [Snapshot.org DAO governance: spaces, proposals and votes](../../crypto/snapshot-governance/) complements this source — Protocol treasuries and TVL for the DAOs voting here.
+- [Stablecoin flexible rates and venue grades](../../crypto/yieldscope-stablecoin-rates/) complements this source — The December sample excludes DeFi pools. DefiLlama tracks on-chain pool yields for some of the same stablecoins.
 
 **Join keys:** DefiLlama protocol slug/id, CoinGecko id (gecko\_id), CoinMarketCap id (cmcId), token contract address, chain name
 

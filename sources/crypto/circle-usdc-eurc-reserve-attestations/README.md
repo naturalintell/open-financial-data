@@ -64,6 +64,7 @@ Rate limit: none stated
 - [DefiLlama free API (TVL, stablecoins, yields, DEX volume, fees, hacks)](../../crypto/defillama-api/) reports on this source — stablecoin
 - [FSB publications on crypto-assets and global stablecoins (2018 to present)](../../crypto/fsb-crypto-and-stablecoin-publications/) influences this source — token
 - [NYDFS BitLicense and virtual-currency trust charter holders, Greenlist and guidance](../../crypto/ny-dfs-bitlicense-licensees/) reports on this source — entity name
+- [Stablecoin flexible rates and venue grades](../../crypto/yieldscope-stablecoin-rates/) complements this source — Circle's reports cover the issuer reserves behind USDC. The rate data describe offers by venues that accept USDC.
 
 **Join keys:** token (USDC/EURC), report month
 

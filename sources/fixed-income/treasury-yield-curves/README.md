@@ -67,6 +67,7 @@ Rate limit: None documented; files are small
 - [FOMC Statements, Minutes, Transcripts and Historical Materials](../../central-banks/fomc-documents/) influences this source — FOMC decisions move the Treasury curve.
 - [Monetary policy surprises around FOMC announcements (Bauer-Swanson series, SF Fed)](../../central-banks/frbsf-monetary-policy-surprises/) influences this source — announcement date
 - [Sveriges Riksbank SWEA API: policy rate, SEK exchange rates, Swedish and foreign government yields, STIBOR-type and swap series](../../central-banks/riksbank-swea-api/) complements this source — maturity, date
+- [Stablecoin flexible rates and venue grades](../../crypto/yieldscope-stablecoin-rates/) complements this source — Short-term Treasury yields provide a dollar benchmark on overlapping business dates. Credit risk, liquidity and rate conventions differ.
 - [Bank of Canada Valet: Government of Canada Bond, T-bill and CORRA Data](../../fixed-income/bank-of-canada-valet-yields/) complements this source — tenor
 - [Bank of England Estimated Yield Curves (gilt, OIS, bank liability)](../../fixed-income/boe-gilt-yield-curves/) complements this source — tenor
 - [Brazil Tesouro Direto: bond prices, sales, redemptions, investors and operations](../../fixed-income/brazil-tesouro-direto/) complements this source — bond type

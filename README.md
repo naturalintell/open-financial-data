@@ -1,7 +1,7 @@
 # Open Financial Data
 
 <!-- headline:start -->
-**The most comprehensive open directory of financial datasets.** 1,478 public data sources in 50 countries, each with its licence, size and Python fetch code. About 288.9 TB and 9.2T tokens mapped.
+**The most comprehensive open directory of financial datasets.** 1,479 public data sources in 50 countries, each with its licence, size and Python fetch code. About 288.9 TB and 9.2T tokens mapped.
 <!-- headline:end -->
 
 SEC filings, market data, macro, central banks, regulation, courts and more, in one format. Standard-library Python: clone and fetch.
@@ -33,12 +33,12 @@ Real files land in `data/fomc-documents/`. Drop `--limit` for the whole dataset;
 <!-- stats:start -->
 | | |
 |---|---|
-| **Sources** | **1,478** in 24 verticals and 50 countries |
-| **Python fetchers** | **1,325**: 1,238 pass a live test, 66 need a free key, 21 failing |
+| **Sources** | **1,479** in 24 verticals and 50 countries |
+| **Python fetchers** | **1,326**: 1,239 pass a live test, 66 need a free key, 21 failing |
 | **Blocked** | 153 (paywalled, or forbidden by the publisher's terms); no fetcher |
 | **Raw data** | about **288.9 TB** |
 | **Tokens** | about **9.2T**, of which **2.8T** is prose (filings, rules, speeches, research, news) |
-| **Relationships** | 12,306 typed links between sources |
+| **Relationships** | 12,310 typed links between sources |
 <!-- stats:end -->
 
 - **Sizes are estimates.** Each source shows its arithmetic and a confidence level ([methodology](docs/methodology.md)).

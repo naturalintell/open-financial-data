@@ -4,7 +4,7 @@
 
 Protocol governance and developer archives, audit reports, documentation, registers and market summaries.
 
-37 sources, 35 tested live, about 137.5 GB and 6.4B tokens across the 35 that are not blocked. Largest first.
+38 sources, 36 tested live, about 137.5 GB and 6.4B tokens across the 36 that are not blocked. Largest first.
 
 | Source | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|
@@ -42,6 +42,7 @@ Protocol governance and developer archives, audit reports, documentation, regist
 | [Circle USDC and EURC monthly reserve examination reports (independent accountant attestations)](circle-usdc-eurc-reserve-attestations/) | About 150 monthly 'Examination Report' PDFs published by Circle on its transparency page: an independent registered public accounting firm's… | Tested live | 2 | unknown | 52.0 MB | 240.0K |
 | [ESMA interim MiCA register (CASPs, white papers, non-compliant entities)](esma-mica-register/) | ESMA's register under the Markets in Crypto-Assets Regulation (MiCA): authorised crypto-asset service providers (about 430) with LEI, authorising… | Tested live | 1 | conditional | 545.0 KB | 173.0K |
 | [NYDFS BitLicense and virtual-currency trust charter holders, Greenlist and guidance](ny-dfs-bitlicense-licensees/) | The NYDFS virtual currency licensing page: the table of about 40 entities holding a BitLicense or a limited-purpose trust charter (Coinbase, Circle… | Tested live | 2 | conditional | 984.3 KB | 56.4K |
+| [Stablecoin flexible rates and venue grades](yieldscope-stablecoin-rates/) | Each row gives a venue's quoted annual rate for a flexible stablecoin deposit on one observation date, alongside YieldScope's venue grade. Two… | Tested live | 1 | conditional | 91.0 KB | 34.1K |
 | [Hong Kong SFC lists of licensed virtual asset trading platforms and applicants](hk-sfc-vatp-register/) | The SFC's published lists of licensed virtual asset trading platforms (13 operators including OSL, HashKey, Bullish, HKbitEX with CE reference and… | Tested live | 2 | not allowed | 142.9 KB | 8.2K |
 | [OFAC-sanctioned digital-currency addresses (nightly extract of the SDN list)](ofac-sanctioned-crypto-addresses/) | Per-currency text and JSON lists of every digital-currency address (about 1,075 addresses across XBT, ETH, ETC, USDT, USDC, TRX, XMR, LTC, SOL, XRP… | Tested live | 1 | open | 87.5 KB | 5.6K |
 | [Sourcify verified smart-contract source code (Parquet export)](sourcify-verified-contracts-export/) | Sourcify's public bucket export of its whole verification database in Parquet: the deduplicated Solidity, Vyper and Yul source files (over 6… | Tested live | 2 | conditional | 56.0 GB | 0 |
