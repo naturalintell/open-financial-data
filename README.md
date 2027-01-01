@@ -12,8 +12,8 @@
 <!-- headline:start -->
 <p align="center">
   <b>The largest open financial dataset.</b><br>
-  1,478 public sources in 50 countries: 288.9 TB of raw data and 9.2 trillion tokens.<br>
-  Each one lists its license, its size and how to get it. 1,325 come with Python code that downloads the data.
+  1,479 public sources in 50 countries: 288.9 TB of raw data and 9.2 trillion tokens.<br>
+  Each one lists its license, its size and how to get it. 1,326 come with Python code that downloads the data.
 </p>
 <!-- headline:end -->
 
@@ -101,12 +101,12 @@ fomc = load_dataset("naturalinc/open-financial-data", "fomc-documents", split="t
 <!-- stats:start -->
 | | |
 |---|---|
-| **Sources** | **1,478** in 24 categories and 50 countries |
+| **Sources** | **1,479** in 24 categories and 50 countries |
 | **Raw data** | about **288.9 TB** |
 | **Tokens** | about **9.2T**, of which **2.8T** is text: filings, rules, speeches, research, news |
-| **Python downloaders** | **1,325**: 1,238 passed their last live test, 66 need a free key, 21 are failing |
+| **Python downloaders** | **1,326**: 1,239 passed their last live test, 66 need a free key, 21 are failing |
 | **Listed only** | 153: paywalled, or closed to automatic download by the publisher's terms |
-| **Links between sources** | 12,306 |
+| **Links between sources** | 12,311 |
 <!-- stats:end -->
 
 Sizes are estimates, and each page shows its arithmetic ([how](docs/methodology.md)). The data itself is not in this repository: you download it from each publisher, under its terms.

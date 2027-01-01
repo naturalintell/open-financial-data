@@ -1,0 +1,124 @@
+{
+  "id": "feel-tokenized-stock-quotes",
+  "name": "Feel.cash tokenized stock quotes by issuer, chain and order size",
+  "vertical": "crypto",
+  "publisher": "Feel.cash",
+  "jurisdiction": "Global",
+  "homepage": "https://feel.cash/tokenized-stock-prices",
+  "description": "One row per token contract, buy or sell side and reference size ($1,000, $10,000 or $100,000) in a snapshot of tokenized stocks and funds. The CSV records each listing's timestamp, quote status and indicative US dollars per share before fees, plus liquidity and 24-hour volume. Compare issuers for the same underlying and size, keeping missing quotes separate from zero and checking for differences in observation time.",
+  "data_types": [
+    "indicative buy and sell quotes",
+    "quote status",
+    "liquidity",
+    "24-hour volume",
+    "structured"
+  ],
+  "formats": [
+    "csv"
+  ],
+  "identifiers": [
+    "underlying ticker",
+    "token symbol",
+    "chain name and token contract address"
+  ],
+  "update_frequency": "About 5 minutes for the most liquid markets and 15 to 60 minutes for others. Read quoted_at per listing.",
+  "coverage": {
+    "start": "Latest snapshot only",
+    "end": "present"
+  },
+  "access": {
+    "method": "bulk",
+    "auth": "none",
+    "rate_limit": "Rate limited per address. The public guide gives no numeric quota. One GET retrieves the whole snapshot.",
+    "endpoints": [
+      "https://api.feel.cash/v1/stocks/quotes.csv"
+    ]
+  },
+  "difficulty": {
+    "level": 1,
+    "notes": "One small UTF-8 CSV without authentication or pagination."
+  },
+  "license": {
+    "name": "Feel.cash quote reuse terms",
+    "url": "https://feel.cash/agents#terms",
+    "redistribution": "conditional",
+    "notes": "Republished quotes require a link to the source Feel.cash page. The CSV instructions point to company.pricesUrl from GET /v1/stocks/{ticker} and the quoted_at time. Do not infer a licence for other fields, an independent company data feed, analyst estimates or news."
+  },
+  "size": {
+    "records_estimate": 2382,
+    "bytes_estimate": 376885,
+    "tokens_estimate": 155596,
+    "kind": "tabular",
+    "corpus_value": "core",
+    "unique_fraction": 1,
+    "overlaps_with": [],
+    "method": "The 2026-12-28 test captured the full file. 397 chain and address pairs x 2 sides x 3 sizes = 2,382 rows across 177 tickers, including 1,412 rows with status ok. The harness measured 376,885 uncompressed bytes and estimated 155,596 tokens (2.42 bytes per token, rounded).",
+    "confidence": "high",
+    "notes": "One snapshot, with no historical multiplier. The number of listings and the share of blank price fields vary."
+  },
+  "manual_setup": {
+    "required": false,
+    "steps": [],
+    "env": []
+  },
+  "prior_art": [
+    {
+      "name": "Feel.cash stock data API and CSV guide",
+      "url": "https://feel.cash/agents#agents-api",
+      "license": "Publisher terms for quotes",
+      "used": "yes",
+      "notes": "Documents the public bulk route and how to interpret status and cite a quote."
+    },
+    {
+      "name": "Tokenized stocks API reference",
+      "url": "https://docs.feel.cash/developers-and-integrators/tokenized-stocks-api",
+      "license": "Publisher documentation",
+      "used": "consulted",
+      "notes": "Explains data freshness, trading availability and sizing conventions."
+    },
+    {
+      "name": "Feel.cash stock data OpenAPI 3.1",
+      "url": "https://api.feel.cash/v1/stocks/openapi.json",
+      "license": "Publisher specification",
+      "used": "consulted",
+      "notes": "The stock lookup resolves each underlying ticker to its source page."
+    }
+  ],
+  "prior_art_searched": "Checked the publisher's bulk export, REST documentation and API description, GitHub and PyPI. The publisher provides the entire snapshot directly.",
+  "fetch": {
+    "sample_limit": 1,
+    "full_fetch_notes": "Sample and full runs both download one file (about 0.38 MB, a few seconds). Each run replaces quotes.csv. Use price_per_share_usd only where status is ok. The buy size is dollars, the sell quantity is sized at a reference price. Quotes are indicative and may include contracts unavailable for purchase on Feel.cash."
+  },
+  "edges": [
+    {
+      "to": "nasdaq-trader-symbol-directory",
+      "type": "joins_on",
+      "via": "underlying ticker",
+      "note": "Match listed US shares and funds to reference symbols. Some underlying companies have no exchange listing."
+    },
+    {
+      "to": "sec-company-tickers",
+      "type": "joins_on",
+      "via": "underlying ticker",
+      "note": "Check the underlying name and share class before assigning an SEC filer. The token issuer may be a separate entity."
+    },
+    {
+      "to": "coingecko-api",
+      "type": "joins_on",
+      "via": "network and token contract address",
+      "note": "Map the network name to a platform ID before looking up covered contracts. A token symbol alone can be ambiguous."
+    },
+    {
+      "to": "sourcify-verified-contracts-export",
+      "type": "joins_on",
+      "via": "EVM chain ID and contract address",
+      "note": "Map EVM network names to chain IDs to check contract verification where available. Non-EVM listings require other sources."
+    },
+    {
+      "to": "nyse-trading-halts-history",
+      "type": "complements",
+      "note": "Compare the time of a quote with recorded trading halts in the underlying. A missing quote alone gives no reason for its absence."
+    }
+  ],
+  "leads": []
+}

@@ -61,6 +61,7 @@ Rate limit: public GCS-style bucket, no stated limit
 - [Code4rena audit contest reports (Findings and Analysis)](../../crypto/code4rena-audit-reports/) reports on this source — contract address
 - [ethereum-lists: EVM chain registry and token lists](../../crypto/ethereum-lists-chains-and-tokens/) joins on this source — chainId
 - [Ethereum developer docs (ethereum.org), execution JSON-RPC API spec and execution-specs docs](../../crypto/ethereum-protocol-specs-and-docs/) complements this source — ABI and JSON-RPC documentation for reading verified contract sources.
+- [Feel.cash tokenized stock quotes by issuer, chain and order size](../../crypto/feel-tokenized-stock-quotes/) joins on this source — EVM chain ID and contract address
 - [Smart-contract audit report archive (Hugging Face mirror of 35 firms, excluding Code4rena, Sherlock, Pashov and Trail of Bits)](../../crypto/hf-audit-report-archive/) reports on this source — contract address in scope tables
 - [Smart-contract security audit reports (PDF): Sherlock, Pashov and Trail of Bits](../../crypto/smart-contract-audit-report-pdfs/) reports on this source — commit hash, contract address
 

@@ -405,6 +405,7 @@ Listing a project here does not mean its code is in this repo. The contribution 
 | [FederalTradeCommission/ftc-api-docs](https://github.com/FederalTradeCommission/ftc-api-docs) | public domain (CC0 / US gov work) | [`ftc-hsr-early-termination`](../sources/private-markets/ftc-hsr-early-termination/) |
 | [FEDS index and year pages](https://www.federalreserve.gov/econres/feds/index.htm) | US Government work | [`fed-board-feds-working-papers`](../sources/research-text/fed-board-feds-working-papers/) |
 | [fedspendingtransparency/usaspending-api](https://github.com/fedspendingtransparency/usaspending-api) | CC0-1.0 | [`usaspending`](../sources/public-finance/usaspending/) |
+| [Feel.cash stock data API and CSV guide](https://feel.cash/agents#agents-api) | Publisher terms for quotes | [`feel-tokenized-stock-quotes`](../sources/crypto/feel-tokenized-stock-quotes/) |
 | ferc-elibrary-filings (this repo) | repo | [`ferc-enforcement-actions`](../sources/enforcement-legal/ferc-enforcement-actions/) |
 | [FFIEC / Fed MDRM official download page](https://www.federalreserve.gov/apps/mdrm/data-dictionary) | US Government work | [`fed-mdrm-data-dictionary`](../sources/banking/fed-mdrm-data-dictionary/) |
 | [FHFA conforming loan limit page](https://www.fhfa.gov/data/conforming-loan-limit) | public domain | [`fhfa-conforming-loan-limits`](../sources/real-estate/fhfa-conforming-loan-limits/) |
