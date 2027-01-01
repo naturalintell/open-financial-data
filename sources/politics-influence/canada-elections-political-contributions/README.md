@@ -13,7 +13,7 @@ Open-data CSVs of every reported political contribution in Canada: recipient (ca
 | Homepage | [https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e](https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (as listed on open.canada.ca) (redistribution: conditional) |
+| License | Open Government Licence - Canada (as listed on open.canada.ca) (redistribution: conditional) |
 | Size (est.) | 4.1 GB; 1.1B tokens; tabular, medium confidence |
 | Coverage | 1993 (party annual returns) to present |
 | Updated | continuous as returns are filed and audited |
@@ -31,7 +31,7 @@ Open-data CSVs of every reported political contribution in Canada: recipient (ca
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada (as listed on open.canada.ca)](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented
 - [Elections Canada Open Data (political financing)](https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e) (used, Elections Canada terms): File names and layout.
 - [Open Canada: Political Financing Data Sets](https://search.open.canada.ca/opendata/?search_text=contributions+elections) (consulted, OGL-Canada): Catalogue entries pointing to the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

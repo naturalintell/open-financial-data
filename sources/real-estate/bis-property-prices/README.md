@@ -13,7 +13,7 @@ Quarterly, monthly and annual residential property price indices (nominal and re
 | Homepage | [https://data.bis.org/topics/RPP](https://data.bis.org/topics/RPP) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms of permitted use of statistics (unrestricted if BIS is cited; no extra charge in commercial products) (redistribution: conditional) |
+| License | BIS terms of permitted use of statistics (unrestricted if BIS is cited; no extra charge in commercial products) (redistribution: conditional) |
 | Size (est.) | 470.0 KB; 0 tokens counted (228.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1927 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly, monthly and annual residential property price indices (nominal and re
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of permitted use of statistics (unrestricted if BIS is cited; no extra charge in commercial products)](https://www.bis.org/about/legal/permitted-use-statistics). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented
 - [BIS data portal bulk downloads (official)](https://data.bis.org/bulkdownload) (used, BIS terms): Static zips of every dataflow.
 - [BIS SDMX API](https://stats.bis.org/api-doc/v2/) (consulted, BIS terms): Alternative SDMX access to the same dataflows.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

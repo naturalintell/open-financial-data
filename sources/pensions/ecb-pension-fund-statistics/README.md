@@ -13,7 +13,7 @@ Quarterly euro-area and national pension fund statistics from the ECB Statistica
 | Homepage | [https://data.ecb.europa.eu/data/datasets/PFB](https://data.ecb.europa.eu/data/datasets/PFB) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB statistics reuse policy (free reuse with attribution) (redistribution: conditional) |
+| License | ECB statistics reuse policy (free reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 12.1 MB; 0 tokens counted (4.3M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1999 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly euro-area and national pension fund statistics from the ECB Statistica
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistics reuse policy (free reuse with attribution)](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; fetcher throttles per host
 - [ECB Data Portal SDMX API docs](https://data.ecb.europa.eu/help/api/overview) (used, ECB reuse policy): Endpoint pattern and csvdata format.
 - [sdmx1 / pandaSDMX](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic SDMX client; not needed for plain CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

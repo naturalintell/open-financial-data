@@ -13,7 +13,7 @@ Quarterly utilisation of outpatient drugs reimbursed by state Medicaid programme
 | Homepage | [https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/index.html](https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/index.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (CMS Medicaid open data) (redistribution: open) |
+| License | US Government work (CMS Medicaid open data) (redistribution: open) |
 | Size (est.) | 12.1 GB; 4.8B tokens; tabular, high confidence |
 | Coverage | 1991 to 2026 Q2 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly utilisation of outpatient drugs reimbursed by state Medicaid programme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (CMS Medicaid open data)](https://data.medicaid.gov/about/api). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None published.
 
 - [data.medicaid.gov DKAN API](https://data.medicaid.gov/about/api) (consulted, US Government work): Metastore listing and datastore query endpoints confirmed live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

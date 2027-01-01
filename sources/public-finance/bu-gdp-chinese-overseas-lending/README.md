@@ -13,7 +13,7 @@ Loan-level workbooks of lending by Chinese policy banks, commercial banks and co
 | Homepage | [https://www.bu.edu/gdp/research/databases/global-china-databases/](https://www.bu.edu/gdp/research/databases/global-china-databases/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Not stated; citation required (redistribution: unknown) |
+| License | Not stated; citation required (redistribution: unknown) |
 | Size (est.) | 1.3 MB; 600.0K tokens counted (1.5M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2000 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Loan-level workbooks of lending by Chinese policy banks, commercial banks and co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated; citation required](https://www.bu.edu/gdp/chinese-loans-to-africa-database-data-download/). Redistribution: **unknown**.
 
@@ -80,7 +80,7 @@ Rate limit: None (server answers HEAD with 403 but serves GET)
 
 None found. Searched: BU GDP Center pages, GitHub
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

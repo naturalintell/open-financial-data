@@ -13,7 +13,7 @@ Plain-text extracts (WET files) of every page in the Common Crawl main web crawl
 | Homepage | [https://commoncrawl.org/get-started](https://commoncrawl.org/get-started) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Common Crawl Terms of Use (data collection); underlying page content remains the copyright of each site (redistribution: conditional) |
+| License | Common Crawl Terms of Use (data collection); underlying page content remains the copyright of each site (redistribution: conditional) |
 | Size (est.) | 4.3 TB; 500.0B tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly crawl (about one crawl every 4-6 weeks) |
@@ -31,7 +31,7 @@ Plain-text extracts (WET files) of every page in the Common Crawl main web crawl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Common Crawl Terms of Use (data collection); underlying page content remains the copyright of each site](https://commoncrawl.org/terms-of-use). Redistribution: **conditional**.
 
@@ -95,7 +95,7 @@ Rate limit: No key. Common Crawl asks for few parallel connections and answers 5
 - [warcio](https://github.com/webrecorder/warcio) (consulted, Apache-2.0): Standard WARC reader for the saved files (not needed for the fetcher itself).
 - [HuggingFace datatrove](https://github.com/huggingface/datatrove) (consulted, Apache-2.0): Pipeline that produced FineWeb from the same WET/WARC files; reusable URL and language filters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

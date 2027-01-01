@@ -13,7 +13,7 @@ Messages published by issuers on Oslo Bors, Euronext Expand and Euronext Growth 
 | Homepage | [https://newsweb.oslobors.no/](https://newsweb.oslobors.no/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Unknown (no developer terms published for the NewsWeb API) (redistribution: unknown) |
+| License | Unknown (no developer terms published for the NewsWeb API) (redistribution: unknown) |
 | Size (est.) | 1.4 GB; 350.0M tokens; text, medium confidence |
 | Coverage | about 1998 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Messages published by issuers on Oslo Bors, Euronext Expand and Euronext Growth 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown (no developer terms published for the NewsWeb API)](https://www.euronext.com/en/terms-use). Redistribution: **unknown**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented. Undocumented backend of the NewsWeb app: the list c
 - [Euronext / Oslo Bors NewsWeb site](https://newsweb.oslobors.no/) (consulted, n/a): The JSON endpoints were identified from the public site's network calls; there is no official API documentation.
 - [GitHub search: newsweb oslobors](https://github.com/search?q=newsweb+oslobors+api) (not used, varies): Only small personal projects found; none maintained or licensed for reuse.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

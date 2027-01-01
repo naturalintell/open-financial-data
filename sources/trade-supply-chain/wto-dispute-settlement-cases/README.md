@@ -13,7 +13,7 @@ One static summary page per WTO dispute (about 650 disputes since 1995): the com
 | Homepage | [https://www.wto.org/english/tratop\_e/dispu\_e/find\_dispu\_cases\_e.htm](https://www.wto.org/english/tratop_e/dispu_e/find_dispu_cases_e.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission) (redistribution: conditional) |
+| License | WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission) (redistribution: conditional) |
 | Size (est.) | 14.0 MB; 800.0K tokens; text, medium confidence |
 | Coverage | 1995 to present |
 | Updated | ongoing as proceedings advance |
@@ -31,7 +31,7 @@ One static summary page per WTO dispute (about 650 disputes since 1995): the com
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission)](https://www.wto.org/english/info_e/copyrights_permissions_e.htm). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: none documented; project throttle applies
 - [trcook/wto\_python\_scrape](https://github.com/trcook/wto_python_scrape) (consulted, MIT): Small scraper aimed at WTO disputes; confirmed the URL scheme, the fetcher is rewritten for the current pages.
 - [WTO dispute settlement gateway](https://www.wto.org/english/tratop_e/dispu_e/dispu_e.htm) (used, WTO terms): Case page template and library arrays.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

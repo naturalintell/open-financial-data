@@ -13,7 +13,7 @@ Quarterly statistical reports (2019 to 2026) and annual overview tables (2015-16
 | Homepage | [https://data.gov.au/data/organization/australiantaxationoffice](https://data.gov.au/data/organization/australiantaxationoffice) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 2.5 Australia (redistribution: open) |
+| License | Creative Commons Attribution 2.5 Australia (redistribution: open) |
 | Size (est.) | 27.0 MB; 1.8M tokens; tabular, low confidence |
 | Coverage | 2015 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly statistical reports (2019 to 2026) and annual overview tables (2015-16
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 2.5 Australia](http://creativecommons.org/licenses/by/2.5/au/). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; fetcher throttles per host
 - [data.gov.au CKAN API](https://data.gov.au/data/api/3/action/package_show?id=self-managed-superannuation-funds) (used, CC BY 2.5 AU): Resource list and download URLs.
 - [ATO SMSF statistics page](https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/super-statistics/smsf) (consulted, CC BY 2.5 AU): Same files, narrative commentary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every agency and sub-agency that issues regulations, with its CFR title and chap
 | Homepage | [https://www.ecfr.gov/developers/documentation/api/v1](https://www.ecfr.gov/developers/documentation/api/v1) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 137.9 KB; 31.0K tokens; tabular, high confidence |
 | Coverage | current to present |
 | Updated | as agencies or CFR chapters change |
@@ -31,7 +31,7 @@ Every agency and sub-agency that issues regulations, with its CFR title and chap
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ecfr.gov/reader-aids/using-the-ecfr-editorial-reader-aids/ecfr-developer-resources). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: No key; two small GETs.
 
 - [eCFR API (official)](https://www.ecfr.gov/developers/documentation/api/v1) (used, public domain): Official admin and versioner endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The master dictionary of every regulatory reporting item the Federal Reserve and
 | Homepage | [https://www.federalreserve.gov/apps/mdrm/](https://www.federalreserve.gov/apps/mdrm/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 91.2 MB; 23.1M tokens; mixed, high confidence |
 | Coverage | 1970s to present |
 | Updated | quarterly (regenerated daily, changes follow form revisions) |
@@ -31,7 +31,7 @@ The master dictionary of every regulatory reporting item the Federal Reserve and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; one 8 MB zip.
 - [FFIEC / Fed MDRM official download page](https://www.federalreserve.gov/apps/mdrm/data-dictionary) (used, US Government work): Official bulk zip linked from the data-dictionary page; fetcher reads it by HTTP Range.
 - [Fed README for MDRM\_CSV.csv](https://www.federalreserve.gov/apps/mdrm/pdf/MDRM.zip) (consulted, US Government work): Column definitions are inside the zip and downloaded with the sample.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

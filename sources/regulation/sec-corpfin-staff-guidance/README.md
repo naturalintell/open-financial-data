@@ -13,7 +13,7 @@ The staff's interpretations of Securities Act and Exchange Act disclosure rules:
 | Homepage | [https://www.sec.gov/rules-regulations/staff-guidance/compliance-disclosure-interpretations](https://www.sec.gov/rules-regulations/staff-guidance/compliance-disclosure-interpretations) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 30.0 MB; 2.0M tokens; text, low confidence |
 | Coverage | 1990s (SABs from 1975) to present |
 | Updated | several updates a year |
@@ -37,7 +37,7 @@ The staff's interpretations of Securities Act and Exchange Act disclosure rules:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 None found. Searched: SEC staff guidance pages, GitHub; no maintained scraper for C&DIs or the Financial Reporting Manual.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

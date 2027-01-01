@@ -6,14 +6,14 @@ International Organization of Securities Commissions · Global · [Laws, rules &
 
 IOSCO's consultation reports and the comment letters it publishes on them (crypto-asset markets, sustainability reporting assurance, CIS liquidity, retail distribution). The global securities-regulators' counterpart to the BCBS and FSB response archives.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.iosco.org/library/pubdocs/](https://www.iosco.org/library/pubdocs/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Publisher terms (redistribution: unknown) |
+| License | Publisher terms (redistribution: unknown) |
 | Size (est.) | —; 2.0M tokens; text, low confidence |
 | Coverage | 2010 to present |
 | Updated | per rulemaking |
@@ -24,7 +24,7 @@ IOSCO's consultation reports and the comment letters it publishes on them (crypt
 
 There is no fetcher. Every path on www.iosco.org (home, library, sitemap, PDFs) answers HTTP 403 with a Cloudflare challenge to a plain client, and robots.txt carries 'Content-Signal: search=yes,ai-train=no' (an express rights reservation against AI training) plus Disallow rules for AI crawlers (re-checked later). A human could browse the IOSCO library in a normal browser, or ask the IOSCO General Secretariat for permission and files.
 
-## Licence
+## License
 
 [Publisher terms](https://www.iosco.org/). Redistribution: **unknown**.
 

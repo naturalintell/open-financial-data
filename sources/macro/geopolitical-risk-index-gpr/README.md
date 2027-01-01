@@ -13,7 +13,7 @@ Index of geopolitical tension built from the share of newspaper articles about w
 | Homepage | [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY (Creative Commons Attribution) (redistribution: conditional) |
+| License | CC BY (Creative Commons Attribution) (redistribution: conditional) |
 | Size (est.) | 12.0 MB; 2.0M tokens; tabular, low confidence |
 | Coverage | 1900 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Index of geopolitical tension built from the share of newspaper articles about w
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY (Creative Commons Attribution)](https://www.matteoiacoviello.com/gpr.htm). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Static files.
 - [iacoviel/iacoviel.github.io (GPR files and log)](https://github.com/iacoviel/iacoviel.github.io/tree/master/gpr_files) (used, not stated): File names and update log.
 - [FRED series GPRH / GPRHT](https://fred.stlouisfed.org/series/GPRH) (consulted, CC BY): Headline series only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

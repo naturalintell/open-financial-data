@@ -6,14 +6,14 @@ Financial Industry Regulatory Authority (FINRA) · US · [Laws, rules & rulemaki
 
 The self-regulatory rulebook for US broker-dealers (FINRA Rules 0100-12000, including communications, suitability, best execution, short sales, arbitration codes) and the regulatory, information, trade-reporting and election notices that announce, explain and enforce them. One record is a rule page or a notice (HTML plus PDF). The notices give year-by-year guidance on topics like Reg BI, crypto and options.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/rules-guidance/rulebooks/finra-rules](https://www.finra.org/rules-guidance/rulebooks/finra-rules) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA website terms of use (all rights reserved) (redistribution: not allowed) |
+| License | FINRA website terms of use (all rights reserved) (redistribution: not allowed) |
 | Size (est.) | 2.0 GB; 30.0M tokens; text, low confidence |
 | Coverage | 1983 (oldest notices); rulebook is current to present |
 | Updated | notices weekly; rules several times a year |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked. Ask FINRA for written permission to collect and use the rulebook and Regulatory Notices (form: https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material). Without permission, FINRA rule text filed with the SEC is public through the Federal Register and sec.gov (see federal-register and sec-rulemaking-comments), and Regulatory Notices can be read one by one in a browser at https://www.finra.org/rules-guidance/notices.
 
-## Licence
+## License
 
 [FINRA website terms of use (all rights reserved)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -86,7 +86,7 @@ Rate limit: n/a (blocked)
 - [FINRA Developer Portal (Query API)](https://developer.finra.org/) (not used, FINRA terms): Covers market data (short interest, TRACE), not the rulebook text.
 - [GitHub searches: finra rulebook / finra](https://github.com/search?q=finra&type=repositories) (not used, various): Searched 'finra' (2026-12): results are market-data and BrokerCheck tools (whats-a-handle/finra-broker-check, MIT, 2018), none for the rulebook or notices.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

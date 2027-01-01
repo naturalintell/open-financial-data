@@ -13,7 +13,7 @@ Quarterly and monthly statistics on Brazil's payment instruments: Pix, TED, DOC,
 | Homepage | [https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos](https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) 1.0 (redistribution: conditional) |
 | Size (est.) | 196.0 MB; 49.0M tokens; tabular, medium confidence |
 | Coverage | 2000 to present |
 | Updated | monthly and quarterly |
@@ -31,7 +31,7 @@ Quarterly and monthly statistics on Brazil's payment instruments: Pix, TED, DOC,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) 1.0](https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; INTERCAMDA returns 189 MB in one response (about 40
 - [python-bcb](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Olinda wrapper; confirmed service names MPV\_DadosAbertos and SPI.
 - [BCB Estatisticas de Meios de Pagamento documentation](https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao) (used, ODbL): Function names and fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The Polish central bank's public JSON API publishing the official zloty exchange
 | Homepage | [https://api.nbp.pl/en.html](https://api.nbp.pl/en.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NBP website terms (reuse permitted with source) (redistribution: unknown) |
+| License | NBP website terms (reuse permitted with source) (redistribution: unknown) |
 | Size (est.) | 30.0 MB; 6.4M tokens counted (10.6M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | daily (Table B weekly) |
@@ -31,7 +31,7 @@ The Polish central bank's public JSON API publishing the official zloty exchange
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NBP website terms (reuse permitted with source)](https://nbp.pl/en/legal-notice/). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; queries limited to 93 days per call (367 for single
 - [NBP Web API documentation](https://api.nbp.pl/en.html) (used, NBP terms): Official API docs; 93-day window limit.
 - [nbp-api / pynbp community wrappers](https://github.com/search?q=api.nbp.pl) (consulted, various): Thin wrappers; none needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

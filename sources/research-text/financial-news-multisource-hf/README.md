@@ -13,7 +13,7 @@ Brianferrell787 (Hugging Face), compiling 24 public datasets · US · [Research,
 | Homepage | [https://huggingface.co/datasets/Brianferrell787/financial-news-multisource](https://huggingface.co/datasets/Brianferrell787/financial-news-multisource) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | Hugging Face 'other': non-commercial research and education only, no redistribution of article text, takedown on request; each of the 24 source sets keeps its own terms (redistribution: not allowed) |
+| License | Hugging Face 'other': non-commercial research and education only, no redistribution of article text, takedown on request; each of the 24 source sets keeps its own terms (redistribution: not allowed) |
 | Size (est.) | 53.5 GB; 5.8B tokens counted (13.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to 2025 |
 | Updated | irregular |
@@ -39,7 +39,7 @@ Brianferrell787 (Hugging Face), compiling 24 public datasets · US · [Research,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Hugging Face 'other': non-commercial research and education only, no redistribution of article text, takedown on request; each of the 24 source sets keeps its own terms](https://huggingface.co/datasets/Brianferrell787/financial-news-multisource). Redistribution: **not allowed**.
 
@@ -83,7 +83,7 @@ Rate limit: Gated dataset (auto-approval): requires a free Hugging Face account 
 - [HF datasets / huggingface\_hub](https://huggingface.co/docs/huggingface_hub) (used, Apache-2.0): Tree API with blobs=true and resolve URLs with Bearer token.
 - [Source datasets named on the card (FNSPID, All the News 2.0, Benzinga, NYT)](https://huggingface.co/datasets/Brianferrell787/financial-news-multisource) (consulted, per source): Underlying sets; FNSPID is catalogued as fnspid-financial-news.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

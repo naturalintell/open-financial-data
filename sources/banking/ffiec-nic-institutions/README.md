@@ -6,14 +6,14 @@ FFIEC / Board of Governors of the Federal Reserve System · US · [Banking](../)
 
 The Federal Reserve's National Information Center structure data: every bank holding company, financial holding company, bank, thrift, branch and foreign banking organisation with its attributes (ATTRIBUTES\_ACTIVE/CLOSED/BRANCH), parent-subsidiary and ownership relationships, and the history of mergers, acquisitions and closures (TRANSFORMATIONS). The backbone of US bank structure: it links an RSSD ID to its holding company, ultimate parent, regulator, and LEI.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ffiec.gov/npw/FinancialReport/DataDownload](https://www.ffiec.gov/npw/FinancialReport/DataDownload) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (FFIEC/Federal Reserve); no explicit licence (redistribution: unknown) |
+| License | US Government work (FFIEC/Federal Reserve); no explicit licence (redistribution: unknown) |
 | Size (est.) | 300.0 MB; 100.0M tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | daily/weekly |
@@ -24,7 +24,7 @@ The Federal Reserve's National Information Center structure data: every bank hol
 
 There is no fetcher. www.ffiec.gov/npw (National Information Center) serves a CAPTCHA 403 page to non-browser clients, including direct links to the static ZIPs. Automated access would mean circumventing bot detection, and no open mirror of the structure, relationship and transformation files exists.
 
-## Licence
+## License
 
 [US Government work (FFIEC/Federal Reserve); no explicit licence](https://www.ffiec.gov/). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: n/a
 
 - [pipeworx-io/mcp-ffiec-call-reports](https://github.com/pipeworx-io/mcp-ffiec-call-reports) (consulted, unknown): Confirms www.ffiec.gov/npw returns 403 to scripted clients.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

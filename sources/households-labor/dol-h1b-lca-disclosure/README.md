@@ -6,14 +6,14 @@ US Department of Labor, Office of Foreign Labor Certification (OFLC) · US · [H
 
 Quarterly cumulative disclosure files of every Labor Condition Application for H-1B, H-1B1 and E-3 workers: employer name and address, job title, SOC code, worksite, offered wage range and unit, prevailing wage and wage level, case status and decision dates, with companion Appendix A and Worksite files. One row is an LCA case (about 650,000-800,000 a year). It shows which listed and private employers sponsor skilled foreign labour and what they pay, and it carries the same employer names that appear in SEC filings.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.dol.gov/agencies/eta/foreign-labor/performance](https://www.dol.gov/agencies/eta/foreign-labor/performance) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.0 GB; 2.0B tokens; tabular, low confidence |
 | Coverage | FY2008 (disclosure files; layouts change at FY2020) to FY2026 Q3 |
 | Updated | quarterly (cumulative per federal fiscal year) |
@@ -31,7 +31,7 @@ What a person can do:
 3. Place them in .cache/dol-h1b-lca-disclosure/ (no env var needed).
 4. Alternatively email OFLC (TLC.Chicago@dol.gov) about bulk access.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: Not applicable: www.dol.gov returns HTTP 403 (Akamai) to the directo
 - [ChetanYarlagadda/h1b-sponsor-explorer](https://github.com/ChetanYarlagadda/h1b-sponsor-explorer) (consulted, see repo): Dashboard over about 799K LCA filings; confirms the file layout and volume.
 - [OFLC disclosure data page (official)](https://www.dol.gov/agencies/eta/foreign-labor/performance) (consulted, public domain): File naming per fiscal year and quarter; read via the search index because the page is bot-blocked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

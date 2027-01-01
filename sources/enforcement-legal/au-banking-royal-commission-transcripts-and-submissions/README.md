@@ -13,7 +13,7 @@ Sixty-nine days of public hearing transcripts (2018) in which Commissioner Hayne
 | Homepage | [https://financialservices.royalcommission.gov.au/](https://financialservices.royalcommission.gov.au/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (Commission-owned material); third-party submissions keep their authors' copyright (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 International (Commission-owned material); third-party submissions keep their authors' copyright (redistribution: conditional) |
 | Size (est.) | 110.0 MB; 6.5M tokens; text, medium confidence |
 | Coverage | 2017 to 2019 |
 | Updated | static (inquiry closed February 2019) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, external binary only); About 1 hour of polite downloading; text extraction a few CPU-minutes.
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International (Commission-owned material); third-party submissions keep their authors' copyright](https://web.archive.org/web/2019/https://financialservices.royalcommission.gov.au/Pages/Copyright.aspx). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: web.archive.org requests are throttled by the shared client; no key
 - [Internet Archive CDX Server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, AGPL-3.0 (server code; API use only)): The fetcher uses only the documented HTTP API (url=, filter=, collapse=, fl=) to list captures; no code copied.
 - [National Library of Australia Pandora/Trove web archive copy](https://webarchive.nla.gov.au/) (not used, n/a): Behind a bot-check challenge when tested, so not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

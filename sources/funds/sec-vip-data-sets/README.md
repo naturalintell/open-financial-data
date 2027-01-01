@@ -13,7 +13,7 @@ Monthly (2026) and annual (2023-2025) zips extracted from the registration state
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/variable-insurance-product-data-sets](https://www.sec.gov/data-research/sec-markets-data/variable-insurance-product-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (SEC website policy) (redistribution: open) |
+| License | US federal government work (SEC website policy) (redistribution: open) |
 | Size (est.) | 1.1 GB; 55.0M tokens counted (275.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2023 to present |
 | Updated | monthly |
@@ -38,7 +38,7 @@ Monthly (2026) and annual (2023-2025) zips extracted from the registration state
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (SEC website policy)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 - [SEC VIP data sets page and readme](https://www.sec.gov/data-research/sec-markets-data/variable-insurance-product-data-sets) (used, public domain): File patterns from the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

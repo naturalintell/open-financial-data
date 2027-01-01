@@ -13,7 +13,7 @@ The European Investment Bank's English PDF library listed in its own sitemaps: I
 | Homepage | [https://www.eib.org/en/publications/index.htm](https://www.eib.org/en/publications/index.htm) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | EIB terms of use (copyright EIB; no commercial exploitation without written permission) (redistribution: not allowed) |
+| License | EIB terms of use (copyright EIB; no commercial exploitation without written permission) (redistribution: not allowed) |
 | Size (est.) | 8.8 GB; 112.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The European Investment Bank's English PDF library listed in its own sitemaps: I
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIB terms of use (copyright EIB; no commercial exploitation without written permission)](https://www.eib.org/en/terms-of-use.htm). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: No limit stated; robots.txt permits the sitemaps and /files/. Defaul
 
 - [EIB open data portal (eib.org/en/publications/data)](https://www.eib.org/en/about/initiatives/open-data/index.htm) (consulted, EIB open data terms): Tabular project data only; see eib-open-data-projects. The PDF library is reached through the sitemaps.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ English documents from the Bank of Japan's Monetary Policy Meetings since 1998: 
 | Homepage | [https://www.boj.or.jp/en/mopo/index.htm](https://www.boj.or.jp/en/mopo/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of Japan website terms (reproduction with source attribution) (redistribution: conditional) |
+| License | Bank of Japan website terms (reproduction with source attribution) (redistribution: conditional) |
 | Size (est.) | 800.0 MB; 4.0M tokens counted (5.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | per Monetary Policy Meeting (8 per year) |
@@ -31,7 +31,7 @@ English documents from the Bank of Japan's Monetary Policy Meetings since 1998: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Japan website terms (reproduction with source attribution)](https://www.boj.or.jp/en/about/copyright.htm). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; fetcher throttles 0.2 s per request
 - [BoJ MPM page structure (year indices)](https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm) (used, BoJ terms): Year index pages scraped directly.
 - [pyboj / boj-stat clients (BoJ time-series API)](https://pypi.org/search/?q=bank+of+japan) (consulted, various): Searched PyPI/GitHub: only time-series wrappers; no document scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

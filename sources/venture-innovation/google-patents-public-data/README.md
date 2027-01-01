@@ -13,7 +13,7 @@ BigQuery dataset patents-public-data.patents.publications: \~170M patent publica
 | Homepage | [https://console.cloud.google.com/marketplace/product/google\_patents\_public\_datasets/google-patents-public-data](https://console.cloud.google.com/marketplace/product/google_patents_public_datasets/google-patents-public-data) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (Google compilation); source data from patent offices, mostly public domain (redistribution: conditional) |
+| License | CC BY 4.0 (Google compilation); source data from patent offices, mostly public domain (redistribution: conditional) |
 | Size (est.) | 600.0 GB; 20.4B tokens counted (120.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1790 to present |
 | Updated | quarterly |
@@ -40,7 +40,7 @@ BigQuery dataset patents-public-data.patents.publications: \~170M patent publica
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Google compilation); source data from patent offices, mostly public domain](https://support.google.com/faqs/answer/7049585). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: BigQuery quotas; 1 TB/month query free tier on a Google Cloud projec
 - [google/patents-public-data](https://github.com/google/patents-public-data) (consulted, Apache-2.0): Example queries and notebooks for the dataset.
 - [BigQuery REST jobs.query](https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/query) (used, n/a): Used for the sample query.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

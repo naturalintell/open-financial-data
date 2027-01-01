@@ -13,7 +13,7 @@ One record is the official verbatim transcript of one argued case: the justices'
 | Homepage | [https://www.supremecourt.gov/oral\_arguments/argument\_transcript.aspx](https://www.supremecourt.gov/oral_arguments/argument_transcript.aspx) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | Court-published transcripts (no licence statement); US federal court record, reporter-company formatting (redistribution: unknown) |
+| License | Court-published transcripts (no licence statement); US federal court record, reporter-company formatting (redistribution: unknown) |
 | Size (est.) | 380.0 MB; 10.0M tokens; text, low confidence |
 | Coverage | 1968 to present |
 | Updated | Same day for each argument week (Oct-Apr) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL-2, run as an external binary, not linked); About 6,100 PDF downloads (15 GB) and 20 CPU minutes of pdftotext; no GPU. Scanned pre-2000 PDFs already carry an OCR layer, so no OCR run is needed.
 
-## Licence
+## License
 
 [Court-published transcripts (no licence statement); US federal court record, reporter-company formatting](https://www.supremecourt.gov/oral_arguments/availabilityoforalargumenttranscripts.aspx). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: robots.txt for supremecourt.gov sets Crawl-delay: 1 (and disallows /
 - [Oyez API (api.oyez.org/cases, case\_media/oral\_argument\_audio)](https://api.oyez.org/cases/2019/18-280) (consulted, Oyez terms not stated on the API; data from National Archives and Court): Verified live: returns speaker-labelled, time-aligned transcript turns and mp3/ogg audio links from 1955. Not used because licence for bulk reuse is unstated and the Court's PDFs cover 1968+ openly.
 - [ConvoKit Supreme Court corpus (Cornell)](https://convokit.cornell.edu/documentation/supreme.html) (consulted, Cornell ConvoKit terms (research)): Derived from Oyez transcripts 1955-2019 (Danescu-Niculescu-Mizil et al. 2012, Echoes of Power); shows the research route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

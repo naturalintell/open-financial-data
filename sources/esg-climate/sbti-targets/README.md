@@ -13,7 +13,7 @@ Every company that has committed to or had validated near-term, long-term or net
 | Homepage | [https://sciencebasedtargets.org/target-dashboard](https://sciencebasedtargets.org/target-dashboard) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | SBTi Website Terms of Use (non-commercial use with attribution; no open data licence) (redistribution: conditional) |
+| License | SBTi Website Terms of Use (non-commercial use with attribution; no open data licence) (redistribution: conditional) |
 | Size (est.) | 45.0 MB; 11.3M tokens; mixed, high confidence |
 | Coverage | 2015 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Every company that has committed to or had validated near-term, long-term or net
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SBTi Website Terms of Use (non-commercial use with attribution; no open data licence)](https://sciencebasedtargets.org/about-us/website-terms-of-use). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None; three static files.
 - [SBTi target dashboard Excel exports (official)](https://sciencebasedtargets.org/target-dashboard) (used, see terms): The two Excel links are the dashboard's own download buttons.
 - [SBTi Alpha-Dashboard-Data-Dictionary](https://files.sciencebasedtargets.org/production/files/Alpha-Dashboard-Data-Dictionary.xlsx) (used, see terms): Official field dictionary, fetched with the data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

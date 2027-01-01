@@ -13,7 +13,7 @@ CalPERS, the largest US public pension (about USD 635 billion of investments), p
 | Homepage | [https://www.calpers.ca.gov/investments/about-investment-office/investment-financial-reports](https://www.calpers.ca.gov/investments/about-investment-office/investment-financial-reports) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | CalPERS Conditions of Use (all rights reserved) (redistribution: not allowed) |
+| License | CalPERS Conditions of Use (all rights reserved) (redistribution: not allowed) |
 | Size (est.) | 193.0 MB; 14.0M tokens; mixed, low confidence |
 | Coverage | 2021 to present |
 | Updated | quarterly (PE table); annual (reports) |
@@ -31,7 +31,7 @@ CalPERS, the largest US public pension (about USD 635 billion of investments), p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CalPERS Conditions of Use (all rights reserved)](https://www.calpers.ca.gov/page/conditions-of-use). Redistribution: **not allowed**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented
 - [parseforge/public-pension-pe-returns-scraper (Apify)](https://parseforge.co/a/public-pension-pe-returns-scraper/) (not used, proprietary, paid platform): Scrapes the same CalPERS PE/PD tables; paid and closed, so own parser written against the print-friendly HTML page.
 - [furp.org pension commitments](https://furp.org/boards/pension-commitments) (consulted, unspecified): Aggregates CalPERS and CalSTRS PE reports and matches funds to Form D; confirms the page is stable and parseable.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

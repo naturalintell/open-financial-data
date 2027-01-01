@@ -6,14 +6,14 @@ Administrative Office of the US Courts (PACER Service Center) · US · [Enforcem
 
 The official electronic docket of every US bankruptcy case: petitions, schedules, claims registers, motions, orders and adversary proceedings across 90 districts, from 1990s to present. The authoritative record for the end of a company's life; only partly mirrored in RECAP.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pacer.uscourts.gov/](https://pacer.uscourts.gov/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | PACER fee schedule and terms (redistribution: unknown) |
+| License | PACER fee schedule and terms (redistribution: unknown) |
 | Size (est.) | 50.0 GB; 5.0B tokens; mixed, low confidence |
 | Coverage | 1990s to present |
 | Updated | live |
@@ -24,7 +24,7 @@ The official electronic docket of every US bankruptcy case: petitions, schedules
 
 There is no fetcher. Paywalled and registration-bound: PACER charges per page (documents capped per document) and requires an account and agreement to terms; bulk redistribution of purchased documents is restricted. Case-level party and docket indexes also need a PACER login. This project never creates accounts or accepts terms for a user.
 
-## Licence
+## License
 
 [PACER fee schedule and terms](https://pacer.uscourts.gov/pacer-policies). Redistribution: **unknown**.
 
@@ -65,7 +65,7 @@ Rate limit: n/a
 
 - [RECAP / CourtListener APIs](https://www.courtlistener.com/help/api/) (consulted, free): The legal route to PACER content at no charge; see courtlistener-recap-archive.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

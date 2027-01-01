@@ -13,7 +13,7 @@ CSV files of the q-factor and q5 (expected growth) model returns: market, size, 
 | Homepage | [https://global-q.org/factors.html](https://global-q.org/factors.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free to download; no licence stated (cite the q-factor papers) (redistribution: unknown) |
+| License | Free to download; no licence stated (cite the q-factor papers) (redistribution: unknown) |
 | Size (est.) | 28.0 MB; 12.1M tokens; tabular, high confidence |
 | Coverage | 1967-01 to 2025-12 |
 | Updated | annual (extended each year) |
@@ -31,7 +31,7 @@ CSV files of the q-factor and q5 (expected growth) model returns: market, size, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free to download; no licence stated (cite the q-factor papers)](https://global-q.org/factors.html). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; static files, helper throttles to 5 requests/s.
 - [global-q.org factors page (official)](https://global-q.org/factors.html) (used, none stated): Links parsed from the page.
 - [GitHub search: q-factors downloaders](https://github.com/search?q=global-q.org+q5_factors&type=code) (consulted, various): Notebooks that hard-code the yearly file name; the page-parsing approach avoids breaking each year.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

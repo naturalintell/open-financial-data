@@ -13,7 +13,7 @@ Annual online survey of about 11,000-13,000 US adults on financial well-being: i
 | Homepage | [https://www.federalreserve.gov/consumerscommunities/shed\_data.htm](https://www.federalreserve.gov/consumerscommunities/shed_data.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 460.0 MB; 190.0M tokens; tabular, medium confidence |
 | Coverage | 2013 to 2025 |
 | Updated | annual (published each spring/summer) |
@@ -31,7 +31,7 @@ Annual online survey of about 11,000-13,000 US adults on financial well-being: i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/data/default.htm). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented; static files
 
 - [Federal Reserve SHED data page (official)](https://www.federalreserve.gov/consumerscommunities/shed_data.htm) (used, public domain): File links scraped from this page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

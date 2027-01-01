@@ -13,7 +13,7 @@ The full ACS estimate tables (about 1,200 tables including race/ethnicity iterat
 | Homepage | [https://www.census.gov/programs-surveys/acs/data/summary-file.html](https://www.census.gov/programs-surveys/acs/data/summary-file.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 150.0 GB; 26.4B tokens counted (66.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2021 (table-based format); earlier years use the older sequence-based layout to 2025 (1-Year), 2024 (5-Year) |
 | Updated | annual (1-Year in September, 5-Year in December) |
@@ -31,7 +31,7 @@ The full ACS estimate tables (about 1,200 tables including race/ethnicity iterat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [censusdis/censusdis](https://github.com/censusdis/censusdis) (consulted, see repo): Python API client for ACS tables; the API route needs a key and one call per table/geography, so bulk zips are used.
 - [walkerke/tidycensus](https://github.com/walkerke/tidycensus) (consulted, see repo): R client for the same tables via the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

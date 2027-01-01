@@ -13,7 +13,7 @@ Quarterly Call Report (Form 5300) data for every federally insured credit union,
 | Homepage | [https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data](https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (no licence page; presumed public domain) (redistribution: unknown) |
+| License | US Government work (no licence page; presumed public domain) (redistribution: unknown) |
 | Size (est.) | 6.2 GB; 2.7B tokens; tabular, low confidence |
 | Coverage | 1994-03 to present |
 | Updated | quarterly (about 8-9 weeks after quarter end; revisions republished at the same URL) |
@@ -31,7 +31,7 @@ Quarterly Call Report (Form 5300) data for every federally insured credit union,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (no licence page; presumed public domain)](https://ncua.gov/). Redistribution: **unknown**.
 
@@ -80,7 +80,7 @@ Rate limit: No published limit.
 - [pipeworx-io/mcp-ncua](https://github.com/pipeworx-io/mcp-ncua) (consulted, unknown): Documents the three URL conventions (call-report-data-YYYY-MM.zip, Call-Report-Data-2015-xx.zip, data-apps/QCRYYYYMM.zip) and the \~56-day publication lag.
 - [kylelegare/cu\_MCP](https://github.com/kylelegare/cu_MCP) (consulted, unknown): Polling approach for new and silently revised quarterly zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

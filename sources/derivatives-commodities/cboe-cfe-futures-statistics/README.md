@@ -13,7 +13,7 @@ Daily volume and open interest by product for every CFE futures and options cont
 | Homepage | [https://www.cboe.com/us/futures/market\_statistics/historical\_data/](https://www.cboe.com/us/futures/market_statistics/historical_data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Cboe website terms of use (personal non-commercial use) (redistribution: not allowed) |
+| License | Cboe website terms of use (personal non-commercial use) (redistribution: not allowed) |
 | Size (est.) | 727.0 KB; 380.0K tokens; tabular, high confidence |
 | Coverage | 2004-03 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily volume and open interest by product for every CFE futures and options cont
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Cboe website terms of use (personal non-commercial use)](https://www.cboe.com/terms). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub, Cboe page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

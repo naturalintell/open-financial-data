@@ -13,7 +13,7 @@ Banxico's SIE exposes over 100,000 series ids through a REST API (about 118,800 
 | Homepage | [https://www.banxico.org.mx/SieAPIRest/service/v1/](https://www.banxico.org.mx/SieAPIRest/service/v1/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | Banxico SIE terms of use (accepted when requesting the token) (redistribution: unknown) |
+| License | Banxico SIE terms of use (accepted when requesting the token) (redistribution: unknown) |
 | Size (est.) | 950.0 MB; 320.0M tokens; tabular, low confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | daily to quarterly depending on series |
@@ -39,7 +39,7 @@ Banxico's SIE exposes over 100,000 series ids through a REST API (about 118,800 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Banxico SIE terms of use (accepted when requesting the token)](https://www.banxico.org.mx/SieAPIRest/service/v1/token). Redistribution: **unknown**.
 
@@ -82,7 +82,7 @@ Rate limit: Documented: 200 queries per 5 minutes and 10,000 per calendar day pe
 - [Banxico SIE directory (SieInternet)](https://www.banxico.org.mx/SieInternet/) (used, Banxico): Public HTML tables whose pages list series ids; used to build the id list the API does not provide.
 - [siebanxicor (R) / banxicoR / sie-banxico (PyPI)](https://github.com/search?q=SieAPIRest) (consulted, various): Community clients for the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

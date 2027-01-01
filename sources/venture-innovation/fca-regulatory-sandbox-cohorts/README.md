@@ -13,7 +13,7 @@ The list of fintech firms accepted into the FCA Regulatory Sandbox (195 entries,
 | Homepage | [https://www.fca.org.uk/firms/innovation/regulatory-sandbox](https://www.fca.org.uk/firms/innovation/regulatory-sandbox) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | FCA website terms (Open Government Licence only where expressly stated) (redistribution: conditional) |
+| License | FCA website terms (Open Government Licence only where expressly stated) (redistribution: conditional) |
 | Size (est.) | 3.7 MB; 65.0K tokens; text, medium confidence |
 | Coverage | 2016 to present |
 | Updated | irregular (new cohorts) |
@@ -31,7 +31,7 @@ The list of fintech firms accepted into the FCA Regulatory Sandbox (195 entries,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FCA website terms (Open Government Licence only where expressly stated)](https://www.fca.org.uk/legal). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Standard one request per second client throttle
 
 None found. Searched: GitHub search for FCA sandbox scrapers; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

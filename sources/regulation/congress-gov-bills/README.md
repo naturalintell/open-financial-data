@@ -13,7 +13,7 @@ Every bill and resolution introduced in Congress. BILLS holds each text version 
 | Homepage | [https://www.govinfo.gov/bulkdata/BILLSTATUS](https://www.govinfo.gov/bulkdata/BILLSTATUS) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.8 GB; 108.0M tokens counted (180.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2003 (BILLSTATUS, 108th Congress); 2013 (BILLS text, 113th Congress) to present |
 | Updated | daily while Congress is in session |
@@ -31,7 +31,7 @@ Every bill and resolution introduced in Congress. BILLS holds each text version 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -113,7 +113,7 @@ Rate limit: No key and no documented limit. The congress.gov API (api.data.gov k
 - [unitedstates/congress](https://github.com/unitedstates/congress) (consulted, CC0): Long-running community scraper of bill status and text (CC0, actively maintained); superseded by the BILLSTATUS bulk files, but its bill-type and congress conventions were followed.
 - [Congress.gov API](https://github.com/LibraryOfCongress/api.congress.gov) (not used, public domain): Needs a free api.data.gov key; the bulk files hold the same status data without one.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

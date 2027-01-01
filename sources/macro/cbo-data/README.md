@@ -13,7 +13,7 @@ CBO's official machine-readable repositories: every vintage of the ten-year budg
 | Homepage | [https://github.com/US-CBO/cbo-data](https://github.com/US-CBO/cbo-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain, 17 U.S.C. 105) (redistribution: open) |
+| License | US Government work (public domain, 17 U.S.C. 105) (redistribution: open) |
 | Size (est.) | 98.0 MB; 31.5M tokens counted (35.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1949 to present (projections to 2056) |
 | Updated | several times a year (each baseline and update) |
@@ -31,7 +31,7 @@ CBO's official machine-readable repositories: every vintage of the ten-year budg
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain, 17 U.S.C. 105)](https://github.com/US-CBO/cbo-data/blob/main/LICENSE.md). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: GitHub API 60 requests/hour unauthenticated; raw files unlimited in 
 - [US-CBO/cbo-data-baseline-detail](https://github.com/US-CBO/cbo-data-baseline-detail) (used, Public domain (US Gov)): Programme-level baselines with parse plans.
 - [US-CBO/eval-projections](https://github.com/US-CBO/eval-projections) (consulted, Public domain (US Gov)): CBO's projection-evaluation data; listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

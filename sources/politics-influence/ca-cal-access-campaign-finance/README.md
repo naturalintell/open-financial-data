@@ -13,7 +13,7 @@ The full CAL-ACCESS system dumped daily as about 100 tab-separated tables: itemi
 | Homepage | [https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity](https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | California public record (Political Reform Act terms) (redistribution: conditional) |
+| License | California public record (Political Reform Act terms) (redistribution: conditional) |
 | Size (est.) | 10.7 GB; 2.4B tokens; tabular, medium confidence |
 | Coverage | 1999 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The full CAL-ACCESS system dumped daily as about 100 tab-separated tables: itemi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [California public record (Political Reform Act terms)](https://www.sos.ca.gov/campaign-lobbying/helpful-resources/raw-data-campaign-finance-and-lobbying-activity). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None published; Incapsula-protected CDN, plain GETs work.
 - [california-civic-data-coalition/django-calaccess-raw-data](https://github.com/palewire/django-calaccess-raw-data) (consulted, MIT): Documents every CAL-ACCESS table and column and the download/parse workflow of dbwebexport.zip; table docs are worth reading before parsing.
 - [California Civic Data Coalition documentation](https://calaccess.californiacivicdata.org/) (consulted, documentation): Field meanings, form types and known data quirks.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

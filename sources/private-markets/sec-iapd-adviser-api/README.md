@@ -13,7 +13,7 @@ Per-firm JSON behind the Investment Adviser Public Disclosure website: registrat
 | Homepage | [https://adviserinfo.sec.gov/](https://adviserinfo.sec.gov/) |
 | Access | api, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain); IAPD site terms not verified (redistribution: unknown) |
+| License | US Government work (public domain); IAPD site terms not verified (redistribution: unknown) |
 | Size (est.) | 800.0 MB; 100.0M tokens counted (200.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | current to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Per-firm JSON behind the Investment Adviser Public Disclosure website: registrat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); IAPD site terms not verified](https://adviserinfo.sec.gov/). Redistribution: **unknown**.
 
@@ -81,7 +81,7 @@ Rate limit: no published limit; stay under SEC's 10 requests/second, fetcher wai
 
 - [Apify IAPD scrapers (several)](https://apify.com/crawlerbros/sec-iapd-investment-adviser-scraper) (consulted, commercial): Describe the same api.adviserinfo.sec.gov search/firm JSON endpoints; used to confirm the endpoint shape, no code copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

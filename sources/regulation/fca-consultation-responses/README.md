@@ -6,14 +6,14 @@ Financial Conduct Authority · GB · [Laws, rules & rulemaking](../)
 
 Responses written by the FCA's independent statutory panels (Financial Services Consumer Panel, Practitioner Panel, Smaller Business Practitioner Panel, Markets Practitioner Panel, Listing Authority Advisory Panel) to consultations by the FCA, PRA, Bank of England, HM Treasury, DWP, FOS and EU authorities. One record is one response letter in PDF. It is the UK public-comment record on rules for consumer credit, mortgages, pensions, payments, crypto and market structure; the FCA itself does not publish individual third-party responses to its consultation papers, only feedback statements, which are covered by fca-policy-research-publications.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fca.org.uk/panels](https://www.fca.org.uk/panels) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | FCA website terms: FCA copyright, no storage on other sites without written permission (redistribution: not allowed) |
+| License | FCA website terms: FCA copyright, no storage on other sites without written permission (redistribution: not allowed) |
 | Size (est.) | 540.0 MB; 2.5M tokens; text, low confidence |
 | Coverage | 2012 to present |
 | Updated | per rulemaking |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked. Ask the FCA for written consent to collect panel and consultation response letters (contact via https://www.fca.org.uk/contact). Individual letters can be read one at a time in a browser from https://www.fca.org.uk/panels and the consultation pages. Respondents' letters are also reproduced in FCA policy statements.
 
-## Licence
+## License
 
 [FCA website terms: FCA copyright, no storage on other sites without written permission](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: n/a (blocked)
 
 - [fca-policy-research-publications (this repository)](https://www.fca.org.uk/sitemap-main.xml) (used, n/a): Same sitemap-driven approach (the search pages sit behind Cloudflare, the sitemap does not); this source covers the /panels/ PDFs that the other source does not.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

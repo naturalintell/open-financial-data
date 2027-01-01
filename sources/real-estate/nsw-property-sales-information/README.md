@@ -13,7 +13,7 @@ Every registered property sale in New South Wales since 1990 as yearly zips (rec
 | Homepage | [https://valuation.property.nsw.gov.au/embed/propertySalesInformation](https://valuation.property.nsw.gov.au/embed/propertySalesInformation) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons Attribution (Australian licence text shipped inside every zip as creative\_commons.txt; no NonCommercial clause) (redistribution: conditional) |
+| License | Creative Commons Attribution (Australian licence text shipped inside every zip as creative\_commons.txt; no NonCommercial clause) (redistribution: conditional) |
 | Size (est.) | 1.7 GB; 740.0M tokens; tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every registered property sale in New South Wales since 1990 as yearly zips (rec
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (Australian licence text shipped inside every zip as creative\_commons.txt; no NonCommercial clause)](https://www.valuergeneral.nsw.gov.au/copyright). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: The publisher hosts sit behind a Cloudflare managed challenge (HTTP 
 
 - [Wayback Machine CDX server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, documentation): Used to list the captures of the yearly zips and download the raw "id\_" capture.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

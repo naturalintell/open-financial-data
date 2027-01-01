@@ -13,7 +13,7 @@ The decentralised bibliography of economics: \~2,400 publisher archives (central
 | Homepage | [https://repec.org/](https://repec.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Non-commercial use with attribution (RePEc terms); metadata supplied by publishers (redistribution: conditional) |
+| License | Non-commercial use with attribution (RePEc terms); metadata supplied by publishers (redistribution: conditional) |
 | Size (est.) | 3.5 GB; 300.0M tokens; text, low confidence |
 | Coverage | 1990s (some series earlier) to present |
 | Updated | continuous (mirror updated daily) |
@@ -31,7 +31,7 @@ The decentralised bibliography of economics: \~2,400 publisher archives (central
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Non-commercial use with attribution (RePEc terms); metadata supplied by publishers](https://ideas.repec.org/getdata.html). Redistribution: **conditional**.
 
@@ -114,7 +114,7 @@ Rate limit: rsync daemon, no key. RePEc asks users not to scrape ideas.repec.org
 - [RePEc: getting the metadata (official guide)](https://ideas.repec.org/getdata.html) (consulted, RePEc terms): Lists ReDIF, AMF, OAI-PMH and rsync routes and the API; explicitly discourages scraping.
 - [ReDIF-Perl and remi (RePEc)](https://ideas.repec.org/getdata.html) (not used, GPL (per RePEc docs)): Perl tools to mirror all publisher archives and parse ReDIF; not copied (GPL, Perl).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

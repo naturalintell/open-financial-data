@@ -13,7 +13,7 @@ The roughly 1.69 million CFPB Consumer Complaint Database records that carry the
 | Homepage | [https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints](https://huggingface.co/datasets/BEE-spoke-data/consumer-finance-complaints) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (Hugging Face card; US government open data) (redistribution: open) |
+| License | CC0 1.0 (Hugging Face card; US government open data) (redistribution: open) |
 | Size (est.) | 2.1 GB; 440.0M tokens; text, medium confidence |
 | Coverage | 2015-03 to 2024-02 |
 | Updated | static snapshot (Feb 2024) |
@@ -31,7 +31,7 @@ The roughly 1.69 million CFPB Consumer Complaint Database records that carry the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Hugging Face card; US government open data)](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face CDN for parquet; datasets-server /rows API answered HTT
 - [davidheineman/consumer-finance-complaints-large](https://huggingface.co/datasets/davidheineman/consumer-finance-complaints-large) (consulted, Apache-2.0 (card)): Second mirror with a complaint\_what\_happened column, 1.4 GB, 11 shards; same data.
 - [Hugging Face datasets-server API](https://huggingface.co/docs/dataset-viewer/rows) (used, n/a): /rows paging for the sample.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

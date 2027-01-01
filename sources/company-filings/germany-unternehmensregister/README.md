@@ -6,14 +6,14 @@ Bundesanzeiger Verlag on behalf of the Federal Ministry of Justice · DE · [Com
 
 Germany's central electronic company register portal and its official gazette (Bundesanzeiger): annual financial statements, consolidated accounts, management reports, auditors' opinions, regulated information of listed issuers (Transparency Directive OAM function), voting-rights notifications, ad hoc announcements, and register notices for several hundred thousand companies, mostly in HTML or PDF. The core of German company disclosure, but access is search-form-only.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.unternehmensregister.de/](https://www.unternehmensregister.de/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Portal terms of use (restrictive); no open licence (redistribution: not allowed) |
+| License | Portal terms of use (restrictive); no open licence (redistribution: not allowed) |
 | Size (est.) | 300.0 GB; 12.0B tokens; text, low confidence |
 | Coverage | 2000s (Bundesanzeiger electronic since 2002; accounts since 2007 EHUG) to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ Germany's central electronic company register portal and its official gazette (B
 
 There is no fetcher. No API or bulk download; the Bundesanzeiger search needs a CAPTCHA to be solved and the portals' terms of use restrict automated and bulk use. A human route: buy per-document access through the portal or Bundesanzeiger Verlag's paid data licences, ask the Federal Office of Justice about a data agreement, or rely on the OffeneRegister snapshot (germany-offeneregister), the ESEF repository and GLEIF for listed issuers.
 
-## Licence
+## License
 
 [Portal terms of use (restrictive); no open licence](https://www.unternehmensregister.de/). Redistribution: **not allowed**.
 
@@ -75,7 +75,7 @@ Rate limit: Interactive search only; the portals restrict automated queries.
 - [bundesAPI community clients (deutschland, handelsregister)](https://github.com/bundesAPI) (not used, various): Unofficial wrappers that solve the Bundesanzeiger CAPTCHA; not used because bypassing CAPTCHAs is out of bounds here.
 - [dre808/bundesanzeiger-scraper](https://github.com/dre808/bundesanzeiger-scraper) (not used, none stated): Scrapes search results; depends on CAPTCHA and the terms of use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

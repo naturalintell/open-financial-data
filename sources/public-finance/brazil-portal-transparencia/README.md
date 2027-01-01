@@ -13,7 +13,7 @@ Monthly bulk CSVs of Brazilian federal budget execution (every commitment, liqui
 | Homepage | [https://portaldatransparencia.gov.br/download-de-dados](https://portaldatransparencia.gov.br/download-de-dados) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution (Brazilian open data policy, Decreto 8.777/2016) (redistribution: conditional) |
+| License | Creative Commons Attribution (Brazilian open data policy, Decreto 8.777/2016) (redistribution: conditional) |
 | Size (est.) | 35.0 GB; 12.0B tokens; tabular, low confidence |
 | Coverage | 2013 (execution), 2011 (some procurement) to present |
 | Updated | monthly (previous month published in early following month) |
@@ -31,7 +31,7 @@ Monthly bulk CSVs of Brazilian federal budget execution (every commitment, liqui
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (Brazilian open data policy, Decreto 8.777/2016)](https://portaldatransparencia.gov.br/pagina-interna/603393-dados-abertos). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: No key for downloads, but a CloudFront WAF answers 202 or 405 to bur
 - [Portal da Transparencia API de dados](https://api.portaldatransparencia.gov.br/swagger-ui/index.html) (not used, CC BY): Needs a free registered key; bulk files avoid it.
 - [turicas/transparencia-gov-br (community scraper)](https://github.com/turicas/transparencia-gov-br) (consulted, see repo): Community collector for the portal's downloads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

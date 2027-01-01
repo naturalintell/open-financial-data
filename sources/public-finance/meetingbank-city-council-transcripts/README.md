@@ -13,7 +13,7 @@ Hu et al., University of Central Florida / Adobe Research (Hugging Face huuuyeah
 | Homepage | [https://meetingbank.github.io/](https://meetingbank.github.io/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 on Hugging Face (Zenodo record states CC BY 4.0) (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 on Hugging Face (Zenodo record states CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 115.0 MB; 1.1M tokens; text, low confidence |
 | Coverage | 2015 to 2022 |
 | Updated | static (2023 release) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Speechmatics (commercial ASR, used upstream, not needed); None for the fetch (115 MB).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 on Hugging Face (Zenodo record states CC BY 4.0)](https://huggingface.co/datasets/huuuyeah/meetingbank). Redistribution: **conditional**.
 
@@ -91,7 +91,7 @@ Rate limit: Three static files on Hugging Face (about 115 MB). HF rate-limits an
 - [MeetingBank on Zenodo (full archive, 637 MB)](https://zenodo.org/records/7989108) (consulted, CC BY 4.0): Verified by reading the zip directory over HTTP Range: 1,366 full-meeting transcript JSON files (Audio&Transcripts/\<city\>/transcripts/\*.json, word-level with confidences), per-city video URL lists, Metadata/MeetingBank.json and summaries. It holds no audio and no PDF minutes (the name of the folder is misleading).
 - [MeetingBank-QA / LongBench-style derivatives on HF](https://huggingface.co/datasets/huuuyeah/meetingbank) (not used, CC BY-NC-SA 4.0): Derivatives repeat the same transcripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

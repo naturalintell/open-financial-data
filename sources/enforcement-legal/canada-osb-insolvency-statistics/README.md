@@ -13,7 +13,7 @@ Monthly and annual counts of Canadian consumer and business bankruptcies, consum
 | Homepage | [https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664](https://open.canada.ca/data/en/dataset/746709f1-c729-44a1-ba84-7be5eadd3664) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 3.3 MB; 500.0K tokens; tabular, low confidence |
 | Coverage | 1987 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly and annual counts of Canadian consumer and business bankruptcies, consum
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None stated; files are small
 
 - [Open Government Portal CKAN API](https://open.canada.ca/data/api/3/action/package_show?id=ed4d48f3-750f-4eeb-93f9-cb62be138264) (used, OGL-Canada): package\_show to resolve the current file URLs (the file name carries the release month).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

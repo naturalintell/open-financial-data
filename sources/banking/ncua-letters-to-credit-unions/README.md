@@ -13,7 +13,7 @@ The NCUA's supervisory letters: guidance on examination priorities, third-party 
 | Homepage | [https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance](https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 8.8 MB; 295.0K tokens; text, medium confidence |
 | Coverage | 1994 to present |
 | Updated | irregular (about 10-30 per year) |
@@ -31,7 +31,7 @@ The NCUA's supervisory letters: guidance on examination priorities, third-party 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://ncua.gov/privacy/website-privacy-policy). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; 3 listing pages and 141 detail pages.
 
 None found. Searched: GitHub for NCUA letter scrapers: none maintained; the listing is a plain paginated table.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

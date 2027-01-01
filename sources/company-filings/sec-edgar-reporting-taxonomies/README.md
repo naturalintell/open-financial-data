@@ -13,7 +13,7 @@ The SEC's own XBRL taxonomies on xbrl.sec.gov: dei (cover-page tags every filing
 | Homepage | [https://www.sec.gov/data-research/standard-taxonomies](https://www.sec.gov/data-research/standard-taxonomies) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (17 U.S.C. 105), public domain (redistribution: open) |
+| License | US Government work (17 U.S.C. 105), public domain (redistribution: open) |
 | Size (est.) | 18.9 MB; 2.0M tokens; mixed, low confidence |
 | Coverage | 2009 to 2027 |
 | Updated | annual |
@@ -37,7 +37,7 @@ The SEC's own XBRL taxonomies on xbrl.sec.gov: dei (cover-page tags every filing
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 U.S.C. 105), public domain](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC standard taxonomies page](https://www.sec.gov/data-research/standard-taxonomies) (consulted, public domain): Lists the taxonomy families and years.
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loads SEC taxonomies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

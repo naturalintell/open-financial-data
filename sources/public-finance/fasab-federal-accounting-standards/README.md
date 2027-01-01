@@ -13,7 +13,7 @@ The codified accounting standards for the US federal government: Statements of F
 | Homepage | [https://fasab.gov/accounting-standards/](https://fasab.gov/accounting-standards/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FASAB publications (no licence stated; US federal advisory body) (redistribution: unknown) |
+| License | FASAB publications (no licence stated; US federal advisory body) (redistribution: unknown) |
 | Size (est.) | 50.3 MB; 2.5M tokens; text, medium confidence |
 | Coverage | 1993 to 2026 |
 | Updated | annual handbook; standards as issued |
@@ -31,7 +31,7 @@ The codified accounting standards for the US federal government: Statements of F
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FASAB publications (no licence stated; US federal advisory body)](https://fasab.gov/). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; 28 PDFs
 
 None found. Searched: GitHub (fasab, SFFAS scrapers) and PyPI: nothing maintained; the pages link PDFs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

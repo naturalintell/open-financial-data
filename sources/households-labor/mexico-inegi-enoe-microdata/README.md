@@ -13,7 +13,7 @@ Person-level microdata from Mexico's national occupation and employment survey (
 | Homepage | [https://www.inegi.org.mx/programas/enoe/15ymas/](https://www.inegi.org.mx/programas/enoe/15ymas/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | INEGI Terminos de libre uso de la informacion (free use with attribution) (redistribution: conditional) |
+| License | INEGI Terminos de libre uso de la informacion (free use with attribution) (redistribution: conditional) |
 | Size (est.) | 27.5 GB; 11.0B tokens; tabular, medium confidence |
 | Coverage | 2005 Q1 to 2026 Q3 |
 | Updated | quarterly (about 6 weeks after quarter end) |
@@ -31,7 +31,7 @@ Person-level microdata from Mexico's national occupation and employment survey (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [INEGI Terminos de libre uso de la informacion (free use with attribution)](https://www.inegi.org.mx/inegi/terminos.html). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; static files on inegi.org.mx
 - [INEGI ENOE microdata pages (official)](https://www.inegi.org.mx/programas/enoe/15ymas/#microdatos) (used, INEGI free use): Zip naming per era checked against live files.
 - [Gabriel-Assuncao/PNADcIBGE (analogous Brazilian client)](https://github.com/Gabriel-Assuncao/PNADcIBGE) (not used, see repo): Brazil only; no maintained general ENOE downloader found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

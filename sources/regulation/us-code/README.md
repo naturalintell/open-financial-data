@@ -13,7 +13,7 @@ The official codification of all general and permanent US federal statutes, in U
 | Homepage | [https://uscode.house.gov/download.html](https://uscode.house.gov/download.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 698.0 MB; 17.0M tokens; text, medium confidence |
 | Coverage | current release point (Public Law 119-154, 2 Dec 2026); prior release points back to 2013 are also downloadable to present |
 | Updated | irregular, a new release point after each public law (about weekly while Congress is active) |
@@ -31,7 +31,7 @@ The official codification of all general and permanent US federal statutes, in U
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://uscode.house.gov/about_code.html). Redistribution: **open**.
 
@@ -156,7 +156,7 @@ Rate limit: No key and no documented limit.
 - [unitedstates/uscode](https://github.com/unitedstates/uscode) (consulted, CC0-1.0): Archived since 2014; scripts target the retired OLRC format, not USLM.
 - [usgpo/uslm](https://github.com/usgpo/uslm) (consulted, not asserted (US Government work)): USLM schema and user guide for parsing the XML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

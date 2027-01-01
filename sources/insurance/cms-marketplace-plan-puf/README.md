@@ -13,7 +13,7 @@ Plan-year files for every qualified health plan sold on HealthCare.gov and state
 | Homepage | [https://www.cms.gov/marketplace/resources/data/public-use-files](https://www.cms.gov/marketplace/resources/data/public-use-files) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 13.3 GB; 4.2B tokens; tabular, medium confidence |
 | Coverage | 2014 to 2027 plan year (posted ahead of open enrollment) |
 | Updated | annual per plan year, with periodic refreshes |
@@ -31,7 +31,7 @@ Plan-year files for every qualified health plan sold on HealthCare.gov and state
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cms.gov/about-cms/agency-information/aboutwebsite). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No key; static zips on download.cms.gov.
 - [CMS Marketplace PUF page and data dictionaries (official)](https://www.cms.gov/marketplace/resources/data/public-use-files) (used, US Gov): The fetcher parses its download links.
 - [CMSgov/price-transparency-guide](https://github.com/CMSgov/price-transparency-guide) (consulted, none stated): Schema for the machine-readable files that the machine-readable-url-puf points to.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

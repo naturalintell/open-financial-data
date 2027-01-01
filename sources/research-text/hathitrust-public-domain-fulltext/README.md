@@ -6,14 +6,14 @@ HathiTrust / HathiTrust Research Center · Global · [Research, news & financial
 
 OCR page text of \~8M public-domain volumes (rights pd and pdus; 19th and early 20th century books, serials, government documents). The economics, finance, accounting and law share (about 9%) is the largest single block of pre-1929 financial and legal prose; bulk text access is by HTRC agreement or Data API credentials, not open download.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/) |
 | Access | request, registration |
 | Difficulty | 5 of 5 |
-| Licence | Public-domain volumes (US), under HathiTrust Data API / HTRC terms (redistribution: not allowed) |
+| License | Public-domain volumes (US), under HathiTrust Data API / HTRC terms (redistribution: not allowed) |
 | Size (est.) | 270.0 GB; 26.0B tokens counted (65.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1400s to present |
 | Updated | monthly |
@@ -30,7 +30,7 @@ What a person can do:
 2. For bulk text, request a dataset (ticket form at https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/) giving the htid list from hathitrust-hathifiles-econ-law.
 3. Sign the data use agreement; do not redistribute text. Keep the delivered files outside the repository.
 
-## Licence
+## License
 
 [Public-domain volumes (US), under HathiTrust Data API / HTRC terms](https://www.hathitrust.org/terms). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ Rate limit: Data API keys are issued to institutional members on request; HTRC D
 - [HTRC feature reader](https://github.com/htrc/htrc-feature-reader) (consulted, MIT): Reads the Extracted Features files.
 - [HathiTrust Data API](https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/data-api/) (consulted, n/a): Needs OAuth keys.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

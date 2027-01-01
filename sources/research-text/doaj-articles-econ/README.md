@@ -13,7 +13,7 @@ DOAJ article-level index: 14.1M articles from vetted open-access journals. Libra
 | Homepage | [https://doaj.org](https://doaj.org) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-SA 4.0 for DOAJ metadata (articles keep journal licences) (redistribution: conditional) |
+| License | CC BY-SA 4.0 for DOAJ metadata (articles keep journal licences) (redistribution: conditional) |
 | Size (est.) | 1.4 GB; 55.5M tokens counted (370.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1960s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ DOAJ article-level index: 14.1M articles from vetted open-access journals. Libra
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 for DOAJ metadata (articles keep journal licences)](https://doaj.org/terms/). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: Keyless search API, max 100 per page and 10,000 hits per query (fetc
 - [DOAJ API docs](https://doaj.org/api/v4/docs) (used, n/a): Search query syntax.
 - [DOAJ public data dump](https://doaj.org/docs/public-data-dump/) (consulted, CC BY-SA): Official article dump (needs fetching from the dump page); search API used instead for partial selection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ International Monetary Fund · Global · [Banking](../)
 
 Supply-side financial inclusion statistics for about 189 jurisdictions since 2004: commercial bank branches and ATMs, deposit and loan accounts and balances, SME and household lending, insurance, mobile money agents, accounts and transactions, digital payments, and gender-disaggregated access measures. Each row is a country-indicator-year observation. It is the standard cross-country benchmark of banking and fintech penetration.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://data.imf.org/en/datasets/IMF.STA:FAS](https://data.imf.org/en/datasets/IMF.STA:FAS) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | IMF Copyright and Terms of Use (IMF Data: attribution; bulk download and LLM training need permission) (redistribution: conditional) |
+| License | IMF Copyright and Terms of Use (IMF Data: attribution; bulk download and LLM training need permission) (redistribution: conditional) |
 | Size (est.) | 39.9 MB; 0 tokens counted (11.5M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2004 to present |
 | Updated | annual |
@@ -30,7 +30,7 @@ What a person can do:
 2. When permission is granted, restore a fetcher: one GET of https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/FAS/+/\*?attributes=dsd&measures=all saved to disk, plus the structure XML at https://api.imf.org/external/sdmx/2.1/dataflow/IMF.STA/FAS?references=all.
 3. Then set fetch.declared to null, re-rate difficulty to 1 and run ./ofd test imf-financial-access-survey.
 
-## Licence
+## License
 
 [IMF Copyright and Terms of Use (IMF Data: attribution; bulk download and LLM training need permission)](https://www.imf.org/en/About/copyright-and-terms). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented
 - [IMF SDMX API documentation](https://portal.api.imf.org/) (used, IMF terms): SDMX 3.0 data query syntax.
 - [sdmx1 (PyPI)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic client, not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

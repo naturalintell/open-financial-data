@@ -13,7 +13,7 @@ Longitudinal household survey with monthly income by source, employment, assets 
 | Homepage | [https://www.census.gov/programs-surveys/sipp.html](https://www.census.gov/programs-surveys/sipp.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 34.1 GB; 3.6B tokens counted (18.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2018 (2014 redesign panels: reference year 2013 onward) to 2025 |
 | Updated | annual (summer) |
@@ -31,7 +31,7 @@ Longitudinal household survey with monthly income by source, employment, assets 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census SIPP python and R input examples (official)](https://www2.census.gov/programs-surveys/sipp/data/datasets/2024/2024_sipp_python_input_example.py) (consulted, public domain): Reading the pipe-delimited file with the schema json.
 - [Census SIPP datasets page](https://www.census.gov/programs-surveys/sipp/data/datasets.html) (used, public domain): Directory naming.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

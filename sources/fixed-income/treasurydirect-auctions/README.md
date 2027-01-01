@@ -13,7 +13,7 @@ One record per Treasury security (bills, notes, bonds, TIPS, FRNs, CMBs) with CU
 | Homepage | [https://www.treasurydirect.gov/instit/annceresult/annceresult.htm](https://www.treasurydirect.gov/instit/annceresult/annceresult.htm) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (17 USC 105); TreasuryDirect site terms (redistribution: conditional) |
+| License | US Government work (17 USC 105); TreasuryDirect site terms (redistribution: conditional) |
 | Size (est.) | 72.6 MB; 12.3M tokens; tabular, high confidence |
 | Coverage | 1979 to present |
 | Updated | daily (after each auction) |
@@ -31,7 +31,7 @@ One record per Treasury security (bills, notes, bonds, TIPS, FRNs, CMBs) with CU
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 USC 105); TreasuryDirect site terms](https://www.treasurydirect.gov/legal-information/terms). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: No documented limit; pagesize up to at least 1,000
 - [TreasuryDirect Web API documentation](https://www.treasurydirect.gov/webapis/webapisecurities.htm) (used, US Government): Official endpoint docs; fetcher follows the documented search endpoint.
 - [areed1192/us-federal-treasury-python-api](https://github.com/areed1192/us-federal-treasury-python-api) (consulted, MIT): Checks of response field names.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

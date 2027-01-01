@@ -13,7 +13,7 @@ Every Form 8-K and 8-K/A that carries Item 5.07, the filing in which a US issuer
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US federal government work, public domain (SEC) (redistribution: open) |
+| License | US federal government work, public domain (SEC) (redistribution: open) |
 | Size (est.) | 4.0 GB; 9.0M tokens counted (180.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2010 to present |
 | Updated | continuous (filed within four business days of each meeting) |
@@ -38,7 +38,7 @@ Every Form 8-K and 8-K/A that carries Item 5.07, the filing in which a US issuer
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work, public domain (SEC)](https://www.sec.gov/privacy.htm#dissemination). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC submissions API documentation (items field)](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) (used, public domain): The recent-filings arrays include form and items; used to find Item 5.07 filings without full-text search.
 - [edgartools (dgunning/edgartools)](https://github.com/dgunning/edgartools) (consulted, MIT): Python library with 8-K item parsing; confirms items field semantics. Not used (no pip installs).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

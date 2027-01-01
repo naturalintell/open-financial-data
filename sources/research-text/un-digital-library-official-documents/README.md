@@ -6,14 +6,14 @@ United Nations Dag Hammarskjold Library · Global · [Research, news & financial
 
 Over 1 million UN documents with files: resolutions, reports of the Secretary-General, budget documents of the Fifth Committee, ECOSOC and regional commission reports, UNCITRAL texts, in Arabic, Chinese, English, French, Russian and Spanish. Only the finance, economic and commercial-law bodies are counted.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://digitallibrary.un.org/](https://digitallibrary.un.org/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | UN Terms of Use (redistribution: conditional) |
+| License | UN Terms of Use (redistribution: conditional) |
 | Size (est.) | 450.0 GB; 1.0B tokens counted (2.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ Over 1 million UN documents with files: resolutions, reports of the Secretary-Ge
 
 There is no fetcher. digitallibrary.un.org/oai2d dataPolicy: 'Full content, i.e. preprints may not be harvested by robots. Please contact the site administrators for data harvesting policy.' robots.txt: Crawl-Delay: 5, Disallow: /search, /rss. Metadata (MARC XML, OAI-PMH, 4 million records) is fetchable; the PDFs are not offered for bulk harvest.
 
-## Licence
+## License
 
 [UN Terms of Use](https://www.un.org/en/about-us/terms-of-use). Redistribution: **conditional**.
 
@@ -65,7 +65,7 @@ Rate limit: Blocked for automated clients.
 
 None found. Searched: Probed the host directly with the honest open-financial-data User-Agent on 2026-12-11; searched for official bulk dumps and public scrapers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

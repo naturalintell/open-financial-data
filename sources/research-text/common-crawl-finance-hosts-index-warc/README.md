@@ -13,7 +13,7 @@ A route into Common Crawl that reads only the pages of chosen finance hosts (reg
 | Homepage | [https://commoncrawl.org/get-started](https://commoncrawl.org/get-started) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Common Crawl Terms of Use; page text remains the copyright of each site (redistribution: conditional) |
+| License | Common Crawl Terms of Use; page text remains the copyright of each site (redistribution: conditional) |
 | Size (est.) | 63.0 GB; 4.5B tokens counted (15.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to present |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ A route into Common Crawl that reads only the pages of chosen finance hosts (reg
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Common Crawl Terms of Use; page text remains the copyright of each site](https://commoncrawl.org/terms-of-use). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: No key. data.commoncrawl.org answers 503 SlowDown under load (seen r
 - [pywb zipnum / cluster.idx format](https://github.com/webrecorder/pywb) (not used, GPL-3.0): Format documented in Common Crawl's index docs; no code copied.
 - [Common Crawl get-started and index docs](https://commoncrawl.org/get-started) (used, CC terms): File layout of cc-index/collections and WARC range-read recipe.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

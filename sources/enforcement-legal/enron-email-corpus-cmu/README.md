@@ -13,7 +13,7 @@ About 517,000 emails from 150 mostly senior Enron mailboxes, made public by FERC
 | Homepage | [https://www.cs.cmu.edu/\~enron/](https://www.cs.cmu.edu/~enron/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public record released by FERC; CMU distribution with no licence stated (redistribution: unknown) |
+| License | Public record released by FERC; CMU distribution with no licence stated (redistribution: unknown) |
 | Size (est.) | 1.2 GB; 75.0M tokens; text, medium confidence |
 | Coverage | 1998 to 2002 |
 | Updated | static (2015-05-07 release) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library email and tarfile; Download about 2 minutes; parsing 517k messages about 10 CPU-minutes.
 
-## Licence
+## License
 
 [Public record released by FERC; CMU distribution with no licence stated](https://www.cs.cmu.edu/~enron/). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: none documented
 - [Klimt and Yang (2004) The Enron Corpus: A New Dataset for Email Classification Research](https://link.springer.com/chapter/10.1007/978-3-540-30115-8_22) (consulted, n/a): Describes how the FERC release was cleaned (duplicates, bounced mail); the original paper for the data.
 - [EDRM Enron Email Data Set (v2, with attachments)](https://edrm.net/resources/data-sets/edrm-enron-email-data-set/) (not used, public record): Larger rebuild from the FERC PST files with attachments; the download location was not reachable without a browser during this check, kept as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

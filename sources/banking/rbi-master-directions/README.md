@@ -13,7 +13,7 @@ About 370 Master Directions: the RBI's consolidated, currently-in-force instruct
 | Homepage | [https://www.rbi.org.in/Scripts/BS\_ViewMasterDirections.aspx](https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | RBI website copyright policy (accurate reproduction permitted) (redistribution: conditional) |
+| License | RBI website copyright policy (accurate reproduction permitted) (redistribution: conditional) |
 | Size (est.) | 45.0 MB; 2.4M tokens counted (2.7M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2015 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 370 Master Directions: the RBI's consolidated, currently-in-force instruct
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [RBI website copyright policy (accurate reproduction permitted)](https://www.rbi.org.in/scripts/Disclaimer.aspx). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; the stock python-urllib User-Agent also works; the 
 - [Akhilgovind02/india-regulatory-mcp](https://github.com/akhilgovind02/india-regulatory-mcp) (consulted, see repo): TypeScript scraper of RBI Master Directions, circulars and notifications via ASP.NET viewstate POSTs; confirmed the BS\_ViewMasDirections.aspx URL pattern.
 - [imsovikde/rbi-regulatory-archive-1991-2026](https://github.com/imsovikde/rbi-regulatory-archive-1991-2026) (not used, see repo): Third-party Markdown/Hugging Face mirror of \~88k RBI PDFs; recorded as a lead because the full RBI archive is far larger than the Master Directions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

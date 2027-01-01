@@ -6,14 +6,14 @@ US Congress Joint Committee on Taxation · US · [Public finance, tax & spending
 
 The JCT's own site holds every JCX/JCP/JCS document including the revenue estimate tables for each tax bill, macroeconomic analyses, present-law pamphlets and Blue Books, more complete and current than the GovInfo subset in jct-committee-prints. It is the authority on what each tax proposal costs, which links lobbying and bills to budget consequences.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.jct.gov/publications/](https://www.jct.gov/publications/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.0 GB; 6.0M tokens counted (20.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1970s to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The JCT's own site holds every JCX/JCP/JCS document including the revenue estima
 
 There is no fetcher. jct.gov returns a Cloudflare managed challenge (HTTP 403) to non-browser clients on /publications/ and /sitemap.xml, and its robots.txt carries 'Content-Signal: search=yes, ai-train=no' and disallows ClaudeBot and other AI crawlers, so there is no permitted keyless route. A human could download documents in a browser or ask the JCT for bulk files; the GovInfo subset (Blue Books, tax expenditure estimates, treaty explanations) is catalogued as jct-committee-prints.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.jct.gov/). Redistribution: **open**.
 
@@ -62,7 +62,7 @@ Rate limit: Cloudflare managed challenge (HTTP 403, 'Just a moment...') on every
 
 None found. Searched: Checked the site directly (Cloudflare challenge); GovInfo CPRT collection is the open route (see jct-committee-prints).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

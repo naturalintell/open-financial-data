@@ -13,7 +13,7 @@ One record is a Commons division (recorded vote) with the full lists of Ayes, No
 | Homepage | [https://commonsvotes-api.parliament.uk/swagger/ui/index](https://commonsvotes-api.parliament.uk/swagger/ui/index) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 355.0 MB; 100.0M tokens; tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | after each division (daily when the House sits) |
@@ -31,7 +31,7 @@ One record is a Commons division (recorded vote) with the full lists of Ayes, No
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None published; the http helper throttles per host.
 - [Commons Votes API (official swagger)](https://commonsvotes-api.parliament.uk/swagger/ui/index) (used, OGL v3): Endpoints and paging parameters taken from the official swagger and verified live.
 - [mySociety TheyWorkForYou / parlparse](https://github.com/mysociety/parlparse) (not used, AGPL-3.0): Older scraped votes; AGPL so not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

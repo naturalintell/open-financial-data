@@ -13,7 +13,7 @@ One record per World Bank indicator (id, name, unit, source database, topics, a 
 | Homepage | [https://datahelpdesk.worldbank.org/knowledgebase/articles/889392](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (World Bank Data Catalog public licences) (redistribution: conditional) |
+| License | CC BY 4.0 (World Bank Data Catalog public licences) (redistribution: conditional) |
 | Size (est.) | 15.4 MB; 4.0M tokens counted (4.2M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1960 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ One record per World Bank indicator (id, name, unit, source database, topics, a 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (World Bank Data Catalog public licences)](https://datacatalog.worldbank.org/public-licenses). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [wbgapi](https://github.com/tgherzog/wbgapi) (consulted, MIT): Maintained client; confirmed /sources/\<id\>/indicators and indicator metadata endpoints.
 - [wbdata](https://github.com/OliverSherouse/wbdata) (not used, GPL-2.0): GPL, not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

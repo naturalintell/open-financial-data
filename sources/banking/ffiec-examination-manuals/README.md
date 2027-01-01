@@ -13,7 +13,7 @@ The interagency FFIEC examination manuals: the BSA/AML Examination Manual (whole
 | Homepage | [https://www.ffiec.gov/](https://www.ffiec.gov/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 30.0 MB; 1.1M tokens; text, low confidence |
 | Coverage | 1990s to present |
 | Updated | quarterly (instructions) |
@@ -31,7 +31,7 @@ The interagency FFIEC examination manuals: the BSA/AML Examination Manual (whole
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.ffiec.gov/legal-notices). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: ffiec.gov and its subdomains returns HTTP 403 to scripted clients, s
 
 - [Internet Archive Wayback Machine availability API](https://archive.org/help/wayback_api.php) (used, service terms; archived content keeps the publisher's status): Used to find the newest capture of each page and PDF; raw bytes via the id\_ URL form.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Licences and permits issued to businesses: Chicago business licences (1.2M rows 
 | Homepage | [https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr](https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open data (municipal and state portals) (redistribution: conditional) |
+| License | Open data (municipal and state portals) (redistribution: conditional) |
 | Size (est.) | 1.0 GB; 390.6M tokens; tabular, medium confidence |
 | Coverage | 2002 (Chicago), 2013 (Delaware snapshots) to present |
 | Updated | daily to weekly |
@@ -31,7 +31,7 @@ Licences and permits issued to businesses: Chicago business licences (1.2M rows 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open data (municipal and state portals)](https://data.cityofchicago.org/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Socrata anonymous throttling; 50,000 rows per request
 
 - [Socrata SODA API (official)](https://dev.socrata.com/docs/queries/) (used, n/a): \$limit/\$offset/\$order=:id paging, same pattern as the sibling us-state-business-registries source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

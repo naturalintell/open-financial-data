@@ -13,7 +13,7 @@ The code lists that every trade dataset is keyed on: all vintages of the Harmoni
 | Homepage | [https://unstats.un.org/unsd/classifications/Econ](https://unstats.un.org/unsd/classifications/Econ) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | UN public data / ODC-PDDL (GitHub mirror) (redistribution: conditional) |
+| License | UN public data / ODC-PDDL (GitHub mirror) (redistribution: conditional) |
 | Size (est.) | 21.0 MB; 6.0M tokens; mixed, medium confidence |
 | Coverage | 1988 to 2022 |
 | Updated | every 5 years (HS revisions); correlation tables on release |
@@ -31,7 +31,7 @@ The code lists that every trade dataset is keyed on: all vintages of the Harmoni
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [UN public data / ODC-PDDL (GitHub mirror)](https://unstats.un.org/unsd/classifications/Econ). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented
 - [UNSD classification downloads](https://unstats.un.org/unsd/classifications/Econ/tables/) (used, UN terms): Conversion and correlation tables.
 - [comtradeapicall reference data](https://github.com/uncomtrade/comtradeapicall) (consulted, MIT): Confirms the reference file location.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

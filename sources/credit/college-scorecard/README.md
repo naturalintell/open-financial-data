@@ -13,7 +13,7 @@ Institution-year and field-of-study-year tables for US colleges from 1996-97 on:
 | Homepage | [https://collegescorecard.ed.gov/data/](https://collegescorecard.ed.gov/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (US Department of Education) (redistribution: open) |
+| License | US Government work (public domain) (US Department of Education) (redistribution: open) |
 | Size (est.) | 4.6 GB; 550.0M tokens; tabular, medium confidence |
 | Coverage | 1996 to 2025 |
 | Updated | annual (major releases around autumn) |
@@ -31,7 +31,7 @@ Institution-year and field-of-study-year tables for US colleges from 1996-97 on:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) (US Department of Education)](https://collegescorecard.ed.gov/data/). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None. Files on ed-public-download.scorecard.network; an API (api.dat
 - [College Scorecard data page and documentation](https://collegescorecard.ed.gov/data/data-documentation/) (used, US Government work): Official zips; file links scraped from the data page.
 - [btskinner/rscorecard](https://github.com/btskinner/rscorecard) (not used, MIT): R wrapper for the College Scorecard API (api.data.gov key); the bulk zips need no key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

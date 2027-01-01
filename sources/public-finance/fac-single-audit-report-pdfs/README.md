@@ -13,7 +13,7 @@ The PDF of every single audit filed with the FAC since 2016: the independent aud
 | Homepage | [https://app.fac.gov/dissemination/search/](https://app.fac.gov/dissemination/search/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US government data (public information on FAC; auditee-authored statements) (redistribution: conditional) |
+| License | US government data (public information on FAC; auditee-authored statements) (redistribution: conditional) |
 | Size (est.) | 840.0 GB; 10.8B tokens counted (12.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The PDF of every single audit filed with the FAC since 2016: the independent aud
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government data (public information on FAC; auditee-authored statements)](https://www.fac.gov/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No published limit for the report PDF route. Each PDF needs one requ
 - [GSA-TTS/FAC](https://github.com/GSA-TTS/FAC) (consulted, CC0-1.0): The FAC application source; documents the report PDF route and the public-data download links.
 - [federal-audit-clearinghouse (this directory)](https://www.fac.gov/data/download/) (used, US government): The CSV bulk tables from this source supply the report\_id list.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

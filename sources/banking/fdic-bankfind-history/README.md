@@ -13,7 +13,7 @@ Every recorded structure-change event for FDIC-insured institutions and their br
 | Homepage | [https://banks.data.fdic.gov/docs/](https://banks.data.fdic.gov/docs/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.8 GB; 625.0M tokens; tabular, high confidence |
 | Coverage | 1934 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every recorded structure-change event for FDIC-insured institutions and their br
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/website-policies). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: No documented limit; 10,000 rows per request; deep offsets (580,000)
 - [fdic (PyPI)](http://github.com/aocks/fdic) (not used, AGPL-3.0): AGPL licence, so not adapted.
 - [FDIC BankFind Suite API documentation](https://banks.data.fdic.gov/docs/) (used, US Government work): Official API; parameters (filters, fields, sort\_by, offset, limit\<=10000) and the risview\_properties.yaml field list come from here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

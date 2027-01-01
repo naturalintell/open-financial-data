@@ -13,7 +13,7 @@ Competition and Markets Authority case pages on GOV.UK: merger inquiries (Phase 
 | Homepage | [https://www.gov.uk/cma-cases](https://www.gov.uk/cma-cases) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 37.8 MB; 3.6M tokens; text, medium confidence |
 | Coverage | 2003 (OFT/Competition Commission cases migrated) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Competition and Markets Authority case pages on GOV.UK: merger inquiries (Phase 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: GOV.UK documents a 10 requests per second limit per IP for the searc
 - [GOV.UK Search API documentation](https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html) (used, MIT (docs repo)): Filters, fields, ordering and paging of search.json.
 - [GOV.UK Content API (content-store)](https://content-api.publishing.service.gov.uk/reference.html) (used, OGL v3.0): /api/content/\<base\_path\> returns the full document JSON including the body HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per arXiv paper returned by 10 keyless API queries on financial corpo
 | Homepage | [https://arxiv.org/search/?query=financial+corpus&searchtype=all](https://arxiv.org/search/?query=financial+corpus&searchtype=all) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | arXiv metadata CC0; abstracts are the authors' work (redistribution: conditional) |
+| License | arXiv metadata CC0; abstracts are the authors' work (redistribution: conditional) |
 | Size (est.) | 3.5 MB; 560.0K tokens counted (700.0K raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2017 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per arXiv paper returned by 10 keyless API queries on financial corpo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [arXiv metadata CC0; abstracts are the authors' work](https://info.arxiv.org/help/license/index.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: arXiv API terms: one request every 3 seconds, single connection; fet
 - [arXiv API user manual](https://info.arxiv.org/help/api/user-manual.html) (used, n/a (documentation)): search\_query syntax, paging and the 3-second rule.
 - [arxiv.py](https://github.com/lukasschwab/arxiv.py) (consulted, MIT): Python wrapper for the same API; not needed (stdlib only).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

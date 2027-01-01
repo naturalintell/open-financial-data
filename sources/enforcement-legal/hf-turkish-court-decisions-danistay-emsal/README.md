@@ -13,7 +13,7 @@ Full text of 1.2 million Turkish court decisions in three files of a larger 11-m
 | Homepage | [https://huggingface.co/datasets/Gyrevortex/turkish-court-decisions](https://huggingface.co/datasets/Gyrevortex/turkish-court-decisions) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0-1.0 (compilation); court decisions are not protected by copyright in Turkey (FSEK art. 31) (redistribution: open) |
+| License | CC0-1.0 (compilation); court decisions are not protected by copyright in Turkey (FSEK art. 31) (redistribution: open) |
 | Size (est.) | 12.0 GB; 1.7B tokens; text, low confidence |
 | Coverage | 1962 to 2026 |
 | Updated | static snapshot (2026) |
@@ -31,7 +31,7 @@ Full text of 1.2 million Turkish court decisions in three files of a larger 11-m
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0-1.0 (compilation); court decisions are not protected by copyright in Turkey (FSEK art. 31)](https://huggingface.co/datasets/Gyrevortex/turkish-court-decisions). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face Hub; datasets-server rows API returns 429 when hit hard
 - [Yargitay, Danistay, UYAP Emsal and AYM public decision search systems](https://karararama.yargitay.gov.tr/) (consulted, official public decisions (FSEK art. 31)): Original publishers. Not scraped here: the CC0 mirror makes the portals' per-document search crawl unnecessary.
 - [Kemal Gozler, Mahkeme Kararlarinin Yayinlanmasi Sorunu](https://www.anayasa.gen.tr/mah-karar-yayini.htm) (consulted, article): Legal analysis cited by the card for the right to reproduce published decisions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

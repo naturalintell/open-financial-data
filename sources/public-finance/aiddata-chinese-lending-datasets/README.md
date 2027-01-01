@@ -13,7 +13,7 @@ Project- and contract-level datasets on official finance from China and India to
 | Homepage | [https://www.aiddata.org/datasets](https://www.aiddata.org/datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Not stated on the dataset pages; citation required (redistribution: unknown) |
+| License | Not stated on the dataset pages; citation required (redistribution: unknown) |
 | Size (est.) | 350.0 MB; 21.0M tokens counted (30.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2000 to 2023 |
 | Updated | irregular (new releases every one to two years) |
@@ -31,7 +31,7 @@ Project- and contract-level datasets on official finance from China and India to
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated on the dataset pages; citation required](https://www.aiddata.org/data). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: None
 - [AidData data pages / R replication code](https://www.aiddata.org/replication-datasets) (consulted, unknown): Official zip downloads used directly; no scraper needed.
 - [oda-reader (ONE Campaign)](https://github.com/ONEcampaign/oda_reader) (consulted, MIT): Has an AidData bulk helper; not needed for the raw zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The electoral court's account-rendering files: for every election from 2002 the 
 | Homepage | [https://dadosabertos.tse.jus.br/dataset/?q=presta%C3%A7%C3%A3o+de+contas](https://dadosabertos.tse.jus.br/dataset/?q=presta%C3%A7%C3%A3o+de+contas) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY (as declared on the CKAN dataset) (redistribution: open) |
+| License | CC BY (as declared on the CKAN dataset) (redistribution: open) |
 | Size (est.) | 74.6 GB; 18.4B tokens counted (24.5B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2002 to present (2026 cycle in progress) |
 | Updated | per election cycle, with continuing amendments (files restamped within days) |
@@ -31,7 +31,7 @@ The electoral court's account-rendering files: for every election from 2002 the 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY (as declared on the CKAN dataset)](https://dadosabertos.tse.jus.br/). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: CDN; none documented
 - [electionsBR (R package)](https://github.com/silvadenisson/electionsBR) (consulted, GPL): Downloads TSE candidate and result files; not copied (GPL).
 - [basedosdados.org TSE tables](https://basedosdados.org/dataset/br-tse-eleicoes) (consulted, various): Cleaned BigQuery version of the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

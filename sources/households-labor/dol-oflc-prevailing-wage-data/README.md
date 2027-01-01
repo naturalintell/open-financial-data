@@ -13,7 +13,7 @@ Annual OFLC wage files derived from the BLS Occupational Employment and Wage Sta
 | Homepage | [https://flag.dol.gov/wage-data/wage-data-downloads](https://flag.dol.gov/wage-data/wage-data-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 310.0 MB; 120.0M tokens; tabular, medium confidence |
 | Coverage | 2021-22 to 2026-27 |
 | Updated | annual (July 1 wage year) |
@@ -31,7 +31,7 @@ Annual OFLC wage files derived from the BLS Occupational Employment and Wage Sta
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented. flag.dol.gov serves scripted clients; www.dol.gov d
 
 - [OFLC Wage Data downloads (official)](https://flag.dol.gov/wage-data/wage-data-downloads) (used, public domain): Zip links scraped from this page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

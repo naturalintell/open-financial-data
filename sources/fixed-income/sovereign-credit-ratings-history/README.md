@@ -6,14 +6,14 @@ Credit rating agencies (S&P Global, Moody's, Fitch) · Global · [Fixed income &
 
 Rating and outlook histories for \~150 sovereigns since the 1970s (long-term foreign and local currency, outlooks, watch status, dates of action) and the rating-action press releases with their rationale text. The market's verdict on every sovereign borrower and the trigger for many index and regulatory thresholds.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fitchratings.com/sovereigns](https://www.fitchratings.com/sovereigns) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | See publisher terms (redistribution: not allowed) |
+| License | See publisher terms (redistribution: not allowed) |
 | Size (est.) | —; 20.0M tokens; tabular, low confidence |
 | Coverage | present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. For full sovereign histories, license the data (e.g. Fitch Connect, S&P Capital IQ, Moody's Analytics, or the academic Cantor-Packer / Gaillard datasets) and place the export in data/sovereign-credit-ratings-history/manual/.
 3. Wikipedia 'List of countries by credit rating' gives a current snapshot only; do not treat it as history.
 
-## Licence
+## License
 
 [See publisher terms](https://www.fitchratings.com/sovereigns). Redistribution: **not allowed**.
 
@@ -88,7 +88,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 None found. Searched: Probed the site with a plain GET on 2026-12-12 (see difficulty.notes); searched GitHub/PyPI.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

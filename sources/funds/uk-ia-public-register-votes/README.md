@@ -13,7 +13,7 @@ A register of every UK-listed (FTSE All-Share-led) company resolution that drew 
 | Homepage | [https://www.theia.org/public-register](https://www.theia.org/public-register) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | The Investment Association website terms of use (copyright reserved) (redistribution: conditional) |
+| License | The Investment Association website terms of use (copyright reserved) (redistribution: conditional) |
 | Size (est.) | 1.0 MB; 300.0K tokens; tabular, medium confidence |
 | Coverage | 2017 to 2025 |
 | Updated | discontinued: no new resolutions added after October 2025 (only company update statements on existing rows) |
@@ -31,7 +31,7 @@ A register of every UK-listed (FTSE All-Share-led) company resolution that drew 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [The Investment Association website terms of use (copyright reserved)](https://www.theia.org/terms-use). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; robots.txt disallows /search/ only
 - [theia.org Public Register methodology](https://www.theia.org/public-register/public-register-methodology) (consulted, IA terms): Defines the 20% threshold, the FTSE All-Share scope and the column meanings.
 - [GitHub search theia.org public-register scraper](https://github.com/search?q=theia.org+public-register&type=code) (not used, various): None found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

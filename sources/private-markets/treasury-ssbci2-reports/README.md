@@ -13,7 +13,7 @@ Treasury's SSBCI 2.0 reporting page (American Rescue Plan, 2021): about 28 files
 | Homepage | [https://home.treasury.gov/policy-issues/small-business-programs/state-small-business-credit-initiative-ssbci/ssbci-2-program-reports](https://home.treasury.gov/policy-issues/small-business-programs/state-small-business-credit-initiative-ssbci/ssbci-2-program-reports) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 36.6 MB; 1.4M tokens; mixed, medium confidence |
 | Coverage | 2022 to 2024 (latest annual dataset) |
 | Updated | quarterly reports; annual transaction datasets |
@@ -31,7 +31,7 @@ Treasury's SSBCI 2.0 reporting page (American Rescue Plan, 2021): about 28 files
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usa.gov/government-works). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: none published; shared 1 request/second host throttle
 
 None found. Searched: GitHub and data.gov searches for SSBCI 2.0 loaders and scrapers; none found. Treasury posts the files directly, so the fetcher harvests the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

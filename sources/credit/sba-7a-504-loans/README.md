@@ -13,7 +13,7 @@ Loan-level records of SBA-guaranteed 7(a) loans and 504 certified development co
 | Homepage | [https://data.sba.gov/dataset/7a-504-foia](https://data.sba.gov/dataset/7a-504-foia) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | U.S. Government Works (redistribution: open) |
+| License | U.S. Government Works (redistribution: open) |
 | Size (est.) | 1.0 GB; 284.8M tokens counted (356.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1991 to 2026-09 |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Loan-level records of SBA-guaranteed 7(a) loans and 504 certified development co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. Government Works](https://data.sba.gov/dataset/7a-504-foia). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented. 6 files of 54-319 MB.
 
 - [data.sba.gov 7(a)/504 FOIA page](https://data.sba.gov/dataset/7a-504-foia) (used, US Government Works): Official files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

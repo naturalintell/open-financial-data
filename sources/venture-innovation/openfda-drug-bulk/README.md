@@ -13,7 +13,7 @@ Daily-refreshed JSON exports: Drugs@FDA applications and submissions (29,500), s
 | Homepage | [https://open.fda.gov/data/downloads/](https://open.fda.gov/data/downloads/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (openFDA) (redistribution: open) |
+| License | CC0 1.0 (openFDA) (redistribution: open) |
 | Size (est.) | 9.3 GB; 1.5B tokens counted (1.9B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1939 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Daily-refreshed JSON exports: Drugs@FDA applications and submissions (29,500), s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (openFDA)](https://open.fda.gov/license/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: download.open.fda.gov answers HTTP 429 after a burst of requests (hi
 - [openFDA download page and download.json index](https://open.fda.gov/data/downloads/) (used, CC0): The fetcher walks the same index file the page uses.
 - [FDA CRL database (transparency)](https://open.fda.gov/transparency/crl/) (consulted, CC0): Complete response letters published since 2025.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

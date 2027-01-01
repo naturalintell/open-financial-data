@@ -13,7 +13,7 @@ Complete extracts of the Czech commercial register by legal form, court and year
 | Homepage | [https://dataor.justice.cz/](https://dataor.justice.cz/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Czech Ministry of Justice open data terms of use (redistribution: conditional) |
+| License | Czech Ministry of Justice open data terms of use (redistribution: conditional) |
 | Size (est.) | 7.9 GB; 1.2B tokens counted (2.5B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2005 to present |
 | Updated | yearly snapshots plus monthly refresh of the current-year files |
@@ -31,7 +31,7 @@ Complete extracts of the Czech commercial register by legal form, court and year
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Czech Ministry of Justice open data terms of use](http://dataor.justice.cz/files/ISVR_OpenData_Podminky_uziti.pdf). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None published; fetcher throttles per host
 
 - [dataor.justice.cz CSV metadata (CSVW)](https://dataor.justice.cz/files/opendata-csv-metadata.json) (used, Czech open data terms): Column schema; CKAN package\_list enumerates datasets.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

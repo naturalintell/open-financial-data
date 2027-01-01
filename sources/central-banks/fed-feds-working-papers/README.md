@@ -13,7 +13,7 @@ Full-text PDFs of the Board's Finance and Economics Discussion Series: about 2,4
 | Homepage | [https://www.federalreserve.gov/econres/feds/index.htm](https://www.federalreserve.gov/econres/feds/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) with author-view disclaimer (redistribution: open) |
+| License | US Government work (public domain) with author-view disclaimer (redistribution: open) |
 | Size (est.) | 5.9 GB; 0 tokens counted (42.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Full-text PDFs of the Board's Finance and Economics Discussion Series: about 2,4
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) with author-view disclaimer](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; fetcher throttles 0.2 s per request
 - [RePEc FEDS series (ideas.repec.org/s/fip/fedgfe.html)](https://ideas.repec.org/s/fip/fedgfe.html) (consulted, RePEc terms): Metadata mirror of the same papers; PDFs still come from federalreserve.gov.
 - [Federal Reserve Board RSS feeds](https://www.federalreserve.gov/feeds/feeds.htm) (consulted, public domain): New items only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

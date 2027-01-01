@@ -13,7 +13,7 @@ Written decisions of the Comptroller General on federal procurement protests and
 | Homepage | [https://www.gao.gov/legal/bid-protests](https://www.gao.gov/legal/bid-protests) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 62.0 MB; 0 tokens counted (14.1M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1989 (sparse before 1995) to 2008 (GovInfo collection ends; later decisions are only on the bot-blocked gao.gov) |
 | Updated | daily |
@@ -31,7 +31,7 @@ Written decisions of the Comptroller General on federal procurement protests and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.gao.gov/about/policies). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: No key; static GovInfo files. The shared throttle keeps requests to 
 - [GAO bid protest annual reports and search pages](https://www.gao.gov/legal/bid-protests) (consulted, public domain): Describes the decision database for 2009 onward; no API and bot-blocked (HTTP 403).
 - [Free Law Project / CourtListener](https://www.courtlistener.com/) (not used, CC BY-ND (site), public domain data): Court of Federal Claims and Federal Circuit protest litigation is in CourtListener; GAO decisions are not.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

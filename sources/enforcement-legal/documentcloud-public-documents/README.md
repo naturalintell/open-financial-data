@@ -6,14 +6,14 @@ DocumentCloud (MuckRock Foundation) · Global · [Enforcement, sanctions & court
 
 DocumentCloud hosts about 7.4 million public documents uploaded by newsrooms, FOIA requesters and agencies: released corporate and agency records, inspector general and court filings, investigative exhibits (for example the AIG bailout IG report, Madoff court documents, Chrysler bankruptcy filings). Each has OCR text at a predictable public URL and a keyless search API. Rich in released document sets, but the site's robots.txt declares ai-train=no, so it is catalogued as blocked for corpus collection.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.documentcloud.org/](https://www.documentcloud.org/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Per-document; platform terms and robots.txt content signal ai-train=no (redistribution: not allowed) |
+| License | Per-document; platform terms and robots.txt content signal ai-train=no (redistribution: not allowed) |
 | Size (est.) | —; 500.0M tokens counted (1.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. If a licence is wanted, ask MuckRock (https://www.muckrock.com/about/contact/) for written permission or a research data agreement.
 3. 3. For individual documents the keyless API is usable by humans for reading: GET https://api.www.documentcloud.org/api/documents/search/?q=...&version=2.0.
 
-## Licence
+## License
 
 [Per-document; platform terms and robots.txt content signal ai-train=no](https://www.documentcloud.org/robots.txt). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: not documented; API answers keyless for public documents
 - [documentcloud-api (MuckRock python client)](https://github.com/MuckRock/python-documentcloud) (consulted, MIT): Official client; confirms public search and text endpoints.
 - [DocumentCloud API documentation](https://www.documentcloud.org/help/api/) (consulted, n/a): Documents search, pagination and asset URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

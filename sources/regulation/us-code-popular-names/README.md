@@ -13,7 +13,7 @@ The official alphabetical list of the popular and statutory names of Acts of Con
 | Homepage | [https://uscode.house.gov/popularnames/popularnames.html](https://uscode.house.gov/popularnames/popularnames.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 8.2 MB; 516.0K tokens; mixed, high confidence |
 | Coverage | 1789 to present |
 | Updated | with each US Code release point |
@@ -31,7 +31,7 @@ The official alphabetical list of the popular and statutory names of Acts of Con
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://uscode.house.gov/about-office.html). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: Single static HTML page of about 8 MB; no limit documented, one GET 
 
 - [Cornell LII Table of Popular Names](https://www.law.cornell.edu/uscode/topn/) (consulted, LII terms (CC BY-NC-SA for some content)): Reformatting of the same OLRC table; OLRC original used instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

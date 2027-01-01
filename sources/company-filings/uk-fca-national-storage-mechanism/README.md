@@ -6,14 +6,14 @@ Financial Conduct Authority (FCA) · GB · [Company filings & registries](../)
 
 The UK's officially appointed mechanism for storing regulated information: annual financial reports, half-year reports, prospectuses, inside information, major shareholding notifications, directors' dealings and other Listing and Disclosure Rules filings, with company name, LEI, headline, document type and the filed document (HTML/PDF/ESEF). Searchable per issuer and document class, with several million documents; the main open source for UK listed-company disclosure.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://data.fca.org.uk/\#/nsm/nationalstoragemechanism](https://data.fca.org.uk/#/nsm/nationalstoragemechanism) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | NSM terms and conditions and acceptable use policy (redistribution: unknown) |
+| License | NSM terms and conditions and acceptable use policy (redistribution: unknown) |
 | Size (est.) | 600.0 GB; 18.0B tokens counted (20.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2007 (regulated information filings) to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The UK's officially appointed mechanism for storing regulated information: annua
 
 There is no fetcher. FCA states there is no supported programmatic access to the NSM and requires acceptance of its terms and acceptable use policy before searching; an official API and bulk files are promised for late 2027. A human could read the NSM terms and AUP, ask the FCA (primary markets) for a data arrangement, or use ESEF filings on filings.xbrl.org and Companies House accounts in the meantime.
 
-## Licence
+## License
 
 [NSM terms and conditions and acceptable use policy](https://www.fca.org.uk/publication/primary-market/nsm-investor-user-guide.pdf). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Not applicable: the FCA states there is no supported programmatic ac
 
 - [Pythia-Invest/pythia-agent NSM plugin (PR 77)](https://github.com/Pythia-Invest/pythia-agent/pull/77) (not used, unknown): Calls the undocumented search JSON that the NSM web page uses, queried by LEI; the author warns it may break. Not used because the FCA does not support or clear programmatic access.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

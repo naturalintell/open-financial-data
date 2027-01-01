@@ -13,7 +13,7 @@ For each Polymarket market with trading volume, the full price (= market-implied
 | Homepage | [https://docs.polymarket.com/market-data/prices-order-books](https://docs.polymarket.com/market-data/prices-order-books) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Polymarket terms of use (redistribution: unknown) |
+| License | Polymarket terms of use (redistribution: unknown) |
 | Size (est.) | 1.2 GB; 333.0M tokens counted (370.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2020 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ For each Polymarket market with trading volume, the full price (= market-implied
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Polymarket terms of use](https://polymarket.com/tos). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: No key; Polymarket applies per-IP limits (retry on 429). One price r
 - [Polymarket docs: prices and order books](https://docs.polymarket.com/market-data/prices-order-books) (used, Polymarket terms): v2 prices-history route and parameters.
 - [Polymarket/py-clob-client](https://github.com/Polymarket/py-clob-client) (consulted, MIT): Official client; legacy price-history call now retired.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

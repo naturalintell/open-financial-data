@@ -13,7 +13,7 @@ About 18,400 documents of the Yale Program on Financial Stability Resource Libra
 | Homepage | [https://elischolar.library.yale.edu/ypfs-documents/](https://elischolar.library.yale.edu/ypfs-documents/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | EliScholar terms: content intended for non-commercial research and educational use; most items are copyrighted works deposited by their authors or public official documents (redistribution: conditional) |
+| License | EliScholar terms: content intended for non-commercial research and educational use; most items are copyrighted works deposited by their authors or public official documents (redistribution: conditional) |
 | Size (est.) | 23.5 GB; 140.0M tokens counted (200.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1985 to 2023 |
 | Updated | irregular |
@@ -51,7 +51,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, external binary only); OCRmyPDF (MPL-2.0) with Tesseract (Apache-2.0); Download 23.5 GB over 6-10 hours; pdftotext about 1 CPU-hour.
 
-## Licence
+## License
 
 [EliScholar terms: content intended for non-commercial research and educational use; most items are copyrighted works deposited by their authors or public official documents](https://elischolar.library.yale.edu/terms.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: OAI keyless; Wayback requests throttled by the shared client; elisch
 - [EliScholar / bepress Digital Commons OAI-PMH](https://elischolar.library.yale.edu/do/oai/?verb=Identify) (used, n/a): Used for the metadata listing; article number is the suffix of the OAI identifier.
 - [Internet Archive Wayback CDX Server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, AGPL-3.0 (server code; API use only)): Documented HTTP API used to list captures of viewcontent.cgi; no code copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Off-chain governance of DAOs and DeFi protocols: every Snapshot space (a DAO's v
 | Homepage | [https://docs.snapshot.org/tools/graphql-api](https://docs.snapshot.org/tools/graphql-api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | No explicit data licence found (redistribution: unknown) |
+| License | No explicit data licence found (redistribution: unknown) |
 | Size (est.) | 386.6 MB; 111.0M tokens; mixed, medium confidence |
 | Coverage | 2020 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Off-chain governance of DAOs and DeFi protocols: every Snapshot space (a DAO's v
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit data licence found](https://docs.snapshot.org/). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: Keyless GraphQL at hub.snapshot.org; the hub limits page size to 1,0
 - [Snapshot GraphQL API docs](https://docs.snapshot.org/tools/api) (used, public docs): Queries for spaces, proposals and votes follow the documented examples.
 - [Hugging Face / Kaggle snapshots of DAO proposals](https://huggingface.co/datasets?search=snapshot+dao) (not used, varies): Static derived copies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The full catalogue of about 2,850 US federal grant, loan, insurance and benefit 
 | Homepage | [https://sam.gov/content/assistance-listings](https://sam.gov/content/assistance-listings) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 21.0 MB; 4.8M tokens; text, high confidence |
 | Coverage | 2009 to present |
 | Updated | regularly (weekly extract) |
@@ -31,7 +31,7 @@ The full catalogue of about 2,850 US federal grant, loan, insurance and benefit 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://sam.gov/content/assistance-listings). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None published; one static file on S3.
 - [sam-gov-contract-opportunities fetcher in this repo](https://s3.amazonaws.com/falextracts/Contract%20Opportunities/datagov/ContractOpportunitiesFullCSV.csv) (used, public domain): Same S3 bucket and approach.
 - [GSA Assistance Listings API (beta)](https://open.gsa.gov/api/assistance-listings-api/) (not used, public domain): Needs a SAM.gov API key; the CSV extract is keyless.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

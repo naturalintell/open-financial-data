@@ -13,7 +13,7 @@ Each issue of the Official Journal (L series legislation, C series information a
 | Homepage | [https://data.europa.eu/data/datasets/official-journals-of-the-european-union-2019](https://data.europa.eu/data/datasets/official-journals-of-the-european-union-2019) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY 4.0 (data.europa.eu dataset licence); Commission Decision 2011/833/EU (redistribution: open) |
+| License | CC BY 4.0 (data.europa.eu dataset licence); Commission Decision 2011/833/EU (redistribution: open) |
 | Size (est.) | 36.0 GB; 522.0M tokens counted (1.3B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2004 to present |
 | Updated | daily (Tuesday to Saturday) |
@@ -31,7 +31,7 @@ Each issue of the Official Journal (L series legislation, C series information a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (data.europa.eu dataset licence); Commission Decision 2011/833/EU](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: Cellar SPARQL and REST are open; no stated limit, be gentle (the fet
 - [Cellar REST and SPARQL documentation](https://op.europa.eu/en/web/cellar/users) (used, CC BY 4.0): Content negotiation and the cdm ontology.
 - [eur-lex-lib (Rust Formex parser)](https://github.com/fossabot/eur-lex-lib) (consulted, unknown): Parses Formex 4 into JSON; the zips need a Formex-aware parser.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

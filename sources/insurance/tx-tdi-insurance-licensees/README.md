@@ -13,7 +13,7 @@ Open-data tables from the state insurance regulator: about 976,000 licensed insu
 | Homepage | [https://data.texas.gov/](https://data.texas.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Texas open data portal (public information, no licence statement) (redistribution: unknown) |
+| License | Texas open data portal (public information, no licence statement) (redistribution: unknown) |
 | Size (est.) | 1.9 GB; 631.0M tokens; tabular, medium confidence |
 | Coverage | current licences plus recent history to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Open-data tables from the state insurance regulator: about 976,000 licensed insu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Texas open data portal (public information, no licence statement)](https://data.texas.gov/). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: Socrata anonymous access is throttled per IP; an app token is option
 - [afeld/sodapy](https://github.com/afeld/sodapy) (consulted, MIT): Socrata client; the fetcher uses plain SODA calls via the shared http helper instead.
 - [Socrata SODA API docs](https://dev.socrata.com/docs/queries/) (used, docs): \$limit, \$offset and \$order=:id for stable paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

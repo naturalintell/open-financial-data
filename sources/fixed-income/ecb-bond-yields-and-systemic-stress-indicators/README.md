@@ -13,7 +13,7 @@ Three ECB Data Portal flows: IRS gives monthly 10-year government bond yields us
 | Homepage | [https://data.ecb.europa.eu/data/datasets/CISS](https://data.ecb.europa.eu/data/datasets/CISS) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
+| License | ECB statistics reuse policy (CC BY 4.0 for most data) (redistribution: conditional) |
 | Size (est.) | 124.4 MB; 34.6M tokens counted (43.3M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1993 to present |
 | Updated | daily (CISS, FM), monthly (IRS) |
@@ -31,7 +31,7 @@ Three ECB Data Portal flows: IRS gives monthly 10-year government bond yields us
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistics reuse policy (CC BY 4.0 for most data)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No documented hard limit
 - [ECB CISS methodology (Holló, Kremer, Lo Duca)](https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1426.pdf) (consulted, ECB): Documents how the stress index is built.
 - [sdmx1 / ecbdata](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python clients for the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

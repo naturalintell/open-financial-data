@@ -13,7 +13,7 @@ The quarterly Consolidated Reports of Condition and Income (FFIEC 031, 041, 051)
 | Homepage | [https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx](https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx) |
 | Access | portal, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal interagency data; no explicit licence stated (redistribution: unknown) |
+| License | US federal interagency data; no explicit licence stated (redistribution: unknown) |
 | Size (est.) | 5.0 GB; 1.3B tokens; tabular, medium confidence |
 | Coverage | 2001-03-31 to present |
 | Updated | quarterly (about 6 weeks after quarter end; resubmissions revise old quarters) |
@@ -31,7 +31,7 @@ The quarterly Consolidated Reports of Condition and Income (FFIEC 031, 041, 051)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal interagency data; no explicit licence stated](https://cdr.ffiec.gov/public/). Redistribution: **unknown**.
 
@@ -126,7 +126,7 @@ Rate limit: No published limit. Fetcher waits 2 s between requests; each quarter
 - [chosak/fdic-call-reports](https://github.com/chosak/fdic-call-reports) (not used, unknown): Selenium downloader plus loader; not needed.
 - [pipeworx-io/mcp-ffiec-call-reports](https://github.com/pipeworx-io/mcp-ffiec-call-reports) (consulted, unknown): Notes that the period dropdown is empty until the series is selected by postback and that www.ffiec.gov/npw returns 403 to scripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

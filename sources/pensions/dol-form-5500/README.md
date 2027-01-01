@@ -13,7 +13,7 @@ One row per Form 5500 or 5500-SF filing by an ERISA private-sector retirement or
 | Homepage | [https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public disclosure, FOIA) (redistribution: open) |
+| License | US Government work (public disclosure, FOIA) (redistribution: open) |
 | Size (est.) | 10.3 GB; 4.5B tokens; tabular, medium confidence |
 | Coverage | 2009 to present |
 | Updated | monthly (current-year filings added as received) |
@@ -31,7 +31,7 @@ One row per Form 5500 or 5500-SF filing by an ERISA private-sector retirement or
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public disclosure, FOIA)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; fetcher throttles per host. Akamai on dol.gov block
 - [pipeworx-io/mcp-form5500](https://github.com/pipeworx-io/mcp-form5500) (not used, unspecified): Wraps the EFAST2 Form 5500 Search service; row-level search only, no schedules, so bulk files are better.
 - [DOL data dictionaries (layout.txt inside each zip)](https://www.askebsa.dol.gov/FOIA%20Files/2022/Latest/F_5500_2022_Latest.zip) (used, US Gov): File naming scheme taken from the official download page; layout files are saved alongside the data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

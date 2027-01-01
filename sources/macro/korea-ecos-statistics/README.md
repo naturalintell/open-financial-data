@@ -13,7 +13,7 @@ About 800 searchable tables and \~100,000 items from the Bank of Korea: policy r
 | Homepage | [https://ecos.bok.or.kr/](https://ecos.bok.or.kr/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | Bank of Korea ECOS terms (source citation) (redistribution: unknown) |
+| License | Bank of Korea ECOS terms (source citation) (redistribution: unknown) |
 | Size (est.) | 6.0 GB; 2.0B tokens; tabular, low confidence |
 | Coverage | 1950s to present |
 | Updated | daily to annual per table |
@@ -38,7 +38,7 @@ About 800 searchable tables and \~100,000 items from the Bank of Korea: policy r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Korea ECOS terms (source citation)](https://ecos.bok.or.kr/api/#/). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: no published limit; 100,000 rows per request
 - [ecos-api / PublicDataReader](https://github.com/WooilJeong/PublicDataReader) (consulted, MIT): Python client confirming the URL structure.
 - [ECOS Open API guide](https://ecos.bok.or.kr/api/#/DevGuide/DevSpeciflcation) (used, BOK terms): Service names and parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

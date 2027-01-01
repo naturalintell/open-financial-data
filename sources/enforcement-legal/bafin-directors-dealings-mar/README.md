@@ -13,7 +13,7 @@ Notifications of share and debt transactions by managers of German-supervised is
 | Homepage | [https://portal.mvp.bafin.de/database/DealingsInfo/](https://portal.mvp.bafin.de/database/DealingsInfo/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | BaFin website Terms and Conditions (reuse with source citation) (redistribution: conditional) |
+| License | BaFin website Terms and Conditions (reuse with source citation) (redistribution: conditional) |
 | Size (est.) | 655.0 KB; 207.0K tokens; tabular, low confidence |
 | Coverage | rolling \~12 months (about 2025-12 at test time) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Notifications of share and debt transactions by managers of German-supervised is
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BaFin website Terms and Conditions (reuse with source citation)](https://www.bafin.de/EN/service/nutzungsbedingungen/nutzungsbedingungen_node_en.html). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: No key. Session-based form (cookie needed); one request per 0.5 s us
 
 None found. Searched: GitHub searches 'bafin directors dealings scraper' and 'Eigengeschaefte Fuehrungskraefte'; found none maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

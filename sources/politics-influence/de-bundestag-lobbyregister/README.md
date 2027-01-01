@@ -13,7 +13,7 @@ One JSON entry per registered lobbyist or lobbying organisation (about 7,000): l
 | Homepage | [https://www.lobbyregister.bundestag.de/](https://www.lobbyregister.bundestag.de/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bundestag Lobbyregister open-data download (no explicit licence text found) (redistribution: unknown) |
+| License | Bundestag Lobbyregister open-data download (no explicit licence text found) (redistribution: unknown) |
 | Size (est.) | 501.9 MB; 120.0M tokens; mixed, medium confidence |
 | Coverage | 2022-01-01 to present |
 | Updated | continuous (the download is regenerated whenever entries change) |
@@ -31,7 +31,7 @@ One JSON entry per registered lobbyist or lobbying organisation (about 7,000): l
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bundestag Lobbyregister open-data download (no explicit licence text found)](https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716). Redistribution: **unknown**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; a single request returns the whole register (\~500 
 - [openstate/lobbyregister](https://github.com/openstate/lobbyregister) (not used, MIT): Open State Foundation tooling around the register.
 - [Bundestag JSON schemas and Swagger docs](https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716) (used, official documentation): Endpoint names (sucheJson, sucheDetailJson) and entry schema come from the official open-data page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

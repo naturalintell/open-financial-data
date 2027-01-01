@@ -13,7 +13,7 @@ All consolidated Spanish national legislation (about 12,500 norms: constitution,
 | Homepage | [https://www.boe.es/datosabiertos/](https://www.boe.es/datosabiertos/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | BOE conditions of re-use (licencia tipo of 27 June 2024, Spanish; Biblioteca Juridica Digital under CC BY-NC-ND 4.0) (redistribution: conditional) |
+| License | BOE conditions of re-use (licencia tipo of 27 June 2024, Spanish; Biblioteca Juridica Digital under CC BY-NC-ND 4.0) (redistribution: conditional) |
 | Size (est.) | 1.9 GB; 47.0M tokens; text, low confidence |
 | Coverage | 1978 (constitution; older norms where still in force) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ All consolidated Spanish national legislation (about 12,500 norms: constitution,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BOE conditions of re-use (licencia tipo of 27 June 2024, Spanish; Biblioteca Juridica Digital under CC BY-NC-ND 4.0)](https://www.boe.es/informacion/aviso_legal/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: No key. Documented as an open API; no stated limit. The shared throt
 - [BOE open data API documentation (official)](https://www.boe.es/datosabiertos/documentos/APIsumarioBOE.pdf) (used, BOE reuse): Endpoints and Accept header requirement.
 - [BOE datos abiertos catalogue](https://www.boe.es/datosabiertos/) (consulted, BOE reuse): Also lists bulk XML downloads of the gazette.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

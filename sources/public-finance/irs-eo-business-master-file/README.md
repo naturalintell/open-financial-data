@@ -13,7 +13,7 @@ The registry of roughly 1.9 million US tax-exempt organisations: EIN, name, addr
 | Homepage | [https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 598.0 MB; 155.2M tokens counted (194.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | snapshot (organisations rule from 1930s onward) to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The registry of roughly 1.9 million US tax-exempt organisations: EIN, name, addr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: None published; static files.
 - [IRS EO BMF extract page (official)](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) (used, public domain): File names and record layout.
 - [Urban Institute NCCS BMF archive](https://nccs.urban.org/nccs/datasets/bmf/) (consulted, see site): Monthly historical snapshots of the BMF.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

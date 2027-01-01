@@ -6,14 +6,14 @@ Financial Markets Authority and Reserve Bank of New Zealand · NZ · [Laws, rule
 
 FMA media releases, enforcement outcomes (court proceedings, warnings, licence actions under the Financial Markets Conduct Act), and the RBNZ's statistics series (B-tables, exchange and interest rates), Monetary Policy Statements, Financial Stability Reports and prudential notices. English. Both sites sit behind a Cloudflare bot challenge that scripted clients cannot pass.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fma.govt.nz/](https://www.fma.govt.nz/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | RBNZ and FMA website terms (Crown copyright, CC BY 4.0 for many datasets) (redistribution: unknown) |
+| License | RBNZ and FMA website terms (Crown copyright, CC BY 4.0 for many datasets) (redistribution: unknown) |
 | Size (est.) | 300.0 MB; 60.0M tokens; mixed, low confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ FMA media releases, enforcement outcomes (court proceedings, warnings, licence a
 
 There is no fetcher. fma.govt.nz and rbnz.govt.nz put Cloudflare bot challenges (HTTP 403) in front of HTML pages and statistics files, and both robots.txt files declare 'Content-Signal: search=yes, ai-train=no, use=reference' as an express reservation of rights against AI-training use (a corpus build is such a use). Only the RSS feed (rbnz.govt.nz/feeds/news, headlines and summaries) answers scripted clients. Bypass not permitted.
 
-## Licence
+## License
 
 [RBNZ and FMA website terms (Crown copyright, CC BY 4.0 for many datasets)](https://www.rbnz.govt.nz/). Redistribution: **unknown**.
 
@@ -63,7 +63,7 @@ Rate limit: n/a
 
 - [RBNZ statistics downloads (manual)](https://www.rbnz.govt.nz/statistics) (consulted, n/a): Excel series downloadable by hand; also available via the BIS and FRED aggregators.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

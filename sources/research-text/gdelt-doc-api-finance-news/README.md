@@ -13,7 +13,7 @@ Article lists (URL, title, source domain, language, source country, seen date, i
 | Homepage | [https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | GDELT open data: free to use and redistribute with citation (redistribution: conditional) |
+| License | GDELT open data: free to use and redistribute with citation (redistribution: conditional) |
 | Size (est.) | 160.0 MB; 4.0M tokens counted (20.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | rolling last 90 days to present |
 | Updated | every 15 minutes |
@@ -31,7 +31,7 @@ Article lists (URL, title, source domain, language, source country, seen date, i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GDELT open data: free to use and redistribute with citation](https://www.gdeltproject.org/about.html#termsofuse). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: One request every 5 seconds (the API replies with a plain-text rate-
 - [GDELT DOC 2.0 API documentation](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) (used, open): Parameter names (query, mode, format, maxrecords, startdatetime) and theme filter syntax.
 - [gdeltdoc (alex9smith/gdelt-doc-api)](https://github.com/alex9smith/gdelt-doc-api) (consulted, MIT): Python client for the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Harmonised euro area and EU payment statistics collected from payment service pr
 | Homepage | [https://data.ecb.europa.eu/data/datasets/PAY](https://data.ecb.europa.eu/data/datasets/PAY) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (attribution) (redistribution: conditional) |
+| License | ECB reuse policy (attribution) (redistribution: conditional) |
 | Size (est.) | 1.3 GB; 0 tokens counted (479.7M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1990 to present |
 | Updated | semi-annual and annual |
@@ -31,7 +31,7 @@ Harmonised euro area and EU payment statistics collected from payment service pr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (attribution)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: No fixed limit documented; requests are throttled to one per second 
 - [ECB Data Portal API documentation](https://data.ecb.europa.eu/help/api/overview) (used, ECB reuse policy): SDMX 2.1 REST syntax and csvdata format parameter.
 - [sdmx1 (PyPI)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic SDMX client; not needed because the CSV endpoint is a plain GET.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

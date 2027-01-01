@@ -13,7 +13,7 @@ Every federal prime award transaction by fiscal year: contracts (from FPDS) and 
 | Homepage | [https://www.usaspending.gov/download\_center/award\_data\_archive](https://www.usaspending.gov/download_center/award_data_archive) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); CC0 for the API (redistribution: open) |
+| License | US Government work (public domain); CC0 for the API (redistribution: open) |
 | Size (est.) | 342.0 GB; 101.0B tokens; tabular, medium confidence |
 | Coverage | FY2008 in the archive (FY2001+ via custom download); award search from FY2008 to present |
 | Updated | monthly full refresh of archive files; daily in the API |
@@ -31,7 +31,7 @@ Every federal prime award transaction by fiscal year: contracts (from FPDS) and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); CC0 for the API](https://www.usaspending.gov/about). Redistribution: **open**.
 
@@ -147,7 +147,7 @@ Rate limit: No key. api.usaspending.gov and files.usaspending.gov sit behind a W
 - [USAspending database download (Postgres dump)](https://onevoicecrm.my.site.com/usaspending/s/database-download) (consulted, public domain): Full database dumps (hundreds of GB), alternative to the CSV archive.
 - [USAspending Data Dictionary](https://api.usaspending.gov/api/v2/references/data_dictionary/) (consulted, public domain): Field definitions and mapping to DAIMS.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

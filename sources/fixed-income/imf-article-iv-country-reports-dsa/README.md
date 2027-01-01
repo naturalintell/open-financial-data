@@ -6,14 +6,14 @@ International Monetary Fund · Global · [Fixed income & securitization](../)
 
 Full-text IMF Country Reports: Article IV staff reports, programme requests and reviews (SBA, EFF, ECF), Debt Sustainability Analyses (MAC-DSA, LIC-DSF), Selected Issues, Financial System Stability Assessments and Executive Board press releases. The densest single body of sovereign credit prose: debt profiles, financing gaps, restructuring assurances and programme conditionality for \~190 countries since the 1990s.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.imf.org/en/Publications/CR](https://www.imf.org/en/Publications/CR) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | See publisher terms (redistribution: unknown) |
+| License | See publisher terms (redistribution: unknown) |
 | Size (est.) | —; 400.0M tokens; text, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. For metadata and abstracts without a browser, query Crossref: https://api.crossref.org/works?filter=prefix:10.5089&query.bibliographic=Staff+Report+Article+IV&rows=100 (keyless, cursor-paged; DOIs 10.5089/978... are the IMF Staff Country Reports).
 3. For full-text PDFs, either ask the IMF Publications office for bulk or licensed access (see https://www.imf.org/en/About/Copyright-and-Terms) or download in a browser, then put the PDFs in data/imf-article-iv-country-reports-dsa/manual/ for the parsing stage.
 
-## Licence
+## License
 
 [See publisher terms](https://www.imf.org/en/Publications/CR). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 - [RePEc IMF series mirror](https://ideas.repec.org/s/imf/scrimf.html) (consulted, open metadata): Metadata and abstracts only; covered by imf-elibrary-working-papers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

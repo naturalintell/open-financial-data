@@ -4,11 +4,11 @@
 
 The rules of finance and what happens when they are broken: statutes and regulations, rule proposals and the comment letters they attract, supervisory guidance, enforcement actions, sanctions lists, court opinions and bankruptcy records, from more than thirty jurisdictions.
 
-Most of this is official text and free to reuse, though court records often carry personal data and some national gazettes restrict bulk reuse: the licence notes on each source say so. The `governs` and `implements` links between sources record which law stands behind which dataset.
+Most of this is official text and free to reuse, though court records often carry personal data and some national gazettes restrict bulk reuse: the license notes on each source say so. The `governs` and `implements` links between sources record which law stands behind which dataset.
 
 188 sources, about 11.1 TB and 89.3B tokens (estimates; largest first).
 
-| Source | Vertical | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
+| Source | Category | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|---|
 | [RECAP Archive: PACER dockets and filings (CourtListener S3)](../sources/enforcement-legal/courtlistener-recap-archive/) | Enforcement, sanctions & courts | Millions of federal court filings (complaints, motions, orders, proofs of claim, schedules) as PDFs plus one docket-sheet XML per case, keyed by… | Failing | 3 | conditional | 4.9 TB | 21.6B |
 | [China Judgments Online (wenshu) full-text archive 1985-2021, about 68M judgments (Internet Archive 'caipan')](../sources/enforcement-legal/cn-caipan-judgments-archive/) | Enforcement, sanctions & courts | Yearly zips of monthly CSVs holding the full text of Chinese court judgments, rulings and mediation records from China Judgments Online, 1985 to 2021… | Tested live | 2 | unknown | 275.0 GB | 10.0B |

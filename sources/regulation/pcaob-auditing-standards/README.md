@@ -6,14 +6,14 @@ Public Company Accounting Oversight Board (PCAOB) · US · [Laws, rules & rulema
 
 The auditing and quality-control standards US public company auditors must follow, including AS 2201 (audit of internal control over financial reporting), AS 3105 (departures from unqualified opinions), AS 3101 (critical audit matters), AS 1301, QC 1000, plus rules, staff guidance and Sarbanes-Oxley context. They define the audit report and the ICFR opinion that appear in every accelerated filer 10-K.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pcaobus.org/oversight/standards](https://pcaobus.org/oversight/standards) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | PCAOB website terms of use (redistribution: unknown) |
+| License | PCAOB website terms of use (redistribution: unknown) |
 | Size (est.) | 20.0 MB; 1.5M tokens; text, low confidence |
 | Coverage | 2003 to present |
 | Updated | irregular |
@@ -24,7 +24,7 @@ The auditing and quality-control standards US public company auditors must follo
 
 There is no fetcher. pcaobus.org returns an HTTP 403 Cloudflare challenge to scripted clients (curl with an honest User-Agent, every path tested); only assets.pcaobus.org file URLs answer. The standards pages and PDF paths cannot be discovered without passing the challenge, which is bot detection and must not be bypassed.
 
-## Licence
+## License
 
 [PCAOB website terms of use](https://pcaobus.org/about/terms-of-use). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

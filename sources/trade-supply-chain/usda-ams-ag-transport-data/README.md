@@ -13,7 +13,7 @@ A keyless Socrata portal with about 410 dashboard views over roughly 110 underly
 | Homepage | [https://agtransport.usda.gov/](https://agtransport.usda.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (USDA open data) (redistribution: open) |
+| License | US federal government work (USDA open data) (redistribution: open) |
 | Size (est.) | 1.7 GB; 252.0M tokens counted (420.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1990s (barge rates from 2003) to present |
 | Updated | weekly to quarterly depending on dataset |
@@ -31,7 +31,7 @@ A keyless Socrata portal with about 410 dashboard views over roughly 110 underly
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (USDA open data)](https://agtransport.usda.gov/). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: Socrata anonymous throttling applies; no key needed for CSV exports
 - [Socrata Open Data API (SODA) documentation](https://dev.socrata.com/docs/endpoints.html) (used, documentation): views.json catalogue and rows.csv export endpoint pattern.
 - [USDA AMS Agricultural Transportation Open Data Platform](https://agtransport.usda.gov/) (used, US federal): The portal itself and its Grain Transportation Report data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Annual files listing, for every employer that filed H-1B petitions, the numbers 
 | Homepage | [https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub](https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 67.0 MB; 26.0M tokens; tabular, high confidence |
 | Coverage | FY2009 to FY2023 (page lists through 2023) |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual files listing, for every employer that filed H-1B petitions, the numbers 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.uscis.gov/website-policies). Redistribution: **open**.
 
@@ -67,7 +67,7 @@ Rate limit: None documented
 
 - [USCIS H-1B Employer Data Hub files page (official)](https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/h-1b-employer-data-hub-files) (used, public domain): File link pattern parsed from the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

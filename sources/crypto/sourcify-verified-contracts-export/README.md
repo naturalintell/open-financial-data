@@ -13,7 +13,7 @@ Sourcify's public bucket export of its whole verification database in Parquet: t
 | Homepage | [https://sourcify.dev/](https://sourcify.dev/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Source files keep their authors' licences (SPDX headers); Sourcify data export is offered as public data (redistribution: conditional) |
+| License | Source files keep their authors' licences (SPDX headers); Sourcify data export is offered as public data (redistribution: conditional) |
 | Size (est.) | 56.0 GB; 0 tokens counted (15.0B raw; marginal content counts zero); mixed, low confidence |
 | Coverage | 2020 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Sourcify's public bucket export of its whole verification database in Parquet: t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Source files keep their authors' licences (SPDX headers); Sourcify data export is offered as public data](https://docs.sourcify.dev/docs/repository/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: public GCS-style bucket, no stated limit
 - [Sourcify public Parquet export bucket (listing and v2/stats.json)](https://export.sourcify.dev/) (used, n/a): Bucket layout (v2/\<table\>/\<table\>\_\<from\>\_\<to\>.parquet) is taken from this page and stats.json.
 - [argotorg/sourcify](https://github.com/argotorg/sourcify) (consulted, MIT): Server code and schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

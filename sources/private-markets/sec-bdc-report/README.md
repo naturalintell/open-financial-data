@@ -13,7 +13,7 @@ Annual lists of Business Development Companies registered with the SEC (the Form
 | Homepage | [https://www.sec.gov/about/opendatasetsshtmlbdc](https://www.sec.gov/about/opendatasetsshtmlbdc) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 400.0 KB; 130.0K tokens; tabular, low confidence |
 | Coverage | 2012 to 2026 |
 | Updated | annual (refreshed each June) |
@@ -37,7 +37,7 @@ Annual lists of Business Development Companies registered with the SEC (the Form
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: SEC fair access: 10 requests/second max; fetcher is slower
 
 None found. Searched: GitHub search 'SEC business development company report csv' found no maintained loader; SEC links are static files so the page harvest is enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

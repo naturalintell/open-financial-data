@@ -13,7 +13,7 @@ Portal for Japan's government statistics: national accounts, CPI, labour force, 
 | Homepage | [https://www.e-stat.go.jp/en](https://www.e-stat.go.jp/en) |
 | Access | api, registration |
 | Difficulty | 2 of 5 |
-| Licence | Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 compatible) (redistribution: conditional) |
+| License | Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 compatible) (redistribution: conditional) |
 | Size (est.) | 50.0 GB; 16.7B tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | continuous per survey |
@@ -38,7 +38,7 @@ Portal for Japan's government statistics: national accounts, CPI, labour force, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government of Japan Standard Terms of Use v2.0 (CC BY 4.0 compatible)](https://www.e-stat.go.jp/en/terms-of-use). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: not published; 100,000 rows per data request
 
 - [e-Stat API guide](https://www.e-stat.go.jp/api/en/api-info/api-guide) (used, Government of Japan Standard Terms of Use v2.0): Official API specification (v3.0).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

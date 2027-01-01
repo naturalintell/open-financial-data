@@ -13,7 +13,7 @@ The executive branch's tax policy papers: the annual 'General Explanations of th
 | Homepage | [https://home.treasury.gov/policy-issues/tax-policy](https://home.treasury.gov/policy-issues/tax-policy) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.1 GB; 15.0M tokens; text, low confidence |
 | Coverage | 1990s (Greenbook archive; tax expenditures from FY2000) to present |
 | Updated | annual for Greenbook and Tax Expenditures; others irregular |
@@ -31,7 +31,7 @@ The executive branch's tax policy papers: the annual 'General Explanations of th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: No documented limit; throttled to 5 req/s. Pages use unquoted href a
 
 None found. Searched: GitHub searches for Treasury Greenbook / tax expenditure scrapers returned only analysis notebooks; the pages are static so the fetcher scrapes them directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Financial Conduct Authority · GB · [Enforcement, sanctions & courts](../)
 
 The FCA's statutory notices: \~3,600 Final Notices (fines, bans, withdrawals of authorisation, with statements of facts and breaches) and \~1,900 Decision Notices, as PDFs found through the FCA's public XML sitemap. The core record of UK conduct and market-abuse enforcement against firms and individuals.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fca.org.uk/news/news-stories/final-notices](https://www.fca.org.uk/news/news-stories/final-notices) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FCA website legal terms (all rights reserved; automated access prohibited without consent) (redistribution: not allowed) |
+| License | FCA website legal terms (all rights reserved; automated access prohibited without consent) (redistribution: not allowed) |
 | Size (est.) | 1.4 GB; 0 tokens counted (33.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2001 to present |
 | Updated | weekly |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. If consent is given, fetch https://www.fca.org.uk/sitemap-main.xml?page=1 and page=2, keep the URLs under /publication/final-notices/, /publication/decision-notices/, /publication/supervisory-notices/ and /publication/warning-notices/, and download each PDF at a polite rate (about 5,900 PDFs, 1.4 GB).
 3. 3. Alternative without consent: use the OpenSanctions gb\_fca\_notices dataset (derived, see the opensanctions source) for names and dates only.
 
-## Licence
+## License
 
 [FCA website legal terms (all rights reserved; automated access prohibited without consent)](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; fetcher uses shared throttle.
 
 - [OpenSanctions gb\_fca\_notices](https://www.opensanctions.org/datasets/gb_fca_notices/) (consulted, CC BY-NC): Derived entity list from the notices.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

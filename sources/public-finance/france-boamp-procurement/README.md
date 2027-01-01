@@ -13,7 +13,7 @@ The complete Bulletin officiel des annonces des marches publics: 1.7 million not
 | Homepage | [https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/](https://boamp-datadila.opendatasoft.com/explore/dataset/boamp/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence Etalab 2.0 (redistribution: open) |
+| License | Licence Ouverte / Open Licence Etalab 2.0 (redistribution: open) |
 | Size (est.) | 20.0 GB; 5.5B tokens counted (6.5B raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 2015-03 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The complete Bulletin officiel des annonces des marches publics: 1.7 million not
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No key. OpenDataSoft anonymous quotas apply to the records API; the 
 - [DILA OPENDATA BOAMP file tree](https://echanges.dila.gouv.fr/OPENDATA/BOAMP/) (consulted, Licence Ouverte 2.0): Raw XML per notice with schemas; heavier route.
 - [open-contracting/kingfisher-collect (France spiders)](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): OCDS conversion for French data (DECP).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

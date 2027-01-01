@@ -13,7 +13,7 @@ Every general (non-research, non-ownership) payment or transfer of value reporte
 | Homepage | [https://openpaymentsdata.cms.gov/](https://openpaymentsdata.cms.gov/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (CMS Open Payments) (redistribution: open) |
+| License | US Government work (CMS Open Payments) (redistribution: open) |
 | Size (est.) | 49.6 GB; 16.3B tokens; tabular, medium confidence |
 | Coverage | 2019 (program years 2013-2018 are separate files under older release stamps) to 2025 |
 | Updated | annual (June publication), with periodic corrections |
@@ -31,7 +31,7 @@ Every general (non-research, non-ownership) payment or transfer of value reporte
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (CMS Open Payments)](https://www.cms.gov/priorities/key-initiatives/open-payments/data). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published for download.cms.gov (Akamai CDN). The openpaymentsda
 
 - [CMS Open Payments data download page](https://www.cms.gov/priorities/key-initiatives/open-payments/data) (consulted, US Government work): Official list of the yearly zips; the per-year CSV URLs were confirmed from the data.gov catalogue entries (catalog.data.gov/dataset/2024-general-payment-data).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

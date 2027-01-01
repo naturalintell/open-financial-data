@@ -13,7 +13,7 @@ About 1,780 posts since 2009 by New York Fed economists on banking, household cr
 | Homepage | [https://libertystreeteconomics.newyorkfed.org/](https://libertystreeteconomics.newyorkfed.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank of New York Terms of Use (general reuse licence; blog posts excluded from regular distribution) (redistribution: not allowed) |
+| License | Federal Reserve Bank of New York Terms of Use (general reuse licence; blog posts excluded from regular distribution) (redistribution: not allowed) |
 | Size (est.) | 55.0 MB; 4.0M tokens; text, medium confidence |
 | Coverage | 2009 to present |
 | Updated | several posts per week |
@@ -31,7 +31,7 @@ About 1,780 posts since 2009 by New York Fed economists on banking, household cr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of New York Terms of Use (general reuse licence; blog posts excluded from regular distribution)](https://www.newyorkfed.org/privacy/termsofuse). Redistribution: **not allowed**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; fetcher throttles per host.
 - [WordPress REST API handbook (wp/v2/posts)](https://developer.wordpress.org/rest-api/reference/posts/) (used, GPL docs): Standard pagination and \_fields.
 - [Liberty Street Economics RSS feed](https://libertystreeteconomics.newyorkfed.org/feed/) (not used, NYFed terms): Feed holds only the latest posts; the API reaches all 1,776.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

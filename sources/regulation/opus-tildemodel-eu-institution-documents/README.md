@@ -13,7 +13,7 @@ Multilingual crawl of EU institution documents from 2017-2018: European Economic
 | Homepage | [https://opus.nlpl.eu/legacy/TildeMODEL.php](https://opus.nlpl.eu/legacy/TildeMODEL.php) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EU reuse policy (Commission Decision 2011/833/EU) and source site terms; OPUS distribution (redistribution: conditional) |
+| License | EU reuse policy (Commission Decision 2011/833/EU) and source site terms; OPUS distribution (redistribution: conditional) |
 | Size (est.) | 11.6 GB; 504.0M tokens counted (560.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990 to 2018 |
 | Updated | static (v2018) |
@@ -31,7 +31,7 @@ Multilingual crawl of EU institution documents from 2017-2018: European Economic
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EU reuse policy (Commission Decision 2011/833/EU) and source site terms; OPUS distribution](https://opus.nlpl.eu/legacy/TildeMODEL.php). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: static object storage, no key
 - [Rozis and Skadins, Tilde MODEL - Multilingual Open Data for EU Languages (NODALIDA 2017)](https://aclanthology.org/W17-0235/) (consulted, paper): Describes the sources (EESC, EC, EMA, ECB, World Bank).
 - [opustools](https://pypi.org/project/opustools/) (consulted, MIT): Official reader; not needed for mono gzip.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

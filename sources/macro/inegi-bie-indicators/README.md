@@ -13,7 +13,7 @@ Mexico's national statistics indicator banks: INPC inflation, quarterly GDP, IGA
 | Homepage | [https://www.inegi.org.mx/servicios/api\_indicadores.html](https://www.inegi.org.mx/servicios/api_indicadores.html) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | INEGI terms of free use (redistribution: conditional) |
+| License | INEGI terms of free use (redistribution: conditional) |
 | Size (est.) | 4.0 GB; 1.3B tokens; tabular, low confidence |
 | Coverage | 1900s to present |
 | Updated | monthly to annual per indicator |
@@ -38,7 +38,7 @@ Mexico's national statistics indicator banks: INPC inflation, quarterly GDP, IGA
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [INEGI terms of free use](https://www.inegi.org.mx/inegi/terminos.html). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: not published
 - [inegiR](https://github.com/diegovalle/inegiR) (consulted, not stated on GitHub): R client for the same indicators API; licence not verified.
 - [INEGI indicators API](https://www.inegi.org.mx/servicios/api_indicadores.html) (used, INEGI terms of free use): Official documentation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

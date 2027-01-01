@@ -13,7 +13,7 @@ About 35 English PDFs from the world's largest pension fund: Stewardship Princip
 | Homepage | [https://www.gpif.go.jp/en/investment/stewardship-activities.html](https://www.gpif.go.jp/en/investment/stewardship-activities.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | GPIF website (no terms-of-use page found) (redistribution: unknown) |
+| License | GPIF website (no terms-of-use page found) (redistribution: unknown) |
 | Size (est.) | 36.5 MB; 400.0K tokens; text, medium confidence |
 | Coverage | 2021 to present |
 | Updated | annual (fiscal year) with ad hoc releases |
@@ -31,7 +31,7 @@ About 35 English PDFs from the world's largest pension fund: Stewardship Princip
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GPIF website (no terms-of-use page found)](https://www.gpif.go.jp/en/). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; robots.txt not restrictive for /en/
 - [gpif.go.jp stewardship page](https://www.gpif.go.jp/en/investment/stewardship-activities.html) (used, GPIF terms): PDF links read directly from the page.
 - [GitHub search GPIF stewardship scraper](https://github.com/search?q=gpif+stewardship&type=repositories) (not used, various): None found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

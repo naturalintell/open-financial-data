@@ -6,14 +6,14 @@ B3 S.A. - Brasil, Bolsa, Balcao · BR · [Public markets & trading](../)
 
 B3's file service publishes daily consolidated trade information, instrument reference files and trade-level and order-level files for Brazilian equities, derivatives and OTC through a tokenised download endpoint. Responses were seen to work without a key, but B3's terms of use restrict the data to personal consultation and prohibit automated collection.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://arquivos.b3.com.br/tabelas](https://arquivos.b3.com.br/tabelas) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | B3 Terms of Use (personal consultation only) (redistribution: not allowed) |
+| License | B3 Terms of Use (personal consultation only) (redistribution: not allowed) |
 | Size (est.) | —; 0 tokens counted (300.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ B3's file service publishes daily consolidated trade information, instrument ref
 
 There is no fetcher. B3's terms of use limit its data to personal informational consultation and prohibit automated collection and redistribution (see the sibling b3-cotahist source). A human can download individual files in a browser from arquivos.b3.com.br/tabelas, or ask B3 Market Data for a licence for corpus use.
 
-## Licence
+## License
 
 [B3 Terms of Use (personal consultation only)](https://www.b3.com.br/en_us/terms-of-use-and-data-protection/terms-of-use/). Redistribution: **not allowed**.
 
@@ -60,7 +60,7 @@ Rate limit: Not published
 
 - [b3-cotahist (sibling source)](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/) (consulted, B3 terms): Same publisher; also blocked on terms.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

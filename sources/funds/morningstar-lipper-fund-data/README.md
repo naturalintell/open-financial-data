@@ -6,14 +6,14 @@ Morningstar Inc. / LSEG Lipper · Global · [Funds & asset management](../)
 
 Commercial global fund databases covering several hundred thousand share classes: NAV histories, holdings, ratings, categories, fees, flows and manager data. They are the reference source for fund analytics and the data that an open fund corpus substitutes for with SEC N-PORT, CVM CDA, AMFI and ESMA sources.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.morningstar.com/products/direct](https://www.morningstar.com/products/direct) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Commercial licence (redistribution: not allowed) |
+| License | Commercial licence (redistribution: not allowed) |
 | Size (est.) | 3.0 MB; 0 tokens counted (1.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1980 to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. Confirm the licence permits use for model training and redistribution; standard terms do not.
 3. If granted, write a fetcher against the delivered feed or API.
 
-## Licence
+## License
 
 [Commercial licence](https://www.morningstar.com/legal). Redistribution: **not allowed**.
 

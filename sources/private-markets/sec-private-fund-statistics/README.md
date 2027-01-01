@@ -13,7 +13,7 @@ Quarterly PDF reports and supporting XLSX tables compiled by SEC staff from Form
 | Homepage | [https://www.sec.gov/data-research/statistics-data-visualizations/private-fund-statistics](https://www.sec.gov/data-research/statistics-data-visualizations/private-fund-statistics) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 60.0 MB; 1.5M tokens; mixed, low confidence |
 | Coverage | 2014-Q4 to present |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Quarterly PDF reports and supporting XLSX tables compiled by SEC staff from Form
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 
 - [OFR Hedge Fund Monitor API (built on the same Form PF data)](https://www.financialresearch.gov/hedge-fund-monitor/) (consulted, US public domain): Machine-readable series for the hedge-fund subset; see ofr-hedge-fund-monitor.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

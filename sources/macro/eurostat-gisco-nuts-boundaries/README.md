@@ -13,7 +13,7 @@ The EU's regional statistical geography: the NUTS classification (country, NUTS1
 | Homepage | [https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Eurostat/GISCO reuse policy (free with attribution; boundaries (c) EuroGeographics) (redistribution: conditional) |
+| License | Eurostat/GISCO reuse policy (free with attribution; boundaries (c) EuroGeographics) (redistribution: conditional) |
 | Size (est.) | 174.5 MB; 12.0M tokens; mixed, medium confidence |
 | Coverage | 2003 to 2024 |
 | Updated | NUTS every 3 years (2021, 2024); LAU annual; TERCET with each NUTS release |
@@ -31,7 +31,7 @@ The EU's regional statistical geography: the NUTS classification (country, NUTS1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Eurostat/GISCO reuse policy (free with attribution; boundaries (c) EuroGeographics)](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; static files
 - [GISCO distribution service file index](https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2024-files.json) (used, Eurostat reuse policy): JSON manifests list every file name and format; used to build URLs.
 - [eurostat (R) / giscoR](https://github.com/ropengov/giscoR) (consulted, MIT): Confirms URL layout of the GISCO distribution API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

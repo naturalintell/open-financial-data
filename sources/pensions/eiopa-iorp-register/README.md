@@ -13,7 +13,7 @@ The official EU/EEA register of about 6,100 registered occupational pension inst
 | Homepage | [https://register.eiopa.europa.eu/registers/register-of-institutions-for-occupational-retirement-provision](https://register.eiopa.europa.eu/registers/register-of-institutions-for-occupational-retirement-provision) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EIOPA legal notice (reuse with acknowledgement) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 1.6 MB; 560.0K tokens; tabular, high confidence |
 | Coverage | 2019 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The official EU/EEA register of about 6,100 registered occupational pension inst
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with acknowledgement)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; three requests
 
 - [eiopa-registers fetcher in this repo](https://register.eiopa.europa.eu/registers/register-of-institutions-for-occupational-retirement-provision) (used, repo): Same VIEWSTATE search-then-export technique as sources/insurance/eiopa-registers/fetch.py in this repo (insurance register), adapted for the IORP form fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

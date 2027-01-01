@@ -13,7 +13,7 @@ ILOSTAT holds about 1,970 indicator tables with 435 million observations on empl
 | Homepage | [https://ilostat.ilo.org/data/](https://ilostat.ilo.org/data/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (ILO data and metadata) (redistribution: open) |
+| License | CC BY 4.0 (ILO data and metadata) (redistribution: open) |
 | Size (est.) | 31.0 GB; 13.4B tokens counted (14.1B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1938 (series dependent) to present |
 | Updated | continuous; ILO modelled estimates updated twice a year |
@@ -31,7 +31,7 @@ ILOSTAT holds about 1,970 indicator tables with 435 million observations on empl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (ILO data and metadata)](https://www.ilo.org/rights-and-permissions). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No key. The rplumber.ilo.org service has no stated limit; the shared
 - [ILOSTAT bulk download facility (official)](https://ilostat.ilo.org/data/bulk/) (consulted, ILO CC BY 4.0): Documented bulk CSV.gz per indicator at ilo.org/ilostat-files; the bulk page returned 403 to scripts, so the equivalent data API is used.
 - [ILOSTAT SDMX web service](https://sdmx.ilo.org/) (consulted, ILO): Alternative SDMX access, not tested.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

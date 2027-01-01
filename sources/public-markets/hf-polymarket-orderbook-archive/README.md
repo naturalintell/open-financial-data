@@ -13,7 +13,7 @@ Tick-by-tick Polymarket central-limit-order-book events (full book snapshots, pr
 | Homepage | [https://huggingface.co/datasets/Joseph3222/polymarket-orderbook](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (the pmxt archive is CC BY 4.0; credit pmxt) (redistribution: conditional) |
+| License | CC BY 4.0 (the pmxt archive is CC BY 4.0; credit pmxt) (redistribution: conditional) |
 | Size (est.) | 53.0 TB; 0 tokens counted (23.5T raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2026-02-22 to 2026-08-10 |
 | Updated | stopped (source archive paused 2026-08-10) |
@@ -31,7 +31,7 @@ Tick-by-tick Polymarket central-limit-order-book events (full book snapshots, pr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (the pmxt archive is CC BY 4.0; credit pmxt)](https://huggingface.co/datasets/Joseph3222/polymarket-orderbook). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face Hub CDN; no key for public datasets
 - [pmxt archive](https://archive.pmxt.dev/) (consulted, CC-BY-4.0): Original free hourly Polymarket order-book archive that this dataset normalises.
 - [Hugging Face datasets-server /rows API](https://huggingface.co/docs/dataset-viewer/rows) (used, n/a (documentation)): Used for keyless JSON samples because the stdlib cannot read Parquet.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

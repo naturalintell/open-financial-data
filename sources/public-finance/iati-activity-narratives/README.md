@@ -13,7 +13,7 @@ Narrative text of about 730,000 aid and development-finance activities published
 | Homepage | [https://bulk-data.iatistandard.org/](https://bulk-data.iatistandard.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open licences chosen per publisher (mostly CC BY 4.0); service code AGPL, docs CC BY (redistribution: conditional) |
+| License | Open licences chosen per publisher (mostly CC BY 4.0); service code AGPL, docs CC BY (redistribution: conditional) |
 | Size (est.) | 1.6 GB; 56.0M tokens counted (80.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2005 to present |
 | Updated | daily |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib zipfile and xml.etree; 0.8 GB download, about 1 CPU-hour.
 
-## Licence
+## License
 
 [Open licences chosen per publisher (mostly CC BY 4.0); service code AGPL, docs CC BY](https://iatistandard.org/en/guidance/publishing-data/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Single static zip; no key.
 - [codeforiati / iati-data-dump-2](https://github.com/OpenDataServices/iati-data-dump-2) (not used, see repository): Older daily dump, deprecated October 2025 in favour of the Bulk Data Service.
 - [IATI Datastore / iati.cloud](https://iati.cloud/) (consulted, see site): Solr API over the same data, key needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

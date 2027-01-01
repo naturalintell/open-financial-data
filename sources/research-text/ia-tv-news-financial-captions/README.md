@@ -13,7 +13,7 @@ Closed-caption speech from the Internet Archive's recordings of US financial tel
 | Homepage | [https://archive.org/details/tv](https://archive.org/details/tv) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Broadcaster copyright; Internet Archive provides access for research under restricted conditions (redistribution: conditional) |
+| License | Broadcaster copyright; Internet Archive provides access for research under restricted conditions (redistribution: conditional) |
 | Size (est.) | 4.0 GB; 240.0M tokens counted (800.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2009-07 to 2024-05 (GDELT TV index returns nothing after mid-May 2024) |
 | Updated | static (GDELT TV index appears frozen since mid-2024) |
@@ -31,7 +31,7 @@ Closed-caption speech from the Internet Archive's recordings of US financial tel
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Broadcaster copyright; Internet Archive provides access for research under restricted conditions](https://archive.org/details/tv). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: GDELT asks for one request per 5 s; max 250 clips per request; a sta
 
 - [GDELT TV 2.0 API](https://blog.gdeltproject.org/gdelt-2-0-television-api-debuts/) (used, open with citation): clipgallery mode, station:\<name\> filter, startdatetime/enddatetime window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

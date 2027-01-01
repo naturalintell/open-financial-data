@@ -13,7 +13,7 @@ The permanent chronological record of every US federal law as enacted: Statutes 
 | Homepage | [https://www.govinfo.gov/bulkdata/STATUTE](https://www.govinfo.gov/bulkdata/STATUTE) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.7 GB; 48.0M tokens counted (60.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1789 to 2024 (Statutes volume 138); public laws to present |
 | Updated | new law slips as enacted; a Statutes volume is added about once a year |
@@ -31,7 +31,7 @@ The permanent chronological record of every US federal law as enacted: Statutes 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -95,7 +95,7 @@ Rate limit: No key and no documented limit.
 - [usgpo/bulk-data](https://github.com/usgpo/bulk-data) (consulted, no licence asserted (US Government work)): Documents the STATUTE and PLAW collections and the USLM schema.
 - [usgpo/link-service](https://github.com/usgpo/link-service) (consulted, not asserted (NOASSERTION on GitHub)): Citation link resolver for Statutes at Large pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

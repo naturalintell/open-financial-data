@@ -13,7 +13,7 @@ Free-text of national and local procurement processes in 89 native OCDS publicat
 | Homepage | [https://data.open-contracting.org/](https://data.open-contracting.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-publisher open licences (mixed): CC BY 4.0/BY-SA 4.0, PDDL, CC0, ODbL, Mexico Libre Uso, Etalab and others; 9 publications state none (redistribution: conditional) |
+| License | Per-publisher open licences (mixed): CC BY 4.0/BY-SA 4.0, PDDL, CC0, ODbL, Mexico Libre Uso, Etalab and others; 9 publications state none (redistribution: conditional) |
 | Size (est.) | 16.0 GB; 210.0M tokens counted (300.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2010 to present |
 | Updated | monthly |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib gzip, json; 23 GB download; about 3 CPU-hours.
 
-## Licence
+## License
 
 [Per-publisher open licences (mixed): CC BY 4.0/BY-SA 4.0, PDDL, CC0, ODbL, Mexico Libre Uso, Etalab and others; 9 publications state none](https://data.open-contracting.org/). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: Static CDN files; no key.
 - [OCP Data Registry download files](https://data.open-contracting.org/) (used, per publication, see license field (CC BY 4.0, PDDL, CC0, ODbL, other)): Publication catalogue and download URL pattern from open-contracting-data-registry.
 - [PleIAs/TEDEUTenders](https://huggingface.co/datasets/PleIAs/TEDEUTenders) (consulted, CC0-1.0): Same idea for the EU: tender notice text as a text dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

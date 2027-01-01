@@ -13,7 +13,7 @@ Per-ETF daily holdings workbooks (name, identifier, SEDOL, weight, sector, share
 | Homepage | [https://www.ssga.com/us/en/intermediary/etfs](https://www.ssga.com/us/en/intermediary/etfs) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | SSGA website terms (redistribution: not allowed) |
+| License | SSGA website terms (redistribution: not allowed) |
 | Size (est.) | 13.0 MB; 1.1M tokens counted (3.8M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2026 to present |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ Per-ETF daily holdings workbooks (name, identifier, SEDOL, weight, sector, share
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SSGA website terms](https://www.ssga.com/us/en/intermediary/legal-terms). Redistribution: **not allowed**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; fetcher throttles per host
 - [ssga.com fund finder and holdings links](https://www.ssga.com/us/en/intermediary/etfs) (used, SSGA terms): Endpoints read from the live site and verified.
 - [GitHub search spdr holdings xlsx scrapers](https://github.com/search?q=ssga+holdings-daily-us-en&type=code) (consulted, various): Small scripts confirm the holdings-daily-us-en-\<ticker\>.xlsx pattern; none maintained as a library.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

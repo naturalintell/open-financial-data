@@ -13,7 +13,7 @@ Child-to-parent ownership links between LEIs (direct and ultimate accounting con
 | Homepage | [https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy](https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 974.1 MB; 405.9M tokens; tabular, medium confidence |
 | Coverage | 2017 to present |
 | Updated | daily (three publications per day) |
@@ -31,7 +31,7 @@ Child-to-parent ownership links between LEIs (direct and ultimate accounting con
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: No key; static file downloads.
 - [GLEIF Golden Copy API v2 (official)](https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy) (used, CC0): Manifest endpoint gives the rr and repex file URLs.
 - [openownership/bods-gleif-pipeline](https://github.com/openownership/bods-gleif-pipeline) (consulted, MIT): Shows how rr and repex records map to ownership statements; see open-ownership-register for the converted output.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

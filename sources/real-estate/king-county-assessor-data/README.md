@@ -13,7 +13,7 @@ King County (Seattle, Washington) Department of Assessments bulk tables: parcels
 | Homepage | [https://info.kingcounty.gov/assessor/DataDownload/default.aspx](https://info.kingcounty.gov/assessor/DataDownload/default.aspx) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | King County open data terms (redistribution: conditional) |
+| License | King County open data terms (redistribution: conditional) |
 | Size (est.) | 8.0 GB; 3.4B tokens; tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ King County (Seattle, Washington) Department of Assessments bulk tables: parcels
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [King County open data terms](https://www.kingcounty.gov/about/website/termsofuse). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 
 - [King County Assessor data download page](https://info.kingcounty.gov/assessor/DataDownload/default.aspx) (used, county terms): Official table list and layouts; zips located under aqua.kingcounty.gov.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

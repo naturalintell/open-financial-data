@@ -13,7 +13,7 @@ Register of companies that receive public money or contracts, with their authori
 | Homepage | [https://rpvs.gov.sk/opendatav2](https://rpvs.gov.sk/opendatav2) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated (Slovak public-sector open data) (redistribution: unknown) |
+| License | Not stated (Slovak public-sector open data) (redistribution: unknown) |
 | Size (est.) | 181.7 MB; 57.7M tokens; tabular, medium confidence |
 | Coverage | 2017 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Register of companies that receive public money or contracts, with their authori
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not stated (Slovak public-sector open data)](https://rpvs.gov.sk/opendatav2). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: No numeric limit published; server pages 20 rows per request.
 - [RPVS OData documentation](https://rpvs.gov.sk/opendatav2) (used, n/a): Entity set names from \$metadata; follows @odata.nextLink.
 - [Open Ownership RPVS data](https://www.openownership.org/) (consulted, unknown): Open Ownership has worked with this register.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

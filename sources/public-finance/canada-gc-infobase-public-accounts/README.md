@@ -13,7 +13,7 @@ About 30 CSV tables behind the GC InfoBase: Public Accounts of Canada authoritie
 | Homepage | [https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f](https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 187.5 MB; 44.3M tokens; tabular, medium confidence |
 | Coverage | 2010 to present |
 | Updated | annually after Public Accounts; plans and estimates each cycle |
@@ -31,7 +31,7 @@ About 30 CSV tables behind the GC InfoBase: Public Accounts of Canada authoritie
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None stated; CKAN API and static CSVs.
 - [open.canada.ca CKAN API](https://open.canada.ca/data/api/3/action/package_show?id=a35cf382-690c-4221-a971-cf0fd189a46f) (used, OGL-Canada): Resource list drives the fetcher.
 - [TBS-EACPD/InfoBase](https://github.com/TBS-EACPD/InfoBase) (consulted, MIT): Source of the GC InfoBase application, same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

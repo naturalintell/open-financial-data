@@ -13,7 +13,7 @@ About 95 booklets that are the OCC's examiner instructions: supervision process,
 | Homepage | [https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 150.0 MB; 10.5M tokens; text, low confidence |
 | Coverage | current editions plus previous versions to present |
 | Updated | booklets revised irregularly |
@@ -31,7 +31,7 @@ About 95 booklets that are the OCC's examiner instructions: supervision process,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/privacy-policy-legal-notices.html). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: No limit documented. Responses from python-urllib arrived about 20 s
 
 - [OCC Comptroller's Handbook index (official)](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/index-comptrollers-handbook.html) (used, public domain): Booklet page and PDF naming scheme.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

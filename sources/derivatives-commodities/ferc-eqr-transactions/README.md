@@ -13,7 +13,7 @@ Every FERC-jurisdictional wholesale power sale reported quarterly since 2013Q3: 
 | Homepage | [https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr](https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 (PUDL conversion of public FERC filings) (redistribution: open) |
+| License | CC-BY-4.0 (PUDL conversion of public FERC filings) (redistribution: open) |
 | Size (est.) | 1.4 TB; 454.0B tokens; tabular, low confidence |
 | Coverage | 2013-Q3 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Every FERC-jurisdictional wholesale power sale reported quarterly since 2013Q3: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (PUDL conversion of public FERC filings)](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: None documented; public S3 bucket
 - [FERC EQR data dictionary and viewer](https://eqrreportviewer.ferc.gov/) (consulted, US Government work): Official viewer requires a browser session; not scraped.
 - [FERC EQR Users Guide](https://www.ferc.gov/industries-data/electric/power-sales-and-markets/electric-quarterly-reports-eqr) (consulted, US Government work): Field definitions and filing requirements.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ JSON API over all BEA datasets: NIPA and NIUnderlyingDetail, Regional, GDPbyIndu
 | Homepage | [https://apps.bea.gov/API/signup/](https://apps.bea.gov/API/signup/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 5.0 GB; 225.0M tokens counted (1.5B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1929 to present |
 | Updated | monthly to annual by dataset |
@@ -38,7 +38,7 @@ JSON API over all BEA datasets: NIPA and NIUnderlyingDetail, Regional, GDPbyIndu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bea.gov/about/policies-and-information). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: 100 requests/min, 100 MB/min, 30 errors/min
 - [bea.R (us-bea)](https://github.com/us-bea/bea.R) (consulted, MIT): Official R client with the same dataset and parameter model.
 - [BEA API user guide](https://apps.bea.gov/API/docs/index.htm) (consulted, US Government work): Limits and dataset parameter tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

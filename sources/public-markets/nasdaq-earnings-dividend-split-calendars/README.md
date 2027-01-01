@@ -6,14 +6,14 @@ Nasdaq, Inc. · US · [Public markets & trading](../)
 
 Daily calendars behind nasdaq.com: for each date the companies reporting earnings with time of day, fiscal quarter end, reported EPS, consensus EPS forecast, number of estimates and percent surprise (from about 2010); dividends with ex-date, record date, payment date, announcement date, rate and indicated annual dividend; and the stock split list with ratio and effective date. It is the most complete free-looking source of earnings dates, consensus and corporate-action dates to tie a filing or announcement to a price reaction.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.nasdaq.com/market-activity/earnings](https://www.nasdaq.com/market-activity/earnings) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Nasdaq website terms (proprietary; personal use) (redistribution: not allowed) |
+| License | Nasdaq website terms (proprietary; personal use) (redistribution: not allowed) |
 | Size (est.) | 200.0 MB; 60.0M tokens; tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ Daily calendars behind nasdaq.com: for each date the companies reporting earning
 
 There is no fetcher. api.nasdaq.com/robots.txt disallows all crawlers (User-agent: \* / Disallow: /) and www.nasdaq.com asks for a 30 second crawl delay; Nasdaq's terms limit use to personal non-commercial viewing. A fetcher was not written. Human routes: (1) ask Nasdaq for a data licence or use Nasdaq Data Link; (2) rebuild earnings dates from open sources already in this directory (8-K Item 2.02 acceptance times in sec-8k-item-events, XBRL filing dates) and dividends from SEC 8-K Item 8.01 and the Dividend declarations in N-PORT and press releases; (3) use a licensed vendor feed (Zacks, LSEG, FactSet).
 
-## Licence
+## License
 
 [Nasdaq website terms (proprietary; personal use)](https://www.nasdaq.com/legal). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: api.nasdaq.com/robots.txt is 'User-agent: \* Disallow: /'; www.nasda
 
 - [Community scrapers of api.nasdaq.com calendar endpoints](https://github.com/search?q=api.nasdaq.com%2Fapi%2Fcalendar%2Fearnings&type=code) (not used, various): Many scripts call these endpoints; none used because the host's robots.txt disallows crawlers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The BIS locational banking statistics (cross-border claims and liabilities of ba
 | Homepage | [https://data.bis.org/bulkdownload](https://data.bis.org/bulkdownload) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms and conditions (non-commercial use; commercial use needs permission) (redistribution: conditional) |
+| License | BIS terms and conditions (non-commercial use; commercial use needs permission) (redistribution: conditional) |
 | Size (est.) | 22.9 GB; 7.0B tokens; tabular, medium confidence |
 | Coverage | 1977 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ The BIS locational banking statistics (cross-border claims and liabilities of ba
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms and conditions (non-commercial use; commercial use needs permission)](https://www.bis.org/about/terms-conditions). Redistribution: **conditional**.
 
@@ -96,7 +96,7 @@ Rate limit: None published.
 
 - [BIS data portal bulk download page](https://data.bis.org/bulkdownload) (used, BIS terms): Official bulk files; fixed URLs per dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

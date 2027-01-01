@@ -13,7 +13,7 @@ About 359,000 parliamentary documents as Vaski XML in the open data API table Va
 | Homepage | [https://avoindata.eduskunta.fi/](https://avoindata.eduskunta.fi/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (Eduskunta open data) (redistribution: conditional) |
+| License | CC BY 4.0 (Eduskunta open data) (redistribution: conditional) |
 | Size (est.) | 200.0 MB; 33.6M tokens counted (42.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2015 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 359,000 parliamentary documents as Vaski XML in the open data API table Va
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Eduskunta open data)](https://eduskunta.fi/fi/avoin-data/mita-on-avoin-data). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; 100 rows per page, \~3,590 pages, \~1 s per page.
 - [Eduskunta open data API documentation](https://avoindata.eduskunta.fi/) (used, CC BY 4.0): Table list and paging parameters.
 - [eduskunta-vaski-tools / community clients](https://github.com/search?q=avoindata.eduskunta.fi) (consulted, various): Several GitHub projects scrape VaskiData for plenary minutes; the fetcher stores raw rows instead of parsing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The Chilean financial regulator's CMF Bancos API serves daily and monthly indica
 | Homepage | [https://api.cmfchile.cl/](https://api.cmfchile.cl/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | CMF API terms of use: use and publication allowed with attribution (redistribution: conditional) |
+| License | CMF API terms of use: use and publication allowed with attribution (redistribution: conditional) |
 | Size (est.) | 100.0 MB; 30.0M tokens; tabular, low confidence |
 | Coverage | 1990 (indicators), 2009 (bank statements) to present |
 | Updated | daily (indicators), monthly (bank statements) |
@@ -39,7 +39,7 @@ The Chilean financial regulator's CMF Bancos API serves daily and monthly indica
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CMF API terms of use: use and publication allowed with attribution](https://api.cmfchile.cl/terminos-de-uso.html). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: Quota of 10,000 requests per key per month (documented at /uso-de-ap
 - [CMF API documentation (v3)](https://api.cmfchile.cl/documentacion/index.html) (used, CMF terms (attribution)): Route grammar read page by page (indicators, balances, resultados, fichas, adecuacion); unauthenticated call confirmed live (HTTP 422 key missing). The docs show a public example key; it is not used.
 - [mindicador.cl](https://mindicador.cl/) (not used, community): Free keyless Chilean indicators API (UF, USD, IPC); a re-publication.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

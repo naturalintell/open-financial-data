@@ -13,7 +13,7 @@ Two-page declarations that MEPs file when they act as rapporteur, committee chai
 | Homepage | [https://data.europarl.europa.eu/en/developer-corner/opendata-api](https://data.europarl.europa.eu/en/developer-corner/opendata-api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | European Parliament legal notice (CC BY 4.0 for Open Data Portal) (redistribution: conditional) |
+| License | European Parliament legal notice (CC BY 4.0 for Open Data Portal) (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 0 tokens counted (7.5M raw; marginal content counts zero); text, low confidence |
 | Coverage | 2023 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Two-page declarations that MEPs file when they act as rapporteur, committee chai
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [European Parliament legal notice (CC BY 4.0 for Open Data Portal)](https://www.europarl.europa.eu/legal-notice/en/). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: No key; deep offsets return HTTP 500 so the year filter is used.
 
 - [European Parliament Open Data API (official)](https://data.europarl.europa.eu/en/developer-corner/opendata-api) (used, CC BY 4.0): meps-declarations endpoint read from the OpenAPI spec.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

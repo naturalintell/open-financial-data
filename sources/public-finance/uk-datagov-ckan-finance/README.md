@@ -13,7 +13,7 @@ One record per dataset in the UK open-data catalogue (CKAN, \~61k datasets from 
 | Homepage | [https://data.gov.uk/](https://data.gov.uk/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 for the portal; each dataset has its own licence (redistribution: conditional) |
+| License | Open Government Licence v3.0 for the portal; each dataset has its own licence (redistribution: conditional) |
 | Size (est.) | 24.1 MB; 7.8M tokens; text, high confidence |
 | Coverage | 2009 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in the UK open-data catalogue (CKAN, \~61k datasets from 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 for the portal; each dataset has its own licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [CKAN Action API documentation](https://docs.ckan.org/en/latest/api/index.html) (used, CC-BY-SA): package\_search endpoint, 1,000-row page cap and 10,000-row start+rows window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

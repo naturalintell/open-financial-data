@@ -13,7 +13,7 @@ One record is a written parliamentary question with the answering department, th
 | Homepage | [https://questions-statements-api.parliament.uk/index.html](https://questions-statements-api.parliament.uk/index.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 1.0 GB; 3.7M tokens counted (37.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2014 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record is a written parliamentary question with the answering department, th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None published; helper throttles per host.
 - [Questions and Statements API (official)](https://questions-statements-api.parliament.uk/index.html) (used, OGL v3): Parameters tabledWhenFrom/To, take, skip verified live.
 - [mySociety TheyWorkForYou written answers](https://github.com/mysociety/parlparse) (not used, AGPL-3.0): Scraped XML of the same material; AGPL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

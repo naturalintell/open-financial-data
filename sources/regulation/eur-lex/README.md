@@ -13,7 +13,7 @@ The official collection of EU legal acts from the Cellar repository behind EUR-L
 | Homepage | [https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html](https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 6.0 GB; 42.0M tokens; text, low confidence |
 | Coverage | 1952 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The official collection of EU legal acts from the Cellar repository behind EUR-L
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -209,7 +209,7 @@ Rate limit: No key. Cellar asks for reasonable use; the SPARQL endpoint limits r
 - [kevin91nl/eurlex](https://github.com/kevin91nl/eurlex) (consulted, MIT): Python EUR-Lex parser (SOAP/HTML, not Cellar bulk).
 - [michalovadek/eurlex (R package)](https://github.com/michalovadek/eurlex) (consulted, GPL-3 (do not copy code)): R package that builds SPARQL queries against Cellar; confirms the CDM properties used here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

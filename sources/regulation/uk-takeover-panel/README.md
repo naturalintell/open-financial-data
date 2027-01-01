@@ -6,14 +6,14 @@ The Takeover Panel · GB · [Laws, rules & rulemaking](../)
 
 The UK Takeover Panel's output: the Takeover Code, Panel statements on rulings in specific bids, practice statements, consultation papers, annual reports, and the live Rule 8 disclosure table (every disclosed dealing in securities of offeree companies during an offer period, in CSV/XML/XLS). It is the UK counterpart of SEC tender-offer and Schedule 13D material and ties bids to the companies and holders involved.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.thetakeoverpanel.org.uk/](https://www.thetakeoverpanel.org.uk/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Takeover Panel website terms (copyright; reference use only per robots content signals) (redistribution: not allowed) |
+| License | Takeover Panel website terms (copyright; reference use only per robots content signals) (redistribution: not allowed) |
 | Size (est.) | 200.0 MB; 8.0M tokens; mixed, low confidence |
 | Coverage | 2000s to present |
 | Updated | daily (Rule 8 disclosures), as issued (statements) |
@@ -31,7 +31,7 @@ What a person can do:
 3. 3. If given, the disclosure table is at /new/disclosuretable/v3/disclosuretable.csv (follow the 302) and statements are WordPress pages under /communications/panel-statements; write fetch.py and run ./ofd test.
 4. 4. Without permission, use the same Rule 8 forms from regulatory news services or the FCA National Storage Mechanism instead.
 
-## Licence
+## License
 
 [Takeover Panel website terms (copyright; reference use only per robots content signals)](https://www.thetakeoverpanel.org.uk/the-panel-on-takeovers-and-mergers/copyright-notice). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ Rate limit: Not stated.
 
 None found. Searched: GitHub (takeover panel disclosure table scraper) and robots.txt; nothing maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

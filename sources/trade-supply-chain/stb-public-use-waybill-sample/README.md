@@ -13,7 +13,7 @@ A stratified annual sample of about two million terminated rail carload waybills
 | Homepage | [https://www.stb.gov/reports-data/waybill/](https://www.stb.gov/reports-data/waybill/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (public use file, carrier identities masked) (redistribution: open) |
+| License | US federal government work (public use file, carrier identities masked) (redistribution: open) |
 | Size (est.) | 6.0 GB; 1.8B tokens; tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ A stratified annual sample of about two million terminated rail carload waybills
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public use file, carrier identities masked)](https://www.stb.gov/reports-data/waybill/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: none documented
 - [STB waybill reference guides (yearly PDF)](https://www.stb.gov/reports-data/waybill/) (consulted, public): Record layout; each zip also carries PUB\*.docx layout files.
 - [Public GitHub code for STB waybill parsing](https://github.com/search?q=stb+waybill) (not used, varies): Only small analysis scripts found, no maintained parser to adapt.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

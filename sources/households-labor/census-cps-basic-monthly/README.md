@@ -13,7 +13,7 @@ Person-level records from the monthly household survey that produces the US unem
 | Homepage | [https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 49.0 GB; 19.6B tokens; tabular, medium confidence |
 | Coverage | 1994-01 to 2026-11 |
 | Updated | monthly (about 4 weeks after reference month) |
@@ -31,7 +31,7 @@ Person-level records from the monthly household survey that produces the US unem
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [krwilkin/cps-monthly-stata-prep](https://github.com/krwilkin/cps-monthly-stata-prep) (consulted, see repo): Prepares Census CPS monthly flat files for Stata; confirms the file conventions.
 - [IPUMS CPS (harmonised extracts)](https://cps.ipums.org/cps/) (not used, free with registration, terms apply): Needs an account and extract request; bulk Census files used instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

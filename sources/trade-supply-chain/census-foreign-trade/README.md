@@ -13,7 +13,7 @@ Official US merchandise imports and exports at the 10-digit level (HTS for impor
 | Homepage | [https://www.census.gov/foreign-trade/index.html](https://www.census.gov/foreign-trade/index.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 274.0 GB; 8.2B tokens counted (20.4B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2010-01 to present |
 | Updated | monthly (about 5 weeks after the month closes) |
@@ -31,7 +31,7 @@ Official US merchandise imports and exports at the 10-digit level (HTS for impor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -100,7 +100,7 @@ Rate limit: None documented for the bulk zips (plain HTTPS, read with HTTP Range
 - [Census Data API international trade (official)](https://www.census.gov/data/developers/data-sets/international-trade.html) (consulted, public domain): Same series via api.census.gov; needs a free key (keyless calls are redirected to missing\_key.html), so the bulk files are used instead.
 - [censusdis](https://github.com/vengroff/censusdis) (not used, MIT): Generic Census API client, no support for the intltrade series.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

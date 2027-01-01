@@ -13,7 +13,7 @@ Open Socrata datasets on US physical trade logistics: monthly inbound border cro
 | Homepage | [https://data.bts.gov/](https://data.bts.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 107.0 MB; 35.0M tokens; tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | monthly (indicators weekly) |
@@ -31,7 +31,7 @@ Open Socrata datasets on US physical trade logistics: monthly inbound border cro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bts.gov/privacy-policy). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: Socrata anonymous throttling applies (unauthenticated requests share
 - [Socrata SODA API docs](https://dev.socrata.com/) (used, n/a): \$limit/\$offset/\$order paging.
 - [sodapy (PyPI)](https://github.com/xmunoz/sodapy) (not used, Apache-2.0): Generic Socrata client; plain GETs suffice.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

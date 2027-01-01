@@ -13,7 +13,7 @@ Every notice published in BODACC since 2008 as one Opendatasoft dataset of 51.7 
 | Homepage | [https://www.data.gouv.fr/datasets/bodacc/](https://www.data.gouv.fr/datasets/bodacc/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 97.0 GB; 29.0B tokens; mixed, medium confidence |
 | Coverage | 2008 to present |
 | Updated | daily (bulletins on business days) |
@@ -31,7 +31,7 @@ Every notice published in BODACC since 2008 as one Opendatasoft dataset of 51.7 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: Opendatasoft anonymous quotas apply to the records API (100 per call
 - [Mcastres/Bodacc](https://github.com/Mcastres/Bodacc) (not used, none stated): Script that saves announcements from the old bulletin site.
 - [DILA BODACC bulk archive (FTP)](https://echanges.dila.gouv.fr/OPENDATA/BODACC/) (consulted, Etalab Open Licence): Original XML/PDF bulletins per day; alternative route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

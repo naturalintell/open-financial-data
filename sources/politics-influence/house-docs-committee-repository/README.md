@@ -13,7 +13,7 @@ The House Committee Repository holds one page per committee event since about 20
 | Homepage | [https://docs.house.gov/Committee/](https://docs.house.gov/Committee/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (House Committee Repository) (redistribution: open) |
+| License | US Government work (House Committee Repository) (redistribution: open) |
 | Size (est.) | 510.0 MB; 1.2M tokens counted (2.4M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to present |
 | Updated | daily when committees meet |
@@ -31,7 +31,7 @@ The House Committee Repository holds one page per committee event since about 20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (House Committee Repository)](https://docs.house.gov/Committee/Help.aspx). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: No robots.txt (404) and no stated limits; the http helper throttles 
 - [unitedstates/congress-legislators committee data](https://github.com/unitedstates/congress-legislators) (consulted, CC0-1.0): Committee membership, not events.
 - [ProPublica Congress API committees](https://projects.propublica.org/api-docs/congress-api/) (not used, discontinued): The API was shut down; not usable.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

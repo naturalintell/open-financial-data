@@ -13,7 +13,7 @@ Verbatim reports of the plenary debates of the European Parliament, April 1996 t
 | Homepage | [https://opus.nlpl.eu/legacy/Europarl.php](https://opus.nlpl.eu/legacy/Europarl.php) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | European Parliament legal notice (reuse with acknowledgement); corpus free for research (redistribution: conditional) |
+| License | European Parliament legal notice (reuse with acknowledgement); corpus free for research (redistribution: conditional) |
 | Size (est.) | 5.1 GB; 108.0M tokens counted (120.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to 2011 |
 | Updated | static (v8, 2012) |
@@ -31,7 +31,7 @@ Verbatim reports of the plenary debates of the European Parliament, April 1996 t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [European Parliament legal notice (reuse with acknowledgement); corpus free for research](https://www.statmt.org/europarl/). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: static object storage, no key
 - [statmt.org Europarl v7 / v10](https://www.statmt.org/europarl/) (consulted, free, cite Koehn 2005): Original source release with speaker and chapter markup (1.5 GB tgz); v10 parallel TSVs for WMT.
 - [Helsinki-NLP/europarl (Hugging Face)](https://huggingface.co/datasets/Helsinki-NLP/europarl) (not used, unknown): Parallel pairs only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

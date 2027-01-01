@@ -13,7 +13,7 @@ Harmonised series on income and wealth distribution and national accounts for ab
 | Homepage | [https://wid.world/data/](https://wid.world/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open access with attribution required; no explicit licence text found on wid.world (CC BY-NC-SA 4.0 reported by third-party catalogues, unverified) (redistribution: conditional) |
+| License | Open access with attribution required; no explicit licence text found on wid.world (CC BY-NC-SA 4.0 reported by third-party catalogues, unverified) (redistribution: conditional) |
 | Size (est.) | 6.4 GB; 1.8B tokens; tabular, medium confidence |
 | Coverage | 1800 (country dependent) to 2024 |
 | Updated | annual (major update each year) |
@@ -31,7 +31,7 @@ Harmonised series on income and wealth distribution and national accounts for ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open access with attribution required; no explicit licence text found on wid.world (CC BY-NC-SA 4.0 reported by third-party catalogues, unverified)](https://wid.world/data/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; single static zip. (The wid.world API and R package
 - [WID.world data page and codebook](https://wid.world/codes-dictionary/) (used, not stated on page): Variable code dictionary for decoding the data files.
 - [world-inequality-database/wid-r-tool (R package 'wid')](https://github.com/world-inequality-database/wid-r-tool) (consulted, see repo (CRAN package)): Official client; calls an AWS API-gateway webservice. Bulk zip used instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per electronic contract in Colombia's SECOP II procurement system: contr
 | Homepage | [https://www.datos.gov.co/Gastos-Gubernamentales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h](https://www.datos.gov.co/Gastos-Gubernamentales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution-ShareAlike 4.0 (per datos.gov.co dataset metadata) (redistribution: conditional) |
+| License | Creative Commons Attribution-ShareAlike 4.0 (per datos.gov.co dataset metadata) (redistribution: conditional) |
 | Size (est.) | 10.9 GB; 1.4B tokens counted (3.5B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2015 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One row per electronic contract in Colombia's SECOP II procurement system: contr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution-ShareAlike 4.0 (per datos.gov.co dataset metadata)](https://creativecommons.org/licenses/by-sa/4.0/). Redistribution: **conditional**.
 
@@ -55,7 +55,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 ## Related sources
 
 - complements [Open Contracting Partnership Data Registry (OCDS procurement from \~135 publishers)](../../public-finance/open-contracting-data-registry/) — OCID / contract ID
-- part of `colombia-datos-gov-co-finance` (not yet catalogued) — datos.gov.co
+- part of `colombia-datos-gov-co-finance` (not yet listed) — datos.gov.co
 - joins on [Colombia Superintendencia de Sociedades: NIIF (IFRS) financial statements, concept-level](../../company-filings/colombia-supersociedades-financials/) — NIT (tax ID)
 - complements [Portal da Transparencia: Brazilian federal spending, procurement and amendments (CGU bulk downloads)](../../public-finance/brazil-portal-transparencia/) — Procurement contracts
 - complements [USAspending.gov award data archive (prime contract and assistance transactions)](../../public-finance/usaspending/) — Procurement contracts
@@ -74,7 +74,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

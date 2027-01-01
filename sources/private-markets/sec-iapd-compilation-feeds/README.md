@@ -13,7 +13,7 @@ Daily bulk XML published by the SEC from the IAPD database: IA\_INDVL\_Feed list
 | Homepage | [https://adviserinfo.sec.gov/compilationReports](https://adviserinfo.sec.gov/compilationReports) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (SEC) (redistribution: open) |
+| License | US Government work (SEC) (redistribution: open) |
 | Size (est.) | 2.9 GB; 723.0M tokens counted (977.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | current snapshot (history only through daily files you keep) to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Daily bulk XML published by the SEC from the IAPD database: IA\_INDVL\_Feed list
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (SEC)](https://adviserinfo.sec.gov/compilationReports). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: reports.adviserinfo.sec.gov is on a SEC domain: the shared http help
 - [SEC IA XML Schema (repXmlSchema)](https://reports.adviserinfo.sec.gov/reports/CompilationReports/) (consulted, US government): Published schema for the feeds.
 - [GitHub search: adviserinfo / IAPD](https://github.com/search?q=adviserinfo.sec.gov+compilation) (not used, n/a): Several one-off parsers; nothing maintained worth adapting.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

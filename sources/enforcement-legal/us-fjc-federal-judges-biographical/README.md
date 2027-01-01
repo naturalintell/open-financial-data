@@ -13,7 +13,7 @@ Biographical records for about 4,100 Article III judges since 1789: appointing p
 | Homepage | [https://www.fjc.gov/history/judges](https://www.fjc.gov/history/judges) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (Federal Judicial Center) (redistribution: open) |
+| License | US Government work (Federal Judicial Center) (redistribution: open) |
 | Size (est.) | 10.4 MB; 3.5M tokens; tabular, high confidence |
 | Coverage | 1789 to present |
 | Updated | as the FJC adds judges (several times a year) |
@@ -31,7 +31,7 @@ Biographical records for about 4,100 Article III judges since 1789: appointing p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (Federal Judicial Center)](https://www.fjc.gov/history/judges). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; six static files.
 - [FJC Biographical Directory download page](https://www.fjc.gov/history/judges) (used, US government): File names taken from the download links on the page.
 - [GitHub search: fjc judges](https://github.com/search?q=fjc+federal+judges+biographical) (not used, n/a): Many analyses; none needed to fetch the static CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

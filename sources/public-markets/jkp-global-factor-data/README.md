@@ -13,7 +13,7 @@ Daily and monthly long-short portfolio returns for 153 stock characteristics (va
 | Homepage | [https://jkpfactors.com/data](https://jkpfactors.com/data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (data); MIT (analysis code) (redistribution: conditional) |
+| License | CC BY-NC 4.0 (data); MIT (analysis code) (redistribution: conditional) |
 | Size (est.) | 11.8 GB; 3.0B tokens; tabular, medium confidence |
 | Coverage | 1926 to 2025 |
 | Updated | annual (a release each year, plus corrections) |
@@ -31,7 +31,7 @@ Daily and monthly long-short portfolio returns for 153 stock characteristics (va
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0 (data); MIT (analysis code)](https://creativecommons.org/licenses/by-nc/4.0/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; files are served from S3/CDN. Helper throttles to 5
 - [bkelly-lab/jkp-data (official code)](https://github.com/bkelly-lab/jkp-data) (consulted, MIT): Code to rebuild the factors from WRDS; the public downloadable files are used here instead.
 - [jkpfactors.com website file manifest](https://data.jkpfactors.com/public/availability.json) (used, CC BY-NC 4.0): URL pattern read from the page's JavaScript and verified with HEAD and Range requests.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Four CMS public datasets that size the government-backed health insurance market
 | Homepage | [https://data.cms.gov/](https://data.cms.gov/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CMS data.cms.gov terms (open government data) (redistribution: open) |
+| License | CMS data.cms.gov terms (open government data) (redistribution: open) |
 | Size (est.) | 217.7 MB; 92.2M tokens; tabular, medium confidence |
 | Coverage | 2013 (Medicare), 2014 (Exchange) to 2026 |
 | Updated | monthly (Medicare), annual/quarterly (Exchange) |
@@ -31,7 +31,7 @@ Four CMS public datasets that size the government-backed health insurance market
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CMS data.cms.gov terms (open government data)](https://data.cms.gov/about/terms-and-conditions). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None published; CSV files on data.cms.gov.
 
 - [data.cms.gov catalogue (data.json)](https://data.cms.gov/data.json) (used, US Gov): DCAT catalogue that lists current CSV and API links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

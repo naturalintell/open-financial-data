@@ -13,7 +13,7 @@ The ILO's global labour database: about 1,970 indicators (employment, unemployme
 | Homepage | [https://ilostat.ilo.org/data/](https://ilostat.ilo.org/data/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (ILO terms: free reuse with attribution) (redistribution: conditional) |
+| License | CC BY 4.0 (ILO terms: free reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 24.0 GB; 0 tokens counted (7.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1938 (earliest series; most from 1980s) to 2026 |
 | Updated | continuous (monthly refresh of series; modelled estimates twice a year) |
@@ -31,7 +31,7 @@ The ILO's global labour database: about 1,970 indicators (employment, unemployme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (ILO terms: free reuse with attribution)](https://www.ilo.org/rights-and-permissions). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented. The bulk page (ilostat.ilo.org/data/bulk) is behind
 - [ilostat R package (ILO)](https://github.com/ilostat/Rilostat) (used, see repo): The package calls the same rplumber endpoints (toc and data/indicator); URL patterns were taken from its documentation and verified live.
 - [ILOSTAT bulk download facility (official, Cloudflare-protected)](https://ilostat.ilo.org/data/bulk/) (consulted, CC BY 4.0): Official bulk page returned 403 'Just a moment' to scripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

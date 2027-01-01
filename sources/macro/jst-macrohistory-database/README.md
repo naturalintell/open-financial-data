@@ -13,7 +13,7 @@ Annual macro-financial panel for 18 advanced economies since 1870: bank credit, 
 | Homepage | [https://www.macrohistory.net/database/](https://www.macrohistory.net/database/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 (redistribution: conditional) |
 | Size (est.) | 16.0 MB; 1.2M tokens; tabular, medium confidence |
 | Coverage | 1870 to 2020 |
 | Updated | irregular (release R6 current) |
@@ -31,7 +31,7 @@ Annual macro-financial panel for 18 advanced economies since 1870: bank credit, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Redistribution: **conditional**.
 
@@ -96,7 +96,7 @@ Rate limit: none documented
 - [macrohistory.net data page](https://www.macrohistory.net/database/) (used, CC BY-NC-SA 4.0): Link discovery from the page.
 - [Rdatasets / jstR packages](https://github.com/search?q=JSTdatasetR6) (not used, various): Only analysis code found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

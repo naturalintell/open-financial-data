@@ -13,7 +13,7 @@ About 166 statistical operations (CPI, labour force survey EPA, quarterly nation
 | Homepage | [https://www.ine.es/dyngs/DataLab/en/manual.html?cid=45](https://www.ine.es/dyngs/DataLab/en/manual.html?cid=45) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | INE reuse conditions (CC BY 4.0 compatible) (redistribution: conditional) |
+| License | INE reuse conditions (CC BY 4.0 compatible) (redistribution: conditional) |
 | Size (est.) | 3.3 GB; 1.1B tokens counted (1.2B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1950s to present |
 | Updated | continuous per operation |
@@ -31,7 +31,7 @@ About 166 statistical operations (CPI, labour force survey EPA, quarterly nation
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [INE reuse conditions (CC BY 4.0 compatible)](https://www.ine.es/ss/Satellite?L=en_GB&c=Page&cid=1254735849170&p=1254735849170&pagename=MetodologiaYEstandares%2FINELayout). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: no published limit; keep below about 1 request per second
 - [ineware / INE-API clients](https://github.com/search?q=ine+tempus3) (not used, various): Small wrappers; endpoints taken from INE documentation instead.
 - [INE API manual](https://www.ine.es/dyngs/DataLab/en/manual.html?cid=45) (used, INE reuse): Endpoint list.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

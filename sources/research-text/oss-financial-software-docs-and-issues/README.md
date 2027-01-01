@@ -13,7 +13,7 @@ Prose from 24 open-source finance projects: README and manual files (.md .rst .t
 | Homepage | [https://github.com/lballabio/QuantLib](https://github.com/lballabio/QuantLib) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per repository (Apache-2.0, BSD, GPL, MIT, QuantLib licence); issue text is user content on GitHub (redistribution: conditional) |
+| License | Per repository (Apache-2.0, BSD, GPL, MIT, QuantLib licence); issue text is user content on GitHub (redistribution: conditional) |
 | Size (est.) | 180.0 MB; 27.0M tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | continuous |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python standard library; Minutes of CPU; issue paging about 20 minutes with a token
 
-## Licence
+## License
 
 [Per repository (Apache-2.0, BSD, GPL, MIT, QuantLib licence); issue text is user content on GitHub](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: codeload tarballs are not API-limited. api.github.com issues: 60 req
 - [GitHub REST API issues endpoint](https://docs.github.com/en/rest/issues/issues) (used, GitHub terms): Paging logic.
 - [bigcode/the-stack-github-issues (Hugging Face)](https://huggingface.co/datasets/bigcode/the-stack-github-issues) (consulted, see dataset card (gated)): General-purpose GitHub issue corpus built the same way; not finance-specific, so it does not replace this per-repo list.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

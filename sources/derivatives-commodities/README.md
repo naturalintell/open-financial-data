@@ -44,4 +44,4 @@ Futures, options and swaps, with the energy, metals and agricultural markets ben
 | [FAO Food Price Index (monthly, 1990-present)](fao-food-price-index/) | Monthly index (2014-2016 = 100) of international food commodity prices with sub-indices for cereals, vegetable oils, dairy, meat and sugar, nominal… | Tested live | 1 | conditional | 100.0 KB | 30.0K |
 | [BIS derivatives statistics: OTC outstanding, OTC turnover and exchange-traded derivatives (bulk)](bis-otc-derivatives-statistics/) | Full bulk dataflows from the BIS Data Portal for the global derivatives market: semi-annual OTC derivatives outstanding (notional and gross market… | Tested live | 1 | conditional | 920.0 MB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

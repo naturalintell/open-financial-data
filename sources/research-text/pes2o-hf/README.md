@@ -13,7 +13,7 @@ Pre-training-ready text of 8.3M full-text papers and 30.6M abstracts from Semant
 | Homepage | [https://huggingface.co/datasets/allenai/peS2o](https://huggingface.co/datasets/allenai/peS2o) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (underlying papers keep open-access licences) (redistribution: conditional) |
+| License | ODC-By 1.0 (underlying papers keep open-access licences) (redistribution: conditional) |
 | Size (est.) | 8.8 GB; 0 tokens counted (2.1B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1970 to 2023 |
 | Updated | static (cutoff 2023-01-03; v3 120 GB zst release) |
@@ -31,7 +31,7 @@ Pre-training-ready text of 8.3M full-text papers and 30.6M abstracts from Semant
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (underlying papers keep open-access licences)](https://huggingface.co/datasets/allenai/peS2o). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Hub standard; no key for public datasets.
 - [allenai/pes2o](https://github.com/allenai/pes2o) (consulted, Apache-2.0): Build scripts.
 - [Hugging Face datasets](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Streaming alternative.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

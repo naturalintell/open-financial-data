@@ -13,7 +13,7 @@ Every commitment of the EU budget under direct management to a named beneficiary
 | Homepage | [https://ec.europa.eu/budget/financial-transparency-system/](https://ec.europa.eu/budget/financial-transparency-system/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Commission reuse policy) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Commission reuse policy) (redistribution: open) |
 | Size (est.) | 1.3 GB; 303.0M tokens; tabular, medium confidence |
 | Coverage | 2007 to 2025 |
 | Updated | annual (previous budget year published mid-year) |
@@ -31,7 +31,7 @@ Every commitment of the EU budget under direct management to a named beneficiary
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Commission reuse policy)](https://commission.europa.eu/legal-notice_en). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: None stated; 19 static workbooks (2026 returns 404 until the year cl
 - [data.europa.eu dataset 'fts'](https://data.europa.eu/data/datasets/fts) (used, CC BY 4.0): Resource list.
 - [farmsubsidy.org / OpenSpending EU FTS loaders](https://github.com/openspending) (consulted, various): Older loaders for the pre-2014 format.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Keyless JSON time series from the OFR Hedge Fund Monitor: 329 series from SEC Fo
 | Homepage | [https://www.financialresearch.gov/hedge-fund-monitor/](https://www.financialresearch.gov/hedge-fund-monitor/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 4.8 MB; 1.9M tokens; tabular, high confidence |
 | Coverage | 2013 to present |
 | Updated | quarterly (Form PF), weekly (TFF), quarterly (SCOOS), monthly (FICC) |
@@ -31,7 +31,7 @@ Keyless JSON time series from the OFR Hedge Fund Monitor: 329 series from SEC Fo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.financialresearch.gov/hedge-fund-monitor/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: none published; fetcher waits 0.2 s per request
 
 - [OFR Hedge Fund Monitor API](https://www.financialresearch.gov/hedge-fund-monitor/) (used, US public domain): The fetcher uses the same JSON endpoints that power the Monitor's charts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

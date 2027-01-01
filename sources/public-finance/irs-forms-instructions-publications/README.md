@@ -13,7 +13,7 @@ Every IRS tax form (1040, 1120, 1065, 5471, 8858, 8990, Schedule M-3, 990 and hu
 | Homepage | [https://www.irs.gov/forms-instructions](https://www.irs.gov/forms-instructions) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 11.0 GB; 240.0M tokens; text, low confidence |
 | Coverage | 1970s (prior-year archive; many instructions from 1990) to present |
 | Updated | continuous (each form revised annually; new year editions in autumn) |
@@ -31,7 +31,7 @@ Every IRS tax form (1040, 1120, 1065, 5471, 8858, 8990, Schedule M-3, 990 and hu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: No documented limit; shared helper throttles to 5 req/s. www.irs.gov
 
 None found. Searched: GitHub search for IRS forms scrapers; IRS 'Forms and instructions' page and sitemap used instead. Existing GitHub projects mostly fetch single forms.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

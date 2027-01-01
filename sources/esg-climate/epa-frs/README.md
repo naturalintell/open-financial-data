@@ -13,7 +13,7 @@ The identifier crosswalk of US environmental regulation: every facility EPA trac
 | Homepage | [https://www.epa.gov/frs](https://www.epa.gov/frs) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.2 GB; 455.5M tokens; tabular, medium confidence |
 | Coverage | 1990s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The identifier crosswalk of US environmental regulation: every facility EPA trac
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/web-policies-and-notices). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; static zip.
 - [EPA FRS national combined files (official)](https://www.epa.gov/frs/frs-data-resources) (used, public domain): ECHO hosts the same FRS combined files; zip layout read from its central directory.
 - [EPA FRS REST services (official)](https://www.epa.gov/frs/frs-rest-services) (consulted, public domain): Per-facility lookup API; not used for bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

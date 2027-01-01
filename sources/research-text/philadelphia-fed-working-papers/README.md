@@ -13,7 +13,7 @@ Research Department working papers on banking, household credit, macroeconomics,
 | Homepage | [https://www.philadelphiafed.org/search-results/all-work?searchtype=working-papers](https://www.philadelphiafed.org/search-results/all-work?searchtype=working-papers) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank of Philadelphia website terms (no dedicated reuse licence found); papers carry a disclaimer that views are the authors' own (redistribution: unknown) |
+| License | Federal Reserve Bank of Philadelphia website terms (no dedicated reuse licence found); papers carry a disclaimer that views are the authors' own (redistribution: unknown) |
 | Size (est.) | 600.0 MB; 10.8M tokens counted (12.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1995 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Research Department working papers on banking, household credit, macroeconomics,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of Philadelphia website terms (no dedicated reuse licence found); papers carry a disclaimer that views are the authors' own](https://www.philadelphiafed.org/about-us/privacy-notice). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 - [RePEc series fip:fedpwp](https://ideas.repec.org/s/fip/fedpwp.html) (consulted, site terms): Metadata mirror with the same PDF links.
 - [fed-board-feds-working-papers fetcher in this repo](https://www.federalreserve.gov/econres/feds/index.htm) (used, in-repo): URL-template probing approach reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

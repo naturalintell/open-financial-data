@@ -13,7 +13,7 @@ One row per US storm event since 1950 (tornado, hail, flood, hurricane, winter s
 | Homepage | [https://www.ncei.noaa.gov/stormevents/](https://www.ncei.noaa.gov/stormevents/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (NOAA open data) (redistribution: open) |
+| License | US Government work (NOAA open data) (redistribution: open) |
 | Size (est.) | 2.1 GB; 485.0M tokens; mixed, medium confidence |
 | Coverage | 1950 to present |
 | Updated | monthly (about 75-90 day lag) |
@@ -31,7 +31,7 @@ One row per US storm event since 1950 (tornado, hail, flood, hurricane, winter s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (NOAA open data)](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README). Redistribution: **open**.
 
@@ -92,7 +92,7 @@ Rate limit: No key and no documented limit; the fetcher goes through the shared 
 - [martin-international/noaa-storm-events-merge](https://github.com/martin-international/noaa-storm-events-merge) (consulted, Apache-2.0): Merges per-year files into one CSV, which is the later parsing stage.
 - [NCEI Storm Events bulk README and format PDF](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README) (used, US Gov): Official file families and field definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

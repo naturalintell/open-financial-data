@@ -13,7 +13,7 @@ Insurer-level premium tables for New York, a top-three US insurance market: net 
 | Homepage | [https://data.ny.gov/browse?q=insurance&sortBy=relevance&datatypes=dataset](https://data.ny.gov/browse?q=insurance&sortBy=relevance&datatypes=dataset) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NY Open Data terms of use (redistribution: conditional) |
+| License | NY Open Data terms of use (redistribution: conditional) |
 | Size (est.) | 1.3 MB; 469.6K tokens; tabular, high confidence |
 | Coverage | 1996 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Insurer-level premium tables for New York, a top-three US insurance market: net 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NY Open Data terms of use](https://data.ny.gov/stories/s/Open-Data-Terms-of-Use/y8ik-wdsd/). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Socrata SODA keyless with shared throttling.
 - [sodapy](https://github.com/afeld/sodapy) (consulted, MIT): Python Socrata client.
 - [data.ny.gov catalogue search](https://data.ny.gov/browse?q=insurance) (consulted, NY Open Data): Used to find DFS dataset ids.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

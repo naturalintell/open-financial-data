@@ -13,7 +13,7 @@ Reference vocabularies from the GLEIF API: about 1,100 business registries (RA c
 | Homepage | [https://www.gleif.org/en/about-lei/code-lists](https://www.gleif.org/en/about-lei/code-lists) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 3.4 MB; 1.1M tokens; mixed, medium confidence |
 | Coverage | 2017 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Reference vocabularies from the GLEIF API: about 1,100 business registries (RA c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 

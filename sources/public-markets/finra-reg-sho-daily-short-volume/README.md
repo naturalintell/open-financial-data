@@ -6,14 +6,14 @@ FINRA · US · [Public markets & trading](../)
 
 One row per symbol per trading day per reporting facility (consolidated NMS, Nasdaq TRFs, NYSE TRF, ORF, ADF) with short sale volume, short exempt volume and total reported volume. It is the only free daily view of short selling intensity across all US stocks and ETFs, and underpins short-squeeze, price-discovery and market-quality research.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files](https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
+| License | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
 | Size (est.) | 3.3 GB; 660.0M tokens; tabular, medium confidence |
 | Coverage | 2018-08-01 to present |
 | Updated | daily (by about 6pm ET on each trading day) |
@@ -24,7 +24,7 @@ One row per symbol per trading day per reporting facility (consolidated NMS, Nas
 
 There is no fetcher. FINRA Terms of Use (modified 2023-11-09, read in audit) forbid developing a database of data from the website, copying the site in bulk or using data mining, scraping or harvesting tools, and bar use in machine learning or AI programs; written permission is required for anything else. Human route: ask FINRA for written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material, or use the files interactively for personal non-commercial analysis only.
 
-## Licence
+## License
 
 [FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -86,7 +86,7 @@ Rate limit: No documented limit; the CDN serves static files. Throttled by the h
 - [FINRA Reg SHO daily files page (official)](https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files) (used, FINRA terms): URL pattern and file prefixes taken from the official catalogue; confirmed by live requests.
 - [GitHub search: finra short volume downloaders](https://github.com/search?q=CNMSshvol&type=code) (consulted, various): Many small scripts loop over dates with the same URL pattern; none is a maintained library, so the loop is reimplemented on the shared http helper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

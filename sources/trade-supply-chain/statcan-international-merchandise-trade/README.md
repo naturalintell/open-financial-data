@@ -13,7 +13,7 @@ Canada's customs-based merchandise trade in long-format cubes: imports and expor
 | Homepage | [https://www150.statcan.gc.ca/n1/en/subjects/international\_trade/merchandise\_trade](https://www150.statcan.gc.ca/n1/en/subjects/international_trade/merchandise_trade) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Statistics Canada Open Licence (redistribution: open) |
+| License | Statistics Canada Open Licence (redistribution: open) |
 | Size (est.) | 65.8 GB; 0 tokens counted (23.0B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1988-01 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Canada's customs-based merchandise trade in long-format cubes: imports and expor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; WDS asks for reasonable use
 - [stats\_can (PyPI)](https://github.com/ianepreston/stats_can) (not used, GPL-3.0): GPL; wraps the same WDS calls.
 - [cansim (R)](https://github.com/mountainMath/cansim) (consulted, MIT): Confirms the full-table download route and table id handling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

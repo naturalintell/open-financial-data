@@ -13,7 +13,7 @@ The directory of every agency that has published in the Federal Register: id, sl
 | Homepage | [https://www.federalregister.gov/developers/documentation/api/v1](https://www.federalregister.gov/developers/documentation/api/v1) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 709.8 KB; 149.6K tokens counted (187.0K raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1994 to present |
 | Updated | as agencies change |
@@ -31,7 +31,7 @@ The directory of every agency that has published in the Federal Register: id, sl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalregister.gov/reader-aids/developer-resources). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: No key; one GET.
 
 - [federalregister.gov API (official)](https://www.federalregister.gov/developers/documentation/api/v1) (used, public domain): Official agencies endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

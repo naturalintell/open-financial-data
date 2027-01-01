@@ -13,7 +13,7 @@ The legal part of mC4 (Common Crawl web text) for 24 European languages: court j
 | Homepage | [https://huggingface.co/datasets/joelniklaus/legal-mc4](https://huggingface.co/datasets/joelniklaus/legal-mc4) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 on the Hub (underlying mC4 is ODC-By 1.0 and Common Crawl terms; page copyright stays with the publishers) (redistribution: conditional) |
+| License | CC BY 4.0 on the Hub (underlying mC4 is ODC-By 1.0 and Common Crawl terms; page copyright stays with the publishers) (redistribution: conditional) |
 | Size (est.) | 114.0 GB; 850.0M tokens counted (3.4B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to 2020 |
 | Updated | static (mC4 2019-2020 crawl) |
@@ -31,7 +31,7 @@ The legal part of mC4 (Common Crawl web text) for 24 European languages: court j
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 on the Hub (underlying mC4 is ODC-By 1.0 and Common Crawl terms; page copyright stays with the publishers)](https://huggingface.co/datasets/joelniklaus/legal-mc4). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Hugging Face Hub CDN; no key, no gating; the helper throttles to abo
 - [allenai/c4 mC4 (Common Crawl cleaned)](https://huggingface.co/datasets/allenai/c4) (consulted, ODC-By 1.0): Parent corpus of the legal part; its multilingual variant is the filter input.
 - [MultiLegalPile paper (Niklaus et al. 2023)](https://arxiv.org/abs/2306.02069) (consulted, CC BY 4.0): Describes the legal\_mc4 portion (about 106 GB) of the 689 GB MultiLegalPile.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

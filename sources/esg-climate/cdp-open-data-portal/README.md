@@ -13,7 +13,7 @@ CDP's public Socrata portal: 292 tabular datasets and 48 uploaded workbooks of q
 | Homepage | [https://data.cdp.net/](https://data.cdp.net/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CDP open data terms (see portal) (redistribution: unknown) |
+| License | CDP open data terms (see portal) (redistribution: unknown) |
 | Size (est.) | 3.1 GB; 770.0M tokens; mixed, low confidence |
 | Coverage | 2011 to 2026 |
 | Updated | annual (2026 cycle published late 2026) |
@@ -31,7 +31,7 @@ CDP's public Socrata portal: 292 tabular datasets and 48 uploaded workbooks of q
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CDP open data terms (see portal)](https://data.cdp.net/). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Socrata public access; no key needed for downloads. Be polite (a few
 - [CDP open data portal (Socrata)](https://data.cdp.net/) (used, unknown): Socrata views.json catalogue and rows.csv export URLs.
 - [CDP Cities, States and Regions open data announcements](https://www.cdp.net/en/data) (consulted, unknown): Describes what is public versus licensed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ C4 en is the cleaned English text of one Common Crawl dump (April 2019): 365 mil
 | Homepage | [https://huggingface.co/datasets/allenai/c4](https://huggingface.co/datasets/allenai/c4) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0; Common Crawl Terms of Use for page content (redistribution: conditional) |
+| License | ODC-By 1.0; Common Crawl Terms of Use for page content (redistribution: conditional) |
 | Size (est.) | 20.0 GB; 470.0M tokens counted (4.7B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2019-04 to 2019-04 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ C4 en is the cleaned English text of one Common Crawl dump (April 2019): 365 mil
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0; Common Crawl Terms of Use for page content](https://huggingface.co/datasets/allenai/c4). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: No key. Hugging Face resolve URLs.
 - [allenai/c4 dataset card](https://huggingface.co/datasets/allenai/c4) (used, ODC-By): File names and configs.
 - [tensorflow\_datasets c4](https://www.tensorflow.org/datasets/catalog/c4) (consulted, Apache-2.0): Document counts and sizes per variant.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Institution-level regulatory returns for every federally regulated Canadian fina
 | Homepage | [https://www.osfi-bsif.gc.ca/en/data-forms/open-government-osfi-financial-data](https://www.osfi-bsif.gc.ca/en/data-forms/open-government-osfi-financial-data) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: conditional) |
+| License | Open Government Licence - Canada (redistribution: conditional) |
 | Size (est.) | 6.6 GB; 1.9B tokens; tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | monthly and quarterly |
@@ -31,7 +31,7 @@ Institution-level regulatory returns for every federally regulated Canadian fina
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; the files are served from Azure blob storage via CK
 - [OSFI Step by Step Guide: reporting tools such as Power BI and the Open Government API](https://open.canada.ca/data/en/dataset/91ed76b4-a1a2-4f87-9c4c-59cd64f7a9de) (consulted, OGL-Canada): Official guide; confirms the CKAN resources are the complete datasets.
 - [open.canada.ca CKAN API](https://open.canada.ca/en/access-our-application-programming-interface-api) (used, OGL-Canada): package\_show lists the resources; fetcher follows the redirect to blob storage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 710 GOV.UK pages recording ACOBA's advice when former ministers, civil ser
 | Homepage | [https://www.gov.uk/government/organisations/advisory-committee-on-business-appointments](https://www.gov.uk/government/organisations/advisory-committee-on-business-appointments) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 6.0 MB; 1.7M tokens; text, medium confidence |
 | Coverage | 2012 to 2025-10 (ACOBA closed; the committee's closure notice is on the site) |
 | Updated | as advice is published (weekly) |
@@ -31,7 +31,7 @@ About 710 GOV.UK pages recording ACOBA's advice when former ministers, civil ser
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: GOV.UK APIs are open; the helper's default throttling is enough.
 - [robmckinnon/acoba](https://github.com/robmckinnon/acoba) (not used, not stated): 2010 scraper of the old ACOBA site; obsolete.
 - [GOV.UK Search API and Content API docs](https://docs.publishing.service.gov.uk/repos/rummager/using-the-search-api.html) (used, OGL): Filtering by organisation and the content API path scheme.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

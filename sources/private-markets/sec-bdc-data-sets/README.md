@@ -13,7 +13,7 @@ Flat files extracted from the XBRL in BDC periodic reports: a schedule of invest
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/bdc-data-sets](https://www.sec.gov/data-research/sec-markets-data/bdc-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.4 GB; 485.0M tokens counted (970.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2022 Q4 to present |
 | Updated | monthly (quarterly archives for 2022-2025) |
@@ -37,7 +37,7 @@ Flat files extracted from the XBRL in BDC periodic reports: a schedule of invest
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 - [SEC BDC Data Sets readme](https://www.sec.gov/files/bdc_readme.pdf) (consulted, US public domain): Table definitions.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Can parse individual BDC filings; bulk files make that unnecessary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

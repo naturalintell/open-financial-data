@@ -13,7 +13,7 @@ About 5,500 published smart-contract security audit reports (PDF, HTML, Markdown
 | Homepage | [https://huggingface.co/datasets/gcf3711/audit-report-archive](https://huggingface.co/datasets/gcf3711/audit-report-archive) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Other: copyright stays with each audit firm; redistributed for research (redistribution: unknown) |
+| License | Other: copyright stays with each audit firm; redistributed for research (redistribution: unknown) |
 | Size (est.) | 4.6 GB; 38.0M tokens counted (40.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2018-01-01 to 2026-07-06 |
 | Updated | snapshot of 2026-07-06 |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** pdftotext from poppler (GPL, used as a separate binary); about 1 CPU-hour
 
-## Licence
+## License
 
 [Other: copyright stays with each audit firm; redistributed for research](https://huggingface.co/datasets/gcf3711/audit-report-archive). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: Hugging Face CDN; no key for public dataset files
 - [DAppSCAN (InPlusLab)](https://github.com/InPlusLab/DAppSCAN) (consulted, see repo): Academic audit-report dataset, about 40 audits with weakness labels.
 - [tintinweb/smart-contract-vulndb](https://github.com/tintinweb/smart-contract-vulndb) (consulted, see repo): Daily JSON of audit issues; derived, so not counted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

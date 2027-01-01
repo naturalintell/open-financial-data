@@ -13,7 +13,7 @@ mhurhangee on Hugging Face (from EPO XML) · EU · [Venture, startups & innovati
 | Homepage | [https://huggingface.co/datasets/mhurhangee/ep-patents-coarse-cleaned](https://huggingface.co/datasets/mhurhangee/ep-patents-coarse-cleaned) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (declared by the uploader on the dataset card) (redistribution: conditional) |
+| License | MIT (declared by the uploader on the dataset card) (redistribution: conditional) |
 | Size (est.) | 3.5 GB; 440.0M tokens counted (880.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2024-09 to 2025-09 |
 | Updated | static |
@@ -31,7 +31,7 @@ mhurhangee on Hugging Face (from EPO XML) · EU · [Venture, startups & innovati
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (declared by the uploader on the dataset card)](https://huggingface.co/datasets/mhurhangee/ep-patents-coarse-cleaned). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Hugging Face CDN
 - [ep-patents-coarse-cleaned (Hugging Face)](https://huggingface.co/datasets/mhurhangee/ep-patents-coarse-cleaned) (used, MIT): Layout and description of the cleaning steps.
 - [parseEPO](https://cverluise.github.io/parseEPO/) (consulted, MIT): Parser for EPO bulk XML; useful if the bulk full-text product becomes available.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

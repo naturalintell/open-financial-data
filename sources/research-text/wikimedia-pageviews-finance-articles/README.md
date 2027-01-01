@@ -13,7 +13,7 @@ Daily human pageview counts since July 2015 for the English Wikipedia articles i
 | Homepage | [https://wikimedia.org/api/rest\_v1/\#/Pageviews%20data](https://wikimedia.org/api/rest_v1/#/Pageviews%20data) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 for pageview data (Wikimedia analytics data) (redistribution: open) |
+| License | CC0 for pageview data (Wikimedia analytics data) (redistribution: open) |
 | Size (est.) | 1.7 GB; 0 tokens counted (418.0M raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 2015-07-01 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily human pageview counts since July 2015 for the English Wikipedia articles i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 for pageview data (Wikimedia analytics data)](https://dumps.wikimedia.org/legal.html). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: Documented limit 200 requests per second per client; the fetcher is 
 - [mwviews](https://github.com/mediawiki-utilities/python-mwviews) (consulted, MIT): Python client for the same Pageviews API; endpoint pattern confirmed against it.
 - [Wikimedia Pageviews API docs](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/) (consulted, CC BY-SA): Official endpoint reference.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

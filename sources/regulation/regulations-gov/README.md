@@ -13,7 +13,7 @@ The federal rulemaking record: every docket on Regulations.gov with its proposed
 | Homepage | [https://mirrulations.org/](https://mirrulations.org/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain); mirror licensed for open use (redistribution: conditional) |
+| License | US Government work (public domain); mirror licensed for open use (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 539.5M tokens counted (830.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s (varies by agency; most dockets 2003-present) to present |
 | Updated | daily mirror of Regulations.gov |
@@ -31,7 +31,7 @@ The federal rulemaking record: every docket on Regulations.gov with its proposed
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); mirror licensed for open use](https://registry.opendata.aws/mirrulations/). Redistribution: **conditional**.
 
@@ -117,7 +117,7 @@ Rate limit: Anonymous S3 over HTTPS, no key. The official api.regulations.gov v4
 - [jacobfeldgoise/regulations-comments-downloader](https://github.com/jacobfeldgoise/regulations-comments-downloader) (not used, MIT): v4 API downloader; needs a key.
 - [Regulations.gov bulk download (per-agency zips)](https://www.regulations.gov/bulkdownload) (consulted, public domain): Per-agency zips generated on request in the web UI (page blocks non-browser clients); not scripted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

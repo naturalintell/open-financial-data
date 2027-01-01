@@ -13,7 +13,7 @@ One record is a Bill before the Commons or Lords: long title, summary, sponsors,
 | Homepage | [https://bills-api.parliament.uk/index.html](https://bills-api.parliament.uk/index.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 44.0 MB; 12.2M tokens; mixed, medium confidence |
 | Coverage | 1983-84 session (older bills sparse) to present |
 | Updated | continuous during sittings |
@@ -31,7 +31,7 @@ One record is a Bill before the Commons or Lords: long title, summary, sponsors,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -59,7 +59,7 @@ Rate limit: No key; no published limit. Three small requests per bill.
 - influences [legislation.gov.uk: UK Acts, statutory instruments and retained EU law (CLML XML)](../../regulation/uk-legislation/) — Act title / isAct flag
 - complements [UK Parliament Hansard, committees and Register of Interests (mySociety parlparse XML)](../../politics-influence/uk-parliament-hansard-parlparse/) — bill title / session
 - complements [UK Parliament select committee oral evidence transcripts and written evidence submissions](../../politics-influence/uk-parliament-committee-evidence/) — bill title
-- joins on `uk-parliament-members-api` (not yet catalogued) — memberId (sponsors)
+- joins on `uk-parliament-members-api` (not yet listed) — memberId (sponsors)
 - complements [UK Parliament written questions, answers and written ministerial statements](../../politics-influence/uk-parliament-written-questions/) — bill title / member id
 - complements [The Gazette (UK) official public notices: insolvency, company and legal notices](../../company-filings/uk-the-gazette-notices/) — Act citation
 - influences [FCA Handbook (UK Financial Conduct Authority rulebook) via the Handbook API](../../regulation/fca-handbook/) — Financial Services and Markets Act 2023
@@ -79,7 +79,7 @@ Rate limit: No key; no published limit. Three small requests per bill.
 - [UK Parliament developer hub and Bills API OpenAPI](https://developer.parliament.uk/) (used, Open Parliament Licence): Endpoint shapes and parameters.
 - [UKParliamentDeveloperHub samples](https://github.com/UKParliament) (consulted, MIT (varies per repo)): Official client examples.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

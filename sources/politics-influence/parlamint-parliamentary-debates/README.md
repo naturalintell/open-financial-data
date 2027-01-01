@@ -13,7 +13,7 @@ Comparable corpora of full parliamentary transcripts from 29 European parliament
 | Homepage | [http://hdl.handle.net/11356/2004](http://hdl.handle.net/11356/2004) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 700.0 MB; 168.0M tokens counted (240.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1996 to 2022-10 |
 | Updated | irregular (release 5.0 of June 2025) |
@@ -31,7 +31,7 @@ Comparable corpora of full parliamentary transcripts from 29 European parliament
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; static file downloads from the CLARIN.SI repository
 - [ParlaMint GitHub (clarin-eric/ParlaMint)](https://github.com/clarin-eric/ParlaMint) (consulted, CC BY 4.0 / MIT scripts): Build scripts, schemas and per-corpus statistics (Build/Metadata/\*.tsv) used to cross-check the word counts.
 - [ParlaMint on Hugging Face and NoSketch Engine concordancers](https://www.clarin.si/ske/) (not used, CC BY 4.0): Query interfaces over the same data; the bulk tgz is simpler for training use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

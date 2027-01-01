@@ -13,7 +13,7 @@ Annual estimates of resident population and components of change (births, deaths
 | Homepage | [https://www.census.gov/programs-surveys/popest/data.html](https://www.census.gov/programs-surveys/popest/data.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 14.5 GB; 1.1B tokens counted (5.5B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1970 to 2025 |
 | Updated | annual (December national/state, March county/metro, May-June city and detailed demographics) |
@@ -31,7 +31,7 @@ Annual estimates of resident population and components of change (births, deaths
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census PEP datasets landing pages and file layouts](https://www.census.gov/programs-surveys/popest/technical-documentation/file-layouts.html) (consulted, public domain): Column layouts per vintage.
 - [censusdis / tidycensus get\_estimates](https://github.com/walkerke/tidycensus) (not used, MIT): API wrappers; bulk csv is simpler and complete.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

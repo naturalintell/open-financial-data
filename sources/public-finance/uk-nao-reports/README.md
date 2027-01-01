@@ -13,7 +13,7 @@ National Audit Office value-for-money reports, insights and briefings on UK gove
 | Homepage | [https://www.nao.org.uk/reports/](https://www.nao.org.uk/reports/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | NAO copyright statement (NAO material non-commercial; Crown copyright under OGL) (redistribution: conditional) |
+| License | NAO copyright statement (NAO material non-commercial; Crown copyright under OGL) (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 40.0M tokens; text, medium confidence |
 | Coverage | 1990s (NAO archive) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ National Audit Office value-for-money reports, insights and briefings on UK gove
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NAO copyright statement (NAO material non-commercial; Crown copyright under OGL)](https://www.nao.org.uk/about-us/copyright-statement/). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: No published limit; robots.txt allows all. Per-host throttle in the 
 
 None found. Searched: GitHub (nao.org.uk scraper); none maintained; sitemaps are the supported route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Weekly-updated register of every authorised insurance and reinsurance undertakin
 | Homepage | [https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings](https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 7.1 MB; 2.4M tokens; tabular, medium confidence |
 | Coverage | current register plus non-active history to present |
 | Updated | weekly (Fridays) |
@@ -31,7 +31,7 @@ Weekly-updated register of every authorised insurance and reinsurance undertakin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with attribution)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: No key. Server returns HTTP 429 if hit repeatedly; the fetcher makes
 - [EIOPA register page export button (official)](https://register.eiopa.europa.eu/registers/register-of-insurance-undertakings) (used, EIOPA legal notice): The fetcher replays the page's own search and export postbacks.
 - [EIOPA register of insurance undertakings (new public site)](https://www.eiopa.europa.eu/tools-and-data/registers-and-databases_en) (not used, EIOPA legal notice): The redesigned site rate-limited the probe (HTTP 429) and links back to register.eiopa.europa.eu.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

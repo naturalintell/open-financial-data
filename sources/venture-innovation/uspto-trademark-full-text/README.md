@@ -13,7 +13,7 @@ Every US trademark application and registration in its latest state, as 13 relat
 | Homepage | [https://data.uspto.gov/bulkdata/datasets/trtyrap](https://data.uspto.gov/bulkdata/datasets/trtyrap) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); mirror declares us-government-work (redistribution: open) |
+| License | US Government work (public domain); mirror declares us-government-work (redistribution: open) |
 | Size (est.) | 19.0 GB; 6.3B tokens; tabular, low confidence |
 | Coverage | 1870s to present (mirror built 2026-12-02, daily replay) |
 | Updated | daily (current year) and annual backfiles |
@@ -31,7 +31,7 @@ Every US trademark application and registration in its latest state, as 13 relat
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); mirror declares us-government-work](https://huggingface.co/datasets/illeatmyhat/uspto-trademarks). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN, no key; be polite
 - [pyUSPTO (DunlapCoddingPC)](https://github.com/DunlapCoddingPC/pyUSPTO) (consulted, MIT): Client for the gated ODP bulk-data API that carries assignments and TTAB.
 - [USPTO ODP Bulk Data API documentation](https://data.uspto.gov/apis/bulk-data/product) (consulted, US Government): Official route, ID.me key needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

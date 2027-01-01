@@ -13,7 +13,7 @@ About 70 CSV files of state UI programme data: the ETA 539 weekly claims and ins
 | Homepage | [https://oui.doleta.gov/unemploy/DataDownloads.asp](https://oui.doleta.gov/unemploy/DataDownloads.asp) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 161.9 MB; 67.5M tokens counted (75.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1971 to present |
 | Updated | weekly (claims), monthly and quarterly (other reports) |
@@ -31,7 +31,7 @@ About 70 CSV files of state UI programme data: the ETA 539 weekly claims and ins
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented
 - [ETA 539 documentation](https://oui.doleta.gov/dmstree/handbooks/402/402_4/4024/4024c1/4024c1.pdf) (consulted, US Government work): Column definitions for c1..c23 in ar539.
 - [FRED ICSA / CCSA series](https://fred.stlouisfed.org/series/ICSA) (not used, site terms): National aggregates only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

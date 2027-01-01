@@ -13,7 +13,7 @@ One row per chemical per facility per year from Form R / Form A reports: on-site
 | Homepage | [https://www.epa.gov/toxics-release-inventory-tri-program](https://www.epa.gov/toxics-release-inventory-tri-program) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.5 GB; 1.1B tokens; tabular, medium confidence |
 | Coverage | 1987 to 2025 (preliminary) |
 | Updated | annual (preliminary data in summer, final in autumn for the prior year) |
@@ -31,7 +31,7 @@ One row per chemical per facility per year from Form R / Form A reports: on-site
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/web-policies-and-notices). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: No key. Each year file is generated on demand (about 30 s, 60-70 MB)
 - [EPA Envirofacts TRI tables (official API)](https://www.epa.gov/enviro/envirofacts-data-service-api) (consulted, public domain): Alternative normalised tables (tri\_facility, tri\_reporting\_form 3.3M rows, tri\_chem\_info).
 - [cyanheads/epa-mcp-server](https://github.com/cyanheads/epa-mcp-server) (consulted, see repository): Shows the TRI and ECHO endpoints used for per-facility search.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

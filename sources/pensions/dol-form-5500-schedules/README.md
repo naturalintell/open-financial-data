@@ -13,7 +13,7 @@ The schedule tables of every Form 5500 filing since 2009, keyed to the main form
 | Homepage | [https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public disclosure, FOIA) (redistribution: open) |
+| License | US Government work (public disclosure, FOIA) (redistribution: open) |
 | Size (est.) | 11.0 GB; 4.7B tokens; tabular, medium confidence |
 | Coverage | 2009 to present |
 | Updated | monthly (current-year filings added as received) |
@@ -31,7 +31,7 @@ The schedule tables of every Form 5500 filing since 2009, keyed to the main form
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public disclosure, FOIA)](https://www.dol.gov/general/aboutdol/copyright). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; fetcher throttles per host
 - [0xpatrickdev/401k-fees (pcooney10)](https://github.com/pcooney10/401k-fees) (consulted, unspecified): Aggregates Form 5500 data from the DOL downloads; confirms the same file family.
 - [DOL file naming and layout files](https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets) (used, US Gov): Table names taken from the official download page and probed live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

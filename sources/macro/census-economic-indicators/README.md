@@ -13,7 +13,7 @@ Bulk files for 21 monthly and quarterly Census economic indicator programmes: ad
 | Homepage | [https://www.census.gov/econ\_datasets/](https://www.census.gov/econ_datasets/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 50.2 MB; 19.4M tokens counted (21.5M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1947 to present |
 | Updated | monthly and quarterly |
@@ -31,7 +31,7 @@ Bulk files for 21 monthly and quarterly Census economic indicator programmes: ad
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented
 - [census (PyPI) / censusdata](https://github.com/datamade/census) (not used, MIT): Wrappers for the keyed Census API (ACS/decennial); do not cover the econ\_getzippedfile bulk route.
 - [Census API discovery (data.json)](https://api.census.gov/data.json) (consulted, US Government work): Lists the timeseries/eits datasets that map to these programmes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

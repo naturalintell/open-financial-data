@@ -13,7 +13,7 @@ Three NYC property-level tables: Department of Finance property exemption detail
 | Homepage | [https://data.cityofnewyork.us/browse?q=property%20exemption](https://data.cityofnewyork.us/browse?q=property%20exemption) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data terms of use (redistribution: open) |
+| License | NYC Open Data terms of use (redistribution: open) |
 | Size (est.) | 5.4 GB; 1.9B tokens; tabular, medium confidence |
 | Coverage | 2010 to present |
 | Updated | daily to annual |
@@ -31,7 +31,7 @@ Three NYC property-level tables: Department of Finance property exemption detail
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data terms of use](https://opendata.cityofnewyork.us/overview/#termsofuse). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: Socrata throttles by IP without an app token; optional SOCRATA\_APP\
 - [NYC Open Data Socrata API](https://dev.socrata.com/foundry/data.cityofnewyork.us/muvi-b6kx) (used, terms of use): Official endpoints.
 - [NYC Department of Finance property lien sales page](https://www.nyc.gov/site/finance/property/property-lien-sales.page) (consulted, terms of use): Field definitions for exemption codes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

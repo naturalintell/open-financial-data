@@ -13,7 +13,7 @@ Preformatted SDMX-style XML packages for the Board's statistical releases: H.8 b
 | Homepage | [https://www.federalreserve.gov/data.htm](https://www.federalreserve.gov/data.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 569.0 MB; 143.5M tokens counted (205.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1913 to present |
 | Updated | weekly to quarterly depending on release |
@@ -31,7 +31,7 @@ Preformatted SDMX-style XML packages for the Board's statistical releases: H.8 b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -90,7 +90,7 @@ Rate limit: None documented; static zips per release
 - [fredapi](https://github.com/mortada/fredapi) (not used, Apache-2.0): Alternative route to the same series via FRED (needs a key).
 - [pandas-datareader FRED/Fed readers](https://github.com/pydata/pandas-datareader) (not used, BSD-3-Clause): Wrappers for FRED, not the Board's DDP.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

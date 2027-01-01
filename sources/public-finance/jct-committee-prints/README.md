@@ -13,7 +13,7 @@ The nonpartisan JCT staff's published analysis of US tax law as joint committee 
 | Homepage | [https://www.govinfo.gov/app/collection/cprt](https://www.govinfo.gov/app/collection/cprt) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.9 GB; 7.0M tokens counted (14.1M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1956 to 2025 |
 | Updated | irregular (a few new titles per year; GovInfo coverage of newer JCT titles is incomplete) |
@@ -31,7 +31,7 @@ The nonpartisan JCT staff's published analysis of US tax law as joint committee 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: GovInfo sitemaps, mods.xml and content files are keyless; shared hel
 - [GovInfo bulk sitemaps and mods metadata (official)](https://www.govinfo.gov/developers) (used, public domain): Official keyless route; the GovInfo API proper needs an api.data.gov key so was avoided.
 - [usgpo/bulk-data](https://github.com/usgpo/bulk-data) (consulted, public domain): Documents GovInfo bulk collections; CPRT is not offered as bulk XML, hence sitemap discovery.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

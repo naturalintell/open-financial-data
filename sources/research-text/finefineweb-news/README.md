@@ -13,7 +13,7 @@ About 565 million English news-style web pages from Common Crawl 2013-2024 assig
 | Homepage | [https://huggingface.co/datasets/m-a-p/FineFineWeb/tree/main/news](https://huggingface.co/datasets/m-a-p/FineFineWeb/tree/main/news) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (labels and compilation); ODC-By 1.0 (FineWeb); page text remains the publishers' copyright (redistribution: conditional) |
+| License | Apache-2.0 (labels and compilation); ODC-By 1.0 (FineWeb); page text remains the publishers' copyright (redistribution: conditional) |
 | Size (est.) | 1.6 TB; 1.1B tokens counted (23.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2013 to 2024 |
 | Updated | static (one release, 2025) |
@@ -31,7 +31,7 @@ About 565 million English news-style web pages from Common Crawl 2013-2024 assig
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (labels and compilation); ODC-By 1.0 (FineWeb); page text remains the publishers' copyright](https://huggingface.co/datasets/m-a-p/FineFineWeb). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Keyless Hugging Face resolve URLs; plain GET, supports HTTP Range; h
 - [m-a-p/FineFineWeb dataset card and construction workflow](https://huggingface.co/datasets/m-a-p/FineFineWeb) (consulted, Apache-2.0): Describes the FastText plus BERT domain-recall pipeline (labels from GPT-4 and Qwen2-72B); the shards are plain JSONL so the fetcher downloads them directly.
 - [HuggingFaceFW/fineweb (source corpus)](https://huggingface.co/datasets/HuggingFaceFW/fineweb) (consulted, ODC-By 1.0): FineFineWeb is a domain relabelling of FineWeb; same documents, same Common Crawl provenance.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

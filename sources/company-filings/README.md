@@ -106,4 +106,4 @@ Annual and quarterly reports, prospectuses, event disclosures and company regist
 | [SEC proxy and information statements (DEF 14A and related)](sec-proxy-statements/) | Proxy statements and amendments, merger proxies and 14C information statements: board nominees, executive pay tables, related-party transactions… | Tested live | 3 | open | 100.0 GB | 0 |
 | [SEC tender-offer, going-private and merger-communication filings (SC TO-T/I/C, SC 14D9, SC 13E3, Rule 425)](sec-tender-offers-and-merger-filings/) | The takeover paper trail: third-party and issuer tender offers (Schedule TO), the target board's recommendation (Schedule 14D-9), going-private… | Tested live | 3 | open | 6.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

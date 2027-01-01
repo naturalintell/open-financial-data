@@ -13,7 +13,7 @@ Metadata of scholarly DOIs deposited by 20,000+ publishers: title, container (jo
 | Homepage | [https://www.crossref.org/documentation/retrieve-metadata/rest-api/](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Crossref metadata is free to reuse (CC0 for the facts); abstracts may carry publisher licences (redistribution: conditional) |
+| License | Crossref metadata is free to reuse (CC0 for the facts); abstracts may carry publisher licences (redistribution: conditional) |
 | Size (est.) | 127.0 GB; 35.5B tokens; mixed, medium confidence |
 | Coverage | 1600s (mostly 1950s-) to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Metadata of scholarly DOIs deposited by 20,000+ publishers: title, container (jo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Crossref metadata is free to reuse (CC0 for the facts); abstracts may carry publisher licences](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/). Redistribution: **conditional**.
 
@@ -99,7 +99,7 @@ Rate limit: No key. Public pool is rate-limited and slower than the 'polite' poo
 - [habanero](https://github.com/sckott/habanero) (consulted, MIT): Python client for the same API; its cursor and filter handling matches this fetcher.
 - [crossref-commons](https://gitlab.com/crossref/crossref_commons_py) (not used, MIT): Official Python helper for single DOI lookups.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

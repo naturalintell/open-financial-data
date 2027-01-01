@@ -13,7 +13,7 @@ RSEI converts every TRI chemical release and transfer into a toxicity-weighted, 
 | Homepage | [https://www.epa.gov/rsei](https://www.epa.gov/rsei) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.0 GB; 385.0M tokens counted (770.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1988 to 2022 |
 | Updated | annual (v2312 covers reporting year 2022) |
@@ -31,7 +31,7 @@ RSEI converts every TRI chemical release and transfer into a toxicity-weighted, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/rsei/rsei-data-and-modeling). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None stated; static files on EPA's gaftp server.
 - [US EPA GitHub organisation (no maintained RSEI parser found)](https://github.com/USEPA) (not used, public domain): Table relationships (Submission -\> Release -\> Element).
 - [Toxics Tracker / RSEI Easy](https://www.epa.gov/rsei/ways-get-rsei-results) (not used, public domain): Desktop GUI over the same tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

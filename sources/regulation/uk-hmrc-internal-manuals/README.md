@@ -13,7 +13,7 @@ The text of HMRC's internal guidance manuals: Capital Gains, Corporation Tax (Co
 | Homepage | [https://www.gov.uk/government/collections/hmrc-manuals](https://www.gov.uk/government/collections/hmrc-manuals) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 173.0 MB; 29.0M tokens; text, high confidence |
 | Coverage | 2000s (current text with first\_published\_at per section) to present |
 | Updated | continuous (sections updated daily; change notes per section) |
@@ -31,7 +31,7 @@ The text of HMRC's internal guidance manuals: Capital Gains, Corporation Tax (Co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: GOV.UK Search API is keyless; GOV.UK asks for reasonable use (the sh
 - [mt568/hmrc-manual-tracker](https://github.com/mt568/hmrc-manual-tracker) (consulted, MIT): Tracks wording changes in selected manuals; same GOV.UK Content API source. Confirms API route.
 - [GOV.UK Search API (official)](https://docs.publishing.service.gov.uk/repos/search-api.html) (used, OGL v3.0): Keyless; filter\_manual paging with indexable\_content as the body adapted. Content API (content-store) is the HTML alternative.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

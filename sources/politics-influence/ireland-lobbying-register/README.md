@@ -13,7 +13,7 @@ Ireland's statutory Register of Lobbying: every return filed three times a year 
 | Homepage | [https://www.lobbying.ie/](https://www.lobbying.ie/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Reuse of Public Sector Information (CC-BY 4.0 style) (redistribution: conditional) |
+| License | Reuse of Public Sector Information (CC-BY 4.0 style) (redistribution: conditional) |
 | Size (est.) | 860.0 MB; 47.0M tokens; mixed, medium confidence |
 | Coverage | 2015 to present |
 | Updated | three reporting periods a year, returns published continuously |
@@ -31,7 +31,7 @@ Ireland's statutory Register of Lobbying: every return filed three times a year 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Reuse of Public Sector Information (CC-BY 4.0 style)](https://www.lobbying.ie/about-us/our-policies/reuse-of-public-sector-information/). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None published. All Search parameters must be sent (empty values) or
 
 - [lobbying.ie Search web app (index.js)](https://www.lobbying.ie/app/home/search) (used, n/a): Endpoints and parameter names read from the public front-end bundle.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

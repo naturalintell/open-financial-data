@@ -13,7 +13,7 @@ About 20,000 prose PDFs from the Bank of Spain's own file sitemap: the Boletin E
 | Homepage | [https://www.bde.es/wbe/en/publicaciones/](https://www.bde.es/wbe/en/publicaciones/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Banco de Espana legal notice (copyright reserved; reuse only with attribution and unaltered content) (redistribution: conditional) |
+| License | Banco de Espana legal notice (copyright reserved; reuse only with attribution and unaltered content) (redistribution: conditional) |
 | Size (est.) | 8.0 GB; 190.0M tokens; text, low confidence |
 | Coverage | 1996 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 20,000 prose PDFs from the Bank of Spain's own file sitemap: the Boletin E
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Banco de Espana legal notice (copyright reserved; reuse only with attribution and unaltered content)](https://www.bde.es/wbe/es/pie/aviso-legal/). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; robots.txt only disallows search pages and four xls
 
 - [Banco de Espana XML sitemaps](https://www.bde.es/f/webbe/INF/assets/xml/sitemap.xml) (used, publisher terms): Listed in robots.txt; sitemap\_files.xml is used directly as the file manifest.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

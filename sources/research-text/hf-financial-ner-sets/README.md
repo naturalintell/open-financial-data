@@ -13,7 +13,7 @@ gtfintechlab FiNER-ORD (117k tokens of person, location and organisation tagged 
 | Homepage | [https://huggingface.co/datasets/gtfintechlab/finer-ord](https://huggingface.co/datasets/gtfintechlab/finer-ord) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (FiNER-ORD); Apache-2.0 (Financial-NER-NLP) (redistribution: conditional) |
+| License | CC BY-NC 4.0 (FiNER-ORD); Apache-2.0 (Financial-NER-NLP) (redistribution: conditional) |
 | Size (est.) | 376.3 MB; 5.0M tokens counted (100.1M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2023 to present |
 | Updated | static (no scheduled updates) |
@@ -31,7 +31,7 @@ gtfintechlab FiNER-ORD (117k tokens of person, location and organisation tagged 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0 (FiNER-ORD); Apache-2.0 (Financial-NER-NLP)](https://huggingface.co/datasets/gtfintechlab/finer-ord). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Hub and datasets-server are keyless; datasets-server returns HTTP 42
 - [Hugging Face datasets-server API (official)](https://huggingface.co/docs/dataset-viewer) (used, Apache-2.0): /size, /splits and /rows endpoints provide the row counts, byte sizes and real records used in the sample.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/huggingface_hub) (consulted, Apache-2.0): hf\_hub\_download and load\_dataset do the same file download; not needed because the fetcher is stdlib only and uses the resolve/main URLs directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

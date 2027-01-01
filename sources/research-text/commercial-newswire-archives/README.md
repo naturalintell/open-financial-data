@@ -6,14 +6,14 @@ Thomson Reuters, Bloomberg, Dow Jones/Factiva, LSEG Refinitiv, LexisNexis, Raven
 
 The licensed archives that hold the bulk of the world's financial news text: Reuters and Bloomberg newswire back-files, Dow Jones Newswires and Factiva, LSEG news (Refinitiv/I/B/E/S headlines), LexisNexis Nexis Uni and RavenPack news analytics. They are catalogued as one blocked source because none is open: they set the ceiling for what an open financial news corpus is missing and show which open sources substitute for them.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.reuters.com/](https://www.reuters.com/) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Proprietary commercial licence (redistribution: not allowed) |
+| License | Proprietary commercial licence (redistribution: not allowed) |
 | Size (est.) | 600.0 GB; 150.0B tokens; text, low confidence |
 | Coverage | 1980s to present |
 | Updated | real time |
@@ -30,7 +30,7 @@ What a person can do:
 2. Negotiate research or corpus-building rights in writing; the standard terms forbid scraping and redistribution.
 3. Only then add credentials as environment variables and write a fetcher against the vendor's bulk delivery.
 
-## Licence
+## License
 
 [Proprietary commercial licence](https://www.reutersagency.com/en/). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: Enterprise licence; research access via university subscriptions (WR
 
 - [Open substitutes catalogued here](https://huggingface.co/datasets/Brianferrell787/financial-news-multisource) (consulted, per source): Compiled historical Reuters/Bloomberg headlines (financial-news-multisource-hf) of uncertain provenance.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

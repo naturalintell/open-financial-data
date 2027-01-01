@@ -6,14 +6,14 @@ HKUST / Seeking Alpha and Investext content (authors Yang, Uy, Huang) · US · [
 
 The pre-training corpus of Yang et al.'s FinBERT (2020): corporate reports (60,490 10-Ks and 142,622 10-Qs of Russell 3000 firms 1994-2019, text sections only, 2.5B tokens), 136,578 earnings call transcripts of 7,740 firms 2004-2019 from Seeking Alpha (1.3B tokens), and 488,494 analyst reports from the Investext database 1995-2008 (1.1B tokens): 4.9B tokens in total. A small, well-documented benchmark: it shows how much of the corpus was public (reports) and how much was licensed (transcripts and analyst reports).
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://arxiv.org/abs/2006.08097](https://arxiv.org/abs/2006.08097) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Not released (third-party licensed content) (redistribution: not allowed) |
+| License | Not released (third-party licensed content) (redistribution: not allowed) |
 | Size (est.) | —; 2.5B tokens counted (4.9B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1994 to 2019 |
 | Updated | static (training snapshot) |
@@ -30,7 +30,7 @@ What a person can do:
 2. Transcripts: see hf-earnings-call-transcripts and hf-defeatbeta-yahoo-finance-data for open sources.
 3. Analyst reports: a licence to Investext (LSEG/Refinitiv) is required.
 
-## Licence
+## License
 
 [Not released (third-party licensed content)](https://github.com/yya518/FinBERT). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 None found. Searched: Paper text, authors' repositories and Hugging Face Hub search for a release; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

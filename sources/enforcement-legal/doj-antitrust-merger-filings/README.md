@@ -6,14 +6,14 @@ US Department of Justice, Antitrust Division · US · [Enforcement, sanctions & 
 
 The Antitrust Division's public case files: complaints and proposed final judgments with Competitive Impact Statements for merger challenges and consent decrees, Federal Register Tunney Act notices, closing statements for investigations ended without action, and second-request related business reviews. Primary source on why a deal was cleared, remedied or blocked.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.justice.gov/atr/merger-enforcement](https://www.justice.gov/atr/merger-enforcement) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: unknown) |
+| License | US Government work (public domain) (redistribution: unknown) |
 | Size (est.) | 900.0 MB; 90.0M tokens; mixed, low confidence |
 | Coverage | 1990s to present |
 | Updated | irregular |
@@ -24,7 +24,7 @@ The Antitrust Division's public case files: complaints and proposed final judgme
 
 There is no fetcher. justice.gov/atr pages return HTTP 403 (Akamai edge block) to a declared, non-browser client (checked: /atr/merger-enforcement and /atr/case-filter); no bulk or API route exists for ATR case documents. The main justice.gov press-release API works and is catalogued separately as doj-press-releases.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.justice.gov/legal-policy-and-notices). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: n/a
 
 - [DOJ ATR case filings page](https://www.justice.gov/atr/antitrust-case-filings-alpha) (not used, public domain): Blocked to non-browser clients.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

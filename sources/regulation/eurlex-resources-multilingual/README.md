@@ -13,7 +13,7 @@ About 8.3 million document-language records of EUR-Lex text in all 24 official E
 | Homepage | [https://huggingface.co/datasets/joelniklaus/eurlex\_resources](https://huggingface.co/datasets/joelniklaus/eurlex_resources) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC-BY-4.0 (dataset card); underlying EU texts under Commission Decision 2011/833/EU reuse policy (redistribution: open) |
+| License | CC-BY-4.0 (dataset card); underlying EU texts under Commission Decision 2011/833/EU reuse policy (redistribution: open) |
 | Size (est.) | 91.0 GB; 2.9B tokens counted (3.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1954 to 2022 |
 | Updated | static snapshot (May 2023); refresh by the Cellar fetchers |
@@ -31,7 +31,7 @@ About 8.3 million document-language records of EUR-Lex text in all 24 official E
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (dataset card); underlying EU texts under Commission Decision 2011/833/EU reuse policy](https://huggingface.co/datasets/joelniklaus/eurlex_resources). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: Hugging Face CDN; resumable downloads, no key
 - [JoelNiklaus/LegalDatasets pretrain/eurlex builder](https://github.com/JoelNiklaus/LegalDatasets/tree/main/pretrain/eurlex) (consulted, unknown (check repo)): Shows how the corpus was built from Cellar; not copied.
 - [MultiLegalPile (includes this data)](https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile) (not used, CC-BY-NC-SA-4.0 (some subsets differ)): Superset that repackages EurlexResources; a duplicate route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

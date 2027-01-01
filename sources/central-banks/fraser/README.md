@@ -13,7 +13,7 @@ Digital archive of US economic, banking and monetary history: Federal Reserve Bo
 | Homepage | [https://fraser.stlouisfed.org/](https://fraser.stlouisfed.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Federal Reserve Bank of St. Louis terms; most items public domain (redistribution: conditional) |
+| License | Federal Reserve Bank of St. Louis terms; most items public domain (redistribution: conditional) |
 | Size (est.) | 40.0 GB; 200.0M tokens counted (250.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1781 to present |
 | Updated | weekly (new digitisations) |
@@ -31,7 +31,7 @@ Digital archive of US economic, banking and monetary history: Federal Reserve Bo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of St. Louis terms; most items public domain](https://www.stlouisfed.org/about-us/legal-information). Redistribution: **conditional**.
 
@@ -97,7 +97,7 @@ Rate limit: robots.txt Crawl-delay: 10 seconds
 - [FRASER API documentation (REST and OAI-PMH)](https://fraser.stlouisfed.org/api-documentation/oai-pmh) (used, St. Louis Fed terms): OAI-PMH endpoint used for the index; the REST API (which needs a key) was not used.
 - [fredapi / pystlouisfed](https://github.com/TomasKoutek/pystlouisfed) (not used, unverified): Wrappers for FRED/ALFRED, not FRASER.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

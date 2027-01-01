@@ -13,7 +13,7 @@ Annual CSV/XML list of registered closed-end investment companies: Investment Co
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/closed-end-fund-information](https://www.sec.gov/data-research/sec-markets-data/closed-end-fund-information) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (SEC website policy) (redistribution: open) |
+| License | US federal government work (SEC website policy) (redistribution: open) |
 | Size (est.) | 2.3 MB; 462.0K tokens counted (770.0K raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | annual |
@@ -38,7 +38,7 @@ Annual CSV/XML list of registered closed-end investment companies: Investment Co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (SEC website policy)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 - [SEC closed-end fund information page](https://www.sec.gov/data-research/sec-markets-data/closed-end-fund-information) (used, public domain): URL pattern from the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

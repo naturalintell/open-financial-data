@@ -13,7 +13,7 @@ Quarterly survey of UK lenders (banks, building societies and non-bank lenders) 
 | Homepage | [https://www.bankofengland.co.uk/credit-conditions-survey](https://www.bankofengland.co.uk/credit-conditions-survey) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of England legal notice (personal or internal non-commercial use; reuse by permission) (redistribution: conditional) |
+| License | Bank of England legal notice (personal or internal non-commercial use; reuse by permission) (redistribution: conditional) |
 | Size (est.) | 70.0 MB; 1.9M tokens; mixed, low confidence |
 | Coverage | 2007 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly survey of UK lenders (banks, building societies and non-bank lenders) 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England legal notice (personal or internal non-commercial use; reuse by permission)](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; 76 edition pages.
 
 None found. Searched: GitHub for BoE credit conditions survey scrapers: none; DBnomics carries a few headline series from the BoE database, not the survey workbooks.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

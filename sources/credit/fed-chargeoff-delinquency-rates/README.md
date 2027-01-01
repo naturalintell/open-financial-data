@@ -13,7 +13,7 @@ Quarterly charge-off and delinquency rates on loans and leases at US commercial 
 | Homepage | [https://www.federalreserve.gov/releases/chargeoff/](https://www.federalreserve.gov/releases/chargeoff/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.8 MB; 402.0K tokens counted (1.3M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1985-Q1 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly charge-off and delinquency rates on loans and leases at US commercial 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented.
 - [Fed Data Download Program](https://www.federalreserve.gov/datadownload/) (used, public): Fallback; same pattern as fed-g19-consumer-credit.
 - [FRED (charge-off and delinquency series)](https://fred.stlouisfed.org/) (consulted, public): Same series, needs a free key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

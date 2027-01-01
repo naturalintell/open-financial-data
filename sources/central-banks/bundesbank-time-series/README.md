@@ -13,7 +13,7 @@ All 94 dataflows of the Bundesbank statistical database: ECB reference exchange 
 | Homepage | [https://www.bundesbank.de/en/statistics/time-series-databases](https://www.bundesbank.de/en/statistics/time-series-databases) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Bundesbank terms of use (reuse with source attribution) (redistribution: conditional) |
+| License | Bundesbank terms of use (reuse with source attribution) (redistribution: conditional) |
 | Size (est.) | 704.5 MB; 120.6M tokens counted (201.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1948 to present |
 | Updated | daily to quarterly |
@@ -31,7 +31,7 @@ All 94 dataflows of the Bundesbank statistical database: ECB reference exchange 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bundesbank terms of use (reuse with source attribution)](https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; big dataflows take up to a minute to build
 - [bundesbank-sdmx / pandasdmx Bundesbank source](https://pandasdmx.readthedocs.io/) (consulted, Apache-2.0): pandaSDMX documents the Bundesbank endpoint; whole-dataflow zip route found in the API's own error message and used here.
 - [Bundesbank statistics API documentation](https://api.statistiken.bundesbank.de/doc/index.html) (used, Bundesbank terms): Official API description.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -47,4 +47,4 @@ Protocol governance and developer archives, audit reports, documentation, regist
 | [OFAC-sanctioned digital-currency addresses (nightly extract of the SDN list)](ofac-sanctioned-crypto-addresses/) | Per-currency text and JSON lists of every digital-currency address (about 1,075 addresses across XBT, ETH, ETC, USDT, USDC, TRX, XMR, LTC, SOL, XRP… | Tested live | 1 | open | 87.5 KB | 5.6K |
 | [Sourcify verified smart-contract source code (Parquet export)](sourcify-verified-contracts-export/) | Sourcify's public bucket export of its whole verification database in Parquet: the deduplicated Solidity, Vyper and Yul source files (over 6… | Tested live | 2 | conditional | 56.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

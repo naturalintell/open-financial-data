@@ -13,7 +13,7 @@ Aggregates \~150M+ patent documents (INPADOC, USPTO, EPO, WIPO, CNIPA, JPO, KIPO
 | Homepage | [https://www.lens.org](https://www.lens.org) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | Lens Terms of Use: personal non-commercial use, data terms 'resonate with' CC BY-NC-SA; keep Lens IDs (redistribution: conditional) |
+| License | Lens Terms of Use: personal non-commercial use, data terms 'resonate with' CC BY-NC-SA; keep Lens IDs (redistribution: conditional) |
 | Size (est.) | 40.0 GB; 500.0M tokens counted (10.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1900s to present |
 | Updated | weekly |
@@ -38,7 +38,7 @@ Aggregates \~150M+ patent documents (INPADOC, USPTO, EPO, WIPO, CNIPA, JPO, KIPO
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Lens Terms of Use: personal non-commercial use, data terms 'resonate with' CC BY-NC-SA; keep Lens IDs](https://about.lens.org/policies/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Token-based; trial and subscription tiers have request and record ca
 
 - [Lens API documentation](https://docs.api.lens.org/) (used, n/a): Request body, scroll paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

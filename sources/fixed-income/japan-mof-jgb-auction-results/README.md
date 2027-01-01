@@ -13,7 +13,7 @@ Three Excel workbooks with the full history of Japanese government debt auctions
 | Homepage | [https://www.mof.go.jp/english/policy/jgbs/auction/past\_auction\_results/index.html](https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/index.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Data License 1.0 (PDL 1.0, Japanese government; compatible with CC BY 4.0) (redistribution: conditional) |
+| License | Public Data License 1.0 (PDL 1.0, Japanese government; compatible with CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 1.2 MB; 270.0K tokens; tabular, low confidence |
 | Coverage | JGB workbook from the 1990s per MOF page (not machine-verified, .xls needs xlrd); T-bill sheets FY2008 onward; liquidity-enhancement auctions from 2012-04 to present |
 | Updated | after each auction (several per month) |
@@ -31,7 +31,7 @@ Three Excel workbooks with the full history of Japanese government debt auctions
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License 1.0 (PDL 1.0, Japanese government; compatible with CC BY 4.0)](https://www.mof.go.jp/english/about_mof/notice/index.html). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: none documented
 - [MOF Japan past auction results page](https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/index.html) (used, Gov. standard terms): Official file links.
 - [xlrd / pandas read\_excel](https://github.com/python-excel/xlrd) (consulted, BSD): Needed later to parse the BIFF workbooks; not available in the stdlib-only fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

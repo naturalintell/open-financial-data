@@ -6,14 +6,14 @@ NAIC / NIPR, System for Electronic Rates & Forms Filing (SERFF); state insurance
 
 SERFF Filing Access is the public window onto the rate, rule and policy-form filings that insurers submit to state regulators: for each filing a tracking number, company, product, line of business, filing type, disposition (approved, rejected, withdrawn) with dates, rate change requested and approved, and attached documents (actuarial memoranda, rate exhibits, policy forms, correspondence with regulators). Some 40 states open their filings to the public through per-state portals, making it the largest body of insurer pricing and contract text in the world.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://filingaccess.serff.com/sfa/home/](https://filingaccess.serff.com/sfa/home/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | SERFF Filing Access terms of use (acceptance required) (redistribution: unknown) |
+| License | SERFF Filing Access terms of use (acceptance required) (redistribution: unknown) |
 | Size (est.) | 300.0 GB; 20.0B tokens; text, low confidence |
 | Coverage | about 2000s (varies by state) to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ SERFF Filing Access is the public window onto the rate, rule and policy-form fil
 
 There is no fetcher. filingaccess.serff.com returns 403 to non-browser clients and requires accepting terms per session before searches; no bulk file or API is offered. A human could (a) use the portal manually, (b) request bulk extracts from individual state insurance departments (many accept public-records requests), or (c) use states with their own open portals (California Prop 103 filings, Florida OIR) listed in leads.
 
-## Licence
+## License
 
 [SERFF Filing Access terms of use (acceptance required)](https://filingaccess.serff.com/sfa/home/). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: Not applicable: automated requests are refused at the edge.
 - [SERFF Filing Access (official portal)](https://filingaccess.serff.com/sfa/home/) (not used, SERFF terms): Blocked to automation.
 - [State DOI rate filing portals](https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/rate-filings.cfm) (not used, state): California publishes its Prop 103 rate filings on its own site; not tested.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

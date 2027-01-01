@@ -13,7 +13,7 @@ PWT 11.0 (published October 2025) covers 185 countries, 1950-2023: real and nomi
 | Homepage | [https://www.rug.nl/ggdc/productivity/pwt/](https://www.rug.nl/ggdc/productivity/pwt/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 41.0 MB; 4.8M tokens counted (6.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1950 to 2023 |
 | Updated | irregular major releases every 2-5 years (10.01 Jan 2023, 11.0 Oct 2025) |
@@ -31,7 +31,7 @@ PWT 11.0 (published October 2025) covers 185 countries, 1950-2023: real and nomi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No key; static files on DataverseNL (a signed redirect is followed b
 - [pwt-data-tool (Streamlit)](https://pwt-data-tool.streamlit.app) (not used, unknown): Interactive viewer; not a bulk route.
 - [pwtdata (spring-haru)](https://github.com/spring-haru/pwtdata) (not used, MIT): Small PyPI-style loader for older PWT releases.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

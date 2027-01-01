@@ -13,7 +13,7 @@ Quarterly survey of about 2,000 UK adults since 2001: expected and perceived inf
 | Homepage | [https://www.bankofengland.co.uk/sitemap/inflation-attitudes-survey](https://www.bankofengland.co.uk/sitemap/inflation-attitudes-survey) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of England legal notice (personal or internal non-commercial use; reuse by permission) (redistribution: conditional) |
+| License | Bank of England legal notice (personal or internal non-commercial use; reuse by permission) (redistribution: conditional) |
 | Size (est.) | 450.0 MB; 12.0M tokens; tabular, low confidence |
 | Coverage | 2001 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly survey of about 2,000 UK adults since 2001: expected and perceived inf
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England legal notice (personal or internal non-commercial use; reuse by permission)](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented. The CDN rejects the stock python-urllib User-Agent 
 
 None found. Searched: GitHub/PyPI: nothing specific; DBnomics and FRED carry only a few headline series.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

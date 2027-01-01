@@ -13,7 +13,7 @@ The BEA's official schedule of upcoming and recent statistical releases: title, 
 | Homepage | [https://www.bea.gov/news/schedule](https://www.bea.gov/news/schedule) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | U.S. government work, public domain (BEA site policy) (redistribution: open) |
+| License | U.S. government work, public domain (BEA site policy) (redistribution: open) |
 | Size (est.) | 300.0 KB; 45.0K tokens; tabular, medium confidence |
 | Coverage | 2025 to 2027 |
 | Updated | as BEA revises its schedule (typically quarterly) |
@@ -31,7 +31,7 @@ The BEA's official schedule of upcoming and recent statistical releases: title, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [U.S. government work, public domain (BEA site policy)](https://www.bea.gov/about/policies-and-information). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: Static pages, none documented.
 - [BEA release schedule iCal subscription (official)](https://www.bea.gov/news/schedule) (used, public domain): Feed URL taken from the page's own Subscribe link.
 - [Wayback Machine snapshots of bea.gov/news/schedule](https://web.archive.org/web/2020*/https://www.bea.gov/news/schedule) (consulted, n/a): Source for pre-2025 schedules.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

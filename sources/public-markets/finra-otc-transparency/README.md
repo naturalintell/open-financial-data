@@ -6,14 +6,14 @@ FINRA · US · [Public markets & trading](../)
 
 Weekly and monthly trade counts, share volume and notional value for every NMS stock and OTC equity, broken out by alternative trading system or OTC market maker (dark pool) with MPID and firm CRD number, plus ATS block trading statistics. It is the only public view of how much volume trades off-exchange, venue by venue, and it is the basis of research on dark pool market share and fragmentation.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://otctransparency.finra.org/otctransparency](https://otctransparency.finra.org/otctransparency) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
+| License | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
 | Size (est.) | 13.7 GB; 5.6B tokens; tabular, medium confidence |
 | Coverage | 2022-01 (weekly, earlier weeks return no rows), 2018-01 (monthly) to present, about 6-week lag |
 | Updated | weekly (ATS data after a 2-4 week delay, OTC after 4 weeks); monthly summaries monthly |
@@ -24,7 +24,7 @@ Weekly and monthly trade counts, share volume and notional value for every NMS s
 
 There is no fetcher. FINRA Terms of Use (modified 2023-11-09, read in audit) forbid developing a database of data from the website, copying the site in bulk or using data mining, scraping or harvesting tools, and bar use in machine learning or AI programs; written permission is required for anything else. Human route: ask FINRA for written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material, or use the files interactively for personal non-commercial analysis only.
 
-## Licence
+## License
 
 [FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -75,7 +75,7 @@ Rate limit: Keyless POST API; 5,000 rows per call (record-max-limit), partition 
 - [FINRA OTC Transparency site (official)](https://otctransparency.finra.org/otctransparency) (consulted, FINRA terms): Web front end for the same data; it is JS-driven so the API is used instead.
 - [GitHub code search: api.finra.org otcMarket](https://github.com/search?q=api.finra.org+otcMarket&type=code) (consulted, various): Community wrappers mostly target the OAuth datasets; the keyless otcMarket group needs only plain POSTs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

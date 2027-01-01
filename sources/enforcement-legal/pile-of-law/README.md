@@ -13,7 +13,7 @@ Curated legal and administrative text in 122 xz-compressed JSONL files across \~
 | Homepage | [https://huggingface.co/datasets/pile-of-law/pile-of-law](https://huggingface.co/datasets/pile-of-law/pile-of-law) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 (redistribution: conditional) |
 | Size (est.) | 256.0 GB; 334.0M tokens counted (16.7B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1700s to 2022 |
 | Updated | static (2022 release) |
@@ -31,7 +31,7 @@ Curated legal and administrative text in 122 xz-compressed JSONL files across \~
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0](https://huggingface.co/datasets/pile-of-law/pile-of-law). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hugging Face Hub fair use.
 - [Hugging Face datasets loader (pile-of-law.py)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (used, CC BY-NC-SA 4.0): File layout and subset names; fetcher downloads the xz files directly.
 - [Paper: Pile of Law (arXiv 2207.00220)](https://arxiv.org/abs/2207.00220) (consulted, CC BY): 256 GB size and subset provenance.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

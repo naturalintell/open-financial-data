@@ -13,7 +13,7 @@ Annual greenhouse gas emissions reported by about 8,000 large US facilities (pow
 | Homepage | [https://www.epa.gov/ghgreporting](https://www.epa.gov/ghgreporting) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 303.8 MB; 105.1M tokens; tabular, medium confidence |
 | Coverage | 2010 to present |
 | Updated | annual (data for year Y published in October of Y+1) |
@@ -31,7 +31,7 @@ Annual greenhouse gas emissions reported by about 8,000 large US facilities (pow
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.epa.gov/web-policies-and-notices). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: No key. Envirofacts returns at most about 10,000 rows per request (r
 - [NREL foundational-industry-energy-data (fied.ghgrp.get\_GHGRP\_data)](https://natlabrockies.github.io/foundational-industry-energy-data/_modules/fied/ghgrp/get_GHGRP_data.html) (consulted, see repository): Python paging logic over the same Envirofacts tables; warns of table renames, which is why this fetcher counts first.
 - [kperry2215/pull\_data\_from\_EPA\_Envirofacts\_API](https://github.com/kperry2215/pull_data_from_EPA_Envirofacts_API) (consulted, unknown): Small example pulling GHGRP tables into pandas.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

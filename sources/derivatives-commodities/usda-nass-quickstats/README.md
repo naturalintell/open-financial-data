@@ -13,7 +13,7 @@ The complete NASS statistics database: one row per statistic (commodity, class, 
 | Homepage | [https://www.nass.usda.gov/datasets](https://www.nass.usda.gov/datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); NASS asks for citation (redistribution: open) |
+| License | US Government work (public domain); NASS asks for citation (redistribution: open) |
 | Size (est.) | 20.9 GB; 4.5B tokens; tabular, medium confidence |
 | Coverage | 1850s (Census), annual surveys from 1910s to present |
 | Updated | weekly rebuild (files re-dated) |
@@ -31,7 +31,7 @@ The complete NASS statistics database: one row per statistic (commodity, class, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); NASS asks for citation](https://www.usda.gov/about-usda/policies-and-links). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented; keyless static files (the keyed API allows 50,000 r
 - [rnassqs (R)](https://github.com/rdinter/rnassqs) (not used, GPL-3.0): R wrapper of the keyed API; GPL and needs a key.
 - [nass (PyPI)](https://pypi.org/project/nass/) (consulted, MIT): Python client for the keyed API; not needed for bulk files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

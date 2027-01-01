@@ -13,7 +13,7 @@ One record per Data.gov catalogue entry (DCAT metadata; \~527k US federal, state
 | Homepage | [https://catalog.data.gov/](https://catalog.data.gov/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work for federal entries; state and local entries carry their own licence (redistribution: conditional) |
+| License | US Government work for federal entries; state and local entries carry their own licence (redistribution: conditional) |
 | Size (est.) | 65.4 MB; 13.3M tokens counted (19.1M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2009 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per Data.gov catalogue entry (DCAT metadata; \~527k US federal, state
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work for federal entries; state and local entries carry their own licence](https://www.data.gov/privacy-policy/). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: No documented limit; fetcher throttles per host; per\_page up to 100
 - [Data.gov catalog API OpenAPI spec](https://catalog.data.gov/openapi.json) (used, public): Documents /search (q, per\_page up to 1000, after cursor) used directly.
 - [GSA/data.gov (catalog.data.gov source)](https://github.com/GSA/data.gov) (consulted, CC0-1.0): Confirms the new catalog stack and harvest model (federal DCAT data.json plus Socrata/ArcGIS harvests).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

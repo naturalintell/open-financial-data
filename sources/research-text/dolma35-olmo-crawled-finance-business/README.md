@@ -13,7 +13,7 @@ About 12 million web-crawled PDFs that the WebOrganizer topic classifier put und
 | Homepage | [https://huggingface.co/datasets/allenai/dolma3.5\_pool/tree/main/dolma4pdfs/olmo-crawled-pdfs\_ngram\_filtered/\_\_label\_\_finance\_and\_business](https://huggingface.co/datasets/allenai/dolma3.5_pool/tree/main/dolma4pdfs/olmo-crawled-pdfs_ngram_filtered/__label__finance_and_business) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 for the dataset; each underlying document keeps its own licence (redistribution: conditional) |
+| License | ODC-By 1.0 for the dataset; each underlying document keeps its own licence (redistribution: conditional) |
 | Size (est.) | 388.0 GB; 24.2B tokens counted (48.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1900s to 2025 |
 | Updated | irregular (Dolma 3.5 release, January 2026) |
@@ -31,7 +31,7 @@ About 12 million web-crawled PDFs that the WebOrganizer topic classifier put und
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 for the dataset; each underlying document keeps its own licence](https://opendatacommons.org/licenses/by/1-0/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: No key. Hub resolve URLs are CDN-served; 429 on the tree API appears
 - [allenai/dolma3 GitHub repository (pool documentation)](https://github.com/allenai/dolma3) (consulted, Apache-2.0): Describes pool construction, topic tagging and deduplication.
 - [huggingface\_hub / datasets load\_dataset(data\_files=...)](https://huggingface.co/docs/datasets/loading) (not used, Apache-2.0): Needs pip packages; the fetcher uses the Hub tree API and resolve URLs with the standard library, plus the system zstd binary for the sample.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

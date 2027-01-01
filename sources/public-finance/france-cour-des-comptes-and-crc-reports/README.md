@@ -13,7 +13,7 @@ About 38,600 publications of the French audit institutions: the Cour des comptes
 | Homepage | [https://www.ccomptes.fr/fr/publications](https://www.ccomptes.fr/fr/publications) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | French public information; reuse allowed without alteration of meaning, third-party and personal-data content excluded (ccomptes.fr legal notice) (redistribution: conditional) |
+| License | French public information; reuse allowed without alteration of meaning, third-party and personal-data content excluded (ccomptes.fr legal notice) (redistribution: conditional) |
 | Size (est.) | 40.0 GB; 300.0M tokens; text, low confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 38,600 publications of the French audit institutions: the Cour des comptes
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [French public information; reuse allowed without alteration of meaning, third-party and personal-data content excluded (ccomptes.fr legal notice)](https://www.ccomptes.fr/fr/mentions-legales). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No published limit. robots.txt blocks only search-query URLs (/\*?).
 
 None found. Searched: GitHub search for ccomptes.fr scrapers and data.gouv.fr (the Cour des comptes publishes no bulk dump; its recherche.ccomptes.fr search engine is JavaScript). The Drupal sitemap is the supported route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ OpenAlex keeps its own copy of the full text of about 73 M open-access works as 
 | Homepage | [https://help.openalex.org/access/fulltext/](https://help.openalex.org/access/fulltext/) |
 | Access | api, free API key |
 | Difficulty | 5 of 5 |
-| Licence | OpenAlex data CC0; the documents keep their open-access licences (redistribution: conditional) |
+| License | OpenAlex data CC0; the documents keep their open-access licences (redistribution: conditional) |
 | Size (est.) | —; 8.7B tokens counted (29.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1900s to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ OpenAlex keeps its own copy of the full text of about 73 M open-access works as 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenAlex data CC0; the documents keep their open-access licences](https://help.openalex.org/access/pricing/). Redistribution: **conditional**.
 

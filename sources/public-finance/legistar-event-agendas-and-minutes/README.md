@@ -13,7 +13,7 @@ One row per meeting of a city, county or special district on Granicus Legistar, 
 | Homepage | [https://webapi.legistar.com/](https://webapi.legistar.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | US local government public records (no licence statement); the Legistar Web API site publishes no terms (redistribution: unknown) |
+| License | US local government public records (no licence statement); the Legistar Web API site publishes no terms (redistribution: unknown) |
 | Size (est.) | 7.0 GB; 3.0M tokens; text, low confidence |
 | Coverage | 2008 (varies by client) to present |
 | Updated | daily |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, separate binary); About 61k PDF requests (about 3 hours at 5 per second) and 1 CPU-hour of pdftotext.
 
-## Licence
+## License
 
 [US local government public records (no licence statement); the Legistar Web API site publishes no terms](https://webapi.legistar.com/). Redistribution: **unknown**.
 
@@ -89,7 +89,7 @@ Rate limit: No documented limit; the shared 0.2 s per-host throttle applies. Som
 - [Legistar Web API reference](https://webapi.legistar.com/Help) (used, public API, terms on the site): events endpoint and \$filter syntax tested live.
 - [opencivicdata/python-legistar-scraper](https://github.com/opencivicdata/python-legistar-scraper) (consulted, BSD-3-Clause (not re-checked)): Community scraper for Legistar sites; not run. Endpoints here come from the official API help page and live tests.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

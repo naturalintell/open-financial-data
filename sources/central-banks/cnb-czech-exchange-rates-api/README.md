@@ -13,7 +13,7 @@ The CNB's public API for official koruna exchange-rate fixings: daily rates for 
 | Homepage | [https://api.cnb.cz/cnbapi/swagger-ui.html](https://api.cnb.cz/cnbapi/swagger-ui.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CNB website terms (reuse with source credited) (redistribution: unknown) |
+| License | CNB website terms (reuse with source credited) (redistribution: unknown) |
 | Size (est.) | 28.0 MB; 4.5M tokens counted (9.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1991 to present |
 | Updated | daily (major currencies), monthly (others) |
@@ -31,7 +31,7 @@ The CNB's public API for official koruna exchange-rate fixings: daily rates for 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CNB website terms (reuse with source credited)](https://www.cnb.cz/en/about-cnb/legal-notice/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented.
 - [CNB API swagger documentation](https://api.cnb.cz/cnbapi/swagger-ui.html) (used, CNB): Endpoint names.
 - [cnb-exchange-rates community clients](https://github.com/search?q=api.cnb.cz) (consulted, various): Thin wrappers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

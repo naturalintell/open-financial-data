@@ -13,7 +13,7 @@ About 220k 10-K filings from all US-listed filers 1993-2020 already parsed into 
 | Homepage | [https://huggingface.co/datasets/eloukas/edgar-corpus](https://huggingface.co/datasets/eloukas/edgar-corpus) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (dataset); underlying filings are US government public records (redistribution: open) |
+| License | Apache-2.0 (dataset); underlying filings are US government public records (redistribution: open) |
 | Size (est.) | 40.7 GB; 0 tokens counted (9.2B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1993 to 2020 |
 | Updated | static (2020 snapshot) |
@@ -31,7 +31,7 @@ About 220k 10-K filings from all US-listed filers 1993-2020 already parsed into 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (dataset); underlying filings are US government public records](https://huggingface.co/datasets/eloukas/edgar-corpus). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face Hub plain HTTPS downloads, no token for public datasets
 - [EDGAR-CORPUS paper (Loukas et al. 2021)](https://aclanthology.org/2021.econlp-1.2/) (consulted, CC BY 4.0): Describes the corpus; provides the filing count.
 - [Hugging Face Hub files API](https://huggingface.co/docs/hub/api) (used, Apache-2.0): tree and resolve endpoints used directly; no client library needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

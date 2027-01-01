@@ -13,7 +13,7 @@ One record per Kaggle dataset returned by 20 searches (financial news, sec filin
 | Homepage | [https://www.kaggle.com/datasets?search=financial](https://www.kaggle.com/datasets?search=financial) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Catalogue metadata (facts); each dataset has its own licence listed in the record (redistribution: conditional) |
+| License | Catalogue metadata (facts); each dataset has its own licence listed in the record (redistribution: conditional) |
 | Size (est.) | 2.8 MB; 727.0K tokens; mixed, medium confidence |
 | Coverage | 2010 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per Kaggle dataset returned by 20 searches (financial news, sec filin
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Catalogue metadata (facts); each dataset has its own licence listed in the record](https://www.kaggle.com/terms). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: Not published. Anonymous requests are throttled by a bare HTTP 404 w
 - [Kaggle API (official)](https://github.com/Kaggle/kaggle-api) (used, Apache-2.0): datasets list endpoint and paging taken from the client's REST calls; the Basic-auth header is optional because the endpoint also answers anonymous requests.
 - [kagglehub](https://github.com/Kaggle/kagglehub) (consulted, Apache-2.0): Newer download client; not needed for listing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

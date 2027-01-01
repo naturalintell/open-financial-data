@@ -13,7 +13,7 @@ One row per one-minute bar per US stock or ETF from 2016 onward with open, high,
 | Homepage | [https://huggingface.co/datasets/CryptoSpartan/stocks\_bars\_1m](https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (as labelled on the card); data scraped from Alpaca's Historical Bars API (redistribution: unknown) |
+| License | MIT (as labelled on the card); data scraped from Alpaca's Historical Bars API (redistribution: unknown) |
 | Size (est.) | 53.8 GB; 4.4B tokens counted (21.8B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2016-01 to 2026-06 |
 | Updated | static snapshot (last modified 2026-07) |
@@ -31,7 +31,7 @@ One row per one-minute bar per US stock or ETF from 2016 onward with open, high,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (as labelled on the card); data scraped from Alpaca's Historical Bars API](https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face CDN; anonymous downloads are rate limited per IP, helpe
 - [Hugging Face datasets-server and Hub tree API](https://huggingface.co/docs/dataset-viewer) (used, Hugging Face terms): Helper approach reused from other Hugging Face sources.
 - [CryptoSpartan/stocks\_bars\_1m dataset card](https://huggingface.co/datasets/CryptoSpartan/stocks_bars_1m) (consulted, see card): Schema and row counts read from the card and the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

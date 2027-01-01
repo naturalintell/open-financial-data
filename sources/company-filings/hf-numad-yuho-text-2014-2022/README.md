@@ -13,7 +13,7 @@ Nine yearly JSONL files of text blocks cut from Japanese annual securities repor
 | Homepage | [https://huggingface.co/datasets/numad/yuho-text-2014-2022](https://huggingface.co/datasets/numad/yuho-text-2014-2022) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Apache-2.0 (dataset card); source text under EDINET Terms of Use (PDL 1.0) (redistribution: conditional) |
+| License | Apache-2.0 (dataset card); source text under EDINET Terms of Use (PDL 1.0) (redistribution: conditional) |
 | Size (est.) | 1.7 GB; 0 tokens counted (620.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2014-06 to 2022 |
 | Updated | one-off (2024-06) |
@@ -31,7 +31,7 @@ Nine yearly JSONL files of text blocks cut from Japanese annual securities repor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Apache-2.0 (dataset card); source text under EDINET Terms of Use (PDL 1.0)](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: Hugging Face CDN; no stated limit.
 - [numad/yuho-text-2014-2022](https://huggingface.co/datasets/numad/yuho-text-2014-2022) (used, Apache-2.0): The dataset itself.
 - [EDINET API v2 specification](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html) (consulted, PDL 1.0): Original source of the filings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

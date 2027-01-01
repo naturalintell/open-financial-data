@@ -13,7 +13,7 @@ The open catalogue of the world's research: 465M works with title, reconstructed
 | Homepage | [https://docs.openalex.org/download-all-data/openalex-snapshot](https://docs.openalex.org/download-all-data/openalex-snapshot) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 12.6 GB; 900.0M tokens counted (3.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1500s (mostly 1900s-) to present |
 | Updated | quarterly snapshot (second Wednesday of Jan/Apr/Jul/Oct), API daily |
@@ -31,7 +31,7 @@ The open catalogue of the world's research: 465M works with title, reconstructed
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://docs.openalex.org/additional-help/faq#how-is-openalex-licensed). Redistribution: **open**.
 
@@ -122,7 +122,7 @@ Rate limit: S3 bucket is public, no key and no AWS account (plain HTTPS GET). Be
 - [pyalex](https://github.com/J535D165/pyalex) (consulted, MIT): Python API client; useful for filtered pulls of the finance subset, not needed for the snapshot.
 - [openalex-guts (ourresearch)](https://github.com/ourresearch/openalex-guts) (consulted, MIT): How the data is built; documents the schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

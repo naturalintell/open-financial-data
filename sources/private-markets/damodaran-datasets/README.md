@@ -13,7 +13,7 @@ Aswath Damodaran's annual January-updated datasets of industry and country avera
 | Homepage | [https://pages.stern.nyu.edu/\~adamodar/New\_Home\_Page/data.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated; author says 'no strings attached' (redistribution: unknown) |
+| License | No licence stated; author says 'no strings attached' (redistribution: unknown) |
 | Size (est.) | 26.0 MB; 640.0K tokens counted (800.0K raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1928 (historical returns); 1990s (industry data) to 2026 |
 | Updated | annual (first two weeks of January); equity risk premium monthly |
@@ -31,7 +31,7 @@ Aswath Damodaran's annual January-updated datasets of industry and country avera
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated; author says 'no strings attached'](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datahistory.html). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: none published; shared 1 request/second host throttle
 - [Damodaran Online data page](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html) (consulted, none stated): The fetcher harvests datacurrent.html.
 - [Various pandas notebooks reading Damodaran xls files](https://github.com/search?q=damodaran+datasets+xls&type=code) (not used, varies): None is a maintained scraper; every one hard-codes a few filenames.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

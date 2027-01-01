@@ -13,7 +13,7 @@ Medicare Part B fee-for-service utilisation and payments aggregated per clinicia
 | Homepage | [https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service](https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider-and-service) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CMS Open Data (public use files) (redistribution: open) |
+| License | CMS Open Data (public use files) (redistribution: open) |
 | Size (est.) | 36.7 GB; 11.8B tokens; tabular, high confidence |
 | Coverage | 2013 to 2024 |
 | Updated | annual (new data year each December) |
@@ -31,7 +31,7 @@ Medicare Part B fee-for-service utilisation and payments aggregated per clinicia
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CMS Open Data (public use files)](https://data.cms.gov/about/terms). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None published; bulk CSVs are served from data.cms.gov file storage.
 
 - [CMS Data API documentation](https://data.cms.gov/api-docs) (consulted, US Government work): Confirmed /data, /data/stats paging and the data.json catalogue that lists per-year CSV URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

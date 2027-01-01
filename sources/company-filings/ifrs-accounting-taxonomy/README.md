@@ -13,7 +13,7 @@ The XBRL tag dictionary for IFRS financial statements: about 3,500 concepts per 
 | Homepage | [https://www.ifrs.org/issued-standards/ifrs-taxonomy/](https://www.ifrs.org/issued-standards/ifrs-taxonomy/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | IFRS Foundation taxonomy terms and conditions (all rights reserved; limited reproduction and use rights) (redistribution: not allowed) |
+| License | IFRS Foundation taxonomy terms and conditions (all rights reserved; limited reproduction and use rights) (redistribution: not allowed) |
 | Size (est.) | 94.1 MB; 4.9M tokens; mixed, medium confidence |
 | Coverage | 2014 to 2025 |
 | Updated | annual (March) |
@@ -31,7 +31,7 @@ The XBRL tag dictionary for IFRS financial statements: about 3,500 concepts per 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IFRS Foundation taxonomy terms and conditions (all rights reserved; limited reproduction and use rights)](https://www.ifrs.org/legal/terms-and-conditions/). Redistribution: **not allowed**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; static files on xbrl.ifrs.org
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loader and viewer for these taxonomies.
 - [IFRS Foundation taxonomy architecture PDF](https://www.ifrs.org/content/dam/ifrs/standards/taxonomy/general-resources/ifrs-taxonomy-architecture/taxonomy-architecture-2026.pdf) (consulted, IFRS Foundation): File layout under xbrl.ifrs.org/taxonomy.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

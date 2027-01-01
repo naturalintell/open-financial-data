@@ -13,7 +13,7 @@ JSON exports of device regulation: 177,000 510(k) premarket notifications, 57,60
 | Homepage | [https://open.fda.gov/data/downloads/](https://open.fda.gov/data/downloads/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (openFDA) (redistribution: open) |
+| License | CC0 1.0 (openFDA) (redistribution: open) |
 | Size (est.) | 4.5 GB; 810.0M tokens; mixed, low confidence |
 | Coverage | 1976 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ JSON exports of device regulation: 177,000 510(k) premarket notifications, 57,60
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (openFDA)](https://open.fda.gov/license/). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: download.open.fda.gov returns HTTP 429 after bursts; shared backoff 
 
 - [openFDA download page and download.json index](https://open.fda.gov/data/downloads/) (used, CC0): Same index file.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

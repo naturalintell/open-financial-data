@@ -13,7 +13,7 @@ Every permissively licensed arXiv paper up to the end of 2022, parsed from LaTeX
 | Homepage | [https://github.com/IllDepence/unarXive](https://github.com/IllDepence/unarXive) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (open subset; individual papers keep their permissive arXiv licences) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (open subset; individual papers keep their permissive arXiv licences) (redistribution: conditional) |
 | Size (est.) | 35.0 GB; 15.0M tokens counted (60.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1991 to 2022 |
 | Updated | irregular |
@@ -31,7 +31,7 @@ Every permissively licensed arXiv paper up to the end of 2022, parsed from LaTeX
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (open subset; individual papers keep their permissive arXiv licences)](https://zenodo.org/records/7752615). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Zenodo public download, no key
 - [Hugging Face saier/unarXive\_citrec](https://huggingface.co/datasets/saier/unarXive_citrec) (consulted, CC BY-SA 4.0): Task subsets (citation recommendation) of the same data.
 - [unarXive paper (Saier et al., Scientometrics 2023)](https://doi.org/10.1007/s11192-023-04689-3) (consulted, CC BY): Describes the dataset construction.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

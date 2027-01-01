@@ -13,7 +13,7 @@ The UK public research-funding record: about 159,000 projects funded by the rese
 | Homepage | [https://gtr.ukri.org/resources/GtR-2-API-v1.7.5.pdf](https://gtr.ukri.org/resources/GtR-2-API-v1.7.5.pdf) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (UK) (redistribution: conditional) |
+| License | Open Government Licence v3.0 (UK) (redistribution: conditional) |
 | Size (est.) | 3.2 GB; 975.0M tokens; mixed, low confidence |
 | Coverage | 2006 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The UK public research-funding record: about 159,000 projects funded by the rese
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 (UK)](https://www.ukri.org/about-us/terms-of-use/). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No key; one bulk zip (about 900 MB), rebuilt by UKRI from the live d
 - [GtR API v2 documentation (UKRI)](https://gtr.ukri.org/resources/api.html) (used, OGL v3.0): Endpoints, p/s paging and JSON Accept header taken from docs and confirmed live.
 - [UKRI GtR bulk CSV exports and datasets on data.gov.uk](https://gtr.ukri.org/resources/OData.html) (consulted, OGL v3.0): Alternative OData and CSV exports exist but API gives full outcomes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

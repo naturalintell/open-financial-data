@@ -13,7 +13,7 @@ BIS statistics on debt securities: issues, redemptions and outstanding amounts o
 | Homepage | [https://data.bis.org/bulkdownload](https://data.bis.org/bulkdownload) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms of permitted use of statistics (redistribution: conditional) |
+| License | BIS terms of permitted use of statistics (redistribution: conditional) |
 | Size (est.) | 12.7 GB; 1.8B tokens counted (3.6B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1960s to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ BIS statistics on debt securities: issues, redemptions and outstanding amounts o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms of permitted use of statistics](https://data.bis.org/help/legal). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: None; two large zips
 - [sdmx1 / pysdmx BIS connectors](https://github.com/khaeru/sdmx/) (consulted, Apache-2.0): Alternative route via SDMX API with filters; bulk zips are simpler for full pulls.
 - [bis-med-it/pysdmx](https://github.com/bis-med-it/pysdmx) (consulted, Apache-2.0): Official BIS-maintained SDMX client.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

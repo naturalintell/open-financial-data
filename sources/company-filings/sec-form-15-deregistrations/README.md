@@ -13,7 +13,7 @@ Certification and notice of termination of registration under Exchange Act 12(b)
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 660.0 MB; 0 tokens counted (165.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ Certification and notice of termination of registration under Exchange Act 12(b)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC EDGAR full-index (official)](https://www.sec.gov/Archives/edgar/full-index/) (used, public domain): Quarterly form.gz / form.idx lists every filing with form type, CIK, date and path.
 - [sec-api / edgartools / sec-edgar-downloader](https://github.com/dgunning/edgartools) (consulted, MIT): Community clients that implement the same index-then-download pattern.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

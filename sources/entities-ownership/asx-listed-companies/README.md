@@ -13,7 +13,7 @@ Official ASX CSV of every listed company: name, ASX code and GICS industry group
 | Homepage | [https://www.asx.com.au/markets/trade-our-cash-market/directory](https://www.asx.com.au/markets/trade-our-cash-market/directory) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ASX terms of use (redistribution: unknown) |
+| License | ASX terms of use (redistribution: unknown) |
 | Size (est.) | 106.2 KB; 27.4K tokens; tabular, high confidence |
 | Coverage | current to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Official ASX CSV of every listed company: name, ASX code and GICS industry group
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ASX terms of use](https://www.asx.com.au/about/website-terms-of-use). Redistribution: **unknown**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented.
 
 - [ASX directory (official)](https://www.asx.com.au/markets/trade-our-cash-market/directory) (used, ASX terms): CSV link on the page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

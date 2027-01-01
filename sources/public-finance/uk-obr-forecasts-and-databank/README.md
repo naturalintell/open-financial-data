@@ -13,7 +13,7 @@ OBR forecasts and fiscal reports as published on GOV.UK: the Economic and fiscal
 | Homepage | [https://obr.uk/data/](https://obr.uk/data/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 300.0 MB; 5.0M tokens; mixed, low confidence |
 | Coverage | 2010 (OBR founded; databank back to 1948) to present |
 | Updated | semi-annual (fiscal events) plus monthly databank |
@@ -31,7 +31,7 @@ OBR forecasts and fiscal reports as published on GOV.UK: the Economic and fiscal
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: GOV.UK APIs documented at 10 requests per second; throttled by the h
 - [GOV.UK Search API documentation](https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html) (used, MIT (docs repo)): Filters and paging of search.json.
 - [OBR data page](https://obr.uk/data/) (consulted, OGL v3.0): Lists the databank and historical forecast databases not covered here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

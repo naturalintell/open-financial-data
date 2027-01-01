@@ -13,7 +13,7 @@ The open aggregator of DeFi analytics: total value locked history for about 9,20
 | Homepage | [https://api-docs.defillama.com/](https://api-docs.defillama.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | No explicit data licence found (free public API) (redistribution: unknown) |
+| License | No explicit data licence found (free public API) (redistribution: unknown) |
 | Size (est.) | 8.6 GB; 3.0B tokens; tabular, low confidence |
 | Coverage | 2018 to present |
 | Updated | hourly |
@@ -31,7 +31,7 @@ The open aggregator of DeFi analytics: total value locked history for about 9,20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit data licence found (free public API)](https://api-docs.defillama.com/). Redistribution: **unknown**.
 
@@ -102,7 +102,7 @@ Rate limit: Free API, no key; DefiLlama documents a fair-use limit and returns 4
 - [defillama2 (PyPI)](https://github.com/itzmestar/defillama2) (consulted, MIT): Community Python client; confirmed endpoint paths.
 - [DefiLlama/defillama-sdk](https://github.com/DefiLlama/defillama-sdk) (not used, MIT): On-chain query SDK for adapters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

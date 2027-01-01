@@ -13,7 +13,7 @@ The USITC's query service over Census customs data: US imports (general, for con
 | Homepage | [https://dataweb.usitc.gov/](https://dataweb.usitc.gov/) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 60.0 GB; 2.2B tokens counted (15.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1989 to present |
 | Updated | monthly |
@@ -39,7 +39,7 @@ The USITC's query service over Census customs data: US imports (general, for con
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usitc.gov/policies/). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: Not published; per-query size limit (large queries need to be split 
 - [USITC DataWeb API user guide (official)](https://www.usitc.gov/applications/dataweb/api/dataweb_query_api.html) (used, public domain): Endpoints getAllSavedQueries and runReport and the response layout (dto.tables\[\].row\_groups\[\].rowsNew) are from the guide.
 - [usitc-dataweb-client style notebooks on GitHub](https://github.com/search?q=datawebws.usitc.gov&type=code) (consulted, various): Small community scripts around the same two endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

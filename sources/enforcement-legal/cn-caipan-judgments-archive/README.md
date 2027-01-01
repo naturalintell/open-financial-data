@@ -13,7 +13,7 @@ Yearly zips of monthly CSVs holding the full text of Chinese court judgments, ru
 | Homepage | [https://archive.org/details/caipan](https://archive.org/details/caipan) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | None stated on the archive.org item; underlying documents are Chinese court judgments (redistribution: unknown) |
+| License | None stated on the archive.org item; underlying documents are Chinese court judgments (redistribution: unknown) |
 | Size (est.) | 275.0 GB; 10.0B tokens; text, medium confidence |
 | Coverage | 1985 to 2021 (no 2020) |
 | Updated | static (frozen 2021 snapshot) |
@@ -31,7 +31,7 @@ Yearly zips of monthly CSVs holding the full text of Chinese court judgments, ru
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [None stated on the archive.org item; underlying documents are Chinese court judgments](https://archive.org/details/caipan). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: archive.org keyless HTTP downloads; fetcher throttles per host. Rang
 - [qundao/data-zh-legal-judgements (Hugging Face)](https://huggingface.co/datasets/qundao/data-zh-legal-judgements) (consulted, CC-BY-SA-4.0 (gated, auto-approval)): 94.7 GB parquet re-pack of the same 1985-2021 dump; gated, so archive.org is the keyless route.
 - [MNBVC law/judgement (Hugging Face)](https://huggingface.co/datasets/liwu/MNBVC) (consulted, MIT): 127 GB of judgments, likely the same wenshu source; not catalogued separately to avoid double counting.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

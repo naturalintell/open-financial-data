@@ -13,7 +13,7 @@ All public filings in FCC rulemaking and adjudication dockets: about 30.7 millio
 | Homepage | [https://www.fcc.gov/ecfs/](https://www.fcc.gov/ecfs/) |
 | Access | api, free API key |
 | Difficulty | 4 of 5 |
-| Licence | US Government record; FCC API terms of service (redistribution: conditional) |
+| License | US Government record; FCC API terms of service (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 0 tokens counted (200.0M raw; marginal content counts zero); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ All public filings in FCC rulemaking and adjudication dockets: about 30.7 millio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government record; FCC API terms of service](https://www.fcc.gov/general/api-terms-service). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: api.data.gov key: 1,000 requests per hour; DEMO\_KEY allows about 10
 - [FCC ECFS public API help](https://www.fcc.gov/ecfs/help/public_api) (used, FCC API terms): Endpoint publicapi.fcc.gov/ecfs/filings and filter syntax.
 - [Apify FCC ECFS scrapers](https://apify.com/maximedupre/fcc-ecfs) (not used, commercial actor): Wrap the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

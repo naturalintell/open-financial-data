@@ -13,7 +13,7 @@ Every Riksdag document since 1971 as plain-text bulk zips by type and period: go
 | Homepage | [https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free use without fees or licences, attribute Sveriges riksdag as source (redistribution: open) |
+| License | Free use without fees or licences, attribute Sveriges riksdag as source (redistribution: open) |
 | Size (est.) | 1.6 GB; 380.0M tokens counted (400.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1971 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every Riksdag document since 1971 as plain-text bulk zips by type and period: go
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free use without fees or licences, attribute Sveriges riksdag as source](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; static zips. The server is slow (about 1 MB/s) and 
 - [Riksdagen open data portal](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/) (used, open): Official file list and API documentation; the fetcher scrapes the file names from that page.
 - [riksdagen.se dokumentlista API](https://data.riksdagen.se/dokumentlista/) (consulted, open): Query API with committee (organ) and type filters, useful to subset the finance committees without the bulk zips.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

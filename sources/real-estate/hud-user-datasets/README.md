@@ -13,7 +13,7 @@ About 100 HUD datasets as keyless feature services: public housing buildings, de
 | Homepage | [https://hudgis-hud.opendata.arcgis.com/](https://hudgis-hud.opendata.arcgis.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain); hub licence field is a custom no-warranty disclaimer (redistribution: open) |
+| License | US Government work (public domain); hub licence field is a custom no-warranty disclaimer (redistribution: open) |
 | Size (est.) | 7.6 GB; 2.2B tokens counted (2.8B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | varies by layer (monthly to annual) |
@@ -31,7 +31,7 @@ About 100 HUD datasets as keyless feature services: public housing buildings, de
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); hub licence field is a custom no-warranty disclaimer](https://hudgis-hud.opendata.arcgis.com/). Redistribution: **open**.
 
@@ -100,7 +100,7 @@ Rate limit: ArcGIS FeatureServer max 2,000 rows per request; no key
 - [HUD USER API documentation](https://www.huduser.gov/portal/dataset/fmr-api.html) (consulted, public domain): Official FMR/IL/CHAS/USPS crosswalk API needing a free token; see hud-user-api lead.
 - [arcgis-rest query pattern (esri docs)](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/) (consulted, documentation): Paging parameters resultOffset/resultRecordCount.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

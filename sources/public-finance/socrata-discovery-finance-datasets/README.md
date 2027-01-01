@@ -13,7 +13,7 @@ One record per Socrata dataset (state, city, county, federal and foreign portals
 | Homepage | [https://dev.socrata.com/docs/other/discovery](https://dev.socrata.com/docs/other/discovery) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences (mostly public domain or CC-BY); Socrata terms of use (redistribution: conditional) |
+| License | Per-dataset licences (mostly public domain or CC-BY); Socrata terms of use (redistribution: conditional) |
 | Size (est.) | 22.8 MB; 6.6M tokens; text, high confidence |
 | Coverage | 2010 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record per Socrata dataset (state, city, county, federal and foreign portals
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences (mostly public domain or CC-BY); Socrata terms of use](https://dev.socrata.com/docs/other/discovery). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Unauthenticated Discovery API is throttled but no documented hard li
 - [sodapy](https://github.com/xmunoz/sodapy) (consulted, MIT): Python SODA client; the Discovery API is called directly instead.
 - [Socrata Discovery API docs (dev.socrata.com)](https://dev.socrata.com/docs/other/discovery) (used, public): Parameters q, only, limit, offset, domains.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

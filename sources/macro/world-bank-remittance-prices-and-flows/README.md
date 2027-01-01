@@ -13,7 +13,7 @@ Country-level average cost of sending and receiving \$200 remittances by quarter
 | Homepage | [https://remittanceprices.worldbank.org/](https://remittanceprices.worldbank.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 35.0 MB; 330.0K tokens counted (11.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1960 to 2025 |
 | Updated | annual (flows), RPW API frozen at 2020 |
@@ -31,7 +31,7 @@ Country-level average cost of sending and receiving \$200 remittances by quarter
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented; API sometimes takes 25 s per call
 
 - [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392) (used, CC BY 4.0): Query syntax with source ids 76 and 77.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

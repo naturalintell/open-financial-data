@@ -6,14 +6,14 @@ National Association of Insurance Commissioners (NAIC) · US · [Insurance](../)
 
 The NAIC collects the statutory annual and quarterly statements of every US insurer (about 5,000 companies, with balance sheet, income, premiums by line and state, loss reserves, Schedule D investments, Schedule P loss development) and publishes consumer-facing parts: Consumer Information Source company profiles (licences, complaints, financial snapshot), market share reports by state and line, and insurance industry snapshots. The full financial data is a paid product; the free parts are served behind a Cloudflare challenge.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://content.naic.org/insurance-industry-data](https://content.naic.org/insurance-industry-data) |
 | Access | portal, paid |
 | Difficulty | 5 of 5 |
-| Licence | NAIC terms of use / paid data licence (redistribution: not allowed) |
+| License | NAIC terms of use / paid data licence (redistribution: not allowed) |
 | Size (est.) | 20.0 GB; 6.0B tokens; tabular, low confidence |
 | Coverage | 1990s (financial data repository) to present |
 | Updated | annual and quarterly filings; reports annually |
@@ -24,7 +24,7 @@ The NAIC collects the statutory annual and quarterly statements of every US insu
 
 There is no fetcher. Cloudflare managed challenge on content.naic.org and 403 on www.naic.org for non-browser clients; the useful financial and market-share data is sold under licence. A human can buy NAIC data products (Financial Data Repository, Market Share Reports) at https://content.naic.org/ or request a licence through NAIC's data services team; alternatively use the state-level and company-level substitutes in the leads.
 
-## Licence
+## License
 
 [NAIC terms of use / paid data licence](https://content.naic.org/terms-use). Redistribution: **not allowed**.
 
@@ -86,7 +86,7 @@ Rate limit: Not applicable: automated requests receive an anti-bot challenge.
 - [NAIC Insurance Industry Data pages](https://content.naic.org/insurance-industry-data) (not used, NAIC copyright): Unreachable by automation (Cloudflare challenge).
 - [State DOI financial exam and annual statement portals](https://content.naic.org/state-insurance-departments) (not used, varies): Individual states publish some company financial filings; see leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

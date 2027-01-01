@@ -13,7 +13,7 @@ The text of 45,587 IRS written determinations released under IRC section 6110 fr
 | Homepage | [https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings](https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (dataset card); rulings are US government works (redistribution: open) |
+| License | MIT (dataset card); rulings are US government works (redistribution: open) |
 | Size (est.) | 563.3 MB; 0 tokens counted (140.6M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1999 to 2026 |
 | Updated | periodic (last update December 2026) |
@@ -31,7 +31,7 @@ The text of 45,587 IRS written determinations released under IRC section 6110 fr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset card); rulings are US government works](https://huggingface.co/datasets/andrew-mitchel/private-letter-rulings). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face resolve URL, Range requests supported, no key.
 - [parquet-format specification](https://github.com/apache/parquet-format) (consulted, Apache-2.0): fetch.py re-implements the needed part of the format in stdlib; spec followed, no code copied.
 - [IRS written determinations index (this directory: irs-written-determinations)](https://www.irs.gov/written-determinations) (consulted, US Government work): Original per-PDF route, difficulty 3.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

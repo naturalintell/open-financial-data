@@ -13,7 +13,7 @@ Every House and Senate report and document bound in the Serial Set from 1817 to 
 | Homepage | [https://www.govinfo.gov/app/collection/serialset](https://www.govinfo.gov/app/collection/serialset) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 12.4 GB; 423.7M tokens counted (446.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1817 to 1998 |
 | Updated | static (historical series) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, used as a separate binary); About 13 GB of text from perhaps 2 TB of PDFs; pdftotext is fast, so 1 to 2 CPU-days plus download time.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: no documented limit on www.govinfo.gov/content; fetcher keeps the sh
 - [Serial Set Discovery digital collection](https://www.govinfo.gov/app/collection/serialset) (consulted, US Government work): The OCR text layer is GPO's own; no public scraper is needed.
 - [usgpo/api.govinfo.gov (GovInfo API docs repo)](https://github.com/usgpo/api) (consulted, CC0 / public domain): Documents collections, packages and granules endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

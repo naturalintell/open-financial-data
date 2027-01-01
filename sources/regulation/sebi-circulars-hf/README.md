@@ -13,7 +13,7 @@ opnsrcntrbtrian (Hugging Face), compiled from SEBI (sebi.gov.in) circulars · IN
 | Homepage | [https://huggingface.co/datasets/opnsrcntrbtrian/sebi-circulars](https://huggingface.co/datasets/opnsrcntrbtrian/sebi-circulars) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (compilation and annotations); underlying SEBI circulars are Indian government works (redistribution: conditional) |
+| License | CC BY 4.0 (compilation and annotations); underlying SEBI circulars are Indian government works (redistribution: conditional) |
 | Size (est.) | 39.3 MB; 9.4M tokens; text, medium confidence |
 | Coverage | 2010 to 2026-08 |
 | Updated | irregular (snapshot 2026-08-14) |
@@ -31,7 +31,7 @@ opnsrcntrbtrian (Hugging Face), compiled from SEBI (sebi.gov.in) circulars · IN
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (compilation and annotations); underlying SEBI circulars are Indian government works](https://huggingface.co/datasets/opnsrcntrbtrian/sebi-circulars). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face CDN.
 
 - [opnsrcntrbtr/sebi-circular-rag](https://github.com/opnsrcntrbtr/sebi-circular-rag) (consulted, unverified): The extraction pipeline behind the dataset (PDF ingest and lineage).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

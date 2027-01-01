@@ -13,7 +13,7 @@ Every consumer complaint about a financial product that the CFPB has sent to com
 | Homepage | [https://www.consumerfinance.gov/data-research/consumer-complaints/](https://www.consumerfinance.gov/data-research/consumer-complaints/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (as stated in the API metadata) (redistribution: open) |
+| License | CC0 1.0 (as stated in the API metadata) (redistribution: open) |
 | Size (est.) | 6.0 GB; 1.5B tokens; tabular, high confidence |
 | Coverage | 2011-12 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every consumer complaint about a financial product that the CFPB has sent to com
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (as stated in the API metadata)](https://www.consumerfinance.gov/data-research/consumer-complaints/). Redistribution: **open**.
 
@@ -111,7 +111,7 @@ Rate limit: No documented limit on files.consumerfinance.gov. The search API (/d
 - [cfpb/consumerfinance.gov (complaint search app)](https://github.com/cfpb/consumerfinance.gov) (consulted, CC0-1.0): Source of the public search API and export pipeline.
 - [CFPB open data page](https://www.consumerfinance.gov/data-research/consumer-complaints/) (used, CC0): Official bulk export used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

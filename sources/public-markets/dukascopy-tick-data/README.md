@@ -6,14 +6,14 @@ Dukascopy Bank SA · Global · [Public markets & trading](../)
 
 Hourly files of bid/ask ticks (millisecond timestamps, prices and volumes) for about 1,500 instruments: all major and minor FX pairs from 2003, metals, energy, equity indices, US and European stock CFDs, bonds and crypto. It is the largest free tick-level price archive for FX and CFDs and the main open source for intraday research outside US equities.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.dukascopy.com/swiss/english/marketwatch/historical/](https://www.dukascopy.com/swiss/english/marketwatch/historical/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Dukascopy Bank SA Terms of Use (personal non-commercial; no bots, no databases) (redistribution: not allowed) |
+| License | Dukascopy Bank SA Terms of Use (personal non-commercial; no bots, no databases) (redistribution: not allowed) |
 | Size (est.) | 900.0 GB; 0 tokens counted (400.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2003 for major FX; instrument dependent (some 1973-2026 daily history) to present |
 | Updated | hourly files appear shortly after each hour closes |
@@ -24,7 +24,7 @@ Hourly files of bid/ask ticks (millisecond timestamps, prices and volumes) for a
 
 There is no fetcher. Dukascopy's Terms of Use forbid any scraper, robot, bot or automated tool to access or copy website data without written consent, forbid building a database from the site, and license downloads for personal non-commercial use only. The datafeed.dukascopy.com files are the back end of its interactive export tool, not a published bulk download, and the feed also rate-limits (429/503) hard. Human route: use Dukascopy's own interactive historical data export for personal research, or request written consent for bulk access.
 
-## Licence
+## License
 
 [Dukascopy Bank SA Terms of Use (personal non-commercial; no bots, no databases)](https://www.dukascopy.com/swiss/english/legal-pages/terms-of-use/). Redistribution: **not allowed**.
 
@@ -64,7 +64,7 @@ Rate limit: Undocumented; the feed answers 429 and 503 under bursts. Tested here
 - [Dukascopy data export wiki (official)](https://wiki.dukascopy.com/en/development/data-export) (consulted, Dukascopy terms): Linked from the feed's 429 response body.
 - [ejtraderLabs/historical-data and duka (PyPI)](https://pypi.org/project/duka/) (consulted, MIT): Python downloaders for the same bi5 files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

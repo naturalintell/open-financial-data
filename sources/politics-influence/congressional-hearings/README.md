@@ -13,7 +13,7 @@ Printed transcripts of House and Senate committee hearings (about 36,000 package
 | Homepage | [https://www.govinfo.gov/app/collection/chrg](https://www.govinfo.gov/app/collection/chrg) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 7.1 GB; 330.0M tokens; text, low confidence |
 | Coverage | 1990s to present |
 | Updated | daily (as GPO publishes) |
@@ -31,7 +31,7 @@ Printed transcripts of House and Senate committee hearings (about 36,000 package
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -97,7 +97,7 @@ Rate limit: None stated.
 - [govinfo sitemaps + content URLs (official)](https://www.govinfo.gov/sitemap/CHRG_sitemap_index.xml) (used, public domain): Discovery and html paths.
 - [unitedstates/congress (govinfo bulk scrapers)](https://github.com/unitedstates/congress) (consulted, CC0-1.0): Uses govinfo bulk data for bills and votes; hearings are not bulk-published as XML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

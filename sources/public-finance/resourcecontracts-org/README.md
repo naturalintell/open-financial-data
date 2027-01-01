@@ -13,7 +13,7 @@ OCR and human-reviewed full text of about 5,100 signed contracts between governm
 | Homepage | [https://resourcecontracts.org](https://resourcecontracts.org) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-SA 4.0 (site terms) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (site terms) (redistribution: conditional) |
 | Size (est.) | 730.0 MB; 175.0M tokens; text, low confidence |
 | Coverage | 1900s (earliest contracts); mostly 1990-2022 to present |
 | Updated | irregular (new contracts added by NRGI and partner governments) |
@@ -31,7 +31,7 @@ OCR and human-reviewed full text of about 5,100 signed contracts between governm
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (site terms)](https://resourcecontracts.org/terms). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None published; the fetcher uses the shared 0.2 s per-host throttle.
 - [NRGI resourcecontracts API docs](https://api.resourcecontracts.org) (consulted, CC BY-SA 4.0): Endpoints confirmed live; no official bulk dump found, so the fetcher walks the listing.
 - [NRGI/ResourceContracts GitHub](https://github.com/NRGI) (not used, various): Application source repos, not a bulk-download client.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

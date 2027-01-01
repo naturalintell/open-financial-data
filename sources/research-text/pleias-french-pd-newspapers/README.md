@@ -13,7 +13,7 @@ One record is one digitised issue or volume of a French newspaper or periodical 
 | Homepage | [https://huggingface.co/datasets/PleIAs/French-PD-Newspapers](https://huggingface.co/datasets/PleIAs/French-PD-Newspapers) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (PleIAs card); BnF terms restrict commercial reuse of Gallica digitisations (redistribution: conditional) |
+| License | Public domain (PleIAs card); BnF terms restrict commercial reuse of Gallica digitisations (redistribution: conditional) |
 | Size (est.) | 443.1 GB; 0 tokens counted (3.6B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1670 to 1960 |
 | Updated | static snapshot (January 2024) |
@@ -31,7 +31,7 @@ One record is one digitised issue or volume of a French newspaper or periodical 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (PleIAs card); BnF terms restrict commercial reuse of Gallica digitisations](https://huggingface.co/datasets/PleIAs/French-PD-Newspapers). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face anonymous download limits
 - [Hugging Face Hub tree API and dataset viewer API (first-rows)](https://huggingface.co/docs/dataset-viewer/first_rows) (used, Apache-2.0 (docs)): The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

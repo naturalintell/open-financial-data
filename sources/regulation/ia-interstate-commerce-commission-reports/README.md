@@ -13,7 +13,7 @@ One record is one volume of ICC annual reports, bound decisions (rate cases, rai
 | Homepage | [https://archive.org/search?query=title%3A%28interstate+commerce+commission%29](https://archive.org/search?query=title%3A%28interstate+commerce+commission%29) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated by the Internet Archive; US federal government works are public domain (redistribution: open) |
+| License | Not stated by the Internet Archive; US federal government works are public domain (redistribution: open) |
 | Size (est.) | 365.0 MB; 14.4M tokens counted (18.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1887 to 1935 |
 | Updated | static |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Internet Archive OCR (already applied); download 0.37 GB in 242 requests; no OCR compute needed.
 
-## Licence
+## License
 
 [Not stated by the Internet Archive; US federal government works are public domain](https://archive.org/about/terms.php). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: none documented; shared polite per-host throttle
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL); endpoints used directly.
 - [Internet Archive advancedsearch and download API](https://archive.org/developers/) (used, n/a): Same pattern as archive-org-financial-manuals.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

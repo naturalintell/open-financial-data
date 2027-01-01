@@ -13,7 +13,7 @@ One record is a House, Senate or conference committee report (for example H. Rep
 | Homepage | [https://www.govinfo.gov/app/collection/crpt](https://www.govinfo.gov/app/collection/crpt) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.0 GB; 72.0M tokens counted (80.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1995 to present |
 | Updated | continuous during sessions |
@@ -31,7 +31,7 @@ One record is a House, Senate or conference committee report (for example H. Rep
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: No key. Sitemaps enumerate every package; one request per report. Go
 - [GovInfo API and bulk data docs](https://api.govinfo.gov/docs/) (consulted, public domain): The /collections/CRPT endpoint needs an api.data.gov key; the sitemap route was used to stay keyless.
 - [usgpo/api](https://github.com/usgpo/api) (consulted, public domain): Official examples; package id patterns reused.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

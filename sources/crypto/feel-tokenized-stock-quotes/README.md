@@ -13,7 +13,7 @@ One row per token contract, buy or sell side and reference size (\$1,000, \$10,0
 | Homepage | [https://feel.cash/tokenized-stock-prices](https://feel.cash/tokenized-stock-prices) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Feel.cash quote reuse terms (redistribution: conditional) |
+| License | Feel.cash quote reuse terms (redistribution: conditional) |
 | Size (est.) | 376.9 KB; 155.6K tokens; tabular, high confidence |
 | Coverage | Latest snapshot only to present |
 | Updated | About 5 minutes for the most liquid markets and 15 to 60 minutes for others. Read quoted\_at per listing. |
@@ -31,7 +31,7 @@ One row per token contract, buy or sell side and reference size (\$1,000, \$10,0
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Feel.cash quote reuse terms](https://feel.cash/agents#terms). Redistribution: **conditional**.
 

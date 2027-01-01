@@ -6,14 +6,14 @@ Office of the Registrar of Consultant Lobbyists · GB · [Politics, lobbying & p
 
 The statutory register of consultant lobbyists created by the Transparency of Lobbying Act 2014: who is registered, their quarterly returns, and the clients on whose behalf they lobby ministers and permanent secretaries. It is narrow (only consultant lobbyists, not in-house), but it is the only UK statutory lobbying register and the UK counterpart of the US Lobbying Disclosure Act.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://registrarofconsultantlobbyists.org.uk/](https://registrarofconsultantlobbyists.org.uk/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Unknown (not confirmed) (redistribution: unknown) |
+| License | Unknown (not confirmed) (redistribution: unknown) |
 | Size (est.) | 10.0 MB; 1.0M tokens; tabular, low confidence |
 | Coverage | 2015 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ What a person can do:
 3. 3. Write fetch.py to read that file (or to download its stable URL if the site permits), run ./ofd test, then remove the blocked declaration.
 4. 4. If no file exists, email the Registrar (contact form on the site) asking for a bulk release.
 
-## Licence
+## License
 
 [Unknown (not confirmed)](https://registrarofconsultantlobbyists.org.uk/). Redistribution: **unknown**.
 

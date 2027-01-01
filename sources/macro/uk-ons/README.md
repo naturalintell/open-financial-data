@@ -13,7 +13,7 @@ ONS's open API serves about 340 multi-dimensional datasets as CSV with versions 
 | Homepage | [https://developer.ons.gov.uk](https://developer.ons.gov.uk) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 9.7 GB; 2.9B tokens counted (3.1B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | daily to annual per dataset |
@@ -31,7 +31,7 @@ ONS's open API serves about 340 multi-dimensional datasets as CSV with versions 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -99,7 +99,7 @@ Rate limit: No key; fair use expected (no hard limit hit in testing); the shared
 - [ONS time series explorer / generator](https://www.ons.gov.uk/timeseriestool) (consulted, OGL v3.0): Separate CSV endpoint for classic CDID time series, see leads.
 - [dbnomics ONS provider](https://db.nomics.world/ONS) (consulted, OGL): Alternative mirror (stale).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

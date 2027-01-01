@@ -6,14 +6,14 @@ Governmental Accounting Standards Board (GASB) · US · [Public finance, tax & s
 
 US generally accepted accounting principles for state and local governments: GASB Statements (pensions GASB 67/68/73/75, leases GASB 87, subscriptions GASB 96), Concepts, Interpretations and the annual Codification. These standards define the annual comprehensive financial reports (ACFRs) of every state, city and school district.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.gasb.org/](https://www.gasb.org/) |
 | Access | portal, paid |
 | Difficulty | 5 of 5 |
-| Licence | GASB/FAF copyright; purchase required for the Codification (redistribution: not allowed) |
+| License | GASB/FAF copyright; purchase required for the Codification (redistribution: not allowed) |
 | Size (est.) | 60.0 MB; 4.0M tokens; text, low confidence |
 | Coverage | 1984 to present |
 | Updated | irregular |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked; see fetch.full\_fetch\_notes for the licence or manual download route.
 
-## Licence
+## License
 
 [GASB/FAF copyright; purchase required for the Codification](https://www.gasb.org/page/PageContent?pageId=/about-gasb/terms-of-use.html). Redistribution: **not allowed**.
 
@@ -67,7 +67,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

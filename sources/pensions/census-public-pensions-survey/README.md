@@ -13,7 +13,7 @@ One row per (state or local defined-benefit pension system, financial item) per 
 | Homepage | [https://www.census.gov/programs-surveys/aspp.html](https://www.census.gov/programs-surveys/aspp.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 230.0 MB; 76.0M tokens; tabular, medium confidence |
 | Coverage | 1993 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per (state or local defined-benefit pension system, financial item) per 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented
 - [Census API dataset timeseries/govspension](https://api.census.gov/data/timeseries/govspension) (consulted, US Gov): State-level aggregates 2012-2025 via the keyed Census API; the unit-level bulk files are richer and need no key.
 - [Census ASPP data page](https://www.census.gov/programs-surveys/aspp/data/datasets.html) (used, US Gov): Directory layout of www2.census.gov/programs-surveys/aspp is walked directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Full documents of Regulation A filings on EDGAR: Form 1-A offering statements wi
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 4.5 GB; 0 tokens counted (320.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2015-06 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Full documents of Regulation A filings on EDGAR: Form 1-A offering statements wi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Documents the EDGAR folder index.json pattern used here; no Reg A specific tooling found.
 - [SEC EDGAR full-index and index.json access docs](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) (used, US public domain): URL patterns used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

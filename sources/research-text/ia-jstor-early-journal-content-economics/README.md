@@ -13,7 +13,7 @@ One record is one article, note or review from a pre-1923 (US) or pre-1870 (else
 | Homepage | [https://archive.org/details/jstor\_ejc](https://archive.org/details/jstor_ejc) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | JSTOR Early Journal Content: free to copy, use and redistribute for non-commercial purposes with acknowledgement to JSTOR (Terms and Conditions of Use, section 3) (redistribution: conditional) |
+| License | JSTOR Early Journal Content: free to copy, use and redistribute for non-commercial purposes with acknowledgement to JSTOR (Terms and Conditions of Use, section 3) (redistribution: conditional) |
 | Size (est.) | 241.0 MB; 44.0M tokens; text, low confidence |
 | Coverage | 1830 to 1923 |
 | Updated | static |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** ABBYY FineReader 8 OCR (already applied by JSTOR); download only: about 12,000 requests, 0.24 GB, 1 to 3 hours.
 
-## Licence
+## License
 
 [JSTOR Early Journal Content: free to copy, use and redistribute for non-commercial purposes with acknowledgement to JSTOR (Terms and Conditions of Use, section 3)](https://about.jstor.org/terms/). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: none documented; shared polite per-host throttle
 - [JSTOR Early Journal Content (support article, incl. how to download the OCR)](https://support.jstor.org/hc/en-us/articles/360019151714-Early-Journal-Content-on-JSTOR) (used, JSTOR terms: non-commercial reuse with acknowledgement): Defines the release this source reads from the Internet Archive (pre-1923 US, pre-1870 elsewhere); JSTOR's own route to the same OCR is the text analysis support page https://www.jstor.org/ta-support (data bundle, by request).
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL); the fetcher uses the documented scrape and download endpoints directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

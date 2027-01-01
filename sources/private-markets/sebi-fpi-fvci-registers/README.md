@@ -13,7 +13,7 @@ SEBI's public registers of Foreign Portfolio Investors (about 11,660 pension fun
 | Homepage | [https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=29](https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=29) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | No explicit licence (public regulator register) (redistribution: unknown) |
+| License | No explicit licence (public regulator register) (redistribution: unknown) |
 | Size (est.) | 2.6 MB; 770.0K tokens; tabular, high confidence |
 | Coverage | 2000 to present |
 | Updated | continuously |
@@ -31,7 +31,7 @@ SEBI's public registers of Foreign Portfolio Investors (about 11,660 pension fun
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence (public regulator register)](https://www.sebi.gov.in/). Redistribution: **unknown**.
 
@@ -74,7 +74,7 @@ Rate limit: none published; shared 1 request/second host throttle; about 480 req
 
 None found. Searched: GitHub search for SEBI FPI register scrapers: only older Selenium scripts for the NSDL FPI monitor, not the SEBI register. Fetcher adapts SEBI's own other.js AJAX call.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

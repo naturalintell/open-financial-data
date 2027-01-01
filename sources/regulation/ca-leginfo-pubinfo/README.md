@@ -13,7 +13,7 @@ The complete California legislative database as bulk zips, one per two-year sess
 | Homepage | [https://downloads.leginfo.legislature.ca.gov/](https://downloads.leginfo.legislature.ca.gov/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | California Legislative Counsel Bureau terms (public records; copyright notice on bill text) (redistribution: conditional) |
+| License | California Legislative Counsel Bureau terms (public records; copyright notice on bill text) (redistribution: conditional) |
 | Size (est.) | 24.5 GB; 260.0M tokens; mixed, low confidence |
 | Coverage | 1989 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The complete California legislative database as bulk zips, one per two-year sess
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [California Legislative Counsel Bureau terms (public records; copyright notice on bill text)](https://leginfo.legislature.ca.gov/faces/codes.xhtml). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: No key; static files.
 - [California Legislative Information PUBINFO documentation (official)](https://downloads.leginfo.legislature.ca.gov/pubinfo_Readme.pdf) (used, public records): Table layouts and lob naming.
 - [Open States California scraper and legislators data](https://github.com/openstates/openstates-scrapers) (consulted, GPL-3.0): Not copied (GPL); reference for field meanings only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

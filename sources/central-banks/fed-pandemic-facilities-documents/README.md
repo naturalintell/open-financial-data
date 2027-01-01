@@ -13,7 +13,7 @@ Documents and data for the CARES Act era Fed lending facilities: monthly Section
 | Homepage | [https://www.federalreserve.gov/mainstreet](https://www.federalreserve.gov/mainstreet) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 254.0 MB; 3.0M tokens counted (5.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2020-03 to present |
 | Updated | monthly while facilities wind down |
@@ -31,7 +31,7 @@ Documents and data for the CARES Act era Fed lending facilities: monthly Section
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: none documented
 
 - [data.gov Main Street facility datasets](https://catalog.data.gov/dataset/main-street-expanded-loan-facility) (consulted, US government work): Catalogue entries pointing at Fed reports.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

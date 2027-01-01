@@ -13,7 +13,7 @@ Line-item annual accounts (Declaracao de Contas Anuais, successor of FINBRA) for
 | Homepage | [https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta\_finbra/finbra\_list.jsf](https://siconfi.tesouro.gov.br/siconfi/pages/public/consulta_finbra/finbra_list.jsf) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Database License (ODbL) per Tesouro Transparente catalogue (redistribution: conditional) |
+| License | Open Database License (ODbL) per Tesouro Transparente catalogue (redistribution: conditional) |
 | Size (est.) | 17.6 GB; 5.7B tokens; tabular, low confidence |
 | Coverage | 2014 to present |
 | Updated | annual (DCA); the same API also carries bimonthly RREO and four-monthly RGF |
@@ -31,7 +31,7 @@ Line-item annual accounts (Declaracao de Contas Anuais, successor of FINBRA) for
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Database License (ODbL) per Tesouro Transparente catalogue](https://www.tesourotransparente.gov.br/). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: No key and no stated limit; fetcher throttles to about one request p
 - [Base dos Dados / basedosdados.org SICONFI tables](https://basedosdados.org/dataset/br-tesouro-siconfi) (consulted, CC BY 4.0 (per dataset)): BigQuery mirror of the same data; not used.
 - [rsiconfi (R client)](https://github.com/tchiluanda/rsiconfi) (consulted, MIT): R client; MIT licence, endpoint list consulted only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

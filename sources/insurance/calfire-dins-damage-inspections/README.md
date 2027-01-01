@@ -13,7 +13,7 @@ Structure-level wildfire damage inspections: about 132,000 inspected buildings a
 | Homepage | [https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data](https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution (per data.ca.gov package metadata) (redistribution: conditional) |
+| License | Creative Commons Attribution (per data.ca.gov package metadata) (redistribution: conditional) |
 | Size (est.) | 177.7 MB; 44.1M tokens; tabular, medium confidence |
 | Coverage | 2013 to present |
 | Updated | after each major incident |
@@ -31,7 +31,7 @@ Structure-level wildfire damage inspections: about 132,000 inspected buildings a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution (per data.ca.gov package metadata)](https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: ArcGIS FeatureServer public layer; maxRecordCount 2000 per request. 
 - [data.ca.gov CKAN package cal-fire-damage-inspection-dins-data](https://data.ca.gov/dataset/cal-fire-damage-inspection-dins-data) (used, CC BY): Found the master FeatureServer layer (the per-incident layers are subsets).
 - [Esri ArcGIS REST API query docs](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/) (used, Esri docs): resultOffset/resultRecordCount paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

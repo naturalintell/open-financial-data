@@ -13,7 +13,7 @@ Two join tables published by GLEIF: SWIFT BIC (bank identifier) to LEI, about 39
 | Homepage | [https://www.gleif.org/en/lei-data/lei-mapping/download-bic-to-lei-relationship-files](https://www.gleif.org/en/lei-data/lei-mapping/download-bic-to-lei-relationship-files) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 1.3 MB; 474.0K tokens; tabular, high confidence |
 | Coverage | 2019 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Two join tables published by GLEIF: SWIFT BIC (bank identifier) to LEI, about 39
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 

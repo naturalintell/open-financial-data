@@ -13,7 +13,7 @@ The FEC's two-year-cycle bulk files: candidate and committee master tables, cand
 | Homepage | [https://www.fec.gov/data/browse-data/?tab=bulk-data](https://www.fec.gov/data/browse-data/?tab=bulk-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal public record (FEC reuse restriction) (redistribution: conditional) |
+| License | US federal public record (FEC reuse restriction) (redistribution: conditional) |
 | Size (est.) | 113.6 GB; 45.3B tokens; tabular, medium confidence |
 | Coverage | 1980 to present |
 | Updated | weekly during the cycle |
@@ -31,7 +31,7 @@ The FEC's two-year-cycle bulk files: candidate and committee master tables, cand
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal public record (FEC reuse restriction)](https://www.fec.gov/updates/sale-or-use-contributor-information/). Redistribution: **conditional**.
 
@@ -103,7 +103,7 @@ Rate limit: None stated. The S3 origin behind www.fec.gov answers HTTP 416 to Ra
 - [fecgov/openFEC](https://github.com/fecgov/openFEC) (consulted, CC0-like (NOASSERTION)): The FEC API source; not needed because bulk files are complete.
 - [OpenSecrets bulk data](https://www.opensecrets.org/open-data/bulk-data) (not used, terms apply): Registration and terms required.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

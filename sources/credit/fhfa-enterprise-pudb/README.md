@@ -13,7 +13,7 @@ Annual anonymised loan-level files of every single-family mortgage and multifami
 | Homepage | [https://www.fhfa.gov/data/pudb](https://www.fhfa.gov/data/pudb) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (FHFA) (redistribution: open) |
+| License | US Government work (public domain) (FHFA) (redistribution: open) |
 | Size (est.) | 22.2 GB; 3.4B tokens counted (5.7B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2008 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual anonymised loan-level files of every single-family mortgage and multifami
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) (FHFA)](https://www.fhfa.gov/about/fhfa-policies). Redistribution: **open**.
 
@@ -87,7 +87,7 @@ Rate limit: None documented. 17 annual zips of 0.14-0.63 GB.
 
 - [FHFA PUDB page and data dictionaries](https://www.fhfa.gov/data/pudb) (used, US Government work): File links and layouts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Financial Conduct Authority · GB · [Enforcement, sanctions & courts](../)
 
 Half-yearly Excel workbooks in which every FCA-regulated firm that received 500+ complaints (or 100,000+ per year for the largest) reports complaints opened, closed within 3 days / 8 weeks, upheld rate and redress paid, split by product (banking and cards, insurance and pure protection, home finance, investments, pensions). Companion aggregate workbooks give industry totals by product and cause. This is the regulator-side firm-level record of consumer complaints, the UK counterpart of the CFPB complaint database.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fca.org.uk/data/complaints-data](https://www.fca.org.uk/data/complaints-data) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | FCA website terms and copyright notice (FCA-owned; OGL only where expressly stated) (redistribution: not allowed) |
+| License | FCA website terms and copyright notice (FCA-owned; OGL only where expressly stated) (redistribution: not allowed) |
 | Size (est.) | 8.0 MB; 1.2M tokens; tabular, low confidence |
 | Coverage | 2012-H2 to present |
 | Updated | half-yearly |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Alternatively a person can open https://www.fca.org.uk/data/complaints-data in a browser and download each half-year workbook for use within their own organisation (clause 3.2).
 3. 3. If consent is given, restore a fetcher that downloads the workbook links listed on that page (about 56 files, 8 MB) and run ./ofd test uk-fca-firm-level-complaints.
 
-## Licence
+## License
 
 [FCA website terms and copyright notice (FCA-owned; OGL only where expressly stated)](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; about 56 workbooks of 0.05-0.15 MB each.
 
 - [FCA complaints data landing page](https://www.fca.org.uk/data/complaints-data) (used, n/a): The fetcher scrapes the xlsx hrefs from this index page plus two period pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

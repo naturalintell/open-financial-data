@@ -13,7 +13,7 @@ The IRS's independent auditor: about 1,180 audit, inspection-and-evaluation, rev
 | Homepage | [https://www.tigta.gov/reports/list](https://www.tigta.gov/reports/list) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.0 GB; 13.7M tokens; text, low confidence |
 | Coverage | 2000s (report PDFs back to 2013 plus earlier) to present |
 | Updated | continuous (new reports weekly) |
@@ -31,7 +31,7 @@ The IRS's independent auditor: about 1,180 audit, inspection-and-evaluation, rev
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.tigta.gov/important-notices). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: No limit stated; robots.txt allows reports and documents. Throttled 
 
 - [Oversight.gov (CIGIE) IG report database](https://www.oversight.gov/reports) (consulted, public domain): Aggregates TIGTA reports with recommendation data; has an API in some forms, but TIGTA's own site is simpler and complete.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

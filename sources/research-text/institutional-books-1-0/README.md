@@ -13,7 +13,7 @@ Harvard Law School Library Innovation Lab / Institutional Data Initiative · Glo
 | Homepage | [https://huggingface.co/datasets/institutional/institutional-books-1.0](https://huggingface.co/datasets/institutional/institutional-books-1.0) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | Institutional Data Initiative Early-Access Terms of Use (noncommercial, no redistribution) (redistribution: not allowed) |
+| License | Institutional Data Initiative Early-Access Terms of Use (noncommercial, no redistribution) (redistribution: not allowed) |
 | Size (est.) | 42.0 GB; 4.4B tokens counted (10.9B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1400s to 1929 |
 | Updated | versioned release |
@@ -39,7 +39,7 @@ Harvard Law School Library Innovation Lab / Institutional Data Initiative · Glo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Institutional Data Initiative Early-Access Terms of Use (noncommercial, no redistribution)](https://huggingface.co/datasets/institutional/institutional-books-hl). Redistribution: **not allowed**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face account, token and accepted terms; standard Hub rate li
 - [Institutional Books paper](https://arxiv.org/abs/2506.08300) (consulted, CC BY): Dataset construction and statistics.
 - [huggingface\_hub / datasets](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Parquet streaming for the later parse.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

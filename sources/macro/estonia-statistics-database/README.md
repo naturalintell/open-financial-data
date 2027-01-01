@@ -13,7 +13,7 @@ About 5,000 PxWeb tables (including archived series) on Estonian economy, financ
 | Homepage | [https://andmed.stat.ee/en/stat](https://andmed.stat.ee/en/stat) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 530.5 MB; 193.6M tokens; tabular, low confidence |
 | Coverage | 1990s to present |
 | Updated | continuous (per table) |
@@ -31,7 +31,7 @@ About 5,000 PxWeb tables (including archived series) on Estonian economy, financ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://andmed.stat.ee/en/stat). Redistribution: **conditional**.
 

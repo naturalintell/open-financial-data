@@ -13,7 +13,7 @@ Credit-market tables from Colombia's Superintendencia Financiera and the agricul
 | Homepage | [https://www.datos.gov.co/](https://www.datos.gov.co/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here) (redistribution: conditional) |
 | Size (est.) | 2.2 GB; 950.0M tokens; tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Credit-market tables from Colombia's Superintendencia Financiera and the agricul
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (declared on every datos.gov.co dataset record used here)](https://creativecommons.org/licenses/by-sa/4.0/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Socrata SODA without app token is throttled by IP; 250,000 rows per 
 
 - [Socrata SODA API](https://dev.socrata.com/) (used, public): Paging parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

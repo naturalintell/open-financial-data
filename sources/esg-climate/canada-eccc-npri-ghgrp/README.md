@@ -13,7 +13,7 @@ Bulk CSVs of Canada's National Pollutant Release Inventory (releases, disposals,
 | Homepage | [https://data-donnees.az.ec.gc.ca/](https://data-donnees.az.ec.gc.ca/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: conditional) |
+| License | Open Government Licence - Canada (redistribution: conditional) |
 | Size (est.) | 729.0 MB; 204.8M tokens; tabular, medium confidence |
 | Coverage | 1993 (NPRI) / 2004 (GHGRP) to 2025 (NPRI) |
 | Updated | annual (NPRI each autumn, GHGRP each spring) |
@@ -31,7 +31,7 @@ Bulk CSVs of Canada's National Pollutant Release Inventory (releases, disposals,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented.
 - [ECCC Data Mart (official file browser API)](https://data-donnees.az.ec.gc.ca/) (used, OGL-Canada): path\_contents / file endpoints found in the Data Mart's own front-end bundle.
 - [Open Canada CKAN catalogue](https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb) (consulted, OGL-Canada): Confirms file names and licence of the NPRI bulk files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

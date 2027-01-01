@@ -13,7 +13,7 @@ Quarterly Reports of Condition and Income for every commercial bank regulated by
 | Homepage | [https://www.chicagofed.org/banking/financial-institution-reports/commercial-bank-data](https://www.chicagofed.org/banking/financial-institution-reports/commercial-bank-data) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank of Chicago legal notice (site content copyright reserved; underlying Call Report filings are public) (redistribution: unknown) |
+| License | Federal Reserve Bank of Chicago legal notice (site content copyright reserved; underlying Call Report filings are public) (redistribution: unknown) |
 | Size (est.) | 38.5 GB; 2.6B tokens counted (4.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1976 to 2014 |
 | Updated | frozen (no periods added after 2021Q2 notice; financial data ends 2010Q4) |
@@ -31,7 +31,7 @@ Quarterly Reports of Condition and Income for every commercial bank regulated by
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of Chicago legal notice (site content copyright reserved; underlying Call Report filings are public)](https://www.chicagofed.org/utilities/legal-notices). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; 147 zips, 2.3 GB.
 - [pandas.read\_sas / sas7bdat XPORT readers](https://pandas.pydata.org/docs/reference/api/pandas.read_sas.html) (consulted, BSD-3): Reads SAS XPORT; for parsing after download. Fetcher only saves raw zips.
 - [Chicago Fed notes on forming consistent time series](https://www.chicagofed.org/-/media/others/banking/financial-institution-reports/notes-on-forming-consistent-time-series-pdf.pdf) (consulted, public): Documentation downloaded with the sample.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

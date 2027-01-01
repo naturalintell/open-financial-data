@@ -13,7 +13,7 @@ Weekly Commitments of Traders reports for ICE Futures Europe contracts (Brent, G
 | Homepage | [https://www.ice.com/report/122](https://www.ice.com/report/122) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ICE website terms of use (no open licence) (redistribution: unknown) |
+| License | ICE website terms of use (no open licence) (redistribution: unknown) |
 | Size (est.) | 5.7 MB; 2.5M tokens; tabular, high confidence |
 | Coverage | 2011-01 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Weekly Commitments of Traders reports for ICE Futures Europe contracts (Brent, G
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ICE website terms of use (no open licence)](https://www.ice.com/privacy-security-center/terms-of-use). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented
 - [cot\_reports (PyPI)](https://pypi.org/project/cot-reports/) (consulted, MIT): CFTC COT downloader; does not cover the ICE Europe files.
 - [ICE COT reports page](https://www.ice.com/report/122) (used, ICE terms): File URL pattern read from the page; fetcher written fresh.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

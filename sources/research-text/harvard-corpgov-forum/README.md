@@ -13,7 +13,7 @@ Daily commentary on boards, proxy season, shareholder proposals, say on pay, ste
 | Homepage | [https://corpgov.law.harvard.edu/](https://corpgov.law.harvard.edu/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per-post copyright held by contributors; site (c) Harvard (redistribution: not allowed) |
+| License | Per-post copyright held by contributors; site (c) Harvard (redistribution: not allowed) |
 | Size (est.) | 265.0 MB; 43.0M tokens; text, medium confidence |
 | Coverage | 2006 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily commentary on boards, proxy season, shareholder proposals, say on pay, ste
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-post copyright held by contributors; site (c) Harvard](https://corpgov.law.harvard.edu/about/). Redistribution: **not allowed**.
 
@@ -76,7 +76,7 @@ Rate limit: robots.txt Crawl-delay: 600 seconds for all agents
 - [WordPress REST API (wp-json/wp/v2/posts)](https://developer.wordpress.org/rest-api/reference/posts/) (used, GPL docs): Standard endpoint, enabled on the site; confirmed by live request and X-WP-Total headers.
 - [GitHub search corpgov.law.harvard.edu scraper](https://github.com/search?q=corpgov.law.harvard.edu&type=code) (consulted, various): Academic one-off scrapers exist; none maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

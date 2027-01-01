@@ -13,7 +13,7 @@ Isaacus (Umar Butler), distributed on Hugging Face · AU · [Laws, rules & rulem
 | Homepage | [https://huggingface.co/datasets/isaacus/open-australian-legal-corpus](https://huggingface.co/datasets/isaacus/open-australian-legal-corpus) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 for the compilation; per-source terms for the documents (redistribution: conditional) |
+| License | CC BY 4.0 for the compilation; per-source terms for the documents (redistribution: conditional) |
 | Size (est.) | 9.4 GB; 142.6M tokens counted (162.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1901 (statutes in force) to 2025-03 |
 | Updated | irregular (v7.1.0 snapshot taken 10 March 2025) |
@@ -31,7 +31,7 @@ Isaacus (Umar Butler), distributed on Hugging Face · AU · [Laws, rules & rulem
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 for the compilation; per-source terms for the documents](https://huggingface.co/datasets/isaacus/open-australian-legal-corpus/blob/main/LICENCE.md). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Hugging Face Hub fair use.
 - [isaacus-dev/open-australian-legal-corpus-creator](https://github.com/isaacus-dev/open-australian-legal-corpus-creator) (consulted, MIT): The scraper that builds the corpus, for refreshing beyond the March 2025 snapshot.
 - [Hugging Face dataset card and CHANGELOG](https://huggingface.co/datasets/isaacus/open-australian-legal-corpus) (used, CC BY 4.0): File location and schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

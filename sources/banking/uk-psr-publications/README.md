@@ -13,7 +13,7 @@ Payment Systems Regulator pages: consultations, policy statements, market review
 | Homepage | [https://www.psr.org.uk/publications](https://www.psr.org.uk/publications) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | PSR website terms (copyright PSR; personal or internal use only) (redistribution: not allowed) |
+| License | PSR website terms (copyright PSR; personal or internal use only) (redistribution: not allowed) |
 | Size (est.) | 153.0 MB; 13.0M tokens; text, low confidence |
 | Coverage | 2014 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Payment Systems Regulator pages: consultations, policy statements, market review
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PSR website terms (copyright PSR; personal or internal use only)](https://www.psr.org.uk/copyright/). Redistribution: **not allowed**.
 

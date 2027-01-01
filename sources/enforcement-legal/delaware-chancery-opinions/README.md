@@ -13,7 +13,7 @@ Every published opinion and order of the Delaware Court of Chancery (the main US
 | Homepage | [https://courts.delaware.gov/opinions/](https://courts.delaware.gov/opinions/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | State of Delaware website terms (rights reserved) (redistribution: unknown) |
+| License | State of Delaware website terms (rights reserved) (redistribution: unknown) |
 | Size (est.) | 3.6 GB; 34.0M tokens counted (85.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2000 to present |
 | Updated | daily as opinions issue |
@@ -31,7 +31,7 @@ Every published opinion and order of the Delaware Court of Chancery (the main US
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [State of Delaware website terms (rights reserved)](https://courts.delaware.gov/terms.aspx). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; fetcher uses the shared throttle.
 - [CourtListener (Free Law Project) Delaware courts coverage](https://www.courtlistener.com/) (consulted, public domain / CC): Carries many Delaware opinions; this source adds the complete orders list straight from the court.
 - [Justia Delaware Court of Chancery decisions](https://law.justia.com/cases/delaware/court-of-chancery/) (not used, site terms): Mirror of the court site; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Daily CSV logs of requests to EDGAR web servers: anonymised IP, timestamp, CIK, 
 | Homepage | [https://www.sec.gov/about/data/edgar-log-file-data-sets](https://www.sec.gov/about/data/edgar-log-file-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 1.7 TB; 0 tokens counted (780.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2003-01-01 to 2025-06-30 |
 | Updated | static (two closed releases) |
@@ -37,7 +37,7 @@ Daily CSV logs of requests to EDGAR web servers: anonymised IP, timestamp, CIK, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [SRAF EDGAR Server Log (Notre Dame)](https://sraf.nd.edu/data/edgar-server-log/) (consulted, unspecified (research page)): Documents robot filtering of the raw logs and gives the raw size; fetcher downloads SEC's files directly.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client (filings, XBRL, Form 4, 13F, tickers). Logic for index and filing URL layout checked against it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

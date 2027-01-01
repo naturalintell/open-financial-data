@@ -6,14 +6,14 @@ Taiwan Stock Exchange (TWSE) · TW · [Public markets & trading](../)
 
 One JSON report per trading day with the closing quote of every TWSE-listed stock, ETF and warrant (volume, trades, value, OHLC, change, last bid/ask, P/E), market turnover statistics, advance/decline counts and the levels of price and total-return indices. It is the open daily price history of one of Asia's largest equity markets, back to February 2004.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.twse.com.tw/en/trading/exchange/MI\_INDEX.html](https://www.twse.com.tw/en/trading/exchange/MI_INDEX.html) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | TWSE Terms of Use (automated download prohibited except authorised open data); OpenAPI under Taiwan Open Government Data License v1.0 (redistribution: not allowed) |
+| License | TWSE Terms of Use (automated download prohibited except authorised open data); OpenAPI under Taiwan Open Government Data License v1.0 (redistribution: not allowed) |
 | Size (est.) | 1.0 GB; 470.0M tokens; tabular, medium confidence |
 | Coverage | 2004-02-11 to present |
 | Updated | daily after the close (about 2pm Taiwan time) |
@@ -24,7 +24,7 @@ One JSON report per trading day with the closing quote of every TWSE-listed stoc
 
 There is no fetcher. TWSE's Terms of Use (clause 6) prohibit downloading website software or data by automated devices, scripts, spiders or crawlers unless TWSE agrees, except for data TWSE has authorised on the Taiwan Government Open Data platform; the MI\_INDEX report is a website report and is not that authorised OpenAPI data, which only serves current-day snapshots. Human route: ask TWSE for consent or a data licence for history, or snapshot the OpenAPI STOCK\_DAY\_ALL endpoint each day going forward (permitted, CC BY 4.0 compatible).
 
-## Licence
+## License
 
 [TWSE Terms of Use (automated download prohibited except authorised open data); OpenAPI under Taiwan Open Government Data License v1.0](https://www.twse.com.tw/zh/terms/use.html). Redistribution: **not allowed**.
 
@@ -66,7 +66,7 @@ Rate limit: About 3 requests per 5 seconds before TWSE blocks the IP temporarily
 - [GitHub: twstock (mlouielu/twstock)](https://github.com/mlouielu/twstock) (consulted, MIT): Popular Python library that fetches TWSE history by month per stock; for bulk by-day history MI\_INDEX is more efficient.
 - [GitHub: TaiwanStockCrawler style projects (e.g. FinMind)](https://github.com/FinMind/FinMind) (consulted, Apache-2.0): Aggregator of Taiwan market data; confirms the MI\_INDEX endpoint and its rate limit.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

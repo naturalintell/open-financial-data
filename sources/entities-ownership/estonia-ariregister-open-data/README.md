@@ -13,7 +13,7 @@ Daily bulk extracts of the Estonian commercial register: general company data, r
 | Homepage | [https://avaandmed.ariregister.rik.ee/en/downloading-open-data](https://avaandmed.ariregister.rik.ee/en/downloading-open-data) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (linked as 'License information' on the RIK open data page); GDPR applies to personal data (redistribution: conditional) |
+| License | CC BY 4.0 (linked as 'License information' on the RIK open data page); GDPR applies to personal data (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 2.2B tokens; mixed, low confidence |
 | Coverage | 1990s (current register entries) to present |
 | Updated | daily (financial files monthly) |
@@ -39,7 +39,7 @@ Daily bulk extracts of the Estonian commercial register: general company data, r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (linked as 'License information' on the RIK open data page); GDPR applies to personal data](https://creativecommons.org/licenses/by/4.0/legalcode). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; plain static zip links. The publisher requires acce
 - [RIK open data page (official)](https://avaandmed.ariregister.rik.ee/en/downloading-open-data) (used, RIK terms): Zip links are scraped from this page because the annual-report file names change monthly.
 - [Estonian Business Register XML (X-road) queries](https://ariregister.rik.ee/est/xml_queries) (not used, paid/registered): Per-company paid web service; the open data files cover the bulk.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

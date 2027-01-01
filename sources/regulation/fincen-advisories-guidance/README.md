@@ -13,7 +13,7 @@ FinCEN's Financial Institution Advisory Program output: red-flag alerts and advi
 | Homepage | [https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets](https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 72.0 MB; 5.1M tokens; text, medium confidence |
 | Coverage | 1996 to present |
 | Updated | several per month |
@@ -31,7 +31,7 @@ FinCEN's Financial Institution Advisory Program output: red-flag alerts and advi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fincen.gov/site-policies-and-notices). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No limit documented; about 105 documents.
 
 - [FinCEN advisories listing (official)](https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets) (used, public domain): Links parsed from the minified listing HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

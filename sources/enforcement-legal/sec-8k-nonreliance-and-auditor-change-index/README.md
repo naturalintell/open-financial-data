@@ -13,7 +13,7 @@ An index of every Form 8-K and 8-K/A that carries Item 4.02 (the company conclud
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | api, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (EDGAR public records) (redistribution: open) |
+| License | US Government work (EDGAR public records) (redistribution: open) |
 | Size (est.) | 21.0 MB; 3.0M tokens counted (6.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2004-08 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ An index of every Form 8-K and 8-K/A that carries Item 4.02 (the company conclud
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (EDGAR public records)](https://www.sec.gov/about/privacy-information#intellectualproperty). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-api.io Item 4.02 / 4.01 extractors](https://sec-api.io/docs/sec-filings-item-extraction-api) (not used, commercial): Paid API.
 - [GAO restatement database reports](https://www.gao.gov/products/gao-03-138) (consulted, public domain): Restatement counts 1997-2006 for context.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

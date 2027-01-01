@@ -6,14 +6,14 @@ Bloomberg L.P. · US · [Research, news & financial text](../)
 
 FinPile is the financial half of the corpus used to train BloombergGPT (Wu et al., 2023): 363.5 billion tokens of Bloomberg-collected documents dated 2007-03 to 2022-07. Per Table 2 of the paper: web 297.8B (42.0% of training), news 37.6B, company filings 14.5B (EDGAR plus non-US filings), press releases 8.6B and Bloomberg-authored news 4.9B. It was mixed 51.27% / 48.73% with 345B public tokens (The Pile 184B, C4 138B, Wikipedia 24B) for a 708B-token training set. It is the benchmark the directory sets out to exceed: not released, and only the filings and some web content overlap public data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://arxiv.org/abs/2303.17564](https://arxiv.org/abs/2303.17564) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Proprietary, not for redistribution (redistribution: not allowed) |
+| License | Proprietary, not for redistribution (redistribution: not allowed) |
 | Size (est.) | —; 348.9B tokens counted (363.5B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2007-03 to 2022-07 |
 | Updated | static (training snapshot) |
@@ -30,7 +30,7 @@ What a person can do:
 2. The public slice (EDGAR filings, press releases, free web) can be rebuilt from this directory's own sources: see the edges to sec-edgar-filings, common-crawl-news and the news and press nodes.
 3. Bloomberg news and Terminal documents can only be licensed from Bloomberg (https://www.bloomberg.com/professional/).
 
-## Licence
+## License
 
 [Proprietary, not for redistribution](https://arxiv.org/abs/2303.17564). Redistribution: **not allowed**.
 
@@ -77,7 +77,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 None found. Searched: Paper text, authors' repositories and Hugging Face Hub search for a release; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record is one annual report volume of a railroad company (president's and di
 | Homepage | [https://archive.org/search?query=title%3A%28railroad+annual+report%29](https://archive.org/search?query=title%3A%28railroad+annual+report%29) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated by the Internet Archive; pre-1930 US railroad and state commission reports are public domain in the US (redistribution: unknown) |
+| License | Not stated by the Internet Archive; pre-1930 US railroad and state commission reports are public domain in the US (redistribution: unknown) |
 | Size (est.) | 739.0 MB; 55.2M tokens counted (69.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1850 to 1935 |
 | Updated | static |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Internet Archive OCR (already applied); olmocr (Apache-2.0) optional; download about 0.74 GB in about 1,000 requests (an hour or two); no OCR compute needed.
 
-## Licence
+## License
 
 [Not stated by the Internet Archive; pre-1930 US railroad and state commission reports are public domain in the US](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -88,7 +88,7 @@ Rate limit: none documented; shared polite per-host throttle
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL); the fetcher calls the documented advancedsearch and download endpoints directly.
 - [Internet Archive advancedsearch and download API](https://archive.org/developers/) (used, n/a): Search paging and the static \<identifier\>\_djvu.txt OCR file; same pattern as the finished archive-org-financial-manuals fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

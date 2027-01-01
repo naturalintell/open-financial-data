@@ -6,14 +6,14 @@ Fudan University and SuperSymmetry Technologies (BBT-Fin authors) · CN · [Rese
 
 BBT-FinCorpus (Lu et al., 2023) is a Chinese financial pre-training corpus of four sources: corporate announcements (105 GB text from about 2 TB PDF, twenty years of all listed companies), research reports (11 GB from about 1 TB PDF), financial news (20 GB, five years from Sina, Tencent, Phoenix, 36Kr, Huxiu) and social media (120 GB from Eastmoney stock bar and Xueqiu). The paper quotes about 300 GB and 80B tokens; the four parts sum to 256 GB. The authors released only a 4 GB-per-source 'base' and 16 GB-per-source 'large' subset, on application by email.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://arxiv.org/abs/2302.09432](https://arxiv.org/abs/2302.09432) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | Research use on request (terms given by the authors on application) (redistribution: not allowed) |
+| License | Research use on request (terms given by the authors on application) (redistribution: not allowed) |
 | Size (est.) | 256.0 GB; 48.0B tokens counted (80.0B raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2003 to 2022 |
 | Updated | static (training snapshot) |
@@ -31,7 +31,7 @@ What a person can do:
 3. Put the files you receive in data/bbt-fincorpus/manual/.
 4. The open Duxiaoman FinCorpus (hf-duxiaoman-fincorpus) is a keyless alternative of similar scale.
 
-## Licence
+## License
 
 [Research use on request (terms given by the authors on application)](https://github.com/ssymmetry/BBT-FinCUGE-Application). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 None found. Searched: Paper text, authors' repositories and Hugging Face Hub search for a release; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

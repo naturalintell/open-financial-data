@@ -13,7 +13,7 @@ Monthly official oil and natural gas statistics reported by over 100 countries (
 | Homepage | [https://www.jodidata.org/](https://www.jodidata.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | JODI website terms of use (all rights reserved, no open licence) (redistribution: unknown) |
+| License | JODI website terms of use (all rights reserved, no open licence) (redistribution: unknown) |
 | Size (est.) | 944.7 MB; 352.0M tokens; tabular, high confidence |
 | Coverage | 2002-01 (oil), 2009 (gas) to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly official oil and natural gas statistics reported by over 100 countries (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [JODI website terms of use (all rights reserved, no open licence)](https://www.jodidata.org/terms-of-use.aspx). Redistribution: **unknown**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented
 - [DBnomics JODI mirror](https://db.nomics.world/) (consulted, see provider): DBnomics carries JODI series; not needed because the bulk files are keyless.
 - [jodi-data scripts on GitHub](https://github.com/search?q=jodi+oil+data&type=repositories) (not used, various): Small one-off downloaders of the same csvs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

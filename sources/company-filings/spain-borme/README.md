@@ -13,7 +13,7 @@ The daily gazette of the Spanish Commercial Register: every incorporation, appoi
 | Homepage | [https://www.boe.es/datosabiertos/api/api.php](https://www.boe.es/datosabiertos/api/api.php) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | BOE re-use conditions (Spanish open data, free re-use with attribution) (redistribution: conditional) |
+| License | BOE re-use conditions (Spanish open data, free re-use with attribution) (redistribution: conditional) |
 | Size (est.) | 7.0 GB; 1.8B tokens; text, medium confidence |
 | Coverage | 2009 (XML); PDFs from 1990s to present |
 | Updated | daily (Monday to Friday) |
@@ -31,7 +31,7 @@ The daily gazette of the Spanish Commercial Register: every incorporation, appoi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BOE re-use conditions (Spanish open data, free re-use with attribution)](https://www.boe.es/informacion/aviso_legal/index.php#reutilizacion). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; BOE asks for reasonable use. About 70 items per day
 - [funeslab/yabormeparser](https://github.com/funeslab/yabormeparser) (consulted, GPL-3.0): Parser for BORME PDFs and XML; GPL, so not copied.
 - [PabloCastellano/bormeparser](https://github.com/PabloCastellano/bormeparser) (consulted, GPL-3.0): Original BORME parser; GPL, not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

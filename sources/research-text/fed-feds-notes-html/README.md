@@ -13,7 +13,7 @@ Short research notes by Board staff, 50 to 95 a year since 2014, on bank lending
 | Homepage | [https://www.federalreserve.gov/econres/notes/feds-notes/default.htm](https://www.federalreserve.gov/econres/notes/feds-notes/default.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 105.0 MB; 3.5M tokens; text, low confidence |
 | Coverage | 2014 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Short research notes by Board staff, 50 to 95 a year since 2014, on bank lending
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 
 - [FEDS Notes RSS feed](https://www.federalreserve.gov/feeds/feds_notes.xml) (not used, US Government work): Newest items only; year indexes are complete.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

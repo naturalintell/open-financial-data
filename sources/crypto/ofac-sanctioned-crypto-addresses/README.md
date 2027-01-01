@@ -13,7 +13,7 @@ Per-currency text and JSON lists of every digital-currency address (about 1,075 
 | Homepage | [https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses](https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (extraction tool and repository); underlying OFAC SDN data is a US federal government work (redistribution: open) |
+| License | MIT (extraction tool and repository); underlying OFAC SDN data is a US federal government work (redistribution: open) |
 | Size (est.) | 87.5 KB; 5.6K tokens counted (28.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2018 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Per-currency text and JSON lists of every digital-currency address (about 1,075 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (extraction tool and repository); underlying OFAC SDN data is a US federal government work](https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses/blob/master/LICENSE). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - [0xB10C/ofac-sanctioned-digital-currency-addresses repository](https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses) (used, MIT): The data itself, regenerated from the SDN XML every night; the fetcher reads the 'lists' branch tarball.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

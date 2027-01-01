@@ -227,7 +227,7 @@ def cmd_show(args: argparse.Namespace) -> int:
         print(json.dumps(n, indent=1, ensure_ascii=False))
         return 0
     if n.get("ghost"):
-        print("%s: not catalogued yet (referenced by %s)" % (n["id"], ", ".join(n["wanted_by"])))
+        print("%s: not listed yet (referenced by %s)" % (n["id"], ", ".join(n["wanted_by"])))
         return 0
     size, lic, q, diff = n.get("size") or {}, n.get("license") or {}, n["quality"], n.get("difficulty") or {}
     print("%s\n%s  ·  %s  ·  %s  ·  %s" % (n.get("name"), n["id"], n.get("publisher"), n.get("jurisdiction"), n.get("vertical")))
@@ -237,7 +237,7 @@ def cmd_show(args: argparse.Namespace) -> int:
     if q["reasons"]:
         print("            held back by: " + "; ".join(q["reasons"]))
     print("difficulty  %s  %s" % (diff.get("level"), diff.get("notes", "")))
-    print("licence     %s (redistribution: %s)" % (lic.get("name"), lic.get("redistribution")))
+    print("license     %s (redistribution: %s)" % (lic.get("name"), lic.get("redistribution")))
     print(
         "size        %s, %s tokens counted (%s raw; %s, %s, confidence %s)"
         % (
@@ -326,7 +326,7 @@ def cmd_leads(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps({"wanted": wanted, "leads": g["leads"]}, indent=1, ensure_ascii=False))
         return 0
-    print("# Wanted: ids that existing sources link to, not catalogued yet")
+    print("# Wanted: ids that existing sources link to, not listed yet")
     for w in wanted:
         print("%-46s wanted by %s" % (w["id"], ", ".join(w["wanted_by"])))
     print("\n# Leads: %d datasets noticed while building other sources" % len(g["leads"]))
@@ -353,7 +353,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     lic = src.get("license") or {}
     mode = "a sample (limit %d)" % args.limit if args.limit else "the full dataset"
     print(
-        "Fetching %s of %s from %s\n  into %s\n  licence: %s (redistribution: %s)"
+        "Fetching %s of %s from %s\n  into %s\n  license: %s (redistribution: %s)"
         % (mode, sid, src.get("publisher"), out, lic.get("name"), lic.get("redistribution")),
         file=sys.stderr,
     )
@@ -379,9 +379,10 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     if args.json:
         print(json.dumps({"id": sid, "out": str(out), "files": len(files), "bytes": total, "result": result}, default=str))
         return 0
-    print("\nDone: %d file(s), %s in %s" % (len(files), human_bytes(total), out))
-    for p in files[:8]:
-        print("  %-60s %10s" % (p.relative_to(out).as_posix()[:60], human_bytes(p.stat().st_size)))
+    print("\nDone: %d file%s, %s in %s" % (len(files), "" if len(files) == 1 else "s", human_bytes(total), out))
+    names = [p.relative_to(out).as_posix()[:60] for p in files[:8]]
+    for name, p in zip(names, files):
+        print("  %-*s %10s" % (max(map(len, names)), name, human_bytes(p.stat().st_size)))
     if len(files) > 8:
         print("  ... and %d more" % (len(files) - 8))
     if result.get("notes"):
@@ -693,7 +694,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--include-setup", action="store_true", dest="include_setup", help="also list sources waiting on a key")
     p = add("stats", cmd_stats, "counts, sizes, token totals and quality grades")
     p.add_argument("--json", action="store_true")
-    p = add("leads", cmd_leads, "datasets known about but not catalogued yet: where to contribute", aliases=["frontier"])
+    p = add("leads", cmd_leads, "datasets known about but not listed yet: where to contribute", aliases=["frontier"])
     p.add_argument("--json", action="store_true")
 
     p = add("new", cmd_new, "scaffold a source: sources/<vertical>/<id>/{source.json,fetch.py}")

@@ -13,7 +13,7 @@ Text of about 5.2 million Japanese patent and utility model publications (1990s 
 | Homepage | [https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja\_patent](https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_patent) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (LLM-jp Corpus v4 sub-corpus ja\_patent) (redistribution: conditional) |
+| License | CC BY 4.0 (LLM-jp Corpus v4 sub-corpus ja\_patent) (redistribution: conditional) |
 | Size (est.) | 332.0 GB; 44.2B tokens counted (68.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1993 to 2021 |
 | Updated | static (LLM-jp Corpus v4 release) |
@@ -31,7 +31,7 @@ Text of about 5.2 million Japanese patent and utility model publications (1990s 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (LLM-jp Corpus v4 sub-corpus ja\_patent)](https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN; anonymous downloads, no documented limit
 - [LLM-jp Corpus v4](https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4) (consulted, CC BY 4.0 (ja\_patent)): Primary distribution and corpus README that names the JPO published data as source.
 - [Podtech/llm-jp-corpus-v4-ja\_patent (Hugging Face)](https://huggingface.co/datasets/Podtech/llm-jp-corpus-v4-ja_patent) (used, CC BY 4.0): The shard layout and listing endpoint used by the fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

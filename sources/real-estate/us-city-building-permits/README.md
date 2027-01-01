@@ -13,7 +13,7 @@ Building permit registers from four big city open data portals (Chicago, Seattle
 | Homepage | [https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu](https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | City open data portal terms of use (redistribution: conditional) |
+| License | City open data portal terms of use (redistribution: conditional) |
 | Size (est.) | 4.0 GB; 1.3B tokens; tabular, medium confidence |
 | Coverage | 1980 (Chicago; LA from 2020) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Building permit registers from four big city open data portals (Chicago, Seattle
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [City open data portal terms of use](https://data.cityofchicago.org/stories/s/Terms-of-Use/d4xu-ewuv). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Socrata throttles by IP without an app token; optional SOCRATA\_APP\
 - [Socrata SODA API](https://dev.socrata.com/) (used, terms of use): Official endpoints.
 - [Chicago and Seattle open data permit explorers](https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu) (consulted, terms of use): Dataset pages with column dictionaries.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

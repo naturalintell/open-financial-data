@@ -13,7 +13,7 @@ Layout-aware article text extracted from about 20 million public-domain US newsp
 | Homepage | [https://huggingface.co/datasets/dell-research-harvard/AmericanStories](https://huggingface.co/datasets/dell-research-harvard/AmericanStories) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (underlying scans public domain) (redistribution: open) |
+| License | CC BY 4.0 (underlying scans public domain) (redistribution: open) |
 | Size (est.) | 480.0 GB; 0 tokens counted (100.0B raw; marginal content counts zero); text, low confidence |
 | Coverage | 1774 to 1963 |
 | Updated | static (updated March 2025) |
@@ -31,7 +31,7 @@ Layout-aware article text extracted from about 20 million public-domain US newsp
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (underlying scans public domain)](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: Hugging Face CDN; no token needed for public datasets
 - [AmericanStories GitHub (dell-research-harvard)](https://github.com/dell-research-harvard/AmericanStories) (consulted, see repo): Pipeline and loading code; the fetcher reads the tar.gz files directly.
 - [biglam/AmericanStories-parquet](https://huggingface.co/datasets/biglam/AmericanStories-parquet) (consulted, CC BY 4.0): Parquet re-encoding with article text only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

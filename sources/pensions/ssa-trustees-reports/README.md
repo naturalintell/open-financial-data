@@ -13,7 +13,7 @@ The annual Trustees Reports on the Old-Age, Survivors and Disability Insurance t
 | Homepage | [https://www.ssa.gov/oact/TR/](https://www.ssa.gov/oact/TR/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 75.0 MB; 4.5M tokens; text, medium confidence |
 | Coverage | 1941 to 2026 |
 | Updated | annual (Trustees Report); periodic tables |
@@ -31,7 +31,7 @@ The annual Trustees Reports on the Old-Age, Survivors and Disability Insurance t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usa.gov/government-copyright). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: ssa.gov: HTTP 403 to non-browser clients (not bypassed). Wayback Mac
 - [Internet Archive Wayback Machine (raw id\_ captures of ssa.gov PDFs)](https://web.archive.org/) (used, Underlying works are US Government publications): Keyless mirror used for the fetcher; verified for 2011, 2013, 2017, 2024-2026.
 - [SSA OACT Trustees Reports archive](https://www.ssa.gov/oact/TR/historical/index.html) (consulted, US Gov): Official index; not reachable without a browser-like client.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

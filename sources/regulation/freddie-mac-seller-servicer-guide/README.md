@@ -6,14 +6,14 @@ Freddie Mac (Federal Home Loan Mortgage Corporation) · US · [Laws, rules & rul
 
 Freddie Mac's contract rulebook for lenders that sell and service mortgages: underwriting and eligibility, delivery, representations and warranties, repurchase remedies, servicing, default and foreclosure, plus the Bulletins that amend it. It defines what enters Freddie Mac mortgage pools and the buyback remedies that drive repurchase data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://guide.freddiemac.com/app/guide/](https://guide.freddiemac.com/app/guide/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
+| License | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
 | Size (est.) | —; 1.5M tokens; text, low confidence |
 | Coverage | 2000s to present |
 | Updated | monthly bulletins |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked. A human could ask Freddie Mac for written permission to collect the Guide, or use the Guide's own download and print options while logged in as an approved seller/servicer. The official version of the Guide is on AllRegs (subscription).
 
-## Licence
+## License
 
 [Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -66,7 +66,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and PyPI for guide.freddiemac.com scrapers; none found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

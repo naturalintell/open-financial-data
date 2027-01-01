@@ -13,7 +13,7 @@ The register of about 18,000 organisations that lobby the EU institutions: ident
 | Homepage | [https://transparency-register.europa.eu/](https://transparency-register.europa.eu/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | European Commission reuse notice (Decision 2011/833/EU; reuse with acknowledgement of source) (redistribution: conditional) |
+| License | European Commission reuse notice (Decision 2011/833/EU; reuse with acknowledgement of source) (redistribution: conditional) |
 | Size (est.) | 120.3 MB; 12.5M tokens; mixed, medium confidence |
 | Coverage | 2011 (register launch; the export holds current state, archived versions on data.europa.eu) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The register of about 18,000 organisations that lobby the EU institutions: ident
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [European Commission reuse notice (Decision 2011/833/EU; reuse with acknowledgement of source)](http://data.europa.eu/eli/dec/2011/833/oj). Redistribution: **conditional**.
 
@@ -102,7 +102,7 @@ Rate limit: None stated.
 - [pudo/transparency-register](https://github.com/pudo/transparency-register) (consulted, MIT): Older scraper for the HTML register; the XML export makes it unnecessary.
 - [emmapicaud/Scrape-the-EU-Transparency-register](https://github.com/emmapicaud/Scrape-the-EU-Transparency-register) (not used, MIT): Scrapes HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

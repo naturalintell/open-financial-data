@@ -13,7 +13,7 @@ World Integrated Trade Solution TradeStats: imports and exports by reporter, par
 | Homepage | [https://wits.worldbank.org/](https://wits.worldbank.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | WITS Terms and Conditions (UN Comtrade re-dissemination needs UNSD permission) (redistribution: not allowed) |
+| License | WITS Terms and Conditions (UN Comtrade re-dissemination needs UNSD permission) (redistribution: not allowed) |
 | Size (est.) | 9.0 GB; 900.0M tokens counted (3.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1988 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ World Integrated Trade Solution TradeStats: imports and exports by reporter, par
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [WITS Terms and Conditions (UN Comtrade re-dissemination needs UNSD permission)](https://wits.worldbank.org/wits/registration/TermsAndCondtions.aspx). Redistribution: **not allowed**.
 
@@ -84,7 +84,7 @@ Rate limit: Not documented; responses over a size cap are rejected (year=all wit
 - [wits (R/Python) wrappers on GitHub](https://github.com/search?q=wits.worldbank.org%2FAPI&type=code) (consulted, various): Small scripts calling the same URLs; none handle the size cap.
 - [pandasdmx](https://github.com/dr-leo/pandaSDMX) (not used, Apache-2.0): Generic SDMX client; WITS' non-standard endpoints work with plain URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

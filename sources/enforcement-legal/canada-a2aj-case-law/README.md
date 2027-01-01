@@ -13,7 +13,7 @@ About 295,000 decisions of Canadian federal and provincial courts and tribunals 
 | Homepage | [https://huggingface.co/datasets/a2aj/canadian-case-law](https://huggingface.co/datasets/a2aj/canadian-case-law) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | MIT (dataset wrapper); upstream court and tribunal terms vary (column upstream\_license) (redistribution: conditional) |
+| License | MIT (dataset wrapper); upstream court and tribunal terms vary (column upstream\_license) (redistribution: conditional) |
 | Size (est.) | 9.7 GB; 210.0M tokens; text, low confidence |
 | Coverage | 1877 (SCC); most courts 1995-2001 onward to present |
 | Updated | weekly to monthly (card says last updated 2026-12-06) |
@@ -31,7 +31,7 @@ About 295,000 decisions of Canadian federal and provincial courts and tribunals 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset wrapper); upstream court and tribunal terms vary (column upstream\_license)](https://huggingface.co/datasets/a2aj/canadian-case-law). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face Hub fair use.
 - [A2AJ dataset card and Refugee Law Lab Canadian legal data](https://huggingface.co/datasets/a2aj/canadian-case-law) (used, MIT): File layout, schema and court codes.
 - [a2aj.ca API](https://a2aj.ca/) (consulted, see site): Project site with search API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

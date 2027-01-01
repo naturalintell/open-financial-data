@@ -13,7 +13,7 @@ The SBA's published statistical workbooks on the Small Business Investment Compa
 | Homepage | [https://www.sba.gov/funding-programs/investment-capital/sbic-program-reports](https://www.sba.gov/funding-programs/investment-capital/sbic-program-reports) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.3 MB; 120.0K tokens; tabular, low confidence |
 | Coverage | FY2012 (state financing); 2020 (overview workbooks) to FY2025 |
 | Updated | quarterly and annual |
@@ -31,7 +31,7 @@ The SBA's published statistical workbooks on the Small Business Investment Compa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sba.gov/about-sba/open-government/about-the-sba-gov-website/#disclaimer). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: none published; shared 1 request/second host throttle
 
 None found. Searched: GitHub and PyPI search for SBIC report scrapers and SBA open data; none found. data.sba.gov lists no SBIC statistics dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

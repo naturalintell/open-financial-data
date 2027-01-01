@@ -13,7 +13,7 @@ The event stream of a company's life at the state registry: formations, assumed 
 | Homepage | [https://data.ny.gov/Government-Finance/Daily-Corporation-and-Other-Entity-Filing-Data/k4vb-judh](https://data.ny.gov/Government-Finance/Daily-Corporation-and-Other-Entity-Filing-Data/k4vb-judh) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open data (state portals, terms vary) (redistribution: conditional) |
+| License | Open data (state portals, terms vary) (redistribution: conditional) |
 | Size (est.) | 3.3 GB; 1.1B tokens counted (1.2B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990s (CO); rolling recent (NY daily); latest month (OR) to present |
 | Updated | daily (NY, CO); monthly (OR) |
@@ -31,7 +31,7 @@ The event stream of a company's life at the state registry: formations, assumed 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open data (state portals, terms vary)](https://data.ny.gov/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Socrata anonymous throttling; 50,000 rows per request
 
 - [Socrata SODA API (official)](https://dev.socrata.com/docs/queries/) (used, n/a): \$limit/\$offset/\$order=:id paging, same pattern as the sibling us-state-business-registries source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

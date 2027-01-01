@@ -13,7 +13,7 @@ Quarterly aggregates computed by the Philadelphia Fed from the confidential FR Y
 | Homepage | [https://www.philadelphiafed.org/surveys-and-data/large-bank-credit-card-and-mortgage-data](https://www.philadelphiafed.org/surveys-and-data/large-bank-credit-card-and-mortgage-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank publication (redistribution: conditional) |
+| License | Federal Reserve Bank publication (redistribution: conditional) |
 | Size (est.) | 31.0 KB; 20.0K tokens; tabular, medium confidence |
 | Coverage | 2012-Q3 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly aggregates computed by the Philadelphia Fed from the confidential FR Y
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank publication](https://www.philadelphiafed.org/legal). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented.
 
 None found. Searched: Philadelphia Fed data page, GitHub search 'large bank credit card and mortgage data' (none).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

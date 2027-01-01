@@ -13,7 +13,7 @@ Deduplicated, language-identified web text from Common Crawl in more than 1,000 
 | Homepage | [https://huggingface.co/datasets/HuggingFaceFW/fineweb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use (redistribution: conditional) |
+| License | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use (redistribution: conditional) |
 | Size (est.) | 200.0 GB; 9.0B tokens counted (90.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2025 |
 | Updated | irregular |
@@ -31,7 +31,7 @@ Deduplicated, language-identified web text from Common Crawl in more than 1,000 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use](https://opendatacommons.org/licenses/by/1-0/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Keyless; same Hugging Face limits as FineWeb.
 - [HuggingFace datatrove](https://github.com/huggingface/datatrove) (consulted, Apache-2.0): Pipeline code; not needed to download.
 - [HF datasets-server API](https://huggingface.co/docs/dataset-viewer/rows) (used, Apache-2.0): Rows and size endpoints for sampling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

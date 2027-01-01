@@ -13,7 +13,7 @@ Every on-chain governance proposal on about 130 Cosmos chains that expose the go
 | Homepage | [https://cosmos.directory/](https://cosmos.directory/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public blockchain data; proxy terms of cosmos.directory (redistribution: open) |
+| License | Public blockchain data; proxy terms of cosmos.directory (redistribution: open) |
 | Size (est.) | 60.0 MB; 3.8M tokens; mixed, medium confidence |
 | Coverage | 2019-01-01 to present |
 | Updated | continuous |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; minutes
 
-## Licence
+## License
 
 [Public blockchain data; proxy terms of cosmos.directory](https://cosmos.directory/). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: Public proxy; fetcher paces requests
 - [cosmos.directory](https://github.com/eco-stake/cosmos-directory) (used, MIT): Chain registry and REST proxy endpoints
 - [Cosmos SDK gov module REST](https://github.com/cosmos/cosmos-sdk/tree/main/x/gov) (used, Apache-2.0): Endpoint and pagination
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

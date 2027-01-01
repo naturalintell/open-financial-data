@@ -13,7 +13,7 @@ Full-text Taiwanese court judgments (civil, criminal, administrative, constituti
 | Homepage | [https://opendata.judicial.gov.tw/](https://opendata.judicial.gov.tw/) |
 | Access | api, registration |
 | Difficulty | 4 of 5 |
-| Licence | Taiwan Government Open Data License v1.0 (redistribution: conditional) |
+| License | Taiwan Government Open Data License v1.0 (redistribution: conditional) |
 | Size (est.) | 40.0 GB; 1.0B tokens; text, low confidence |
 | Coverage | 1996 to present |
 | Updated | daily (7-day change list); archive files by month |
@@ -39,7 +39,7 @@ Full-text Taiwanese court judgments (civil, criminal, administrative, constituti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Taiwan Government Open Data License v1.0](https://data.gov.tw/license). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: API answers only in a nightly window (about 00:00-06:00 Taiwan time)
 - [Judicial Yuan API specification](https://opendata.judicial.gov.tw/) (used, Government Open Data License v1.0): Auth, JList, JDoc flow implemented in fetch.py.
 - [GOV-TW/Judicial-OD](https://github.com/GOV-TW/Judicial-OD) (consulted, MIT): Describes the API, the 7-day JList window and the suspended monthly archives (2018 notes).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

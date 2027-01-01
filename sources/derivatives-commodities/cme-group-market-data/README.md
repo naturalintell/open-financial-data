@@ -13,7 +13,7 @@ CME Group is the largest derivatives exchange group (CME, CBOT, NYMEX, COMEX). I
 | Homepage | [https://www.cmegroup.com/market-data.html](https://www.cmegroup.com/market-data.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CME Group data terms (unconfirmed for the FTP files) (redistribution: unknown) |
+| License | CME Group data terms (unconfirmed for the FTP files) (redistribution: unknown) |
 | Size (est.) | 10.4 GB; 3.8B tokens; tabular, low confidence |
 | Coverage | 2008 (commodity swaps), 2009 (FX, rates), 2014 (credit, daily volume), 2020 (equity), 2023 (TCF) to present |
 | Updated | daily (SDR files also intraday cut-offs) |
@@ -31,7 +31,7 @@ CME Group is the largest derivatives exchange group (CME, CBOT, NYMEX, COMEX). I
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CME Group data terms (unconfirmed for the FTP files)](https://www.cmegroup.com/market-data/license-data.html). Redistribution: **unknown**.
 
@@ -90,7 +90,7 @@ Rate limit: None documented; anonymous FTP, fetcher pauses 0.2 s between files o
 - [CME Group Market Data API / DataMine](https://www.cmegroup.com/market-data/market-data-api.html) (consulted, CME proprietary): Paid routes for settlements, tick history and real-time data; not usable without a licence and not used.
 - [GitHub and PyPI search for CME scrapers](https://github.com/search?q=cmegroup+ftp+sdr&type=repositories) (not used, various): Found only website scrapers (which CME blocks and its terms forbid) and quote scripts; none for the FTP SDR files, so a small ftplib walker was written.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

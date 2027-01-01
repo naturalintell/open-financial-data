@@ -13,7 +13,7 @@ The complete archive of electronic SEC filings since 1993: quarterly full-index 
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 19.8 TB; 400.0B tokens; text, medium confidence |
 | Coverage | 1993 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ The complete archive of electronic SEC filings since 1993: quarterly full-index 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -233,7 +233,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [stanford-edgar-parser (Stanford EDGAR Filings Dataset parser)](https://github.com/Stanford-Advanced-FinTech-Lab-SAFTL/stanford-edgar-filings-dataset) (consulted, MIT): Converts raw EDGAR submissions (SGML, HTML, XML, plaintext, PDF) into MultiMarkdown and is the parser behind the 548.9B-token SEFD estimate. Run it over the Feed tarballs after download: pip install stanford-edgar-parser; stanford-edgar-parser path/to/filing.txt --to\_mmd. Collection itself is not part of the package, so fetch.py is still needed.
 - [BeanCounter (Wang and Levy, NeurIPS 2024)](https://github.com/bradfordlynch/beancounter) (consulted, not stated): Built from the same SEC daily archives; confirms the bulk route for whole-archive text. Pipeline described in the paper appendix, not released as runnable code.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

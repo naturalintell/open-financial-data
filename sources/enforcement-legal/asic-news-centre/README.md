@@ -13,7 +13,7 @@ Full text of ASIC media releases since 2001 (about 5,700 enforcement, licensing,
 | Homepage | [https://www.asic.gov.au/about-asic/news-centre/](https://www.asic.gov.au/about-asic/news-centre/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | ASIC website copyright notice (CC BY 3.0 AU for most content) (redistribution: conditional) |
+| License | ASIC website copyright notice (CC BY 3.0 AU for most content) (redistribution: conditional) |
 | Size (est.) | 34.0 MB; 8.0M tokens; text, medium confidence |
 | Coverage | 2001 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Full text of ASIC media releases since 2001 (about 5,700 enforcement, licensing,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ASIC website copyright notice (CC BY 3.0 AU for most content)](https://www.asic.gov.au/about-asic/dealing-with-asic/copyright-and-linking-to-our-websites/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: No documented limit; fetcher throttles 0.2 s per request
 
 - [ASIC sitemap.xml (robots.txt allows crawl)](https://www.asic.gov.au/sitemap.xml) (used, n/a): Used for URL discovery instead of the JavaScript search page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

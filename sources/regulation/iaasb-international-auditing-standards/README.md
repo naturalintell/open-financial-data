@@ -6,14 +6,14 @@ International Auditing and Assurance Standards Board (IAASB, IFAC) · Global · 
 
 The international auditing rulebook: ISA 200-720, quality management standards (ISQM 1 and 2), assurance standards (ISAE 3000, 3410 for GHG, 3000 sustainability assurance ISSA 5000) and related guidance. National standards in the UK, EU, Australia and many others are built on them; the sustainability assurance standard underpins CSRD and ISSB assurance.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.iaasb.org/publications](https://www.iaasb.org/publications) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | IFAC copyright (permission needed to reproduce) (redistribution: not allowed) |
+| License | IFAC copyright (permission needed to reproduce) (redistribution: not allowed) |
 | Size (est.) | 70.0 MB; 5.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | irregular |
@@ -24,7 +24,7 @@ The international auditing rulebook: ISA 200-720, quality management standards (
 
 There is no fetcher. The IAASB handbook is free to read but copyrighted by IFAC with reproduction restricted; bulk ingestion into a corpus needs IFAC's permission. It is catalogued, not fetched.
 
-## Licence
+## License
 
 [IFAC copyright (permission needed to reproduce)](https://www.ifac.org/about-ifac/copyright-permissions). Redistribution: **not allowed**.
 
@@ -58,7 +58,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

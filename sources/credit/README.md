@@ -59,4 +59,4 @@ Loans to households and firms: mortgages, consumer credit, small-business lendin
 | [UK Payment Systems Regulator: APP scam reimbursement dashboard and firm-level APP fraud performance data](uk-psr-app-scams-reimbursement-data/) | Quarterly aggregate data on authorised push payment (APP) scam claims and reimbursement over Faster Payments since the mandatory reimbursement rules… | Tested live | 2 | not allowed | 5.5 MB | 35.0K |
 | [Philadelphia Fed Large Bank Credit Card and Mortgage Data (Y-14M aggregates)](phil-fed-large-bank-credit-data/) | Quarterly aggregates computed by the Philadelphia Fed from the confidential FR Y-14M loan-level reports of the largest US banks: credit card… | Tested live | 1 | conditional | 31.0 KB | 20.0K |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

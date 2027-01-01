@@ -13,7 +13,7 @@ The NYC assessment roll: market value, actual and transitional assessed value, e
 | Homepage | [https://data.cityofnewyork.us/City-Government/Property-Valuation-and-Assessment-Data-Tax-Classes-1/8y4t-faws](https://data.cityofnewyork.us/City-Government/Property-Valuation-and-Assessment-Data-Tax-Classes-1/8y4t-faws) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
+| License | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
 | Size (est.) | 28.8 GB; 9.8B tokens; tabular, medium confidence |
 | Coverage | 2010 to present |
 | Updated | annual (roll), monthly (sales) |
@@ -31,7 +31,7 @@ The NYC assessment roll: market value, actual and transitional assessed value, e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: Socrata anonymous throttling; optional SOCRATA\_APP\_TOKEN
 - [nycdb](https://github.com/nycdb/nycdb) (consulted, AGPL-3.0): Loads DOF assessment and sales into Postgres; confirmed dataset ids. No code copied.
 - [NYC DOF Rolling Sales and Annualized Sales](https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page) (consulted, NYC open data terms): Official xlsx per borough per year for 2003-present; same data as the rolling Socrata set for recent years.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

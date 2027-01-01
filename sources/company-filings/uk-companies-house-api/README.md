@@ -13,7 +13,7 @@ The official keyed REST API to the UK register: company profile, officer appoint
 | Homepage | [https://developer.company-information.service.gov.uk/](https://developer.company-information.service.gov.uk/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | Open Government Licence v3.0 plus API terms of use (redistribution: conditional) |
+| License | Open Government Licence v3.0 plus API terms of use (redistribution: conditional) |
 | Size (est.) | 85.0 GB; 20.0B tokens counted (25.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1844 (register history; electronic detail from about 1990s) to present |
 | Updated | real time (streaming API) / daily |
@@ -39,7 +39,7 @@ The official keyed REST API to the UK register: company profile, officer appoint
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0 plus API terms of use](https://developer.company-information.service.gov.uk/developer-guidelines). Redistribution: **conditional**.
 
@@ -95,7 +95,7 @@ Rate limit: 600 requests per 5 minutes per key (about 2 per second).
 - [mrbrianevans/companies-stream-schemas](https://github.com/mrbrianevans/companies-stream-schemas) (consulted, MIT): Schemas of the streaming API events.
 - [companieshouse/streaming-api-stack](https://github.com/companieshouse/streaming-api-stack) (consulted, MIT): Publisher's own streaming service infrastructure; shows the stream endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

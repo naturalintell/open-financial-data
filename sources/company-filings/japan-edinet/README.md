@@ -13,7 +13,7 @@ EDINET is Japan's statutory electronic filing system: every annual securities re
 | Homepage | [https://disclosure2.edinet-fsa.go.jp/](https://disclosure2.edinet-fsa.go.jp/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | EDINET terms of use (Government of Japan Standard Terms of Use v2.0, CC BY 4.0-compatible) (redistribution: conditional) |
+| License | EDINET terms of use (Government of Japan Standard Terms of Use v2.0, CC BY 4.0-compatible) (redistribution: conditional) |
 | Size (est.) | 150.0 GB; 12.0B tokens; mixed, low confidence |
 | Coverage | 2016 (API serves \~10 years; archive site older) to present |
 | Updated | continuous (business days) |
@@ -39,7 +39,7 @@ EDINET is Japan's statutory electronic filing system: every annual securities re
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EDINET terms of use (Government of Japan Standard Terms of Use v2.0, CC BY 4.0-compatible)](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0030.html). Redistribution: **conditional**.
 
@@ -102,7 +102,7 @@ Rate limit: Not formally published; the FSA asks clients to be moderate. Fetcher
 - [chakki-works/xbrr](https://github.com/chakki-works/xbrr) (consulted, MIT): XBRL reader for EDINET documents (API layer is v1).
 - [FSA EDINET API specification v2](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html) (used, Gov. of Japan terms): Official request/response definitions the fetcher follows.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

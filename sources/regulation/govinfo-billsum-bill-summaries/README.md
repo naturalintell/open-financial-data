@@ -13,7 +13,7 @@ One record is the plain-English summary, written by the Congressional Research S
 | Homepage | [https://www.govinfo.gov/bulkdata/BILLSUM](https://www.govinfo.gov/bulkdata/BILLSUM) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 261.0 MB; 9.5M tokens counted (63.5M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2013 (113th Congress) to present |
 | Updated | continuous as CRS publishes summaries |
@@ -31,7 +31,7 @@ One record is the plain-English summary, written by the Congressional Research S
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No key. About 89,000 small files, one request each; keep to a few re
 - [unitedstates/congress (bill summaries scraper)](https://github.com/unitedstates/congress) (consulted, CC0): Scrapes summaries from govinfo BILLSUM; the bulk files can be fetched directly so no code was reused.
 - [GovInfo bulk data GitHub repo](https://github.com/usgpo/bulk-data) (consulted, public domain): Documents the BILLSUM XML schema and repository layout.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

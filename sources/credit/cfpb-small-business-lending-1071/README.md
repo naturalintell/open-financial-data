@@ -13,7 +13,7 @@ Section 1071 of Dodd-Frank requires lenders to report small-business credit appl
 | Homepage | [https://www.consumerfinance.gov/data-research/small-business-lending/](https://www.consumerfinance.gov/data-research/small-business-lending/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (cfpb/sbl-content repository); US Government work (redistribution: open) |
+| License | CC0 1.0 (cfpb/sbl-content repository); US Government work (redistribution: open) |
 | Size (est.) | 450.0 KB; 120.0K tokens; tabular, high confidence |
 | Coverage | 2024 (specification only) to specifications for the 2025 collection year; first data expected after 2028 |
 | Updated | annual (per rule; unverified) |
@@ -31,7 +31,7 @@ Section 1071 of Dodd-Frank requires lenders to report small-business credit appl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (cfpb/sbl-content repository); US Government work](https://github.com/cfpb/sbl-content/blob/main/LICENSE). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: GitHub API 60 unauthenticated requests per hour (the fetcher uses on
 
 - [cfpb/sbl-content](https://github.com/cfpb/sbl-content) (used, CC0-1.0): Supplements to the filing instructions guide: file spec and validation spec.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

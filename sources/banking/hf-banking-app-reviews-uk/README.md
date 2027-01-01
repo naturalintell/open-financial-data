@@ -13,7 +13,7 @@ pcatarino88 (Hugging Face), reviews from the Google Play store · GB · [Banking
 | Homepage | [https://huggingface.co/datasets/pcatarino88/banking-app-reviews-data](https://huggingface.co/datasets/pcatarino88/banking-app-reviews-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated on the dataset card (redistribution: unknown) |
+| License | No licence stated on the dataset card (redistribution: unknown) |
 | Size (est.) | 206.7 MB; 17.0M tokens; text, low confidence |
 | Coverage | 2024 to 2025-09 |
 | Updated | static snapshot (2025) |
@@ -31,7 +31,7 @@ pcatarino88 (Hugging Face), reviews from the Google Play store · GB · [Banking
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated on the dataset card](https://huggingface.co/datasets/pcatarino88/banking-app-reviews-data). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: Hugging Face CDN; datasets-server /rows API rate-limits (HTTP 429) a
 
 - [google-play-scraper (npm/PyPI)](https://github.com/JoMingyu/google-play-scraper) (not used, MIT): How such reviews are scraped; not used because it would breach Google Play terms and the dataset already exists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

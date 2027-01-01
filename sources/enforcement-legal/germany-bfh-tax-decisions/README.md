@@ -13,7 +13,7 @@ Every decision of the Bundesfinanzhof, Germany's supreme tax court, published si
 | Homepage | [https://www.rechtsprechung-im-internet.de/](https://www.rechtsprechung-im-internet.de/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | German official works (amtliche Werke, section 5 UrhG); free reuse of decisions (redistribution: conditional) |
+| License | German official works (amtliche Werke, section 5 UrhG); free reuse of decisions (redistribution: conditional) |
 | Size (est.) | 320.0 MB; 70.0M tokens; text, medium confidence |
 | Coverage | 2010 to present |
 | Updated | daily (new decisions added as the court publishes) |
@@ -31,7 +31,7 @@ Every decision of the Bundesfinanzhof, Germany's supreme tax court, published si
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [German official works (amtliche Werke, section 5 UrhG); free reuse of decisions](https://www.rechtsprechung-im-internet.de/jportal/portal/page/bsjrsprod.psml?doc.id=jpf_impressum). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: No key; throttled to 5 req/s by the shared helper. TOC is one 16 MB 
 - [floleuerer/deutsche-rechtsprechung-mcp](https://github.com/floleuerer/deutsche-rechtsprechung-mcp) (consulted, MIT): MCP server that reads the same rii-toc.xml and per-decision zip pattern; confirmed the URL scheme.
 - [Open Legal Data (openlegaldata.io)](https://static.openlegaldata.io/dumps/de/) (not used, ODC-By): Larger multi-court dump (all German courts) that includes BFH; heavier and a derived aggregate.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

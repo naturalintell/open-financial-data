@@ -13,7 +13,7 @@ Decision PDFs of the CBCA, the federal board that hears contractor claims agains
 | Homepage | [https://www.cbca.gov/decisions/](https://www.cbca.gov/decisions/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 52.0 MB; 8.8M tokens; text, low confidence |
 | Coverage | 2007 (CDA, travel, relocation lists; predecessor boards on a separate page) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Decision PDFs of the CBCA, the federal board that hears contractor claims agains
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cbca.gov/). Redistribution: **open**.
 
@@ -67,7 +67,7 @@ Rate limit: None published; one static list page per case family, one PDF per de
 
 - [Pile of Law (Henderson et al.)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (consulted, CC BY-NC-SA 4.0): Covers some federal agency decisions; did not find CBCA decisions listed as a subset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

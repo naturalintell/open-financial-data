@@ -13,7 +13,7 @@ Certified annual (N-CSR) and semi-annual (N-CSRS) shareholder reports of registe
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 320.0 GB; 0 tokens counted (9.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2003 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Certified annual (N-CSR) and semi-annual (N-CSRS) shareholder reports of registe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-edgar-downloader](https://pypi.org/project/sec-edgar-downloader/) (consulted, MIT): Per-company filing downloader; confirmed the Archives/edgar/data/\<CIK\>/\<accession\>.txt pattern.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

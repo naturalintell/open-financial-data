@@ -13,7 +13,7 @@ The text of certificates of incorporation, articles and bylaws that US issuers f
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US federal government work, public domain (SEC) (redistribution: open) |
+| License | US federal government work, public domain (SEC) (redistribution: open) |
 | Size (est.) | 3.5 GB; 30.0M tokens counted (600.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2004 to present |
 | Updated | continuous |
@@ -38,7 +38,7 @@ The text of certificates of incorporation, articles and bylaws that US issuers f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work, public domain (SEC)](https://www.sec.gov/privacy.htm#dissemination). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC EDGAR submissions API](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) (used, public domain): items field of the submissions arrays selects Item 5.03 filings.
 - [sec-api.io exhibit and item extractors](https://sec-api.io/docs/sec-filings-item-extraction-api) (not used, commercial API): Paid; confirms the structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

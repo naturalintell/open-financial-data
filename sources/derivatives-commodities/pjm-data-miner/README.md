@@ -13,7 +13,7 @@ PJM's Data Miner 2 API serves day-ahead and real-time hourly locational marginal
 | Homepage | [https://dataminer2.pjm.com/](https://dataminer2.pjm.com/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | PJM website terms (no open licence found) (redistribution: unknown) |
+| License | PJM website terms (no open licence found) (redistribution: unknown) |
 | Size (est.) | 190.0 GB; 56.0B tokens; tabular, low confidence |
 | Coverage | 2000s to present |
 | Updated | hourly to daily |
@@ -40,7 +40,7 @@ PJM's Data Miner 2 API serves day-ahead and real-time hourly locational marginal
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PJM website terms (no open licence found)](https://www.pjm.com/about-pjm/legal.aspx). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: Free tier about 6 requests per minute
 
 - [gridstatus](https://github.com/gridstatus/gridstatus) (consulted, BSD-3-Clause): PJM module shows endpoint use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

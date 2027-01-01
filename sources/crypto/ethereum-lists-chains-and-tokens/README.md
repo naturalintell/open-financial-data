@@ -13,7 +13,7 @@ The community registry of EVM chains (one JSON file per chain: chain id, native 
 | Homepage | [https://github.com/ethereum-lists/chains](https://github.com/ethereum-lists/chains) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (redistribution: open) |
+| License | MIT (redistribution: open) |
 | Size (est.) | 3.3 MB; 959.3K tokens; tabular, high confidence |
 | Coverage | 2017 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The community registry of EVM chains (one JSON file per chain: chain id, native 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT](https://github.com/ethereum-lists/chains/blob/master/LICENSE). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [ethereum-lists/chains repository](https://github.com/ethereum-lists/chains) (used, MIT)
 - [ethereum-lists/tokens repository](https://github.com/ethereum-lists/tokens) (used, MIT)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

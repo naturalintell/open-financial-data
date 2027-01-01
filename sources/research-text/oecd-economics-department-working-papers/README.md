@@ -6,14 +6,14 @@ Organisation for Economic Co-operation and Development · Global · [Research, n
 
 About 1,900 numbered working papers since 1980 from the OECD Economics Department on structural policy, fiscal and monetary policy, pensions, housing and financial markets. One record is one paper PDF. It would be primary international-organisation research text paired with OECD Data and the Economic Outlook.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.oecd.org/en/publications/serials/oecd-economics-department-working-papers\_18151973.html](https://www.oecd.org/en/publications/serials/oecd-economics-department-working-papers_18151973.html) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | OECD Terms and Conditions (CC BY 4.0 for most publications since 2022; earlier ones restricted) (redistribution: conditional) |
+| License | OECD Terms and Conditions (CC BY 4.0 for most publications since 2022; earlier ones restricted) (redistribution: conditional) |
 | Size (est.) | 3.0 GB; 35.0M tokens; text, low confidence |
 | Coverage | 1980 to present |
 | Updated | monthly |
@@ -24,7 +24,7 @@ About 1,900 numbered working papers since 1980 from the OECD Economics Departmen
 
 There is no fetcher. oecd.org returns HTTP 403 to the shared fetch helper for the series page and the publication pages (bot protection). A human route: download PDFs by hand from the series page, or use the OECD iLibrary / OECD Publications bulk licence enquiries (https://www.oecd.org/en/about/contact.html); metadata is in RePEc (oec:ecoaaa). Re-check: robots.txt does not forbid crawling but every page returns 403 to non-browser clients; the keyless Crossref REST API does list the series DOIs (prefix 10.1787) with metadata only, which is covered by crossref-works, so no full-text route exists.
 
-## Licence
+## License
 
 [OECD Terms and Conditions (CC BY 4.0 for most publications since 2022; earlier ones restricted)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -64,7 +64,7 @@ Rate limit: Requests from scripts receive HTTP 403 (verified with the shared fet
 
 - [RePEc series oec/ecoaaa](https://ideas.repec.org/s/oec/ecoaaa.html) (consulted, site terms): Metadata route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

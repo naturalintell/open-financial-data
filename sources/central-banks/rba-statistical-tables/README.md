@@ -13,7 +13,7 @@ Reserve Bank of Australia · AU · [Central banks & monetary policy](../)
 | Homepage | [https://www.rba.gov.au/statistics/tables/](https://www.rba.gov.au/statistics/tables/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | RBA copyright notice (CC BY 4.0 for most content) (redistribution: open) |
+| License | RBA copyright notice (CC BY 4.0 for most content) (redistribution: open) |
 | Size (est.) | 13.4 MB; 5.7M tokens; tabular, high confidence |
 | Coverage | 1959 to present |
 | Updated | daily to quarterly depending on table |
@@ -31,7 +31,7 @@ Reserve Bank of Australia · AU · [Central banks & monetary policy](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [RBA copyright notice (CC BY 4.0 for most content)](https://www.rba.gov.au/copyright/). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; CDN rejects a User-Agent containing 'corpora' (HTTP
 
 - [readrba (R package)](https://github.com/MattCowgill/readrba) (consulted, MIT): Confirms the /statistics/tables/csv/ layout and series conventions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

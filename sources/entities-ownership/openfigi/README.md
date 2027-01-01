@@ -13,7 +13,7 @@ The open FIGI symbology: for each instrument the 12-character FIGI, composite an
 | Homepage | [https://www.openfigi.com/api](https://www.openfigi.com/api) |
 | Access | api, no key |
 | Difficulty | 4 of 5 |
-| Licence | MIT-style open standard (FIGI symbology); OpenFIGI API terms of use (redistribution: open) |
+| License | MIT-style open standard (FIGI symbology); OpenFIGI API terms of use (redistribution: open) |
 | Size (est.) | 21.2 GB; 6.4B tokens; tabular, low confidence |
 | Coverage | 2009 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ The open FIGI symbology: for each instrument the 12-character FIGI, composite an
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT-style open standard (FIGI symbology); OpenFIGI API terms of use](https://www.openfigi.com/about/faq). Redistribution: **open**.
 
@@ -115,7 +115,7 @@ Rate limit: Keyless: 5 filter/search requests per minute (100 rows each) and 25 
 - [OpenFIGI API documentation (official)](https://www.openfigi.com/api/documentation) (used, MIT-style / API terms): Filter, search and mapping endpoint contracts and rate limits.
 - [OpenFIGI/api-examples](https://github.com/OpenFIGI/api-examples) (consulted, Apache-2.0): Official examples; the fetcher uses the same JSON bodies.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

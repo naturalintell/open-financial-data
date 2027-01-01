@@ -164,4 +164,4 @@ Working papers, journals, books, news, transcripts and web text about finance an
 | [German historical newspaper pages with Deutsche Digitale Bibliothek metadata, 1700s-1950 (storytracer German-PD-Newspapers, Hugging Face), finance share](storytracer-german-pd-newspapers/) | One record is one newspaper page (OCR text) from the Deutsche Digitale Bibliothek newspaper portal, with issue id, date, newspaper title, page… | Tested live | 1 | open | 75.5 GB | 0 |
 | [Wikimedia daily pageviews for finance and economics articles (REST API)](wikimedia-pageviews-finance-articles/) | Daily human pageview counts since July 2015 for the English Wikipedia articles in finance, banking, regulation, central-bank, crisis and economics… | Tested live | 1 | open | 1.7 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

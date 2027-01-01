@@ -13,7 +13,7 @@ Page and document text of the websites of the US financial regulators and statis
 | Homepage | [https://huggingface.co/datasets/alea-institute/kl3m-data-dotgov](https://huggingface.co/datasets/alea-institute/kl3m-data-dotgov) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material (redistribution: open) |
+| License | CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material (redistribution: open) |
 | Size (est.) | 20.0 GB; 1.0B tokens counted (2.6B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to 2025 |
 | Updated | static snapshot (kl3m-data 2025) |
@@ -31,7 +31,7 @@ Page and document text of the websites of the US financial regulators and statis
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (KL3M compilation); underlying documents are US federal government works (public domain) or other openly licensed material](https://huggingface.co/datasets/alea-institute/kl3m-data-snapshot-20250324). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: Hugging Face CDN, no key
 - [alea-institute/kl3m-004-128k-cased tokenizer](https://huggingface.co/alea-institute/kl3m-004-128k-cased) (used, CC-BY-4.0 (model card)): tokenizer.json is a byte-level BPE; fetch.py contains a stdlib decoder that turns token ids back into text.
 - [Per-host KL3M repos on Hugging Face](https://huggingface.co/alea-institute) (used, CC-BY-4.0): The fetcher addresses these repos directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

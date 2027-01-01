@@ -13,7 +13,7 @@ Rule 17g-7(b) forces every NRSRO to publish, monthly and in XBRL (ROCR taxonomy)
 | Homepage | [https://www.sec.gov/data-research/structured-data/rating-history-files-publication-guide](https://www.sec.gov/data-research/structured-data/rating-history-files-publication-guide) |
 | Access | scrape, no key |
 | Difficulty | 4 of 5 |
-| Licence | Public disclosure under SEC Rule 17g-7(b); each agency's website terms apply (redistribution: unknown) |
+| License | Public disclosure under SEC Rule 17g-7(b); each agency's website terms apply (redistribution: unknown) |
 | Size (est.) | 309.7 MB; 14.0M tokens; tabular, medium confidence |
 | Coverage | 2012-06 (obligor and issuer histories since the rule's lookback) to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Rule 17g-7(b) forces every NRSRO to publish, monthly and in XBRL (ROCR taxonomy)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public disclosure under SEC Rule 17g-7(b); each agency's website terms apply](https://www.sec.gov/files/rules/final/2014/34-72936.pdf). Redistribution: **unknown**.
 
@@ -90,7 +90,7 @@ Rate limit: One zip per agency per month
 - [SEC Rating History Files Publication Guide](https://www.sec.gov/data-research/structured-data/rating-history-files-publication-guide) (used, US Government): Defines instance and zip layout; used to confirm the parsed archives.
 - [Municipal Rating Explorer (muni-rating-explorer.onrender.com)](https://muni-rating-explorer.onrender.com/) (consulted, unspecified): Shows that Fitch, KBRA, Moody's and S&P 17g-7 files were successfully collected for municipal issuers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

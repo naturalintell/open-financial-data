@@ -13,7 +13,7 @@ About 1,500 development and macro indicators for 265 economies and aggregates, 1
 | Homepage | [https://datatopics.worldbank.org/world-development-indicators/](https://datatopics.worldbank.org/world-development-indicators/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 285.0 MB; 119.0M tokens; tabular, high confidence |
 | Coverage | 1960 to present |
 | Updated | quarterly (major update in July, minor updates Dec/Mar/Sep) |
@@ -31,7 +31,7 @@ About 1,500 development and macro indicators for 265 economies and aggregates, 1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -124,7 +124,7 @@ Rate limit: No key. The API paginates (per\_page up to 1000); the shared client 
 - [World Bank Data API documentation (official)](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589) (used, World Bank terms): Endpoint patterns.
 - [DataBank bulk download (official)](https://databank.worldbank.org/source/world-development-indicators) (used, World Bank terms): The WDI\_CSV.zip bulk file path.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

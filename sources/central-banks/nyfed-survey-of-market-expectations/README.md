@@ -13,7 +13,7 @@ Before each FOMC meeting the New York Fed surveys primary dealers (SPD) and a wi
 | Homepage | [https://www.newyorkfed.org/markets/market-intelligence/survey-of-market-expectations](https://www.newyorkfed.org/markets/market-intelligence/survey-of-market-expectations) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | New York Fed website terms of use (redistribution: conditional) |
+| License | New York Fed website terms of use (redistribution: conditional) |
 | Size (est.) | 123.0 MB; 8.0M tokens; mixed, low confidence |
 | Coverage | 2011 to present |
 | Updated | before each FOMC meeting (8 per year) |
@@ -31,7 +31,7 @@ Before each FOMC meeting the New York Fed surveys primary dealers (SPD) and a wi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [New York Fed website terms of use](https://www.newyorkfed.org/termsofuse). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Static files; be polite.
 - [NY Fed Survey of Market Expectations page](https://www.newyorkfed.org/markets/market-intelligence/survey-of-market-expectations) (used, NY Fed terms): Link list.
 - [NY Fed markets API (primary dealer statistics)](https://markets.newyorkfed.org/static/docs/markets-api.html) (consulted, NY Fed terms): Dealer positions are in nyfed-markets-data; this is the survey.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

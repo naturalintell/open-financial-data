@@ -13,7 +13,7 @@ About 860 BIS publications other than Working Papers: the Quarterly Review issue
 | Homepage | [https://www.bis.org/publ/index.htm](https://www.bis.org/publ/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS terms and conditions (non-commercial redistribution; limited extracts with source cited) (redistribution: conditional) |
+| License | BIS terms and conditions (non-commercial redistribution; limited extracts with source cited) (redistribution: conditional) |
 | Size (est.) | 2.2 GB; 33.3M tokens counted (37.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2000 to present |
 | Updated | weekly to quarterly |
@@ -31,7 +31,7 @@ About 860 BIS publications other than Working Papers: the Quarterly Review issue
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS terms and conditions (non-commercial redistribution; limited extracts with source cited)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; fetcher throttles per host.
 - [bis-working-papers (sibling source, same sitemap approach)](https://www.bis.org/default/sitemap.xml) (used, BIS terms): Sitemap and .pdf suffix pattern taken from the working-papers fetcher in this repo.
 - [BIS Data Portal / bulk statistics](https://data.bis.org/bulkdownload) (not used, BIS terms): Numeric data, catalogued as bis-statistics.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

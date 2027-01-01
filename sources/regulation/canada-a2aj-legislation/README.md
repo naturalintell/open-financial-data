@@ -13,7 +13,7 @@ About 26,400 statutes and regulations of Canada and the provinces and territorie
 | Homepage | [https://huggingface.co/datasets/a2aj/canadian-laws](https://huggingface.co/datasets/a2aj/canadian-laws) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | MIT (dataset wrapper); statutes under Crown copyright reproduction licences (redistribution: conditional) |
+| License | MIT (dataset wrapper); statutes under Crown copyright reproduction licences (redistribution: conditional) |
 | Size (est.) | 2.2 GB; 75.0M tokens; text, low confidence |
 | Coverage | current consolidated law to present |
 | Updated | monthly (dump dates in the repository) |
@@ -31,7 +31,7 @@ About 26,400 statutes and regulations of Canada and the provinces and territorie
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset wrapper); statutes under Crown copyright reproduction licences](https://huggingface.co/datasets/a2aj/canadian-laws). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face Hub fair use.
 - [A2AJ dataset card](https://huggingface.co/datasets/a2aj/canadian-laws) (used, MIT): File layout and schema.
 - [Justice Laws Website XML (laws-lois.justice.gc.ca)](https://laws-lois.justice.gc.ca/eng/XML/Legis.zip) (consulted, Government of Canada reproduction licence): Official federal XML upstream; timed out from the machine used for testing.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The rulebook for filing on EDGAR: Volume I (registration), Volume II (EDGAR fili
 | Homepage | [https://www.sec.gov/edgar/filermanual](https://www.sec.gov/edgar/filermanual) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 150.0 MB; 2.5M tokens; text, low confidence |
 | Coverage | current plus recent past versions to present |
 | Updated | several releases a year |
@@ -37,7 +37,7 @@ The rulebook for filing on EDGAR: Volume I (registration), Volume II (EDGAR fili
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 
 - [sec-api / sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (not used, MIT): Downloads filings, not manuals.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

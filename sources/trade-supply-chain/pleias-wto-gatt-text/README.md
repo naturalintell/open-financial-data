@@ -13,7 +13,7 @@ One record is one WTO or GATT document as text: 672,122 WTO documents (1995-2024
 | Homepage | [https://huggingface.co/datasets/PleIAs/WTO-Text](https://huggingface.co/datasets/PleIAs/WTO-Text) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 (PleIAs cards); WTO documents are public (redistribution: open) |
+| License | CC0 (PleIAs cards); WTO documents are public (redistribution: open) |
 | Size (est.) | 12.5 GB; 900.0M tokens; text, low confidence |
 | Coverage | 1946 to 2024 |
 | Updated | static snapshot (July 2024) |
@@ -31,7 +31,7 @@ One record is one WTO or GATT document as text: 672,122 WTO documents (1995-2024
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 (PleIAs cards); WTO documents are public](https://huggingface.co/datasets/PleIAs/WTO-Text). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face anonymous download limits
 - [Hugging Face Hub tree API and dataset viewer API (first-rows)](https://huggingface.co/docs/dataset-viewer/first_rows) (used, Apache-2.0 (docs)): The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

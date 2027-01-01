@@ -13,7 +13,7 @@ Itemised campaign money for Washington State and local campaigns for roughly the
 | Homepage | [https://data.wa.gov/Politics/Contributions-to-Candidates-and-Political-Committees/kv7h-kjye](https://data.wa.gov/Politics/Contributions-to-Candidates-and-Political-Committees/kv7h-kjye) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public Domain per portal metadata (contributions); expenditures "See Terms of Use"; statutory limit on commercial use of donor lists (redistribution: conditional) |
+| License | Public Domain per portal metadata (contributions); expenditures "See Terms of Use"; statutory limit on commercial use of donor lists (redistribution: conditional) |
 | Size (est.) | 3.2 GB; 1.1B tokens; tabular, medium confidence |
 | Coverage | rolling 10-year window (earliest election\_year 2007) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Itemised campaign money for Washington State and local campaigns for roughly the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Domain per portal metadata (contributions); expenditures "See Terms of Use"; statutory limit on commercial use of donor lists](https://data.wa.gov/Politics/Contributions-to-Candidates-and-Political-Committe/kv7h-kjye). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

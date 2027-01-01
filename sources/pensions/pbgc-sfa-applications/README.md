@@ -13,7 +13,7 @@ Redacted applications by distressed multiemployer union pension plans for Americ
 | Homepage | [https://www.pbgc.gov/arp-sfa/applications](https://www.pbgc.gov/arp-sfa/applications) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain); contains plan-submitted data (redistribution: open) |
+| License | US Government work (public domain); contains plan-submitted data (redistribution: open) |
 | Size (est.) | 5.1 GB; 25.0M tokens; mixed, low confidence |
 | Coverage | 2021 to present |
 | Updated | weekly (Fridays) |
@@ -31,7 +31,7 @@ Redacted applications by distressed multiemployer union pension plans for Americ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); contains plan-submitted data](https://www.pbgc.gov/about/privacy-and-security/website-policies). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; fetcher throttles per host
 
 - [PBGC SFA status workbook](https://www.pbgc.gov/sites/default/files/documents/sfa-application-status-current.xlsx) (used, US Gov): Official machine-readable list, saved alongside the scraped table.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

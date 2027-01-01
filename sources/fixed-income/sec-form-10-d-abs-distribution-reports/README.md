@@ -13,7 +13,7 @@ Distribution reports filed by every SEC-registered asset-backed issuer (auto, cr
 | Homepage | [https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=10-D](https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=10-D) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government public records (SEC EDGAR) (redistribution: open) |
+| License | US Government public records (SEC EDGAR) (redistribution: open) |
 | Size (est.) | 58.0 GB; 0 tokens counted (7.0B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2006 to present |
 | Updated | daily (monthly per trust) |
@@ -39,7 +39,7 @@ Distribution reports filed by every SEC-registered asset-backed issuer (auto, cr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government public records (SEC EDGAR)](https://www.sec.gov/os/webmaster-faq#developers). Redistribution: **open**.
 
@@ -87,7 +87,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Per-ticker downloader; the quarterly form.gz index approach used here scales better for a form-type sweep.
 - [EDGAR full-index documentation](https://www.sec.gov/Archives/edgar/full-index/) (used, US Government): Index file layout and paths.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

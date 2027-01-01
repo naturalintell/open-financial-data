@@ -6,14 +6,14 @@ FINRA · US · [Fixed income & securitization](../)
 
 FINRA's published statistics from the Trade Reporting and Compliance Engine: the annual TRACE Fact Book (PDF) since 2012 and, for corporate bonds, agency securities and securitized products, annual Issue, Participant and Transaction Information workbooks (counts of bonds and trades, par value traded by size, rating, sector and customer type), FINRA-Bloomberg bond index workbooks, and quarterly summary tables through the current quarter. It is the open, aggregated record of US OTC bond market activity underlying the trade-level TRACE data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/filing-reporting/trace/trace-fact-book](https://www.finra.org/filing-reporting/trace/trace-fact-book) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA website terms of use (free download; TRACE data licensing separate) (redistribution: conditional) |
+| License | FINRA website terms of use (free download; TRACE data licensing separate) (redistribution: conditional) |
 | Size (est.) | 215.0 MB; 3.1M tokens counted (3.5M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2012 to present |
 | Updated | quarterly (tables), annual (Fact Book) |
@@ -31,7 +31,7 @@ What a person can do:
 3. Alternatively download the files by hand in a browser one at a time under the personal/professional terms, or use the FINRA Data API after accepting its terms yourself in the developer console (https://developer.finra.org).
 4. Once written permission is on file, restore a fetcher from git history or write one against the endpoints listed in this source and re-run ./ofd test \<id\>.
 
-## Licence
+## License
 
 [FINRA website terms of use (free download; TRACE data licensing separate)](https://www.finra.org/terms-of-use). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: FINRA answered HTTP 429 to a burst of requests; the shared client th
 - [FINRA TRACE Fact Book pages](https://www.finra.org/filing-reporting/trace/trace-fact-book) (used, FINRA terms): Official page listing files.
 - [FINRA Data API (fixedIncomeMarket)](https://developer.finra.org/docs) (consulted, FINRA terms): Needs credentials; covered by finra-trace-aggregates.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

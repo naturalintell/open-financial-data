@@ -13,7 +13,7 @@ One row per federal procurement notice (solicitation, presolicitation, sources s
 | Homepage | [https://sam.gov/data-services/Contract%20Opportunities](https://sam.gov/data-services/Contract%20Opportunities) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); contact fields are personal data (redistribution: open) |
+| License | US Government work (public domain); contact fields are personal data (redistribution: open) |
 | Size (est.) | 232.7 MB; 54.9M tokens counted (61.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2008 (earliest notice observed in the file) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One row per federal procurement notice (solicitation, presolicitation, sources s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); contact fields are personal data](https://sam.gov/data-services). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None published; single static file on S3.
 - [GSA SAM.gov data services (official extract)](https://sam.gov/data-services/Contract%20Opportunities) (used, public domain): The official data.gov bulk extract URL and column layout.
 - [GSA/sam-api and SAM.gov Get Opportunities Public API](https://open.gsa.gov/api/get-opportunities-public-api/) (consulted, public domain): Official API needs a free key and allows 10 requests per day without a role; the bulk CSV makes it unnecessary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Reserve Bank of India · IN · [Central banks & monetary policy](../)
 
 Monthly tables of India's payment systems: RTGS, NEFT, UPI, IMPS, NACH, card payments by issuing bank, PPI wallets, mobile banking, ATM and POS infrastructure, volumes and values. Each month is an Excel file and a PDF. It is the official record of the largest instant-payment network in the world.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.rbi.org.in/Scripts/PSIUserView.aspx](https://www.rbi.org.in/Scripts/PSIUserView.aspx) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | RBI website terms (redistribution: unknown) |
+| License | RBI website terms (redistribution: unknown) |
 | Size (est.) | —; 3.0M tokens; tabular, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly |
@@ -24,7 +24,7 @@ Monthly tables of India's payment systems: RTGS, NEFT, UPI, IMPS, NACH, card pay
 
 There is no fetcher. rbidocs.rbi.org.in serves a TSPD bot-challenge HTML page to non-browser clients for both XLSX and PDF files. A person can download each month from the index page, or RBI's DBIE data warehouse (data.rbi.org.in) can be tried for the same series. Re-checked 2026-12-12: the index page (PSIUserView.aspx) fetches fine and lists the file links, but every rbidocs.rbi.org.in file still returns the 48 kB challenge HTML with or without a Referer; data.rbi.org.in (DBIE) was showing a scheduled-maintenance page, so that alternative could not be tested.
 
-## Licence
+## License
 
 [RBI website terms](https://www.rbi.org.in/Scripts/Disclaimer.aspx). Redistribution: **unknown**.
 
@@ -66,7 +66,7 @@ Rate limit: Unknown
 
 - [RBI DBIE (Database on Indian Economy)](https://data.rbi.org.in/) (not used, RBI terms): Alternative route for the same series; not tested.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

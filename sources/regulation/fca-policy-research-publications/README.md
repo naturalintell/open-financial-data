@@ -6,14 +6,14 @@ Financial Conduct Authority · GB · [Laws, rules & rulemaking](../)
 
 The FCA's rule-making and research output as PDFs: consultation papers (CP), policy statements (PS), finalised guidance, discussion papers, market studies and thematic reviews, Dear CEO and portfolio letters, occasional papers, research notes, impact assessments, Board minutes, speech transcripts and Financial Lives surveys. These explain why rules in the Handbook exist and how the regulator reads each market, and they are the closest UK analogue to SEC releases and Fed SR letters.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fca.org.uk/publications](https://www.fca.org.uk/publications) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FCA website copyright notice (personal or internal use only) (redistribution: not allowed) |
+| License | FCA website copyright notice (personal or internal use only) (redistribution: not allowed) |
 | Size (est.) | 2.7 GB; 50.0M tokens; text, low confidence |
 | Coverage | 2000s (FSA/FCA archive) to present |
 | Updated | daily |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked. Ask the FCA for written consent to collect its publications (contact via https://www.fca.org.uk/contact). Individual PDFs can be read one at a time in a browser from https://www.fca.org.uk/publications. The FCA Handbook has a licensed API route (see fca-handbook).
 
-## Licence
+## License
 
 [FCA website copyright notice (personal or internal use only)](https://www.fca.org.uk/legal). Redistribution: **not allowed**.
 
@@ -73,7 +73,7 @@ Rate limit: n/a (blocked)
 
 - [FCA sitemap-main.xml (allowed in robots.txt)](https://www.fca.org.uk/sitemap.xml) (used, n/a): Enumerates /publication/\<type\>/ PDFs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per option contract per day or minute for Indian index options, with exp
 | Homepage | [https://huggingface.co/datasets/rissin/nse-options-intraday](https://huggingface.co/datasets/rissin/nse-options-intraday) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Hugging Face licence tag 'other' (NSE and Upstox data; redistribution per source terms) (redistribution: unknown) |
+| License | Hugging Face licence tag 'other' (NSE and Upstox data; redistribution per source terms) (redistribution: unknown) |
 | Size (est.) | 37.5 GB; 15.4B tokens; tabular, medium confidence |
 | Coverage | 2001 to 2026-06 |
 | Updated | irregular |
@@ -31,7 +31,7 @@ One row per option contract per day or minute for Indian index options, with exp
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Hugging Face licence tag 'other' (NSE and Upstox data; redistribution per source terms)](https://huggingface.co/datasets/rissin/nse-options-intraday). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face CDN; anonymous downloads are rate limited per IP, helpe
 - [Hugging Face datasets-server and Hub tree API](https://huggingface.co/docs/dataset-viewer) (used, Hugging Face terms): Helper approach reused from the other Hugging Face sources.
 - [rissin/nse-options-intraday dataset card](https://huggingface.co/datasets/rissin/nse-options-intraday) (consulted, see card): Schema and row counts read from the card and the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

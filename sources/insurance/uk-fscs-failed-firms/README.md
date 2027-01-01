@@ -13,7 +13,7 @@ Financial Services Compensation Scheme pages for about 1,000 failed UK financial
 | Homepage | [https://www.fscs.org.uk/making-a-claim/failed-firms/](https://www.fscs.org.uk/making-a-claim/failed-firms/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FSCS website terms (copyright FSCS) (redistribution: unknown) |
+| License | FSCS website terms (copyright FSCS) (redistribution: unknown) |
 | Size (est.) | 197.0 MB; 850.0K tokens; text, medium confidence |
 | Coverage | 2001 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Financial Services Compensation Scheme pages for about 1,000 failed UK financial
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FSCS website terms (copyright FSCS)](https://www.fscs.org.uk/terms-and-conditions/). Redistribution: **unknown**.
 

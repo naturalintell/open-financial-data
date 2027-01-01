@@ -13,7 +13,7 @@ The CFPB's examiner manual (UDAAP, mortgage, TILA/Reg Z, ECOA/Reg B, HMDA/Reg C,
 | Homepage | [https://www.consumerfinance.gov/compliance/supervision-examinations/](https://www.consumerfinance.gov/compliance/supervision-examinations/) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 14.0 MB; 1.0M tokens; text, medium confidence |
 | Coverage | 2012 to present |
 | Updated | several updates a year |
@@ -31,7 +31,7 @@ The CFPB's examiner manual (UDAAP, mortgage, TILA/Reg Z, ECOA/Reg B, HMDA/Reg C,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.consumerfinance.gov/about-us/legal-disclaimer/). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: consumerfinance.gov and files.consumerfinance.gov returns HTTP 403 t
 
 - [Internet Archive Wayback Machine availability API](https://archive.org/help/wayback_api.php) (used, service terms; archived content keeps the publisher's status): Used to find the newest capture of each page and PDF; raw bytes via the id\_ URL form.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

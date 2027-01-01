@@ -7,7 +7,7 @@ Read this first. It is the map of the repo for any coding agent (Claude Code, Co
 A directory of public financial data sources. One folder per source:
 
 ```
-sources/<vertical>/<id>/source.json   the record: licence, access, size estimate, difficulty, relationships
+sources/<vertical>/<id>/source.json   the record: license, access, size estimate, difficulty, relationships
 sources/<vertical>/<id>/fetch.py      the fetcher: fetch(out_dir, limit=None)
 sources/<vertical>/<id>/test.json     evidence from the last live test (written by ./ofd test, never by hand)
 sources/<vertical>/<id>/README.md     generated page (do not edit)
@@ -16,14 +16,14 @@ sources/<vertical>/<id>/README.md     generated page (do not edit)
 The repo holds the map and the fetch code, not the data. Ids are unique across verticals, so every command takes a bare id.
 
 ```
-src/ofd/            the package: catalog, quality, http client, test harness, page generator, CLI, viewer server
+src/ofd/            the package: catalog, quality, http client, test harness, page generator, website, CLI
 src/ofd/kit/        helpers shared by fetchers (EDGAR indexes, Hugging Face, Socrata, CKAN, archive.org, ...)
 tests/              unit tests, no network
-viewer/index.html   the viewer: one file, no build step, in the style of natural.inc, where the maintainers host it
+viewer/             the website's front end: templates, one stylesheet, four scripts, no build step (docs/viewer.md)
 taxonomy.json       verticals, edge types, difficulty rubric
 collections.json    curated cuts; each becomes collections/<slug>.md
 catalog/            generated: index.jsonl, sources.csv, setup.md, credits.md
-docs/               adding-a-source, methodology, access-policy, how-it-was-built, viewer
+docs/               using-the-data, adding-a-source, methodology, access-policy, how-it-was-built, viewer (the website)
 ```
 
 ## Pick your task
@@ -31,9 +31,10 @@ docs/               adding-a-source, methodology, access-policy, how-it-was-buil
 | You were asked to | Read | Then |
 |---|---|---|
 | Add or repair a source | [docs/adding-a-source.md](docs/adding-a-source.md) | `./ofd search`, `./ofd new`, `./ofd test`, `./ofd build`, `./ofd check` |
-| Check estimates, licences, overlaps | [docs/methodology.md](docs/methodology.md) | edit `source.json`; `./ofd test <id>` after any fetcher change |
+| Check estimates, licenses, overlaps | [docs/methodology.md](docs/methodology.md) | edit `source.json`; `./ofd test <id>` after any fetcher change |
 | Collect data | "Collecting" below | `./ofd plan`, `./ofd fetch <id>` |
-| Change the tooling or viewer | `src/ofd/`, `viewer/index.html` | `python3 -m unittest discover -s tests`, `./ofd check` |
+| Change the tooling | `src/ofd/` | `python3 -m unittest discover -s tests`, `./ofd check` |
+| Change the website | [docs/viewer.md](docs/viewer.md) | `python3 -m unittest discover -s tests`, `./ofd check` |
 
 ## Commands
 
@@ -46,14 +47,14 @@ Everything goes through `./ofd` (Python 3.9+, standard library only, nothing to 
 ./ofd list [filters]               --vertical --status --kind --max-difficulty --min-grade --redistribution --sort
 ./ofd plan [filters]               sources ready to collect in full, best first
 ./ofd stats                        counts, bytes, tokens and their breakdowns
-./ofd leads                        wanted ids and known datasets not yet catalogued
+./ofd leads                        wanted ids and known datasets not yet listed
 ./ofd new <id> --vertical <v>      scaffold a source
 ./ofd test <id>... | --all         run fetchers live in sample mode and write test.json
 ./ofd validate [<id>...]           check records against the schema
 ./ofd build [--check]              regenerate every generated file (or report which are stale)
 ./ofd check                        run before you push: records valid, fetchers import, generated files current
-./ofd serve                        the viewer at http://localhost:4747
-./ofd site --out site              static export of the viewer and catalogue pages (deploying it is the maintainers' job)
+./ofd serve                        the website at http://localhost:4747
+./ofd site --out site              the website as static files (deploying it is the maintainers' job)
 ```
 
 ## Collecting
@@ -64,7 +65,7 @@ Everything goes through `./ofd` (Python 3.9+, standard library only, nothing to 
 ./ofd plan --json                                           # drive it from a script
 ```
 
-- A fetcher writes raw data as published. Parsing and tokenising are a later step and not this repo's job.
+- A fetcher writes raw data as published. Parsing and tokenizing are a later step and not this repo's job.
 - `fetch.full_fetch_notes` in each record says how big and slow the full run is. Read it before a large one.
 - Sources with `construction` need a further step (OCR, transcription, extraction) after the download.
 - `needs_setup` sources need a key or registration from a person: [catalog/setup.md](catalog/setup.md). Keys go in `.env`.

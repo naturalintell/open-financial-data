@@ -13,7 +13,7 @@ Annual public releases of the CDFI Fund's compliance data: the Transaction Level
 | Homepage | [https://www.cdfifund.gov/documents/data-releases](https://www.cdfifund.gov/documents/data-releases) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 780.0 MB; 243.0M tokens; tabular, low confidence |
 | Coverage | 2003 to FY2022 (released Dec 2024) |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual public releases of the CDFI Fund's compliance data: the Transaction Level
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cdfifund.gov/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented.
 
 - [Jaypatel1511/cdfi-data (cdfidata on PyPI)](https://github.com/Jaypatel1511/cdfi-data) (consulted, unknown): ETL for TLR/CLR/Awards; checked the file layout and release-overlap caveat; code not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

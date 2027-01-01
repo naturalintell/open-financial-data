@@ -13,7 +13,7 @@ The French national address base (BAN): about 27 million addresses with street, 
 | Homepage | [https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/](https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 5.1 GB; 1.9B tokens; tabular, medium confidence |
 | Coverage | 2014 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The French national address base (BAN): about 27 million addresses with street, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte 2.0 (Etalab)](https://adresse.data.gouv.fr/donnees-nationales). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented
 - [BAN data on data.gouv.fr and adresse.data.gouv.fr](https://adresse.data.gouv.fr/data/ban/adresses/) (used, Licence Ouverte 2.0): Official bulk CSV; fetcher reads the head of the gzip for samples.
 - [BaseAdresseNationale GitHub organisation](https://github.com/BaseAdresseNationale) (consulted, MIT (various)): Format documentation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

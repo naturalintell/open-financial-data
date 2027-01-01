@@ -13,7 +13,7 @@ Speaker-labelled machine transcripts of 40 House Appropriations Committee budget
 | Homepage | [https://huggingface.co/datasets/bettergovph/house-budget-hearings-2027](https://huggingface.co/datasets/bettergovph/house-budget-hearings-2027) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (dataset card) (redistribution: open) |
+| License | CC0 1.0 (dataset card) (redistribution: open) |
 | Size (est.) | 4.4 MB; 1.1M tokens; text, high confidence |
 | Coverage | 2026-08-16 to 2026-09-07 |
 | Updated | annual (budget season, August to September) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** yt-dlp (Unlicense); Deepgram nova-3 (commercial API, used by the publisher); openai-whisper (MIT); pyannote.audio (MIT, gated model); ffmpeg (LGPL); Fetching the published transcripts: 80 requests. Re-transcribing 172 hours with Whisper large-v3 on one A100: about 12 to 17 GPU-hours.
 
-## Licence
+## License
 
 [CC0 1.0 (dataset card)](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: Hugging Face resolve URLs, no key.
 - [bettergovph/ai-budget (pipeline repository)](https://github.com/bettergovph/ai-budget) (consulted, not verified (repository page not read for a licence file)): manifest.json cites this repo and commit 7e07040 for scrape.py, transcribe.py, record.py; scripts are described as not yet public.
 - [bettergovph/house-budget-hearings-2027 on Hugging Face](https://huggingface.co/datasets/bettergovph/house-budget-hearings-2027) (used, CC0 1.0): fetch.py downloads its raw per-hearing JSON via the resolve URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

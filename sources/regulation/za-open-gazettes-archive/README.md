@@ -13,7 +13,7 @@ One record is one issue of the South African Government Gazette, a provincial ga
 | Homepage | [https://archive.opengazettes.org.za/](https://archive.opengazettes.org.za/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Government Printing Works re-share authorisation No. 11733 (23 March 2016); site terms not retrievable (redistribution: conditional) |
+| License | Government Printing Works re-share authorisation No. 11733 (23 March 2016); site terms not retrievable (redistribution: conditional) |
 | Size (est.) | 4.5 GB; 54.0M tokens; text, low confidence |
 | Coverage | 1958 to 2021 |
 | Updated | frozen at 2021 (successor Gazettes.Africa has closed; newer issues only at gpwonline.co.za) |
@@ -31,7 +31,7 @@ One record is one issue of the South African Government Gazette, a provincial ga
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government Printing Works re-share authorisation No. 11733 (23 March 2016); site terms not retrievable](https://archive.opengazettes.org.za/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: none documented; CDN-fronted static files
 - [OpenUpSA/opengazettes](https://github.com/OpenUpSA/opengazettes) (used, MIT): README documents the jsonlines index endpoint; the fetcher reads it directly.
 - [Laws.Africa Gazettes.Africa](https://gazettes.africa/) (not used, n/a): Successor site now shows Gazettes.Africa has closed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

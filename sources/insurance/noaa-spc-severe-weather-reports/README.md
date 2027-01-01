@@ -13,7 +13,7 @@ Event-level US severe weather reports: one row per tornado (start and end point,
 | Homepage | [https://www.spc.noaa.gov/wcm/](https://www.spc.noaa.gov/wcm/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (NOAA), public domain (redistribution: open) |
+| License | US Government work (NOAA), public domain (redistribution: open) |
 | Size (est.) | 134.0 MB; 19.3M tokens counted (64.4M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950 to 2025 |
 | Updated | annual (reports finalised after the year ends; preliminary daily) |
@@ -31,7 +31,7 @@ Event-level US severe weather reports: one row per tornado (start and end point,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (NOAA), public domain](https://www.weather.gov/disclaimer). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None published.
 - [SPC WCM severe weather database page](https://www.spc.noaa.gov/wcm/) (used, US Gov): File names and column definitions (SPC SVRGIS documentation).
 - [NCEI Storm Events Database](https://www.ncei.noaa.gov/stormevents/) (consulted, US Gov): The overlapping official NWS dataset already catalogued as noaa-storm-events.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

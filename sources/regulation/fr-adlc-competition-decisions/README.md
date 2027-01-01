@@ -13,7 +13,7 @@ Every decision and opinion published by the French competition authority (and it
 | Homepage | [https://www.data.gouv.fr/datasets/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/](https://www.data.gouv.fr/datasets/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 221.8 MB; 57.8M tokens; text, high confidence |
 | Coverage | 1988-03-15 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every decision and opinion published by the French competition authority (and it
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated. Three static files on static.data.gouv.fr, one GET each
 - [data.gouv.fr dataset: Decisions publiees par l'Autorite de la Concurrence depuis 1988](https://www.data.gouv.fr/datasets/decisions-publiees-par-lautorite-de-la-concurrence-depuis-1988/) (used, Licence Ouverte v2.0): Official bulk release by the authority itself; fetch.py downloads its three resources via the stable /datasets/r/\<resource id\> redirects.
 - [Autorite de la concurrence website decision register](https://www.autoritedelaconcurrence.fr/fr/liste-des-decisions-et-avis) (not used, Licence Ouverte (site content)): HTML list plus one PDF per decision. Not crawled because robots.txt disallows all URLs with query strings (the pagination), and the open dataset already carries the extracted text.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

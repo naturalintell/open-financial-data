@@ -6,14 +6,14 @@ Claims and noticing agents appointed in US Chapter 11 cases · US · [Enforcemen
 
 Each large Chapter 11 case has a public website run by the court-appointed claims agent: full docket (first-day motions, DIP financing orders, disclosure statements, plans), the claims register (claimant, amount, priority, secured or unsecured), the schedules of assets and liabilities and statements of financial affairs, and creditor notices. These are the richest free record of how a company fails: who is owed what, against which collateral, and how value is split.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://restructuring.ra.kroll.com/](https://restructuring.ra.kroll.com/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Court records via agent sites (terms vary) (redistribution: unknown) |
+| License | Court records via agent sites (terms vary) (redistribution: unknown) |
 | Size (est.) | 40.0 GB; 3.0B tokens; mixed, low confidence |
 | Coverage | 2000 to present |
 | Updated | per case, live |
@@ -24,7 +24,7 @@ Each large Chapter 11 case has a public website run by the court-appointed claim
 
 There is no fetcher. There are about ten agents with ten different site designs and no common API or bulk export; Kroll (restructuring.ra.kroll.com) and Epiq (dm.epiq11.com) return HTTP 403 to a declared client, Stretto serves a JavaScript app, and claims registers are per-case downloads or paged JavaScript tables. Terms generally restrict automated access. Needs a per-case, per-agent crawler with a browser.
 
-## Licence
+## License
 
 [Court records via agent sites (terms vary)](https://restructuring.ra.kroll.com/). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: n/a
 
 - [Agent case sites (Kroll, Epiq, Stretto, Omni, Verita)](https://restructuring.ra.kroll.com/) (not used, site terms): Blocked or JS-only; no maintained open crawler found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

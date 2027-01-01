@@ -13,7 +13,7 @@ Brazil's complete customs trade records as yearly csv files: every month, 8-digi
 | Homepage | [https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta](https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution-NoDerivatives 3.0 (gov.br MDIC site-wide notice) (redistribution: conditional) |
+| License | Creative Commons Attribution-NoDerivatives 3.0 (gov.br MDIC site-wide notice) (redistribution: conditional) |
 | Size (est.) | 8.9 GB; 3.6B tokens counted (4.2B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1989 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Brazil's complete customs trade records as yearly csv files: every month, 8-digi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution-NoDerivatives 3.0 (gov.br MDIC site-wide notice)](https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/estatisticas/base-de-dados-bruta). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; plain HTTPS files of 0.1-0.4 GB
 - [comexstat / pycomex / ComexStat R package](https://github.com/search?q=comexstat+balanca.mdic.gov.br&type=code) (consulted, various): Community wrappers over the same csv files; not needed.
 - [Base dos Dados (basedosdados.org) br\_me\_comex\_stat](https://basedosdados.org/dataset/br-me-comex-stat) (consulted, CC BY 4.0): Cleaned BigQuery mirror of the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Transaction-level records of every Federal Reserve emergency lending and asset-p
 | Homepage | [https://www.federalreserve.gov/newsevents/reform-transaction-data.htm](https://www.federalreserve.gov/newsevents/reform-transaction-data.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 4.0 MB; 2.5M tokens; tabular, medium confidence |
 | Coverage | 2007-08 to 2012 |
 | Updated | static (historical release; discount window series ended 2012) |
@@ -31,7 +31,7 @@ Transaction-level records of every Federal Reserve emergency lending and asset-p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: none documented; fetcher uses default per-host throttle
 - [Federal Reserve Board transaction data page](https://www.federalreserve.gov/newsevents/reform-transaction-data.htm) (used, public domain): File URLs scraped from the programme pages.
 - [GitHub search: fed section 1103 data](https://github.com/search?q=federalreserve.gov+newsevents+files+talf.csv&type=code) (not used, various): Only ad hoc analysis notebooks found, no maintained scraper.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

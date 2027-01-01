@@ -13,7 +13,7 @@ Minutes and reports of about 35,400 committee meetings of the National Assembly 
 | Homepage | [https://api.pmg.org.za/](https://api.pmg.org.za/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 3.0 South Africa (PMG site content) (redistribution: conditional) |
+| License | CC BY 3.0 South Africa (PMG site content) (redistribution: conditional) |
 | Size (est.) | 160.0 MB; 37.0M tokens; text, medium confidence |
 | Coverage | 2000 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Minutes and reports of about 35,400 committee meetings of the National Assembly 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 3.0 South Africa (PMG site content)](https://pmg.org.za/api/). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No key; 50 results per page; \~710 pages for all meetings. Use 1 req
 - [PMG API documentation](https://pmg.org.za/api/) (used, CC BY 3.0 ZA): Endpoint list and pagination.
 - [Code4SA / pmg-cms (PMG source)](https://github.com/Code4SA/pmg-cms-2) (consulted, Apache-2.0): The CMS behind the API; confirms the committee-meeting model.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

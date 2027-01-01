@@ -13,7 +13,7 @@ List of SEC orders temporarily suspending trading in a stock (up to ten days) be
 | Homepage | [https://www.sec.gov/enforcement-litigation/trading-suspensions](https://www.sec.gov/enforcement-litigation/trading-suspensions) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 300.0 MB; 2.7M tokens; text, low confidence |
 | Coverage | 1995 to present |
 | Updated | as issued |
@@ -38,7 +38,7 @@ List of SEC orders temporarily suspending trading in a stock (up to ten days) be
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#copyright). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: SEC fair access: 10 requests/second; User-Agent must declare a conta
 
 - sec-litigation-releases fetcher (this repo) (used, repo): Same Drupal list markup and document links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

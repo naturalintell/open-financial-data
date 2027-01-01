@@ -6,14 +6,14 @@ United Nations Statistics Division (UN DESA) · Global · [Trade & supply chains
 
 The UN's repository of customs-based merchandise trade statistics as reported by about 200 countries: value, quantity and weight for each reporter, partner, commodity (HS at 2 to 6 digits, SITC, BEC), flow, year or month, mode of transport and customs procedure, from 1962 for SITC and 1992 for HS. It is the canonical raw source behind most derived trade datasets (BACI, WITS, OEC) and the base for tariff, sanctions and supply-chain exposure analysis.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://comtradeplus.un.org/](https://comtradeplus.un.org/) |
 | Access | api, free API key |
 | Difficulty | 5 of 5 |
-| Licence | UN Comtrade licence agreement (restricted re-dissemination) (redistribution: not allowed) |
+| License | UN Comtrade licence agreement (restricted re-dissemination) (redistribution: not allowed) |
 | Size (est.) | 320.0 GB; 64.0B tokens counted (80.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1962 to present |
 | Updated | continuous (annual and monthly releases as countries report) |
@@ -31,7 +31,7 @@ What a person can do:
 3. Once permission or a subscription exists, create an account at https://comtradeapi.un.org/, subscribe to the comtrade - v1 product, copy the Primary key from your Profile.
 4. Add COMTRADE\_API\_KEY=\<key\> to .env in the open-financial-data root and ask the maintainer to restore a fetcher from the prior\_art entries.
 
-## Licence
+## License
 
 [UN Comtrade licence agreement (restricted re-dissemination)](https://comtrade.un.org/licenseagreement.html). Redistribution: **not allowed**.
 
@@ -117,7 +117,7 @@ Rate limit: Keyless preview: 500 rows per call, \~1 call/s. Free key: 500 calls/
 - [comtradr (R)](https://github.com/ropensci/comtradr) (not used, GPL-3.0): GPL, not adapted.
 - [UN Comtrade API Python wrapper (uncomtrade/comtradeapicall docs)](https://comtradedeveloper.un.org/) (consulted, n/a): Developer portal with the OpenAPI specs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

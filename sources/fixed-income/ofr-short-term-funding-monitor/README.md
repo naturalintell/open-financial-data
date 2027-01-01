@@ -13,7 +13,7 @@ Daily to quarterly time series on money markets and short-term funding from the 
 | Homepage | [https://www.financialresearch.gov/short-term-funding-monitor/](https://www.financialresearch.gov/short-term-funding-monitor/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 22.3 MB; 4.3M tokens counted (8.7M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2000s (varies) to present |
 | Updated | daily to quarterly |
@@ -31,7 +31,7 @@ Daily to quarterly time series on money markets and short-term funding from the 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.financialresearch.gov/legal-notices/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; server returns gzip regardless of Accept-Encoding
 
 - [OFR API documentation](https://data.financialresearch.gov/v1/docs) (used, US Government): Official docs for series/dataset and metadata endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

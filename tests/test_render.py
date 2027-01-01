@@ -115,7 +115,7 @@ class Outputs(unittest.TestCase):
         self.assertIn("OFD_CONTACT=", out[".env.example"])
         self.assertIn("EXAMPLE_API_KEY", out["catalog/setup.md"])
         self.assertIn("**3**", out["README.md"])
-        self.assertIn("financial datasets.** 3 public data sources", out["README.md"])
+        self.assertIn("3 public sources in 2 countries", out["README.md"])
         json.loads(out["schema/source.schema.json"])
 
     def test_build_is_deterministic_and_check_notices_edits(self):

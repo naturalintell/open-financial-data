@@ -13,7 +13,7 @@ The text of every Bitcoin Improvement Proposal (about 250 documents: SegWit, Tap
 | Homepage | [https://github.com/bitcoin/bips](https://github.com/bitcoin/bips) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-BIP licences (BSD-2-Clause, CC0, public domain, GNU-FDL) and CC-BY for BOLTs (redistribution: conditional) |
+| License | Per-BIP licences (BSD-2-Clause, CC0, public domain, GNU-FDL) and CC-BY for BOLTs (redistribution: conditional) |
 | Size (est.) | 4.8 MB; 1.2M tokens; text, high confidence |
 | Coverage | 2011 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The text of every Bitcoin Improvement Proposal (about 250 documents: SegWit, Tap
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-BIP licences (BSD-2-Clause, CC0, public domain, GNU-FDL) and CC-BY for BOLTs](https://github.com/bitcoin/bips/blob/master/bip-0002.mediawiki). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: GitHub unauthenticated API: 60 requests/hour (2 tree calls needed)
 - [bitcoin/bips repository](https://github.com/bitcoin/bips) (used, per-BIP): Canonical bulk source; the fetcher reads its tree and raw files.
 - [lightning/bolts repository](https://github.com/lightning/bolts) (used, CC-BY-4.0): Canonical Lightning specifications.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

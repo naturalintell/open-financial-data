@@ -13,7 +13,7 @@ The complete current body of Hong Kong law as XML: each chapter (Cap.) with its 
 | Homepage | [https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-current](https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-current) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | DATA.GOV.HK Terms and Conditions of Use (free, with acknowledgement) (redistribution: conditional) |
+| License | DATA.GOV.HK Terms and Conditions of Use (free, with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 1.6 GB; 24.0M tokens; text, low confidence |
 | Coverage | current consolidated law (original enactments from 1844 onward) to present |
 | Updated | weekly refresh of the zips (the dataset page lists a regular schedule) |
@@ -31,7 +31,7 @@ The complete current body of Hong Kong law as XML: each chapter (Cap.) with its 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [DATA.GOV.HK Terms and Conditions of Use (free, with acknowledgement)](https://data.gov.hk/en/terms-and-conditions). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: No key; four static zips.
 - [HKeL open data on DATA.GOV.HK](https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-current) (used, DATA.GOV.HK terms): File names and update schedule.
 - [HKLM XML schema](https://www.elegislation.gov.hk/schemas/hklm.xsd) (consulted, DATA.GOV.HK terms): Describes the XML structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

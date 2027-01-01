@@ -13,7 +13,7 @@ Every text published in the French official gazette: laws, ordinances, decrees, 
 | Homepage | [https://echanges.dila.gouv.fr/OPENDATA/JORF/](https://echanges.dila.gouv.fr/OPENDATA/JORF/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 17.3 GB; 100.0M tokens counted (200.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1947 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every text published in the French official gazette: laws, ordinances, decrees, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None stated; static file server, one archive plus about one incremen
 - [Legilibre / legi.py (Legilibre project)](https://github.com/Legilibre/legi.py) (consulted, CC0-1.0): Reads DILA archives into SQLite; the same tar layout applies to JORF.
 - [Legilibre/archeo-lex (JORF/LEGI parsers; the SocialGouv/legi-data URL in an earlier version returns 404)](https://github.com/Legilibre/archeo-lex) (consulted, WTFPL): Parser of the DILA LEGI/JORF XML into git; referenced only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -77,4 +77,4 @@ Policy decisions, minutes, speeches, forecasts, research and statistics from cen
 | [ECB Payment and Securities Settlement System Statistics (PSS, PSN, PST, SSP, SST, TGB, CCP)](ecb-target-and-settlement-statistics/) | Statistics on euro-area payment systems and securities settlement: volumes and values processed by TARGET (T2), TIPS, retail and large-value systems… | Failing | 1 | conditional | 515.0 MB | 0 |
 | [Federal Reserve Board FEDS Working Papers and FEDS Notes (1996-present)](fed-feds-working-papers/) | Full-text PDFs of the Board's Finance and Economics Discussion Series: about 2,400 staff working papers and notes since 1996 on monetary policy… | Tested live | 2 | open | 5.9 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

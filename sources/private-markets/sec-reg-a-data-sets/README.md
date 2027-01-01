@@ -13,7 +13,7 @@ Quarterly flattened tables extracted from the XML-based fillable parts of Regula
 | Homepage | [https://www.sec.gov/data-research/sec-markets-data/regulation-data-sets](https://www.sec.gov/data-research/sec-markets-data/regulation-data-sets) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 33.0 MB; 7.0M tokens; tabular, medium confidence |
 | Coverage | 2015 Q2 to present |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Quarterly flattened tables extracted from the XML-based fillable parts of Regula
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: SEC fair access: 10 requests/second, contact email in User-Agent
 - [sec-api.io Form 1-A API and dataset](https://sec-api.io/docs/reg-a-offering-statements-api) (not used, commercial): Paid parsed Reg A API; official bulk data sets are free.
 - [Apify SEC Reg A+ tracker](https://apify.com/nexgendata/sec-reg-a-plus-crowdfunding-offerings-tracker) (not used, commercial): Wrapper over EDGAR search; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

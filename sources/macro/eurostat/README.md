@@ -13,7 +13,7 @@ Eurostat's online database holds about 7,650 statistical datasets on the EU, eur
 | Homepage | [https://ec.europa.eu/eurostat/data/database](https://ec.europa.eu/eurostat/data/database) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU) (redistribution: open) |
+| License | CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 56.0 GB; 15.6B tokens counted (16.4B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | continuous (daily table of contents refresh) |
@@ -31,7 +31,7 @@ Eurostat's online database holds about 7,650 statistical datasets on the EU, eur
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)](https://ec.europa.eu/eurostat/web/main/help/copyright-notice). Redistribution: **open**.
 
@@ -110,7 +110,7 @@ Rate limit: No key. Large datasets are served synchronously and slowly (a 143-mi
 - [rOpenGov/eurostat](https://github.com/rOpenGov/eurostat) (consulted, BSD-style (NOASSERTION on GitHub)): R client; confirms toc and dataset endpoints; not used (R).
 - [opensdmx](https://github.com/ondata/opensdmx) (consulted, MIT): Generic SDMX CLI that supports Eurostat.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

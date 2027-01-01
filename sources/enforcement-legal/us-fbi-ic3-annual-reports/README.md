@@ -13,7 +13,7 @@ Annual reports of the FBI's Internet Crime Complaint Center: complaint counts an
 | Homepage | [https://www.ic3.gov/AnnualReport/Reports](https://www.ic3.gov/AnnualReport/Reports) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 47.8 MB; 330.0K tokens; text, medium confidence |
 | Coverage | 2011 to 2025 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual reports of the FBI's Internet Crime Complaint Center: complaint counts an
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://www.ic3.gov/Home/Privacy). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; 20 PDFs of 0.7-5.7 MB (48 MB in total).
 
 - [IC3 reports page](https://www.ic3.gov/AnnualReport/Reports) (used, public domain): No third-party scraper needed; fetcher reads the hrefs and adds the 2011-2014 legacy URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ DataCite metadata for \~8,800 openICPSR and ICPSR DOIs (prefix 10.3886) that are
 | Homepage | [https://www.openicpsr.org](https://www.openicpsr.org) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | DataCite metadata CC0; openICPSR file terms per project (CC BY 4.0 default for AEA packages) (redistribution: conditional) |
+| License | DataCite metadata CC0; openICPSR file terms per project (CC BY 4.0 default for AEA packages) (redistribution: conditional) |
 | Size (est.) | 70.0 MB; 1.6M tokens counted (3.3M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2000s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ DataCite metadata for \~8,800 openICPSR and ICPSR DOIs (prefix 10.3886) that are
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [DataCite metadata CC0; openICPSR file terms per project (CC BY 4.0 default for AEA packages)](https://support.datacite.org/docs/datacite-metadata-schema-v44). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: DataCite public API, keyless; cursor paging 1,000 per page. The open
 - [DataCite REST API](https://support.datacite.org/docs/api) (used, CC0 metadata): Cursor paging and query syntax; prefix 10.3886 belongs to openICPSR/ICPSR.
 - [AEA Data and Code Repository](https://www.openicpsr.org/openicpsr/aea) (consulted, per project): Where the AEA packages live; not fetched.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

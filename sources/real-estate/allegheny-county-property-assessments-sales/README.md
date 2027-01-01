@@ -13,7 +13,7 @@ Allegheny County (Pittsburgh, Pennsylvania) Office of Property Assessments parce
 | Homepage | [https://data.wprdc.org/dataset/property-assessments](https://data.wprdc.org/dataset/property-assessments) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) / WPRDC terms (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) / WPRDC terms (redistribution: conditional) |
 | Size (est.) | 1.6 GB; 420.7M tokens; tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Allegheny County (Pittsburgh, Pennsylvania) Office of Property Assessments parce
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) / WPRDC terms](https://data.wprdc.org/about). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented (WPRDC CKAN).
 - [WPRDC CKAN API](https://data.wprdc.org/api/3/action/help_show?name=datastore_search) (used, open): Official datastore API.
 - [Allegheny County property assessments dataset page](https://data.wprdc.org/dataset/property-assessments) (consulted, ODbL): Field dictionary and refresh schedule.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

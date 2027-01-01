@@ -13,7 +13,7 @@ Grant-level data (recipient, amount, date, purpose, location, funder, programme,
 | Homepage | [https://www.360giving.org/](https://www.360giving.org/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per publisher: CC BY 4.0 (719 of 898 registry entries), OGL v3.0 (119), CC BY-SA 4.0 (38), CC0 (22) (redistribution: conditional) |
+| License | Per publisher: CC BY 4.0 (719 of 898 registry entries), OGL v3.0 (119), CC BY-SA 4.0 (38), CC0 (22) (redistribution: conditional) |
 | Size (est.) | 550.0 MB; 164.0M tokens; tabular, low confidence |
 | Coverage | 2000s (grant dates vary by publisher) to present |
 | Updated | daily (registry); each publisher updates on its own schedule |
@@ -31,7 +31,7 @@ Grant-level data (recipient, amount, date, purpose, location, funder, programme,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per publisher: CC BY 4.0 (719 of 898 registry entries), OGL v3.0 (119), CC BY-SA 4.0 (38), CC0 (22)](https://www.360giving.org/about/data-standard/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None; the files are on about 200 different publisher websites, so be
 - [ThreeSixtyGiving/registry](https://github.com/ThreeSixtyGiving/registry) (consulted, see repo): Registry and publisher onboarding.
 - [GrantNav (360Giving search and export)](https://grantnav.threesixtygiving.org/) (not used, CC BY 4.0): Aggregated search UI with JSON/CSV exports of results; there is no stable bulk URL.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

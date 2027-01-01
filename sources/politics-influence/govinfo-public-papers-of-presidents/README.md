@@ -13,7 +13,7 @@ The official record of what US Presidents say and sign: remarks, press conferenc
 | Homepage | [https://www.govinfo.gov/app/collection/dcpd](https://www.govinfo.gov/app/collection/dcpd) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 1.4 GB; 7.7M tokens counted (9.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | daily (DCPD); annual volumes for PPP |
@@ -31,7 +31,7 @@ The official record of what US Presidents say and sign: remarks, press conferenc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published; sitemaps and content URLs are open, helper throttles
 - [American Presidency Project (UCSB)](https://www.presidency.ucsb.edu/) (consulted, site terms): Larger curated archive (since 1789) with no bulk download; not scraped.
 - [usgpo/bulk-data](https://github.com/usgpo/bulk-data) (consulted, public domain): Official documentation of the bulkdata repository.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

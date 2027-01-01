@@ -6,14 +6,14 @@ Code4rena · Global · [Crypto & digital assets](../)
 
 About 410 public Findings and Analysis reports from Code4rena audit contests (2021 to present) of DeFi, NFT, bridge, rollup and staking protocols: each report lists scope, every High and Medium finding with root cause, impact, proof of concept and sponsor response, plus QA and gas reports. A large corpus of expert security analysis of live financial smart contracts.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://code4rena.com/reports](https://code4rena.com/reports) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Code4rena Terms of Service: C4 owns the reports; limited personal/internal licence only; scraping and AI training prohibited (redistribution: not allowed) |
+| License | Code4rena Terms of Service: C4 owns the reports; limited personal/internal licence only; scraping and AI training prohibited (redistribution: not allowed) |
 | Size (est.) | 38.0 MB; 8.9M tokens; text, high confidence |
 | Coverage | 2021-02 to present |
 | Updated | weekly |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Keep the signed or emailed agreement with the corpus records. Do not crawl code4rena.com or the code-423n4 GitHub org before it exists.
 3. 3. After permission is granted, restore a fetcher: the report list is https://code4rena.com/sitemap.xml and each report is https://code4rena.com/reports/\{yyyy-mm-slug\} (about 412 reports, 38 MB of visible text, roughly 8.9M tokens). Then set fetch.declared to null, re-test and re-rate difficulty to 1.
 
-## Licence
+## License
 
 [Code4rena Terms of Service: C4 owns the reports; limited personal/internal licence only; scraping and AI training prohibited](https://docs.code4rena.com/legal/terms-of-service). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ Rate limit: none stated; fetcher keeps the helper's 0.2 s per-host delay
 
 - [code-423n4 GitHub organisation (per-contest findings repositories)](https://github.com/code-423n4) (consulted, per repo): Each contest has a findings repo with issues and report.md; hundreds of repos so the sitemap route was chosen instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 7.9 million US patent grants and published applications from 1976 to Septe
 | Homepage | [https://huggingface.co/datasets/allenai/us-patents](https://huggingface.co/datasets/allenai/us-patents) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (redistribution: conditional) |
+| License | ODC-By 1.0 (redistribution: conditional) |
 | Size (est.) | 326.0 GB; 76.0B tokens; text, medium confidence |
 | Coverage | 1976 to 2025-09 |
 | Updated | static snapshot (train to 2025-01-13, valid to 2025-09-19) |
@@ -31,7 +31,7 @@ About 7.9 million US patent grants and published applications from 1976 to Septe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0](https://huggingface.co/datasets/allenai/us-patents). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hugging Face CDN, no key
 - [allenai/us-patents (Hugging Face)](https://huggingface.co/datasets/allenai/us-patents) (used, ODC-By): Maintained Parquet release; file layout read from the HF tree API.
 - [labofsahil/patents-publications-dataset (Hugging Face)](https://huggingface.co/datasets/labofsahil/patents-publications-dataset) (not used, none stated): About 1 TB of worldwide patent publication Parquet with no dataset card or licence; left as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

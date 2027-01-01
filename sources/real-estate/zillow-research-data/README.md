@@ -13,7 +13,7 @@ Zillow's public monthly and weekly housing time series: Zillow Home Value Index 
 | Homepage | [https://www.zillow.com/research/data/](https://www.zillow.com/research/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Zillow Research data: free for public use with attribution to Zillow (no explicit licence text on the current page) (redistribution: conditional) |
+| License | Zillow Research data: free for public use with attribution to Zillow (no explicit licence text on the current page) (redistribution: conditional) |
 | Size (est.) | 2.4 GB; 875.5M tokens counted (1.0B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | monthly (around the 16th); some series weekly |
@@ -31,7 +31,7 @@ Zillow's public monthly and weekly housing time series: Zillow Home Value Index 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Zillow Research data: free for public use with attribution to Zillow (no explicit licence text on the current page)](https://www.zillowgroup.com/developers/api/public-data/real-estate-metrics/). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; fetcher throttled to one request per 0.2 s
 - [Zillow Research data page (official)](https://www.zillow.com/research/data/) (consulted, Zillow terms): Defines the metric/geography grid; page is behind a bot challenge so URLs are generated.
 - [misikoff/zillow (Hugging Face mirror)](https://huggingface.co/datasets/misikoff/zillow) (consulted, unknown): A community mirror of these CSVs; confirms file naming. Not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

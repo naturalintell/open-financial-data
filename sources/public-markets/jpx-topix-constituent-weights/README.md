@@ -6,14 +6,14 @@ Japan Exchange Group (JPX) / JPX Market Innovation & Research · JP · [Public m
 
 The full TOPIX constituent list (about 1,700 Tokyo-listed companies) with TSE security code, sector, size-index bucket and component weight, in English and Japanese, plus roughly 80 linked index documents: factsheets for TOPIX, JPX-Nikkei 400, thematic and REIT indices, methodology and calendar PDFs, and the long TOPIX history workbook. Index membership and weights drive passive flows, so this ties Japanese issuers to the funds that must hold them.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.jpx.co.jp/english/markets/indices/topix/](https://www.jpx.co.jp/english/markets/indices/topix/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | JPX website terms of use (all rights reserved) (redistribution: not allowed) |
+| License | JPX website terms of use (all rights reserved) (redistribution: not allowed) |
 | Size (est.) | 33.7 MB; 2.5M tokens; mixed, low confidence |
 | Coverage | 2026 to present |
 | Updated | constituent file at each review/month-end; documents ad hoc |
@@ -24,7 +24,7 @@ The full TOPIX constituent list (about 1,700 Tokyo-listed companies) with TSE se
 
 There is no fetcher. JPX website terms of use (read in audit) state that collection of data or secondary use of information from the site for commercial purposes is strictly prohibited unless JPX has granted prior permission or a paid contract, and restrict use with generative AI. Human route: request permission or a data licence from JPX (https://www.jpx.co.jp/english/markets/indices/topix/ and the JPX market data services pages); the TOPIX weight CSV can be read by hand for personal use.
 
-## Licence
+## License
 
 [JPX website terms of use (all rights reserved)](https://www.jpx.co.jp/english/term-of-use/index.html). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; JPX robots.txt allows all
 - [JPX topixweight CSV (official link on topix page)](https://www.jpx.co.jp/english/markets/indices/topix/) (used, JPX terms): Direct file URL taken from the page and verified.
 - [GitHub search topixweight\_j.csv](https://github.com/search?q=topixweight_j.csv&type=code) (consulted, various): Several personal scripts download the same CSV; no maintained package.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

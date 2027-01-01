@@ -13,7 +13,7 @@ Annual supervisory stress test publications for the largest US banks: bank-by-ba
 | Homepage | [https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm](https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (Board of Governors) (redistribution: open) |
+| License | US Government work (Board of Governors) (redistribution: open) |
 | Size (est.) | 92.4 MB; 7.0M tokens; mixed, medium confidence |
 | Coverage | 2020 to present |
 | Updated | annual (scenarios Feb, results June; extra cycles added) |
@@ -31,7 +31,7 @@ Annual supervisory stress test publications for the largest US banks: bank-by-ba
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (Board of Governors)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -96,7 +96,7 @@ Rate limit: No published limit.
 
 None found. Searched: GitHub and PyPI for Fed stress test downloaders; none maintained. Data is on the Board's own cycle pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

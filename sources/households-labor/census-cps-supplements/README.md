@@ -13,7 +13,7 @@ Public-use files of the Current Population Survey supplements: each is a full mo
 | Homepage | [https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp\_cps-repwgt.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 21.0 GB; 1.5B tokens counted (7.3B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2013 to 2026 |
 | Updated | monthly supplements, mostly annual to biennial |
@@ -31,7 +31,7 @@ Public-use files of the Current Population Survey supplements: each is a full mo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census CPS supplement data page (official)](https://www.census.gov/data/datasets/time-series/demo/cps/cps-supp_cps-repwgt.html) (used, public domain): File names from the www2 listing.
 - [FDIC National Survey of Unbanked and Underbanked Households](https://www.fdic.gov/national-survey-unbanked-and-underbanked-households) (consulted, public domain): Report site is bot-blocked; the microdata are these CPS files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

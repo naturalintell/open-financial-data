@@ -13,7 +13,7 @@ Narrative root-cause investigations of major chemical and industrial accidents: 
 | Homepage | [https://www.csb.gov/investigations/](https://www.csb.gov/investigations/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.0 GB; 10.7M tokens; text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | as investigations are completed (several per year) |
@@ -31,7 +31,7 @@ Narrative root-cause investigations of major chemical and industrial accidents: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.csb.gov/disclaimers/legal-affairs-foia/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None stated; crawl politely (about 140 pages and 300 PDFs).
 
 - [CSB investigations RSS feeds and media resources](https://www.csb.gov/media-room/rss-feeds/) (consulted, public domain): Feeds list new investigations; page walk used instead for the full back catalogue.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

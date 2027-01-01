@@ -13,7 +13,7 @@ The Board staff's working paper series: about 80 to 110 papers a year on monetar
 | Homepage | [https://www.federalreserve.gov/econres/feds/index.htm](https://www.federalreserve.gov/econres/feds/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain); papers carry a disclaimer that views are the authors' own (redistribution: open) |
+| License | US Government work (public domain); papers carry a disclaimer that views are the authors' own (redistribution: open) |
 | Size (est.) | 3.0 GB; 50.0M tokens; text, low confidence |
 | Coverage | 1996 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The Board staff's working paper series: about 80 to 110 papers a year on monetar
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); papers carry a disclaimer that views are the authors' own](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; fetcher uses the shared 0.2 s per-host pace
 - [RePEc series frb:fedgfe](https://ideas.repec.org/s/fip/fedgfe.html) (consulted, site terms): Metadata mirror with links to the same PDFs; see repec.
 - [SSRN / NBER mirrors](https://www.ssrn.com/) (not used, site terms): Not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

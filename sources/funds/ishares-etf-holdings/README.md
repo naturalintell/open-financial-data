@@ -6,14 +6,14 @@ BlackRock, Inc. (iShares) · US · [Funds & asset management](../)
 
 Full daily holdings of every iShares ETF (about 400 US-listed funds including IVV, IWM, AGG, LQD and the sector and country ranges), the biggest ETF family in the world: ticker, name, sector, asset class, market value, weight, notional, shares, CUSIP, ISIN, SEDOL, exchange and price. Each fund page offers a Download Holdings CSV, so this would be the single largest daily ETF holdings source.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ishares.com/us/products/etf-investments](https://www.ishares.com/us/products/etf-investments) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | BlackRock/iShares website terms of use (redistribution: unknown) |
+| License | BlackRock/iShares website terms of use (redistribution: unknown) |
 | Size (est.) | 60.0 MB; 5.4M tokens counted (18.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2026 to present |
 | Updated | daily (business days) |
@@ -24,7 +24,7 @@ Full daily holdings of every iShares ETF (about 400 US-listed funds including IV
 
 There is no fetcher. The holdings CSV URL returns the product HTML page instead of CSV to automated clients (bot protection or a changed endpoint; BlackRock Source Defense scripts are loaded on the page); no keyless holdings API or bulk file was found; terms not cleared. Not bypassed.
 
-## Licence
+## License
 
 [BlackRock/iShares website terms of use](https://www.ishares.com/us/legal/terms-of-use). Redistribution: **unknown**.
 
@@ -64,7 +64,7 @@ Rate limit: Unknown; bot protection active
 - [iShares ETF holdings scrapers on GitHub (ajax csv pattern)](https://github.com/search?q=ishares+holdings+fileType%3Dcsv+ajax&type=code) (consulted, various): Many scripts use the .ajax?fileType=csv URL; it returned HTML to an honest client on the test date, so none is usable here.
 - [SEC Form N-PORT (public quarterly equivalent)](https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets) (consulted, public domain): Open alternative for iShares fund holdings, lagged by 60 days; already catalogued.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

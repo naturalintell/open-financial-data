@@ -13,7 +13,7 @@ The complete database of federal grant opportunities (forecasted, posted, closed
 | Homepage | [https://www.grants.gov/xml-extract](https://www.grants.gov/xml-extract) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 322.3 MB; 60.4M tokens; mixed, medium confidence |
 | Coverage | 2000s (earliest opportunities in the file) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The complete database of federal grant opportunities (forecasted, posted, closed
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.grants.gov/connect/terms-of-use). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None published; S3 static file. Only the last 7 daily extracts stay 
 - [HHS/simpler-grants-gov (Simpler.Grants.gov API)](https://github.com/HHS/simpler-grants-gov) (consulted, CC0-1.0): New REST API (api.simpler.grants.gov) needs an API key; the XML extract avoids it.
 - [Grants.gov Applicant API (S2S)](https://grants.gov/api/api-guide) (not used, public domain): Needs registration for applicant functions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

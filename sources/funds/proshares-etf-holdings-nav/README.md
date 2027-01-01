@@ -13,7 +13,7 @@ Four keyless CSVs behind ProShares' data-downloads page: today's holdings of eve
 | Homepage | [https://www.proshares.com/resources/data-downloads](https://www.proshares.com/resources/data-downloads) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ProShares website Terms and Conditions of Use (non-commercial information; copying and mirroring need written permission) (redistribution: not allowed) |
+| License | ProShares website Terms and Conditions of Use (non-commercial information; copying and mirroring need written permission) (redistribution: not allowed) |
 | Size (est.) | 55.1 MB; 13.2M tokens counted (18.9M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2006 to present |
 | Updated | daily (trading days) |
@@ -31,7 +31,7 @@ Four keyless CSVs behind ProShares' data-downloads page: today's holdings of eve
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ProShares website Terms and Conditions of Use (non-commercial information; copying and mirroring need written permission)](https://www.proshares.com/legal/terms-and-conditions). Redistribution: **not allowed**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; fetcher throttles per host
 - [ProShares data-downloads page](https://www.proshares.com/resources/data-downloads) (used, ProShares terms): Official page linking the four CSV endpoints; confirmed by live fetch.
 - [etf-scraper (PyPI)](https://pypi.org/project/etf-scraper/) (consulted, MIT): Multi-issuer holdings scraper (iShares, SSGA, Vanguard, Invesco); does not cover ProShares, not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

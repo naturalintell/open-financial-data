@@ -13,7 +13,7 @@ Census-block-level counts of jobs by workplace (WAC), by residence (RAC) and by 
 | Homepage | [https://lehd.ces.census.gov/data/](https://lehd.ces.census.gov/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census Bureau open data (redistribution: open) |
+| License | US Government work (public domain); Census Bureau open data (redistribution: open) |
 | Size (est.) | 174.0 GB; 75.0B tokens; tabular, medium confidence |
 | Coverage | 2002 (varies by state) to 2024 |
 | Updated | annual (about 2 years behind) |
@@ -31,7 +31,7 @@ Census-block-level counts of jobs by workplace (WAC), by residence (RAC) and by 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census Bureau open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented; static files on lehd.ces.census.gov
 - [jamgreen/lehdr](https://github.com/jamgreen/lehdr) (consulted, see repo): R client that builds the same \{st\}\_\{type\}\_\{seg\}\_\{jt\}\_\{year\}.csv.gz URLs; confirms the naming scheme.
 - [LODES Technical Documentation 8.x (Census)](https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.5.pdf) (used, public domain): File layout, job types and segments.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

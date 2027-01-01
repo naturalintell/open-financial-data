@@ -6,14 +6,14 @@ Nigerian Exchange Limited (NGX) · NG · [Company filings & registries](../)
 
 About 30,000 PDFs published by the Nigerian Exchange on its document library: quarterly and annual financial statements of listed issuers, earnings forecasts, directors' dealings notifications, board-meeting and dividend notices, corporate-action circulars and regulatory announcements, 2014 to present. The library is a SharePoint site whose list REST API answers anonymously, so every file path and size can be enumerated without scraping HTML.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://doclib.ngxgroup.com/issuers/corporate-disclosures](https://doclib.ngxgroup.com/issuers/corporate-disclosures) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | NGX Group website terms and conditions (all rights reserved; no reuse licence) (redistribution: not allowed) |
+| License | NGX Group website terms and conditions (all rights reserved; no reuse licence) (redistribution: not allowed) |
 | Size (est.) | 30.5 GB; 280.0M tokens; text, low confidence |
 | Coverage | 2014 to present |
 | Updated | daily |
@@ -29,7 +29,7 @@ What a person can do:
 1. 1. Write to NGX Group (contact details on https://ngxgroup.com/contact-us/) asking for written consent or a data licence for bulk collection of the doclib.ngxgroup.com document library (list Financial\_NewsDocs).
 2. 2. Once consent is on file, set fetch.declared to remove the blocked flag and run: ./ofd test nigeria-ngx-corporate-disclosures
 
-## Licence
+## License
 
 [NGX Group website terms and conditions (all rights reserved; no reuse licence)](https://ngxgroup.com/terms-and-conditions/). Redistribution: **not allowed**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented; robots.txt does not exist (404). Terms prohibit aut
 
 - [SharePoint REST API (Microsoft)](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service) (consulted, documentation): List items endpoint is open anonymously on this site; found by probing /\_api/web/lists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

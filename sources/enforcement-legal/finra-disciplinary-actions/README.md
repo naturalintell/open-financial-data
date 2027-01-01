@@ -6,14 +6,14 @@ Financial Industry Regulatory Authority · US · [Enforcement, sanctions & court
 
 Roughly 19,500 FINRA disciplinary actions since 2005: Letters of Acceptance, Waiver and Consent, Office of Hearing Officers and NAC decisions, with case id, narrative summary of the violations and sanctions, document type, the firms and individuals involved and the action date. It is the main public record of broker-dealer misconduct, linked to firms and people by CRD number.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions](https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA Terms of Use (bulk scraping and database-building prohibited) (redistribution: not allowed) |
+| License | FINRA Terms of Use (bulk scraping and database-building prohibited) (redistribution: not allowed) |
 | Size (est.) | 19.0 MB; 5.0M tokens; text, medium confidence |
 | Coverage | 2005 to present |
 | Updated | monthly (continuous additions) |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Check https://developer.finra.org/catalog for a regulatory-actions or disciplinary dataset available through the FINRA API (free tier needs a FINRA API Console account created by a person).
 3. 3. Once permitted, write sources/enforcement-legal/finra-disciplinary-actions/fetch.py to page https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions?page=N (0-based, 15 rows per page, 1,304 pages; columns case id + document link, summary, document type, parties, action date), or use the API.
 
-## Licence
+## License
 
 [FINRA Terms of Use (bulk scraping and database-building prohibited)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -80,7 +80,7 @@ Rate limit: Not applicable: automated bulk access is not permitted by the terms 
 - [FINRA Disciplinary Actions Online page](https://www.finra.org/rules-guidance/oversight-enforcement/finra-disciplinary-actions) (used, FINRA terms): Fetcher reads the public listing table (?page=N).
 - [FINRA Data API (developer.finra.org)](https://developer.finra.org/) (not used, FINRA API terms): Needs registered credentials and licensed use; offered as the compliant route to full data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

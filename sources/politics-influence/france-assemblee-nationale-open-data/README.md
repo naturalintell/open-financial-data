@@ -13,7 +13,7 @@ Official open data of the Assemblée nationale for legislatures XV to XVII (2017
 | Homepage | [https://data.assemblee-nationale.fr/](https://data.assemblee-nationale.fr/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence (Etalab) (redistribution: open) |
 | Size (est.) | 4.3 GB; 57.0M tokens; text, low confidence |
 | Coverage | 2017 to present |
 | Updated | daily to weekly |
@@ -31,7 +31,7 @@ Official open data of the Assemblée nationale for legislatures XV to XVII (2017
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None published; files are static.
 - [Assemblée nationale open data portal](https://data.assemblee-nationale.fr/) (used, Licence Ouverte): File paths read from the portal pages and verified with HEAD requests.
 - [regardscitoyens/nosdeputes.fr](https://github.com/regardscitoyens/nosdeputes.fr) (consulted, AGPL-3.0): Civic parser of the same data; not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

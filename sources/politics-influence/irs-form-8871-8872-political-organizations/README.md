@@ -13,7 +13,7 @@ The IRS bulk file of every electronically filed Form 8871 (registration of a 527
 | Homepage | [https://www.irs.gov/charities-non-profits/political-organizations/political-organization-filing-and-disclosure](https://www.irs.gov/charities-non-profits/political-organizations/political-organization-filing-and-disclosure) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (IRS) / statutory public disclosure (redistribution: open) |
+| License | US Government work (IRS) / statutory public disclosure (redistribution: open) |
 | Size (est.) | 3.0 GB; 966.0M tokens; tabular, medium confidence |
 | Coverage | 2000 to present |
 | Updated | weekly (Saturday 03:00 ET) |
@@ -31,7 +31,7 @@ The IRS bulk file of every electronically filed Form 8871 (registration of a 527
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (IRS) / statutory public disclosure](https://www.irs.gov/charities-non-profits/political-organizations/political-organization-filing-and-disclosure). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented. The server does not support Range requests, so a fu
 - [Nonprofit-Open-Data-Collective/irs-527-political-action-committee-disclosures](https://github.com/Nonprofit-Open-Data-Collective/irs-527-political-action-committee-disclosures) (consulted, not stated): R scripts that read the same IRS files.
 - [IRS POFD data download page and layout file](https://forms.irs.gov/app/pod/dataDownload/dataDownload) (used, US government): Download URLs and record layout.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

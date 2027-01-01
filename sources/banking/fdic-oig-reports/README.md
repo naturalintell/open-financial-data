@@ -13,7 +13,7 @@ About 435 FDIC OIG publications: material loss reviews and failed-bank reviews e
 | Homepage | [https://www.fdicoig.gov/reports-publications/all](https://www.fdicoig.gov/reports-publications/all) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.8 GB; 7.0M tokens; text, low confidence |
 | Coverage | 1990s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 435 FDIC OIG publications: material loss reviews and failed-bank reviews e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented
 
 - [Pile of Law OIG reports (existing catalogue entry)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (consulted, CC-BY-NC-SA-4.0): Includes some OIG reports as a static snapshot; not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

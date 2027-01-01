@@ -13,7 +13,7 @@ The search index behind SEC's EDGAR full-text search: a JSON API that returns, f
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | api, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 10.0 GB; 300.0M tokens counted (3.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2001 to present |
 | Updated | daily (about 1 day lag) |
@@ -37,7 +37,7 @@ The search index behind SEC's EDGAR full-text search: a JSON API that returns, f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -97,7 +97,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Includes an efts search wrapper; confirms parameters.
 - [sec-api.io Full-Text Search API](https://sec-api.io/docs/full-text-search-api) (not used, commercial service): Paid reseller of the same index; SEC's own endpoint is free.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

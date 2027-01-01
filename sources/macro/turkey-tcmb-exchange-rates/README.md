@@ -13,7 +13,7 @@ One XML bulletin per business day since mid-1996 with the TCMB indicative forex 
 | Homepage | [https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Exchange+Rates/Indicative+Exchange+Rates](https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Exchange+Rates/Indicative+Exchange+Rates) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | TCMB website terms (not located as a data licence) (redistribution: unknown) |
+| License | TCMB website terms (not located as a data licence) (redistribution: unknown) |
 | Size (est.) | 68.0 MB; 14.5M tokens; tabular, medium confidence |
 | Coverage | 1996 to present |
 | Updated | daily (business days, around 15:30 Istanbul time) |
@@ -31,7 +31,7 @@ One XML bulletin per business day since mid-1996 with the TCMB indicative forex 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [TCMB website terms (not located as a data licence)](https://www.tcmb.gov.tr/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; holidays and weekends return 404
 - [TCMB Gunluk Kurlar page](https://www.tcmb.gov.tr/kurlar/kurlar_tr.html) (used, TCMB terms): URL pattern for archived XML.
 - [tcmb-kurlar / tcmb-doviz community packages](https://github.com/search?q=tcmb+kurlar+xml) (consulted, various): All parse the same today.xml and dated archive files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Full text of audit, inspection and investigation reports from US federal Inspect
 | Homepage | [https://huggingface.co/datasets/pile-of-law/pile-of-law](https://huggingface.co/datasets/pile-of-law/pile-of-law) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 (compilation); US government works (public domain) (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 (compilation); US government works (public domain) (redistribution: conditional) |
 | Size (est.) | 2.3 GB; 29.7M tokens counted (33.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1990s to 2014 (archive crawl) |
 | Updated | static snapshot (reports to about 2014 from the Internet Archive bulk collection) |
@@ -31,7 +31,7 @@ Full text of audit, inspection and investigation reports from US federal Inspect
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 (compilation); US government works (public domain)](https://huggingface.co/datasets/pile-of-law/pile-of-law). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face Hub fair use; ranged reads work.
 - [Pile of Law paper (arXiv 2207.00220)](https://arxiv.org/abs/2207.00220) (consulted, CC BY): Provenance of each subset.
 - [Internet Archive us-inspectors-general bulk collection](https://archive.org/details/us-inspectors-general.bulk) (consulted, public domain): Upstream bulk zip named in each record's url field.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

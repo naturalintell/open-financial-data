@@ -13,7 +13,7 @@ The text of 14,914 opinions of the US Tax Court (regular T.C. opinions, memorand
 | Homepage | [https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions](https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (dataset card); opinions are US government works (redistribution: open) |
+| License | MIT (dataset card); opinions are US government works (redistribution: open) |
 | Size (est.) | 367.9 MB; 0 tokens counted (89.7M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1986 to 2026 |
 | Updated | periodic (last update December 2026) |
@@ -31,7 +31,7 @@ The text of 14,914 opinions of the US Tax Court (regular T.C. opinions, memorand
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset card); opinions are US government works](https://huggingface.co/datasets/andrew-mitchel/tax-court-opinions). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face resolve URL, Range requests supported, no key.
 - [apache/arrow (pyarrow) / parquet-format specification](https://github.com/apache/parquet-format) (consulted, Apache-2.0): fetch.py re-implements the small part of the parquet format needed (Thrift compact footer, data and dictionary pages, snappy) in stdlib; spec followed, no code copied.
 - [courtlistener / US Tax Court Dawson API (this directory: us-tax-court-opinions)](https://dawson.ustaxcourt.gov/) (consulted, US Government work): Original per-document route, difficulty 3.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

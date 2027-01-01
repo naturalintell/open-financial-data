@@ -13,7 +13,7 @@ One row per Medicare-certified hospital per cost reporting period, summarised fr
 | Homepage | [https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report](https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CMS Open Data (public use files) (redistribution: open) |
+| License | CMS Open Data (public use files) (redistribution: open) |
 | Size (est.) | 30.0 MB; 12.6M tokens; tabular, low confidence |
 | Coverage | 2011 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per Medicare-certified hospital per cost reporting period, summarised fr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CMS Open Data (public use files)](https://data.cms.gov/about/terms). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None published.
 - [CMS HCRIS raw cost report files](https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year) (consulted, US Government work): Worksheet-level raw HCRIS (RPT, NMRC, ALPHA) is much larger than this summary file; listed as a lead.
 - [CMS Data API documentation](https://data.cms.gov/api-docs) (consulted, US Government work): Catalogue and paging.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

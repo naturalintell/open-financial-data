@@ -13,7 +13,7 @@ English text published by the Single Supervisory Mechanism since 2014: about 350
 | Homepage | [https://www.bankingsupervision.europa.eu/](https://www.bankingsupervision.europa.eu/) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB copyright notice (free use with ECB cited) (redistribution: conditional) |
+| License | ECB copyright notice (free use with ECB cited) (redistribution: conditional) |
 | Size (est.) | 110.0 MB; 3.7M tokens counted (4.4M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2014 to present |
 | Updated | several per week |
@@ -31,7 +31,7 @@ English text published by the Single Supervisory Mechanism since 2014: about 350
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB copyright notice (free use with ECB cited)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: None documented; fetcher throttles per host.
 - [ECB Banking Supervision website index fragments](https://www.bankingsupervision.europa.eu/press/pr/html/index.en.html) (used, ECB copyright): Same lazy-load include pattern used for ecb-monetary-policy-communications.
 - [ECB SSM supervisory sanctions open table](https://www.bankingsupervision.europa.eu/activities/sanctions/supervisory-sanctions/html/index.en.html) (used, ECB copyright): HTML table parsed row by row.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

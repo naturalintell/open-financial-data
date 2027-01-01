@@ -13,7 +13,7 @@ Quarterly archive of the credit card agreements, pricing addenda and disclosures
 | Homepage | [https://www.consumerfinance.gov/credit-cards/agreements/](https://www.consumerfinance.gov/credit-cards/agreements/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Published by a US agency; underlying agreements are issuer documents (redistribution: unknown) |
+| License | Published by a US agency; underlying agreements are issuer documents (redistribution: unknown) |
 | Size (est.) | 56.0 GB; 400.0M tokens; text, medium confidence |
 | Coverage | 2013-Q1 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly archive of the credit card agreements, pricing addenda and disclosures
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Published by a US agency; underlying agreements are issuer documents](https://www.consumerfinance.gov/about-us/privacy/website-privacy-policy/). Redistribution: **unknown**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented. Each quarterly zip is 0.4-2.3 GB.
 
 - [CFPB credit card agreement archive page](https://www.consumerfinance.gov/credit-cards/agreements/archive/) (used, US agency publication): File URL pattern taken from the archive page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

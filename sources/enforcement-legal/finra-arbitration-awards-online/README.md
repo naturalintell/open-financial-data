@@ -6,14 +6,14 @@ Financial Industry Regulatory Authority · US · [Enforcement, sanctions & court
 
 About 66,600 arbitration awards, orders and motions (NASD, FINRA, NYSE, AMEX, CBOE, MSRB and other forums) with case number, claimants, respondents (brokerage firms and registered representatives), representatives, arbitrators, hearing site, award date and the award PDF stating damages, fees and any expungement. It is the principal record of how securities disputes between investors and broker-dealers end, since customer agreements force most such disputes into FINRA arbitration.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/arbitration-mediation/arbitration-awards-online](https://www.finra.org/arbitration-mediation/arbitration-awards-online) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA Arbitration Awards Online Terms of Use (redistribution: not allowed) |
+| License | FINRA Arbitration Awards Online Terms of Use (redistribution: not allowed) |
 | Size (est.) | 6.6 GB; 250.0M tokens; text, low confidence |
 | Coverage | 1988 to present |
 | Updated | continuous (days after service) |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. If the corpus use qualifies under Section 5 (investor protection, academic, compliance or regulatory), build the fetcher with the attribution and retrieval-date disclosures; otherwise send a written request under Section 7 to FINRA Dispute Resolution Services (address on the terms page) describing the purpose.
 3. 3. After approval, page through https://www.finra.org/arbitration-mediation/arbitration-awards-online?page=0..N (15 rows per page) and download the linked PDFs under /sites/default/files/aao\_documents/.
 
-## Licence
+## License
 
 [FINRA Arbitration Awards Online Terms of Use](https://www.finra.org/arbitration-mediation/arbitration-awards/finra-arbitration-awards-online-terms-use). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: Terms prohibit volume or frequency circumvention; 15 rows per list p
 
 - [ParseForge FINRA Arbitration Awards Scraper (Apify)](https://apify.com/parseforge/finra-arbitration-awards-scraper) (consulted, commercial (pay per event)): Confirms the list structure and that the archive holds 66,617 documents; paid third-party service, not adopted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

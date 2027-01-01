@@ -13,7 +13,7 @@ OCR text of US federal financial annual reports scanned at the Internet Archive:
 | Homepage | [https://archive.org/search?query=annual+report+of+the+comptroller+of+the+currency](https://archive.org/search?query=annual+report+of+the+comptroller+of+the+currency) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US government works (public domain) (redistribution: open) |
+| License | US government works (public domain) (redistribution: open) |
 | Size (est.) | 880.0 MB; 86.0M tokens counted (215.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1829 to 1980 |
 | Updated | static |
@@ -31,7 +31,7 @@ OCR text of US federal financial annual reports scanned at the Internet Archive:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government works (public domain)](https://archive.org/about/terms.php). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: none documented; polite single-threaded access
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL). The fetcher uses the documented advancedsearch and download endpoints directly.
 - [Internet Archive developer docs](https://archive.org/developers/) (used, n/a): Search and download endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

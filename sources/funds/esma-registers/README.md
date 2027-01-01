@@ -13,7 +13,7 @@ ESMA's public registers of European investment funds and managers, served as Sol
 | Homepage | [https://registers.esma.europa.eu/publication/](https://registers.esma.europa.eu/publication/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ESMA legal notice: copyright notice (reproduction authorised with acknowledgement of source) (redistribution: conditional) |
+| License | ESMA legal notice: copyright notice (reproduction authorised with acknowledgement of source) (redistribution: conditional) |
 | Size (est.) | 630.0 MB; 204.0M tokens; tabular, medium confidence |
 | Coverage | 2011 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ ESMA's public registers of European investment funds and managers, served as Sol
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice: copyright notice (reproduction authorised with acknowledgement of source)](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -119,7 +119,7 @@ Rate limit: None documented; fetcher pages 1000 documents per request with curso
 - [ESMA Registers A2A help file](https://registers.esma.europa.eu/publication/helpApp) (used, official documentation): Official predefined Solr URLs; core names and parameters taken from here.
 - [European-Securities-Markets-Authority/esma\_data\_py](https://github.com/European-Securities-Markets-Authority/esma_data_py) (consulted, EUPL-1.2): ESMA-published Python client for FIRDS/FITRS data, not the Solr registers cores.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

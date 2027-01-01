@@ -13,7 +13,7 @@ The WTO's master table of every regional trade agreement notified under GATT Art
 | Homepage | [https://rtais.wto.org/UI/PublicMaintainRTAHome.aspx](https://rtais.wto.org/UI/PublicMaintainRTAHome.aspx) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission) (redistribution: conditional) |
+| License | WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission) (redistribution: conditional) |
 | Size (est.) | 600.0 KB; 150.0K tokens; tabular, high confidence |
 | Coverage | 1948 to present |
 | Updated | continuous, as notifications arrive |
@@ -31,7 +31,7 @@ The WTO's master table of every regional trade agreement notified under GATT Art
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [WTO copyright and permissions (non-commercial reuse with attribution; commercial use needs written permission)](https://www.wto.org/english/info_e/copyrights_permissions_e.htm). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: none documented
 - [WTO RTA-IS public site](https://rtais.wto.org/) (used, WTO terms): Export link used by the site's own download button.
 - [Design of Trade Agreements (DESTA) database](https://www.designoftradeagreements.org/) (consulted, CC BY): Academic alternative with agreement content coding; not scraped here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Bulletin des annonces legales obligatoires: one archive per issue holding an XML
 | Homepage | [https://www.data.gouv.fr/datasets/balo/](https://www.data.gouv.fr/datasets/balo/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 23.0 GB; 560.0M tokens counted (800.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2005 to present |
 | Updated | three issues a week |
@@ -31,7 +31,7 @@ Bulletin des annonces legales obligatoires: one archive per issue holding an XML
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published; fetcher throttles per host
 
 - [DILA BALO open data documentation](https://echanges.dila.gouv.fr/OPENDATA/BALO/Documentation/DILA_Documentation_technique_BALO_20240722.pdf) (used, Licence Ouverte 2.0): File naming and XML schema from the technical documentation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

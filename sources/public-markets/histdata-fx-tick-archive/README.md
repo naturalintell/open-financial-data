@@ -6,14 +6,14 @@ HistData.com · Global · [Public markets & trading](../)
 
 HistData.com offers free downloads of FX and some index and commodity data as month-by-month zips: tick bid/ask quotes (from about 2010 for the majors), 1-minute bar quotes and trade bars for around 60 symbol pairs, in ASCII, MetaTrader, NinjaTrader and Excel layouts. Each file is fetched through a page form with a per-page token, and bulk access and automatic updates are sold separately.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.histdata.com/download-free-forex-data/](https://www.histdata.com/download-free-forex-data/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | No licence published (terms page returns 404) (redistribution: unknown) |
+| License | No licence published (terms page returns 404) (redistribution: unknown) |
 | Size (est.) | 1.0 TB; 0 tokens counted (380.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2000 to present |
 | Updated | monthly (last update 2026-11-16 per the site) |
@@ -24,7 +24,7 @@ HistData.com offers free downloads of FX and some index and commodity data as mo
 
 There is no fetcher. Free downloads are served only through a token-bearing browser form per pair and month, and the site sells FTP and automatic-update subscriptions for bulk access; scripting the free form to collect everything would sidestep that product, and no licence text exists (the terms URL 404s). Human route: download individual months in a browser for personal research, or buy the FTP/SFTP access the site offers.
 
-## Licence
+## License
 
 [No licence published (terms page returns 404)](https://www.histdata.com/download-free-forex-data/). Redistribution: **unknown**.
 
@@ -61,7 +61,7 @@ Rate limit: Not published
 
 - [philipperemy/FX-1-Minute-Data](https://github.com/philipperemy/FX-1-Minute-Data) (not used, MIT): Community script that automates the HistData form flow; not adapted because the site meters bulk access through paid FTP.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

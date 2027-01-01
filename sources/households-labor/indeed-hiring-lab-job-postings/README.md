@@ -13,7 +13,7 @@ Daily index (Feb 1 2020 = 100) of job postings on Indeed for the US, Canada, UK,
 | Homepage | [https://github.com/hiring-lab/job\_postings\_tracker](https://github.com/hiring-lab/job_postings_tracker) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 151.3 MB; 55.0M tokens; tabular, medium confidence |
 | Coverage | 2020-02-01 (postings); 2019 (wages) to present |
 | Updated | daily series, repository updated weekly |
@@ -31,7 +31,7 @@ Daily index (Feb 1 2020 = 100) of job postings on Indeed for the US, Canada, UK,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://github.com/hiring-lab/job_postings_tracker/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: raw.githubusercontent.com standard limits
 - [hiring-lab/job\_postings\_tracker (official repo)](https://github.com/hiring-lab/job_postings_tracker) (used, CC-BY-4.0): File layout and documentation.
 - [hiring-lab/indeed-wage-tracker](https://github.com/hiring-lab/indeed-wage-tracker) (used, CC-BY-4.0): Posted wage growth files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

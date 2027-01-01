@@ -13,7 +13,7 @@ One record is one newspaper page file (ALTO text of a Papers Past issue page) wi
 | Homepage | [https://huggingface.co/datasets/PleIAs/NewZealand-PD-Newspapers](https://huggingface.co/datasets/PleIAs/NewZealand-PD-Newspapers) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 (PleIAs card); National Library of NZ open data covers 1839-1899 only (redistribution: conditional) |
+| License | CC0 (PleIAs card); National Library of NZ open data covers 1839-1899 only (redistribution: conditional) |
 | Size (est.) | 59.8 GB; 0 tokens counted (540.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1839 to 1950 |
 | Updated | static snapshot (June 2024) |
@@ -31,7 +31,7 @@ One record is one newspaper page file (ALTO text of a Papers Past issue page) wi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 (PleIAs card); National Library of NZ open data covers 1839-1899 only](https://natlib.govt.nz/about-us/open-data/papers-past-metadata/papers-past-newspaper-open-data-pilot/copyright-and-re-use-papers-past-newspaper-open-data-pilot). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: Hugging Face anonymous download limits
 - [Hugging Face Hub tree API and dataset viewer API (first-rows)](https://huggingface.co/docs/dataset-viewer/first_rows) (used, Apache-2.0 (docs)): The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One row per Maryland real-property account with a very wide record: address and 
 | Homepage | [https://opendata.maryland.gov/Property/Maryland-Real-Property-Assessments-Hidden-Property-/ed4q-f8tm](https://opendata.maryland.gov/Property/Maryland-Real-Property-Assessments-Hidden-Property-/ed4q-f8tm) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public Domain (per portal metadata) (redistribution: open) |
+| License | Public Domain (per portal metadata) (redistribution: open) |
 | Size (est.) | 5.0 GB; 2.1B tokens; tabular, medium confidence |
 | Coverage | current roll to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ One row per Maryland real-property account with a very wide record: address and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Domain (per portal metadata)](https://opendata.maryland.gov/Business-and-Economy/Maryland-Real-Property-Assessments_Hidden-Property/ed4q-f8tm). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

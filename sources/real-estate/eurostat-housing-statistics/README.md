@@ -13,7 +13,7 @@ Sixteen Eurostat datasets on housing across EU and EFTA countries: house price i
 | Homepage | [https://ec.europa.eu/eurostat/web/housing](https://ec.europa.eu/eurostat/web/housing) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Eurostat free re-use policy (source acknowledgement; EU/EFTA/candidate-country data free for commercial use) (redistribution: conditional) |
+| License | Eurostat free re-use policy (source acknowledgement; EU/EFTA/candidate-country data free for commercial use) (redistribution: conditional) |
 | Size (est.) | 16.4 MB; 0 tokens counted (5.7M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1995 to present |
 | Updated | quarterly to annual |
@@ -31,7 +31,7 @@ Sixteen Eurostat datasets on housing across EU and EFTA countries: house price i
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Eurostat free re-use policy (source acknowledgement; EU/EFTA/candidate-country data free for commercial use)](https://ec.europa.eu/eurostat/help/copyright-notice). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Eurostat asks clients to be reasonable; large datasets are slower
 - [Eurostat API documentation (official)](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started) (used, CC BY 4.0): SDMX 2.1 data endpoint.
 - [eurostat (PyPI / rOpenGov)](https://github.com/ropengov/eurostat) (consulted, BSD): R client; confirmed dataset codes.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ BSE Limited and National Stock Exchange of India · IN · [Company filings & reg
 
 NSE India's corporate announcements feed (SEBI LODR disclosures): results, board outcomes, AGM and shareholding notices, insider-trading and credit-rating disclosures, investor presentations, each with a text summary, category, ISIN and a PDF attachment (XBRL for some), from 2002 to today (\~1.68M announcements, \~176k per year recently). BSE's equivalent feed is Akamai-blocked to honest clients and is catalogued as a lead only.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.bseindia.com/corporates/ann.html](https://www.bseindia.com/corporates/ann.html) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | NSE Terms of Use (copyright NSE; systematic or automated collection prohibited) (redistribution: not allowed) |
+| License | NSE Terms of Use (copyright NSE; systematic or automated collection prohibited) (redistribution: not allowed) |
 | Size (est.) | 687.0 GB; 14.0B tokens; text, low confidence |
 | Coverage | 2002 to present |
 | Updated | continuous (daily) |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Contact: NSE's written consent, or a licensed NSE Data & Analytics feed; BSE needs its own permission.
 
-## Licence
+## License
 
 [NSE Terms of Use (copyright NSE; systematic or automated collection prohibited)](https://www.nseindia.com/nse-terms-of-use). Redistribution: **not allowed**.
 
@@ -85,7 +85,7 @@ Rate limit: None documented. NSE's keyless JSON endpoint returns a whole date wi
 - [NSE corporate announcements API (public site endpoint)](https://www.nseindia.com/companies-listing/corporate-filings-announcements) (used, NSE Terms of Use): The JSON endpoint behind the public page; reachable with an honest User-Agent in the 2026-12-11 test.
 - [nsepython (aeron7)](https://github.com/aeron7/nsepython) (not used, GPL-3.0): GPL-3.0, and it mimics browser headers/cookies; not adapted.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

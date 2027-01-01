@@ -6,14 +6,14 @@ Asian Development Bank · Global · [Public finance, tax & spending](../)
 
 ADB's project and programme database (about 10,000 sovereign and non-sovereign operations since 1966) with project data sheets, reports and recommendations of the President, loan agreements, procurement plans, evaluation reports and country partnership strategies; plus the ADB Data Library (data.adb.org). A principal source on sovereign lending in Asia and the Pacific.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.adb.org/projects](https://www.adb.org/projects) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | See publisher terms (redistribution: unknown) |
+| License | See publisher terms (redistribution: unknown) |
 | Size (est.) | —; 150.0M tokens; text, low confidence |
 | Coverage | 1966 to present |
 | Updated | continuous |
@@ -30,7 +30,7 @@ What a person can do:
 2. Project documents (RRPs, PAMs, project completion reports): in a normal browser open https://www.adb.org/projects/documents, filter by document type and country, and download; or ask the ADB Public Information Centre via https://www.adb.org/contacts for a bulk archive. (Not verifiable from scripts: the page returns 403.)
 3. Save downloads in data/adb-projects-and-documents/manual/ for the parsing stage.
 
-## Licence
+## License
 
 [See publisher terms](https://www.adb.org/projects). Redistribution: **unknown**.
 
@@ -84,7 +84,7 @@ You download from the publisher, under the publisher's terms. Check them before 
 
 - [IATI ADB files (publisher asdb)](https://iatiregistry.org/publisher/asdb) (consulted, CC BY): 41 packages, \~290 MB, reachable; covered by iati-registry-activity-files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

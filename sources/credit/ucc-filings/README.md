@@ -13,7 +13,7 @@ Uniform Commercial Code financing statements, amendments, continuations and term
 | Homepage | [https://data.colorado.gov/Business/Uniform-Commercial-Code-UCC-Filing-Information-in-C/wffy-3uut](https://data.colorado.gov/Business/Uniform-Commercial-Code-UCC-Filing-Information-in-C/wffy-3uut) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open data (state portals, terms vary) (redistribution: conditional) |
+| License | Open data (state portals, terms vary) (redistribution: conditional) |
 | Size (est.) | 1.9 GB; 709.2M tokens; tabular, medium confidence |
 | Coverage | 1963 (Oregon secured parties); mostly 2000s-present to present |
 | Updated | daily to monthly depending on state |
@@ -31,7 +31,7 @@ Uniform Commercial Code financing statements, amendments, continuations and term
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open data (state portals, terms vary)](https://data.colorado.gov/). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: Socrata anonymous throttling; paged 50,000 rows with the shared 1 re
 - [Socrata SODA API (official)](https://dev.socrata.com/docs/queries/) (used, n/a): \$limit/\$offset/\$order=:id paging, same pattern as the sibling us-state-business-registries source.
 - [Colorado Open Data portal UCC datasets](https://data.colorado.gov/browse?q=UCC) (consulted, open data): Documentation of the four-table UCC layout (filing, debtor, secured party, collateral joined on fileid).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

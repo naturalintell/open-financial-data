@@ -13,7 +13,7 @@ One row per NYC tax lot (about 858,000) with 108 attributes: land use, zoning di
 | Homepage | [https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page](https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
+| License | NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty) (redistribution: open) |
 | Size (est.) | 1.4 GB; 320.0M tokens counted (457.1M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2002 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ One row per NYC tax lot (about 858,000) with 108 attributes: land use, zoning di
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data Terms of Use (no restrictions on use; as-is, no warranty)](https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje/). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: Socrata anonymous throttling
 - [NYC Planning Labs PLUTO releases](https://github.com/NYCPlanning/db-pluto) (consulted, MIT): Build pipeline and data dictionary for PLUTO; confirms field meanings.
 - [nycdb](https://github.com/nycdb/nycdb) (consulted, AGPL-3.0): Loads PLUTO; not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ DCLM-Baseline is the top-quality tenth of the DCLM Common Crawl pool (2013-2022 
 | Homepage | [https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 for the compilation; page text remains third-party (redistribution: conditional) |
+| License | CC-BY-4.0 for the compilation; page text remains third-party (redistribution: conditional) |
 | Size (est.) | 420.0 GB; 10.0B tokens counted (100.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2022 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ DCLM-Baseline is the top-quality tenth of the DCLM Common Crawl pool (2013-2022 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 for the compilation; page text remains third-party](https://huggingface.co/datasets/mlfoundations/dclm-baseline-1.0). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No key. Hugging Face resolve URLs; the tree API pages at 1,000 entri
 - [mlfoundations/dclm](https://github.com/mlfoundations/dclm) (consulted, MIT): Pipeline and fastText filter.
 - [DCLM-pool on Common Crawl contrib](https://data.commoncrawl.org/contrib/datacomp/DCLM-pool/index.html) (consulted, CC terms): The unfiltered pool the baseline is selected from; larger and not a separate route to unique text.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

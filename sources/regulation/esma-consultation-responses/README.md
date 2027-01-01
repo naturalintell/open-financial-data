@@ -13,7 +13,7 @@ Each ESMA consultation page (consultation paper, reply form, closing date) toget
 | Homepage | [https://www.esma.europa.eu/press-news/consultations](https://www.esma.europa.eu/press-news/consultations) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | ESMA legal notice (reproduction authorised with acknowledgement) (redistribution: conditional) |
+| License | ESMA legal notice (reproduction authorised with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 900.0 MB; 13.0M tokens; text, low confidence |
 | Coverage | 2022 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Each ESMA consultation page (consultation paper, reply form, closing date) toget
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice (reproduction authorised with acknowledgement)](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: Aggressive: a second request within about a second can return 429; f
 
 None found. Searched: GitHub (esma consultation scraper), PyPI; nothing maintained found. Page structure inspected directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

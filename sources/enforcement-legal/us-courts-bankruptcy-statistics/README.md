@@ -13,7 +13,7 @@ Quarterly Excel tables of bankruptcy petitions filed in the 90 federal bankruptc
 | Homepage | [https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics](https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 150.0 MB; 4.0M tokens counted (10.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2007 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly Excel tables of bankruptcy petitions filed in the 90 federal bankruptc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.uscourts.gov/privacy-security-policy). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: No stated limit; keep to the shared 1 request/s throttle
 
 - [uscourts.gov data tables (official)](https://www.uscourts.gov/data-news/reports/statistical-reports/bankruptcy-filings-statistics) (used, public domain): Release pages and table naming scheme.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

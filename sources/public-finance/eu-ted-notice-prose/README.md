@@ -13,7 +13,7 @@ The free-text fields of every EU public procurement notice since 2011: title, sh
 | Homepage | [https://ted.europa.eu/en/simap/xml-bulk-download](https://ted.europa.eu/en/simap/xml-bulk-download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EU reuse policy (Commission Decision 2011/833/EU): free reuse, commercial or not, with attribution (redistribution: conditional) |
+| License | EU reuse policy (Commission Decision 2011/833/EU): free reuse, commercial or not, with attribution (redistribution: conditional) |
 | Size (est.) | 30.0 GB; 490.0M tokens counted (700.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2011 to present |
 | Updated | daily |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib tarfile and xml.etree; About 40 GB download (4,000 packages of 6 to 20 MB), 2 to 4 CPU-hours.
 
-## Licence
+## License
 
 [EU reuse policy (Commission Decision 2011/833/EU): free reuse, commercial or not, with attribution](https://ted.europa.eu/en/legal-notice). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: Static daily packages; keep to a request every second or so.
 - [fd-TED parallel corpus (Ahmia, Bechet, Marteau)](https://aclweb.org/anthology/L18-1583.pdf) (consulted, see paper): 4M sentences in 23 languages from TED notices; shows the translation duplication to expect.
 - [EU procurement outcome prediction from descriptions (Cambridge NLE, 2023)](https://doi.org/10.1017/S135132492300030X) (consulted, see paper): Releases code extracting description text from TED.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

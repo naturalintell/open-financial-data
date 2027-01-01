@@ -8,7 +8,7 @@ Free market data comes with limits. Exchanges license real-time and deep histori
 
 20 sources, about 56.0 TB and 577.4B tokens (estimates; largest first).
 
-| Source | Vertical | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
+| Source | Category | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|---|
 | [DTCC Data Repository public price dissemination (CFTC and SEC swap trades)](../sources/derivatives-commodities/dtcc-sdr-public-dissemination/) | Derivatives, commodities & energy | Real-time public record of every reportable swap and security-based swap trade, amendment and cancellation disseminated by DTCC's swap data… | Tested live | 2 | unknown | 933.0 GB | 316.0B |
 | [US equities 1-minute OHLCV bars, 1992-2026, monthly Parquet (mito0o852, Hugging Face)](../sources/public-markets/hf-mito0o852-ohlcv-1m/) | Public markets & trading | Monthly Parquet files of one-minute open, high, low, close and volume bars with ticker and UTC timestamp, 1992-01 to 2026-03. Roughly 7.4 billion… | Tested live | 2 | unknown | 446.0 GB | 146.0B |

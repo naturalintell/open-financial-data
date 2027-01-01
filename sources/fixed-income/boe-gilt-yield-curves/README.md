@@ -13,7 +13,7 @@ Bank of England fitted yield curves: government liability (gilt) nominal, real a
 | Homepage | [https://www.bankofengland.co.uk/statistics/yield-curves](https://www.bankofengland.co.uk/statistics/yield-curves) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of England copyright and disclaimer (redistribution: conditional) |
+| License | Bank of England copyright and disclaimer (redistribution: conditional) |
 | Size (est.) | 132.0 MB; 33.0M tokens; tabular, low confidence |
 | Coverage | 1970 to present |
 | Updated | monthly (daily curves) with a current-month archive |
@@ -31,7 +31,7 @@ Bank of England fitted yield curves: government liability (gilt) nominal, real a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England copyright and disclaimer](https://www.bankofengland.co.uk/legal). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; Akamai blocks the stock python-urllib User-Agent (H
 - [BoE statistical database (IADB) CSV interface](https://www.bankofengland.co.uk/boeapps/database/) (consulted, BoE terms): Alternative route per-series CSV; the zips are simpler for complete curves.
 - [OpenBB / pandas-datareader BoE connectors](https://github.com/pydata/pandas-datareader) (not used, BSD): They fetch IADB series, not the yield-curve workbooks.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

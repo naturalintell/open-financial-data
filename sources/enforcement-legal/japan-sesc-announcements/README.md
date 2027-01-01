@@ -13,7 +13,7 @@ All public announcements of the Securities and Exchange Surveillance Commission 
 | Homepage | [https://www.fsa.go.jp/sesc/news/news.html](https://www.fsa.go.jp/sesc/news/news.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (SESC website rules) (redistribution: conditional) |
+| License | Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (SESC website rules) (redistribution: conditional) |
 | Size (est.) | 10.0 MB; 3.0M tokens; text, medium confidence |
 | Coverage | 1998 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ All public announcements of the Securities and Exchange Surveillance Commission 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License 1.0 (PDL1.0), CC BY 4.0 compatible (SESC website rules)](https://www.fsa.go.jp/sesc/copyright/copyright.html). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: No documented limit; fetcher throttles 0.2 s per request
 
 - [SESC site structure (year indexes)](https://www.fsa.go.jp/sesc/news/news.html) (used, Government Standard Terms 2.0): Year index and detail page layout scraped directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

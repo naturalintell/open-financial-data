@@ -6,14 +6,14 @@ International Monetary Fund · Global · [Research, news & financial text](../)
 
 The IMF eLibrary: about 12,000 working papers, the World Economic Outlook, Global Financial Stability Report, Fiscal Monitor, departmental papers, books and Selected Issues papers (country report content is counted in imf-article-iv-country-reports-dsa). The sitemap lists article XML and PDF URLs per month, but every PDF and HTML request from a script is refused.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.elibrary.imf.org/](https://www.elibrary.imf.org/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | IMF copyright and terms of use (redistribution: conditional) |
+| License | IMF copyright and terms of use (redistribution: conditional) |
 | Size (est.) | 45.0 GB; 450.0M tokens; text, low confidence |
 | Coverage | 1990 to present |
 | Updated | continuous |
@@ -24,7 +24,7 @@ The IMF eLibrary: about 12,000 working papers, the World Economic Outlook, Globa
 
 There is no fetcher. Blocked by anti-bot protection: GET of /view/journals/.../article-A001-en.pdf and .xml returned 403 from CloudFront; www.imf.org/robots.txt also 403. robots.txt of elibrary.imf.org additionally sets Crawl-delay 5 and disallows /pdfviewer/, /search, /browse.
 
-## Licence
+## License
 
 [IMF copyright and terms of use](https://www.imf.org/en/about/copyright-and-terms). Redistribution: **conditional**.
 
@@ -63,7 +63,7 @@ Rate limit: Blocked for automated clients.
 
 None found. Searched: Probed the host directly with the honest open-financial-data User-Agent on 2026-12-11; searched for official bulk dumps and public scrapers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

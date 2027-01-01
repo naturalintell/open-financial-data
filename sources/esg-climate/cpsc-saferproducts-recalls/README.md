@@ -13,7 +13,7 @@ Every consumer product recall announced by the CPSC since 1973: title, hazard de
 | Homepage | [https://www.cpsc.gov/Recalls](https://www.cpsc.gov/Recalls) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 28.0 MB; 4.2M tokens; text, medium confidence |
 | Coverage | 1973 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Every consumer product recall announced by the CPSC since 1973: title, hazard de
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cpsc.gov/About-CPSC/Agency-Information/Web-Site-Policies). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: No key and no stated limit; one call with a date range returns the f
 - [CPSC Recalls Retrieval Web Services programmers guide](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information) (used, public domain): Official parameter list (RecallDateStart, RecallDateEnd, format=json) used directly.
 - [saferproducts.gov REST service](https://www.saferproducts.gov/RestWebServices/) (consulted, public domain): Companion SaferProducts incident-report service needs a separate request process and is not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

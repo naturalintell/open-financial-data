@@ -13,7 +13,7 @@ Two-column join table (LEI, OpenCorporates ID such as us\_de/4386463) linking LE
 | Homepage | [https://www.gleif.org/en/lei-data/lei-mapping/download-oc-to-lei-relationship-files](https://www.gleif.org/en/lei-data/lei-mapping/download-oc-to-lei-relationship-files) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 61.1 MB; 25.9M tokens; tabular, high confidence |
 | Coverage | 2019 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Two-column join table (LEI, OpenCorporates ID such as us\_de/4386463) linking LE
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: No limit documented; one static zip from mapping.gleif.org (no Range
 
 - [GLEIF mapping API (official)](https://www.gleif.org/en/lei-data/lei-mapping) (used, CC0): Same /api/v2/\<type\>/latest pattern as the ISIN file; the sibling source gleif-isin-lei-mapping was the template.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

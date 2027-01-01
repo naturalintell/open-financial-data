@@ -13,7 +13,7 @@ Daily table of reported short positions in every ASX-listed product: aggregate s
 | Homepage | [https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/](https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (ASIC copyright page lists short selling position reporting data) (redistribution: open) |
+| License | CC BY 4.0 (ASIC copyright page lists short selling position reporting data) (redistribution: open) |
 | Size (est.) | 230.0 MB; 62.0M tokens; tabular, medium confidence |
 | Coverage | 2010-06-16 to present |
 | Updated | daily (T+4 business days) |
@@ -31,7 +31,7 @@ Daily table of reported short positions in every ASX-listed product: aggregate s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (ASIC copyright page lists short selling position reporting data)](https://www.asic.gov.au/about-asic/dealing-with-asic/copyright-and-linking-to-our-websites). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: Static CSV files plus a JSON index; no documented limit.
 - [ASIC short position reports page (official)](https://www.asic.gov.au/regulatory-resources/markets/short-selling/short-position-reports-table/) (used, unconfirmed): The page's own JavaScript reads short-selling-data.json and builds file URLs; reproduced exactly.
 - [GitHub search: ASIC short selling downloaders](https://github.com/search?q=SSDailyAggShortPos&type=code) (consulted, various): A few small scripts download the same RR\*-SSDailyAggShortPos.csv files; none maintained as a library.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

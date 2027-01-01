@@ -13,7 +13,7 @@ The Fed's triennial and annual study of US noncash payments: counts and values o
 | Homepage | [https://www.federalreserve.gov/paymentsystems/fr-payments-study.htm](https://www.federalreserve.gov/paymentsystems/fr-payments-study.htm) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US federal government work (Federal Reserve Board website policies) (redistribution: open) |
+| License | US federal government work (Federal Reserve Board website policies) (redistribution: open) |
 | Size (est.) | 50.5 MB; 4.3M tokens; mixed, low confidence |
 | Coverage | 2001 to 2024 |
 | Updated | annual / triennial |
@@ -31,7 +31,7 @@ The Fed's triennial and annual study of US noncash payments: counts and values o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (Federal Reserve Board website policies)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub and PyPI search for Federal Reserve Payments Study scrapers; found none, only individual researchers' copies of the tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

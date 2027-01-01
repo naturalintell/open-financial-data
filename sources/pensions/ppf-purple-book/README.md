@@ -13,7 +13,7 @@ The annual Purple Book (21 editions, 2007 to 2026) is the statutory risk profile
 | Homepage | [https://www.ppf.co.uk/purple-book](https://www.ppf.co.uk/purple-book) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | No explicit licence found (PPF publications; no terms page located) (redistribution: unknown) |
+| License | No explicit licence found (PPF publications; no terms page located) (redistribution: unknown) |
 | Size (est.) | 108.0 MB; 1.1M tokens; mixed, low confidence |
 | Coverage | 2007 to present |
 | Updated | annual (Purple Book) and monthly (7800 Index) |
@@ -31,7 +31,7 @@ The annual Purple Book (21 editions, 2007 to 2026) is the statutory risk profile
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence found (PPF publications; no terms page located)](https://www.ppf.co.uk/purple-book). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; fetcher throttles per host
 
 None found. Searched: GitHub (ppf purple book, ppf 7800 scraper), PPF site, gov.uk; found no maintained scraper. The PPF publishes the data tables inside the PDFs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

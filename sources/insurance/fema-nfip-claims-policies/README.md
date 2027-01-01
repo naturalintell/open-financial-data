@@ -13,7 +13,7 @@ Transaction-level National Flood Insurance Program data: one row per redacted cl
 | Homepage | [https://www.fema.gov/about/reports-and-data/openfema](https://www.fema.gov/about/reports-and-data/openfema) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
+| License | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
 | Size (est.) | 15.4 GB; 7.5B tokens; tabular, medium confidence |
 | Coverage | 1978 (claims), 2009 (policies) to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Transaction-level National Flood Insurance Program data: one row per redacted cl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenFEMA terms of use (US Government data)](https://www.fema.gov/about/openfema/terms-conditions). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: No key. The fema.gov CDN rejected the earlier default User-Agent on 
 - [mebauer/nfip-datasets](https://github.com/mebauer/nfip-datasets) (consulted, MIT): Downloads NFIP datasets through the OpenFEMA API; the bulk CSV is much cheaper for 75M rows.
 - [OpenFEMA metadata API (OpenFemaDataSets)](https://www.fema.gov/api/open/v1/OpenFemaDataSets) (used, US Gov): Used to find the v3 file names and record counts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 187,000 French macro time series in 244 dataflows: consumer and producer p
 | Homepage | [https://www.insee.fr/en/statistiques/series](https://www.insee.fr/en/statistiques/series) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 3.0 GB; 804.4M tokens counted (946.4M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1949 to present |
 | Updated | continuous (monthly/quarterly releases) |
@@ -31,7 +31,7 @@ About 187,000 French macro time series in 244 dataflows: consumer and producer p
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab)](https://www.insee.fr/en/information/2409130). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: about 30 requests per minute per IP (documented); responses cut at a
 - [pynsee](https://github.com/InseeFrLab/pynsee) (not used, MIT): GPL, so not adapted; confirms the BDM SDMX endpoints.
 - [INSEE BDM SDMX docs](https://www.insee.fr/en/information/2868055) (used, Etalab 2.0): Query syntax.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

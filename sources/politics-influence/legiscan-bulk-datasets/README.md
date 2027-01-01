@@ -13,7 +13,7 @@ LegiScan's weekly bulk datasets: one ZIP per state legislative session (all 50 s
 | Homepage | [https://legiscan.com/datasets](https://legiscan.com/datasets) |
 | Access | api, registration |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (LegiScan data) (redistribution: conditional) |
+| License | CC BY 4.0 (LegiScan data) (redistribution: conditional) |
 | Size (est.) | 10.0 GB; 900.0M tokens counted (3.0B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2009 to present |
 | Updated | weekly |
@@ -38,7 +38,7 @@ LegiScan's weekly bulk datasets: one ZIP per state legislative session (all 50 s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (LegiScan data)](https://legiscan.com/legiscan-terms). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Free API key: 30,000 queries per month (per LegiScan documentation);
 
 - [LegiScan API manual](https://legiscan.com/legiscan) (used, CC BY 4.0 data): getDatasetList / getDataset operations.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ OCR text of 559 Internet Archive items of congressional hearings and investigati
 | Homepage | [https://archive.org/](https://archive.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Congress publications (US government works, public domain); Internet Archive scans (redistribution: open) |
+| License | US Congress publications (US government works, public domain); Internet Archive scans (redistribution: open) |
 | Size (est.) | 530.0 MB; 100.0M tokens; text, medium confidence |
 | Coverage | 1890 to 1989 |
 | Updated | static |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; About 800 MB over HTTP, 1-2 hours throttled.
 
-## Licence
+## License
 
 [US Congress publications (US government works, public domain); Internet Archive scans](https://archive.org/about/terms.php). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: archive.org asks clients to stay polite; shared client throttles per
 - [Common Pile v0.1 (Kandpal et al. 2025) Library of Congress and Internet Archive books components](https://huggingface.co/common-pile) (consulted, CC BY 4.0 (dataset cards, per component)): Shows the accepted route of using public-domain Internet Archive OCR for pretraining; their LoC subset is books, not hearings.
 - [internetarchive Python library](https://github.com/jjjake/internetarchive) (not used, AGPL-3.0): AGPL; the plain HTTP API is used instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

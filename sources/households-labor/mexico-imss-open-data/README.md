@@ -13,7 +13,7 @@ Monthly administrative snapshots of workers insured with Mexico's social securit
 | Homepage | [https://datos.imss.gob.mx/](https://datos.imss.gob.mx/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | IMSS open data (Libre Uso MX / 'Otra (Abierta)') (redistribution: open) |
+| License | IMSS open data (Libre Uso MX / 'Otra (Abierta)') (redistribution: open) |
 | Size (est.) | 100.3 GB; 5.2B tokens counted (52.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1997 to 2026-11 |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly administrative snapshots of workers insured with Mexico's social securit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IMSS open data (Libre Uso MX / 'Otra (Abierta)')](https://datos.imss.gob.mx/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; CKAN API plus static downloads
 - [IMSS Portal de Datos Abiertos (official CKAN)](https://datos.imss.gob.mx/) (used, open): package\_list and package\_show give the file URLs.
 - [IMSS data dictionary and methodology datasets](https://datos.imss.gob.mx/dataset/diccionario-de-datos-puestos-de-trabajo-afiliados-y-asegurados-sin-un-empleo-asociado) (used, open): Fetched into docs/.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

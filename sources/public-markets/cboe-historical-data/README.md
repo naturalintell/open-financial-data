@@ -13,7 +13,7 @@ Daily history files for Cboe's volatility and strategy indices (VIX and its term
 | Homepage | [https://www.cboe.com/tradable\_products/vix/vix\_historical\_data/](https://www.cboe.com/tradable_products/vix/vix_historical_data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Cboe Website Terms and Conditions (personal non-commercial use only) (redistribution: not allowed) |
+| License | Cboe Website Terms and Conditions (personal non-commercial use only) (redistribution: not allowed) |
 | Size (est.) | 78.0 MB; 28.0M tokens; tabular, medium confidence |
 | Coverage | 1986 (BFLY) / 1990 (VIX); put/call 2006 to present |
 | Updated | daily after the close |
@@ -31,7 +31,7 @@ Daily history files for Cboe's volatility and strategy indices (VIX and its term
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Cboe Website Terms and Conditions (personal non-commercial use only)](https://www.cboe.com/terms). Redistribution: **not allowed**.
 
@@ -90,7 +90,7 @@ Rate limit: Static CDN files, no documented limit. The default helper User-Agent
 - [Cboe VIX historical data page (official)](https://www.cboe.com/tradable_products/vix/vix_historical_data/) (used, Cboe terms): CSV URL pattern for the daily\_prices files, confirmed live.
 - [GitHub: pandas-datareader / yfinance community notes on cdn.cboe.com](https://github.com/search?q=cdn.cboe.com+_History.csv&type=code) (consulted, various): Many scripts download the same \_History.csv files; the all\_indices.json listing is the improvement used here to enumerate them.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

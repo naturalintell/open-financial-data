@@ -13,7 +13,7 @@ Federal Housing Finance Agency (FHFA) · US · [Credit & lending](../)
 | Homepage | [https://www.fhfa.gov/reports](https://www.fhfa.gov/reports) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (FHFA) (redistribution: open) |
+| License | US Government work (FHFA) (redistribution: open) |
 | Size (est.) | 504.7 MB; 3.5M tokens; mixed, low confidence |
 | Coverage | 2007 to present |
 | Updated | quarterly or annual by series |
@@ -31,7 +31,7 @@ Federal Housing Finance Agency (FHFA) · US · [Credit & lending](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (FHFA)](https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None published.
 
 None found. Searched: FHFA site, GitHub (no scrapers found).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

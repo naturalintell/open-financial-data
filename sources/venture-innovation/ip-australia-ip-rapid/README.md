@@ -13,7 +13,7 @@ Weekly-updated successor of IPGOD: every Australian patent, trade mark, design a
 | Homepage | [https://data.gov.au/data/dataset/iprapid](https://data.gov.au/data/dataset/iprapid) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 9.7 GB; 2.8B tokens counted (3.5B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1900s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Weekly-updated successor of IPGOD: every Australian patent, trade mark, design a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: data.gov.au CKAN file hosting; no limit documented.
 - [IP RAPID data dictionary and CKAN package](https://data.gov.au/data/dataset/iprapid) (used, CC BY 4.0): Package id resolves the current zip.
 - [IPGOD historic releases (2014-2022) on data.gov.au](https://data.gov.au/data/dataset/ipgod2022) (not used, CC BY 2.5): Superseded by IP RAPID; same fields.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

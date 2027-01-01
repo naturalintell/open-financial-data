@@ -13,7 +13,7 @@ Full text of 100 merger agreements for acquisitions of US public companies (EDGA
 | Homepage | [https://huggingface.co/datasets/theatticusproject/maud](https://huggingface.co/datasets/theatticusproject/maud) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 158.4 MB; 11.1M tokens counted (37.0M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2013 to 2021 |
 | Updated | static (v1) |
@@ -31,7 +31,7 @@ Full text of 100 merger agreements for acquisitions of US public companies (EDGA
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face CDN, no key for public datasets
 - [theatticusproject/maud on Hugging Face](https://huggingface.co/datasets/theatticusproject/maud) (used, CC BY 4.0): Official distribution; fetcher lists repo files through the HF API and downloads them.
 - [TheAtticusProject/maud (GitHub)](https://github.com/TheAtticusProject/maud) (consulted, CC BY 4.0): Code and paper repository.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

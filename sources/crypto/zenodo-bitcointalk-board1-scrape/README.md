@@ -13,7 +13,7 @@ Every post of about 58,600 topics of Bitcointalk's main 'Bitcoin Discussion' boa
 | Homepage | [https://zenodo.org/records/7924639](https://zenodo.org/records/7924639) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Zenodo record licence) (redistribution: conditional) |
+| License | CC BY 4.0 (Zenodo record licence) (redistribution: conditional) |
 | Size (est.) | 1.4 GB; 155.0M tokens; text, low confidence |
 | Coverage | 2010 to 2023-05 |
 | Updated | static snapshot (April-May 2023) |
@@ -31,7 +31,7 @@ Every post of about 58,600 topics of Bitcointalk's main 'Bitcoin Discussion' boa
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Zenodo record licence)](https://creativecommons.org/licenses/by/4.0/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: Zenodo file download; no key. Zenodo asks for polite use.
 - [Zenodo REST API](https://developers.zenodo.org/) (used, n/a): File content URL pattern /api/records/\{id\}/files/\{name\}/content.
 - [Uploader scraper (BeautifulSoup, in record description)](https://zenodo.org/records/7924639) (consulted, CC-BY 4.0): Fields PostID, Username, PostDate, PostContent, PostTitle, PostURL; not needed because the data is already scraped.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

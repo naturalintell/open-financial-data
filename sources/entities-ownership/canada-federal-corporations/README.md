@@ -13,7 +13,7 @@ Daily CSV registers of every corporation incorporated under federal statutes (CB
 | Homepage | [https://open.canada.ca/data/en/dataset/0032ce54-c5dd-4b66-99a0-320a7b5e99f2](https://open.canada.ca/data/en/dataset/0032ce54-c5dd-4b66-99a0-320a7b5e99f2) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 281.8 MB; 88.1M tokens; tabular, high confidence |
 | Coverage | 1900s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily CSV registers of every corporation incorporated under federal statutes (CB
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: None; static CSVs on a CDN.
 - [open.canada.ca CKAN API (official)](https://open.canada.ca/data/en/dataset/0032ce54-c5dd-4b66-99a0-320a7b5e99f2) (used, OGL-Canada): Resource URLs from package\_show.
 - [Corporations Canada Federal Corporation API (official)](https://www.ic.gc.ca/eic/site/cd-dgc.nsf/eng/cs07265.html) (consulted, OGL-Canada): Per-corporation JSON API with directors, filings and history; needs a free key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

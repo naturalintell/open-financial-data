@@ -94,4 +94,4 @@ Legislative records, lobbying, campaign finance, officials' disclosures and opin
 | [European Parliament MEP declarations on awareness of conflicts of interest](europarl-mep-conflict-interest-declarations/) | Two-page declarations that MEPs file when they act as rapporteur, committee chair, delegation member or similar, stating that they are aware of the… | Tested live | 2 | conditional | 1.2 GB | 0 |
 | [Manifold Markets: play-money prediction markets and complete bet history](manifold-markets/) | Every public Manifold market (a forecasting question with creator, close time, outcome type, liquidity and resolution) and every bet placed on it… | Tested live | 2 | unknown | 18.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

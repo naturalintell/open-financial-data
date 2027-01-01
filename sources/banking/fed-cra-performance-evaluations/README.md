@@ -13,7 +13,7 @@ CRA ratings (overall, lending, investment, service, community-development tests,
 | Homepage | [https://www.federalreserve.gov/apps/CRAPubWeb/CRA/BankRating](https://www.federalreserve.gov/apps/CRAPubWeb/CRA/BankRating) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 9.5 GB; 128.0M tokens; text, medium confidence |
 | Coverage | 1995 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ CRA ratings (overall, lending, investment, service, community-development tests,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; fetcher waits 0.25 s between requests
 
 - [Jaypatel1511/cra-scraper](https://github.com/jaypatel1511/cra-scraper) (consulted, MIT): Targets the FFIEC ratings site; this source uses the Fed's own CRAPubWeb app, found by reading its form and CSV export.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

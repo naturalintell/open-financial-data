@@ -13,7 +13,7 @@ All posts and comments of 19 finance-related subreddits since their creation: au
 | Homepage | [https://github.com/ArthurHeitmann/arctic\_shift](https://github.com/ArthurHeitmann/arctic_shift) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Reddit user content under Reddit's terms; Arctic Shift tooling open source (redistribution: unknown) |
+| License | Reddit user content under Reddit's terms; Arctic Shift tooling open source (redistribution: unknown) |
 | Size (est.) | 70.0 GB; 22.0B tokens; text, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly dumps; API near real time |
@@ -31,7 +31,7 @@ All posts and comments of 19 finance-related subreddits since their creation: au
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Reddit user content under Reddit's terms; Arctic Shift tooling open source](https://www.redditinc.com/policies/data-api-terms). Redistribution: **unknown**.
 
@@ -85,7 +85,7 @@ Rate limit: 'Limited API, no guarantees' (README): returns HTTP 429/'Timeout. Ma
 - [Arctic Shift download links (monthly .zst dumps, Academic Torrents)](https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md) (consulted, Reddit terms): Official list of the monthly zst dump torrents (2005-06 to present, e.g. the 2005-06 to 2024-12 bundle) and the download tool. Needs a torrent client, so not scriptable here; the right route for the full volume. The old Pushshift torrent link in this entry returned 404 during a later check.
 - [PRAW / Reddit official API](https://www.reddit.com/dev/api/) (not used, Reddit terms): Needs OAuth credentials and returns only recent items; not suitable for history.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

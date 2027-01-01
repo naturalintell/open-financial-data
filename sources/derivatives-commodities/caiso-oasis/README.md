@@ -13,7 +13,7 @@ CAISO's Open Access Same-time Information System. Via the keyless SingleZip API:
 | Homepage | [https://oasis.caiso.com/](https://oasis.caiso.com/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CAISO Terms of Use (public records, credit required) (redistribution: conditional) |
+| License | CAISO Terms of Use (public records, credit required) (redistribution: conditional) |
 | Size (est.) | 57.0 GB; 23.0B tokens; tabular, low confidence |
 | Coverage | 2023-08 for nodal LMPs (rolling 39 months); ancillary prices and load forecasts go back further to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ CAISO's Open Access Same-time Information System. Via the keyless SingleZip API:
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CAISO Terms of Use (public records, credit required)](https://www.caiso.com/privacy-terms-of-use). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: One request per 5 seconds requested by CAISO; fetcher sleeps 5.2 s
 - [gridstatus](https://github.com/gridstatus/gridstatus) (used, BSD-3-Clause): CAISO module shows query names and parameters.
 - [CAISO OASIS interface specification](https://www.caiso.com/documents/oasis-interfacespecification_v5_1_1clean_fall2017release.pdf) (consulted, CAISO): API parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

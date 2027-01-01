@@ -13,7 +13,7 @@ Pension payment records for retirees of the Connecticut State Employees Retireme
 | Homepage | [https://openpension.ct.gov/](https://openpension.ct.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | No licence declared on data.ct.gov; state open data (redistribution: unknown) |
+| License | No licence declared on data.ct.gov; state open data (redistribution: unknown) |
 | Size (est.) | 3.3 GB; 0 tokens counted (1.3B raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | periodic |
@@ -31,7 +31,7 @@ Pension payment records for retirees of the Connecticut State Employees Retireme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence declared on data.ct.gov; state open data](https://data.ct.gov/api/views/rmqj-976w.json). Redistribution: **unknown**.
 

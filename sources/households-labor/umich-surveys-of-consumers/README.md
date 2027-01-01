@@ -13,7 +13,7 @@ The monthly consumer sentiment survey (about 1,000 interviews a month since 1978
 | Homepage | [https://data.sca.isr.umich.edu/](https://data.sca.isr.umich.edu/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY-NC-ND 4.0 with Michigan usage agreement (redistribution: not allowed) |
+| License | CC BY-NC-ND 4.0 with Michigan usage agreement (redistribution: not allowed) |
 | Size (est.) | 505.0 MB; 8.0M tokens; mixed, medium confidence |
 | Coverage | 1946 (quarterly survey), monthly from 1978; reports online from 1978 to 2026-10 |
 | Updated | monthly (preliminary mid-month, final end of month) |
@@ -31,7 +31,7 @@ The monthly consumer sentiment survey (about 1,000 interviews a month since 1978
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-ND 4.0 with Michigan usage agreement](https://data.sca.isr.umich.edu/agreement.php). Redistribution: **not allowed**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented. Table download links contain a per-file key, so tab
 - [FRED UMCSENT series (aggregate index only)](https://fred.stlouisfed.org/series/UMCSENT) (not used, see FRED/UMich terms): Index headline only; does not provide the tables or report PDFs.
 - [UMich SCA data archive / SDA](https://data.sca.isr.umich.edu/data-archive/mine.php) (not used, CC BY-NC-ND): Microdata access via the archive needs a login.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

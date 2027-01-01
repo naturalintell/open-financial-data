@@ -13,7 +13,7 @@ Monthly index (2014-2016 = 100) of international food commodity prices with sub-
 | Homepage | [https://www.fao.org/worldfoodsituation/foodpricesindex/en/](https://www.fao.org/worldfoodsituation/foodpricesindex/en/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | FAO website terms (acknowledgement; non-commercial reuse) (redistribution: conditional) |
+| License | FAO website terms (acknowledgement; non-commercial reuse) (redistribution: conditional) |
 | Size (est.) | 100.0 KB; 30.0K tokens; tabular, high confidence |
 | Coverage | 1990 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly index (2014-2016 = 100) of international food commodity prices with sub-
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FAO website terms (acknowledgement; non-commercial reuse)](https://www.fao.org/contact-us/terms/en/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub, FAO page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

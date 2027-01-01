@@ -13,7 +13,7 @@ Weekly public extract of the register of about 170,000 registered and removed ch
 | Homepage | [https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download](https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 1.3 GB; 424.0M tokens; tabular, medium confidence |
 | Coverage | 1960 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Weekly public extract of the register of about 170,000 registered and removed ch
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: None stated; Azure blob files. The download page is readable with an
 - [Charity Commission register download page: field descriptions and data dictionary links](https://register-of-charities.charitycommission.gov.uk/en/register/full-register-download) (consulted, OGL v3.0): Field definitions.
 - [drkane/charity-lookups](https://github.com/drkane/charity-lookups) (consulted, ODbL-1.0): Notes and lookups for UK charity data; the former drkane/charity-commission-extract repo no longer exists (404).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

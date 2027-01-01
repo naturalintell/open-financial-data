@@ -13,7 +13,7 @@ Annual pipe-delimited files covering the US federal crop insurance programme: po
 | Homepage | [https://www.rma.usda.gov/tools-reports/summary-of-business](https://www.rma.usda.gov/tools-reports/summary-of-business) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 6.5 GB; 2.0B tokens; tabular, medium confidence |
 | Coverage | 1989 (1948 for older state-county summaries) to present |
 | Updated | monthly during the crop year, final after year end |
@@ -31,7 +31,7 @@ Annual pipe-delimited files covering the US federal crop insurance programme: po
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.rma.usda.gov/tools-reports/summary-of-business). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: No key and no documented limit; directory index pages are plain HTML
 - [RMA Summary of Business directory and layout PDFs (official)](https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/) (used, US Gov): The fetcher parses these directory indexes; the layout PDFs describe the pipe-delimited columns.
 - [RMA Information Management data warehouse (official reports)](https://public-rma.fpac.usda.gov/apps/SummaryOfBusiness/ReportGenerator) (not used, US Gov): Interactive report generator; bulk files are simpler.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

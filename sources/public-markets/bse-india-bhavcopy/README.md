@@ -6,14 +6,14 @@ BSE Limited (Bombay Stock Exchange) · IN · [Public markets & trading](../)
 
 One file per trading day listing every security traded on BSE's equity segment (about 3,000-5,000 scrips): open, high, low, close, previous close, number of trades, shares traded and turnover, and since July 2024 the ISIN and ticker. BSE lists more companies than any other exchange in the world, so this covers many small caps absent from NSE.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.bseindia.com/markets/MarketInfo/BhavCopy.aspx](https://www.bseindia.com/markets/MarketInfo/BhavCopy.aspx) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | BSE website Terms of Use, Copyright Policy and Disclaimer (no automated collection, no redistribution) (redistribution: not allowed) |
+| License | BSE website Terms of Use, Copyright Policy and Disclaimer (no automated collection, no redistribution) (redistribution: not allowed) |
 | Size (est.) | 1.6 GB; 670.0M tokens; tabular, medium confidence |
 | Coverage | 2007-01-03 to present |
 | Updated | daily after the close |
@@ -24,7 +24,7 @@ One file per trading day listing every security traded on BSE's equity segment (
 
 There is no fetcher. BSE's Terms of Use (clause 13) say you should not conduct systematic or automated data collection (scraping, data mining, extraction, harvesting) without express written consent; its disclaimer prohibits any reproduction or redistribution of site data, and the site is for non-commercial use only. Human route: download daily bhavcopy files by hand from https://www.bseindia.com/markets/MarketInfo/BhavCopy.aspx for personal use, or ask BSE for written consent or a data licence.
 
-## Licence
+## License
 
 [BSE website Terms of Use, Copyright Policy and Disclaimer (no automated collection, no redistribution)](https://www.bseindia.com/static/about/website_policy.html). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: No published limit; fetch.py waits 0.2 s between requests. Missing d
 - [GitHub: jugaad-py/jugaad-data](https://github.com/jugaad-py/jugaad-data) (consulted, MIT): Includes BSE bhavcopy download helpers, same URLs.
 - [GitHub: BennyThadikaran/BseIndiaApi](https://github.com/BennyThadikaran/BseIndiaApi) (consulted, MIT): Python client for BSE downloads; used to cross-check URL cut-over.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

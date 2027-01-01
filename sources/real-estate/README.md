@@ -51,4 +51,4 @@ House prices, transactions, rents, property records, mortgages on property and h
 | [BIS property price statistics (residential and commercial)](bis-property-prices/) | Quarterly, monthly and annual residential property price indices (nominal and real, by country, dwelling type and coverage) for about 60 economies… | Tested live | 1 | conditional | 470.0 KB | 0 |
 | [Eurostat housing statistics (house price indices, building permits, housing conditions)](eurostat-housing-statistics/) | Sixteen Eurostat datasets on housing across EU and EFTA countries: house price index (quarterly, annual) and owner-occupied housing price index… | Tested live | 1 | conditional | 16.4 MB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

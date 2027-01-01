@@ -13,7 +13,7 @@ The full FAOSTAT database as 69 normalised CSV domains for 245 countries and ter
 | Homepage | [https://www.fao.org/faostat/en/\#data](https://www.fao.org/faostat/en/#data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 with FAO additional terms of use (redistribution: conditional) |
+| License | CC BY 4.0 with FAO additional terms of use (redistribution: conditional) |
 | Size (est.) | 26.0 GB; 10.0B tokens; tabular, medium confidence |
 | Coverage | 1961 to present |
 | Updated | domain by domain, annual to monthly |
@@ -31,7 +31,7 @@ The full FAOSTAT database as 69 normalised CSV domains for 245 countries and ter
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 with FAO additional terms of use](https://www.fao.org/contact-us/terms/db-terms-of-use/en/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented
 - [FAOSTAT R package (CRAN)](https://cran.r-project.org/package=FAOSTAT) (not used, GPL-2.0): R package using the same bulk catalogue; GPL, no code copied.
 - [FAOSTAT bulk download catalogue datasets\_E.json](https://bulks-faostat.fao.org/production/datasets_E.json) (used, CC BY 4.0): Official machine-readable catalogue with file locations and row counts; used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

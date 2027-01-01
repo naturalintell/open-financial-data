@@ -13,7 +13,7 @@ The maximum conforming loan limit for one- to four-unit homes in every US county
 | Homepage | [https://www.fhfa.gov/data/conforming-loan-limit](https://www.fhfa.gov/data/conforming-loan-limit) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 5.3 MB; 2.2M tokens; tabular, medium confidence |
 | Coverage | 2009 to present |
 | Updated | annual (November) |
@@ -31,7 +31,7 @@ The maximum conforming loan limit for one- to four-unit homes in every US county
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fhfa.gov/about/fhfa-policies). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented
 
 - [FHFA conforming loan limit page](https://www.fhfa.gov/data/conforming-loan-limit) (used, public domain): Official flat files; the fetcher scrapes the page for year links.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Relational database of parties (with family and left-right positions), national 
 | Homepage | [https://parlgov.org/](https://parlgov.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (Harvard Dataverse releases) (redistribution: open) |
+| License | CC0 1.0 (Harvard Dataverse releases) (redistribution: open) |
 | Size (est.) | 6.6 MB; 2.3M tokens; tabular, high confidence |
 | Coverage | 1945 to 2024 |
 | Updated | irregular; the development version page is stamped November 2023 |
@@ -31,7 +31,7 @@ Relational database of parties (with family and left-right positions), national 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Harvard Dataverse releases)](https://doi.org/10.7910/DVN/2VZ5ZC). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None; single static zip.
 - [ParlGov data download page](https://parlgov.org/data-info/) (used, see license field): Zip URL taken from the page and verified.
 - [ParlGov 2024 Release on Harvard Dataverse](https://dataverse.harvard.edu/dataverse/parlgov) (used, CC0 1.0): August 2024 release (view\_cabinet, view\_election, view\_party tabs, codebook), newer than the Nov 2023 website zip; fetched in addition to the zip.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

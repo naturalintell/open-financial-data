@@ -13,7 +13,7 @@ Brazil's household budget survey: for sampled households, itemised expenditure (
 | Homepage | [https://ftp.ibge.gov.br/Orcamentos\_Familiares/](https://ftp.ibge.gov.br/Orcamentos_Familiares/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | IBGE open data (licence not verified: ibge.gov.br blocks automated access) (redistribution: unknown) |
+| License | IBGE open data (licence not verified: ibge.gov.br blocks automated access) (redistribution: unknown) |
 | Size (est.) | 3.5 GB; 1.2B tokens; tabular, medium confidence |
 | Coverage | 1995 to 2025 |
 | Updated | every 5-9 years (latest 2024-25 released November 2026) |
@@ -31,7 +31,7 @@ Brazil's household budget survey: for sampled households, itemised expenditure (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IBGE open data (licence not verified: ibge.gov.br blocks automated access)](https://ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2024_2025/Microdados/Leiame_%20Microdados_POF2024_2025.pdf). Redistribution: **unknown**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; static files on ftp.ibge.gov.br (HTTPS)
 - [IBGE POF microdata pages (official)](https://ftp.ibge.gov.br/Orcamentos_Familiares/) (used, open): Directory layout and file naming.
 - [Microdados POF R/Stata readers (e.g. SAScii, readr fwf with the IBGE layout xls)](https://github.com/topics/pof) (consulted, various): Fixed-width parsing recipes; not used by the fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The Beige Book, published eight times a year, summarises anecdotal information o
 | Homepage | [https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm](https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 250.0 MB; 4.0M tokens; text, low confidence |
 | Coverage | 1996 to present |
 | Updated | 8 times a year (two weeks before each FOMC meeting) |
@@ -31,7 +31,7 @@ The Beige Book, published eight times a year, summarises anecdotal information o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented; fetcher throttles to 0.2 s per request
 - [FedTools](https://github.com/David-Woroniuk/FedTools) (consulted, unverified): Fed text scraping helpers; not Beige Book specific.
 - [Beige Book datasets (Minneapolis Fed archive, 1970-)](https://www.minneapolisfed.org/region-and-community/regional-economic-indicators/beige-book-archive) (consulted, public domain): Holds 1970-1995 releases and district-level files; listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

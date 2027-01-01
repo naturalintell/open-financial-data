@@ -13,7 +13,7 @@ Daily statistics (mean, median, standard deviation, minimum, maximum, number of 
 | Homepage | [https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado](https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODbL (Open Data Commons Open Database License) per the BCB open-data catalogue (redistribution: conditional) |
+| License | ODbL (Open Data Commons Open Database License) per the BCB open-data catalogue (redistribution: conditional) |
 | Size (est.) | 1.1 GB; 330.0M tokens; tabular, high confidence |
 | Coverage | 1999 to present |
 | Updated | daily (business days, published Mondays for the weekly report) |
@@ -31,7 +31,7 @@ Daily statistics (mean, median, standard deviation, minimum, maximum, number of 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODbL (Open Data Commons Open Database License) per the BCB open-data catalogue](http://www.opendefinition.org/licenses/odc-odbl). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; service returns 100,000 rows in about 8 s; \$count 
 - [python-bcb (wilsonfreitas)](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Client for Olinda Expectativas, PTAX and SGS; confirms entity sets.
 - [rbcb (wilsonfreitas)](https://github.com/wilsonfreitas/rbcb) (consulted, MIT): R equivalent.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

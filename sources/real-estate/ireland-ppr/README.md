@@ -13,7 +13,7 @@ Every residential property purchase in Ireland declared to Revenue for stamp dut
 | Homepage | [https://www.propertypriceregister.ie/](https://www.propertypriceregister.ie/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | PSRA re-use of public sector information terms (free re-use with acknowledgement); CC BY 4.0 on data.gov.ie (redistribution: conditional) |
+| License | PSRA re-use of public sector information terms (free re-use with acknowledgement); CC BY 4.0 on data.gov.ie (redistribution: conditional) |
 | Size (est.) | 112.6 MB; 36.5M tokens; tabular, high confidence |
 | Coverage | 2010 to present |
 | Updated | monthly (register updated within weeks of filing) |
@@ -31,7 +31,7 @@ Every residential property purchase in Ireland declared to Revenue for stamp dut
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PSRA re-use of public sector information terms (free re-use with acknowledgement); CC BY 4.0 on data.gov.ie](https://www.propertypriceregister.ie/website/npsra/ppr-copyright-en.html). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented
 - [data.gov.ie Property Price Register](https://data.gov.ie/dataset/dublin-residential-property-price-register) (consulted, CC BY 4.0): Catalogue listing for the Dublin subset (CC BY 4.0); the all-Ireland file is only on the PSRA site.
 - [PSRA download page (official)](https://www.propertypriceregister.ie/website/npsra/pprweb.nsf/PPRDownloads) (used, PSRA terms): Static zip link.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

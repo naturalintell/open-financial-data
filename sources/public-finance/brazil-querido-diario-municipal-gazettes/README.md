@@ -13,7 +13,7 @@ Full extracted text of the daily official gazettes (diarios oficiais) of Brazili
 | Homepage | [https://queridodiario.ok.org.br/](https://queridodiario.ok.org.br/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Brazilian official acts (not copyrightable, Lei 9.610/1998 art. 8 IV); project code MIT (redistribution: conditional) |
+| License | Brazilian official acts (not copyrightable, Lei 9.610/1998 art. 8 IV); project code MIT (redistribution: conditional) |
 | Size (est.) | 50.0 GB; 1.3B tokens; text, medium confidence |
 | Coverage | 1960s (sparse; dense from about 2010) to present |
 | Updated | continuous (aggregates rebuilt periodically per state-year) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; About 14 GB read once; roughly 1 CPU-minute per 50 MB zip, under one CPU-day in total.
 
-## Licence
+## License
 
 [Brazilian official acts (not copyrightable, Lei 9.610/1998 art. 8 IV); project code MIT](https://github.com/okfn-brasil/querido-diario). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: No key. Static S3 objects (about 650 zips) plus a small listing API;
 - [okfn-brasil/querido-diario-data-processing](https://github.com/okfn-brasil/querido-diario-data-processing) (consulted, MIT): Apache Tika text extraction and OpenSearch indexing that produce the text in the zips.
 - [jvanz/querido\_diario (Hugging Face)](https://huggingface.co/datasets/jvanz/querido_diario) (consulted, unknown): Community parquet dump (10M to 100M rows, 2022 snapshot); older and unlicensed, the official aggregates are preferred.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

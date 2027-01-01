@@ -13,7 +13,7 @@ Full daily snapshot of the UK public beneficial-ownership register: for each com
 | Homepage | [https://download.companieshouse.gov.uk/en\_pscdata.html](https://download.companieshouse.gov.uk/en_pscdata.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No explicit licence stated (Companies House public register data; free, unsupported snapshot) (redistribution: unknown) |
+| License | No explicit licence stated (Companies House public register data; free, unsupported snapshot) (redistribution: unknown) |
 | Size (est.) | 15.4 GB; 4.3B tokens; tabular, medium confidence |
 | Coverage | 2016-04-06 to present |
 | Updated | daily snapshot |
@@ -31,7 +31,7 @@ Full daily snapshot of the UK public beneficial-ownership register: for each com
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence stated (Companies House public register data; free, unsupported snapshot)](https://www.data.gov.uk/dataset/people-with-significant-control-psc). Redistribution: **unknown**.
 
@@ -92,7 +92,7 @@ Rate limit: No key; static zips (be reasonable: it is a 2.7 GB file or 33 parts 
 - [Companies House PSC streaming API (official)](https://developer-specs.company-information.service.gov.uk/streaming-api/reference) (consulted, none stated (see licence note)): Needs a free API key; use to keep the snapshot current.
 - [openownership/bods-uk-psc-pipeline](https://github.com/openownership/bods-uk-psc-pipeline) (consulted, MIT): Converts PSC to BODS; output is the uk\_version\_0\_4 dataset (see open-ownership-register).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

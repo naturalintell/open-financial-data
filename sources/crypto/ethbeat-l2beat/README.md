@@ -13,7 +13,7 @@ Risk and value analytics for Ethereum layer 2s and layer 3s (about 300 projects)
 | Homepage | [https://ethbeat.org/](https://ethbeat.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ETHBEAT terms of service; repository l2beat/l2beat is MIT (redistribution: conditional) |
+| License | ETHBEAT terms of service; repository l2beat/l2beat is MIT (redistribution: conditional) |
 | Size (est.) | 140.0 MB; 47.0M tokens; mixed, low confidence |
 | Coverage | 2020 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Risk and value analytics for Ethereum layer 2s and layer 3s (about 300 projects)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ETHBEAT terms of service; repository l2beat/l2beat is MIT](https://ethbeat.org/terms-of-service). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Rate limited (HTTP 429 over the limit), no key; fetcher paces 0.4 s/
 - [l2beat/l2beat monorepo (project configs, discovery)](https://github.com/l2beat/l2beat) (consulted, MIT): Holds every project config with risks and permissions as TypeScript; much larger and needs a build; left as a lead.
 - [L2BEAT unofficial scrapers of l2beat.com/api/scaling](https://github.com/search?q=l2beat+api+scaling) (not used, various): Target old endpoints that are robots-disallowed and being shut down.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

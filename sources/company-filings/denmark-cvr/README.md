@@ -13,7 +13,7 @@ Keyless Elasticsearch index of every document published in the Danish company re
 | Homepage | [https://datacvr.virk.dk/data/](https://datacvr.virk.dk/data/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Danish public sector open data (documents are public records, no explicit licence on the endpoint) (redistribution: unknown) |
+| License | Danish public sector open data (documents are public records, no explicit licence on the endpoint) (redistribution: unknown) |
 | Size (est.) | 1.8 TB; 16.0B tokens; text, low confidence |
 | Coverage | 1995 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Keyless Elasticsearch index of every document published in the Danish company re
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Danish public sector open data (documents are public records, no explicit licence on the endpoint)](https://datacvr.virk.dk/data/vilkaar-og-betingelser). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; plain Elasticsearch over HTTP (no TLS) and S3 docum
 - [Virk Offentliggoerelser distribution docs (official)](https://datacvr.virk.dk/data/) (used, n/a): Elasticsearch endpoint and document layout from the official 'Offentliggoerelser' description; scroll pagination used instead of from/size.
 - [danish XBRL annual-report parsers on GitHub (various)](https://github.com/search?q=virk+offentliggoerelser) (consulted, varies): No maintained general crawler found; see prior\_art\_searched.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

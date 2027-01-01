@@ -4,7 +4,7 @@ Thank you for helping. The most useful contributions, in rough order:
 
 1. **A new source.** Something public and financial that is not here yet. `./ofd leads` lists thousands of candidates that existing records point at.
 2. **A repaired fetcher.** Publishers move things. `./ofd list --status failed` shows what is broken today.
-3. **A corrected record.** A licence we misread, a size estimate that is off, a missing relationship, a dead link.
+3. **A corrected record.** A license we misread, a size estimate that is off, a missing relationship, a dead link.
 4. **A source that should be blocked.** If a publisher's terms forbid automated collection and we ship a fetcher anyway, that is a bug. Tell us.
 
 Small pull requests are easier to review than large ones. One source per pull request is ideal.
@@ -55,16 +55,14 @@ python3 -m unittest discover -s tests     # unit tests, no network
 uvx ruff check . && uvx ruff format --check src tests ofd
 ```
 
-Unit tests never touch the network. Live behaviour is covered by `./ofd test`, whose results are committed as `test.json`.
+Unit tests never touch the network. Live behavior is covered by `./ofd test`, whose results are committed as `test.json`.
 
-## The viewer and the site
+## The website
 
-The viewer is one file, `viewer/index.html`, and the plain pages come from the template in `src/ofd/site.py`. Change either, look at the result with `./ofd serve` (or `./ofd site --out site` for the pages), and open a pull request like any other.
-
-The public copy at [natural.inc/open-financial-data](https://natural.inc/open-financial-data) is published by the maintainers by hand after a merge; nothing in this repository deploys it, so your pull request cannot change the live site by itself. Keep to its look, which is that of natural.inc: [docs/viewer.md](docs/viewer.md) describes it.
+The pages come from `src/ofd/pages.py`, `src/ofd/front.py` and the files in `viewer/`; [docs/viewer.md](docs/viewer.md) says what is where and how it should look. Check a change with `./ofd serve` and open a pull request like any other. The maintainers publish [natural.inc/open-financial-data](https://natural.inc/open-financial-data/) by hand after a merge.
 
 ## Review
 
-A maintainer will run your fetcher. Expect questions about the licence and the size estimate: those are the two fields people rely on most and get wrong most often. If your change marks a source `blocked`, link the publisher's terms.
+A maintainer will run your fetcher. Expect questions about the license and the size estimate: those are the two fields people rely on most and get wrong most often. If your change marks a source `blocked`, link the publisher's terms.
 
-By contributing you agree that your code is released under the [MIT licence](LICENSE) and your catalogue records under [CC BY 4.0](LICENSE-DATA).
+By contributing you agree that your code is released under the [MIT license](LICENSE) and your catalog records under [CC BY 4.0](LICENSE-DATA).

@@ -8,7 +8,7 @@ Sources here are difficulty 1 or 2 and grade B or better. Most join to companies
 
 174 sources, about 10.5 TB and 1.0T tokens (estimates; largest first).
 
-| Source | Vertical | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
+| Source | Category | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|---|
 | [Census LEHD Quarterly Workforce Indicators (QWI), county-level bulk](../sources/households-labor/census-lehd-qwi/) | Households, labor & consumers | Quarterly county x industry x worker-demographic time series built from linked state UI wage records: employment, hires, separations, turnover, job… | Tested live | 1 | open | 1.7 TB | 130.5B |
 | [Census LEHD Job-to-Job Flows (J2J), bulk cuts](../sources/households-labor/census-lehd-j2j/) | Households, labor & consumers | Quarterly flows of workers between employers, industries, states and metros, built from linked UI wage records: job-to-job hires and separations… | Tested live | 1 | open | 1.9 TB | 108.0B |

@@ -13,7 +13,7 @@ Commission proposals for legal acts (COM final, CELEX 5YYYYPC\#\#\#\#) and Commi
 | Homepage | [https://eur-lex.europa.eu/](https://eur-lex.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 4.3 GB; 27.0M tokens counted (30.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1950 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Commission proposals for legal acts (COM final, CELEX 5YYYYPC\#\#\#\#) and Commi
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -87,7 +87,7 @@ Rate limit: No key. Shared helper throttle (0.2 s per request). SPARQL monthly w
 - [EUR-Lex / Cellar official documentation](https://op.europa.eu/en/web/cellar/home) (used, CC BY 4.0): SPARQL listing and content negotiation as in the eur-lex source; added HTTP 300 multi-part handling.
 - [michalovadek/eurlex (R)](https://github.com/michalovadek/eurlex) (consulted, GPL-3 (do not copy code)): Documents Cellar properties for COM documents.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

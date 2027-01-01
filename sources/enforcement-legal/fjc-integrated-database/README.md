@@ -13,7 +13,7 @@ Case-level statistics for every federal civil case filed since 1970, criminal de
 | Homepage | [https://www.fjc.gov/research/idb](https://www.fjc.gov/research/idb) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (US federal judiciary data) (redistribution: open) |
+| License | Public domain (US federal judiciary data) (redistribution: open) |
 | Size (est.) | 1.9 GB; 840.0M tokens; tabular, medium confidence |
 | Coverage | 1970 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Case-level statistics for every federal civil case filed since 1970, criminal de
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (US federal judiciary data)](https://www.fjc.gov/research/idb). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: Public S3 bucket, no limit documented; one 280 MB file.
 - [FJC IDB Research Guide](https://www.fjc.gov/sites/default/files/IDB-Research-Guide.pdf) (consulted, public domain): Field definitions and file layout.
 - [Jonathan Nagler / ISSI / Harvard Dataverse mirrors of IDB civil files](https://dataverse.harvard.edu/) (not used, varies): Mirrors exist but are not maintained consistently.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

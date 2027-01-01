@@ -13,7 +13,7 @@ Quarterly-refreshed aggregate statistics from Solvency II supervisory reporting 
 | Homepage | [https://www.eiopa.europa.eu/tools-and-data/insurance-statistics\_en](https://www.eiopa.europa.eu/tools-and-data/insurance-statistics_en) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 100.0 MB; 35.0M tokens; tabular, low confidence |
 | Coverage | 2016 (annual solo/group; quarterly from 2016Q3) to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly-refreshed aggregate statistics from Solvency II supervisory reporting 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with attribution)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: No key; static files on eiopa.europa.eu. Back off if the site return
 - [EIOPA insurance statistics page (official)](https://www.eiopa.europa.eu/tools-and-data/insurance-statistics_en) (used, EIOPA legal notice): The fetcher parses the file links from this page.
 - [EIOPA Solvency II XBRL taxonomy and templates](https://www.eiopa.europa.eu/tools-and-data/risk-based-regulation_en) (consulted, EIOPA legal notice): Explains the R-codes in the Item code column.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

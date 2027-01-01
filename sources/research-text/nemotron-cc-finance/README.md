@@ -13,7 +13,7 @@ Nemotron-CC is English Common Crawl text from 99 crawls (CC-MAIN-2013-20 to 2024
 | Homepage | [https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html](https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | NVIDIA Nemotron-CC terms on the Common Crawl contrib page (ODC-By style attribution) over Common Crawl Terms of Use; page text remains third-party (redistribution: conditional) |
+| License | NVIDIA Nemotron-CC terms on the Common Crawl contrib page (ODC-By style attribution) over Common Crawl Terms of Use; page text remains third-party (redistribution: conditional) |
 | Size (est.) | 550.0 GB; 46.2B tokens counted (132.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2024-07 |
 | Updated | static snapshot (new versions irregular) |
@@ -31,7 +31,7 @@ Nemotron-CC is English Common Crawl text from 99 crawls (CC-MAIN-2013-20 to 2024
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NVIDIA Nemotron-CC terms on the Common Crawl contrib page (ODC-By style attribution) over Common Crawl Terms of Use; page text remains third-party](https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: No key. data.commoncrawl.org (CloudFront); Common Crawl asks for mod
 - [Nemotron-CC paper and release page](https://data.commoncrawl.org/contrib/Nemotron/Nemotron-CC/index.html) (used, see page): Listing file, hive partitions (quality, kind, kind2) and file layout taken from the page.
 - [NVIDIA NeMo-Curator](https://github.com/NVIDIA/NeMo-Curator) (consulted, Apache-2.0): Pipeline used to build the set; reusable classifiers for the downstream finance cut.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

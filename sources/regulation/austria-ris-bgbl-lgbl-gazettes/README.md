@@ -13,7 +13,7 @@ The authentic electronic Austrian federal law gazette (BGBl I statutes, BGBl II 
 | Homepage | [https://data.bka.gv.at/ris/api/v2.6/](https://data.bka.gv.at/ris/api/v2.6/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Austrian open government data) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Austrian open government data) (redistribution: open) |
 | Size (est.) | 1.1 GB; 23.0M tokens; text, low confidence |
 | Coverage | 2004 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The authentic electronic Austrian federal law gazette (BGBl I statutes, BGBl II 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Austrian open government data)](https://www.ris.bka.gv.at/Impressum.aspx). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: No key and no stated limit; the API pages up to 100 hits per call (D
 - [RIS OGD API v2.6 documentation (official)](https://data.bka.gv.at/ris/ogd/v2.6/Documents/Dokumentation_OGD-RIS_API.pdf) (used, CC BY 4.0): Application names, paging parameters and hit structure.
 - [data.gv.at RIS catalogue entries](https://www.data.gv.at/) (consulted, CC BY 4.0): Open-data catalogue pointing at the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

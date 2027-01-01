@@ -13,7 +13,7 @@ Keyless JSON API of the HKMA. Fetched here: the full list of English and Chinese
 | Homepage | [https://apidocs.hkma.gov.hk/](https://apidocs.hkma.gov.hk/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | HKMA Terms and Conditions of Use (HKMA holds copyright; no open licence stated) (redistribution: unknown) |
+| License | HKMA Terms and Conditions of Use (HKMA holds copyright; no open licence stated) (redistribution: unknown) |
 | Size (est.) | 27.8 MB; 10.1M tokens; mixed, high confidence |
 | Coverage | 1990s (series dependent) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Keyless JSON API of the HKMA. Fetched here: the full list of English and Chinese
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [HKMA Terms and Conditions of Use (HKMA holds copyright; no open licence stated)](https://www.hkma.gov.hk/eng/other-information/terms-and-conditions-of-use/). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: No documented limit; fetcher throttles 0.2 s per request, pages of 1
 
 - [HKMA API documentation](https://apidocs.hkma.gov.hk/documentation/) (used, HKMA terms): Endpoint paths verified live; many more statistical endpoints exist in the Swagger listing at /apidata/ and are leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Housing Preservation and Development records of tenant complaints and problems, 
 | Homepage | [https://data.cityofnewyork.us/browse?q=HPD](https://data.cityofnewyork.us/browse?q=HPD) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data terms of use (redistribution: open) |
+| License | NYC Open Data terms of use (redistribution: open) |
 | Size (est.) | 33.3 GB; 10.3B tokens; tabular, medium confidence |
 | Coverage | 2000 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Housing Preservation and Development records of tenant complaints and problems, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data terms of use](https://opendata.cityofnewyork.us/overview/#termsofuse). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: Socrata throttles by IP without an app token; optional SOCRATA\_APP\
 - [NYC Open Data Socrata API](https://dev.socrata.com/foundry/data.cityofnewyork.us/wvxf-dwi5) (used, CC0/terms of use): Official SODA endpoint; fetcher pages with \$order=:id.
 - [NYCPlanning/data-engineering and open-source HPD scrapers on GitHub](https://github.com/NYCPlanning) (consulted, MIT (various)): Confirms dataset ids and the BBL join logic.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

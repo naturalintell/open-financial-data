@@ -13,7 +13,7 @@ OCR text of public-domain newspapers and periodicals: about 69.8 billion words o
 | Homepage | [https://huggingface.co/datasets/PleIAs/French-PD-Newspapers](https://huggingface.co/datasets/PleIAs/French-PD-Newspapers) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public domain texts; CC0 (German dataset); Gallica terms restrict commercial reuse (redistribution: conditional) |
+| License | Public domain texts; CC0 (German dataset); Gallica terms restrict commercial reuse (redistribution: conditional) |
 | Size (est.) | 520.0 GB; 1.6B tokens counted (2.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1700 to 1950 |
 | Updated | static (2024 releases) |
@@ -31,7 +31,7 @@ OCR text of public-domain newspapers and periodicals: about 69.8 billion words o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain texts; CC0 (German dataset); Gallica terms restrict commercial reuse](https://huggingface.co/datasets/PleIAs/French-PD-Newspapers). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Keyless Hugging Face resolve URLs; plain GET.
 - [BigLAM europeana\_newspapers](https://huggingface.co/datasets/biglam/europeana_newspapers) (consulted, unspecified): ALTO-to-parquet conversion of the Europeana Newspapers download with OCR confidence.
 - [Europeana newspapers bulk download](https://pro.europeana.eu/page/iiif#download) (consulted, CC0 metadata, item rights vary): Original ALTO XML source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

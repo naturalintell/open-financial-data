@@ -13,7 +13,7 @@ Four state open-data tables of consumer complaints against firms: NY DFS auto-in
 | Homepage | [https://data.ny.gov/d/h2wd-9xfe](https://data.ny.gov/d/h2wd-9xfe) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | State open-data portals: CT Public Domain, OR 'Public Domain U.S. Government' (as labelled); NY DFS and WA AG datasets state no licence (redistribution: conditional) |
+| License | State open-data portals: CT Public Domain, OR 'Public Domain U.S. Government' (as labelled); NY DFS and WA AG datasets state no licence (redistribution: conditional) |
 | Size (est.) | 194.0 MB; 16.8M tokens counted (17.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2009 to present |
 | Updated | monthly to daily, per dataset |
@@ -31,7 +31,7 @@ Four state open-data tables of consumer complaints against firms: NY DFS auto-in
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [State open-data portals: CT Public Domain, OR 'Public Domain U.S. Government' (as labelled); NY DFS and WA AG datasets state no licence](https://data.ct.gov/api/views/t64r-mt64.json). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Socrata SODA anonymous throttling; 50,000 rows per request; no key u
 - [EvanOchsner/insurance-complaint-data](https://github.com/EvanOchsner/insurance-complaint-data) (consulted, unknown): Pulls NY DFS auto complaints via Socrata and parses health PDFs; confirms the endpoint.
 - [InsurerScore state insurance complaint dataset](https://insurerscore.com/data/v1.0/) (consulted, CC BY 4.0): Derived carrier-level extracts from state regulators; not used (derived).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

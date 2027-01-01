@@ -13,7 +13,7 @@ Every announcement filed by SZSE-listed companies and bond issuers (Main Board, 
 | Homepage | [https://www.szse.cn/disclosure/listed/notice/index.html](https://www.szse.cn/disclosure/listed/notice/index.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Unknown (SZSE website terms) (redistribution: unknown) |
+| License | Unknown (SZSE website terms) (redistribution: unknown) |
 | Size (est.) | 1.0 TB; 0 tokens counted (120.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2000 to present |
 | Updated | continuous (evenings of trading days) |
@@ -31,7 +31,7 @@ Every announcement filed by SZSE-listed companies and bond issuers (Main Board, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown (SZSE website terms)](https://www.szse.cn/). Redistribution: **unknown**.
 
@@ -82,7 +82,7 @@ Rate limit: None published; fetcher throttles per host. Page size is capped at 5
 
 - [AKShare stock\_notice\_report and szse interfaces](https://github.com/akfamily/akshare) (consulted, MIT): AKShare wraps eastmoney and cninfo for announcements; the SZSE endpoint here was found from the site itself.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Private letter rulings, technical advice memoranda, chief counsel advice and oth
 | Homepage | [https://www.irs.gov/written-determinations](https://www.irs.gov/written-determinations) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 14.0 GB; 226.0M tokens; text, medium confidence |
 | Coverage | 1999 (determinations); 2003 (bulletins) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Private letter rulings, technical advice memoranda, chief counsel advice and oth
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.irs.gov/privacy-disclosure/irs-privacy-policy). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: None published; fetcher spaces requests at 0.2 s per host.
 - [IRS Internal Revenue Bulletin archive (official)](https://www.irs.gov/irb) (used, public domain): irbYY-NN.pdf naming.
 - [Tax Notes / Bloomberg Tax](https://www.taxnotes.com/) (not used, proprietary): Commercial indexes of the same rulings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

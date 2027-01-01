@@ -6,14 +6,14 @@ Stooq (Poland) · Global · [Public markets & trading](../)
 
 Bulk daily, hourly and 5-minute price files for tens of thousands of stocks, ETFs, indices, currencies, bonds and commodities across the US, UK, Germany, Japan, Hong Kong, Poland and more, packaged by market as zip files of per-symbol text files. It is the most popular free source of global end-of-day prices used by pandas-datareader and many research projects.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://stooq.com/db/h/](https://stooq.com/db/h/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Stooq terms (not stated for bulk data) (redistribution: unknown) |
+| License | Stooq terms (not stated for bulk data) (redistribution: unknown) |
 | Size (est.) | 8.0 GB; 900.0M tokens counted (3.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | varies (US from 1960s) to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ Bulk daily, hourly and 5-minute price files for tens of thousands of stocks, ETF
 
 There is no fetcher. stooq.com serves a JavaScript proof-of-work browser verification page for all paths (bulk and per-symbol downloads). Automated access would require bypassing bot detection, which is not done. Human route: open https://stooq.com/db/h/ in a normal browser, choose the market and daily/hourly/5-minute data, and download the zip; or use pandas-datareader from a browser-verified session.
 
-## Licence
+## License
 
 [Stooq terms (not stated for bulk data)](https://stooq.com/). Redistribution: **unknown**.
 
@@ -85,7 +85,7 @@ Rate limit: Downloads are served behind a JavaScript proof-of-work browser check
 - [pandas-datareader stooq reader](https://github.com/pydata/pandas-datareader/blob/main/pandas_datareader/stooq.py) (consulted, BSD-3-Clause): Downloads per-symbol CSVs from stooq.com/q/d/l/; now hits the same verification wall.
 - [GitHub search: stooq downloaders](https://github.com/search?q=stooq+d_us_txt&type=code) (not used, various): Scripts for the bulk zips assume the pre-challenge site.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

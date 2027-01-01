@@ -13,7 +13,7 @@ Weekly CSV snapshots of ASIC's public registers: every Australian company (name,
 | Homepage | [https://data.gov.au/data/organization/australian-securities-and-investments-commission-asic](https://data.gov.au/data/organization/australian-securities-and-investments-commission-asic) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU) (redistribution: open) |
+| License | Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU) (redistribution: open) |
 | Size (est.) | 796.4 MB; 216.0M tokens; tabular, high confidence |
 | Coverage | current register (companies back to 1900s incl. deregistered) to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Weekly CSV snapshots of ASIC's public registers: every Australian company (name,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU)](https://creativecommons.org/licenses/by/3.0/au/). Redistribution: **open**.
 
@@ -102,7 +102,7 @@ Rate limit: None documented; CKAN API and static CSV downloads.
 - [data.gov.au CKAN API](https://data.gov.au/data/api/3/action/package_show?id=asic-companies) (used, CC BY 3.0 AU): Official API used to discover current resource URLs, so the fetcher survives file renames.
 - [ASIC dataset help files (PDF)](https://data.gov.au/data/dataset/asic-companies) (consulted, CC BY 3.0 AU): Field dictionaries; downloaded with the full run.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

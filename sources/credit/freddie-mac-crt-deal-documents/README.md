@@ -6,14 +6,14 @@ Freddie Mac Capital Markets · US · [Credit & lending](../)
 
 For each of about 100 STACR (Structured Agency Credit Risk) note deals and about 98 ACIS insurance and reinsurance deals since 2015 (STACR; ACIS from 2016), the legal package: private placement memoranda with reference-pool tables and risk factors, trust, collateral administration and capital contribution agreements, insurance policies, quota-share contracts and term sheets. This is the contract text behind how credit losses on Freddie Mac single-family loans are passed to bond and insurance investors, and names the reference pools that link to loan-level performance data.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://capitalmarkets.freddiemac.com/crt/securities/deal-documents](https://capitalmarkets.freddiemac.com/crt/securities/deal-documents) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
+| License | Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent) (redistribution: not allowed) |
 | Size (est.) | 1.1 GB; 27.5M tokens counted (55.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2015 to present |
 | Updated | per deal (several a year) |
@@ -24,7 +24,7 @@ For each of about 100 STACR (Structured Agency Credit Risk) note deals and about
 
 There is no fetcher. Freddie Mac's website terms (https://www.freddiemac.com/terms, last updated 2026-09-11, checked 2026-12) bar automated access: 'You may not use any automated means (including bots, scrapers, spiders, crawlers, scripts, or other programmatic tools) to access, extract, copy, monitor, or collect any Content ... except to the extent expressly authorized in writing by Freddie Mac', limit use to internal business or personal use, and forbid redistribution. The links are publicly reachable and robots.txt allows the document paths, but the terms govern. No fetcher is shipped. A human can request written authorization from Freddie Mac, or download the documents by hand for internal use.
 
-## Licence
+## License
 
 [Freddie Mac website terms (copyright Freddie Mac; no scraping or redistribution without written consent)](https://www.freddiemac.com/terms). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ Rate limit: None published; robots.txt allows /crt/docs/.
 
 - [Freddie Mac CRT data and documents hub](https://capitalmarkets.freddiemac.com/crt) (consulted, Freddie Mac terms): Official page the links are scraped from.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

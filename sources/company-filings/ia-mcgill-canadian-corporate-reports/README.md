@@ -13,7 +13,7 @@ One record is a scanned annual report, financial statement or bound run of repor
 | Homepage | [https://archive.org/details/canadian-corporate-reports](https://archive.org/details/canadian-corporate-reports) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated; McGill and Columbia digitisations of historical reports, copyright status per report not evaluated (redistribution: unknown) |
+| License | Not stated; McGill and Columbia digitisations of historical reports, copyright status per report not evaluated (redistribution: unknown) |
 | Size (est.) | 418.0 MB; 114.0M tokens; mixed, medium confidence |
 | Coverage | 1820 to 1999 |
 | Updated | static (McGill collection adds items occasionally) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Internet Archive Tesseract 5.3 (already applied); tesseract (Apache-2.0); olmocr (Apache-2.0) optional; download: 8,228 requests, 0.4 GB, about 1 to 2 hours; no further compute needed.
 
-## Licence
+## License
 
 [Not stated; McGill and Columbia digitisations of historical reports, copyright status per report not evaluated](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: none documented; shared polite per-host throttle
 - [McGill Library Canadian Corporate Reports (hosted journals page and Internet Archive collection)](https://archive.org/details/canadian-corporate-reports) (used, n/a): The collection is the source; the filename rule (record number) was found by reading item file lists.
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL); documented advancedsearch and download endpoints used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

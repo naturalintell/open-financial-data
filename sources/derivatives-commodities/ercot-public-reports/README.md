@@ -13,7 +13,7 @@ Keyless MIS document service for the Texas power market: annual historical day-a
 | Homepage | [https://www.ercot.com/mp/data-products](https://www.ercot.com/mp/data-products) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ERCOT website terms (reuse and redistribution allowed) (redistribution: open) |
+| License | ERCOT website terms (reuse and redistribution allowed) (redistribution: open) |
 | Size (est.) | 610.0 MB; 190.0M tokens; tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | 15 minutes to annual |
@@ -31,7 +31,7 @@ Keyless MIS document service for the Texas power market: annual historical day-a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ERCOT website terms (reuse and redistribution allowed)](https://www.ercot.com/help/terms). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented
 - [gridstatus](https://github.com/gridstatus/gridstatus) (consulted, BSD-3-Clause): ERCOT module uses the MIS document lists.
 - [ERCOT Public API](https://apiexplorer.ercot.com/) (not used, ERCOT): Needs registered account.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

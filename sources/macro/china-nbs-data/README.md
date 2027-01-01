@@ -13,7 +13,7 @@ China Statistical Yearbook tables from the National Bureau of Statistics: nation
 | Homepage | [https://www.stats.gov.cn/sj/ndsj/](https://www.stats.gov.cn/sj/ndsj/) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | NBS website terms (no open licence stated) (redistribution: unknown) |
+| License | NBS website terms (no open licence stated) (redistribution: unknown) |
 | Size (est.) | 650.0 MB; 21.0M tokens counted (30.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2007 to 2021 (Excel editions only; images for other years) |
 | Updated | annual |
@@ -31,7 +31,7 @@ China Statistical Yearbook tables from the National Bureau of Statistics: nation
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NBS website terms (no open licence stated)](https://www.stats.gov.cn/english/). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: not published; fetcher uses the library per-host throttle
 
 - [akshare](https://github.com/akfamily/akshare) (consulted, MIT): Community scraper for the data.stats.gov.cn easyquery portal (blocked when checked); not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

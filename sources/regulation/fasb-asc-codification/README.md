@@ -6,14 +6,14 @@ Financial Accounting Foundation / FASB · US · [Laws, rules & rulemaking](../)
 
 The authoritative US GAAP rulebook: about 90 topics organised as Topic-Subtopic-Section-Paragraph, plus the Accounting Standards Updates (ASUs) that amend it. Every us-gaap XBRL concept cites ASC paragraphs, so this is the text behind the taxonomy and behind every 10-K accounting policy note.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://asc.fasb.org/](https://asc.fasb.org/) |
 | Access | portal, paid |
 | Difficulty | 5 of 5 |
-| Licence | FAF copyright; Codification terms of use (free Basic View after registration, scripted access prohibited) (redistribution: not allowed) |
+| License | FAF copyright; Codification terms of use (free Basic View after registration, scripted access prohibited) (redistribution: not allowed) |
 | Size (est.) | 350.0 MB; 25.0M tokens; text, low confidence |
 | Coverage | 2009 to present |
 | Updated | irregular |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Human step only: this source is blocked; see fetch.full\_fetch\_notes for the licence or manual download route.
 
-## Licence
+## License
 
 [FAF copyright; Codification terms of use (free Basic View after registration, scripted access prohibited)](https://www.fasb.org/page/PageContent?pageId=/legal/terms-of-use.html). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Forum comments from the Bounties(Altcoins) subforum of Bitcointalk, May 2014 to 
 | Homepage | [https://zenodo.org/records/7813450](https://zenodo.org/records/7813450) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Zenodo record licence) (redistribution: conditional) |
+| License | CC BY 4.0 (Zenodo record licence) (redistribution: conditional) |
 | Size (est.) | 52.0 GB; 120.0M tokens; text, low confidence |
 | Coverage | 2014-05 to 2022-12 |
 | Updated | static (v2, 2023) |
@@ -31,7 +31,7 @@ Forum comments from the Bounties(Altcoins) subforum of Bitcointalk, May 2014 to 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Zenodo record licence)](https://creativecommons.org/licenses/by/4.0/). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: Zenodo file download; no key.
 - [Dataset paper (ICWSM 2023) and supplementary readme](https://doi.org/10.1609/icwsm.v17i1.22219) (consulted, CC-BY): Column definitions for the labeled TSVs.
 - [Zenodo REST API](https://developers.zenodo.org/) (used, n/a): /api/records/\{id\}/files/\{name\}/content URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

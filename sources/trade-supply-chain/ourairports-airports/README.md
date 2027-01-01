@@ -13,7 +13,7 @@ Community-maintained, public-domain reference tables: about 86,500 airports and 
 | Homepage | [https://ourairports.com/data/](https://ourairports.com/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain (declared by OurAirports) (redistribution: open) |
+| License | Public domain (declared by OurAirports) (redistribution: open) |
 | Size (est.) | 20.2 MB; 7.9M tokens; tabular, high confidence |
 | Coverage | 2008 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Community-maintained, public-domain reference tables: about 86,500 airports and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (declared by OurAirports)](https://ourairports.com/data/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: GitHub Pages static hosting; no documented limit
 
 - [davidmegginson/ourairports-data](https://github.com/davidmegginson/ourairports-data) (used, Unlicense): Daily CSV exports published on GitHub Pages; the fetcher reads these files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

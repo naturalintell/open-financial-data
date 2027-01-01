@@ -13,7 +13,7 @@ Text from the Swiss National Bank's own site: the quarterly monetary policy asse
 | Homepage | [https://www.snb.ch/en/news-publications](https://www.snb.ch/en/news-publications) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | SNB copyright notice (non-commercial reuse with source named; commercial use needs prior written consent) (redistribution: conditional) |
+| License | SNB copyright notice (non-commercial reuse with source named; commercial use needs prior written consent) (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 2.0M tokens counted (2.9M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1983 to present |
 | Updated | quarterly (assessments, bulletin); speeches irregular |
@@ -31,7 +31,7 @@ Text from the Swiss National Bank's own site: the quarterly monetary policy asse
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SNB copyright notice (non-commercial reuse with source named; commercial use needs prior written consent)](https://www.snb.ch/en/srv/disclaimer_copyright). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; fetcher throttles per host.
 - [SNB data portal (data.snb.ch)](https://data.snb.ch/en) (not used, SNB terms): Numeric cubes, catalogued separately as snb-data-portal.
 - [BIS central bankers' speeches archive](https://www.bis.org/cbspeeches/) (consulted, BIS terms): Carries the SNB speeches as a second route; this source holds the SNB's own PDFs and the assessments and bulletin.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Guardian News & Media · GB · [Research, news & financial text](../)
 
 Content API returning every Guardian and Observer article since 1999 with headline, standfirst, byline, section, tags and, with the developer key, the full body text. One record is one article; the business, money and economics sections hold two decades of UK and global financial reporting and commentary.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://open-platform.theguardian.com/](https://open-platform.theguardian.com/) |
 | Access | api, paid |
 | Difficulty | 5 of 5 |
-| Licence | Guardian Open Platform Terms (Developer key: no ML/AI, no TDM, no scraping, delete within 24 h); content (c) Guardian News & Media (redistribution: not allowed) |
+| License | Guardian Open Platform Terms (Developer key: no ML/AI, no TDM, no scraping, delete within 24 h); content (c) Guardian News & Media (redistribution: not allowed) |
 | Size (est.) | 1.2 GB; 300.0M tokens; text, low confidence |
 | Coverage | 1999 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ What a person can do:
 3. After a written licence arrives, add GUARDIAN\_API\_KEY=your-key to the git-ignored .env in the repo root and remove fetch.declared from this source.json.
 4. Run ./ofd test guardian-open-platform --limit 5 to verify (one page of business articles for January 2020); respect the licence's call quota.
 
-## Licence
+## License
 
 [Guardian Open Platform Terms (Developer key: no ML/AI, no TDM, no scraping, delete within 24 h); content (c) Guardian News & Media](https://www.theguardian.com/open-platform/terms-and-conditions). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: Developer key: 1 call per second and 500 calls per day (terms clause
 - [Guardian Open Platform documentation](https://open-platform.theguardian.com/documentation/) (used, terms apply): Endpoint, show-fields and paging parameters.
 - [guardian/guardian-content-api (client libraries)](https://github.com/guardian/content-api-scala-client) (consulted, Apache-2.0): Official Scala client; REST calls are simple enough to use directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

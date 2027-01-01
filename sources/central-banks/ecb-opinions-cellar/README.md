@@ -13,7 +13,7 @@ Legal opinions of the European Central Bank (CELEX 5YYYYAB\#\#\#\#) on draft EU 
 | Homepage | [https://www.ecb.europa.eu/ecb/legal/](https://www.ecb.europa.eu/ecb/legal/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 335.0 MB; 9.0M tokens; text, medium confidence |
 | Coverage | 1994 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Legal opinions of the European Central Bank (CELEX 5YYYYAB\#\#\#\#) on draft EU 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 (Commission reuse policy, Decision 2011/833/EU)](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: No key. Shared helper throttle (0.2 s per request).
 - [ECB legal framework: opinions page](https://www.ecb.europa.eu/ecb/legal/1001/1014/html/index.en.html) (consulted, ECB reuse policy (CC BY 4.0)): HTML listing of the same opinions; Cellar gives uniform CELEX access.
 - [EUR-Lex / Cellar official documentation](https://op.europa.eu/en/web/cellar/home) (used, CC BY 4.0): SPARQL and content negotiation as in the eur-lex node.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

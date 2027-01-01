@@ -6,14 +6,14 @@ Norges Bank Investment Management · NO · [Pensions & retirement](../)
 
 One row per issuer held by the Norwegian Government Pension Fund Global (the largest sovereign wealth fund, about USD 2 trillion) at each reporting date: country, industry, market value in NOK and USD, and for equities voting and ownership percentages. Published as year-end snapshots since 1998 and half-year snapshots in recent years; it is the most granular public holdings list of any national pension or sovereign fund.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.nbim.no/en/investments/all-investments/](https://www.nbim.no/en/investments/all-investments/) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | NBIM website disclaimer (copyright notice) (redistribution: not allowed) |
+| License | NBIM website disclaimer (copyright notice) (redistribution: not allowed) |
 | Size (est.) | 21.0 MB; 6.2M tokens; tabular, high confidence |
 | Coverage | 1998 to present |
 | Updated | semi-annual |
@@ -30,7 +30,7 @@ What a person can do:
 2. Alternatively download the reports by hand in a browser from https://www.nbim.no/en/investments/all-investments/ (choose asset class and date, CSV) for personal, non-commercial use, or ask NBIM about its Snowflake marketplace listing, which has its own terms.
 3. Save permitted files in data/nbim-holdings/manual/ for the parsing stage.
 
-## Licence
+## License
 
 [NBIM website disclaimer (copyright notice)](https://www.nbim.no/en/disclaimer). Redistribution: **not allowed**.
 
@@ -84,7 +84,7 @@ Rate limit: Not applicable: automated access not permitted by terms
 - [mctar/mcp-nbim](https://github.com/mctar/mcp-nbim) (consulted, unspecified): MCP server that queries the same nbim.no investments API; confirmed the report endpoint and parameter names.
 - [Snowflake Marketplace share GPFG\_HOLDINGS\_PUBLIC](https://www.nbim.no/en/terms-of-use-holdings-data-in-snowflake-marketplace/) (not used, NBIM terms): Official alternative that needs a Snowflake account (account creation is out of scope); same holdings, includes real-estate addresses.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

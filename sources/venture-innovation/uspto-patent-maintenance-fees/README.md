@@ -13,7 +13,7 @@ Weekly cumulative ASCII file of every recorded maintenance fee event for utility
 | Homepage | [https://data.uspto.gov/bulkdata/datasets/ptmnfee2](https://data.uspto.gov/bulkdata/datasets/ptmnfee2) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons public domain mark (USPTO bulk data) (redistribution: open) |
+| License | Creative Commons public domain mark (USPTO bulk data) (redistribution: open) |
 | Size (est.) | 1.2 GB; 400.0M tokens; tabular, low confidence |
 | Coverage | 1981 to present |
 | Updated | weekly |
@@ -40,7 +40,7 @@ Weekly cumulative ASCII file of every recorded maintenance fee event for utility
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons public domain mark (USPTO bulk data)](https://data.uspto.gov/bulkdata/datasets). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: ODP bulk API with X-API-KEY; keys require a USPTO.gov account verifi
 - [pyUSPTO (ODP client)](https://github.com/DunlapCoddingPC/pyUSPTO) (consulted, MIT): Same ODP request shape as the patentsview source.
 - [Google USPTO bulk downloads: maintenance fees (legacy)](https://www.google.com/googlebooks/uspto-patents-maintenance-fees.html) (not used, public domain): Mirror stopped in 2015.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

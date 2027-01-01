@@ -6,14 +6,14 @@ Center for Responsive Politics (OpenSecrets) · US · [Politics, lobbying & publ
 
 OpenSecrets (Center for Responsive Politics) bulk data: processed federal campaign contributions, PAC and 527 records, lobbying reports with client and issue and bill tags, personal financial disclosures, and cleaned industry and interest-group coding. Its industry codes and revolving-door classification are widely used to link money to legislation, but the files sit behind an approved account on a site protected by an anti-bot challenge.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.opensecrets.org/open-data](https://www.opensecrets.org/open-data) |
 | Access | portal, registration |
 | Difficulty | 5 of 5 |
-| Licence | Non-commercial use with attribution (OpenSecrets terms) (redistribution: not allowed) |
+| License | Non-commercial use with attribution (OpenSecrets terms) (redistribution: not allowed) |
 | Size (est.) | 8.0 GB; 500.0M tokens counted (2.5B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1990 to present |
 | Updated | periodic |
@@ -30,7 +30,7 @@ What a person can do:
 2. Create an account and request bulk data access yourself (approval may take days) - this project does not create accounts or accept terms.
 3. Download the files you need and place them under .data/opensecrets-bulk-data/ for a later parsing stage.
 
-## Licence
+## License
 
 [Non-commercial use with attribution (OpenSecrets terms)](https://www.opensecrets.org/open-data/bulk-data-terms-of-service). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ Rate limit: Not published.
 - [Sunlight Foundation datacommons bulk docs](https://sunlightlabs.github.io/datacommons/bulk_data.html) (consulted, CC BY-NC-SA): Describes the OpenSecrets bulk file layouts.
 - [opensecrets-open-data Google group](https://groups.google.com/g/opensecrets-open-data) (consulted, n/a): User reports of the account and download flow.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

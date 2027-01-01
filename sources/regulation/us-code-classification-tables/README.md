@@ -13,7 +13,7 @@ For every Congress and session since 1997, a table listing each public law secti
 | Homepage | [https://uscode.house.gov/classification/tables.html](https://uscode.house.gov/classification/tables.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 23.0 MB; 3.0M tokens; tabular, low confidence |
 | Coverage | 1997 (105th Congress) to present |
 | Updated | after each public law is classified |
@@ -31,7 +31,7 @@ For every Congress and session since 1997, a table listing each public law secti
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://uscode.house.gov/about-office.html). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: About 30 static HTML pages; no limit documented.
 - [OLRC classification tables page](https://uscode.house.gov/classification/tables.html) (used, public domain): Official page; the JSON embedded in each page is what the fetcher counts.
 - [unitedstates/congress](https://github.com/unitedstates/congress) (consulted, CC0): Congress data tooling; no classification-table scraper found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

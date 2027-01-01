@@ -13,7 +13,7 @@ One 98.6 GB CSV with about 46.6 million Chinese patent records (invention, utili
 | Homepage | [https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025](https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Not declared (dataset card: academic research and educational use; original texts remain the rights holders') (redistribution: unknown) |
+| License | Not declared (dataset card: academic research and educational use; original texts remain the rights holders') (redistribution: unknown) |
 | Size (est.) | 75.8 GB; 7.6B tokens counted (19.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1985 to 2025 |
 | Updated | static (2025-02 snapshot) |
@@ -31,7 +31,7 @@ One 98.6 GB CSV with about 46.6 million Chinese patent records (invention, utili
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Not declared (dataset card: academic research and educational use; original texts remain the rights holders')](https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025). Redistribution: **unknown**.
 
@@ -68,7 +68,7 @@ Rate limit: Hugging Face CDN; one large file, Range requests supported
 - [ChinesePatentsFrom1985to2025 (Hugging Face)](https://huggingface.co/datasets/LiuHongwei1992/ChinesePatentsFrom1985to2025) (used, undeclared): The CSV and its column layout.
 - [Chinese-Patent-Summary (chenmingxuan)](https://huggingface.co/datasets/chenmingxuan/Chinese-Patent-Summary) (not used, unspecified): Small summary dataset, no extra volume.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

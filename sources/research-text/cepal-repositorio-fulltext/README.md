@@ -6,14 +6,14 @@ United Nations Economic Commission for Latin America and the Caribbean (ECLAC / 
 
 One record per document in the CEPAL institutional repository (DSpace 7): flagship surveys (Estudio Economico, Balance Preliminar, Panorama Social), Documentos de Proyectos, Serie Macroeconomia del Desarrollo, Politica Fiscal, Comercio Internacional, Financiamiento para el Desarrollo, session and conference documents, 1948 to present, mostly Spanish. The repository's own pdftotext layer is served as a TEXT bundle, so full text comes straight from the API. The corpus covers macroeconomics, public finance, trade, finance and development policy of Latin America and the Caribbean, a region the English-heavy directory barely covers.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://repositorio.cepal.org](https://repositorio.cepal.org) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | UN ECLAC repository terms (free use with attribution) (redistribution: unknown) |
+| License | UN ECLAC repository terms (free use with attribution) (redistribution: unknown) |
 | Size (est.) | 8.9 GB; 552.0M tokens counted (920.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1948 to present |
 | Updated | continuous (new documents weekly) |
@@ -38,7 +38,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib; about 70,000 HTTP requests, roughly 6 hours at the polite throttle; no parsing.
 
-## Licence
+## License
 
 [UN ECLAC repository terms (free use with attribution)](https://www.cepal.org/en/terms-use). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: robots.txt: Crawl-delay 10; /server/ and query-string URLs disallowe
 - [MultiLegalPile / Spanish legal and administrative corpora (Niklaus et al. 2023, ACL)](https://huggingface.co/datasets/joelniklaus/Multi_Legal_Pile) (consulted, CC-BY-NC-SA 4.0): Shows the route of building Spanish/Portuguese official-text corpora from institutional sites; none of its sources is the CEPAL repository.
 - [MarIA Spanish web corpus (BSC, Gutierrez-Fandino et al. 2022)](https://huggingface.co/PlanTL-GOB-ES/roberta-base-bne) (consulted, Apache-2.0 (models)): BNE crawl of .es domains with PDF text; confirms official PDFs are a main Spanish text source but excludes Latin American repositories.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

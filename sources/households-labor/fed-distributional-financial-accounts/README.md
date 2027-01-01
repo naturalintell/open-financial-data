@@ -13,7 +13,7 @@ Quarterly estimates of US household wealth (assets, liabilities, net worth by as
 | Homepage | [https://www.federalreserve.gov/releases/z1/dataviz/dfa/](https://www.federalreserve.gov/releases/z1/dataviz/dfa/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.2 MB; 495.0K tokens counted (990.0K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1989:Q3 to 2026 |
 | Updated | quarterly (after the Z.1 release) |
@@ -31,7 +31,7 @@ Quarterly estimates of US household wealth (assets, liabilities, net worth by as
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented
 - [Federal Reserve DFA public code (official)](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa_public_code.zip) (consulted, public domain): Describes the SCF-to-Z.1 construction; fetcher also saves it.
 - [FRED DFA series (WFRBST01134 etc.)](https://fred.stlouisfed.org/) (not used, public domain): Same numbers via keyed FRED API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

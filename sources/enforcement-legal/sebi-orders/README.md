@@ -13,7 +13,7 @@ SEBI's published orders against issuers, brokers, advisers and individuals: fron
 | Homepage | [https://www.sebi.gov.in/enforcement/orders.html](https://www.sebi.gov.in/enforcement/orders.html) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | SEBI Website Policy (reproduction with permission) (redistribution: conditional) |
+| License | SEBI Website Policy (reproduction with permission) (redistribution: conditional) |
 | Size (est.) | 8.0 GB; 120.0M tokens; text, low confidence |
 | Coverage | 2000 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ SEBI's published orders against issuers, brokers, advisers and individuals: fron
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEBI Website Policy (reproduction with permission)](https://www.sebi.gov.in/website-policy.html). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; site WAF blocks scripted POSTs, so the fetcher uses
 - [Mendeley: Securities law enforcement in India (\~8,000 SEBI orders)](https://data.mendeley.com/datasets/ppdk9pzfdp/2) (consulted, see dataset): Academic analysis of SEBI orders PDFs; confirms PDF route.
 - [SEBI RSS feed](https://www.sebi.gov.in/sebirss.xml) (consulted, n/a): Latest items only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

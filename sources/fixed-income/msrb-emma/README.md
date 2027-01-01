@@ -6,14 +6,14 @@ Municipal Securities Rulemaking Board · US · [Fixed income & securitization](.
 
 The official repository of US municipal securities: official statements and preliminary official statements for roughly 1 million CUSIP-level offerings, continuing disclosure filings (annual financials, event notices), trade prices and yields from the real-time reporting system (RTRS), ratings, and primary-market data. Muni bonds are a roughly \$4 trillion market, and EMMA is the only complete public source for issuer financial statements and trades.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://emma.msrb.org/](https://emma.msrb.org/) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | MSRB EMMA terms of use / subscription agreement (redistribution: not allowed) |
+| License | MSRB EMMA terms of use / subscription agreement (redistribution: not allowed) |
 | Size (est.) | 1.5 TB; 60.0B tokens; text, low confidence |
 | Coverage | 1990s (EMMA 2009; RTRS 2005) to present |
 | Updated | real-time |
@@ -31,7 +31,7 @@ What a person can do:
 3. Commercial route: open the MSRB Subscription Service portal linked from the same page, choose the Transaction, Primary Market and/or Continuing Disclosure service, sign and upload the Subscription Agreement, pay the fee listed in the price list.
 4. After MSRB issues Gateway credentials, retrieve files with the scriptable interface described in the RTRS and EMMA subscriber specifications, then write a fetch.py for it.
 
-## Licence
+## License
 
 [MSRB EMMA terms of use / subscription agreement](https://emma.msrb.org/AboutEmma/UserAgreement). Redistribution: **not allowed**.
 
@@ -98,7 +98,7 @@ Rate limit: Website terms ban crawling; subscription feeds are licensed
 - [harshkava/MSRB\_TRADE\_DATA](https://github.com/harshkava/MSRB_TRADE_DATA) (not used, unspecified): Selenium scrape of the trade search window; same terms problem.
 - [shaneshifflett/emmascraper.py](https://gist.github.com/shaneshifflett/4549111) (not used, unspecified): 2013 ASP.NET-era scraper; obsolete and against current terms.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

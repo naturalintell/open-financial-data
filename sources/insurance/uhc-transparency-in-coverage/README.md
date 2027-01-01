@@ -13,7 +13,7 @@ Monthly JSON files UnitedHealthcare must publish for every group and individual 
 | Homepage | [https://transparency-in-coverage.uhc.com/](https://transparency-in-coverage.uhc.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Federal mandate to publish; no explicit licence (redistribution: unknown) |
+| License | Federal mandate to publish; no explicit licence (redistribution: unknown) |
 | Size (est.) | 2.8 TB; 0 tokens counted (900.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2022 (rule effective 1 July 2022) to present (current month snapshot is listed) |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly JSON files UnitedHealthcare must publish for every group and individual 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal mandate to publish; no explicit licence](https://www.cms.gov/healthplan-price-transparency). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: No key. One listing call returns a 41 MB JSON of all blobs. Download
 - [UHC Transparency in Coverage portal and blob API](https://transparency-in-coverage.uhc.com/) (used, none stated): Listing endpoint (/api/v1/uhc/blobs/) found by inspecting the portal and verified live; not formally documented.
 - [UpFront95/mrf-tool](https://github.com/UpFront95/mrf-tool) (consulted, not stated): Service-line rate extraction from MRFs; a later parsing stage reference, not used for download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

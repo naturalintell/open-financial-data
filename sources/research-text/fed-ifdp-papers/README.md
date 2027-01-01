@@ -13,7 +13,7 @@ The Board's international finance working paper series: about 1,450 papers since
 | Homepage | [https://www.federalreserve.gov/econres/ifdp/index.htm](https://www.federalreserve.gov/econres/ifdp/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain); papers carry a disclaimer that views are the authors' own (redistribution: open) |
+| License | US Government work (public domain); papers carry a disclaimer that views are the authors' own (redistribution: open) |
 | Size (est.) | 3.0 GB; 27.0M tokens counted (30.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1971 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The Board's international finance working paper series: about 1,450 papers since
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); papers carry a disclaimer that views are the authors' own](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None documented; shared 0.2 s per-host pace
 - [IFDP RSS feed](https://www.federalreserve.gov/feeds/ifdp.xml) (not used, US Government work): Newest papers only.
 - [RePEc series fip:fedgif](https://ideas.repec.org/s/fip/fedgif.html) (consulted, site terms): Metadata mirror.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

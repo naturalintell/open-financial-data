@@ -13,7 +13,7 @@ One record per Royal Gazette announcement: full Thai text (text layer or OCR) of
 | Homepage | [https://huggingface.co/datasets/open-law-data-thailand/soc-ratchakitcha](https://huggingface.co/datasets/open-law-data-thailand/soc-ratchakitcha) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (dataset); the underlying gazette text is an official Thai government publication (redistribution: conditional) |
+| License | CC BY 4.0 (dataset); the underlying gazette text is an official Thai government publication (redistribution: conditional) |
 | Size (est.) | 10.5 GB; 310.0M tokens; text, low confidence |
 | Coverage | 2002 to 2026-12 |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per Royal Gazette announcement: full Thai text (text layer or OCR) of
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset); the underlying gazette text is an official Thai government publication](https://huggingface.co/datasets/open-law-data-thailand/soc-ratchakitcha). Redistribution: **conditional**.
 
@@ -60,7 +60,7 @@ Rate limit: Hugging Face CDN; the helper throttles; anonymous downloads can be 4
 - complements [Canada Gazette Parts I and II: proposed and enacted federal regulations with impact statements](../../regulation/canada-gazette-regulations/) — official gazette regulations
 - complements [Spain BORME: Boletin Oficial del Registro Mercantil (commercial register gazette, XML)](../../company-filings/spain-borme/) — company register notices
 - complements [New Zealand legislation API (Parliamentary Counsel Office): Acts, bills and secondary legislation](../../regulation/nz-legislation-api/) — legislation
-- governs `thailand-sec-regulations` (not yet catalogued) — SEC and Bank of Thailand notifications
+- governs `thailand-sec-regulations` (not yet listed) — SEC and Bank of Thailand notifications
 - complements [Thai Legal Corpus v1: Supreme Court (Dika) rulings and Thai statutes, 1874-2026 (phoneee, Hugging Face)](../../enforcement-legal/thailand-legal-corpus-hf/) — act title and section number
 - complements [Gazette of India and state gazettes: Public Resource mirror on the Internet Archive (about 887,000 issues, OCR text)](../../regulation/india-gazette-of-india-archive/) — official gazette OCR text
 - complements [FineWeb-2 (HF): cleaned multilingual Common Crawl text, finance share](../../research-text/fineweb2-multilingual/) — Thai-language text
@@ -76,7 +76,7 @@ Rate limit: Hugging Face CDN; the helper throttles; anonymous downloads can be 4
 - [open-law-data-thailand/soc-ratchakitcha pipeline](https://huggingface.co/open-law-data-thailand) (used, CC-BY-4.0): The dataset itself is the official bulk route (monthly JSONL files by year); fetcher lists the tree and downloads files.
 - [open-law-data-thailand/thai-legal-watch](https://github.com/open-law-data-thailand/thai-legal-watch) (consulted, unverified): Daily faceted viewer of the same gazette.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

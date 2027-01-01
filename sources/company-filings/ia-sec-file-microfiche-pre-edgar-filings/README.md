@@ -13,7 +13,7 @@ Each record is one microfiche envelope that reproduces about nine complete SEC f
 | Homepage | [https://archive.org/details/securities-exchange-commission](https://archive.org/details/securities-exchange-commission) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Not stated by the Internet Archive; the underlying filings are public SEC records, the fiche compilation carries a Q-Data Corporation copyright notice (redistribution: unknown) |
+| License | Not stated by the Internet Archive; the underlying filings are public SEC records, the fiche compilation carries a Q-Data Corporation copyright notice (redistribution: unknown) |
 | Size (est.) | 16.1 GB; 3.6B tokens counted (4.8B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1974 to 1997 |
 | Updated | collection still being scanned and OCR'd (about half of the 63,612 envelopes had no OCR text yet when measured) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Internet Archive Tesseract OCR (already applied); tesseract 5 (Apache-2.0) for optional re-OCR; olmocr (Apache-2.0) for optional layout-aware re-OCR; download only: about 32,000 requests and 17 GB (4 to 9 hours at one request per second); splitting is a CPU-minutes job; optional re-OCR of the whole set would be about 8M pages (hundreds of GPU-hours).
 
-## Licence
+## License
 
 [Not stated by the Internet Archive; the underlying filings are public SEC records, the fiche compilation carries a Q-Data Corporation copyright notice](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -90,7 +90,7 @@ Rate limit: none documented; the fetcher uses the shared polite per-host throttl
 - [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) (consulted, Apache-2.0): The OCR engine the Internet Archive ran on these fiches (tesseract 5.3.0 in item metadata).
 - [allenai/olmocr](https://github.com/allenai/olmocr) (consulted, Apache-2.0): Optional layout-aware re-OCR for the worst fiches.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

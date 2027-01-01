@@ -13,7 +13,7 @@ Oral evidence sessions (verbatim transcripts with named witnesses and their orga
 | Homepage | [https://committees-api.parliament.uk/index.html](https://committees-api.parliament.uk/index.html) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Open Parliament Licence v3.0 (redistribution: open) |
+| License | Open Parliament Licence v3.0 (redistribution: open) |
 | Size (est.) | 2.3 GB; 66.0M tokens; text, low confidence |
 | Coverage | 2010 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Oral evidence sessions (verbatim transcripts with named witnesses and their orga
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None published; helper throttles per host.
 - [Committees API (official)](https://committees-api.parliament.uk/index.html) (used, OGL v3): OralEvidence/WrittenEvidence list and Document/Html endpoints verified live.
 - [mySociety parlparse](https://github.com/mysociety/parlparse) (not used, AGPL-3.0): Does not cover select committee evidence at this scale.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

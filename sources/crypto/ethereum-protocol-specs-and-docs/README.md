@@ -13,7 +13,7 @@ The English documentation of Ethereum: ethereum.org developer docs, glossary, wh
 | Homepage | [https://ethereum.org/en/developers/docs/](https://ethereum.org/en/developers/docs/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (ethereum.org), CC0-1.0 (execution-apis, execution-specs) (redistribution: open) |
+| License | MIT (ethereum.org), CC0-1.0 (execution-apis, execution-specs) (redistribution: open) |
 | Size (est.) | 8.1 MB; 2.3M tokens counted (2.6M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2015 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The English documentation of Ethereum: ethereum.org developer docs, glossary, wh
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (ethereum.org), CC0-1.0 (execution-apis, execution-specs)](https://github.com/ethereum/ethereum-org-website/blob/dev/LICENSE). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [ethereum/execution-apis repository](https://github.com/ethereum/execution-apis) (used, CC0-1.0)
 - [ethereum/execution-specs repository](https://github.com/ethereum/execution-specs) (used, CC0-1.0)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

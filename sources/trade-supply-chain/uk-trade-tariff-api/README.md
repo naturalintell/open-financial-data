@@ -13,7 +13,7 @@ The UK's legal tariff as official bulk CSV tables (DBT Data API): the commodity 
 | Homepage | [https://www.trade-tariff.service.gov.uk/](https://www.trade-tariff.service.gov.uk/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 434.6 MB; 180.0M tokens; tabular, medium confidence |
 | Coverage | 1972 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The UK's legal tariff as official bulk CSV tables (DBT Data API): the commodity 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented for the DBT Data API; plain HTTPS CSV downloads (lar
 - [uktt (Ruby gem by the Trade Tariff team)](https://github.com/trade-tariff/uktt) (consulted, MIT): Official client gem for the same API; confirms route shapes. Ruby only.
 - [rousseauxy/taric-opendata](https://github.com/rousseauxy/taric-opendata) (consulted, unknown): Mirrors the same DBT bulk tables; confirmed the 50-table layout.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

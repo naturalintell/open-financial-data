@@ -13,7 +13,7 @@ Parcel-level property data for Cook County, Illinois (Chicago and suburbs, about
 | Homepage | [https://datacatalog.cookcountyil.gov/browse?q=assessor](https://datacatalog.cookcountyil.gov/browse?q=assessor) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | No explicit licence on the portal; Cook County website Terms of Use apply (as-is, no warranty) (redistribution: unknown) |
+| License | No explicit licence on the portal; Cook County website Terms of Use apply (as-is, no warranty) (redistribution: unknown) |
 | Size (est.) | 225.8 GB; 25.3B tokens counted (76.8B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1999 to present |
 | Updated | weekly to annual by dataset |
@@ -31,7 +31,7 @@ Parcel-level property data for Cook County, Illinois (Chicago and suburbs, about
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence on the portal; Cook County website Terms of Use apply (as-is, no warranty)](https://www.cookcountyil.gov/terms-use). Redistribution: **unknown**.
 
@@ -97,7 +97,7 @@ Rate limit: Socrata throttles anonymous clients; optional SOCRATA\_APP\_TOKEN ra
 - [ccao-data-science GitHub organisation](https://github.com/ccao-data) (consulted, MIT): The assessor's own pipelines and the data dictionary for these datasets; confirms dataset ids.
 - [Cook County Open Data portal (Socrata SODA)](https://datacatalog.cookcountyil.gov/) (used, open data): Standard paged SODA API used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

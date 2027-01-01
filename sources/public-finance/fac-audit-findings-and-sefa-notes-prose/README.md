@@ -13,7 +13,7 @@ Auditor-written text of every audit finding (condition, criteria, cause, effect,
 | Homepage | [https://www.fac.gov/data/download/](https://www.fac.gov/data/download/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 440.0 MB; 10.5M tokens counted (105.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -44,7 +44,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** python3 stdlib csv; 1 GB download, a few CPU-minutes.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fac.gov/data/download/). Redistribution: **open**.
 

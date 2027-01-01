@@ -13,7 +13,7 @@ City of Philadelphia property data: every recorded deed, mortgage and other docu
 | Homepage | [https://opendataphilly.org/datasets/?q=property](https://opendataphilly.org/datasets/?q=property) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | City of Philadelphia open data terms (OpenDataPhilly) (redistribution: open) |
+| License | City of Philadelphia open data terms (OpenDataPhilly) (redistribution: open) |
 | Size (est.) | 11.1 GB; 3.6B tokens; tabular, medium confidence |
 | Coverage | 1999 to present |
 | Updated | daily to monthly |
@@ -31,7 +31,7 @@ City of Philadelphia property data: every recorded deed, mortgage and other docu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [City of Philadelphia open data terms (OpenDataPhilly)](https://opendataphilly.org/about/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented; CARTO SQL API with a 50,000-row page works within t
 - [CARTO SQL API (OpenDataPhilly)](https://cityofphiladelphia.github.io/carto-api-explorer/) (used, open): Official explorer documenting the tables and columns.
 - [CityOfPhiladelphia GitHub organisation](https://github.com/CityOfPhiladelphia) (consulted, MIT (various)): Table names and field meanings.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

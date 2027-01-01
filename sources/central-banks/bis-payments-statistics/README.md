@@ -13,7 +13,7 @@ Statistics on payment systems in CPMI member countries: card and cashless paymen
 | Homepage | [https://data.bis.org/topics/PAYMENTS](https://data.bis.org/topics/PAYMENTS) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | BIS statistics terms (attribution) (redistribution: conditional) |
+| License | BIS statistics terms (attribution) (redistribution: conditional) |
 | Size (est.) | 79.0 MB; 24.0M tokens; tabular, high confidence |
 | Coverage | 1990 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Statistics on payment systems in CPMI member countries: card and cashless paymen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [BIS statistics terms (attribution)](https://www.bis.org/terms_conditions.htm). Redistribution: **conditional**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented; static zips
 - [BIS Data Portal bulk download](https://data.bis.org/bulkdownload) (used, BIS terms): Official flat CSV zips; fetcher downloads them directly.
 - [BIS SDMX RESTful API (stats.bis.org/api/v2)](https://stats.bis.org/api-doc/v2/) (consulted, BIS terms): Equivalent keyless API for single series; bulk zips preferred.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ One record per National Science Foundation award since the 1960s: title, full ab
 | Homepage | [https://www.nsf.gov/awardsearch/](https://www.nsf.gov/awardsearch/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.3 GB; 750.0M tokens; mixed, low confidence |
 | Coverage | 1959 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per National Science Foundation award since the 1960s: title, full ab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.nsf.gov/policies/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: No key; 25 awards per request; helper throttles to about 5 req/s per
 - [NSF Award API documentation](https://resources.research.gov/common/webapi/awardapisearch-v1.htm) (used, US Government): Parameters (rpp, offset, dateStart, dateEnd) and response metadata.totalCount taken from this page and confirmed live.
 - [NSF bulk download (annual zips)](https://www.nsf.gov/awardsearch/download-awards) (consulted, US Government): Official per-fiscal-year JSON zips; page showed no files available during testing, so the API route is used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

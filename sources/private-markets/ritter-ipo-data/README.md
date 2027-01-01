@@ -13,7 +13,7 @@ Jay Ritter's long-running IPO research data page: spreadsheets listing US IPOs 1
 | Homepage | [https://site.warrington.ufl.edu/ritter/ipo-data/](https://site.warrington.ufl.edu/ritter/ipo-data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated (academic data page) (redistribution: unknown) |
+| License | No licence stated (academic data page) (redistribution: unknown) |
 | Size (est.) | 16.4 MB; 1.2M tokens counted (1.3M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1975 to 2026 |
 | Updated | annual (statistics refreshed each January-December; founding-date and VC lists updated yearly) |
@@ -31,7 +31,7 @@ Jay Ritter's long-running IPO research data page: spreadsheets listing US IPOs 1
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated (academic data page)](https://site.warrington.ufl.edu/ritter/ipo-data/). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: none published; fetcher uses the shared 1 request/second host thrott
 
 - [Open Source Asset Pricing / IPO-related signals](https://github.com/OpenSourceAP/CrossSection) (consulted, MIT): Uses some Ritter long-run IPO return data; no scraper for the Ritter page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

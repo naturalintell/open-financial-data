@@ -13,7 +13,7 @@ The finance\_and\_business topic folder of the Dolma 3 pool's olmOCR science PDF
 | Homepage | [https://huggingface.co/datasets/allenai/dolma3\_pool/tree/main/data/olmocr\_science\_pdfs-finance\_and\_business](https://huggingface.co/datasets/allenai/dolma3_pool/tree/main/data/olmocr_science_pdfs-finance_and_business) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 for the dataset; each underlying document keeps its own licence (redistribution: conditional) |
+| License | ODC-By 1.0 for the dataset; each underlying document keeps its own licence (redistribution: conditional) |
 | Size (est.) | 272.0 GB; 0 tokens counted (41.0B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1900s to 2024 |
 | Updated | static (Dolma 3, November 2025) |
@@ -31,7 +31,7 @@ The finance\_and\_business topic folder of the Dolma 3 pool's olmOCR science PDF
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 for the dataset; each underlying document keeps its own licence](https://opendatacommons.org/licenses/by/1-0/). Redistribution: **conditional**.
 

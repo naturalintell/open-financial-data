@@ -13,7 +13,7 @@ ESMA's register of administrative sanctions and measures imposed by national com
 | Homepage | [https://registers.esma.europa.eu/](https://registers.esma.europa.eu/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ESMA legal notice (reuse with acknowledgement) (redistribution: conditional) |
+| License | ESMA legal notice (reuse with acknowledgement) (redistribution: conditional) |
 | Size (est.) | 3.1 MB; 930.0K tokens; text, high confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ ESMA's register of administrative sanctions and measures imposed by national com
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice (reuse with acknowledgement)](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: No key. Solr query endpoint, one request of 500 rows takes about 1 s
 
 - [ESMA Registers publication portal](https://registers.esma.europa.eu/publication/) (used, ESMA legal notice): The portal front-end calls the Solr core used here; same pattern as the esma-registers node.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

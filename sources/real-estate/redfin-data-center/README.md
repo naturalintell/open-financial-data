@@ -13,7 +13,7 @@ Redfin's free downloadable housing market statistics, built from MLS listings an
 | Homepage | [https://www.redfin.com/news/data-center/](https://www.redfin.com/news/data-center/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Redfin Data Center: non-commercial use only, with attribution to Redfin (redistribution: conditional) |
+| License | Redfin Data Center: non-commercial use only, with attribution to Redfin (redistribution: conditional) |
 | Size (est.) | 39.8 GB; 12.4B tokens counted (16.5B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | weekly (Thursdays) and monthly |
@@ -31,7 +31,7 @@ Redfin's free downloadable housing market statistics, built from MLS listings an
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Redfin Data Center: non-commercial use only, with attribution to Redfin](https://www.redfin.com/news/data-center/downloads/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented for the S3 bucket; the downloads page itself serves 
 - [Redfin Data Center downloads (official)](https://www.redfin.com/news/data-center/downloads/) (used, Redfin terms): The page's own JavaScript lists every file path and the S3 base URL; fetcher reuses them.
 - [reteps/redfin](https://github.com/reteps/redfin) (not used, MIT): Wrapper over Redfin's unofficial listing API (property level); not used because the bulk CSVs exist and the unofficial API discourages heavy use.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

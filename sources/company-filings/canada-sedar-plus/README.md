@@ -6,14 +6,14 @@ Canadian Securities Administrators (operated by the Alberta Securities Commissio
 
 The Canadian securities regulators' filing system for reporting issuers, investment funds and registrants: annual and interim financial statements, MD&A, annual information forms, material change reports, prospectuses, circulars, technical reports (NI 43-101), early warning reports and fund documents. SEDAR+ replaced SEDAR in 2023-24; SEDAR's 1997-2023 archive is also reached through it. The largest single repository of Canadian issuer text, including thousands of mining and oil-and-gas companies.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.sedarplus.ca/](https://www.sedarplus.ca/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | SEDAR+ Terms of Use (ASC/CSA) (redistribution: not allowed) |
+| License | SEDAR+ Terms of Use (ASC/CSA) (redistribution: not allowed) |
 | Size (est.) | 500.0 GB; 10.0B tokens; text, low confidence |
 | Coverage | 1997 to present |
 | Updated | continuous (daily) |
@@ -24,7 +24,7 @@ The Canadian securities regulators' filing system for reporting issuers, investm
 
 There is no fetcher. Bot-verification wall (Radware) on sedarplus.ca and a terms-of-use prohibition on scraping/automated multi-document access. A human can license the ASC SEDAR+ data distribution subscription or request approval from the CSA; alternatively use SEC EDGAR for Canadian cross-listed (40-F/6-K) and the leads below.
 
-## Licence
+## License
 
 [SEDAR+ Terms of Use (ASC/CSA)](https://systems.securities-administrators.ca/?p=4978). Redistribution: **not allowed**.
 
@@ -80,7 +80,7 @@ Rate limit: Not applicable: protected by a Radware bot challenge and a terms-of-
 
 - [Searches: GitHub 'sedar scraper', 'sedarplus'](https://github.com/search?q=sedar+scraper&type=repositories) (not used, various): Community scrapers target the old SEDAR (sedar.com) and violate terms; none works against the Radware-protected SEDAR+.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Filings by securitizers of asset-backed securities (banks, finance companies, GS
 | Homepage | [https://www.sec.gov/rules/final/2010/34-63741.pdf](https://www.sec.gov/rules/final/2010/34-63741.pdf) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government public records (SEC EDGAR) (redistribution: open) |
+| License | US Government public records (SEC EDGAR) (redistribution: open) |
 | Size (est.) | 17.0 GB; 450.0M tokens counted (1.5B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2012 to present |
 | Updated | quarterly (Rule 15Ga-1), per deal (Rule 15Ga-2) |
@@ -39,7 +39,7 @@ Filings by securitizers of asset-backed securities (banks, finance companies, GS
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government public records (SEC EDGAR)](https://www.sec.gov/os/webmaster-faq#developers). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC Rule 15Ga-1 adopting release](https://www.sec.gov/rules/final/2010/34-63741.pdf) (consulted, US Government): Defines the table layout and reporting periods.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Generic EDGAR client; no ABS-15G parser.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

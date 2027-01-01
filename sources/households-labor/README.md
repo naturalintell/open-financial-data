@@ -56,4 +56,4 @@ Household surveys, wages, employment, consumer spending and prices.
 | [Federal Reserve Distributional Financial Accounts (DFA)](fed-distributional-financial-accounts/) | Quarterly estimates of US household wealth (assets, liabilities, net worth by asset class) for the top 0.1%, next 0.9%, next 9%, next 40% and bottom… | Tested live | 1 | open | 2.2 MB | 495.0K |
 | [ILOSTAT (ILO labour statistics), per-indicator bulk CSVs](ilostat-bulk/) | The ILO's global labour database: about 1,970 indicators (employment, unemployment, wages, earnings, hours, labour cost, informality, working… | Tested live | 2 | conditional | 24.0 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

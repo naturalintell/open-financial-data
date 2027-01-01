@@ -13,7 +13,7 @@ fabhaus (Hugging Face user) · US · [Public markets & trading](../)
 | Homepage | [https://huggingface.co/datasets/fabhaus/equities\_5m\_options](https://huggingface.co/datasets/fabhaus/equities_5m_options) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Hugging Face licence tag 'other' (redistribution: unknown) |
+| License | Hugging Face licence tag 'other' (redistribution: unknown) |
 | Size (est.) | 60.6 GB; 6.3B tokens counted (20.9B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2024-01 to 2026-03 |
 | Updated | monthly shards |
@@ -31,7 +31,7 @@ fabhaus (Hugging Face user) · US · [Public markets & trading](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Hugging Face licence tag 'other'](https://huggingface.co/datasets/fabhaus/equities_5m_options). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN; anonymous downloads are rate limited per IP, helpe
 - [Hugging Face datasets-server and Hub tree API](https://huggingface.co/docs/dataset-viewer) (used, Hugging Face terms): Same shard-download approach as hf-fabhaus-equities-5m-enriched.
 - [fabhaus/equities\_5m\_options dataset card](https://huggingface.co/datasets/fabhaus/equities_5m_options) (consulted, see card): Schema and row counts read from the card and the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

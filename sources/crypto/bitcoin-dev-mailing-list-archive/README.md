@@ -13,7 +13,7 @@ All \~24,900 messages of the Bitcoin protocol-development mailing list (bitcoin-
 | Homepage | [https://gnusha.org/pi/bitcoindev/](https://gnusha.org/pi/bitcoindev/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Contributors' copyright; list mirror explicitly offered for anyone to clone and mirror (redistribution: unknown) |
+| License | Contributors' copyright; list mirror explicitly offered for anyone to clone and mirror (redistribution: unknown) |
 | Size (est.) | 48.9 MB; 10.4M tokens; text, high confidence |
 | Coverage | 2011-06 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ All \~24,900 messages of the Bitcoin protocol-development mailing list (bitcoin-
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Contributors' copyright; list mirror explicitly offered for anyone to clone and mirror](https://gnusha.org/pi/bitcoindev/_/text/mirror/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: public mirror; one streamed request of \~100 MB for the whole archiv
 
 - [public-inbox mirroring (git clone --mirror https://gnusha.org/pi/bitcoindev)](https://gnusha.org/pi/bitcoindev/_/text/mirror/) (consulted, n/a): Git mirror is the alternative to the mbox stream; the stream was chosen because it needs no git.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

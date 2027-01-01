@@ -13,7 +13,7 @@ The French officially appointed mechanism for regulated information: about 542,0
 | Homepage | [https://info-financiere.gouv.fr/](https://info-financiere.gouv.fr/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: conditional) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: conditional) |
 | Size (est.) | 260.0 GB; 3.3B tokens counted (3.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | continuous (several hundred filings per day) |
@@ -31,7 +31,7 @@ The French officially appointed mechanism for regulated information: about 542,0
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: Opendatasoft anonymous quotas: the records API is capped at offset+l
 - [info-financiere.gouv.fr Opendatasoft API (official)](https://info-financiere.gouv.fr/explore/dataset/flux-amf-new-prod/api/) (used, Etalab Open Licence): Export endpoint, ODSQL where clause and document URL field url\_de\_recuperation.
 - [AMF BDIF site](https://bdif.amf-france.org/) (not used, n/a): HTML search front end; the open dataset is the better route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

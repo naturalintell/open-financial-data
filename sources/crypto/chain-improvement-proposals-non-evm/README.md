@@ -13,7 +13,7 @@ The markdown text of the protocol-governance proposals of six major non-Ethereum
 | Homepage | [https://github.com/solana-foundation/solana-improvement-documents](https://github.com/solana-foundation/solana-improvement-documents) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Mixed per repository: Cardano CIPs CC-BY-4.0, Polkadot RFCs CC0, XRPL-Standards MIT, Cosmos ICS and SDK Apache-2.0; Solana SIMDs and Stellar protocol carry no top-level licence file (redistribution: conditional) |
+| License | Mixed per repository: Cardano CIPs CC-BY-4.0, Polkadot RFCs CC0, XRPL-Standards MIT, Cosmos ICS and SDK Apache-2.0; Solana SIMDs and Stellar protocol carry no top-level licence file (redistribution: conditional) |
 | Size (est.) | 14.4 MB; 3.3M tokens; text, high confidence |
 | Coverage | 2018 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The markdown text of the protocol-governance proposals of six major non-Ethereum
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed per repository: Cardano CIPs CC-BY-4.0, Polkadot RFCs CC0, XRPL-Standards MIT, Cosmos ICS and SDK Apache-2.0; Solana SIMDs and Stellar protocol carry no top-level licence file](https://github.com/cardano-foundation/CIPs/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [cosmos/ics repository](https://github.com/cosmos/ics) (used, Apache-2.0)
 - [cosmos/cosmos-sdk repository](https://github.com/cosmos/cosmos-sdk) (used, Apache-2.0): Only docs/architecture and x/ module READMEs are read.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

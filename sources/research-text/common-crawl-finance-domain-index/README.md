@@ -13,7 +13,7 @@ CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime
 | Homepage | [https://index.commoncrawl.org/](https://index.commoncrawl.org/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Common Crawl Terms of Use (index metadata); page content remains the copyright of each site (redistribution: conditional) |
+| License | Common Crawl Terms of Use (index metadata); page content remains the copyright of each site (redistribution: conditional) |
 | Size (est.) | 175.0 GB; 0 tokens counted (64.0B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2008 to present |
 | Updated | monthly (with each crawl) |
@@ -31,7 +31,7 @@ CDX index rows (URL, timestamp, WARC filename, byte offset, length, status, mime
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Common Crawl Terms of Use (index metadata); page content remains the copyright of each site](https://commoncrawl.org/terms-of-use). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: Shared public API, no key; frequently answers 502/504 under load, so
 - [cdx\_toolkit](https://github.com/cocrawler/cdx_toolkit) (consulted, Apache-2.0): Python client for the same CDX API with paging and WARC record retrieval; logic mirrored with the standard library.
 - [Common Crawl index server docs (pywb CDXJ API)](https://github.com/commoncrawl/cc-index-server) (used, Apache-2.0): Query parameters (url, matchType, output, fl, page, showNumPages) taken from the pywb API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

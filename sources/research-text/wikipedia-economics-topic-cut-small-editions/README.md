@@ -13,7 +13,7 @@ Plain text of the Wikipedia articles that CirrusSearch labels articletopic:busin
 | Homepage | [https://www.wikipedia.org/](https://www.wikipedia.org/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CC BY-SA 4.0 (and GFDL for older text) (redistribution: conditional) |
+| License | CC BY-SA 4.0 (and GFDL for older text) (redistribution: conditional) |
 | Size (est.) | 100.0 MB; 16.0M tokens; text, low confidence |
 | Coverage | 2001 to present |
 | Updated | continuous (MediaWiki) |
@@ -45,7 +45,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** Python standard library; MediaWiki Action API; about 50,000 serial API requests, a few hours of wall clock, negligible CPU
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (and GFDL for older text)](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: MediaWiki API etiquette: serial requests with a descriptive User-Age
 - [Wikimedia Cirrus search dumps (cirrussearch-content)](https://dumps.wikimedia.org/other/cirrussearch/) (consulted, CC BY-SA 4.0): Weekly JSON dumps of the search index with text and the same topic labels for all pages; the bulk route if API requests are too slow. Not tested.
 - [wikipedia-dumps and wikipedia-multilingual-dumps (this directory)](https://dumps.wikimedia.org/) (consulted, CC BY-SA 4.0): Hold English and 38 other editions whole; this source only adds editions they lack.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

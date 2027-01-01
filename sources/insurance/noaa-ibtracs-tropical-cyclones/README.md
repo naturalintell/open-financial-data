@@ -13,7 +13,7 @@ International Best Track Archive for Climate Stewardship: one row per 3- or 6-ho
 | Homepage | [https://www.ncei.noaa.gov/products/international-best-track-archive](https://www.ncei.noaa.gov/products/international-best-track-archive) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | NOAA open data; IBTrACS use policy (per-agency terms) (redistribution: conditional) |
+| License | NOAA open data; IBTrACS use policy (per-agency terms) (redistribution: conditional) |
 | Size (est.) | 333.3 MB; 0 tokens counted (117.0M raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 1842 to present |
 | Updated | weekly (provisional) with annual final updates |
@@ -31,7 +31,7 @@ International Best Track Archive for Climate Stewardship: one row per 3- or 6-ho
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NOAA open data; IBTrACS use policy (per-agency terms)](https://www.ncei.noaa.gov/products/international-best-track-archive). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None published. One 333 MB CSV; per-basin and since-1980 subsets als
 - [CLIMADA tc\_tracks](https://github.com/CLIMADA-project/climada_python) (consulted, GPL-3.0): Loads IBTrACS for catastrophe-risk modelling; GPL so not copied.
 - [levicowan-noaa/ibtracs](https://github.com/levicowan-noaa/ibtracs) (not used, no licence stated): Python API over the CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

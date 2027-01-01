@@ -13,7 +13,7 @@ The government-wide list of firms, individuals, vessels and special-entity desig
 | Homepage | [https://open.gsa.gov/api/exclusions-api/](https://open.gsa.gov/api/exclusions-api/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 78.8 MB; 9.4M tokens counted (26.8M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1990 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The government-wide list of firms, individuals, vessels and special-entity desig
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://sam.gov/content/home). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: None stated. The sam.gov file service lists and serves the public ex
 - [SAM.gov Data Services: Exclusions (official)](https://sam.gov/data-services/Exclusions) (used, public domain): The page's file list is the listfiles/download API used by the fetcher.
 - [GSA Exclusions API docs (official)](https://open.gsa.gov/api/exclusions-api/) (consulted, public domain): Authenticated search and extract API; needs a SAM\_API\_KEY and is limited to 10 requests a day without a role, so not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

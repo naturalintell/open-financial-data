@@ -13,7 +13,7 @@ The Census Bureau's annual compendium of US statistics for 119 editions (1878-20
 | Homepage | [https://www.census.gov/library/publications/time-series/statistical\_abstracts.html](https://www.census.gov/library/publications/time-series/statistical_abstracts.html) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US federal government work (public domain) (redistribution: open) |
+| License | US federal government work (public domain) (redistribution: open) |
 | Size (est.) | 4.2 GB; 60.0M tokens; tabular, low confidence |
 | Coverage | 1878 to 2011 |
 | Updated | static (Statistical Abstract ended 2012) |
@@ -31,7 +31,7 @@ The Census Bureau's annual compendium of US statistics for 119 editions (1878-20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: none documented
 - [Census Bureau library pages](https://www.census.gov/library/publications/time-series/statistical_abstracts.html) (used, public domain): Edition page and PDF link patterns.
 - [FRASER Statistical Abstract holdings](https://fraser.stlouisfed.org/) (consulted, St. Louis Fed terms): Also hosts some editions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

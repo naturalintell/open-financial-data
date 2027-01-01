@@ -13,7 +13,7 @@ One row per city employee per fiscal year: agency, title, work borough, agency s
 | Homepage | [https://data.cityofnewyork.us/City-Government/Citywide-Payroll-Data-Fiscal-Year-/k397-673e](https://data.cityofnewyork.us/City-Government/Citywide-Payroll-Data-Fiscal-Year-/k397-673e) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYC Open Data terms of use (redistribution: unknown) |
+| License | NYC Open Data terms of use (redistribution: unknown) |
 | Size (est.) | 1.5 GB; 0 tokens counted (573.4M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | FY2014 to FY2026 |
 | Updated | annual |
@@ -31,7 +31,7 @@ One row per city employee per fiscal year: agency, title, work borough, agency s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYC Open Data terms of use](https://www.nyc.gov/main/terms-of-use). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

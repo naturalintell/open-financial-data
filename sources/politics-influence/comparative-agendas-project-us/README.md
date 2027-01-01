@@ -13,7 +13,7 @@ The US datasets of the Comparative Agendas Project: every congressional bill, he
 | Homepage | [https://www.comparativeagendas.net/](https://www.comparativeagendas.net/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free for research and public use with citation (Comparative Agendas Project) (redistribution: conditional) |
+| License | Free for research and public use with citation (Comparative Agendas Project) (redistribution: conditional) |
 | Size (est.) | 235.0 MB; 74.0M tokens; tabular, high confidence |
 | Coverage | 1946 to 2024 |
 | Updated | irregular (annual to multi-year revisions) |
@@ -31,7 +31,7 @@ The US datasets of the Comparative Agendas Project: every congressional bill, he
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free for research and public use with citation (Comparative Agendas Project)](https://www.comparativeagendas.net/). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None stated.
 
 - [comparativeagendas.net dataset catalogue](https://www.comparativeagendas.net/datasets_codebooks) (used, research use with citation): File names and codebooks.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

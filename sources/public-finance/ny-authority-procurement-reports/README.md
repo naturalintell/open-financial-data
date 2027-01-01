@@ -13,7 +13,7 @@ Annual procurement reports filed by New York State public authorities (MTA, Port
 | Homepage | [https://data.ny.gov/Transparency/Procurement-Report-for-State-Authorities/ehig-g5x3](https://data.ny.gov/Transparency/Procurement-Report-for-State-Authorities/ehig-g5x3) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
+| License | OPEN-NY Terms of Use (no attribution, share-alike or approval requirement) (redistribution: open) |
 | Size (est.) | 100.0 MB; 0 tokens counted (35.4M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | FY ending 2017 to FY ending 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual procurement reports filed by New York State public authorities (MTA, Port
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OPEN-NY Terms of Use (no attribution, share-alike or approval requirement)](https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

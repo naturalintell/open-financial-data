@@ -13,7 +13,7 @@ Inside Airbnb's scraped snapshots of Airbnb for about 120 cities: every listing 
 | Homepage | [https://insideairbnb.com/get-the-data/](https://insideairbnb.com/get-the-data/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (CC BY 4.0) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 International (CC BY 4.0) (redistribution: conditional) |
 | Size (est.) | 28.9 GB; 1.5B tokens; mixed, low confidence |
 | Coverage | 2008 to present |
 | Updated | quarterly (per city) |
@@ -31,7 +31,7 @@ Inside Airbnb's scraped snapshots of Airbnb for about 120 cities: every listing 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://insideairbnb.com/data-policies/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; files are static downloads.
 - [Inside Airbnb data downloads and dictionary](https://insideairbnb.com/get-the-data/) (used, CC BY 4.0): The fetcher scrapes the page for the newest snapshot per city.
 - [Inside Airbnb data dictionary spreadsheet](https://docs.google.com/spreadsheets/d/1iWCNJcSutYqpULSQHlNyGInUvHg2BoUGoNRIGa6Szc4/) (consulted, CC BY 4.0): Column definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

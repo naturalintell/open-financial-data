@@ -13,7 +13,7 @@ The daily gazette of federal contract opportunities before SAM.gov: each issue l
 | Homepage | [https://www.govinfo.gov/bulkdata/CBD](https://www.govinfo.gov/bulkdata/CBD) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.0 GB; 228.0M tokens; text, medium confidence |
 | Coverage | 1996 to 2001 |
 | Updated | static (series ended 2001) |
@@ -31,7 +31,7 @@ The daily gazette of federal contract opportunities before SAM.gov: each issue l
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: No key; static files on govinfo.gov.
 - [GovInfo bulk data repository (official)](https://www.govinfo.gov/bulkdata/CBD) (used, public domain): File layout and JSON directory listing.
 - [usgpo/bulk-data](https://github.com/usgpo/bulk-data) (consulted, public domain): GPO's bulk data guide.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

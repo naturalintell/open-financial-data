@@ -13,7 +13,7 @@ Firm-level signal panels and long-short, decile and quintile portfolio returns (
 | Homepage | [https://www.openassetpricing.com/](https://www.openassetpricing.com/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 9.4 GB; 5.9B tokens; tabular, low confidence |
 | Coverage | 1926 to 2025 |
 | Updated | annual releases plus fixes (latest Data-Release-2026.10) |
@@ -31,7 +31,7 @@ Firm-level signal panels and long-short, decile and quintile portfolio returns (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: Hugging Face CDN; unauthenticated downloads, no practical limit for 
 - [openassetpricing PyPI package](https://pypi.org/project/openassetpricing/) (consulted, MIT): Official Python downloader, which fetches the same files.
 - [Hugging Face dataset OpenSourceAP/CrossSection](https://huggingface.co/datasets/OpenSourceAP/CrossSection) (used, CC BY 4.0): Tree API and resolve URLs used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

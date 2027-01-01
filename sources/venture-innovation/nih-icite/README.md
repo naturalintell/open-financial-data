@@ -13,7 +13,7 @@ One row per PubMed article (about 38 million): title, authors, journal, year, ci
 | Homepage | [https://icite.od.nih.gov/](https://icite.od.nih.gov/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (figshare record); NIH iCite data are US Government work (redistribution: open) |
+| License | CC BY 4.0 (figshare record); NIH iCite data are US Government work (redistribution: open) |
 | Size (est.) | 30.9 GB; 0 tokens counted (10.6B raw; marginal content counts zero); tabular, medium confidence |
 | Coverage | 1946 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ One row per PubMed article (about 38 million): title, authors, journal, year, ci
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (figshare record); NIH iCite data are US Government work](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: figshare CDN downloads; the live API (icite.od.nih.gov/api/pubs) all
 - [NIH iCite API and data documentation](https://icite.od.nih.gov/api) (used, public): Snapshot layout and API from the official help pages.
 - [NIH figshare iCite collection](https://nih.figshare.com/collections/iCite_Database_Snapshots_NIH_Open_Citation_Collection_/4586573) (used, CC BY 4.0): The fetcher resolves the newest snapshot through the figshare API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

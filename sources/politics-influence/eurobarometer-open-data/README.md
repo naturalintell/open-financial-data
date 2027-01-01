@@ -13,7 +13,7 @@ Standard, Special and Flash Eurobarometer public-opinion surveys whose EuroVoc t
 | Homepage | [https://europa.eu/eurobarometer/surveys/browse/all](https://europa.eu/eurobarometer/surveys/browse/all) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content (redistribution: conditional) |
+| License | Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content (redistribution: conditional) |
 | Size (est.) | 4.3 GB; 30.0M tokens; mixed, low confidence |
 | Coverage | 1974 to present |
 | Updated | semi-annual (Standard), irregular (Special, Flash) |
@@ -31,7 +31,7 @@ Standard, Special and Flash Eurobarometer public-opinion surveys whose EuroVoc t
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Commission reuse policy (Decision 2011/833/EU): CC BY 4.0 for EU-owned content](https://commission.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: No documented limit; fetcher uses the shared throttle. The portal is
 - [data.europa.eu Eurobarometer datasets](https://data.europa.eu/data/datasets?query=eurobarometer) (consulted, CC BY 4.0): Catalogue records (983 in the commu catalogue) list download keys that return 404 on 2026-12-11, which is why the portal API is used instead.
 - [GESIS Eurobarometer Data Service](https://www.gesis.org/eurobarometer-data-service) (not used, registration and terms required): Harmonised microdata; needs a free account and accepted terms, so left to a human.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

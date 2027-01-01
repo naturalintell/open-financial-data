@@ -13,7 +13,7 @@ Official API behind legislation.govt.nz giving works (Acts, bills, regulations, 
 | Homepage | [https://api.legislation.govt.nz/](https://api.legislation.govt.nz/) |
 | Access | api, free API key |
 | Difficulty | 3 of 5 |
-| Licence | Creative Commons Attribution 4.0 NZ (legislation.govt.nz copyright) (redistribution: conditional) |
+| License | Creative Commons Attribution 4.0 NZ (legislation.govt.nz copyright) (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 250.0M tokens; text, low confidence |
 | Coverage | 1840s to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ Official API behind legislation.govt.nz giving works (Acts, bills, regulations, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 NZ (legislation.govt.nz copyright)](https://www.legislation.govt.nz/about.aspx). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: 10,000 requests per key per day (resets midnight NZ time); 2,000 per
 
 - [NZ Legislation API (v0) OpenAPI reference](https://api.legislation.govt.nz/docs/) (used, CC BY 4.0 (legislation content)): Endpoints /v0/works/, /v0/works/\{id\}/versions/, /v0/versions/\{id\}/; works carry latest\_matching\_version.formats with xml URLs; header X-Api-Key; 10,000 requests per key per day.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

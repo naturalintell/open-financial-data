@@ -13,7 +13,7 @@ European Bank for Reconstruction and Development · Global · [Research, news & 
 | Homepage | [https://www.ebrd.com/home/news-and-events/publications.html](https://www.ebrd.com/home/news-and-events/publications.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EBRD terms and conditions (personal non-commercial use only) (redistribution: not allowed) |
+| License | EBRD terms and conditions (personal non-commercial use only) (redistribution: not allowed) |
 | Size (est.) | 2.5 GB; 36.5M tokens counted (43.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1994 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ European Bank for Reconstruction and Development · Global · [Research, news & 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBRD terms and conditions (personal non-commercial use only)](https://www.ebrd.com/terms-and-conditions.html). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: None stated; robots.txt is Allow: /. Default throttle applies.
 
 None found. Searched: GitHub for EBRD publication scrapers; EBRD open data pages (only the investments list is open data).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

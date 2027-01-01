@@ -13,7 +13,7 @@ Excel workbooks of academic-style factor returns published by AQR with its resea
 | Homepage | [https://www.aqr.com/Insights/Datasets](https://www.aqr.com/Insights/Datasets) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | AQR website terms of use (data free to download; citation of the source paper expected) (redistribution: not allowed) |
+| License | AQR website terms of use (data free to download; citation of the source paper expected) (redistribution: not allowed) |
 | Size (est.) | 126.0 MB; 45.0M tokens; tabular, low confidence |
 | Coverage | 1926 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Excel workbooks of academic-style factor returns published by AQR with its resea
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [AQR website terms of use (data free to download; citation of the source paper expected)](https://www.aqr.com/Terms-of-Use). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; helper throttles to 5 requests/s.
 - [AQR Data Library (official)](https://www.aqr.com/Insights/Datasets) (used, AQR terms): File links read from the index and dataset pages.
 - [GitHub search: aqr data library downloaders](https://github.com/search?q=aqr+Insights+Datasets+xlsx&type=code) (consulted, various): Small notebooks that pull the same xlsx URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

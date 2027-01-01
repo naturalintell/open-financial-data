@@ -13,7 +13,7 @@ The Bank of Israel's SDMX 3.0 data service with 43 dataflows: exchange rates, th
 | Homepage | [https://www.boi.org.il/en/economic-roles/statistics/](https://www.boi.org.il/en/economic-roles/statistics/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of Israel terms of use: all rights reserved, no copying without written consent (redistribution: not allowed) |
+| License | Bank of Israel terms of use: all rights reserved, no copying without written consent (redistribution: not allowed) |
 | Size (est.) | 851.0 MB; 475.0M tokens; tabular, high confidence |
 | Coverage | 1950s (series dependent) to present |
 | Updated | daily to quarterly depending on dataflow |
@@ -31,7 +31,7 @@ The Bank of Israel's SDMX 3.0 data service with 43 dataflows: exchange rates, th
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Israel terms of use: all rights reserved, no copying without written consent](https://www.boi.org.il/en/terms-of-use/). Redistribution: **not allowed**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented; one dataflow = one request
 - [sdmx1 / pandasdmx (Python)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic SDMX clients; the plain CSV route avoids the dependency.
 - [boi-api community wrappers](https://github.com/search?q=edge.boi.gov.il) (consulted, various): Shows the same FusionEdgeServer endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Final terms (and the summaries annexed to them) filed for every issue under a ba
 | Homepage | [https://registers.esma.europa.eu/publication/searchRegister?core=esma\_registers\_priii\_documents](https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_priii_documents) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | ESMA legal notice (reuse with acknowledgement of source); documents remain the issuers' publications (redistribution: conditional) |
+| License | ESMA legal notice (reuse with acknowledgement of source); documents remain the issuers' publications (redistribution: conditional) |
 | Size (est.) | 17.0 TB; 23.4B tokens counted (1.2T raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2012 to present |
 | Updated | continuous (national authorities upload daily) |
@@ -31,7 +31,7 @@ Final terms (and the summaries annexed to them) filed for every issue under a ba
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ESMA legal notice (reuse with acknowledgement of source); documents remain the issuers' publications](https://www.esma.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No published limit. The Solr gateway times out (HTTP 504) on facet o
 - [ESMA Registers Application-to-Application help file (Solr API)](https://registers.esma.europa.eu/publication/helpApp) (used, ESMA legal notice): Documents the select?q=... Solr access pattern; the document\_rfss\_id field and the downloadFile URL were found by inspecting the register's search page and verified live.
 - [esma-registers (this repo)](https://registers.esma.europa.eu/publication/helpApp) (consulted, n/a): Same Solr gateway, different cores (funds and managers).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

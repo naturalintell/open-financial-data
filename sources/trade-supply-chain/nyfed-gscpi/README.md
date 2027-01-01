@@ -13,7 +13,7 @@ Monthly index of global supply chain conditions from 1997 onward, built from cro
 | Homepage | [https://www.newyorkfed.org/research/policy/gscpi](https://www.newyorkfed.org/research/policy/gscpi) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | New York Fed Terms of Use (licence to use, copy and distribute with attribution) (redistribution: conditional) |
+| License | New York Fed Terms of Use (licence to use, copy and distribute with attribution) (redistribution: conditional) |
 | Size (est.) | 384.0 KB; 10.0K tokens; tabular, low confidence |
 | Coverage | 1997-09 to present |
 | Updated | monthly (around the fourth business day) |
@@ -31,7 +31,7 @@ Monthly index of global supply chain conditions from 1997 onward, built from cro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [New York Fed Terms of Use (licence to use, copy and distribute with attribution)](https://www.newyorkfed.org/privacy/termsofuse). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: none documented
 - [Federal Reserve Bank of New York GSCPI page](https://www.newyorkfed.org/research/policy/gscpi) (used, n/a): Official download link and methodology; the fetcher saves the workbook and page.
 - [Benigno, di Giovanni, Groen, Noble (2022) 'The Global Supply Chain Pressure Index: A New Tool to Monitor Supply Chain Conditions'](https://www.newyorkfed.org/research/staff_reports/sr1017) (consulted, n/a): Staff report that defines the construction.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

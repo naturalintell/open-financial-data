@@ -6,14 +6,14 @@ OpenCorporates Ltd · Global · [Entities, ownership & governance](../)
 
 The largest aggregation of company registers (200M+ companies across 140+ jurisdictions): company number, name, jurisdiction, status, incorporation and dissolution dates, registered address, officers, previous names and filings, with canonical OpenCorporates URLs used as identifiers elsewhere (Wikidata P1320, GLEIF OCID mapping). Access to the data at scale is paid or by a public-benefit application.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://opencorporates.com/](https://opencorporates.com/) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | ODbL 1.0 share-alike (open data) / commercial licences (redistribution: conditional) |
+| License | ODbL 1.0 share-alike (open data) / commercial licences (redistribution: conditional) |
 | Size (est.) | 110.0 GB; 15.7B tokens counted (31.4B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | varies by register to present |
 | Updated | continuous (each register refreshed on its own schedule) |
@@ -30,7 +30,7 @@ What a person can do:
 2. After approval OpenCorporates issues an API token or a bulk-delivery location; the guide at their knowledge base explains the file layout.
 3. Store the token as OPENCORPORATES\_API\_TOKEN in .env and write a fetcher against the documented API or bulk files (none exists yet).
 
-## Licence
+## License
 
 [ODbL 1.0 share-alike (open data) / commercial licences](https://opencorporates.com/terms-of-use-2/). Redistribution: **conditional**.
 
@@ -112,7 +112,7 @@ Rate limit: API requires a key; free tier only for approved public-benefit/open-
 - [OpenCorporates bulk-delivery guide](https://knowledge.opencorporates.com/) (consulted, commercial): Describes bulk files for licensees.
 - [opencorporates-reconcile / community clients](https://github.com/search?q=opencorporates+api) (not used, varies): All depend on the API key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

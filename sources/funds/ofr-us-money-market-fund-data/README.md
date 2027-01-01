@@ -13,7 +13,7 @@ Monthly aggregates (about 42 series since November 2010) built by the OFR from S
 | Homepage | [https://www.financialresearch.gov/money-market-funds/](https://www.financialresearch.gov/money-market-funds/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 209.0 KB; 9.0K tokens counted (89.7K raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 2010-11 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly aggregates (about 42 series since November 2010) built by the OFR from S
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.financialresearch.gov/legal-notices/). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented
 
 - [OFR API documentation](https://data.financialresearch.gov/v1/docs) (used, official documentation): Official API; endpoints used as documented.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

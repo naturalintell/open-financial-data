@@ -6,14 +6,14 @@ Public Company Accounting Oversight Board (PCAOB) · US · [Enforcement, sanctio
 
 Settled and litigated disciplinary orders since 2005: censures, fines, bars and revocations against registered audit firms and individual auditors, with findings on audit failures (e.g. failure to test revenue, ICFR audits, independence). A key record of which auditors failed which clients.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pcaobus.org/oversight/enforcement/enforcement-actions](https://pcaobus.org/oversight/enforcement/enforcement-actions) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | PCAOB website terms of use (redistribution: unknown) |
+| License | PCAOB website terms of use (redistribution: unknown) |
 | Size (est.) | 20.0 MB; 1.5M tokens; text, low confidence |
 | Coverage | 2005 to present |
 | Updated | irregular |
@@ -24,7 +24,7 @@ Settled and litigated disciplinary orders since 2005: censures, fines, bars and 
 
 There is no fetcher. pcaobus.org answers scripted requests with an HTTP 403 Cloudflare challenge; the orders are PDFs listed only on those pages. Bypassing bot detection is not permitted.
 
-## Licence
+## License
 
 [PCAOB website terms of use](https://pcaobus.org/about/terms-of-use). Redistribution: **unknown**.
 
@@ -62,7 +62,7 @@ Rate limit: n/a (blocked)
 
 None found. Searched: GitHub and the publisher's site: no open bulk source; terms or access controls prevent scripted collection.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -6,14 +6,14 @@ Bondora Capital · EU · [Credit & lending](../)
 
 Bondora, an Estonian peer-to-peer consumer lender active in Estonia, Finland, Spain and Slovakia, publishes its loan book and repayment records on a public-reports page (now under goandgrow.eu): loan-level borrower attributes, ratings, interest, status and payments, as LoanData and RepaymentsData archives. It is the European counterpart of the LendingClub book. Cloudflare returns HTTP 403 to every scripted client (page and file hosts alike), so the files could not be fetched or inspected.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.bondora.com/en/public-reports](https://www.bondora.com/en/public-reports) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Unknown (Bondora terms) (redistribution: unknown) |
+| License | Unknown (Bondora terms) (redistribution: unknown) |
 | Size (est.) | 300.0 MB; 100.0M tokens; tabular, low confidence |
 | Coverage | 2009 to present |
 | Updated | daily or weekly (per publisher) |
@@ -31,7 +31,7 @@ What a person can do:
 3. 3. Download 'Loan dataset' (LoanData.zip) and 'Repayments dataset' (RepaymentsData.zip); direct links have been https://files.bondora.com/marketing/media/LoanData.zip and https://files.bondora.com/marketing/media/RepaymentsData.zip.
 4. 4. Unzip both into one folder and note the download date. Do not script past the Cloudflare challenge.
 
-## Licence
+## License
 
 [Unknown (Bondora terms)](https://www.bondora.com/en/). Redistribution: **unknown**.
 
@@ -65,7 +65,7 @@ Rate limit: Cloudflare challenge on bondora.com
 
 None found. Searched: Only the Bondora page itself (403); GitHub not searched.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

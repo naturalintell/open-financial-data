@@ -13,7 +13,7 @@ The official list of about 2,900 market identifier codes: exchanges, MTFs, syste
 | Homepage | [https://www.iso20022.org/market-identifier-codes](https://www.iso20022.org/market-identifier-codes) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ISO 10383 registry terms (redistribution: conditional) |
+| License | ISO 10383 registry terms (redistribution: conditional) |
 | Size (est.) | 588.7 KB; 212.0K tokens; tabular, high confidence |
 | Coverage | 2004 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The official list of about 2,900 market identifier codes: exchanges, MTFs, syste
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ISO 10383 registry terms](https://www.iso20022.org/market-identifier-codes). Redistribution: **conditional**.
 

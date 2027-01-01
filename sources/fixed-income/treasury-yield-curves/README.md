@@ -13,7 +13,7 @@ Daily Treasury par yield curve (CMT 1 month to 30 years, 1990-), bill rates (ban
 | Homepage | [https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (17 USC 105) (redistribution: open) |
+| License | US Government work (17 USC 105) (redistribution: open) |
 | Size (est.) | 1.7 MB; 780.0K tokens; tabular, medium confidence |
 | Coverage | 1990-01-02 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily Treasury par yield curve (CMT 1 month to 30 years, 1990-), bill rates (ban
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 USC 105)](https://home.treasury.gov/). Redistribution: **open**.
 
@@ -104,7 +104,7 @@ Rate limit: None documented; files are small
 
 - [ZhaoxingWang/treasury yield scrapers / FRED DGS series](https://fred.stlouisfed.org/categories/115) (consulted, public): FRED mirrors the same CMT rates; the Treasury CSV URL pattern is the official bulk route, so no scraper was needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 13,300 tables from Ireland's CSO: CPI, national accounts, labour force, re
 | Homepage | [https://data.cso.ie/](https://data.cso.ie/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 7.1 GB; 2.5B tokens; tabular, medium confidence |
 | Coverage | 1900s to present |
 | Updated | continuous per table |
@@ -31,7 +31,7 @@ About 13,300 tables from Ireland's CSO: CPI, national accounts, labour force, re
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: no published limit
 - [csodata (R) / cso-api clients](https://github.com/CSOIreland/PxStat) (consulted, MIT): PxStat source repo documents the REST API.
 - [CSO open data portal](https://data.cso.ie/) (used, CC BY 4.0): PxStat API documentation.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

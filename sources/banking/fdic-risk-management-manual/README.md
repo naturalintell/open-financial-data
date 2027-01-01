@@ -13,7 +13,7 @@ The FDIC's examiner manuals: the Risk Management Manual of Examination Policies 
 | Homepage | [https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual](https://www.fdic.gov/resources/supervision-and-examinations/examination-policies-manual) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 26.0 MB; 1.2M tokens; text, low confidence |
 | Coverage | current to present |
 | Updated | continuous updates by section |
@@ -31,7 +31,7 @@ The FDIC's examiner manuals: the Risk Management Manual of Examination Policies 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fdic.gov/about/privacy-policy). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: fdic.gov returns HTTP 403 to scripted clients, so files are read fro
 
 - [Internet Archive Wayback Machine availability API](https://archive.org/help/wayback_api.php) (used, service terms; archived content keeps the publisher's status): Used to find the newest capture of each page and PDF; raw bytes via the id\_ URL form.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

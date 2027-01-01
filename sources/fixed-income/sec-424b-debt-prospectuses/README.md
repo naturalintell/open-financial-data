@@ -13,7 +13,7 @@ Final prospectuses and pricing supplements filed under Rule 424(b) and free writ
 | Homepage | [https://www.sec.gov/Archives/edgar/daily-index/](https://www.sec.gov/Archives/edgar/daily-index/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | SEC public filings (EDGAR) (redistribution: open) |
+| License | SEC public filings (EDGAR) (redistribution: open) |
 | Size (est.) | 130.0 GB; 0 tokens counted (15.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2001 (daily index; EDGAR from 1993) to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ Final prospectuses and pricing supplements filed under Rule 424(b) and free writ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC public filings (EDGAR)](https://www.sec.gov/privacy.htm#dissemination). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-edgar-downloader (PyPI)](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Downloads filings per ticker/form via the same EDGAR archive paths; confirms the full-submission .txt URL pattern.
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Parser/client for EDGAR; index and form types.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

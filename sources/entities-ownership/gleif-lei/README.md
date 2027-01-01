@@ -13,7 +13,7 @@ One record per Legal Entity Identifier: legal name, other and transliterated nam
 | Homepage | [https://www.gleif.org/en/lei-data/gleif-golden-copy](https://www.gleif.org/en/lei-data/gleif-golden-copy) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 5.1 GB; 2.5B tokens; tabular, medium confidence |
 | Coverage | 2012 to present |
 | Updated | daily (three full publications per day, plus intraday and delta files) |
@@ -31,7 +31,7 @@ One record per Legal Entity Identifier: legal name, other and transliterated nam
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.gleif.org/en/meta/lei-data-terms-of-use). Redistribution: **open**.
 
@@ -247,7 +247,7 @@ Rate limit: No key. Be polite on api.gleif.org (60 requests/min per IP documente
 - [GLEIF LEI-search API (official)](https://documenter.getpostman.com/view/7679680/SVYrrxuU) (consulted, CC0): Per-record JSON:API, slower than the bulk file (3.5M records at up to 200 per page).
 - [openownership/bods-gleif-pipeline](https://github.com/openownership/bods-gleif-pipeline) (consulted, MIT): Open Ownership converts the Golden Copy to BODS; see open-ownership-register.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

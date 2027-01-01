@@ -13,7 +13,7 @@ Annual counts of nonemployer establishments (sole proprietors, partnerships and 
 | Homepage | [https://www.census.gov/programs-surveys/nonemployer-statistics.html](https://www.census.gov/programs-surveys/nonemployer-statistics.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.4 GB; 420.0M tokens counted (700.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1997 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual counts of nonemployer establishments (sole proprietors, partnerships and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; static files on www2.census.gov (rapid directory li
 - [Census NES datasets page (official)](https://www.census.gov/programs-surveys/nonemployer-statistics/data/datasets.html) (used, public domain): Zip naming from the live listing.
 - [Census Data API timeseries/nonemployer](https://api.census.gov/data/2022/nonemp.html) (consulted, public domain): Keyed API for the same cells.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

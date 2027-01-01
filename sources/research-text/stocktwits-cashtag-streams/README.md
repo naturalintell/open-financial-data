@@ -6,14 +6,14 @@ StockTwits Inc. · US · [Research, news & financial text](../)
 
 Short retail-investor messages tagged with cashtags (\$AAPL) and, where the author chose, a Bullish or Bearish label; public symbol and trending streams were once keyless JSON. One record is one message with user, timestamp, symbols, sentiment label and like counts. It is the classic labelled retail-sentiment corpus for finance NLP.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://api.stocktwits.com/developers/docs](https://api.stocktwits.com/developers/docs) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | StockTwits API Terms of Use (no bulk redistribution) (redistribution: not allowed) |
+| License | StockTwits API Terms of Use (no bulk redistribution) (redistribution: not allowed) |
 | Size (est.) | 30.0 GB; 2.0B tokens; text, low confidence |
 | Coverage | 2009 to present |
 | Updated | real-time |
@@ -24,7 +24,7 @@ Short retail-investor messages tagged with cashtags (\$AAPL) and, where the auth
 
 There is no fetcher. api.stocktwits.com returns HTTP 403 with a Cloudflare challenge to the shared fetch helper, including the formerly public streams; the terms also restrict bulk redistribution and the developer programme is closed to new apps. A human route: ask StockTwits for a data licence (https://stocktwits.com/contact) or use a licensed vendor; open snapshots exist on Hugging Face (see leads) but their licences are unclear.
 
-## Licence
+## License
 
 [StockTwits API Terms of Use (no bulk redistribution)](https://stocktwits.com/legal/api-terms). Redistribution: **not allowed**.
 
@@ -61,7 +61,7 @@ Rate limit: Requests from scripts receive HTTP 403 (verified with the shared fet
 
 - [StockTwits API documentation](https://api.stocktwits.com/developers/docs) (not used, terms restrict use): Endpoints documented but blocked to scripts.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The FEC's case files: about 7,670 Matters Under Review, 1,090 ADR cases, 4,470 a
 | Homepage | [https://www.fec.gov/data/legal/](https://www.fec.gov/data/legal/) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.1 GB; 250.0M tokens; text, low confidence |
 | Coverage | 1975 to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The FEC's case files: about 7,670 Matters Under Review, 1,090 ADR cases, 4,470 a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fec.gov/updates/sale-or-use-contributor-information/). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: api.data.gov: 1,000 requests per hour with a free key; DEMO\_KEY abo
 - [OpenFEC API documentation (legal search)](https://api.open.fec.gov/developers/) (used, public domain): Endpoint, parameters (type, hits\_returned, offset) and response fields taken from the docs and live calls.
 - [fecgov/openFEC](https://github.com/fecgov/openFEC) (consulted, CC0-1.0): Server source; shows the legal document schema.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

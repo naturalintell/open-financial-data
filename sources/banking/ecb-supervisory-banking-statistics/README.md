@@ -13,7 +13,7 @@ Quarterly prudential data on significant and less significant banks supervised b
 | Homepage | [https://data.ecb.europa.eu/data/datasets/SUP](https://data.ecb.europa.eu/data/datasets/SUP) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (attribution) (redistribution: conditional) |
+| License | ECB reuse policy (attribution) (redistribution: conditional) |
 | Size (est.) | 354.0 MB; 121.0M tokens; tabular, medium confidence |
 | Coverage | 2015-Q2 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly prudential data on significant and less significant banks supervised b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (attribution)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: None published; large responses are slow (8-20 s per country).
 
 None found. Searched: GitHub/PyPI SDMX clients (sdmx1, pandaSDMX) were considered; the API is plain GETs returning CSV, so none was needed. ECB Data Portal SDMX docs (https://data.ecb.europa.eu/help/api/overview)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

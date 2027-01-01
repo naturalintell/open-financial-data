@@ -13,7 +13,7 @@ Full text of 1,248,860 French-origin scientific documents (1.19 M articles and 5
 | Homepage | [https://huggingface.co/datasets/PleIAs/French-Science-Commons](https://huggingface.co/datasets/PleIAs/French-Science-Commons) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Per-document licences (mostly CC-BY, CC-BY-SA, CC0, Licence Ouverte); the HAL part includes author-copyright documents (redistribution: conditional) |
+| License | Per-document licences (mostly CC-BY, CC-BY-SA, CC0, Licence Ouverte); the HAL part includes author-copyright documents (redistribution: conditional) |
 | Size (est.) | 114.0 GB; 276.0M tokens counted (460.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2007 to 2026 |
 | Updated | static (2026 release) |
@@ -31,7 +31,7 @@ Full text of 1,248,860 French-origin scientific documents (1.19 M articles and 5
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-document licences (mostly CC-BY, CC-BY-SA, CC0, Licence Ouverte); the HAL part includes author-copyright documents](https://huggingface.co/datasets/PleIAs/French-Science-Commons). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: No key. The viewer rows API (used for the sample) is rate limited an
 - [Halvest (Almanach, Inria): HAL open-access full-text corpus](https://huggingface.co/datasets/almanach/Halvest) (consulted, per document): The HAL part of this corpus continues the Halvest project.
 - [rednote-hilab/dots.ocr](https://huggingface.co/rednote-hilab/dots.ocr) (consulted, MIT): OCR model that produced the text; not needed to read the parquet files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

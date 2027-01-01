@@ -6,14 +6,14 @@ FINRA · US · [Public markets & trading](../)
 
 Consolidated short interest in every exchange-listed and OTC equity, one row per symbol per settlement date (twice a month): current and previous short position, average daily volume, days to cover and percent change. It is the standard open measure of outstanding short positions and a key input to squeeze and sentiment research.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/finra-data/browse-catalog/equity-short-interest](https://www.finra.org/finra-data/browse-catalog/equity-short-interest) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
+| License | FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted) (redistribution: not allowed) |
 | Size (est.) | 590.0 MB; 240.0M tokens; tabular, medium confidence |
 | Coverage | 2017-12-29 (CDN files); 2020-04-15 (Data API) to present |
 | Updated | twice monthly (about 7 business days after each settlement date) |
@@ -24,7 +24,7 @@ Consolidated short interest in every exchange-listed and OTC equity, one row per
 
 There is no fetcher. FINRA Terms of Use (modified 2023-11-09, read in audit) forbid developing a database of data from the website, copying the site in bulk or using data mining, scraping or harvesting tools, and bar use in machine learning or AI programs; written permission is required for anything else. Human route: ask FINRA for written permission via https://www.finra.org/contact-finra/permission-use-finra-copyrighted-material, or use the files interactively for personal non-commercial analysis only.
 
-## Licence
+## License
 
 [FINRA Terms of Use (non-commercial own use; bulk scraping and AI/ML use restricted)](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -80,7 +80,7 @@ Rate limit: Static CDN files, no documented limit. The keyless Data API also ans
 - [FINRA Data API (official)](https://developer.finra.org/docs) (consulted, FINRA terms): consolidatedShortInterest dataset answers keyless POST requests; used to confirm field names and row totals.
 - [FINRA short interest file listing (official)](https://www.finra.org/finra-data/browse-catalog/equity-short-interest/files) (used, FINRA terms): CDN URL pattern read from this page and confirmed live.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

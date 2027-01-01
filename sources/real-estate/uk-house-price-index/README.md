@@ -13,7 +13,7 @@ The official monthly UK house price index with average price, index, monthly and
 | Homepage | [https://www.gov.uk/government/collections/uk-house-price-index-reports](https://www.gov.uk/government/collections/uk-house-price-index-reports) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 35.2 MB; 11.4M tokens counted (16.3M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1968 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The official monthly UK house price index with average price, index, monthly and
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 - [UK HPI download page (official)](https://www.gov.uk/government/statistical-data-sets/uk-house-price-index-data-downloads-september-2026) (used, OGL v3.0): Full file naming pattern UK-HPI-full-file-YYYY-MM.csv.
 - [HM Land Registry SPARQL / linked data](https://landregistry.data.gov.uk/app/ukhpi) (consulted, OGL v3.0): Alternative query interface.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ A machine-coded record of world news: every 15 minutes GDELT publishes new CAMEO
 | Homepage | [https://www.gdeltproject.org/data.html](https://www.gdeltproject.org/data.html) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Free to use with citation (GDELT terms) (redistribution: conditional) |
+| License | Free to use with citation (GDELT terms) (redistribution: conditional) |
 | Size (est.) | 9.6 TB; 1.9T tokens counted (3.7T raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2015-02-18 (GDELT 2.0); 1979 (GDELT 1.0 daily events) to present |
 | Updated | every 15 minutes |
@@ -31,7 +31,7 @@ A machine-coded record of world news: every 15 minutes GDELT publishes new CAMEO
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free to use with citation (GDELT terms)](https://www.gdeltproject.org/about.html#termsofuse). Redistribution: **conditional**.
 
@@ -92,7 +92,7 @@ Rate limit: None stated for the file bucket. data.gdeltproject.org needs TLS 1.3
 - [linwoodc3/gdeltPyR](https://github.com/linwoodc3/gdeltPyR) (not used, GPL-3.0): GPL, so logic was not copied; bulk files need no client.
 - [gdelt/gdelt.github.io](https://github.com/gdelt/gdelt.github.io) (consulted, MIT): Official docs repo.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

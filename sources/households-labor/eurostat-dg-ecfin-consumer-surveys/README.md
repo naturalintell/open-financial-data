@@ -13,7 +13,7 @@ Harmonised monthly surveys of consumers and of firms in industry, services, reta
 | Homepage | [https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys\_en](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | European Commission reuse policy (CC BY 4.0 per Decision 2011/833/EU) (redistribution: conditional) |
+| License | European Commission reuse policy (CC BY 4.0 per Decision 2011/833/EU) (redistribution: conditional) |
 | Size (est.) | 30.3 MB; 6.8M tokens counted (11.4M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1985 (country dependent) to 2026-11 |
 | Updated | monthly (end of month) |
@@ -31,7 +31,7 @@ Harmonised monthly surveys of consumers and of firms in industry, services, reta
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [European Commission reuse policy (CC BY 4.0 per Decision 2011/833/EU)](https://commission.europa.eu/legal-notice_en#copyright-notice). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented
 - [DG ECFIN survey data download page (official)](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en) (used, CC BY 4.0): Zip links parsed from the page.
 - [Eurostat ei\_bsco\_m / teibs010](https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m) (not used, CC BY 4.0): Headline indicators via the Eurostat API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Deduplicated full-text corpus (schema 3.0.0) of 13.48 million Brazilian decision
 | Homepage | [https://huggingface.co/datasets/andrebadini/repojus](https://huggingface.co/datasets/andrebadini/repojus) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC-BY-4.0 (dataset card) (redistribution: open) |
+| License | CC-BY-4.0 (dataset card) (redistribution: open) |
 | Size (est.) | 168.0 GB; 7.4B tokens; text, low confidence |
 | Coverage | 1999 (dense from about 2010) to present |
 | Updated | continuous (dataset revised several times a month) |
@@ -31,7 +31,7 @@ Deduplicated full-text corpus (schema 3.0.0) of 13.48 million Brazilian decision
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (dataset card)](https://huggingface.co/datasets/andrebadini/repojus). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN; ungated. The datasets-server row API rate-limits (
 
 - [andrebadini/repojus dataset card (loaders for datasets, DuckDB, Polars)](https://huggingface.co/datasets/andrebadini/repojus) (used, CC-BY-4.0): Partition layout and counts.csv; fetcher lists shards through the Hub tree API and downloads the raw parquet.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

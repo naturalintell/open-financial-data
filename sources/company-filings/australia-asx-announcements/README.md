@@ -13,7 +13,7 @@ Every continuous-disclosure announcement lodged by ASX-listed companies: price-s
 | Homepage | [https://www.asx.com.au/markets/trade-our-cash-market/announcements](https://www.asx.com.au/markets/trade-our-cash-market/announcements) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | ASX Limited website terms of use / market announcements terms (redistribution: not allowed) |
+| License | ASX Limited website terms of use / market announcements terms (redistribution: not allowed) |
 | Size (est.) | 200.0 GB; 4.0B tokens; text, low confidence |
 | Coverage | 1998 to present |
 | Updated | continuous (daily) |
@@ -31,7 +31,7 @@ Every continuous-disclosure announcement lodged by ASX-listed companies: price-s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ASX Limited website terms of use / market announcements terms](https://www.asx.com.au/legals/terms-of-use.html). Redistribution: **not allowed**.
 
@@ -91,7 +91,7 @@ Rate limit: None documented; fetcher throttles to \~5 req/s.
 - [maruthachalams/ASX\_Announcement\_Python\_BS4](https://github.com/maruthachalams/ASX_Announcement_Python_BS4) (consulted, unknown): BeautifulSoup scraper of the same by-code listing.
 - [desiguel/asx-announce-analysis](https://github.com/desiguel/asx-announce-analysis) (not used, unknown): Research use of announcements.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

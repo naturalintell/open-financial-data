@@ -13,7 +13,7 @@ OECD SDMX datasets on how trade and investment connect economies: Trade in Value
 | Homepage | [https://www.oecd.org/en/data/datasets/trade-in-value-added.html](https://www.oecd.org/en/data/datasets/trade-in-value-added.html) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | OECD Terms and Conditions (CC BY 4.0 for most datasets) (redistribution: conditional) |
+| License | OECD Terms and Conditions (CC BY 4.0 for most datasets) (redistribution: conditional) |
 | Size (est.) | 43.0 GB; 8.4B tokens counted (21.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1995 to 2023 |
 | Updated | annual |
@@ -31,7 +31,7 @@ OECD SDMX datasets on how trade and investment connect economies: Trade in Value
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (CC BY 4.0 for most datasets)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: OECD documents \~60 data downloads per hour per IP; HTTP 429 follows
 - [pandasdmx](https://github.com/dr-leo/pandaSDMX) (not used, Apache-2.0): Generic SDMX client; loads whole responses in memory, unsuitable for multi-GB flows.
 - [oecd-api / pyoecd style wrappers](https://github.com/search?q=sdmx.oecd.org+rest&type=code) (consulted, various): Small wrappers over the same URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

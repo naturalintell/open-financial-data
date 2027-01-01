@@ -13,7 +13,7 @@ Caption transcripts of videoed US city council, county, planning commission and 
 | Homepage | [https://doi.org/10.7910/DVN/NJTBEM](https://doi.org/10.7910/DVN/NJTBEM) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 15.4 GB; 257.4M tokens counted (260.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2006 to 2023 |
 | Updated | irregular (version 3 of the dataset; new versions released every year or so) |
@@ -47,7 +47,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** tar, gzip (system); pyarrow or nanoparquet to read the metadata (Apache-2.0 / MIT); Under 1 CPU-hour; the speech to text step was done upstream. To improve on YouTube captions re-run Whisper (MIT) on the videos, roughly 400k hours of audio, which is a GPU project not needed for the captions.
 
-## Licence
+## License
 
 [CC0 1.0](http://creativecommons.org/publicdomain/zero/1.0). Redistribution: **open**.
 
@@ -97,7 +97,7 @@ Rate limit: none documented; Dataverse WAF rejects the stock python-urllib User-
 - [Council Data Project (cdp-backend)](https://github.com/CouncilDataProject/cdp-backend) (consulted, MIT): Open-source pipeline that ingests council meeting video, transcribes with Google Speech-to-Text or Whisper and publishes searchable transcripts for about 10 cities; the template for re-transcribing with Whisper.
 - [DistrictView (school boards)](https://districtview.net/) (not used, unknown): Companion corpus of school board meetings by the same authors; a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

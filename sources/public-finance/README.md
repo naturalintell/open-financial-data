@@ -122,4 +122,4 @@ Budgets, spending, contracts, grants, tax statistics and government debt.
 | [New York public authority procurement reports (state authorities)](ny-authority-procurement-reports/) | Annual procurement reports filed by New York State public authorities (MTA, Port Authority-type entities, development corporations, power and housing… | Tested live | 2 | open | 100.0 MB | 0 |
 | [NYC Citywide Payroll Data (all city employees by fiscal year)](nyc-citywide-payroll/) | One row per city employee per fiscal year: agency, title, work borough, agency start date, base salary, pay basis, regular hours and gross pay… | Tested live | 2 | unknown | 1.5 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

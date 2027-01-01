@@ -6,14 +6,14 @@ IFRS Foundation (ISSB) · Global · [ESG, climate & environment](../)
 
 The digital taxonomy for ISSB climate and general sustainability disclosures: concepts, English labels and definitions, and presentation, definition and calculation linkbases for IFRS S1 and S2 (cross-industry metrics, SASB industry metrics and greenhouse-gas tables). It lets sustainability data be tagged and compared the way financial data already is. 183 files, 8.6 MB.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ifrs.org/issued-standards/ifrs-sustainability-taxonomy/](https://www.ifrs.org/issued-standards/ifrs-sustainability-taxonomy/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | IFRS Foundation taxonomy terms and conditions (redistribution: not allowed) |
+| License | IFRS Foundation taxonomy terms and conditions (redistribution: not allowed) |
 | Size (est.) | 8.6 MB; 2.4M tokens; mixed, high confidence |
 | Coverage | 2024-04 to 2024-04 |
 | Updated | irregular (first release April 2024) |
@@ -30,7 +30,7 @@ What a person can do:
 2. To use the files, either accept the IFRS taxonomy terms and download the 2024 ISSB (IFRS S1/S2) taxonomy zip from that page, or ask the IFRS Foundation for a licence via customerservices@ifrs.org, which also covers machine collection.
 3. Save the files under data/ifrs-sustainability-disclosure-taxonomy/manual/ for the parsing stage. The terms decision is for a person, not a script.
 
-## Licence
+## License
 
 [IFRS Foundation taxonomy terms and conditions](https://www.ifrs.org/legal/terms-and-conditions/). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; static files on xbrl.ifrs.org
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): Loads the taxonomy.
 - [ISSB taxonomy launch technical slides](https://ifrs.org/content/dam/ifrs/standards/sustainability-disclosure-taxonomy/2024/issb-taxonomy-launch-technical-slides.pdf) (consulted, IFRS Foundation): File structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

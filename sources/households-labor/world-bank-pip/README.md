@@ -13,7 +13,7 @@ Harmonised household-survey estimates of poverty headcount, gap, severity, Gini,
 | Homepage | [https://pip.worldbank.org/](https://pip.worldbank.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (World Bank Open Data) (redistribution: open) |
+| License | CC BY 4.0 (World Bank Open Data) (redistribution: open) |
 | Size (est.) | 20.7 MB; 5.5M tokens counted (7.8M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1981 to 2024 |
 | Updated | semi-annual (March and September) |
@@ -31,7 +31,7 @@ Harmonised household-survey estimates of poverty headcount, gap, severity, Gini,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (World Bank Open Data)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; modest paging not required (country=all returns who
 - [worldbank/pipr (R client)](https://github.com/worldbank/pipr) (consulted, MIT): Confirms the /pip/v1 endpoints and parameter names.
 - [PIP API documentation](https://pip.worldbank.org/api) (used, CC BY 4.0): Endpoint list and table names.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

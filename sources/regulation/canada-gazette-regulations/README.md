@@ -13,7 +13,7 @@ The official federal gazette: Part I (biweekly: proposed regulations with their 
 | Homepage | [https://gazette.gc.ca/](https://gazette.gc.ca/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Government of Canada terms and conditions (Canada.ca): non-commercial reproduction free, commercial redistribution needs permission (redistribution: conditional) |
+| License | Government of Canada terms and conditions (Canada.ca): non-commercial reproduction free, commercial redistribution needs permission (redistribution: conditional) |
 | Size (est.) | 830.0 MB; 99.0M tokens; text, low confidence |
 | Coverage | 2010 (HTML; PDF back to 1998) to present |
 | Updated | Part I weekly (Saturdays), Part II every other Wednesday |
@@ -31,7 +31,7 @@ The official federal gazette: Part I (biweekly: proposed regulations with their 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Government of Canada terms and conditions (Canada.ca): non-commercial reproduction free, commercial redistribution needs permission](https://www.canada.ca/en/transparency/terms.html). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; be polite (0.2 s throttle)
 - [Canada Gazette site structure](https://gazette.gc.ca/rp-pr/publications-eng.html) (used, Crown / OGL-Canada): URL pattern of issue and document pages.
 - [A2AJ Canadian Legal Data (HuggingFace)](https://huggingface.co/datasets/a2aj/canadian-laws) (consulted, per dataset): Consolidated Acts and regulations; covered by canada-a2aj-legislation, not the gazette stream.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Adam Bonica's DIME database: more than 850 million itemized campaign contributio
 | Homepage | [https://data.stanford.edu/dime](https://data.stanford.edu/dime) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Free for research use with citation (Stanford Libraries Social Science Data Collection) (redistribution: conditional) |
+| License | Free for research use with citation (Stanford Libraries Social Science Data Collection) (redistribution: conditional) |
 | Size (est.) | 400.0 GB; 75.0B tokens counted (150.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1979 to 2024 |
 | Updated | irregular releases (v4.0 covers through 2024) |
@@ -31,7 +31,7 @@ Adam Bonica's DIME database: more than 850 million itemized campaign contributio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free for research use with citation (Stanford Libraries Social Science Data Collection)](https://data.stanford.edu/dime). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: Files are public Dropbox links; heavy transfers may hit Dropbox band
 
 - [DIME data page](https://data.stanford.edu/dime) (used, research use with citation): Download links scraped from this page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

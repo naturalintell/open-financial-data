@@ -42,4 +42,4 @@ Private placements, crowdfunding, private funds and business development compani
 | [SEC Investment Company Act exemptive applications and orders (40-APP, 40-OIP)](sec-investment-company-act-applications/) | Applications to the SEC for exemption from the Investment Company Act (Form 40-APP and amendments) and the SEC notices and orders that grant them… | Tested live | 3 | open | 2.2 GB | 0 |
 | [SEC Regulation A offering circulars and periodic reports (full text)](sec-reg-a-offering-circulars/) | Full documents of Regulation A filings on EDGAR: Form 1-A offering statements with the Part II offering circular (business, risk factors, use of… | Tested live | 3 | open | 4.5 GB | 0 |
 
-Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All verticals](../README.md) · [How the numbers work](../../docs/methodology.md)
+Difficulty runs from 1 (open bulk files) to 5 (blocked). Get a sample of any source with `./ofd fetch <id> --limit 5`. [All categories](../README.md) · [How the numbers work](../../docs/methodology.md)

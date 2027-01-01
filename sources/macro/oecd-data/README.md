@@ -13,7 +13,7 @@ The OECD's public SDMX API publishes about 1,550 dataflows: national accounts (a
 | Homepage | [https://data-explorer.oecd.org](https://data-explorer.oecd.org) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | OECD Terms and Conditions (CC BY 4.0 for most data) (redistribution: conditional) |
+| License | OECD Terms and Conditions (CC BY 4.0 for most data) (redistribution: conditional) |
 | Size (est.) | 53.8 GB; 20.2B tokens counted (22.4B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1947 (series dependent) to present |
 | Updated | daily to annual per dataflow |
@@ -31,7 +31,7 @@ The OECD's public SDMX API publishes about 1,550 dataflows: national accounts (a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (CC BY 4.0 for most data)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -119,7 +119,7 @@ Rate limit: No key. Documented OECD quota: 60 data downloads per hour (an older 
 - [opensdmx (ondata)](https://github.com/ondata/opensdmx) (consulted, MIT): CLI and library for Eurostat/OECD/ISTAT SDMX; used to cross-check endpoint conventions.
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with OECD source definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

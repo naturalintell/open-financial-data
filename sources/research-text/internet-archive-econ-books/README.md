@@ -13,7 +13,7 @@ Internet Archive · Global · [Research, news & financial text](../)
 | Homepage | [https://archive.org](https://archive.org) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Mixed: public domain scans, CC licences (licenseurl field), and unknown for in-copyright items (redistribution: unknown) |
+| License | Mixed: public domain scans, CC licences (licenseurl field), and unknown for in-copyright items (redistribution: unknown) |
 | Size (est.) | 38.0 GB; 4.4B tokens counted (8.8B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1700s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Internet Archive · Global · [Research, news & financial text](../)
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed: public domain scans, CC licences (licenseurl field), and unknown for in-copyright items](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: Keyless; Internet Archive asks scrapers to stay near one request per
 - [internetarchive python library](https://github.com/jjjake/internetarchive) (not used, AGPL-3.0): AGPL: only API usage documented, not copied.
 - [Archive.org Scrape API docs](https://archive.org/help/aboutsearch.htm) (used, n/a): Cursor paging endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

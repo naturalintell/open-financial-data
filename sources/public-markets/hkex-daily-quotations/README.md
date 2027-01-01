@@ -6,14 +6,14 @@ Hong Kong Exchanges and Clearing (HKEX) · HK · [Public markets & trading](../)
 
 The exchange's end-of-day report: market highlights, quotations for every Main Board and GEM security (high, low, close, volume, turnover), sales records, adjusted turnover and daily short selling turnover by stock, as one large HTML text file per day (about 22 MB). It is the primary Hong Kong price and short-selling record.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.hkex.com.hk/Market-Data/Statistics/Securities-Market/Daily-Quotations](https://www.hkex.com.hk/Market-Data/Statistics/Securities-Market/Daily-Quotations) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | HKEX Website Terms of Use (redistribution: not allowed) |
+| License | HKEX Website Terms of Use (redistribution: not allowed) |
 | Size (est.) | 1 B; 0 tokens; mixed, high confidence |
 | Coverage | 2026-12 to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ The exchange's end-of-day report: market highlights, quotations for every Main B
 
 There is no fetcher. HKEX Terms of Use (section 5, read in a later check) forbid text or data mining and web scraping for any purpose including AI training, and forbid downloading or republishing without written permission; only about 10 days of daily files are online. Human route: buy historical data from HKEX Data Marketplace (https://www.hkex.com.hk/Services/Market-Data-Services/Historical-Data-Services; the legacy price list quoted about HK\$500 per month of Main Board daily quotations, unverified) or ask HKEX for written consent.
 
-## Licence
+## License
 
 [HKEX Website Terms of Use](https://www.hkex.com.hk/Global/Exchange/Terms-of-Use?sc_lang=en). Redistribution: **not allowed**.
 
@@ -62,7 +62,7 @@ Rate limit: None stated.
 
 None found. Searched: HKEX statistics pages (file layout probed with HEAD/Range requests only).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

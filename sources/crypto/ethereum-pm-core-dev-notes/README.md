@@ -13,7 +13,7 @@ The ethereum/pm repository: transcripts and notes of every All Core Developers e
 | Homepage | [https://github.com/ethereum/pm](https://github.com/ethereum/pm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC-BY-SA-3.0 (repository LICENSE) (redistribution: conditional) |
+| License | CC-BY-SA-3.0 (repository LICENSE) (redistribution: conditional) |
 | Size (est.) | 16.5 MB; 4.4M tokens; text, high confidence |
 | Coverage | 2017 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ The ethereum/pm repository: transcripts and notes of every All Core Developers e
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-SA-3.0 (repository LICENSE)](https://github.com/ethereum/pm/blob/master/LICENSE). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 
 - [ethereum/pm repository](https://github.com/ethereum/pm) (used, CC-BY-SA-3.0): The data itself; the fetcher reads its tarball.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

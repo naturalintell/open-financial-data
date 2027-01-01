@@ -13,7 +13,7 @@ Zipped CSV tables of the Regional Economic Accounts: GDP by state, county and me
 | Homepage | [https://apps.bea.gov/regional/downloadzip.htm](https://apps.bea.gov/regional/downloadzip.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 665.0 MB; 183.2M tokens counted (229.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1929 to present |
 | Updated | quarterly and annual |
@@ -31,7 +31,7 @@ Zipped CSV tables of the Regional Economic Accounts: GDP by state, county and me
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bea.gov/about/policies-and-information). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented
 - [BEA Regional bulk download page](https://apps.bea.gov/regional/downloadzip.htm) (used, US Government work): Page is filled from the JSON list at /regionalcore/data/regional/DownloadZip?csvType=N; fetcher reads that list.
 - [beaapi (R/PyPI beaapi)](https://github.com/us-bea/beaapi) (consulted, MIT): Official BEA API client; needs key, so bulk zips used here instead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

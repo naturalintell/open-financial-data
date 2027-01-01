@@ -13,7 +13,7 @@ ARES aggregates the Czech business register, trade licence register, tax (VAT) r
 | Homepage | [https://ares.gov.cz/](https://ares.gov.cz/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Czech open data (ARES terms) (redistribution: conditional) |
+| License | Czech open data (ARES terms) (redistribution: conditional) |
 | Size (est.) | 7.6 GB; 1.4B tokens counted (2.0B raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1990 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ ARES aggregates the Czech business register, trade licence register, tax (VAT) r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Czech open data (ARES terms)](https://ares.gov.cz/stranky/podminky-uziti). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No numeric limit published; the helper throttles to about 5 requests
 - [ARES REST API Swagger](https://ares.gov.cz/swagger-ui/) (used, n/a): vyhledat endpoint with ico list filter.
 - [illagrenan/ares\_util](https://github.com/illagrenan/ares_util) (consulted, MIT): Python client for single ICO lookups; not used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

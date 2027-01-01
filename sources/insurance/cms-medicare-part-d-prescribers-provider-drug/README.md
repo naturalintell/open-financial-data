@@ -13,7 +13,7 @@ Medicare Part D prescription drug events aggregated per prescriber (NPI) and dru
 | Homepage | [https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CMS Open Data (public use files) (redistribution: open) |
+| License | CMS Open Data (public use files) (redistribution: open) |
 | Size (est.) | 43.8 GB; 13.4B tokens; tabular, high confidence |
 | Coverage | 2013 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Medicare Part D prescription drug events aggregated per prescriber (NPI) and dru
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CMS Open Data (public use files)](https://data.cms.gov/about/terms). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None published.
 
 - [CMS Data API documentation](https://data.cms.gov/api-docs) (consulted, US Government work): Catalogue (data.json) and paging confirmed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

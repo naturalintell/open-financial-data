@@ -13,7 +13,7 @@ Every Wikidata item, property and lexeme-free entity as one JSON object per line
 | Homepage | [https://www.wikidata.org/wiki/Wikidata:Database\_download](https://www.wikidata.org/wiki/Wikidata:Database_download) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 1.1 TB; 0 tokens counted (5.6B raw; marginal content counts zero); mixed, low confidence |
 | Coverage | 2012 to present |
 | Updated | weekly full dumps |
@@ -31,7 +31,7 @@ Every Wikidata item, property and lexeme-free entity as one JSON object per line
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: dumps.wikimedia.org allows 2 concurrent connections per IP; the 104 
 - [Wikidata database download documentation (official)](https://www.wikidata.org/wiki/Wikidata:Database_download) (used, CC0): File names, JSON dump layout (array with one entity per line).
 - [wikidata-filter / wikibase-dump-filter](https://github.com/maxlath/wikibase-dump-filter) (consulted, MIT): Subsetting tool; used in wikidata-organizations.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

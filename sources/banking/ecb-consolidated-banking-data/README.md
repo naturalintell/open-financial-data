@@ -13,7 +13,7 @@ Annual and semi-annual consolidated banking-sector indicators for each EU countr
 | Homepage | [https://data.ecb.europa.eu/data/datasets/CBD2](https://data.ecb.europa.eu/data/datasets/CBD2) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (attribution) (redistribution: conditional) |
+| License | ECB reuse policy (attribution) (redistribution: conditional) |
 | Size (est.) | 1.5 GB; 441.0M tokens; tabular, medium confidence |
 | Coverage | 2008 to present |
 | Updated | semi-annual/annual |
@@ -31,7 +31,7 @@ Annual and semi-annual consolidated banking-sector indicators for each EU countr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (attribution)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None published; large responses are slow (8-20 s per country).
 
 None found. Searched: GitHub/PyPI SDMX clients (sdmx1, pandaSDMX) were considered; the API is plain GETs returning CSV, so none was needed. ECB Data Portal SDMX docs (https://data.ecb.europa.eu/help/api/overview)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

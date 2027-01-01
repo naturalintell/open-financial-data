@@ -13,7 +13,7 @@ kurry (Hugging Face compilation; mirror Bose345/sp500\_earnings\_transcripts) ·
 | Homepage | [https://huggingface.co/datasets/kurry/sp500\_earnings\_transcripts](https://huggingface.co/datasets/kurry/sp500_earnings_transcripts) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (label on the Hugging Face card); upstream transcript provenance not stated (redistribution: unknown) |
+| License | MIT (label on the Hugging Face card); upstream transcript provenance not stated (redistribution: unknown) |
 | Size (est.) | 1.9 GB; 0 tokens counted (480.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2005 to 2025 |
 | Updated | static (May 2025 release) |
@@ -31,7 +31,7 @@ kurry (Hugging Face compilation; mirror Bose345/sp500\_earnings\_transcripts) ·
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (label on the Hugging Face card); upstream transcript provenance not stated](https://huggingface.co/datasets/kurry/sp500_earnings_transcripts). Redistribution: **unknown**.
 
@@ -83,7 +83,7 @@ Rate limit: Keyless Hugging Face download of one 1.8 GB parquet file; datasets-s
 - [lamini/earnings-calls-qa (CC BY 4.0)](https://huggingface.co/datasets/lamini/earnings-calls-qa) (consulted, CC-BY-4.0): Q&A pairs generated from transcripts.
 - [HF datasets-server rows API](https://huggingface.co/docs/dataset-viewer/rows) (used, Apache-2.0): Used for the sample.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

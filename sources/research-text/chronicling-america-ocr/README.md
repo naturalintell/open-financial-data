@@ -13,7 +13,7 @@ Bulk OCR output for about 21 million digitised US newspaper pages: per-page plai
 | Homepage | [https://chroniclingamerica.loc.gov/data/ocr/](https://chroniclingamerica.loc.gov/data/ocr/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public domain / no known copyright restrictions (Library of Congress) (redistribution: open) |
+| License | Public domain / no known copyright restrictions (Library of Congress) (redistribution: open) |
 | Size (est.) | 566.0 GB; 3.0B tokens; text, low confidence |
 | Coverage | 1736 to 1963 |
 | Updated | batches added periodically |
@@ -31,7 +31,7 @@ Bulk OCR output for about 21 million digitised US newspaper pages: per-page plai
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain / no known copyright restrictions (Library of Congress)](https://www.loc.gov/collections/chronicling-america/about-this-collection/rights-and-access/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No key; be polite (a few connections). The search API at loc.gov is 
 - [dell-research-harvard/AmericanStories](https://github.com/dell-research-harvard/AmericanStories) (consulted, CC BY 4.0): Layout-aware article extraction from the same scans; catalogued as americanstories-hf.
 - [LibraryOfCongress/data-exploration](https://github.com/LibraryOfCongress/data-exploration) (consulted, CC0): Notebooks for the loc.gov JSON API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

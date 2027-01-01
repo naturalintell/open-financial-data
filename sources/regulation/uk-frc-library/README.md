@@ -13,7 +13,7 @@ Pages from the Financial Reporting Council: UK corporate governance and stewards
 | Homepage | [https://www.frc.org.uk/library](https://www.frc.org.uk/library) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | FRC website terms of use (copyright FRC; personal or internal use only) (redistribution: not allowed) |
+| License | FRC website terms of use (copyright FRC; personal or internal use only) (redistribution: not allowed) |
 | Size (est.) | 137.0 MB; 1.4M tokens; text, medium confidence |
 | Coverage | 2000s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ Pages from the Financial Reporting Council: UK corporate governance and stewards
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRC website terms of use (copyright FRC; personal or internal use only)](https://www.frc.org.uk/about-us/policies-and-procedures/disclaimer-and-copyright/). Redistribution: **not allowed**.
 
@@ -76,7 +76,7 @@ Rate limit: No published limit; per-host throttle in the helper. The stock pytho
 
 None found. Searched: GitHub and PyPI (frc.org.uk scraper); none found, the site publishes an XML sitemap.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

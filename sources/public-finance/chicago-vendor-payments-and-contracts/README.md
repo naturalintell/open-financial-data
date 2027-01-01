@@ -13,7 +13,7 @@ Two linked City of Chicago finance ledgers: Payments (vendor, amount, voucher, c
 | Homepage | [https://data.cityofchicago.org/Administration-Finance/Payments/s4vu-giwb](https://data.cityofchicago.org/Administration-Finance/Payments/s4vu-giwb) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | City of Chicago open data terms (redistribution: unknown) |
+| License | City of Chicago open data terms (redistribution: unknown) |
 | Size (est.) | 89.5 MB; 0 tokens counted (33.2M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1993 (contracts) / 1996 (payments, 1996-2002 rolled up) to present |
 | Updated | daily (contracts) / periodic (payments) |
@@ -31,7 +31,7 @@ Two linked City of Chicago finance ledgers: Payments (vendor, amount, voucher, c
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [City of Chicago open data terms](https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Socrata app-token-less access is throttled by IP but no hard limit i
 - [sodapy (Socrata SODA client)](https://github.com/afeld/sodapy) (consulted, MIT): Confirmed \$limit/\$offset/\$order paging and the .csv/.json resource endpoints; the fetcher is plain urllib GETs so the library is not needed.
 - [Socrata SODA API documentation](https://dev.socrata.com/docs/queries/) (consulted, documentation): SoQL \$select=count(\*), \$order=:id for stable paging, 50,000-row page ceiling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

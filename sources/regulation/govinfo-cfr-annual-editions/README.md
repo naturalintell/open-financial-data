@@ -13,7 +13,7 @@ The official annual edition of the CFR, re-issued every year as one XML volume s
 | Homepage | [https://www.govinfo.gov/bulkdata/CFR](https://www.govinfo.gov/bulkdata/CFR) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 25.2 GB; 82.0M tokens counted (820.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1996 to present |
 | Updated | annual (titles issued in quarterly batches during the year) |
@@ -31,7 +31,7 @@ The official annual edition of the CFR, re-issued every year as one XML volume s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.govinfo.gov/about/policies). Redistribution: **open**.
 
@@ -89,7 +89,7 @@ Rate limit: No key; no documented limit. The fetcher throttles to one request pe
 - [unitedstates/citation](https://github.com/unitedstates/citation) (consulted, CC0-1.0): Citation extraction for CFR/USC references; the earlier unitedstates/cfr reference does not exist.
 - [unitedstates/citation](https://github.com/unitedstates/citation) (consulted, CC0-1.0): Citation extraction for CFR/USC references; the earlier unitedstates/cfr reference does not exist.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

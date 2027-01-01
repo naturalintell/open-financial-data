@@ -13,7 +13,7 @@ One record is one issue of a periodical, with its OCR text (about 7 KB per scann
 | Homepage | [https://archive.org/details/sim\_microfilm](https://archive.org/details/sim_microfilm) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Internet Archive terms of use; items carry no licence field (redistribution: unknown) |
+| License | Internet Archive terms of use; items carry no licence field (redistribution: unknown) |
 | Size (est.) | 20.5 GB; 6.0B tokens; text, medium confidence |
 | Coverage | 1794 to 1963 |
 | Updated | static (microfilm scans, no new issues) |
@@ -31,7 +31,7 @@ One record is one issue of a periodical, with its OCR text (about 7 KB per scann
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Internet Archive terms of use; items carry no licence field](https://archive.org/about/terms.php). Redistribution: **unknown**.
 
@@ -77,7 +77,7 @@ Rate limit: Internet Archive asks for about 1 request per second per client; the
 - [internetarchive (ia) Python library and CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Official client; AGPL so not copied. The fetcher uses the documented scrape API and download URLs directly.
 - [archive-org-commercial-financial-chronicle in this directory](https://archive.org/details/pub_commercial-and-financial-chronicle) (used, n/a): Same download pattern (OCR text from \<id\>\_djvu.txt) and same scrape-API cache workaround as internet-archive-econ-books.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Scholarly essays on the Federal Reserve's history written by Fed historians and 
 | Homepage | [https://www.federalreservehistory.org/](https://www.federalreservehistory.org/) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | FederalReserveHistory.org Terms of Use (operated by the St. Louis Fed; copyrighted, no open licence) (redistribution: not allowed) |
+| License | FederalReserveHistory.org Terms of Use (operated by the St. Louis Fed; copyrighted, no open licence) (redistribution: not allowed) |
 | Size (est.) | 16.0 MB; 700.0K tokens; text, medium confidence |
 | Coverage | 1790 to present |
 | Updated | occasional |
@@ -31,7 +31,7 @@ Scholarly essays on the Federal Reserve's history written by Fed historians and 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FederalReserveHistory.org Terms of Use (operated by the St. Louis Fed; copyrighted, no open licence)](https://www.federalreservehistory.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -77,7 +77,7 @@ Rate limit: none documented
 
 None found. Searched: GitHub and PyPI for federalreservehistory scrapers; none found. The sitemap makes a bespoke scraper trivial.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

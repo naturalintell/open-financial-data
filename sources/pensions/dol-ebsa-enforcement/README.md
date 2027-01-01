@@ -13,7 +13,7 @@ One row per closed EBSA enforcement case that ended in a penalty for a late, def
 | Homepage | [https://data.dol.gov/datasets/10361](https://data.dol.gov/datasets/10361) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 2.8 MB; 1.1M tokens; tabular, low confidence |
 | Coverage | 2000 to present |
 | Updated | quarterly |
@@ -38,7 +38,7 @@ One row per closed EBSA enforcement case that ended in a penalty for a late, def
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usa.gov/government-copyright). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: Per-key limits on the DOL Open Data Portal (not published precisely)
 - [DOL Open Data Portal API docs](https://dataportal.dol.gov/) (used, US Gov): Endpoint /v4/get/EBSA/ocats/json with X-API-KEY, limit and offset params.
 - [ICPSR/DataLumos copy 100438](https://www.datalumos.org/datalumos/project/100438/version/V2/view) (consulted, CC0): Archive snapshot (to 2016) usable without a key, as fallback.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

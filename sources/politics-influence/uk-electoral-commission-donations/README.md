@@ -13,7 +13,7 @@ Every donation above the reporting threshold to UK political parties, individual
 | Homepage | [https://search.electoralcommission.org.uk/](https://search.electoralcommission.org.uk/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Electoral Commission published data (licence not stated on the search site) (redistribution: unknown) |
+| License | Electoral Commission published data (licence not stated on the search site) (redistribution: unknown) |
 | Size (est.) | 22.9 MB; 7.3M tokens; tabular, high confidence |
 | Coverage | 2001 to present |
 | Updated | monthly and quarterly as returns are published |
@@ -31,7 +31,7 @@ Every donation above the reporting threshold to UK political parties, individual
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Electoral Commission published data (licence not stated on the search site)](https://search.electoralcommission.org.uk/). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented. The CSV export ignores start/rows and returns the w
 - [Electoral Commission PEF search download](https://search.electoralcommission.org.uk/) (used, see above): The site's own Download CSV button calls the same api/csv/Donations endpoint.
 - [GitHub search: electoral commission donations](https://github.com/search?q=electoral+commission+donations) (not used, n/a): No maintained public scraper found; the CSV export makes one unnecessary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The Bulletin officiel des finances publiques - Impots: the tax administration's 
 | Homepage | [https://bofip.impots.gouv.fr/](https://bofip.impots.gouv.fr/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 75.0 MB; 20.6M tokens; text, medium confidence |
 | Coverage | 2012 (versions in force; first doctrine texts date earlier) to present |
 | Updated | continuous (updated when the doctrine changes) |
@@ -31,7 +31,7 @@ The Bulletin officiel des finances publiques - Impots: the tax administration's 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte v2.0 (Etalab)](https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf). Redistribution: **open**.
 
@@ -73,7 +73,7 @@ Rate limit: Opendatasoft Explore API v2.1: keyless, 100 records per request, off
 - [data.economie.gouv.fr dataset bofip-vigueur](https://data.economie.gouv.fr/explore/dataset/bofip-vigueur/) (used, Licence Ouverte v2.0): Official Explore API; fetch.py pages it by validity year to stay under the 10,000-row query cap.
 - [data.gouv.fr: BOFiP Impots - publications en vigueur](https://www.data.gouv.fr/datasets/bofip-impots-publications-en-vigueur/) (consulted, Licence Ouverte v2.0): Catalogue entry for the same data (CSV and JSON exports).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

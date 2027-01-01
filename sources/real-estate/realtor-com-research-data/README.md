@@ -13,7 +13,7 @@ Monthly MLS-based housing inventory metrics from Realtor.com: median listing pri
 | Homepage | [https://www.realtor.com/research/data/](https://www.realtor.com/research/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Realtor.com Economic Research data library: free download, attribution required, no general licence stated (redistribution: unknown) |
+| License | Realtor.com Economic Research data library: free download, attribution required, no general licence stated (redistribution: unknown) |
 | Size (est.) | 1.4 GB; 522.4M tokens counted (653.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | monthly (weekly national aggregate) |
@@ -31,7 +31,7 @@ Monthly MLS-based housing inventory metrics from Realtor.com: median listing pri
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Realtor.com Economic Research data library: free download, attribution required, no general licence stated](https://www.realtor.com/research/data/). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented
 - [Realtor.com research data page (official)](https://www.realtor.com/research/data/) (used, Realtor.com terms): Links scraped from the page.
 - [FRED Realtor.com series](https://fred.stlouisfed.org/search?st=realtor.com) (consulted, as published): Selected national series are also on FRED.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

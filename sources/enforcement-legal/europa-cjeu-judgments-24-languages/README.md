@@ -13,7 +13,7 @@ NCube (Salmon et al., ACL 2024) from Publications Office of the EU / EUR-Lex · 
 | Homepage | [https://huggingface.co/datasets/NCube/europa](https://huggingface.co/datasets/NCube/europa) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (dataset card); underlying CJEU texts under Commission Decision 2011/833/EU reuse policy (redistribution: open) |
+| License | MIT (dataset card); underlying CJEU texts under Commission Decision 2011/833/EU reuse policy (redistribution: open) |
 | Size (est.) | 11.0 GB; 494.0M tokens counted (520.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1954 to 2023 |
 | Updated | static snapshot (scraped 2023) |
@@ -31,7 +31,7 @@ NCube (Salmon et al., ACL 2024) from Publications Office of the EU / EUR-Lex · 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset card); underlying CJEU texts under Commission Decision 2011/833/EU reuse policy](https://huggingface.co/datasets/NCube/europa). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: Hugging Face CDN, no key
 - [EUROPA paper and code (Salmon, Bakhsh, Tsatsaronis et al.)](https://arxiv.org/abs/2403.00252) (consulted, paper): Describes the EUR-Lex scrape and keyphrase extraction.
 - [Cellar REST via cjeu-case-law-cellar](https://publications.europa.eu/webapi/rdf/sparql) (consulted, CC BY 4.0): Live route with Accept-Language per language, one request per judgment and language (difficulty 3).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

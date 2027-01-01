@@ -13,7 +13,7 @@ The Irish parliament's open data API: every bill since 1922 with sponsors, stage
 | Homepage | [https://api.oireachtas.ie/](https://api.oireachtas.ie/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Oireachtas Open Data licence (CC-BY 4.0 / PSI) (redistribution: conditional) |
+| License | Oireachtas Open Data licence (CC-BY 4.0 / PSI) (redistribution: conditional) |
 | Size (est.) | 11.5 GB; 223.0M tokens; text, low confidence |
 | Coverage | 1919 to present |
 | Updated | daily on sitting days |
@@ -31,7 +31,7 @@ The Irish parliament's open data API: every bill since 1922 with sponsors, stage
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Oireachtas Open Data licence (CC-BY 4.0 / PSI)](https://www.oireachtas.ie/en/open-data/). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None published; per-request cap about 10,000 results in head counts,
 
 - [Oireachtas API docs](https://api.oireachtas.ie/) (used, CC-BY 4.0 (PSI)): Swagger documentation for endpoints and params.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

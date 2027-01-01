@@ -13,7 +13,7 @@ Quarterly dump of public Stack Exchange sites. For this source the finance-relev
 | Homepage | [https://archive.org/details/stackexchange](https://archive.org/details/stackexchange) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (content after 2018-05), earlier CC BY-SA 3.0/2.5 (redistribution: conditional) |
+| License | CC BY-SA 4.0 (content after 2018-05), earlier CC BY-SA 3.0/2.5 (redistribution: conditional) |
 | Size (est.) | 5.0 GB; 290.0M tokens; text, medium confidence |
 | Coverage | 2009 (site-dependent) to 2026-09-30 (latest dump) |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly dump of public Stack Exchange sites. For this source the finance-relev
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (content after 2018-05), earlier CC BY-SA 3.0/2.5](https://archive.org/details/stackexchange). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: archive.org download servers; no key, throttle to a couple of connec
 - [Stack Exchange data dump schema (in each archive: sede-and-data-dump-schema.md)](https://meta.stackexchange.com/questions/2677/database-schema-documentation-for-the-public-data-dump-and-sede) (consulted, CC BY-SA): Table and column definitions.
 - [Stack Exchange Data Explorer (SEDE)](https://data.stackexchange.com/) (not used, CC BY-SA): Live SQL over a recent copy; per-query row caps, not suited to bulk text.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

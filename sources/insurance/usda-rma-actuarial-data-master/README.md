@@ -13,7 +13,7 @@ The full set of pipe-delimited rating tables the US federal crop insurance progr
 | Homepage | [https://www.rma.usda.gov/tools-reports/actuarial-information-browser](https://www.rma.usda.gov/tools-reports/actuarial-information-browser) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (USDA), public domain (redistribution: open) |
+| License | US Government work (USDA), public domain (redistribution: open) |
 | Size (est.) | 207.9 GB; 12.6B tokens; tabular, low confidence |
 | Coverage | 2011 (YTD zips in the index) to 2027 reinsurance year |
 | Updated | daily during the filing season; yearly full YTD zips |
@@ -31,7 +31,7 @@ The full set of pipe-delimited rating tables the US federal crop insurance progr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (USDA), public domain](https://www.usda.gov/policies-and-links). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None published; large files on pubfs-rma.fpac.usda.gov.
 - [RMA ADM layout documents (ADMLayout.zip)](https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2026/ADMLayout.zip) (consulted, US Gov): Field layout of every table.
 - [RMA Actuarial Information Browser](https://aibpf-rma.fpac.usda.gov/apps/ActuarialInformationBrowser/CropCriteria.aspx) (consulted, US Gov): Interactive front end over the same data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

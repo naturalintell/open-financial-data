@@ -13,7 +13,7 @@ Annual and five-yearly (Census of Governments) finance statistics for every US s
 | Homepage | [https://www.census.gov/programs-surveys/gov-finances.html](https://www.census.gov/programs-surveys/gov-finances.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 4.0 GB; 700.0M tokens; tabular, low confidence |
 | Coverage | 1967 (unit-level files; scanned publications from 1900) to FY2024 (published 2026) |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual and five-yearly (Census of Governments) finance statistics for every US s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -109,7 +109,7 @@ Rate limit: None published; static files on www2.census.gov.
 - [Willamette University Government Finance Database](https://willamette.edu/mba/research-impact/public-datasets/) (not used, see site): Cleaned, linked version of the same Individual Unit Files (1967-2018); good lead for parsing.
 - [Census Bureau API (apis list)](https://www.census.gov/data/developers/data-sets.html) (not used, public domain): No Annual Survey of State and Local Finances endpoint; files are the route.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

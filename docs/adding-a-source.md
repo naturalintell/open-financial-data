@@ -5,7 +5,7 @@ A source is one dataset from one publisher, described well enough that a strange
 ## Step by step
 
 1. **Confirm it exists and is live.** Open the real pages and endpoints. Do not work from memory: URLs move, programmes close, APIs get versioned.
-2. **Look for prior art.** Search the publisher's developer pages, GitHub and PyPI for an official bulk file, an official API or a maintained client. Prefer, in this order: official bulk files, official API, a route a maintained client documents, your own crawl. Record what you found in `prior_art`. Read licences: learn endpoints from anything, but do not copy code from GPL, AGPL or unlicensed projects.
+2. **Look for prior art.** Search the publisher's developer pages, GitHub and PyPI for an official bulk file, an official API or a maintained client. Prefer, in this order: official bulk files, official API, a route a maintained client documents, your own crawl. Record what you found in `prior_art`. Read licenses: learn endpoints from anything, but do not copy code from GPL, AGPL or unlicensed projects.
 3. **Check it is not here already.** `./ofd search` with the publisher's name, the dataset's name and the site's domain. If it exists under any id, improve that record instead.
 4. **Scaffold.** `./ofd new <id> --vertical <vertical>`. Ids are lowercase kebab-case with the publisher first: `fdic-failed-banks`, `uk-companies-house-bulk`.
 5. **Write `fetch.py`** (contract below).
@@ -58,7 +58,7 @@ sec.gov and bls.gov ask for a contact address in the User-Agent. `ofd.http` adds
 
 ### When a source cannot be fetched
 
-If automated access is impossible or forbidden (a paywall, terms that prohibit scraping, a bot wall, data released only on request), catalogue it anyway: it is part of the map. Set `fetch.declared` to `"blocked"`, explain in `fetch.blocked_reason`, rate it difficulty 5 and say what a person could do (the licence to buy, the form to file). A blocked source has no `fetch.py`; `./ofd validate` enforces that.
+If automated access is impossible or forbidden (a paywall, terms that prohibit scraping, a bot wall, data released only on request), catalog it anyway: it is part of the map. Set `fetch.declared` to `"blocked"`, explain in `fetch.blocked_reason`, rate it difficulty 5 and say what a person could do (the license to buy, the form to file). A blocked source has no `fetch.py`; `./ofd validate` enforces that.
 
 ## The record
 
@@ -111,7 +111,7 @@ Some valuable text does not exist as a dataset: hearings exist as audio, old rep
   "summary": "one sentence: what is turned into what",
   "inputs": ["what fetch.py downloads"],
   "steps": ["the exact commands that turn the inputs into text, in order"],
-  "tools": ["open-source tools used, with licence"],
+  "tools": ["open-source tools used, with license"],
   "compute": "rough cost of the full build"
 }
 ```
@@ -138,4 +138,4 @@ Aim for four or more, and reach across verticals: which rule mandates this filin
 
 ## Quality score
 
-`./ofd show <id>` prints a score out of 100 and a grade, computed from the record and the last live test: content value 30, ease of access 25, verification 20, licence 15, documentation 10. You do not set it. Raise it by fixing what is listed under "held back by", never by overstating a field.
+`./ofd show <id>` prints a score out of 100 and a grade, computed from the record and the last live test: content value 30, ease of access 25, verification 20, license 15, documentation 10. You do not set it. Raise it by fixing what is listed under "held back by", never by overstating a field.

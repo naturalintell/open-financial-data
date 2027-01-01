@@ -13,7 +13,7 @@ Real-time public record of every reportable swap and security-based swap trade, 
 | Homepage | [https://pddata.dtcc.com/ppd/](https://pddata.dtcc.com/ppd/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | DTCC public dissemination terms (use restricted) (redistribution: unknown) |
+| License | DTCC public dissemination terms (use restricted) (redistribution: unknown) |
 | Size (est.) | 933.0 GB; 316.0B tokens; tabular, medium confidence |
 | Coverage | 2024-12 (files older than about 2024-12-04 answer HEAD 200 but GET 403) to present |
 | Updated | daily (end-of-day cumulative) and every 5 minutes (slices) |
@@ -31,7 +31,7 @@ Real-time public record of every reportable swap and security-based swap trade, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [DTCC public dissemination terms (use restricted)](https://pddata.dtcc.com/ppd/). Redistribution: **unknown**.
 
@@ -87,7 +87,7 @@ Rate limit: None documented; public S3 bucket, fetcher throttles to 5 requests/s
 - [imanuelcostigan/dataonderivatives](https://github.com/imanuelcostigan/dataonderivatives) (consulted, GPL): R package for older DTCC DDR files (pre-2025 layout); not used.
 - [rahulgupta1096/otc-trades](https://github.com/rahulgupta1096/otc-trades) (not used, see repo): Local web app over the same cumulative equity files; no fetch logic needed beyond the index.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The SEC's master list of every registered fund series and share class: registran
 | Homepage | [https://www.sec.gov/open/datasets-investment\_company](https://www.sec.gov/open/datasets-investment_company) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 128.0 MB; 22.0M tokens counted (44.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | annual (CSV) / daily (company\_tickers\_mf.json) |
@@ -37,7 +37,7 @@ The SEC's master list of every registered fund series and share class: registran
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -93,7 +93,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Mature EDGAR client that parses individual N-PORT, 13F and N-PX filings; useful for the later parsing stage, not needed to collect the bulk files.
 - [sec-cik-mapper (PyPI)](https://sec-cik-mapper.readthedocs.io/) (consulted, unverified): Reads company\_tickers\_mf.json and the SEC CIK map.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

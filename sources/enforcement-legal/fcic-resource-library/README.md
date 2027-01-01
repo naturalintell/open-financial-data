@@ -13,7 +13,7 @@ The full public document library of the Financial Crisis Inquiry Commission: int
 | Homepage | [https://fcic.law.stanford.edu/resource](https://fcic.law.stanford.edu/resource) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US government commission records; third-party documents may carry their own copyright (redistribution: conditional) |
+| License | US government commission records; third-party documents may carry their own copyright (redistribution: conditional) |
 | Size (est.) | 4.3 GB; 48.0M tokens; text, medium confidence |
 | Coverage | 1990 to 2011 |
 | Updated | static (archive closed 2011) |
@@ -31,7 +31,7 @@ The full public document library of the Financial Crisis Inquiry Commission: int
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government commission records; third-party documents may carry their own copyright](https://fcic.law.stanford.edu/about). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: none documented; default per-host throttle
 - [FCIC archive at Stanford (fcic.law.stanford.edu)](https://fcic.law.stanford.edu/resource) (consulted, n/a): Main site did not respond from the test machine; the static host serves the same files.
 - [Yale Program on Financial Stability archive](https://ypfs.som.yale.edu/) (consulted, n/a): Related crisis document archive.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

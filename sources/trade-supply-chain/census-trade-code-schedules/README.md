@@ -13,7 +13,7 @@ The code books behind US trade statistics: the current Schedule B export concord
 | Homepage | [https://www.census.gov/foreign-trade/schedules/](https://www.census.gov/foreign-trade/schedules/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US federal government work (redistribution: open) |
+| License | US federal government work (redistribution: open) |
 | Size (est.) | 640.0 MB; 18.4M tokens counted (46.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 1990 to present |
 | Updated | annual (Schedule B each January, concordances updated through the year) |
@@ -31,7 +31,7 @@ The code books behind US trade statistics: the current Schedule B export concord
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US federal government work](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: none documented
 
 - [Census Schedule B search and download pages](https://www.census.gov/foreign-trade/schedules/b/index.html) (used, US federal): Official concordance zip and archived editions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

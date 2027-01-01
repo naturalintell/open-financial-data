@@ -13,7 +13,7 @@ Filings by anyone who acquires more than 5% of a class of voting equity: the fil
 | Homepage | [https://www.sec.gov/edgar/search/](https://www.sec.gov/edgar/search/) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 37.5 GB; 0 tokens counted (7.5B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1994 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Filings by anyone who acquires more than 5% of a class of voting equity: the fil
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -94,7 +94,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-api / edgartools](https://github.com/dgunning/edgartools) (consulted, MIT): Python library with Schedule13 parsing; useful for the parsing stage, not needed for fetching.
 - [sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Per-CIK downloader; the index approach here is more efficient for one form family.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

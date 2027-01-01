@@ -13,7 +13,7 @@ French national open archive (4.8M records). Selecting the HAL domains shs.eco, 
 | Homepage | [https://hal.science](https://hal.science) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Per deposit: CC BY, CC BY-NC, or HAL default licence for open access (licence\_s field) (redistribution: conditional) |
+| License | Per deposit: CC BY, CC BY-NC, or HAL default licence for open access (licence\_s field) (redistribution: conditional) |
 | Size (est.) | 8.5 GB; 1.2B tokens counted (2.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1960s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ French national open archive (4.8M records). Selecting the HAL domains shs.eco, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per deposit: CC BY, CC BY-NC, or HAL default licence for open access (licence\_s field)](https://about.hal.science/hal-authorisation-v1/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No key; documented advice is to keep rows \<=10,000 and to use curso
 - [HAL API documentation](https://api.archives-ouvertes.fr/docs) (used, n/a): Solr query syntax and cursorMark paging used directly.
 - [hal-api python wrappers](https://github.com/topics/hal-api) (not used, various): Not needed: single endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

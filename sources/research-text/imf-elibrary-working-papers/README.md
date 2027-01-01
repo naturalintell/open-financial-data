@@ -13,7 +13,7 @@ IMF Working Papers (about 9,000 since 1990s), Country Reports (Article IV), Staf
 | Homepage | [https://www.imf.org/en/Publications/WP](https://www.imf.org/en/Publications/WP) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | IMF copyright; metadata supplied to RePEc (non-commercial reuse) (redistribution: conditional) |
+| License | IMF copyright; metadata supplied to RePEc (non-commercial reuse) (redistribution: conditional) |
 | Size (est.) | 31.0 MB; 0 tokens counted (7.3M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1990s to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ IMF Working Papers (about 9,000 since 1990s), Country Reports (Article IV), Staf
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IMF copyright; metadata supplied to RePEc (non-commercial reuse)](https://www.imf.org/en/About/copyright-and-terms). Redistribution: **conditional**.
 
@@ -86,7 +86,7 @@ Rate limit: RePEc rsync, no key. imf.org and elibrary.imf.org return 403 to non-
 - [IMF eLibrary metadata download (official)](https://www.elibrary.imf.org/page/50) (consulted, IMF terms): MARC records and Excel of the whole eLibrary, updated monthly; page and files return 403 to scripted clients, so a human download is required.
 - [Sherlock IMF search (SherlockIMF/search)](https://github.com/SherlockIMF/search) (not used, unspecified): One-off IMF working paper scraper from 2018; its pickled dataset is stale and the imf.org URLs it used are blocked.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

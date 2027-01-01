@@ -13,7 +13,7 @@ About 3,580 series of Brazil's SGS: Selic and interbank rates, IPCA and other pr
 | Homepage | [https://dadosabertos.bcb.gov.br/](https://dadosabertos.bcb.gov.br/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODbL 1.0 (BCB open data) (redistribution: conditional) |
+| License | ODbL 1.0 (BCB open data) (redistribution: conditional) |
 | Size (est.) | 22.0 MB; 5.6M tokens counted (6.2M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1960s to present |
 | Updated | daily to annual per series |
@@ -31,7 +31,7 @@ About 3,580 series of Brazil's SGS: Selic and interbank rates, IPCA and other pr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODbL 1.0 (BCB open data)](https://dadosabertos.bcb.gov.br/). Redistribution: **conditional**.
 
@@ -87,7 +87,7 @@ Rate limit: no published limit; daily series limited to 10-year windows
 - [python-bcb](https://github.com/wilsonfreitas/python-bcb) (consulted, MIT): Confirms the SGS endpoint and 10-year window rule.
 - [BCB SGS API docs](https://dadosabertos.bcb.gov.br/dataset/20542-saldo-da-carteira-de-credito-com-recursos-livres---total) (used, ODbL): Catalogue structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

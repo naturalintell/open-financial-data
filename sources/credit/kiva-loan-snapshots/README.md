@@ -13,7 +13,7 @@ Kiva is a crowdfunded microfinance platform: each loan record has the borrower s
 | Homepage | [https://www.kiva.org/build/data-snapshots](https://www.kiva.org/build/data-snapshots) |
 | Access | api, no key |
 | Difficulty | 4 of 5 |
-| Licence | Kiva Terms of Use / API terms (redistribution: unknown) |
+| License | Kiva Terms of Use / API terms (redistribution: unknown) |
 | Size (est.) | 3.8 GB; 1.1B tokens; mixed, low confidence |
 | Coverage | 2005 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Kiva is a crowdfunded microfinance platform: each loan record has the borrower s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Kiva Terms of Use / API terms](https://www.kiva.org/legal/terms). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: Not documented. The gateway caps query complexity at 230 (about 7 lo
 - [Kiva data snapshots page](https://www.kiva.org/build/data-snapshots) (consulted, Kiva terms): Documents the original kiva\_ds\_csv/json zips; the S3 host no longer resolves.
 - [Kaggle 'Kiva Crowdfunding' and 'Data Science for Good: Kiva'](https://www.kaggle.com/kiva/data-science-for-good-kiva-crowdfunding) (consulted, CC0 on Kaggle): Older snapshot mirrors (account needed).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

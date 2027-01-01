@@ -13,7 +13,7 @@ One record per trading halt on NYSE, NYSE American, NYSE Arca and Nasdaq-listed 
 | Homepage | [https://www.nyse.com/trade-halts](https://www.nyse.com/trade-halts) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ICE / NYSE website terms of use (proprietary, limited licence) (redistribution: not allowed) |
+| License | ICE / NYSE website terms of use (proprietary, limited licence) (redistribution: not allowed) |
 | Size (est.) | 8.0 MB; 2.6M tokens; tabular, medium confidence |
 | Coverage | 2019-12 to present |
 | Updated | intraday (current halts); history by date range |
@@ -31,7 +31,7 @@ One record per trading halt on NYSE, NYSE American, NYSE Arca and Nasdaq-listed 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ICE / NYSE website terms of use (proprietary, limited licence)](https://www.ice.com/privacy-security-center/terms-of-use). Redistribution: **not allowed**.
 
@@ -81,7 +81,7 @@ Rate limit: None documented; use one request per month and the default throttle.
 - [NYSE trade halts page (official CSV download button)](https://www.nyse.com/trade-halts) (used, NYSE terms): Download endpoint discovered from the page's own export link.
 - [Nasdaq Trader trade halts RSS](https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts) (consulted, Nasdaq terms): Live-only feed, already catalogued inside nasdaq-trader-symbol-directory.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

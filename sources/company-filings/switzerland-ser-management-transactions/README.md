@@ -13,7 +13,7 @@ Every notification of directors' and executives' dealings in shares of Swiss-lis
 | Homepage | [https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html](https://www.ser-ag.com/en/resources/notifications-market-participants/management-transactions.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | SIX Exchange Regulation website disclaimer: all rights reserved (redistribution: not allowed) |
+| License | SIX Exchange Regulation website disclaimer: all rights reserved (redistribution: not allowed) |
 | Size (est.) | 3.6 MB; 800.0K tokens; tabular, high confidence |
 | Coverage | 2023-12 (rolling record of the current register) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every notification of directors' and executives' dealings in shares of Swiss-lis
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SIX Exchange Regulation website disclaimer: all rights reserved](https://www.ser-ag.com/en/legal/disclaimer.html). Redistribution: **not allowed**.
 
@@ -71,7 +71,7 @@ Rate limit: None published; fetcher throttles per host
 
 None found. Searched: GitHub and PyPI for ser-ag.com scrapers (found a few R/Python notebooks that call this same /sheldon/ JSON endpoint); the site's own XHR endpoint was used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

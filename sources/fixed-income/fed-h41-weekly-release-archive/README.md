@@ -13,7 +13,7 @@ Every weekly H.4.1 release since January 1997 as a dated HTML page: the factors 
 | Homepage | [https://www.federalreserve.gov/releases/h41/](https://www.federalreserve.gov/releases/h41/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (Federal Reserve Board website terms) (redistribution: open) |
+| License | US Government work (Federal Reserve Board website terms) (redistribution: open) |
 | Size (est.) | 220.0 MB; 6.2M tokens counted (12.5M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1997-01-02 to present |
 | Updated | weekly (Thursday 4:30 pm ET) |
@@ -31,7 +31,7 @@ Every weekly H.4.1 release since January 1997 as a dated HTML page: the factors 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (Federal Reserve Board website terms)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: none documented; shared client throttles
 - [Federal Reserve Data Download Program](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41) (consulted, US Government): CSV series access; covered by fed-data-download-program.
 - [FRED H.4.1 series (WALCL etc.)](https://fred.stlouisfed.org/release?rid=20) (consulted, public): Series mirror.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The IMF's public SDMX 2.1 service (api.imf.org) exposes about 106 current datase
 | Homepage | [https://data.imf.org](https://data.imf.org) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | IMF terms of use (free for non-commercial and attributed use; commercial reuse needs permission) (redistribution: conditional) |
+| License | IMF terms of use (free for non-commercial and attributed use; commercial reuse needs permission) (redistribution: conditional) |
 | Size (est.) | 16.0 GB; 3.3B tokens counted (4.7B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1948 (series dependent) to present |
 | Updated | daily to quarterly depending on dataflow (monthly vintages kept for IFS-successor flows) |
@@ -31,7 +31,7 @@ The IMF's public SDMX 2.1 service (api.imf.org) exposes about 106 current datase
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IMF terms of use (free for non-commercial and attributed use; commercial reuse needs permission)](https://www.imf.org/en/about/copyright-and-terms). Redistribution: **conditional**.
 
@@ -179,7 +179,7 @@ Rate limit: No key. api.imf.org enforces fair-use throttling; the shared client 
 - [sdmx1 (khaeru/sdmx)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with IMF source definitions; not used because the stdlib-only contract forbids it.
 - [pandaSDMX](https://github.com/dr-leo/pandaSDMX) (consulted, Apache-2.0): Older Python SDMX client, unmaintained since 2023; IMF endpoints it targets (dataservices.imf.org) are retired.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every UK public procurement notice as OCDS JSON: Contracts Finder (central-gover
 | Homepage | [https://www.find-tender.service.gov.uk/](https://www.find-tender.service.gov.uk/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 9.8 GB; 2.6B tokens counted (2.9B raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2015 (Contracts Finder); 2021 (Find a Tender) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every UK public procurement notice as OCDS JSON: Contracts Finder (central-gover
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: Keyless. Contracts Finder asks for 'reasonable' use and throttles he
 - [Find a Tender OCDS API documentation (official)](https://www.find-tender.service.gov.uk/apidocumentation) (used, OGL v3.0): ocdsReleasePackages endpoint.
 - [open-contracting/kingfisher-collect (UK spiders)](https://github.com/open-contracting/kingfisher-collect) (consulted, BSD-3-Clause): United\_Kingdom\_Contracts\_Finder and United\_Kingdom\_FTS spiders for the same endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

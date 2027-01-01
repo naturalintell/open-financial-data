@@ -13,7 +13,7 @@ One line per doctoral thesis defended in France since 1985: title, French and En
 | Homepage | [https://www.data.gouv.fr/datasets/theses-soutenues-en-france-depuis-1985](https://www.data.gouv.fr/datasets/theses-soutenues-en-france-depuis-1985) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte 2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte 2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 2.0 GB; 28.8M tokens counted (32.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1965 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ One line per doctoral thesis defended in France since 1985: title, French and En
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte 2.0 (Etalab)](https://github.com/etalab/licence-ouverte/blob/master/open-licence.md). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented (static.data.gouv.fr file).
 - [data.gouv.fr API v1](https://www.data.gouv.fr/api/1/datasets/theses-soutenues-en-france-depuis-1985/) (used, Licence Ouverte 2.0): Used to find the current resource URL.
 - [WilliamAboucaya/phd-theses-france (derived dataset builder)](https://github.com/WilliamAboucaya/phd-theses-france) (consulted, MIT): Builds an enriched theses table from this file plus IdRef and SUDOC; also on the Hub as Zenodo-ML/Doctoral-Theses-France-1985-2025-19453191.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

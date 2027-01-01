@@ -13,7 +13,7 @@ Meeting archives of cities that publish through PrimeGov. Each meeting lists com
 | Homepage | [https://www.primegov.com/](https://www.primegov.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | US local government public records (no licence statement) (redistribution: unknown) |
+| License | US local government public records (no licence statement) (redistribution: unknown) |
 | Size (est.) | 30.0 GB; 2.0M tokens; text, low confidence |
 | Coverage | 2015 (varies by client) to present |
 | Updated | daily |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, separate binary); ocrmypdf (MPL-2.0) for scanned packets, optional; About 1 request per document (60k to 600k) and a few CPU-hours of pdftotext.
 
-## Licence
+## License
 
 [US local government public records (no licence statement)](https://www.primegov.com/). Redistribution: **unknown**.
 
@@ -85,7 +85,7 @@ Rate limit: No documented limit; the 0.2 s per-host throttle applies. Packets ru
 
 - [PrimeGov public portal JSON API (read from the portal's own network calls)](https://lacity.primegov.com/public/portal) (used, none stated): ListArchivedMeetings and CompiledDocument endpoints tested live on three portals.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

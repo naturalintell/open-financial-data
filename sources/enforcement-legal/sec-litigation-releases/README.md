@@ -13,7 +13,7 @@ The SEC's own announcements of enforcement: about 12,000 litigation releases (ci
 | Homepage | [https://www.sec.gov/enforcement-litigation/litigation-releases](https://www.sec.gov/enforcement-litigation/litigation-releases) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 900.0 MB; 120.0M tokens; text, low confidence |
 | Coverage | 1968 (AAER); 1995 (litigation releases) to present |
 | Updated | daily |
@@ -39,7 +39,7 @@ The SEC's own announcements of enforcement: about 12,000 litigation releases (ci
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#copyright). Redistribution: **open**.
 
@@ -137,7 +137,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC AAER RSS (friactions.xml)](https://www.sec.gov/rss/divisions/enforce/friactions.xml) (consulted, public domain): Latest AAERs only.
 - [USC Marshall / Berkeley AAER dataset (Dechow et al.)](https://sites.google.com/usc.edu/aaerdataset/home) (not used, academic, terms vary): Curated AAER-to-firm mapping with restatement flags; listed as a lead.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

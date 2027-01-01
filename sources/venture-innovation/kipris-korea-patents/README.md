@@ -13,7 +13,7 @@ Korean patent and utility-model data (\~5M documents): applicants, IPC, abstract
 | Homepage | [https://plus.kipris.or.kr](https://plus.kipris.or.kr) |
 | Access | api, registration |
 | Difficulty | 4 of 5 |
-| Licence | KIPRIS Plus terms (public data portal licence) (redistribution: unknown) |
+| License | KIPRIS Plus terms (public data portal licence) (redistribution: unknown) |
 | Size (est.) | 20.0 GB; 1.5B tokens counted (5.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1948 to present |
 | Updated | weekly |
@@ -38,7 +38,7 @@ Korean patent and utility-model data (\~5M documents): applicants, IPC, abstract
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [KIPRIS Plus terms (public data portal licence)](https://plus.kipris.or.kr). Redistribution: **unknown**.
 
@@ -75,7 +75,7 @@ Rate limit: Reported \~1,000 free calls per month on data.go.kr listings; larger
 - [KIPRISPlus WIPO presentation](https://www.wipo.int/edocs/mdocs/cws/en/wipo_webinar_standards_api_2023_1/wipoapiday2023_day2_kim_hyekyung.pdf) (consulted, n/a): API operation families.
 - [NomaDamas k-skill korean-patent-search](https://github.com/NomaDamas/k-skill) (consulted, unknown): Third-party notes on the API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

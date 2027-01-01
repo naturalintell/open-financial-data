@@ -13,7 +13,7 @@ Current and periodic reports that issuers on the Warsaw Main Market (ESPI, regul
 | Homepage | [https://www.gpw.pl/komunikaty](https://www.gpw.pl/komunikaty) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | GPW website terms; reports are public regulated information of the issuers (redistribution: unknown) |
+| License | GPW website terms; reports are public regulated information of the issuers (redistribution: unknown) |
 | Size (est.) | 2.0 GB; 440.0M tokens; text, medium confidence |
 | Coverage | 2004-10 to present |
 | Updated | continuous (about 25,000 reports a year) |
@@ -31,7 +31,7 @@ Current and periodic reports that issuers on the Warsaw Main Market (ESPI, regul
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [GPW website terms; reports are public regulated information of the issuers](https://www.gpw.pl/). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None published; the site sits behind an F5 web application firewall 
 
 - [GPW ESPI/EBI report pages](https://www.gpw.pl/komunikaty) (used, n/a): No public scraper found; the geru\_id URL scheme and the report-data element were read from the live pages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

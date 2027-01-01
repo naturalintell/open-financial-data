@@ -13,7 +13,7 @@ Quarterly county x industry x worker-demographic time series built from linked s
 | Homepage | [https://lehd.ces.census.gov/data/\#qwi](https://lehd.ces.census.gov/data/#qwi) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 1.7 TB; 130.5B tokens counted (870.0B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1990s (state dependent) to 2026 Q2 |
 | Updated | quarterly (R\{year\}Q\{n\} release folders; latest\_release alias) |
@@ -31,7 +31,7 @@ Quarterly county x industry x worker-demographic time series built from linked s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented; static files on lehd.ces.census.gov
 - [jamgreen/lehdr (R)](https://github.com/jamgreen/lehdr) (consulted, see repo): Covers LODES not QWI; QWI uses the same host and layout conventions.
 - [Census QWI API](https://www.census.gov/data/developers/data-sets/qwi.html) (not used, public domain): Needs a free key and is rate-limited; bulk CSVs preferred.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

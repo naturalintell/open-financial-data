@@ -6,14 +6,14 @@ Consumer Financial Protection Bureau · US · [Enforcement, sanctions & courts](
 
 About 400 public CFPB enforcement actions since 2012 against banks, lenders, debt collectors, servicers and fintechs, each with a summary, the consent order or court complaint (PDF), penalty and redress amounts, the statutes alleged and links to related filings. Central to consumer-finance compliance history and to the HMDA/complaint data on the same institutions.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.consumerfinance.gov/enforcement/actions/](https://www.consumerfinance.gov/enforcement/actions/) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 300.0 MB; 15.0M tokens; text, low confidence |
 | Coverage | 2012 to present |
 | Updated | as announced (several per month, fewer since 2025) |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Direct PDF files on files.consumerfinance.gov (path /f/documents/...) may be reachable by plain HTTP once the URLs are known; test one with curl.
 3. 3. Alternatively, email the CFPB press/FOIA office to ask for a machine-readable export, or check the CFPB GitHub org (github.com/cfpb) for published data.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.consumerfinance.gov/policy-compliance/). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: n/a: Akamai edge returns HTTP 403 'Access Denied' to every non-brows
 - [CFPB enforcement actions page](https://www.consumerfinance.gov/enforcement/actions/) (consulted, public domain): Authoritative list; blocked to non-browser clients.
 - [cfpb GitHub org](https://github.com/cfpb) (not used, CC0): Open data tools; no enforcement-actions export found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

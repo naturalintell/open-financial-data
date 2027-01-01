@@ -6,14 +6,14 @@ Paris Club (French Treasury secretariat) · Global · [Fixed income & securitiza
 
 Data behind the Paris Club's country map: for each debtor country the ODA and non-ODA claims held by Paris Club creditors (USD, yearly), the type of treatment (agreement, ongoing, none), and for each creditor country its number of agreements, status and first participation, with a profile page for each country listing the agreed minutes. The authoritative record of official bilateral debt restructuring (HIPC, Common Framework, DSSI).
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://clubdeparis.org/](https://clubdeparis.org/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Paris Club legal information: no copying or redistribution without prior authorisation (redistribution: not allowed) |
+| License | Paris Club legal information: no copying or redistribution without prior authorisation (redistribution: not allowed) |
 | Size (est.) | 40.0 MB; 800.0K tokens; mixed, low confidence |
 | Coverage | 1956 to 2025 |
 | Updated | annual (December) |
@@ -30,7 +30,7 @@ What a person can do:
 2. Alternatively read and record the country pages by hand in a browser.
 3. Once authorisation is on file, write a fetcher against the endpoints in this source (data.json, CSVs, fiche pages, PDFs) and run ./ofd test paris-club-debt-treatments.
 
-## Licence
+## License
 
 [Paris Club legal information: no copying or redistribution without prior authorisation](https://clubdeparis.org/en/legal-information). Redistribution: **not allowed**.
 
@@ -82,7 +82,7 @@ Rate limit: None; fetcher paces 0.2 s
 
 None found. Searched: clubdeparis.org page source (map component config revealed the data URLs); GitHub for Paris Club scrapers: none
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

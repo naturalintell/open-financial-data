@@ -13,7 +13,7 @@ CKAN portal datasets from the IDB: the operations list (every loan, grant and gu
 | Homepage | [https://data.iadb.org/](https://data.iadb.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (most datasets); CC BY-NC-ND 3.0 IGO for the 1970-2005 debt dataset and the Dec 2019 and Jun 2019 LAC debt editions (redistribution: conditional) |
+| License | CC BY 4.0 (most datasets); CC BY-NC-ND 3.0 IGO for the 1970-2005 debt dataset and the Dec 2019 and Jun 2019 LAC debt editions (redistribution: conditional) |
 | Size (est.) | 150.0 MB; 49.0M tokens; tabular, low confidence |
 | Coverage | 1961 to 2025 |
 | Updated | monthly (projects, procurement); semi-annual (debt database) |
@@ -31,7 +31,7 @@ CKAN portal datasets from the IDB: the operations list (every loan, grant and gu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (most datasets); CC BY-NC-ND 3.0 IGO for the 1970-2005 debt dataset and the Dec 2019 and Jun 2019 LAC debt editions](https://www.iadb.org/en/about-us/copyright). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: None stated
 
 - [IDB data portal CKAN API](https://data.iadb.org/api/3/action/package_list) (used, CC BY 4.0): Used directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

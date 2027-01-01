@@ -13,7 +13,7 @@ Boston Assessing Department's annual full property assessment roll, one table pe
 | Homepage | [https://data.boston.gov/dataset/property-assessment](https://data.boston.gov/dataset/property-assessment) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Data Commons Public Domain Dedication and License (PDDL) (redistribution: open) |
+| License | Open Data Commons Public Domain Dedication and License (PDDL) (redistribution: open) |
 | Size (est.) | 4.9 GB; 1.8B tokens; tabular, medium confidence |
 | Coverage | 2008 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Boston Assessing Department's annual full property assessment roll, one table pe
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Public Domain Dedication and License (PDDL)](https://data.boston.gov/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented (CKAN datastore).
 - [Analyze Boston CKAN API](https://docs.ckan.org/en/latest/maintaining/datastore.html) (used, open): datastore\_search used because CSV links are pre-signed.
 - [Boston property assessment dataset page](https://data.boston.gov/dataset/property-assessment) (consulted, PDDL): Fiscal-year table list and data keys.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every bill introduced in the Parliament of Canada since the 35th Parliament (199
 | Homepage | [https://www.parl.ca/legisinfo/](https://www.parl.ca/legisinfo/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | House of Commons / Parliament of Canada notices (no open licence named) (redistribution: conditional) |
+| License | House of Commons / Parliament of Canada notices (no open licence named) (redistribution: conditional) |
 | Size (est.) | 36.0 MB; 6.0M tokens; mixed, high confidence |
 | Coverage | 1994 to present |
 | Updated | daily when Parliament sits |
@@ -31,7 +31,7 @@ Every bill introduced in the Parliament of Canada since the 35th Parliament (199
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [House of Commons / Parliament of Canada notices (no open licence named)](https://www.ourcommons.ca/en/important-notices). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None published.
 - [LEGISinfo open data documentation](https://www.parl.ca/legisinfo/en/overview) (used, no licence named; see Important Notices): The JSON export linked from the Bills page.
 - [openparliament.ca](https://github.com/michaelmulley/openparliament) (not used, AGPL-3.0): Different data (Hansard); AGPL code not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

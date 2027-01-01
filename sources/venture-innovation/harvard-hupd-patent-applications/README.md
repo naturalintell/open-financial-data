@@ -13,7 +13,7 @@ Harvard University (Suzgun et al.), hosted on Hugging Face · US · [Venture, st
 | Homepage | [https://huggingface.co/datasets/HUPD/hupd](https://huggingface.co/datasets/HUPD/hupd) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 (dataset); underlying patent text is US public record (redistribution: conditional) |
+| License | CC BY-SA 4.0 (dataset); underlying patent text is US public record (redistribution: conditional) |
 | Size (est.) | 342.0 GB; 20.4B tokens counted (68.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2004 to 2018 |
 | Updated | static (frozen 2022 release) |
@@ -31,7 +31,7 @@ Harvard University (Suzgun et al.), hosted on Hugging Face · US · [Venture, st
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 (dataset); underlying patent text is US public record](https://huggingface.co/datasets/HUPD/hupd). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hugging Face CDN; no documented limit for anonymous downloads of pub
 - [HUPD dataset loader (suzgunmirac/hupd)](https://github.com/suzgunmirac/hupd) (used, CC BY-SA 4.0 (dataset), code MIT-style per repo): File layout (one tar.gz per filing year, one JSON per application) taken from their loader script; this fetcher downloads the archives directly rather than via the datasets library.
 - [HUPD on Hugging Face](https://huggingface.co/datasets/HUPD/hupd) (consulted, CC BY-SA 4.0): Dataset card with field descriptions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

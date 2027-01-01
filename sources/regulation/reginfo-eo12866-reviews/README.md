@@ -13,7 +13,7 @@ OIRA's published record of significant rules under review and concluded since 20
 | Homepage | [https://www.reginfo.gov/public/do/XMLReportList](https://www.reginfo.gov/public/do/XMLReportList) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 26.8 MB; 7.3M tokens; tabular, high confidence |
 | Coverage | 1981 to present |
 | Updated | daily (under review) / annual (completed) |
@@ -31,7 +31,7 @@ OIRA's published record of significant rules under review and concluded since 20
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.reginfo.gov/public/jsp/Utilities/disclaimer.myjsp). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: No key; about 30 static XML files, one GET each.
 
 - [reginfo.gov XML Reports (official)](https://www.reginfo.gov/public/do/XMLReportList) (used, public domain): Official XML files and schema OIRA.REPORTS.xsd.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Downloadable data files for the most-watched Reserve Bank macro indicators: the 
 | Homepage | [https://www.atlantafed.org/cqer/research/gdpnow](https://www.atlantafed.org/cqer/research/gdpnow) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Banks website terms (free use with attribution; not US federal copyright) (redistribution: conditional) |
+| License | Federal Reserve Banks website terms (free use with attribution; not US federal copyright) (redistribution: conditional) |
 | Size (est.) | 14.0 MB; 4.8M tokens counted (6.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1960 to present |
 | Updated | daily to monthly |
@@ -31,7 +31,7 @@ Downloadable data files for the most-watched Reserve Bank macro indicators: the 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Banks website terms (free use with attribution; not US federal copyright)](https://www.frbsf.org/terms-of-use/). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented
 - [Cleveland Fed indicators and data](https://www.clevelandfed.org/indicators-and-data) (used, site terms): Webchart csv files behind each indicator.
 - [FRED (GDPNOW, CFNAI, MEDCPIM158SFRBCLE series)](https://fred.stlouisfed.org/) (consulted, site terms): Republishes headline series via the keyed API; see fred.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

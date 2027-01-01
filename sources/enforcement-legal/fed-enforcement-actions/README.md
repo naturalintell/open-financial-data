@@ -13,7 +13,7 @@ The Board's searchable record of \~2,900 enforcement actions since 1989 against 
 | Homepage | [https://www.federalreserve.gov/supervisionreg/enforcementactions.htm](https://www.federalreserve.gov/supervisionreg/enforcementactions.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 160.0 MB; 2.0M tokens; mixed, low confidence |
 | Coverage | 1989 to present |
 | Updated | monthly-ish (as actions are announced) |
@@ -31,7 +31,7 @@ The Board's searchable record of \~2,900 enforcement actions since 1989 against 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented.
 - [Federal Reserve enforcement actions search (CSV download)](https://www.federalreserve.gov/supervisionreg/enforcementactions.htm) (used, public domain): Official CSV used directly.
 - [GitHub search: federal reserve enforcement actions](https://github.com/search?q=federalreserve+enforcementactions.csv) (not used, varies): Nothing needed beyond the CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

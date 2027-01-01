@@ -13,7 +13,7 @@ The public GitHub repositories of the UK Open Banking standard: Read/Write API d
 | Homepage | [https://github.com/OpenBankingUK](https://github.com/OpenBankingUK) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT for read-write-api-docs-pub, knowledge-base-pub and directory-api-specs; no licence file in the other four repos (redistribution: conditional) |
+| License | MIT for read-write-api-docs-pub, knowledge-base-pub and directory-api-specs; no licence file in the other four repos (redistribution: conditional) |
 | Size (est.) | 21.0 MB; 5.1M tokens; mixed, medium confidence |
 | Coverage | 2017 to present |
 | Updated | several releases per year |
@@ -31,7 +31,7 @@ The public GitHub repositories of the UK Open Banking standard: Read/Write API d
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT for read-write-api-docs-pub, knowledge-base-pub and directory-api-specs; no licence file in the other four repos](https://github.com/OpenBankingUK/read-write-api-docs-pub). Redistribution: **conditional**.
 
@@ -69,7 +69,7 @@ Rate limit: codeload.github.com archives; no key
 
 - [OpenBankingUK GitHub organisation](https://github.com/OpenBankingUK) (used, MIT (some repos)): The repositories themselves are the data; archives are fetched from codeload.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

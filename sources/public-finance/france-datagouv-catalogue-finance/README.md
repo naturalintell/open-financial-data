@@ -13,7 +13,7 @@ One record per dataset in the French national open-data platform (\~75k datasets
 | Homepage | [https://www.data.gouv.fr/](https://www.data.gouv.fr/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence 2.0 (Etalab) for most datasets; per-dataset (redistribution: conditional) |
+| License | Licence Ouverte / Open Licence 2.0 (Etalab) for most datasets; per-dataset (redistribution: conditional) |
 | Size (est.) | 14.0 MB; 4.5M tokens; text, high confidence |
 | Coverage | 2011 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ One record per dataset in the French national open-data platform (\~75k datasets
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence 2.0 (Etalab) for most datasets; per-dataset](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: No documented limit; fetcher throttles per host
 
 - [udata API documentation](https://doc.data.gouv.fr/api/reference/) (used, public): /datasets/ endpoint, q, page\_size, page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

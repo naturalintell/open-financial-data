@@ -6,14 +6,14 @@ Cornell University ILR School, Martin P. Catherwood Library (eCommons); original
 
 DSpace-extracted full text of signed collective bargaining agreements: the BLS/DOL Collective Bargaining Agreements File (private and public sector, agreements covering 1,000+ workers), its retail and education series, and the New York State PERB file of public-employment agreements. Each record is one contract with wage schedules, pension and benefit terms, grievance and arbitration procedures, and management rights. These are real signed commercial-labour contracts, scanned and OCR'd (noisy).
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://ecommons.cornell.edu/handle/1813/72788](https://ecommons.cornell.edu/handle/1813/72788) |
 | Access | api, no key |
 | Difficulty | 5 of 5 |
-| Licence | Cornell eCommons collection terms: noncommercial educational use; underlying agreements are public records (redistribution: conditional) |
+| License | Cornell eCommons collection terms: noncommercial educational use; underlying agreements are public records (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 42.0M tokens; text, low confidence |
 | Coverage | 1970s (earliest agreements) to 2010s |
 | Updated | static archive (agreements 1980s-2010s; PERB collection still growing) |
@@ -24,7 +24,7 @@ DSpace-extracted full text of signed collective bargaining agreements: the BLS/D
 
 There is no fetcher. eCommons now answers automated clients with an AWS WAF "Human Verification" challenge (HTTP 405) on both the DSpace REST API and the OAI-PMH endpoint, seen on 2026-12-20. A fetcher would have to get past that check, which this directory does not do. A person can browse and download the agreements at https://ecommons.cornell.edu/; for bulk access, ask the Catherwood Library.
 
-## Licence
+## License
 
 [Cornell eCommons collection terms: noncommercial educational use; underlying agreements are public records](https://ecommons.cornell.edu/handle/1813/72793). Redistribution: **conditional**.
 
@@ -65,7 +65,7 @@ Rate limit: CloudFront returned HTTP 429 with Retry-After 900 s after about 150 
 - [DSpace 7 REST API contract](https://wiki.lyrasis.org/display/DSDOC7x/REST+API) (used, BSD): Search, embed and bitstream endpoints used as documented.
 - [OLMS CBA file (cba-olms.dol.gov)](https://cba-olms.dol.gov) (not used, US government work): Current DOL search app for the same file; JavaScript front end with no bulk download found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

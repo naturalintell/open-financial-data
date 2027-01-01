@@ -6,14 +6,14 @@ FINRA · US · [Fixed income & securitization](../)
 
 Aggregate (not trade-level) data from TRACE, the US bond trade-reporting facility: weekly and monthly Treasury volumes by tenor and venue, corporate and agency market breadth, sentiment and capped volume, agency MBS/CMO/TBA pricing and securitized product trading activity. The keyless public part is only weekly Treasury aggregates 2019 to Jan 2023; everything current is in the FINRA Data API which needs free OAuth client credentials.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.finra.org/filing-reporting/trace/data](https://www.finra.org/filing-reporting/trace/data) |
 | Access | api, registration |
 | Difficulty | 5 of 5 |
-| Licence | FINRA website terms of use; FINRA API terms of service (redistribution: not allowed) |
+| License | FINRA website terms of use; FINRA API terms of service (redistribution: not allowed) |
 | Size (est.) | 1.0 MB; 300.0K tokens; tabular, low confidence |
 | Coverage | 2019 (public files); API varies by dataset to present |
 | Updated | weekly / monthly / daily depending on dataset |
@@ -31,7 +31,7 @@ What a person can do:
 3. Alternatively download the files by hand in a browser one at a time under the personal/professional terms, or use the FINRA Data API after accepting its terms yourself in the developer console (https://developer.finra.org).
 4. Once written permission is on file, restore a fetcher from git history or write one against the endpoints listed in this source and re-run ./ofd test \<id\>.
 
-## Licence
+## License
 
 [FINRA website terms of use; FINRA API terms of service](https://www.finra.org/terms-of-use). Redistribution: **not allowed**.
 
@@ -85,7 +85,7 @@ Rate limit: FINRA Data API: free credentials, 5,000 rows per call, per-credentia
 - [FINRA API Console documentation](https://developer.finra.org/docs) (used, FINRA terms): Dataset names and OAuth flow taken from the developer docs; the API route could not be live-tested without credentials.
 - [pyfinra / finra-api GitHub clients](https://github.com/search?q=finra+api+python&type=repositories) (consulted, various): Several thin clients around the same OAuth + paged CSV flow; none covers fixedIncomeMarket specially.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

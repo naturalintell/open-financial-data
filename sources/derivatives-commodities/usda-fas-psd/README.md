@@ -13,7 +13,7 @@ USDA's world commodity balance sheets: for each commodity, country and marketing
 | Homepage | [https://apps.fas.usda.gov/psdonline/app/index.html](https://apps.fas.usda.gov/psdonline/app/index.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 202.3 MB; 73.3M tokens; tabular, high confidence |
 | Coverage | 1960 to present |
 | Updated | monthly (WASDE release day) |
@@ -31,7 +31,7 @@ USDA's world commodity balance sheets: for each commodity, country and marketing
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.usda.gov/about-usda/policies-and-links). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: None documented
 - [USDA FAS OpenData API](https://apps.fas.usda.gov/opendatawebv2/) (consulted, US Government work): Keyed REST API for the same PSD data (and ESR export sales); not needed for bulk.
 - [psd-python / usda-psd clients](https://github.com/search?q=usda+psd+online&type=repositories) (not used, various): Small wrappers around the same csv or the keyed API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

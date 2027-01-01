@@ -13,7 +13,7 @@ One record per dataset in HDX (CKAN, \~27.7k datasets) matching a finance term: 
 | Homepage | [https://data.humdata.org/](https://data.humdata.org/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences (CC BY, CC BY-IGO, ODbL and others) (redistribution: conditional) |
+| License | Per-dataset licences (CC BY, CC BY-IGO, ODbL and others) (redistribution: conditional) |
 | Size (est.) | 36.5 MB; 0 tokens counted (11.4M raw; marginal content counts zero); text, high confidence |
 | Coverage | 2000s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset in HDX (CKAN, \~27.7k datasets) matching a finance term: 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences (CC BY, CC BY-IGO, ODbL and others)](https://data.humdata.org/faqs/terms). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [hdx-python-api](https://github.com/OCHA-DAP/hdx-python-api) (consulted, MIT): Official HDX Python library; confirmed it wraps the same CKAN package\_search endpoint.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

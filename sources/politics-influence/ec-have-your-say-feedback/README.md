@@ -13,7 +13,7 @@ The European Commission's Have Your Say portal: about 4,200 initiatives (calls f
 | Homepage | [https://ec.europa.eu/info/law/better-regulation/have-your-say](https://ec.europa.eu/info/law/better-regulation/have-your-say) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 for documents (redistribution: conditional) |
+| License | Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 for documents (redistribution: conditional) |
 | Size (est.) | 1.2 GB; 0 tokens counted (300.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2012 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The European Commission's Have Your Say portal: about 4,200 initiatives (calls f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Commission reuse policy (Decision 2011/833/EU), CC BY 4.0 for documents](https://commission.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -81,7 +81,7 @@ Rate limit: No key. Undocumented JSON API behind the public portal; helper throt
 - [Have Your Say portal (official)](https://ec.europa.eu/info/law/better-regulation/have-your-say) (used, Commission reuse policy): The portal's single-page app calls the JSON endpoints used here; paths read from its public JavaScript bundle.
 - [EU Open Data Portal: Have your say datasets](https://data.europa.eu/data/datasets?query=have%20your%20say) (not used, CC BY 4.0): No complete bulk export of feedback found.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Crash-level census and sample of US motor vehicle crashes: FARS has every fatal 
 | Homepage | [https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars](https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (NHTSA), public domain (redistribution: open) |
+| License | US Government work (NHTSA), public domain (redistribution: open) |
 | Size (est.) | 12.0 GB; 0 tokens counted (3.7B raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 1975 to 2024 |
 | Updated | annual (final file about 18 months after the year; annual report file in the autumn) |
@@ -31,7 +31,7 @@ Crash-level census and sample of US motor vehicle crashes: FARS has every fatal 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (NHTSA), public domain](https://www.nhtsa.gov/about-nhtsa/privacy-policy). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None published (static.nhtsa.gov, S3-backed).
 
 - [NHTSA FARS data download page and manuals](https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars) (used, US Gov): URL pattern for yearly National CSV zips and the analytical user's manual.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Case-level insolvency records under the Insolvency and Bankruptcy Code 2016: abo
 | Homepage | [https://ibbi.gov.in/public-announcement](https://ibbi.gov.in/public-announcement) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | IBBI website Copyright Policy (free reproduction with attribution) (redistribution: conditional) |
+| License | IBBI website Copyright Policy (free reproduction with attribution) (redistribution: conditional) |
 | Size (est.) | 18.3 MB; 6.3M tokens; tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Case-level insolvency records under the Insolvency and Bankruptcy Code 2016: abo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [IBBI website Copyright Policy (free reproduction with attribution)](https://ibbi.gov.in/home/website-policy). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: Server is slow (about 5 s per page); keep to the shared throttle
 
 - [IBBI website (official)](https://ibbi.gov.in/) (used, n/a): HTML table layout parsed directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Daily-refreshed public register of every Peruvian taxpayer: RUC number, name or 
 | Homepage | [http://www2.sunat.gob.pe/](http://www2.sunat.gob.pe/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | SUNAT public register (no explicit licence) (redistribution: unknown) |
+| License | SUNAT public register (no explicit licence) (redistribution: unknown) |
 | Size (est.) | 1.6 GB; 565.0M tokens; tabular, medium confidence |
 | Coverage | current to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Daily-refreshed public register of every Peruvian taxpayer: RUC number, name or 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SUNAT public register (no explicit licence)](http://www2.sunat.gob.pe/). Redistribution: **unknown**.
 
@@ -65,7 +65,7 @@ Rate limit: None documented; one 396 MB file.
 
 None found. Searched: SUNAT padron page and GitHub; no maintained official client, the zip is read directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

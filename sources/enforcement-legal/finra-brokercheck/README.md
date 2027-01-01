@@ -6,14 +6,14 @@ Financial Industry Regulatory Authority · US · [Enforcement, sanctions & court
 
 Registration history and disclosure records (customer complaints, regulatory actions, criminal matters, terminations, financials) for roughly 600,000 registered representatives and 3,400 broker-dealer firms, keyed by CRD number. It links individuals to employers, to FINRA and state actions and to SEC adviser registrations.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://brokercheck.finra.org/](https://brokercheck.finra.org/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | FINRA BrokerCheck Terms of Use (permitted uses only) (redistribution: not allowed) |
+| License | FINRA BrokerCheck Terms of Use (permitted uses only) (redistribution: not allowed) |
 | Size (est.) | 6.0 GB; 1.5B tokens; mixed, low confidence |
 | Coverage | current registrations plus historical disclosures to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Otherwise request written permission or a data licence from FINRA (see https://developer.finra.org/ for the Firm Registration Data API and the BrokerCheck data licence).
 3. 3. After approval, implement a fetcher against the API licence or the permitted-use route (the unlicensed site API endpoints above show the record schema).
 
-## Licence
+## License
 
 [FINRA BrokerCheck Terms of Use (permitted uses only)](https://www.finra.org/investors/learn-to-invest/choosing-investment-professional/about-brokercheck/permitted-uses). Redistribution: **not allowed**.
 
@@ -85,7 +85,7 @@ Rate limit: Undocumented; site API at api.brokercheck.finra.org (Elasticsearch-s
 - [apify FINRA BrokerCheck scrapers](https://apify.com/jungle_synthesizer/finra-brokercheck-scraper) (not used, commercial actor): Third-party scrapers of the site API; use is subject to FINRA's terms.
 - [SEC IAPD adviser data (Form ADV bulk)](https://adviserinfo.sec.gov/compilationReports) (consulted, public domain): Public bulk files for investment adviser representatives, the SEC-side equivalent.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ About 220,000 text chunks of Japanese court judgments (district, high and Suprem
 | Homepage | [https://huggingface.co/datasets/geniacllm/hanrei\_v2](https://huggingface.co/datasets/geniacllm/hanrei_v2) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Unknown on the card; judgments of Japanese courts are not protected works (Copyright Act Art. 13) (redistribution: unknown) |
+| License | Unknown on the card; judgments of Japanese courts are not protected works (Copyright Act Art. 13) (redistribution: unknown) |
 | Size (est.) | 1.6 GB; 82.0M tokens; text, low confidence |
 | Coverage | 1970 to 2020s |
 | Updated | one-off |
@@ -31,7 +31,7 @@ About 220,000 text chunks of Japanese court judgments (district, high and Suprem
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown on the card; judgments of Japanese courts are not protected works (Copyright Act Art. 13)](https://www.courts.go.jp/). Redistribution: **unknown**.
 
@@ -67,7 +67,7 @@ Rate limit: Hugging Face CDN; no stated limit.
 - [geniacllm/hanrei (HF, CC0)](https://huggingface.co/datasets/geniacllm/hanrei) (consulted, CC0-1.0): Earlier cut of the same judgments in 2.9M shorter rows (686 MB parquet); not counted again.
 - [Courts of Japan judgment search](https://www.courts.go.jp/app/hanrei_jp/search1) (consulted, Government terms): Original database (per-case PDF scraping, difficulty 3-4).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

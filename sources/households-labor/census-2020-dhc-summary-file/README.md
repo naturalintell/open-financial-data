@@ -13,7 +13,7 @@ Complete-count 2020 Census tables down to the census block: population by age, s
 | Homepage | [https://www.census.gov/data/datasets/2020/dec/2020-census-demographic-and-housing-characteristics-file-dhc.html](https://www.census.gov/data/datasets/2020/dec/2020-census-demographic-and-housing-characteristics-file-dhc.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain); Census open data (redistribution: open) |
+| License | US Government work (public domain); Census open data (redistribution: open) |
 | Size (est.) | 135.0 GB; 64.5B tokens; tabular, medium confidence |
 | Coverage | 2020 (reference date April 1, 2020) to 2020 |
 | Updated | static (2020 Census); released in 2023 |
@@ -31,7 +31,7 @@ Complete-count 2020 Census tables down to the census block: population by age, s
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); Census open data](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [Census DHC data and technical documentation (official)](https://www.census.gov/programs-surveys/decennial-census/about/rdo/summary-files.html) (used, public domain): Folder layout and segment file naming from the live listing.
 - [censusdis/censusdis](https://github.com/censusdis/censusdis) (consulted, see repo): Python client for the Census API (dec/dhc dataset); API route needs a key and is table by geography, so bulk files are used.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

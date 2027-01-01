@@ -13,7 +13,7 @@ The PRA's rulebook-making record as published on bankofengland.co.uk: consultati
 | Homepage | [https://www.bankofengland.co.uk/prudential-regulation](https://www.bankofengland.co.uk/prudential-regulation) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Bank of England website terms (copyright BoE; personal or internal use unless permission granted) (redistribution: not allowed) |
+| License | Bank of England website terms (copyright BoE; personal or internal use unless permission granted) (redistribution: not allowed) |
 | Size (est.) | 2.3 GB; 25.0M tokens; text, low confidence |
 | Coverage | 2012 (PRA established; some pre-2012 FSA material) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The PRA's rulebook-making record as published on bankofengland.co.uk: consultati
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of England website terms (copyright BoE; personal or internal use unless permission granted)](https://www.bankofengland.co.uk/legal). Redistribution: **not allowed**.
 
@@ -84,7 +84,7 @@ Rate limit: No published limit; Akamai rejects the stock python-urllib User-Agen
 - [boe-publications-corpus (this repo, same sitemap method)](https://www.bankofengland.co.uk/_api/sitemap/getsitemap) (used, n/a): Sitemap and User-Agent workaround, section filter changed to /prudential-regulation/.
 - [PRA Rulebook (prarulebook.co.uk)](https://www.prarulebook.co.uk) (consulted, BoE terms): The rule text itself is a separate site; see leads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

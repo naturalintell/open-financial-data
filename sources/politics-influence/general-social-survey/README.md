@@ -13,7 +13,7 @@ The long-running US survey of attitudes and behaviour: 75,699 respondents across
 | Homepage | [https://gss.norc.org/get-the-data](https://gss.norc.org/get-the-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Free use with citation (NORC GSS data use terms) (redistribution: conditional) |
+| License | Free use with citation (NORC GSS data use terms) (redistribution: conditional) |
 | Size (est.) | 598.0 MB; 500.0M tokens; tabular, low confidence |
 | Coverage | 1972 to 2024 |
 | Updated | biennial (new wave each 2 years) |
@@ -31,7 +31,7 @@ The long-running US survey of attitudes and behaviour: 75,699 respondents across
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Free use with citation (NORC GSS data use terms)](https://gss.norc.org/get-the-data). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None stated.
 - [NORC GSS Data Explorer / downloads (official)](https://gss.norc.org/get-the-data) (used, free with citation): Zip file URLs.
 - [kjhealy/gssr](https://github.com/kjhealy/gssr) (consulted, NOASSERTION): R package bundling GSS cumulative data.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

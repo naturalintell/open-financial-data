@@ -13,7 +13,7 @@ Sixteen CSV flat-file zips from the BoJ Time-Series Data Search: corporate goods
 | Homepage | [https://www.stat-search.boj.or.jp/info/dload\_en.html](https://www.stat-search.boj.or.jp/info/dload_en.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Bank of Japan website terms (source attribution) (redistribution: conditional) |
+| License | Bank of Japan website terms (source attribution) (redistribution: conditional) |
 | Size (est.) | 84.1 MB; 31.7M tokens counted (35.2M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1955 to present |
 | Updated | monthly to quarterly |
@@ -31,7 +31,7 @@ Sixteen CSV flat-file zips from the BoJ Time-Series Data Search: corporate goods
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Bank of Japan website terms (source attribution)](https://www.boj.or.jp/en/about/copyright.htm). Redistribution: **conditional**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; 16 static zips
 - [BoJ flat files page](https://www.stat-search.boj.or.jp/info/dload_en.html) (used, BoJ terms): Official bulk download list.
 - [Python packages for the BoJ time-series site](https://pypi.org/search/?q=boj) (consulted, various): Searched; none needed for flat files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

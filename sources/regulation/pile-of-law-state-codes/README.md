@@ -13,7 +13,7 @@ The statutory codes of the US states as plain text, one record per code volume o
 | Homepage | [https://huggingface.co/datasets/pile-of-law/pile-of-law](https://huggingface.co/datasets/pile-of-law/pile-of-law) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC-SA 4.0 (compilation); underlying state codes carry state terms (redistribution: conditional) |
+| License | CC BY-NC-SA 4.0 (compilation); underlying state codes carry state terms (redistribution: conditional) |
 | Size (est.) | 8.1 GB; 410.0M tokens; text, low confidence |
 | Coverage | 2009 to 2014 (code editions as compiled in 2021-2022) |
 | Updated | static snapshot (2022 release of a \~2009-2014 code vintage) |
@@ -31,7 +31,7 @@ The statutory codes of the US states as plain text, one record per code volume o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC-SA 4.0 (compilation); underlying state codes carry state terms](https://huggingface.co/datasets/pile-of-law/pile-of-law). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: Hugging Face Hub fair use; ranged reads work.
 - [pile-of-law/pile-of-law (Hugging Face dataset, Henderson et al.)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (used, CC BY-NC-SA 4.0): File layout and subset names; the fetcher reads the subset's .jsonl.xz files directly with Range requests.
 - [Pile of Law paper (arXiv 2207.00220)](https://arxiv.org/abs/2207.00220) (consulted, CC BY): Provenance of each subset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

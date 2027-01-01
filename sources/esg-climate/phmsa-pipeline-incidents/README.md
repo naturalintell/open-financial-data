@@ -13,7 +13,7 @@ Operator-filed incident reports for every reportable US pipeline release or acci
 | Homepage | [https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files](https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 26.0 MB; 12.0M tokens; tabular, medium confidence |
 | Coverage | 1986 to present |
 | Updated | monthly refresh of the flagged files |
@@ -31,7 +31,7 @@ Operator-filed incident reports for every reportable US pipeline release or acci
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.phmsa.dot.gov/data-and-statistics/pipeline/pipeline-incident-flagged-files). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None stated. The landing page is behind an Akamai wall that rejects 
 - [PHMSA Pipeline Incident Flagged Files (Data.gov listing)](https://catalog.data.gov/dataset/pipeline-incident-flagged-files) (used, public domain): Official zip URL and member list.
 - [PHMSA operator-submitted incident files](https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data) (consulted, public domain): Same reports as submitted rather than normalised; flagged files add cause mapping and significance flags.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

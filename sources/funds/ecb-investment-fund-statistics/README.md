@@ -13,7 +13,7 @@ Monthly and quarterly series (2008 onward) for investment funds resident in the 
 | Homepage | [https://data.ecb.europa.eu/data/datasets/IVF](https://data.ecb.europa.eu/data/datasets/IVF) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB statistical data reuse policy (attribution) (redistribution: conditional) |
+| License | ECB statistical data reuse policy (attribution) (redistribution: conditional) |
 | Size (est.) | 2.0 GB; 126.0M tokens counted (1.3B raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2008-12 to present |
 | Updated | monthly (quarterly breakdowns) |
@@ -31,7 +31,7 @@ Monthly and quarterly series (2008 onward) for investment funds resident in the 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistical data reuse policy (attribution)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -77,7 +77,7 @@ Rate limit: None documented; one request per reporting area, throttled by the fe
 - [ECB Data Portal API documentation](https://data.ecb.europa.eu/help/api/data) (used, ECB): Official SDMX 2.1 REST syntax; key structure and csvdata format taken from it.
 - [sdmx1 / pandaSDMX](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic SDMX clients; not needed, plain CSV is enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

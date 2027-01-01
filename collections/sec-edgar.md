@@ -8,7 +8,7 @@ EDGAR is free and needs no API key. It asks for one thing: a contact email in th
 
 76 sources, about 28.9 TB and 638.8B tokens (estimates; largest first).
 
-| Source | Vertical | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
+| Source | Category | What it is | Status | Difficulty | Redistribution | Size | Tokens (est.) |
 |---|---|---|---|---|---|---|---|
 | [EDGAR full filing archive (indexes and daily feed)](../sources/company-filings/sec-edgar-filings/) | Company filings & registries | The complete archive of electronic SEC filings since 1993: quarterly full-index files (every filing's form, company, CIK, date, path), daily-index… | Tested live | 2 | open | 19.8 TB | 400.0B |
 | [SEC Form ABS-EE asset-level data (Regulation AB II)](../sources/credit/sec-abs-ee-loan-level/) | Credit & lending | Loan-by-loan XML exhibits (EX-102) filed with Form ABS-EE for registered securitisations of auto loans and leases, RMBS, CMBS, debt securities and… | Tested live | 3 | open | 3.9 TB | 184.0B |

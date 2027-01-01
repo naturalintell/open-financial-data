@@ -6,14 +6,14 @@ IEX Group (IEX Exchange) · US · [Public markets & trading](../)
 
 IEX's HIST service holds daily pcap captures of its TOPS (top-of-book quotes and trades) and DEEP (price-level depth) market-data feeds since 2016, the only US stock exchange feed once published as free downloads. The HIST page now states that historical pcap data is not available for direct download, and the old public hist API returns 403.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://iextrading.com/trading/market-data/](https://iextrading.com/trading/market-data/) |
 | Access | request, registration |
 | Difficulty | 5 of 5 |
-| Licence | IEX market data terms (HIST agreements on the Market Data page) (redistribution: unknown) |
+| License | IEX market data terms (HIST agreements on the Market Data page) (redistribution: unknown) |
 | Size (est.) | 3.5 TB; 0 tokens counted (1.4T raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2016-12 to unavailable |
 | Updated | daily (when available) |
@@ -31,7 +31,7 @@ What a person can do:
 3. 3. If access is granted, record the download location and any credentials in .env (variable names to be agreed) and write a fetcher against the location IEX gives you.
 4. 4. Parse with a community parser such as rob-blackbourn/iex\_parser or timpalpant/go-iex pcap2json.
 
-## Licence
+## License
 
 [IEX market data terms (HIST agreements on the Market Data page)](https://iextrading.com/trading/market-data/). Redistribution: **unknown**.
 
@@ -71,7 +71,7 @@ Rate limit: n/a
 - [timpalpant/go-iex](https://github.com/timpalpant/go-iex) (consulted, unknown): Go library with a pcap2json converter for TOPS and DEEP.
 - [danieljsalas17/IEX\_hist\_parser](https://github.com/danieljsalas17/IEX_hist_parser) (consulted, unknown): Source of the per-day size figures (about 500 MB compressed, 1.5 GB raw).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

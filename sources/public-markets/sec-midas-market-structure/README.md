@@ -13,7 +13,7 @@ Market quality metrics computed by the SEC from MIDAS (all order, quote, trade a
 | Homepage | [https://www.sec.gov/marketstructure/downloads.html](https://www.sec.gov/marketstructure/downloads.html) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work published by the SEC (no separate licence) (redistribution: open) |
+| License | US Government work published by the SEC (no separate licence) (redistribution: open) |
 | Size (est.) | 39.0 GB; 11.7B tokens; tabular, low confidence |
 | Coverage | 2012-01 to 2026-09 |
 | Updated | quarterly |
@@ -37,7 +37,7 @@ Market quality metrics computed by the SEC from MIDAS (all order, quote, trade a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work published by the SEC (no separate licence)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [SEC market structure data downloads (official)](https://www.sec.gov/data-research/sec-markets-data) (used, public domain): Landing pages and link pattern read live; /marketstructure/downloads.html is the legacy URL.
 - [data.gov catalog entries for SEC market structure](https://catalog.data.gov/dataset/metrics-by-individual-security) (consulted, public domain): Confirms zips under sec.gov/files/opa/data/market-structure/ with quarterly names such as individual\_security\_2025\_q3.zip.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

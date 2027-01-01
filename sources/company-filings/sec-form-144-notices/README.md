@@ -13,7 +13,7 @@ Form 144 is filed by insiders and affiliates before selling restricted or contro
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/edgar-form-types](https://www.sec.gov/search-filings/edgar-search-assistance/edgar-form-types) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.5 GB; 0 tokens counted (440.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 2023 (XML); earlier filings are sparse to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Form 144 is filed by insiders and affiliates before selling restricted or contro
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#dissemination). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: SEC fair access: 10 requests/second, User-Agent must declare a conta
 - [sec-form-25-delistings (this repo)](https://www.sec.gov/Archives/edgar/full-index/) (used, public domain): Same quarterly form.idx plus complete submission text method.
 - [sec-api.io Form 144 API](https://sec-api.io/docs/form-144-restricted-sales-api) (not used, commercial): Paid parsed feed; EDGAR itself is free.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

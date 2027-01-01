@@ -13,7 +13,7 @@ One record per dataset on five national CKAN portals matching finance terms (Eng
 | Homepage | [https://data.gov.ie/](https://data.gov.ie/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Per-dataset licences (CC-BY and national open licences) (redistribution: conditional) |
+| License | Per-dataset licences (CC-BY and national open licences) (redistribution: conditional) |
 | Size (est.) | 90.8 MB; 30.0M tokens; text, high confidence |
 | Coverage | 2010 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per dataset on five national CKAN portals matching finance terms (Eng
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Per-dataset licences (CC-BY and national open licences)](https://data.gov.ie/). Redistribution: **conditional**.
 
@@ -60,7 +60,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - part of [data.europa.eu catalogue: finance, budget, tax and procurement datasets from 35+ countries](../../public-finance/data-europa-eu-catalogue-finance/) — dataset id
 - complements [data.gov.uk catalogue: finance, tax, spending and company datasets](../../public-finance/uk-datagov-ckan-finance/) — CKAN schema
 - complements [GovData.de catalogue: Haushalt, Steuer, Finanzen and Wirtschaft datasets](../../public-finance/germany-govdata-ckan-finance/) — CKAN schema
-- reports on `cbs-netherlands-statline` (not yet catalogued) — table id
+- reports on `cbs-netherlands-statline` (not yet listed) — table id
 - reports on [Tenders Electronic Daily (TED) daily notice packages](../../public-finance/eu-ted-procurement/) — notice id
 - reports on [Hong Kong Monetary Authority open API: press releases, insight articles, scam alerts and market statistics](../../central-banks/hkma-open-api/) — publisher (Hong Kong Monetary Authority)
 - [Ireland CRO open data: company register and financial statements filing index](../../company-filings/irish-cro-company-register/) part of this source — CKAN datastore API (opendata.cro.ie)
@@ -73,7 +73,7 @@ Rate limit: No documented limit; fetcher throttles per host
 - [ckanapi (PyPI)](https://github.com/ckan/ckanapi) (consulted, MIT): Official CKAN client; confirmed package\_search parameters (q, rows, start, sort). The fetcher is plain GETs, no dependency.
 - [CKAN Action API documentation](https://docs.ckan.org/en/latest/api/index.html) (used, CC-BY-SA): package\_search endpoint, 1,000-row page cap and 10,000-row start+rows window.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Quarterly and annual flow-of-funds and balance-sheet accounts for US households,
 | Homepage | [https://www.federalreserve.gov/releases/z1/](https://www.federalreserve.gov/releases/z1/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 3.3 GB; 90.0M tokens counted (180.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1945 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly and annual flow-of-funds and balance-sheet accounts for US households,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -128,7 +128,7 @@ Rate limit: None documented; single static file
 - [Federal Reserve Z.1 bulk data page](https://www.federalreserve.gov/releases/z1/) (used, US Government work): Official CSV/XML/JSON release zips; fetcher uses the CSV zip URL listed there.
 - [fredapi / pandas-datareader (Z.1 series via FRED)](https://github.com/mortada/fredapi) (not used, Apache-2.0): Pulls Z.1 series one at a time through FRED; the official bulk file is simpler and complete.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

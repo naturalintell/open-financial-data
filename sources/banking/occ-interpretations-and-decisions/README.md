@@ -13,7 +13,7 @@ Monthly compilations of OCC legal letters, with PDF texts: corporate decisions a
 | Homepage | [https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/index-interpretations-and-decisions.html](https://www.occ.gov/topics/charters-and-licensing/interpretations-and-decisions/index-interpretations-and-decisions.html) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.2 GB; 10.0M tokens; text, low confidence |
 | Coverage | 1996 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly compilations of OCC legal letters, with PDF texts: corporate decisions a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/connect-with-us/foia/index-foia.html). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; shared per-host throttle
 
 None found. Searched: GitHub and web search for OCC interpretive letter / conditional approval scrapers; none found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

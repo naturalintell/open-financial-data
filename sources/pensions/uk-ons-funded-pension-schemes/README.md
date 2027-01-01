@@ -13,7 +13,7 @@ The ONS quarterly Funded Occupational Pension Schemes survey reference tables (a
 | Homepage | [https://www.ons.gov.uk/economy/investmentspensionsandtrusts/datasets/fundedoccupationalpensionschemesintheuk](https://www.ons.gov.uk/economy/investmentspensionsandtrusts/datasets/fundedoccupationalpensionschemesintheuk) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: open) |
+| License | Open Government Licence v3.0 (redistribution: open) |
 | Size (est.) | 1.6 MB; 180.0K tokens; tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | quarterly (pension schemes), every two years (share ownership) |
@@ -31,7 +31,7 @@ The ONS quarterly Funded Occupational Pension Schemes survey reference tables (a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; fetcher throttles per host
 
 - [ONS Customise My Data / time series API](https://developer.ons.gov.uk/) (consulted, OGL): API covers other ONS datasets; these workbooks are download-only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

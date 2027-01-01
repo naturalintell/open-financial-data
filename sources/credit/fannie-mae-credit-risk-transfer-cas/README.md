@@ -6,14 +6,14 @@ Fannie Mae · US · [Credit & lending](../)
 
 Fannie Mae's Connecticut Avenue Securities (CAS) programme transfers mortgage credit risk to private investors. Fannie Mae's Capital Markets site lists about 70 deals (2013 to 2025) with, per deal, the offering memorandum and preliminary memorandum, term sheet, indenture, trust and collateral agreements, risk-retention letter and supplemental reference-pool files, plus monthly deal data on the Data Dynamics platform (free registration). It is the securitisation-level complement to Fannie Mae's loan-level performance data. Blocked because the site terms prohibit scraping and AI-training use and Cloudflare challenges scripted clients.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/connecticut-avenue-securities](https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/connecticut-avenue-securities) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | Fannie Mae Terms and Conditions (all rights reserved; scraping and AI-training use prohibited without written consent) (redistribution: not allowed) |
+| License | Fannie Mae Terms and Conditions (all rights reserved; scraping and AI-training use prohibited without written consent) (redistribution: not allowed) |
 | Size (est.) | 1.0 GB; 40.0M tokens; text, low confidence |
 | Coverage | 2013 to present |
 | Updated | monthly (per publisher) |
@@ -31,7 +31,7 @@ What a person can do:
 3. 3. For loan-level reference data, register for free at https://datadynamics.fanniemae.com/data-dynamics/ (the registration is the person's own; do not automate it) and review its terms.
 4. 4. If consent is granted, download the documents listed on the CAS transactions page into one folder and record the date.
 
-## Licence
+## License
 
 [Fannie Mae Terms and Conditions (all rights reserved; scraping and AI-training use prohibited without written consent)](https://www.fanniemae.com/about-us/legal-disclosure). Redistribution: **not allowed**.
 
@@ -69,7 +69,7 @@ Rate limit: Cloudflare challenge (HTTP 403) on capitalmarkets.fanniemae.com; the
 
 None found. Searched: Only the Fannie Mae page (403).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

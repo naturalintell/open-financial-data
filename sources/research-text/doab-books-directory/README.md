@@ -13,7 +13,7 @@ Index of \~131,700 peer-reviewed open-access books and chapters from hundreds of
 | Homepage | [https://directory.doabooks.org](https://directory.doabooks.org) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Metadata CC0; linked books carry their own CC licences (redistribution: conditional) |
+| License | Metadata CC0; linked books carry their own CC licences (redistribution: conditional) |
 | Size (est.) | 660.0 MB; 12.0M tokens counted (40.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 1990s to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Index of \~131,700 peer-reviewed open-access books and chapters from hundreds of
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Metadata CC0; linked books carry their own CC licences](https://directory.doabooks.org/page/about). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: OAI-PMH \~1 request per second; publisher PDF hosts vary.
 - [Sickle (OAI-PMH client)](https://github.com/mloesch/sickle) (consulted, BSD-3-Clause): Resumption-token loop re-implemented with http helpers.
 - [oai-pmh protocol spec](https://www.openarchives.org/OAI/openarchivesprotocol.html) (consulted, open standard): verb=ListRecords with resumptionToken.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

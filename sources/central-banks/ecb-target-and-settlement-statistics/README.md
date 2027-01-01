@@ -13,7 +13,7 @@ Statistics on euro-area payment systems and securities settlement: volumes and v
 | Homepage | [https://data.ecb.europa.eu/data/datasets/PSS](https://data.ecb.europa.eu/data/datasets/PSS) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB reuse policy (attribution) (redistribution: conditional) |
+| License | ECB reuse policy (attribution) (redistribution: conditional) |
 | Size (est.) | 515.0 MB; 0 tokens counted (192.9M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1990 to present |
 | Updated | annual, semi-annual and monthly (TARGET balances) |
@@ -31,7 +31,7 @@ Statistics on euro-area payment systems and securities settlement: volumes and v
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB reuse policy (attribution)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: No fixed limit documented; requests are throttled to one per second 
 
 - [ECB Data Portal API documentation](https://data.ecb.europa.eu/help/api/overview) (used, ECB reuse policy): SDMX REST syntax.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The Dutch official publications as full-text XML: Staatsblad (laws and royal dec
 | Homepage | [https://repository.overheid.nl/](https://repository.overheid.nl/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (data.overheid.nl dataset 'Officiele bekendmakingen'); also no copyright under Auteurswet art. 11 (redistribution: open) |
+| License | CC0 1.0 (data.overheid.nl dataset 'Officiele bekendmakingen'); also no copyright under Auteurswet art. 11 (redistribution: open) |
 | Size (est.) | 7.8 GB; 315.0M tokens counted (350.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1995 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Dutch official publications as full-text XML: Staatsblad (laws and royal dec
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (data.overheid.nl dataset 'Officiele bekendmakingen'); also no copyright under Auteurswet art. 11](https://data.overheid.nl/dataset/officiele-bekendmakingen). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: No key and no stated limit. SRU pages of up to 1000 records; deep pa
 - [Handleiding SRU 2.0 (KOOP, v1.4, 2025-06)](https://data.overheid.nl/sites/default/files/dataset/50aecb9c-75b0-41d9-ae38-dedfad4ad507/resources/HandleidingSRU2.0.pdf) (used, CC0): Query syntax (c.product-area, w.publicatienaam, dt.date), 1000-record pages, gzd record schema with itemUrl manifestations.
 - [Overheid.nl: Bestanden en hergebruik](https://www.overheid.nl/help/officiele-bekendmakingen/bestanden-en-hergebruik) (consulted, CC0): States the API is preferred over scraping for bulk use; PDF is authentic, XML and HTML are services.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

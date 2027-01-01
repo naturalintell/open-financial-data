@@ -13,7 +13,7 @@ Every loan LendingClub funded from 2007 to the end of 2018: about 2.26 million r
 | Homepage | [https://huggingface.co/datasets/codesignal/lending-club-loan-accepted](https://huggingface.co/datasets/codesignal/lending-club-loan-accepted) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC0 (declared by the Hugging Face uploader); underlying data from LendingClub public statistics (redistribution: unknown) |
+| License | CC0 (declared by the Hugging Face uploader); underlying data from LendingClub public statistics (redistribution: unknown) |
 | Size (est.) | 1.7 GB; 670.0M tokens; tabular, medium confidence |
 | Coverage | 2007-06 to 2018-Q4 |
 | Updated | static (platform left public reporting in 2020) |
@@ -31,7 +31,7 @@ Every loan LendingClub funded from 2007 to the end of 2018: about 2.26 million r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 (declared by the Hugging Face uploader); underlying data from LendingClub public statistics](https://huggingface.co/datasets/codesignal/lending-club-loan-accepted). Redistribution: **unknown**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN; no key, supports Range.
 - [Kaggle wordsforthewise/lending-club](https://www.kaggle.com/datasets/wordsforthewise/lending-club) (consulted, CC0 on Kaggle): The original widely used copy (Kaggle account required); the HF copy is keyless.
 - [Hugging Face codesignal/lending-club-loan-accepted](https://huggingface.co/datasets/codesignal/lending-club-loan-accepted) (used, cc0-1.0 (label)): Direct CSV URL used by the fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

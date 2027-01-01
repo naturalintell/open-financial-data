@@ -13,7 +13,7 @@ Every Hacker News story, comment, Ask HN, Show HN, job posting and poll since Oc
 | Homepage | [https://huggingface.co/datasets/open-index/hacker-news](https://huggingface.co/datasets/open-index/hacker-news) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (mirror); underlying posts are user-contributed (redistribution: conditional) |
+| License | ODC-By 1.0 (mirror); underlying posts are user-contributed (redistribution: conditional) |
 | Size (est.) | 24.0 GB; 500.0M tokens; text, low confidence |
 | Coverage | 2006-10 to present |
 | Updated | monthly files rebuilt nightly; 5-minute live files for the current day |
@@ -31,7 +31,7 @@ Every Hacker News story, comment, Ask HN, Show HN, job posting and poll since Oc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (mirror); underlying posts are user-contributed](https://huggingface.co/datasets/open-index/hacker-news). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: Hugging Face CDN (anonymous downloads); the official Firebase API at
 - [HackerNews/API (official Firebase API docs)](https://github.com/HackerNews/API) (consulted, MIT (docs)): Source API (v0/item/\{id\}.json, maxitem.json); live maxitem checked at about 50.9M.
 - [HN BigQuery public dataset (bigquery-public-data.hacker\_news)](https://console.cloud.google.com/marketplace/product/y-combinator/hacker-news) (not used, CC BY): Requires a GCP account.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Full wikitext of every English Wikipedia page, in \~72 bz2 part files updated tw
 | Homepage | [https://dumps.wikimedia.org/enwiki/](https://dumps.wikimedia.org/enwiki/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-SA 4.0 and GFDL (redistribution: conditional) |
+| License | CC BY-SA 4.0 and GFDL (redistribution: conditional) |
 | Size (est.) | 2.9 GB; 210.0M tokens; text, medium confidence |
 | Coverage | 2001 to present |
 | Updated | twice monthly |
@@ -31,7 +31,7 @@ Full wikitext of every English Wikipedia page, in \~72 bz2 part files updated tw
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-SA 4.0 and GFDL](https://dumps.wikimedia.org/legal.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: Wikimedia asks for at most 2 parallel connections to dumps.wikimedia
 - [WikiExtractor](https://github.com/attardi/wikiextractor) (not used, AGPL-3.0): Standard wikitext-to-text extractor; AGPL so referenced only, use as a separate downstream tool.
 - [mwparserfromhell / mwxml](https://github.com/mediawiki-utilities/python-mwxml) (consulted, MIT): Streaming XML dump readers for the later parsing stage.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The co\_ann\_report component of the MNBVC Chinese corpus: about 40,000 annual r
 | Homepage | [https://huggingface.co/datasets/liwu/MNBVC/tree/main/co\_ann\_report](https://huggingface.co/datasets/liwu/MNBVC/tree/main/co_ann_report) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (dataset card) (redistribution: conditional) |
+| License | MIT (dataset card) (redistribution: conditional) |
 | Size (est.) | 6.4 GB; 1.6B tokens counted (3.3B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2009 to 2021 |
 | Updated | static (folder dated 2023-01-25) |
@@ -31,7 +31,7 @@ The co\_ann\_report component of the MNBVC Chinese corpus: about 40,000 annual r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT (dataset card)](https://huggingface.co/datasets/liwu/MNBVC). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: None documented for Hugging Face resolve URLs.
 
 - [MNBVC (Massive Never-ending BT Vast Chinese corpus)](https://github.com/esbatmop/MNBVC) (consulted, MIT): Project that publishes the corpus; nothing to adapt, plain Hub downloads.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

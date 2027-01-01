@@ -13,7 +13,7 @@ The master list of about 300 statistical releases that feed FRED and ALFRED (Emp
 | Homepage | [https://fred.stlouisfed.org/releases/calendar](https://fred.stlouisfed.org/releases/calendar) |
 | Access | api, free API key |
 | Difficulty | 2 of 5 |
-| Licence | FRED API terms of use (redistribution: conditional) |
+| License | FRED API terms of use (redistribution: conditional) |
 | Size (est.) | 6.0 MB; 1.8M tokens; tabular, low confidence |
 | Coverage | 1776-07-04 (API origin; real data from the 1910s) to present |
 | Updated | daily |
@@ -38,7 +38,7 @@ The master list of about 300 statistical releases that feed FRED and ALFRED (Emp
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FRED API terms of use](https://fred.stlouisfed.org/docs/api/terms_of_use.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: FRED API allows 120 requests per minute.
 - [FRED API v1 releases/dates documentation](https://fred.stlouisfed.org/docs/api/fred/releases_dates.html) (used, FRED terms): Parameters and pagination.
 - [mortada/fredapi](https://github.com/mortada/fredapi) (consulted, Apache-2.0): Python client; confirms realtime parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The quarterly refunding archive: Treasury's financing estimates and policy state
 | Homepage | [https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding](https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding) |
 | Access | scrape, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (17 USC 105) (redistribution: open) |
+| License | US Government work (17 USC 105) (redistribution: open) |
 | Size (est.) | 500.0 MB; 1.9M tokens; text, low confidence |
 | Coverage | 1982 to present |
 | Updated | quarterly (Feb, May, Aug, Nov) |
@@ -31,7 +31,7 @@ The quarterly refunding archive: Treasury's financing estimates and policy state
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (17 USC 105)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -77,7 +77,7 @@ Rate limit: none documented; throttled by the shared client
 - [Treasury quarterly refunding pages](https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding/quarterly-refunding-archives) (used, US Government): Index pages parsed for /system/files links.
 - [US Treasury TBAC archive scrapers on GitHub](https://github.com/search?q=TBAC+treasury+minutes&type=code) (not used, various): Only ad hoc notebooks found; none maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

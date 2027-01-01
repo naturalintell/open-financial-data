@@ -13,7 +13,7 @@ About 3,400 tables of Swedish official statistics: national accounts, CPI, labou
 | Homepage | [https://www.statistikdatabasen.scb.se/](https://www.statistikdatabasen.scb.se/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (redistribution: open) |
+| License | CC0 1.0 (redistribution: open) |
 | Size (est.) | 2.0 GB; 699.4M tokens; tabular, low confidence |
 | Coverage | 1860s to present |
 | Updated | continuous (per table) |
@@ -31,7 +31,7 @@ About 3,400 tables of Swedish official statistics: national accounts, CPI, labou
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0](https://www.scb.se/en/services/open-data-api/). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: 30 calls per 10 seconds; 150,000 cells per call
 
 - [SCB API guide](https://www.scb.se/en/services/open-data-api/api-for-the-statistical-database/) (used, CC0): Query format.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

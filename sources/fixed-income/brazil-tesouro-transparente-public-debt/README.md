@@ -13,7 +13,7 @@ Six Tesouro Transparente CKAN datasets on Brazilian public debt: the monthly sto
 | Homepage | [https://www.tesourotransparente.gov.br/temas/divida-publica-federal](https://www.tesourotransparente.gov.br/temas/divida-publica-federal) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) per CKAN metadata (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) per CKAN metadata (redistribution: conditional) |
 | Size (est.) | 14.2 MB; 5.8M tokens counted (6.5M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2017 (federal stock CSV, 166,082 rows to 2026); XLSX tables and state tables go further back to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Six Tesouro Transparente CKAN datasets on Brazilian public debt: the monthly sto
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL) per CKAN metadata](https://opendatacommons.org/licenses/odbl/). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: none documented
 - [Tesouro Transparente CKAN API](https://www.tesourotransparente.gov.br/ckan/api/3/action/package_list) (used, ODbL): Official CKAN endpoints; fetcher walks package\_show for each package.
 - [Tesouro Transparente open data portal](https://www.tesourotransparente.gov.br/ckan/dataset) (consulted, ODbL): Package list and documentation (in Portuguese).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

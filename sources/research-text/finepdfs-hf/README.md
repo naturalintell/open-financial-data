@@ -13,7 +13,7 @@ About 3 trillion tokens extracted from 475 million PDFs (105 Common Crawl snapsh
 | Homepage | [https://huggingface.co/datasets/HuggingFaceFW/finepdfs](https://huggingface.co/datasets/HuggingFaceFW/finepdfs) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use and per-document copyright (redistribution: conditional) |
+| License | ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use and per-document copyright (redistribution: conditional) |
 | Size (est.) | 640.0 GB; 98.0B tokens counted (140.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to 2025 |
 | Updated | one release (2025) |
@@ -31,7 +31,7 @@ About 3 trillion tokens extracted from 475 million PDFs (105 Common Crawl snapsh
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (dataset), subject to Common Crawl Terms of Use and per-document copyright](https://opendatacommons.org/licenses/by/1-0/). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: Keyless Hugging Face downloads.
 - [HuggingFace datatrove](https://github.com/huggingface/datatrove) (consulted, Apache-2.0): Extraction pipeline (Docling/rolmOCR); not needed to download.
 - [HF datasets-server API](https://huggingface.co/docs/dataset-viewer/rows) (used, Apache-2.0): Sampling endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

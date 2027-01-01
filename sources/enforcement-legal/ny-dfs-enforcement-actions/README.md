@@ -13,7 +13,7 @@ DFS consent orders, settlement agreements and orders against banks, trust compan
 | Homepage | [https://www.dfs.ny.gov/industry\_guidance/enforcement\_actions](https://www.dfs.ny.gov/industry_guidance/enforcement_actions) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | NY DFS General Disclaimer (non-commercial reproduction permitted) (redistribution: conditional) |
+| License | NY DFS General Disclaimer (non-commercial reproduction permitted) (redistribution: conditional) |
 | Size (est.) | 150.0 MB; 2.6M tokens; text, medium confidence |
 | Coverage | 2011 to present |
 | Updated | as announced |
@@ -31,7 +31,7 @@ DFS consent orders, settlement agreements and orders against banks, trust compan
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NY DFS General Disclaimer (non-commercial reproduction permitted)](https://www.dfs.ny.gov/disclaimer). Redistribution: **conditional**.
 
@@ -78,7 +78,7 @@ Rate limit: None documented.
 
 - [DFS enforcement actions pages](https://www.dfs.ny.gov/industry_guidance/enforcement_actions) (used, n/a): Parsed tables directly.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

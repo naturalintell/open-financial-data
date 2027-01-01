@@ -13,7 +13,7 @@ Official election returns assembled by MEDSL: precinct-level votes for President
 | Homepage | [https://electionlab.mit.edu/data](https://electionlab.mit.edu/data) |
 | Access | api, registration |
 | Difficulty | 3 of 5 |
-| Licence | CC0 1.0 for the data (Dataverse), citation requested (redistribution: open) |
+| License | CC0 1.0 for the data (Dataverse), citation requested (redistribution: open) |
 | Size (est.) | 12.4 GB; 5.1B tokens; tabular, low confidence |
 | Coverage | 1976 to 2024 |
 | Updated | after each election cycle (2026 returns by state are appearing) |
@@ -38,7 +38,7 @@ Official election returns assembled by MEDSL: precinct-level votes for President
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 for the data (Dataverse), citation requested](https://electionlab.mit.edu/data). Redistribution: **open**.
 
@@ -85,7 +85,7 @@ Rate limit: Dataverse default; the firewall returns 403 for the stock python-url
 - [MEDSL GitHub (election data and code)](https://github.com/MEDSL) (used, MIT/CC0): constituency-returns and county-returns repos are fetched as a guestbook-free fallback for older cuts (no licence file in those repos; the Dataverse copies are CC0). The 2018 and 2020 precinct repos are deprecated by MEDSL in favour of Dataverse.
 - [OpenElections](https://github.com/openelections) (consulted, varies per repo): State-by-state raw and cleaned results on GitHub, an alternative route that avoids the guestbook.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Monthly Excel workbooks of financial data reported by every registered FCM: segr
 | Homepage | [https://www.cftc.gov/MarketReports/financialfcmdata/index.htm](https://www.cftc.gov/MarketReports/financialfcmdata/index.htm) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US government work, public domain (redistribution: open) |
+| License | US government work, public domain (redistribution: open) |
 | Size (est.) | 6.1 MB; 1.8M tokens; tabular, medium confidence |
 | Coverage | 2003 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly Excel workbooks of financial data reported by every registered FCM: segr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US government work, public domain](https://www.cftc.gov/webpolicy/index.htm). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: None documented
 
 None found. Searched: GitHub and PyPI for CFTC FCM data scrapers; CFTC page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

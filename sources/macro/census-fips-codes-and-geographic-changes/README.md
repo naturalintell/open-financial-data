@@ -13,7 +13,7 @@ The authoritative code lists for US states, counties, county subdivisions, place
 | Homepage | [https://www.census.gov/library/reference/code-lists/ansi.html](https://www.census.gov/library/reference/code-lists/ansi.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 41.6 MB; 13.4M tokens; tabular, high confidence |
 | Coverage | 1970 to present |
 | Updated | annual, with change notes updated as boundary surveys are processed |
@@ -31,7 +31,7 @@ The authoritative code lists for US states, counties, county subdivisions, place
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -95,7 +95,7 @@ Rate limit: None documented; static files on www2.census.gov
 - [census.gov ANSI/FIPS code list pages](https://www.census.gov/library/reference/code-lists/ansi.html) (consulted, public domain): Pointed to the www2.census.gov/geo/docs/reference directories used here.
 - [uscensusbureau/citysdk and pytidycensus FIPS tables](https://github.com/mmann1123/pytidycensus) (not used, MIT): Re-package the same code lists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

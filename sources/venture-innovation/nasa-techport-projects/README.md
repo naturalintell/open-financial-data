@@ -13,7 +13,7 @@ One record per NASA-funded technology project (about 21,000): title, abstract, b
 | Homepage | [https://techport.nasa.gov/](https://techport.nasa.gov/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (NASA), open data (redistribution: open) |
+| License | US Government work (NASA), open data (redistribution: open) |
 | Size (est.) | 245.0 MB; 49.5M tokens counted (55.0M raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | 1990s to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record per NASA-funded technology project (about 21,000): title, abstract, b
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (NASA), open data](https://www.nasa.gov/nasa-brand-center/images-and-media/). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; the fetcher keeps the shared 0.2 s per-host throttl
 - [NASA TechPort API documentation](https://techport.nasa.gov/help/api) (consulted, public domain (US Gov)): Endpoint shapes taken from the official doc.
 - [nasa-openapi / techport clients on GitHub](https://github.com/search?q=techport+api&type=repositories) (not used, various): Small wrappers; the API is two GET endpoints so no client needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Public-domain scans of the standard 19th and early 20th century investor referen
 | Homepage | [https://archive.org/search?query=poor%27s+manual+of+railroads](https://archive.org/search?query=poor%27s+manual+of+railroads) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public domain (published before 1929) (redistribution: open) |
+| License | Public domain (published before 1929) (redistribution: open) |
 | Size (est.) | 315.0 MB; 80.0M tokens; mixed, medium confidence |
 | Coverage | 1868 to 1920 |
 | Updated | static |
@@ -31,7 +31,7 @@ Public-domain scans of the standard 19th and early 20th century investor referen
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain (published before 1929)](https://archive.org/about/terms.php). Redistribution: **open**.
 
@@ -80,7 +80,7 @@ Rate limit: none documented; polite single-threaded access
 - [internetarchive Python library / ia CLI](https://github.com/jjjake/internetarchive) (consulted, AGPL-3.0): Not copied (AGPL). The fetcher uses the documented advancedsearch and download endpoints directly.
 - [Internet Archive developer docs](https://archive.org/developers/) (used, n/a): Search and download endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

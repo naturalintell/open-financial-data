@@ -13,7 +13,7 @@ Serious Fraud Office documents on GOV.UK: case pages (investigations, prosecutio
 | Homepage | [https://www.gov.uk/government/organisations/serious-fraud-office](https://www.gov.uk/government/organisations/serious-fraud-office) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 1.8 MB; 261.9K tokens counted (270.0K raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2010 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Serious Fraud Office documents on GOV.UK: case pages (investigations, prosecutio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 

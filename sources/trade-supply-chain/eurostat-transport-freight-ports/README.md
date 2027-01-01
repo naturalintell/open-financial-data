@@ -13,7 +13,7 @@ About 280 Eurostat datasets in the maritime (mar\_\*), road freight (road\_go\_\
 | Homepage | [https://ec.europa.eu/eurostat/web/transport/database](https://ec.europa.eu/eurostat/web/transport/database) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU) (redistribution: open) |
+| License | CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU) (redistribution: open) |
 | Size (est.) | 2.7 GB; 640.0M tokens; tabular, low confidence |
 | Coverage | 1990 to present |
 | Updated | quarterly to annual, varies by dataset |
@@ -31,7 +31,7 @@ About 280 Eurostat datasets in the maritime (mar\_\*), road freight (road\_go\_\
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU)](https://ec.europa.eu/eurostat/help/copyright-notice). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: none documented; large datasets take several seconds to generate
 - [Eurostat SDMX 2.1 dissemination API and catalogue TOC](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api) (used, CC BY 4.0): TSV and compressed parameters; the older bulk file endpoint (files?file=data/X.tsv.gz) now returns HTTP 410.
 - [eurostat R package and pandasdmx](https://github.com/ropengov/eurostat) (consulted, BSD): Clients that call the same API; not usable without third-party installs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

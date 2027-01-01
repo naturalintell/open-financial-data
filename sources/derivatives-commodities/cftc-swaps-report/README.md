@@ -13,7 +13,7 @@ Weekly workbook summarising the US swaps market from swap data repository (SDR) 
 | Homepage | [https://www.cftc.gov/MarketReports/SwapsReports/index.htm](https://www.cftc.gov/MarketReports/SwapsReports/index.htm) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 58.0 MB; 5.0M tokens; tabular, medium confidence |
 | Coverage | 2012-11 to present |
 | Updated | weekly (Wednesday) |
@@ -31,7 +31,7 @@ Weekly workbook summarising the US swaps market from swap data repository (SDR) 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cftc.gov/webpolicy/index.htm). Redistribution: **open**.
 
@@ -84,7 +84,7 @@ Rate limit: None documented; fetcher throttles to 5 requests/s per host
 
 - [CFTC Swaps Report Data Dictionary and Explanatory Notes](https://www.cftc.gov/MarketReports/SwapsReports/DataDictionary/index.htm) (consulted, US Government work): Official field definitions for the workbooks.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

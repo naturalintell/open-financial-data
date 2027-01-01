@@ -13,7 +13,7 @@ Capture lists (timestamp, original URL, digest, length) and archived HTML for is
 | Homepage | [https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md](https://github.com/internetarchive/wayback/blob/master/wayback-cdx-server/README.md) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Internet Archive terms of use; page content is copyright of the issuer (redistribution: not allowed) |
+| License | Internet Archive terms of use; page content is copyright of the issuer (redistribution: not allowed) |
 | Size (est.) | 90.0 GB; 1.0B tokens counted (2.6B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1996 to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Capture lists (timestamp, original URL, digest, length) and archived HTML for is
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Internet Archive terms of use; page content is copyright of the issuer](https://archive.org/about/terms.php). Redistribution: **not allowed**.
 
@@ -75,7 +75,7 @@ Rate limit: No key; Internet Archive asks for about 1 request per second per cli
 - [waybackpy](https://github.com/akamhy/waybackpy) (consulted, MIT): Python wrapper for CDX and availability APIs.
 - [wayback-machine-downloader](https://github.com/hartator/wayback-machine-downloader) (consulted, MIT): Ruby site downloader using the same endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

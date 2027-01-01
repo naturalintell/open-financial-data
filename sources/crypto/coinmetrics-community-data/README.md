@@ -13,7 +13,7 @@ One CSV per crypto asset (about 2,260) holding daily on-chain and market metrics
 | Homepage | [https://github.com/coinmetrics/data](https://github.com/coinmetrics/data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (redistribution: conditional) |
+| License | CC BY-NC 4.0 (redistribution: conditional) |
 | Size (est.) | 186.7 MB; 79.0M tokens; tabular, high confidence |
 | Coverage | 2009-01-03 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One CSV per crypto asset (about 2,260) holding daily on-chain and market metrics
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Redistribution: **conditional**.
 
@@ -70,7 +70,7 @@ Rate limit: GitHub raw file limits only; the whole repository is also one zip (m
 - [coinmetrics/data generator scripts](https://github.com/coinmetrics/data/tree/master/scripts) (consulted, see repo (data CC BY-NC 4.0)): Node scripts that regenerate the CSVs from the Coin Metrics API; not needed since the CSVs are published.
 - [coinmetrics-api-client](https://github.com/coinmetrics/api-client-python) (not used, MIT): Official client for the (keyed) API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

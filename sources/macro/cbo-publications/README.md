@@ -6,14 +6,14 @@ Congressional Budget Office · US · [Macro & national statistics](../)
 
 CBO's analytic text: Budget and Economic Outlook reports, long-term budget outlooks, cost estimates for nearly every bill reported by a committee, distributional analyses, testimony and working papers, from 1975. One record is a publication page with its PDF. It is the main unique text corpus on how fiscal, health and tax legislation was scored.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.cbo.gov/about/products](https://www.cbo.gov/about/products) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 1.5 GB; 60.0M tokens; text, low confidence |
 | Coverage | 1975 to present |
 | Updated | daily |
@@ -24,7 +24,7 @@ CBO's analytic text: Budget and Economic Outlook reports, long-term budget outlo
 
 There is no fetcher. cbo.gov returns 403 with an x-datadome challenge to non-browser clients. A human could download publications in a browser, ask CBO Communications for a bulk export, or use the Internet Archive and Congress.gov links (which point back to cbo.gov).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.cbo.gov/about/website-policies). Redistribution: **open**.
 
@@ -72,7 +72,7 @@ Rate limit: Not documented
 - [US-CBO GitHub organisation](https://github.com/US-CBO) (consulted, Public domain (US Gov)): Data and model code only; report text is not mirrored. Data are covered by cbo-data.
 - [CBO RSS feeds](https://www.cbo.gov/publications/all/rss.xml) (not used, US Government work): Behind the same bot protection (403).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

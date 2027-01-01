@@ -6,14 +6,14 @@ China National Intellectual Property Administration · CN · [Venture, startups 
 
 Chinese invention, utility-model and design publications (\~20M documents; the largest office by volume). Official search (PSS) is interactive with CAPTCHA; bulk data is distributed by agreement or through third-party aggregators.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://pss-system.cponline.cnipa.gov.cn](https://pss-system.cponline.cnipa.gov.cn) |
 | Access | portal, registration |
 | Difficulty | 5 of 5 |
-| Licence | CNIPA terms (not verified) (redistribution: unknown) |
+| License | CNIPA terms (not verified) (redistribution: unknown) |
 | Size (est.) | 150.0 GB; 30.0B tokens counted (60.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1985 to present |
 | Updated | weekly |
@@ -28,7 +28,7 @@ What a person can do:
 
 1. Request bulk data from the CNIPA data service or use a licensed aggregator; the PSS portal needs login and CAPTCHA, which this directory never completes.
 
-## Licence
+## License
 
 [CNIPA terms (not verified)](https://www.cnipa.gov.cn). Redistribution: **unknown**.
 

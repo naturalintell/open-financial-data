@@ -13,7 +13,7 @@ Place-level economic mobility data built from de-identified tax and census recor
 | Homepage | [https://opportunityinsights.org/data/](https://opportunityinsights.org/data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Mixed: Opportunity Insights terms not stated on the data page (citation requested); Social Capital files under a Meta Platforms custom licence (redistribution: conditional) |
+| License | Mixed: Opportunity Insights terms not stated on the data page (citation requested); Social Capital files under a Meta Platforms custom licence (redistribution: conditional) |
 | Size (est.) | 128.6 MB; 49.0M tokens; tabular, high confidence |
 | Coverage | 1978 to 2018 |
 | Updated | static releases (2018 onward, Social Capital Atlas 2022) |
@@ -31,7 +31,7 @@ Place-level economic mobility data built from de-identified tax and census recor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed: Opportunity Insights terms not stated on the data page (citation requested); Social Capital files under a Meta Platforms custom licence](https://opportunityinsights.org/data/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None documented; static files (Social Capital files on data.humdata.
 - [OpportunityInsights/EconomicTracker and data-library repos](https://github.com/OpportunityInsights) (consulted, MIT / CC BY 4.0): Source of the Economic Tracker (separate source) and codebooks.
 - [Opportunity Atlas data documentation](https://opportunityatlas.org/) (consulted, CC BY 4.0): Variable definitions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

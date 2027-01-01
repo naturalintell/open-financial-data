@@ -13,7 +13,7 @@ The federal register of every approved information collection (form, report, rec
 | Homepage | [https://www.reginfo.gov/public/do/PRAXML](https://www.reginfo.gov/public/do/PRAXML) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 108.0 MB; 2.5M tokens; mixed, medium confidence |
 | Coverage | current active inventory (older ICRs via the PRA search UI) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The federal register of every approved information collection (form, report, rec
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.reginfo.gov/public/jsp/Utilities/disclaimer.myjsp). Redistribution: **open**.
 
@@ -97,7 +97,7 @@ Rate limit: No key. Four large XML files regenerated daily; one request each.
 - [reginfo.gov XML Reports (official)](https://www.reginfo.gov/public/do/PRAXML) (used, public domain): Official daily XML dumps; schema at https://www.reginfo.gov/public/xml/PRAPWS.xsd.
 - [reginfo.gov ICR search UI and ICR\_info](https://www.reginfo.gov/public/jsp/PRA/ICR_info.jsp) (consulted, public domain): Describes the data elements.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

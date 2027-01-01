@@ -13,7 +13,7 @@ Pre-2018 HMDA nationwide all-records files: one row per mortgage application or 
 | Homepage | [https://www.consumerfinance.gov/data-research/hmda/historic-data/](https://www.consumerfinance.gov/data-research/hmda/historic-data/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) / public HMDA data (redistribution: open) |
+| License | US Government work (public domain) / public HMDA data (redistribution: open) |
 | Size (est.) | 32.3 GB; 15.2B tokens; tabular, medium confidence |
 | Coverage | 2007 to 2017 |
 | Updated | static archive (final 2017 release) |
@@ -31,7 +31,7 @@ Pre-2018 HMDA nationwide all-records files: one row per mortgage application or 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain) / public HMDA data](https://www.consumerfinance.gov/data-research/hmda/). Redistribution: **open**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; 11 files of 0.18-0.45 GB (codes) or 1.0-1.7 GB (lab
 
 - [cfpb/HMDA\_Data\_Science\_Kit](https://github.com/cfpb/HMDA_Data_Science_Kit) (consulted, CC0-1.0): Documents the historic file layout and download locations.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

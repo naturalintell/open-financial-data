@@ -13,7 +13,7 @@ The SNB statistical data portal: 237 cubes covering policy rate and SARON, monet
 | Homepage | [https://data.snb.ch/en](https://data.snb.ch/en) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | SNB copyright notice (non-commercial use, source cited) (redistribution: conditional) |
+| License | SNB copyright notice (non-commercial use, source cited) (redistribution: conditional) |
 | Size (est.) | 213.0 MB; 101.0M tokens; tabular, medium confidence |
 | Coverage | 1900 to present |
 | Updated | daily to quarterly |
@@ -31,7 +31,7 @@ The SNB statistical data portal: 237 cubes covering policy rate and SARON, monet
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SNB copyright notice (non-commercial use, source cited)](https://www.snb.ch/en/srv/disclaimer_copyright). Redistribution: **conditional**.
 
@@ -71,7 +71,7 @@ Rate limit: None documented; the server is slow, about 3 s per cube
 - [SNB data portal API help](https://data.snb.ch/en/help) (used, SNB terms): Documented /api/cube/\<id\>/data/csv endpoints.
 - [snb-api / pysnb clients](https://pypi.org/search/?q=snb) (consulted, various): Searched; plain GETs are enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

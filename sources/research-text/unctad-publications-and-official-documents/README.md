@@ -6,14 +6,14 @@ United Nations Conference on Trade and Development · Global · [Research, news 
 
 English PDFs linked from the 2,313 publication pages of unctad.org: flagship reports (World Investment Report, Trade and Development Report, Review of Maritime Transport, Digital Economy Report, Technology and Innovation Report, World of Debt), Investment Policy Reviews, commodities and competition law peer reviews, discussion papers and technical notes. Long-form analysis of FDI, sovereign debt, trade, commodities and development finance.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://unctad.org/publications](https://unctad.org/publications) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | United Nations copyright, all rights reserved (UN Terms of Use) (redistribution: not allowed) |
+| License | United Nations copyright, all rights reserved (UN Terms of Use) (redistribution: not allowed) |
 | Size (est.) | 6.0 GB; 160.0M tokens; text, low confidence |
 | Coverage | 1995 to present |
 | Updated | weekly |
@@ -24,7 +24,7 @@ English PDFs linked from the 2,313 publication pages of unctad.org: flagship rep
 
 There is no fetcher. unctad.org now answers automated clients with a Cloudflare "Just a moment" browser challenge, seen on 2026-12-20, on the sitemap and the publication pages alike. A fetcher would have to get past that check, which this directory does not do. A person can download each publication from https://unctad.org/publications; the UN Digital Library (digitallibrary.un.org) holds many of the same documents.
 
-## Licence
+## License
 
 [United Nations copyright, all rights reserved (UN Terms of Use)](https://unctad.org/copyright). Redistribution: **not allowed**.
 
@@ -70,7 +70,7 @@ Rate limit: No limit stated; robots.txt allows /publication/ and /system/files/.
 
 None found. Searched: GitHub for unctad scraper and sitemap crawlers; UNCTAD publication pages; no official bulk dump or API for documents found (UNCTADstat is the data API, see leads).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Verbatim reports (VLOS XML) of every plenary sitting and committee debate of the
 | Homepage | [https://opendata.tweedekamer.nl/](https://opendata.tweedekamer.nl/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (Tweede Kamer open data: content and API data) (redistribution: open) |
+| License | CC0 1.0 (Tweede Kamer open data: content and API data) (redistribution: open) |
 | Size (est.) | 240.0 MB; 39.6M tokens counted (66.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 2013 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Verbatim reports (VLOS XML) of every plenary sitting and committee debate of the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (Tweede Kamer open data: content and API data)](https://opendata.tweedekamer.nl/disclaimer). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No key; OData page size 250. The service tolerates sequential reques
 - [Tweede Kamer Open Data Portal (official)](https://opendata.tweedekamer.nl/) (used, CC0 1.0 (portal disclaimer)): Documentation for the OData v4 service and the VLOS report schema.
 - [tkapi (Python wrapper for the Tweede Kamer API)](https://github.com/openkamer/tkapi) (consulted, no LICENSE file found at re-check time (previously stated as MIT, unverified)): Community client; the fetcher only needs the Verslag endpoints so it does not depend on it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

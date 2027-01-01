@@ -6,14 +6,14 @@ Financial Ombudsman Service (FOS) · GB · [Insurance](../)
 
 Per-firm complaint statistics published by the UK Financial Ombudsman: for each named group (banks, insurers, brokers, lenders) the number of new and resolved complaints, the uphold rate and early-resolution outcomes, in half-yearly business workbooks since 2021 and quarterly product-level complaint tables, plus annual data workbooks and the narrative pages around them. It is a firm-level conduct-risk and claims-handling signal for UK insurers and banks, and the complement to the decision texts catalogued as uk-fos-ombudsman-decisions.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/our-insight) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | Financial Ombudsman Service website terms (copyright reserved) (redistribution: not allowed) |
+| License | Financial Ombudsman Service website terms (copyright reserved) (redistribution: not allowed) |
 | Size (est.) | 10.0 MB; 0 tokens counted (1.0M raw; the rest overlaps another source); mixed, low confidence |
 | Coverage | 2014 (quarterly product data) to 2026 |
 | Updated | quarterly and half-yearly |
@@ -24,7 +24,7 @@ Per-firm complaint statistics published by the UK Financial Ombudsman: for each 
 
 There is no fetcher. FOS legal policy (https://www.financial-ombudsman.org.uk/legal-policy, read 2026-12-11): the FOS owns the copyright, extracts may be downloaded and printed for personal use only, and you must not reproduce the material or store any part of the site in any other website or public or private electronic retrieval system without prior permission. Building a corpus from the complaints-data workbooks is exactly that storage. A human could write to the FOS press or data team asking for permission or a data licence, and add a loader once permission is given.
 
-## Licence
+## License
 
 [Financial Ombudsman Service website terms (copyright reserved)](https://www.financial-ombudsman.org.uk/legal-policy). Redistribution: **not allowed**.
 
@@ -64,7 +64,7 @@ Rate limit: None published; static files linked from about 40 pages under /our-i
 
 - [FOS data and insight pages](https://www.financial-ombudsman.org.uk/data-insight) (used, FOS terms): Page structure; direct file links under /files/\<id\>/.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

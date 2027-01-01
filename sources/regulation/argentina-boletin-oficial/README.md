@@ -13,7 +13,7 @@ One record is one piece of national normativa (law, decree, resolution, disposit
 | Homepage | [https://www.boletinoficial.gob.ar/](https://www.boletinoficial.gob.ar/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Mirror card declares Apache-2.0; underlying normativa are Argentine official acts (redistribution: conditional) |
+| License | Mirror card declares Apache-2.0; underlying normativa are Argentine official acts (redistribution: conditional) |
 | Size (est.) | 2.1 GB; 32.0M tokens counted (40.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1893 (mirror, normativa); 2010 (live site listings) to present (mirror refreshed daily) |
 | Updated | daily (business days) |
@@ -31,7 +31,7 @@ One record is one piece of national normativa (law, decree, resolution, disposit
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mirror card declares Apache-2.0; underlying normativa are Argentine official acts](https://huggingface.co/datasets/marianbasti/boletin-oficial-argentina). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: Hugging Face CDN for the mirror; the live site's F5 firewall answere
 - [Boletin Oficial site structure and JSON scroll endpoint](https://www.boletinoficial.gob.ar/) (used, n/a): Listing, /seccion/actualizar and detalleAviso patterns read from the site's own pages and JavaScript.
 - [datos.gob.ar boletin oficial datasets](https://datos.gob.ar/) (consulted, CC-BY (portal default)): May hold metadata extracts; not checked in depth.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

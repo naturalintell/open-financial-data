@@ -13,7 +13,7 @@ Country-level annual and quarterly statistics for institutions for occupational 
 | Homepage | [https://www.eiopa.europa.eu/tools-and-data/occupational-pensions-statistics\_en](https://www.eiopa.europa.eu/tools-and-data/occupational-pensions-statistics_en) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EIOPA legal notice (reuse with attribution, Decision 2011/833/EU) (redistribution: conditional) |
+| License | EIOPA legal notice (reuse with attribution, Decision 2011/833/EU) (redistribution: conditional) |
 | Size (est.) | 25.4 MB; 7.5M tokens; tabular, high confidence |
 | Coverage | 2016 to 2026 |
 | Updated | quarterly / annual |
@@ -31,7 +31,7 @@ Country-level annual and quarterly statistics for institutions for occupational 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EIOPA legal notice (reuse with attribution, Decision 2011/833/EU)](https://www.eiopa.europa.eu/legal-notice_en). Redistribution: **conditional**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; the CMS /document/download endpoint returns 429 und
 
 - [EIOPA statistics pages](https://www.eiopa.europa.eu/tools-and-data/occupational-pensions-statistics_en) (used, EIOPA legal notice): CSV links read from the official page.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

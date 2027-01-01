@@ -13,7 +13,7 @@ Monthly and annual prices and price indices for about 70 commodities since 1960 
 | Homepage | [https://www.worldbank.org/en/research/commodity-markets](https://www.worldbank.org/en/research/commodity-markets) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (World Bank Open Data terms) (redistribution: open) |
+| License | CC BY 4.0 (World Bank Open Data terms) (redistribution: open) |
 | Size (est.) | 1.3 MB; 230.0K tokens; tabular, medium confidence |
 | Coverage | 1960 to present |
 | Updated | monthly (2nd business day); outlook in April and October |
@@ -31,7 +31,7 @@ Monthly and annual prices and price indices for about 70 commodities since 1960 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (World Bank Open Data terms)](https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets). Redistribution: **open**.
 
@@ -99,7 +99,7 @@ Rate limit: None documented
 - [World Bank Pink Sheet landing page and CMO data files](https://www.worldbank.org/en/research/commodity-markets) (used, CC BY 4.0): Official files; links scraped as the hash path changes monthly.
 - [wbgapi / wbdata (PyPI)](https://github.com/tgherzog/wbgapi) (not used, MIT): Clients for the WDI indicator API; the Pink Sheet is not an API dataset.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

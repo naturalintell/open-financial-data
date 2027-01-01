@@ -13,7 +13,7 @@ Every public OCC enforcement action since 1989 (about 6,100): cease-and-desist o
 | Homepage | [https://apps.occ.gov/EASearch](https://apps.occ.gov/EASearch) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 900.0 MB; 50.0M tokens; text, medium confidence |
 | Coverage | 1989 to present |
 | Updated | monthly (third Thursday release) |
@@ -31,7 +31,7 @@ Every public OCC enforcement action since 1989 (about 6,100): cease-and-desist o
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.occ.gov/about/policies/web-privacy-policy.html). Redistribution: **open**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented. Server-rendered table is slow: \~3 s for page 0 and
 - [OCC OTS enforcement order listing (xlsx)](https://occ.gov/static/ots/enforcement/ots-enforcement-order-listing.xlsx) (consulted, public domain): Legacy OTS-era orders listing; fetch separately for pre-2011 thrift actions.
 - [GitHub search for OCC enforcement scrapers](https://github.com/search?q=occ+enforcement+actions+scraper) (not used, varies): Nothing maintained found; the table is simple HTML.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

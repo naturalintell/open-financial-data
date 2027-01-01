@@ -6,14 +6,14 @@ Australian Financial Complaints Authority · AU · [Credit & lending](../)
 
 Monthly-updated public dashboard of AFCA complaint data since 1 November 2018 for every member with four or more complaints in 12 months: complaints received and closed by firm, business size, product and service (consumer loans, credit cards, motor vehicle insurance, superannuation, investments), issue, stage reached (referral, case management, determination), outcome and complainant location (postcode). Compare-firms and trend views exist. It is the Australian counterpart of the UK FOS and FCA complaints tables.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://data.afca.org.au/](https://data.afca.org.au/) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | AFCA website terms (public dashboard) (redistribution: unknown) |
+| License | AFCA website terms (public dashboard) (redistribution: unknown) |
 | Size (est.) | 50.0 MB; 8.0M tokens; tabular, low confidence |
 | Coverage | 2018-11 to 2026-11 |
 | Updated | monthly |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Ask AFCA (via https://www.afca.org.au/about-afca/contact-us) whether a flat-file export or data-sharing arrangement exists; none is advertised.
 3. 3. A browser-automation export would defeat the Cloudflare/BI protections and is not attempted.
 
-## Licence
+## License
 
 [AFCA website terms (public dashboard)](https://www.afca.org.au/members/about-the-afca-datacube). Redistribution: **unknown**.
 
@@ -69,7 +69,7 @@ Rate limit: Cloudflare challenge on data.afca.org.au
 
 - [AFCA Open Data (afcaopendata.org)](https://www.afcaopendata.org/) (consulted, unknown): States it matches determinations to 'AFCA Datacube July 2021 to August 2026' complaint counts, so some third party extracts Datacube numbers.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

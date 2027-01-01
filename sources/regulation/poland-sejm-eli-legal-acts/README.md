@@ -13,7 +13,7 @@ One record is a Polish legal act (statute, regulation, uniform text) from the Jo
 | Homepage | [https://api.sejm.gov.pl/eli.html](https://api.sejm.gov.pl/eli.html) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Public legal texts (Polish Copyright Act art. 4: official documents are not protected) (redistribution: open) |
+| License | Public legal texts (Polish Copyright Act art. 4: official documents are not protected) (redistribution: open) |
 | Size (est.) | 9.6 GB; 105.0M tokens; text, low confidence |
 | Coverage | 1918 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One record is a Polish legal act (statute, regulation, uniform text) from the Jo
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public legal texts (Polish Copyright Act art. 4: official documents are not protected)](https://api.sejm.gov.pl/). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No key; none published. Be gentle: one request per act.
 - [Sejm API documentation (ELI)](https://api.sejm.gov.pl/eli.html) (used, public): Endpoints and fields.
 - [Polish Legal Acts / ELI datasets on GitHub and Hugging Face](https://huggingface.co/datasets?search=polish+legal) (not used, mixed): Derived datasets; the API is the primary source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

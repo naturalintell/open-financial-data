@@ -13,7 +13,7 @@ One row per ECB speech, interview or keynote by Executive Board members and Gove
 | Homepage | [https://www.ecb.europa.eu/press/key/html/downloads.en.html](https://www.ecb.europa.eu/press/key/html/downloads.en.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB website terms (free use with ECB cited as source) (redistribution: conditional) |
+| License | ECB website terms (free use with ECB cited as source) (redistribution: conditional) |
 | Size (est.) | 58.9 MB; 3.9M tokens counted (12.9M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 1997 to present |
 | Updated | continuous (file regenerated with each new speech) |
@@ -31,7 +31,7 @@ One row per ECB speech, interview or keynote by Executive Board members and Gove
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB website terms (free use with ECB cited as source)](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -84,7 +84,7 @@ Rate limit: None documented; one file
 - [ECB official speeches download](https://www.ecb.europa.eu/press/key/html/downloads.en.html) (used, ECB reuse policy): The official bulk CSV is the source; the fetcher just reads it.
 - [ECB-Speeches datasets on GitHub/Kaggle](https://github.com/topics/ecb-speeches) (consulted, various): Community repos mostly re-download this same CSV or scrape the pages; not needed.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

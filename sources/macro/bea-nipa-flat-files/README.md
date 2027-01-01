@@ -13,7 +13,7 @@ Every NIPA series (GDP and components, personal income and outlays, PCE price in
 | Homepage | [https://apps.bea.gov/national/Release/TXT/](https://apps.bea.gov/national/Release/TXT/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 85.6 MB; 32.8M tokens counted (41.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1929 to present |
 | Updated | monthly (several times per release cycle) |
@@ -31,7 +31,7 @@ Every NIPA series (GDP and components, personal income and outlays, PCE price in
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.bea.gov/about/policies-and-information). Redistribution: **open**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented
 - [BEA NIPA flat file release page](https://apps.bea.gov/national/Release/TXT/) (used, US Government work): Official flat files; fetcher downloads them directly.
 - [beaapi](https://github.com/us-bea/beaapi) (consulted, MIT): API client for the same NIPA data, requires a key.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

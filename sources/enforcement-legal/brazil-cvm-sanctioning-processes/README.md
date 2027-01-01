@@ -13,7 +13,7 @@ Open register of CVM administrative sanctioning proceedings: process number, sub
 | Homepage | [https://dados.cvm.gov.br/dataset/processo-sancionador](https://dados.cvm.gov.br/dataset/processo-sancionador) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Data Commons Open Database License (ODbL) (redistribution: conditional) |
+| License | Open Data Commons Open Database License (ODbL) (redistribution: conditional) |
 | Size (est.) | 608.1 KB; 155.0K tokens; text, high confidence |
 | Coverage | 2013 (opening dates of proceedings still listed; not a full historical archive) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Open register of CVM administrative sanctioning proceedings: process number, sub
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Data Commons Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: None published
 
 None found. Searched: GitHub for CVM processo sancionador scrapers; the portal zip is the open source, the full decisions are only on the CVM web search.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

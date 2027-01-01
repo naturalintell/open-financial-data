@@ -13,7 +13,7 @@ Monthly Australian merchandise exports (by SITC commodity, destination country a
 | Homepage | [https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods](https://www.abs.gov.au/statistics/economy/international-trade/international-trade-goods) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 International (redistribution: open) |
+| License | Creative Commons Attribution 4.0 International (redistribution: open) |
 | Size (est.) | 1.7 GB; 312.0M tokens counted (780.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1993 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ Monthly Australian merchandise exports (by SITC commodity, destination country a
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0 International](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: None documented; a full year of one flow (\~32 MB) returns in \~7 se
 - [readabs (R) / abs-python wrappers](https://github.com/MattCowgill/readabs) (not used, MIT): Wrappers over the older catalogue spreadsheets; plain requests are simpler for the SDMX API.
 - [pandasdmx](https://github.com/dr-leo/pandaSDMX) (not used, Apache-2.0): Generic client; unnecessary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

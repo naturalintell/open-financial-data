@@ -13,7 +13,7 @@ Harmonised project-level data from the major voluntary carbon registries (Verra 
 | Homepage | [https://gspp.berkeley.edu/berkeley-carbon-trading-project/offsets-database](https://gspp.berkeley.edu/berkeley-carbon-trading-project/offsets-database) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 12.1 MB; 4.0M tokens; tabular, high confidence |
 | Coverage | 1996 to present |
 | Updated | every two months |
@@ -31,7 +31,7 @@ Harmonised project-level data from the major voluntary carbon registries (Verra 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://gspp.berkeley.edu/berkeley-carbon-trading-project/offsets-database). Redistribution: **conditional**.
 
@@ -67,7 +67,7 @@ Rate limit: None; one 17 MB Excel download per release.
 
 - [Berkeley Carbon Trading Project database page (official)](https://gspp.berkeley.edu/berkeley-carbon-trading-project/offsets-database) (used, CC BY 4.0): Download link pattern and sheet structure.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

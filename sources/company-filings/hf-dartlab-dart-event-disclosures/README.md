@@ -13,7 +13,7 @@ One Parquet file per filing day (about 2,923 filing days, 2015-01 to 2026-12, pl
 | Homepage | [https://huggingface.co/datasets/eddmpython/dartlab-data/tree/main/dart/allFilings](https://huggingface.co/datasets/eddmpython/dartlab-data/tree/main/dart/allFilings) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC-BY-4.0 (dataset card) (redistribution: conditional) |
+| License | CC-BY-4.0 (dataset card) (redistribution: conditional) |
 | Size (est.) | 13.3 GB; 2.3B tokens counted (2.7B raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2015 to present |
 | Updated | daily (repo updated continuously; last modified Dec 2026) |
@@ -31,7 +31,7 @@ One Parquet file per filing day (about 2,923 filing days, 2015-01 to 2026-12, pl
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC-BY-4.0 (dataset card)](https://huggingface.co/datasets/eddmpython/dartlab-data). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented for Hugging Face resolve URLs; the fetcher uses the 
 - [DartLab (eddmpython/dartlab) and its data repo](https://github.com/eddmpython/dartlab) (consulted, Apache-2.0 (GitHub repo); data card CC-BY-4.0): Produces and consumes these Parquet files; the fetcher only needs the Hub tree and resolve URLs.
 - [dart-fss (josw123/dart-fss)](https://github.com/josw123/dart-fss) (consulted, MIT (per GitHub project; not re-checked)): OpenDART client for the official-key route (korea-dart); not needed here.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

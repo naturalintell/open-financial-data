@@ -13,7 +13,7 @@ The narrative annual reports (individual and consolidated vyrocne spravy) that S
 | Homepage | [https://www.registeruz.sk/cruz-public/home/api](https://www.registeruz.sk/cruz-public/home/api) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | CC0 1.0 (open data of the Register of Financial Statements) (redistribution: open) |
+| License | CC0 1.0 (open data of the Register of Financial Statements) (redistribution: open) |
 | Size (est.) | 397.0 GB; 1.1B tokens; text, low confidence |
 | Coverage | 2014 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The narrative annual reports (individual and consolidated vyrocne spravy) that S
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC0 1.0 (open data of the Register of Financial Statements)](https://www.registeruz.sk/cruz-public/home/api). Redistribution: **open**.
 
@@ -71,7 +71,7 @@ Rate limit: None published; the fetcher uses the shared host throttle (a few req
 - [RegisterUZ open API (official)](https://www.registeruz.sk/cruz-public/home/api) (used, CC0): vyrocne-spravy list and vyrocna-sprava detail endpoints; attachment URL found from the portal's download links (/domain/financialreport/attachment/\{id\}) and verified.
 - [slovakia-registeruz (this repo)](https://www.registeruz.sk/cruz-public/home/api) (consulted, CC0): Structured statements from the same API; its leads named the annual-reports endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

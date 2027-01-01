@@ -13,7 +13,7 @@ Quarterly nominal and real house price indexes, personal disposable income and r
 | Homepage | [https://www.dallasfed.org/research/international/houseprice](https://www.dallasfed.org/research/international/houseprice) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Dallas Fed website disclaimer: reproduction allowed if credited and not for private gain; cite Mack and Martinez-Garcia (2011) (redistribution: conditional) |
+| License | Dallas Fed website disclaimer: reproduction allowed if credited and not for private gain; cite Mack and Martinez-Garcia (2011) (redistribution: conditional) |
 | Size (est.) | 1.0 MB; 75.0K tokens counted (150.0K raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1975 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly nominal and real house price indexes, personal disposable income and r
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Dallas Fed website disclaimer: reproduction allowed if credited and not for private gain; cite Mack and Martinez-Garcia (2011)](https://www.dallasfed.org/fed/disclaimer). Redistribution: **conditional**.
 
@@ -68,7 +68,7 @@ Rate limit: None documented
 - [Dallas Fed International House Price Database page](https://www.dallasfed.org/research/international/houseprice) (used, terms of use): Official workbooks.
 - [Mack and Martinez-Garcia (2011), Dallas Fed Globalization Institute working paper 99 (database methodology)](https://www.dallasfed.org/~/media/documents/research/international/wpapers/2011/0099.pdf) (consulted, terms of use): Methodology.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

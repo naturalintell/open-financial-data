@@ -13,7 +13,7 @@ A continuously rebuilt graph of about 4 million entities (1.3M screening targets
 | Homepage | [https://www.opensanctions.org/datasets/](https://www.opensanctions.org/datasets/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY-NC 4.0 (bulk data); commercial licence available (redistribution: conditional) |
+| License | CC BY-NC 4.0 (bulk data); commercial licence available (redistribution: conditional) |
 | Size (est.) | 3.1 GB; 600.0M tokens counted (1.0B raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | current state (daily snapshots from 2021) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ A continuously rebuilt graph of about 4 million entities (1.3M screening targets
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY-NC 4.0 (bulk data); commercial licence available](https://www.opensanctions.org/licensing/). Redistribution: **conditional**.
 
@@ -61,7 +61,7 @@ Rate limit: Static files on GCS; no limit. Free for non-commercial use under CC 
 - joins on [GLEIF LEI Golden Copy (Level 1 entity reference data)](../../entities-ownership/gleif-lei/) — LEI
 - joins on [ICIJ Offshore Leaks Database](../../entities-ownership/icij-offshore-leaks/) — entity name
 - joins on [OpenCorporates (global company database)](../../entities-ownership/opencorporates/) — company registration number
-- derived from `world-bank-debarred-firms` (not yet catalogued) — Debarment lists of multilateral banks are included.
+- derived from `world-bank-debarred-firms` (not yet listed) — Debarment lists of multilateral banks are included.
 - [EBA Register of Payment and Electronic Money Institutions (PSD2 golden copy)](../../banking/eba-psd2-payment-institutions-register/) complements this source — entity name
 - [ASIC registers on data.gov.au (companies, business names, AFS and credit licensees, advisers, auditors, banned persons)](../../company-filings/australia-asic-registers/) joins on this source — name
 - [ASX company announcements (market announcements platform)](../../company-filings/australia-asx-announcements/) joins on this source — entity name
@@ -129,7 +129,7 @@ Rate limit: Static files on GCS; no limit. Free for non-commercial use under CC 
 - [OpenSanctions bulk data docs](https://www.opensanctions.org/docs/bulk/) (used, CC BY-NC 4.0): Official bulk file URLs and formats.
 - [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) (consulted, MIT): Entity resolution tooling.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

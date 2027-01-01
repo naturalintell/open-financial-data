@@ -13,7 +13,7 @@ The doc/ directory of the Bitcoin Core repository (release notes from 0.x to the
 | Homepage | [https://bitcoincore.org/](https://bitcoincore.org/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | MIT (redistribution: open) |
+| License | MIT (redistribution: open) |
 | Size (est.) | 5.4 MB; 1.2M tokens counted (1.3M raw; the rest overlaps another source); text, high confidence |
 | Coverage | 2009 to present |
 | Updated | monthly |
@@ -31,7 +31,7 @@ The doc/ directory of the Bitcoin Core repository (release notes from 0.x to the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [MIT](https://github.com/bitcoin/bitcoin/blob/master/COPYING). Redistribution: **open**.
 
@@ -69,7 +69,7 @@ Rate limit: codeload.github.com tarballs are not part of the 60/hour REST API li
 - [bitcoin/bitcoin repository](https://github.com/bitcoin/bitcoin) (used, MIT): Only doc/ is read.
 - [bitcoin-core/bitcoincore.org repository](https://github.com/bitcoin-core/bitcoincore.org) (used, MIT)
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

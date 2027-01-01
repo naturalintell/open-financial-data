@@ -13,7 +13,7 @@ The standard open source of asset pricing factors: Fama/French 3, 5 and 6 factor
 | Homepage | [https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data\_library.html](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | No licence stated (copyright Eugene F. Fama and Kenneth R. French) (redistribution: unknown) |
+| License | No licence stated (copyright Eugene F. Fama and Kenneth R. French) (redistribution: unknown) |
 | Size (est.) | 794.5 MB; 249.0M tokens; tabular, high confidence |
 | Coverage | 1926-07 to present |
 | Updated | monthly (after CRSP monthly update) |
@@ -31,7 +31,7 @@ The standard open source of asset pricing factors: Fama/French 3, 5 and 6 factor
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No licence stated (copyright Eugene F. Fama and Kenneth R. French)](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html). Redistribution: **unknown**.
 
@@ -90,7 +90,7 @@ Rate limit: Static files on a university web server; about 285 requests for the 
 - [pandas-datareader famafrench reader](https://github.com/pydata/pandas-datareader/blob/main/pandas_datareader/famafrench.py) (used, BSD-3-Clause): Same approach: read the library page for \*\_CSV.zip links and download them. Reimplemented without the dependency.
 - [Ken French data library page (official)](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) (used, see page): Link list source.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

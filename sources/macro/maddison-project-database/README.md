@@ -13,7 +13,7 @@ Long-run GDP per capita and population for about 169 countries going back to the
 | Homepage | [https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: open) |
+| License | CC BY 4.0 (redistribution: open) |
 | Size (est.) | 15.8 MB; 270.0K tokens counted (300.0K raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1 CE to 2022 |
 | Updated | every 2-4 years (2010, 2013, 2018, 2020, 2023) |
@@ -31,7 +31,7 @@ Long-run GDP per capita and population for about 169 countries going back to the
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: No key; two static files via DataverseNL.
 - [Maddison Project Database (official)](https://www.rug.nl/ggdc/historicaldevelopment/maddison/) (used, CC BY 4.0): Dataset DOI and file names.
 - [DataverseNL API](https://guides.dataverse.org/en/latest/api/native-api.html) (used, Apache-2.0 (software)): File listing and access endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

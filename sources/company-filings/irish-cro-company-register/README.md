@@ -13,7 +13,7 @@ The Irish Companies Registration Office publishes two keyless CKAN datastore tab
 | Homepage | [https://opendata.cro.ie/](https://opendata.cro.ie/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Creative Commons Attribution 4.0 (redistribution: open) |
+| License | Creative Commons Attribution 4.0 (redistribution: open) |
 | Size (est.) | 810.0 MB; 295.0M tokens; tabular, medium confidence |
 | Coverage | 1892 (registrations); filings index from 2022 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The Irish Companies Registration Office publishes two keyless CKAN datastore tab
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: None published; fetcher throttles per host
 
 - [CRO open data portal docs](https://opendata.cro.ie/) (used, CC BY 4.0): CKAN datastore\_search used as documented.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

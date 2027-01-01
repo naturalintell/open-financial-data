@@ -13,7 +13,7 @@ Regularly refreshed Parquet tables for US (and Hong Kong) listed companies: dail
 | Homepage | [https://huggingface.co/datasets/defeatbeta/yahoo-finance-data](https://huggingface.co/datasets/defeatbeta/yahoo-finance-data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | ODC-By 1.0 (as declared on the card) (redistribution: conditional) |
+| License | ODC-By 1.0 (as declared on the card) (redistribution: conditional) |
 | Size (est.) | 16.0 GB; 5.0B tokens counted (6.0B raw; the rest overlaps another source); mixed, medium confidence |
 | Coverage | varies by table (US prices from the 1960s-1980s) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Regularly refreshed Parquet tables for US (and Hong Kong) listed companies: dail
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ODC-By 1.0 (as declared on the card)](https://huggingface.co/datasets/defeatbeta/yahoo-finance-data). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: Hugging Face Hub CDN; no key for public datasets
 - [defeat-beta/defeatbeta-api](https://github.com/defeat-beta/defeatbeta-api) (consulted, Apache-2.0): The author's Python and MCP API over the same files; documents table layout and the spec.json update log.
 - [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) (not used, Apache-2.0): Per-ticker Yahoo scraper; this dataset already holds the output.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

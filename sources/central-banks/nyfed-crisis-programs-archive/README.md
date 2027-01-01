@@ -13,7 +13,7 @@ The New York Fed's archive of the 2008-2010 emergency programmes it ran: histori
 | Homepage | [https://www.newyorkfed.org/markets/programs-archive](https://www.newyorkfed.org/markets/programs-archive) |
 | Access | scrape, no key |
 | Difficulty | 1 of 5 |
-| Licence | Federal Reserve Bank of New York terms of use (US government instrumentality) (redistribution: conditional) |
+| License | Federal Reserve Bank of New York terms of use (US government instrumentality) (redistribution: conditional) |
 | Size (est.) | 47.7 MB; 4.0M tokens; mixed, low confidence |
 | Coverage | 1993 to 2012 |
 | Updated | static |
@@ -31,7 +31,7 @@ The New York Fed's archive of the 2008-2010 emergency programmes it ran: histori
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of New York terms of use (US government instrumentality)](https://www.newyorkfed.org/terms-of-use). Redistribution: **conditional**.
 
@@ -83,7 +83,7 @@ Rate limit: none documented
 
 None found. Searched: GitHub for newyorkfed.org programs archive scrapers; only the NY Fed Markets API clients (not these files).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

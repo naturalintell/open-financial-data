@@ -13,7 +13,7 @@ One record is one newspaper page from the Europeana Newspapers collection (Austr
 | Homepage | [https://huggingface.co/datasets/biglam/europeana\_newspapers](https://huggingface.co/datasets/biglam/europeana_newspapers) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public domain material; dataset card has no licence field (redistribution: conditional) |
+| License | Public domain material; dataset card has no licence field (redistribution: conditional) |
 | Size (est.) | 77.4 GB; 0 tokens counted (140.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1618 to 1950 |
 | Updated | static snapshot (updated 2026) |
@@ -31,7 +31,7 @@ One record is one newspaper page from the Europeana Newspapers collection (Austr
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public domain material; dataset card has no licence field](https://huggingface.co/datasets/biglam/europeana_newspapers). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: Hugging Face anonymous download limits
 - [Hugging Face Hub tree API and dataset viewer API (first-rows)](https://huggingface.co/docs/dataset-viewer/first_rows) (used, Apache-2.0 (docs)): The fetcher lists shards with the Hub tree API and reads sample rows with /first-rows; the full run downloads shards from the resolve URLs.
 - [huggingface\_hub / datasets Python libraries](https://github.com/huggingface/datasets) (consulted, Apache-2.0): Official clients (load\_dataset, snapshot\_download); not used because the factory allows the standard library only.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

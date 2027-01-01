@@ -13,7 +13,7 @@ The Internal Revenue Manual is the IRS's official handbook of how it administers
 | Homepage | [https://www.irs.gov/irm](https://www.irs.gov/irm) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 461.0 MB; 45.0M tokens; text, medium confidence |
 | Coverage | current text (revision dates per section; earlier versions are not online) to present |
 | Updated | continuous (sections revised several times a year, with effective dates) |
@@ -31,7 +31,7 @@ The Internal Revenue Manual is the IRS's official handbook of how it administers
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.law.cornell.edu/uscode/text/17/105). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: No documented limit. Shared helper throttles to 5 req/s. www.irs.gov
 
 None found. Searched: GitHub (repo search for internal revenue manual scrapers returned nothing); IRS developer pages list no IRM bulk file; IRS publishes the IRM only as HTML and per-part PDFs at irs.gov/pub/irs-irm.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

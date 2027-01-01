@@ -13,7 +13,7 @@ Keyless REST geocoding service that returns coordinates for a US street address 
 | Homepage | [https://geocoding.geo.census.gov/geocoder/Geocoding\_Services\_API.html](https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 59.9 KB; 0 tokens counted (20.0K raw; marginal content counts zero); tabular, low confidence |
 | Coverage | 2010 to present |
 | Updated | benchmark refreshed twice a year, vintages per ACS release |
@@ -31,7 +31,7 @@ Keyless REST geocoding service that returns coordinates for a US street address 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -81,7 +81,7 @@ Rate limit: No key; documented batch cap of 10,000 addresses per file; single-ad
 - [census-geocoder / censusgeocode (PyPI)](https://github.com/fitnr/censusgeocode) (consulted, BSD-3-Clause): Confirmed endpoint names, benchmark/vintage parameters and the batch POST format; the fetcher uses plain GETs.
 - [uscensusbureau Geocoder API documentation](https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html) (consulted, public domain): Official parameters.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

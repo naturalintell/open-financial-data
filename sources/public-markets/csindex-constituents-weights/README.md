@@ -13,7 +13,7 @@ The index master list (code, English and Chinese name, asset class, series, publ
 | Homepage | [https://www.csindex.com.cn/en/](https://www.csindex.com.cn/en/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | CSI website terms (index data copyright of CSI) (redistribution: unknown) |
+| License | CSI website terms (index data copyright of CSI) (redistribution: unknown) |
 | Size (est.) | 1.4 GB; 47.0M tokens; tabular, low confidence |
 | Coverage | 2005 to present |
 | Updated | constituents at each review (semi-annual); weights daily/monthly per index |
@@ -31,7 +31,7 @@ The index master list (code, English and Chinese name, asset class, series, publ
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CSI website terms (index data copyright of CSI)](https://www.csindex.com.cn/en/). Redistribution: **unknown**.
 
@@ -76,7 +76,7 @@ Rate limit: None documented; server is slow (about 5 s per file in testing)
 - [akshare (akfamily/akshare)](https://github.com/akfamily/akshare) (used, MIT): index\_stock\_cons\_csindex and index\_stock\_cons\_weight\_csindex use these cons and closeweight xls URLs; endpoints confirmed live.
 - [csindex.com.cn index-list API](https://www.csindex.com.cn/en/indices/index) (used, CSI terms): The query-index-item POST is what the site's index list calls.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

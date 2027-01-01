@@ -13,7 +13,7 @@ Community risk scores for 18 natural hazards at county (3,200) and census tract 
 | Homepage | [https://hazards.fema.gov/nri/](https://hazards.fema.gov/nri/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
+| License | OpenFEMA terms of use (US Government data) (redistribution: conditional) |
 | Size (est.) | 669.0 MB; 266.0M tokens; tabular, high confidence |
 | Coverage | hazard histories from 1950 to about 2024 to present release |
 | Updated | roughly annual (v1.20 December 2025) |
@@ -31,7 +31,7 @@ Community risk scores for 18 natural hazards at county (3,200) and census tract 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OpenFEMA terms of use (US Government data)](https://www.fema.gov/about/openfema/terms-conditions). Redistribution: **conditional**.
 
@@ -90,7 +90,7 @@ Rate limit: No key; static zips on fema.gov. The older hazards.fema.gov host did
 - [OpenFEMA NRI data set page (official)](https://www.fema.gov/about/openfema/data-sets/national-risk-index-data) (used, US Gov): The fetcher scrapes its zip links so version bumps are followed.
 - [FEMA/openfema-samples](https://github.com/FEMA/openfema-samples) (consulted, see repo): General OpenFEMA access examples; NRI is a static download.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

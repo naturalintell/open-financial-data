@@ -13,7 +13,7 @@ Every preprint in arXiv's q-fin (CP, EC, GN, MF, PM, PR, RM, ST, TR) and econ (E
 | Homepage | [https://arxiv.org/archive/q-fin](https://arxiv.org/archive/q-fin) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | Mixed per paper: arXiv non-exclusive licence, CC BY, CC BY-SA, CC0 and others (redistribution: conditional) |
+| License | Mixed per paper: arXiv non-exclusive licence, CC BY, CC BY-SA, CC0 and others (redistribution: conditional) |
 | Size (est.) | 33.0 GB; 430.0M tokens; text, low confidence |
 | Coverage | 1997 (q-fin from 2008-12-ish; cross-lists back to 1990s) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ Every preprint in arXiv's q-fin (CP, EC, GN, MF, PM, PR, RM, ST, TR) and econ (E
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Mixed per paper: arXiv non-exclusive licence, CC BY, CC BY-SA, CC0 and others](https://info.arxiv.org/help/license/index.html). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: arXiv terms: one request every 3 seconds, single connection; OAI-PMH
 - [arXiv bulk data on S3 (official)](https://info.arxiv.org/help/bulk_data_s3.html) (consulted, arXiv terms of use): Requester-pays bucket with all PDFs and source tarballs; the right route for the whole archive, not used here because it needs an AWS account.
 - [aRxiv (ropensci)](https://github.com/ropensci/aRxiv) (not used, NOASSERTION): R client for the query API; no logic needed beyond OAI.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

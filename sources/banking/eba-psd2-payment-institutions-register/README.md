@@ -13,7 +13,7 @@ The EBA register of authorised payment institutions, electronic money institutio
 | Homepage | [https://euclid.eba.europa.eu/register/pir/search](https://euclid.eba.europa.eu/register/pir/search) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | EBA legal notice (reuse with attribution) (redistribution: conditional) |
+| License | EBA legal notice (reuse with attribution) (redistribution: conditional) |
 | Size (est.) | 221.6 MB; 53.2M tokens counted (56.0M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2018 to present |
 | Updated | daily (nightly golden copy) |
@@ -31,7 +31,7 @@ The EBA register of authorised payment institutions, electronic money institutio
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBA legal notice (reuse with attribution)](https://www.eba.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 
 - [EBA EUCLID register download page](https://euclid.eba.europa.eu/register/pir/download) (used, EBA legal notice): The page itself calls /register/api/filemetadata and builds the zip URL; the fetcher does the same.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

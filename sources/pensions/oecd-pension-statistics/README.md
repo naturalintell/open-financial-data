@@ -13,7 +13,7 @@ Country-by-country statistics for 90+ jurisdictions on asset-backed pension arra
 | Homepage | [https://www.oecd.org/en/topics/sub-issues/pension-funds.html](https://www.oecd.org/en/topics/sub-issues/pension-funds.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | OECD Terms and Conditions (CC BY 4.0 for most data) (redistribution: conditional) |
+| License | OECD Terms and Conditions (CC BY 4.0 for most data) (redistribution: conditional) |
 | Size (est.) | 262.0 MB; 0 tokens counted (136.0M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1970 to 2024 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Country-by-country statistics for 90+ jurisdictions on asset-backed pension arra
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (CC BY 4.0 for most data)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: About 60 data queries per hour per IP (OECD public API); the fetcher
 - [OECD data explorer API docs](https://data.oecd.org/api/sdmx-json-documentation/) (used, OECD terms): SDMX REST pattern, Accept header for CSV, dimensionAtObservation=AllDimensions.
 - [sdmx1 / pandaSDMX](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client supporting the OECD source; not needed since the raw CSV endpoint is one GET.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

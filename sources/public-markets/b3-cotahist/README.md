@@ -6,14 +6,14 @@ B3 S.A. - Brasil, Bolsa, Balcao · BR · [Public markets & trading](../)
 
 Every instrument traded on the B3 (Bovespa) cash and options markets, one fixed-width record per instrument per trading day with open, high, low, close, average and best bid/offer prices, number of trades, quantity, volume, ISIN, expiry and strike for options. Covers 40 years of the largest Latin American exchange: stocks, BDRs, ETFs, real estate funds (FIIs), options, forwards and auction markets.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.b3.com.br/en\_us/market-data-and-indices/data-services/market-data/historical-data/equities/historical-quote-data/](https://www.b3.com.br/en_us/market-data-and-indices/data-services/market-data/historical-data/equities/historical-quote-data/) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | B3 terms of use / historical data page (personal consultation only; automated collection prohibited) (redistribution: not allowed) |
+| License | B3 terms of use / historical data page (personal consultation only; automated collection prohibited) (redistribution: not allowed) |
 | Size (est.) | 6.2 GB; 2.2B tokens; tabular, high confidence |
 | Coverage | 1986 to present |
 | Updated | daily; annual file refreshed daily during the current year |
@@ -24,7 +24,7 @@ Every instrument traded on the B3 (Bovespa) cash and options markets, one fixed-
 
 There is no fetcher. B3's historical quotes page states the data is B3's exclusive property, for informational consultation only, and that automated collection, including by AI tools, is expressly prohibited for any purpose, commercial or not, own or third-party. Human route: download the annual COTAHIST zips by hand from the B3 page for personal consultation, or ask B3 Market Data about a licence for corpus use.
 
-## Licence
+## License
 
 [B3 terms of use / historical data page (personal consultation only; automated collection prohibited)](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/). Redistribution: **not allowed**.
 
@@ -77,7 +77,7 @@ Rate limit: Static files on bvmf.bmfbovespa.com.br; no documented limit.
 - [GitHub search: COTAHIST parsers](https://github.com/search?q=COTAHIST&type=repositories) (consulted, various): Several maintained parsers for the 245-character layout; useful for the later parsing stage, not needed for downloading.
 - [ropensci/rb3](https://github.com/ropensci/rb3) (consulted, MIT): R package that downloads B3 public files including COTAHIST.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

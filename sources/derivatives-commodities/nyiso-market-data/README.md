@@ -13,7 +13,7 @@ Daily CSV reports of New York's wholesale electricity market, bundled into month
 | Homepage | [http://mis.nyiso.com/public/](http://mis.nyiso.com/public/) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | NYISO website terms of use (public data; no explicit open licence) (redistribution: unknown) |
+| License | NYISO website terms of use (public data; no explicit open licence) (redistribution: unknown) |
 | Size (est.) | 19.0 GB; 8.0B tokens; tabular, medium confidence |
 | Coverage | 2001-01 to present |
 | Updated | daily (5-minute real-time, hourly day-ahead) |
@@ -31,7 +31,7 @@ Daily CSV reports of New York's wholesale electricity market, bundled into month
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [NYISO website terms of use (public data; no explicit open licence)](https://www.nyiso.com/legal-notice). Redistribution: **unknown**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; fetcher throttles to 5 requests/s
 - [NYISO MIS public reports index](http://mis.nyiso.com/public/) (consulted, NYISO terms): Report names and folders confirmed from the frame index.
 - [pyiso](https://github.com/WattTime/pyiso) (consulted, Apache-2.0): Older multi-ISO client; confirmed NYISO folders.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ The index behind FERC's eLibrary: about 4.8 million documents filed or issued si
 | Homepage | [https://elibrary.ferc.gov/eLibrary/search](https://elibrary.ferc.gov/eLibrary/search) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain); filings may contain privileged or CEII material marked as such (redistribution: open) |
+| License | US Government work (public domain); filings may contain privileged or CEII material marked as such (redistribution: open) |
 | Size (est.) | 7.2 GB; 310.0M tokens; mixed, low confidence |
 | Coverage | 1980 (sparse before 1982) to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ The index behind FERC's eLibrary: about 4.8 million documents filed or issued si
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); filings may contain privileged or CEII material marked as such](https://www.ferc.gov/ferc-online/elibrary). Redistribution: **open**.
 
@@ -78,7 +78,7 @@ Rate limit: No key and no documented limit; undocumented endpoint. Large date wi
 - [pipeworx-io/mcp-ferc-elibrary](https://github.com/pipeworx-io/mcp-ferc-elibrary) (consulted, see repo): Confirmed the AdvancedSearch endpoint and snake\_case dateType; no download endpoint documented.
 - [4very/ferc-elibrary-api (TypeScript wrapper of the same API)](https://github.com/4very/ferc-elibrary-api) (consulted, see repo): Other wrappers of the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

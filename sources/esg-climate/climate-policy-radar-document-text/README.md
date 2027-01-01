@@ -13,7 +13,7 @@ Passage-level parsed text of every document in the Climate Policy Radar Navigato
 | Homepage | [https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data](https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data) |
 | Access | bulk, registration |
 | Difficulty | 2 of 5 |
-| Licence | CC BY 4.0 (dataset card); some source documents carry third-party terms (redistribution: conditional) |
+| License | CC BY 4.0 (dataset card); some source documents carry third-party terms (redistribution: conditional) |
 | Size (est.) | 10.8 GB; 2.0B tokens; text, low confidence |
 | Coverage | 1947 to 2025 |
 | Updated | periodic (last modified October 2025) |
@@ -39,7 +39,7 @@ Passage-level parsed text of every document in the Climate Policy Radar Navigato
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (dataset card); some source documents carry third-party terms](https://huggingface.co/datasets/ClimatePolicyRadar/all-document-text-data). Redistribution: **conditional**.
 
@@ -80,7 +80,7 @@ Rate limit: Hugging Face CDN; standard HF download limits per token.
 - [Climate Policy Radar Hugging Face datasets](https://huggingface.co/ClimatePolicyRadar) (used, CC BY 4.0): Official parquet release; fetch follows the same pattern as the other gated HF sources.
 - [climatepolicyradar GitHub organisation](https://github.com/climatepolicyradar) (consulted, Apache-2.0 (code)): Pipeline code that produces the passages.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

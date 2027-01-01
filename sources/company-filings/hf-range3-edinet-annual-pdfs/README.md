@@ -13,7 +13,7 @@ range3 (Hugging Face), re-hosting Japan FSA EDINET documents · JP · [Company f
 | Homepage | [https://huggingface.co/datasets/range3/edinet-annual](https://huggingface.co/datasets/range3/edinet-annual) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Public Data License v1.0 (PDL 1.0, Japan Digital Agency), per the dataset card and EDINET Terms of Use (redistribution: conditional) |
+| License | Public Data License v1.0 (PDL 1.0, Japan Digital Agency), per the dataset card and EDINET Terms of Use (redistribution: conditional) |
 | Size (est.) | 3.2 GB; 0 tokens counted (394.0M raw; the rest overlaps another source); text, medium confidence |
 | Coverage | 2023-04 to 2024-12 |
 | Updated | one-off snapshot, filings of 2024 (last modified 2025-11) |
@@ -31,7 +31,7 @@ range3 (Hugging Face), re-hosting Japan FSA EDINET documents · JP · [Company f
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Public Data License v1.0 (PDL 1.0, Japan Digital Agency), per the dataset card and EDINET Terms of Use](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: Hugging Face CDN; no stated limit. Download politely (the http helpe
 - [Hugging Face Hub file API (official)](https://huggingface.co/docs/hub/api) (used, Apache-2.0): The resolve/main URLs and metadata.csv are the whole interface.
 - [EDINET API v2 specification](https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html) (consulted, PDL 1.0): The original source of these documents (needs a free key).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

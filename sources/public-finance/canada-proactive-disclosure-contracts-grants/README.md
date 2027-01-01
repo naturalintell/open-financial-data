@@ -13,7 +13,7 @@ Every federal contract over CAD 10,000 (vendor, buyer department, value, amendme
 | Homepage | [https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b](https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence - Canada (redistribution: open) |
+| License | Open Government Licence - Canada (redistribution: open) |
 | Size (est.) | 3.1 GB; 1.0B tokens; tabular, high confidence |
 | Coverage | 2004 (contracts); 2018 (grants and contributions, recombinant schema) to present |
 | Updated | quarterly (files rewritten monthly) |
@@ -31,7 +31,7 @@ Every federal contract over CAD 10,000 (vendor, buyer department, value, amendme
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: None published; CKAN API plus static files.
 - [open.canada.ca CKAN API (official)](https://open.canada.ca/en/access-our-application-programming-interface-api) (used, OGL-Canada): package\_show endpoint gives resource URLs.
 - [Treasury Board Secretariat proactive disclosure recombinant schemas](https://github.com/open-data/ckanext-canada) (consulted, MIT): CKAN extension and schemas (contracts.json, grants.json) defining the CSV columns.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

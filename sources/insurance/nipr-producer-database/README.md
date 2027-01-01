@@ -6,14 +6,14 @@ National Insurance Producer Registry (NAIC affiliate) · US · [Insurance](../)
 
 The national database of insurance agents and agencies: every state licence, line of authority, appointment with carriers, and state regulatory action, keyed by National Producer Number. It is the full-population version of what individual state regulators publish, such as the Texas tables in tx-tdi-insurance-licensees.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://nipr.com/](https://nipr.com/) |
 | Access | request, paid |
 | Difficulty | 5 of 5 |
-| Licence | NIPR subscription terms (redistribution: not allowed) |
+| License | NIPR subscription terms (redistribution: not allowed) |
 | Size (est.) | 8.0 GB; 750.0M tokens counted (2.5B raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | unknown to present |
 | Updated | daily |
@@ -30,7 +30,7 @@ What a person can do:
 2. After purchase, store the credentials in .env as NIPR\_\* variables and implement the feed download.
 3. Until then use state open data such as tx-tdi-insurance-licensees.
 
-## Licence
+## License
 
 [NIPR subscription terms](https://nipr.com/). Redistribution: **not allowed**.
 
@@ -65,7 +65,7 @@ Rate limit: Per NIPR subscription terms.
 
 None found. Searched: nipr.com, GitHub; no public feed found
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

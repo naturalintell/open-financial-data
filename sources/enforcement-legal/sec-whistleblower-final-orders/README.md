@@ -13,7 +13,7 @@ Redacted final orders of the Commission granting or denying whistleblower awards
 | Homepage | [https://www.sec.gov/enforcement-litigation/whistleblower-program/final-orders-whistleblower-award-determinations](https://www.sec.gov/enforcement-litigation/whistleblower-program/final-orders-whistleblower-award-determinations) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 2 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 200.0 MB; 3.6M tokens; text, low confidence |
 | Coverage | 2012 to present |
 | Updated | monthly |
@@ -38,7 +38,7 @@ Redacted final orders of the Commission granting or denying whistleblower awards
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.sec.gov/about/privacy-information#copyright). Redistribution: **open**.
 
@@ -75,7 +75,7 @@ Rate limit: SEC fair access: 10 requests/second; User-Agent must declare a conta
 
 - sec-litigation-releases fetcher (this repo) (used, repo): Same list markup.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Yearly releases of the US GAAP XBRL taxonomy: the concept definitions, labels, A
 | Homepage | [https://xbrl.fasb.org/us-gaap/](https://xbrl.fasb.org/us-gaap/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | FASB/FAF Taxonomy Authorized Uses notice (royalty-free use, no modification) (redistribution: conditional) |
+| License | FASB/FAF Taxonomy Authorized Uses notice (royalty-free use, no modification) (redistribution: conditional) |
 | Size (est.) | 650.0 MB; 31.0M tokens; mixed, low confidence |
 | Coverage | 2022 (single-zip releases; 2011-2021 are loose-file directories, not fetched) to 2027 |
 | Updated | annual |
@@ -31,7 +31,7 @@ Yearly releases of the US GAAP XBRL taxonomy: the concept definitions, labels, A
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [FASB/FAF Taxonomy Authorized Uses notice (royalty-free use, no modification)](https://xbrl.fasb.org/terms/TaxonomiesTermsConditions.html). Redistribution: **conditional**.
 
@@ -82,7 +82,7 @@ Rate limit: No limit documented; static Apache directory, one zip per year.
 - [Arelle](https://github.com/Arelle/Arelle) (consulted, Apache-2.0): XBRL processor for loading these taxonomies.
 - [FASB xbrl.fasb.org file list](https://xbrl.fasb.org/us-gaap/2025/USGAAP2025FileList.xml) (used, FASB terms): Official file manifest.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ A continuous crawl of news sites worldwide, delivered as \~1.07 GB WARC files ev
 | Homepage | [https://commoncrawl.org/blog/news-dataset-available](https://commoncrawl.org/blog/news-dataset-available) |
 | Access | bulk, no key |
 | Difficulty | 2 of 5 |
-| Licence | Common Crawl terms of use (data contributed under fair use; publishers hold the copyright) (redistribution: unknown) |
+| License | Common Crawl terms of use (data contributed under fair use; publishers hold the copyright) (redistribution: unknown) |
 | Size (est.) | 55.0 TB; 50.0B tokens; text, low confidence |
 | Coverage | 2016-08 to present |
 | Updated | every \~3 hours |
@@ -31,7 +31,7 @@ A continuous crawl of news sites worldwide, delivered as \~1.07 GB WARC files ev
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Common Crawl terms of use (data contributed under fair use; publishers hold the copyright)](https://commoncrawl.org/terms-of-use). Redistribution: **unknown**.
 
@@ -97,7 +97,7 @@ Rate limit: No key. data.commoncrawl.org (CloudFront/S3) answers HTTP 503 SlowDo
 - [commoncrawl/news-crawl](https://github.com/commoncrawl/news-crawl) (consulted, Apache-2.0): The StormCrawler configuration that produces CC-NEWS; documents what is and is not captured.
 - [cc\_news dataset on Hugging Face (vblagoje/cc\_news)](https://huggingface.co/datasets/vblagoje/cc_news) (consulted, unknown (derived from CC-NEWS)): A pre-extracted \~700k-article slice of 2017-2019; shows the extraction output format.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Every SEC rulemaking record: the proposing and adopting releases and the public 
 | Homepage | [https://www.sec.gov/rules-regulations/public-comments](https://www.sec.gov/rules-regulations/public-comments) |
 | Access | scrape, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | US Government work (public domain); comment text is submitted by third parties (redistribution: conditional) |
+| License | US Government work (public domain); comment text is submitted by third parties (redistribution: conditional) |
 | Size (est.) | 6.0 GB; 250.0M tokens; text, low confidence |
 | Coverage | 1998 to present |
 | Updated | continuous (as rules are proposed) |
@@ -38,7 +38,7 @@ Every SEC rulemaking record: the proposing and adopting releases and the public 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain); comment text is submitted by third parties](https://www.sec.gov/about/privacy-information). Redistribution: **conditional**.
 
@@ -116,7 +116,7 @@ Rate limit: SEC fair access: 10 requests per second maximum, User-Agent must dec
 - [Pile of Law (SEC subsets)](https://huggingface.co/datasets/pile-of-law/pile-of-law) (not used, CC-BY-NC-SA 4.0): Contains some SEC filings and comments; not complete and non-commercial.
 - [GitHub search: sec.gov/comments scraper](https://github.com/search?q=%22sec.gov%2Fcomments%22+scraper&type=repositories) (not used, various): Searched GitHub for community scrapers of SEC comment letters; only small one-off scripts (single rule) found, none maintained.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

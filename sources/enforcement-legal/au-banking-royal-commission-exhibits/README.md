@@ -13,7 +13,7 @@ About 20,100 exhibits tendered in six rounds of hearings: internal emails and bo
 | Homepage | [https://financialservices.royalcommission.gov.au/public-hearings/Pages/Exhibits.aspx](https://financialservices.royalcommission.gov.au/public-hearings/Pages/Exhibits.aspx) |
 | Access | bulk, no key |
 | Difficulty | 3 of 5 |
-| Licence | Exhibits are third-party content tendered in public hearings; site material otherwise CC BY 4.0 (redistribution: unknown) |
+| License | Exhibits are third-party content tendered in public hearings; site material otherwise CC BY 4.0 (redistribution: unknown) |
 | Size (est.) | 27.9 GB; 100.0M tokens; text, low confidence |
 | Coverage | 2005 to 2019 |
 | Updated | static (inquiry closed February 2019) |
@@ -46,7 +46,7 @@ The text does not exist upstream: it is produced from the downloaded inputs (met
 
 **Tools and compute:** poppler pdftotext (GPL, external binary only); OCRmyPDF (MPL-2.0) with Tesseract (Apache-2.0); Download 28 GB over several hours; OCR of image-only files roughly 100 to 300 CPU-hours (not counted in the token estimate).
 
-## Licence
+## License
 
 [Exhibits are third-party content tendered in public hearings; site material otherwise CC BY 4.0](https://web.archive.org/web/2019/https://financialservices.royalcommission.gov.au/Pages/Copyright.aspx). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: web.archive.org requests throttled by the shared client; no key
 
 - [Internet Archive CDX Server API](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) (used, AGPL-3.0 (server code; API use only)): Only the documented HTTP API is used to list captures.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

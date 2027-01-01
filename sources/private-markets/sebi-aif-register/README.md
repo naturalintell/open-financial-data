@@ -13,7 +13,7 @@ SEBI's public register of Alternative Investment Funds (venture capital, private
 | Homepage | [https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=16](https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=16) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | No explicit licence (public regulator register) (redistribution: unknown) |
+| License | No explicit licence (public regulator register) (redistribution: unknown) |
 | Size (est.) | 700.0 KB; 192.0K tokens; tabular, high confidence |
 | Coverage | 2012 to present |
 | Updated | continuously (page shows 'registered intermediaries as on date') |
@@ -31,7 +31,7 @@ SEBI's public register of Alternative Investment Funds (venture capital, private
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [No explicit licence (public regulator register)](https://www.sebi.gov.in/). Redistribution: **unknown**.
 
@@ -78,7 +78,7 @@ Rate limit: none published; shared 1 request/second host throttle, 84 requests f
 
 None found. Searched: GitHub search for 'SEBI AIF registered list scraper' and SEBI intermediary scrapers: found general SEBI order scrapers but none for the intermediary register. The fetcher adapts the site's own AJAX call (other.js searchFormFpi).
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

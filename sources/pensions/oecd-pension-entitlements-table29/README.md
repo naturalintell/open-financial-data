@@ -13,7 +13,7 @@ Annual national-accounts supplementary Table 29 for about 40 countries: accrued-
 | Homepage | [https://www.oecd.org/en/data/datasets/pension-entitlements-national-accounts.html](https://www.oecd.org/en/data/datasets/pension-entitlements-national-accounts.html) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | OECD Terms and Conditions (CC BY 4.0 for OECD data) (redistribution: conditional) |
+| License | OECD Terms and Conditions (CC BY 4.0 for OECD data) (redistribution: conditional) |
 | Size (est.) | 4.6 MB; 0 tokens counted (2.5M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 1995 to present |
 | Updated | annual |
@@ -31,7 +31,7 @@ Annual national-accounts supplementary Table 29 for about 40 countries: accrued-
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [OECD Terms and Conditions (CC BY 4.0 for OECD data)](https://www.oecd.org/en/about/terms-conditions.html). Redistribution: **conditional**.
 
@@ -72,7 +72,7 @@ Rate limit: OECD API limits about 60 data queries per hour per IP
 - [OECD Data API documentation](https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf) (used, OECD terms): URL pattern and the Accept header for CSV.
 - [sdmx1](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Generic SDMX client; plain HTTP was enough.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

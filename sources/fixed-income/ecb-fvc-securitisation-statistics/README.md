@@ -13,7 +13,7 @@ Quarterly series from the ECB's FVC dataflow: assets, liabilities, securitised l
 | Homepage | [https://data.ecb.europa.eu/data/datasets/FVC](https://data.ecb.europa.eu/data/datasets/FVC) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | ECB statistical data reuse policy (redistribution: conditional) |
+| License | ECB statistical data reuse policy (redistribution: conditional) |
 | Size (est.) | 40.0 MB; 5.3M tokens counted (17.6M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2009-Q4 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly series from the ECB's FVC dataflow: assets, liabilities, securitised l
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [ECB statistical data reuse policy](https://www.ecb.europa.eu/services/disclaimer/html/index.en.html). Redistribution: **conditional**.
 
@@ -59,7 +59,7 @@ Rate limit: None published; the ECB asks for reasonable use.
 - complements [ECB Consolidated Banking Data (CBD2)](../../banking/ecb-consolidated-banking-data/) — REF\_AREA
 - complements [ECB Euro Area Bank Lending Survey (BLS)](../../banking/ecb-bank-lending-survey/) — REF\_AREA / quarter
 - complements [BIS Debt Securities Statistics (bulk)](../../fixed-income/bis-debt-securities-statistics/) — country / quarter
-- reports on `esma-sts-securitisation-register` (not yet catalogued) — country of originator
+- reports on `esma-sts-securitisation-register` (not yet listed) — country of originator
 - complements [Federal Reserve Z.1 Financial Accounts of the United States](../../macro/fed-z1-financial-accounts/) — concept (ABS issuers)
 - complements [SEC EDGAR Form 10-D: ABS issuer distribution reports (servicer and trustee statements), 2006 to present](../../fixed-income/sec-form-10-d-abs-distribution-reports/) — concept (securitisation vehicle reporting)
 - complements [EUR-Lex / Cellar: EU regulations, directives and decisions (English)](../../regulation/eur-lex/) — Regulation (EC) 24/2009 on FVC statistics, Regulation (EU) 2017/2402
@@ -73,7 +73,7 @@ Rate limit: None published; the ECB asks for reasonable use.
 - [ECB Data Portal API documentation](https://data.ecb.europa.eu/help/api/overview) (used, ECB terms): SDMX 2.1 REST syntax and csvdata format.
 - [sdmx1 (khaeru)](https://github.com/khaeru/sdmx) (consulted, Apache-2.0): Python SDMX client with ECB source; not needed for plain CSV.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

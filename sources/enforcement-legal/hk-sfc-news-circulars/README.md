@@ -13,7 +13,7 @@ About 5,400 SFC news items since 1989 (bans, fines, reprimands, prosecutions, co
 | Homepage | [https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/](https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/) |
 | Access | api, no key |
 | Difficulty | 2 of 5 |
-| Licence | SFC website Disclaimer / copyright notice (all rights reserved) (redistribution: not allowed) |
+| License | SFC website Disclaimer / copyright notice (all rights reserved) (redistribution: not allowed) |
 | Size (est.) | 20.0 MB; 4.4M tokens; text, medium confidence |
 | Coverage | 1989 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ About 5,400 SFC news items since 1989 (bans, fines, reprimands, prosecutions, co
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SFC website Disclaimer / copyright notice (all rights reserved)](https://www.sfc.hk/en/Quick-links/Others/Disclaimer). Redistribution: **not allowed**.
 
@@ -76,7 +76,7 @@ Rate limit: No documented limit; observed about 1 s per request, fetcher throttl
 
 - [SFC e-distribution web application (front-end calls)](https://apps.sfc.hk/edistributionWeb/) (used, SFC terms): Endpoint shapes read from the site's own JSON calls; no documentation exists.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

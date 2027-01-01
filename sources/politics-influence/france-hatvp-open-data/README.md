@@ -13,7 +13,7 @@ France's integrity regulator publishes the lobbyist directory (organisations, le
 | Homepage | [https://www.hatvp.fr/open-data-/](https://www.hatvp.fr/open-data-/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence Etalab 2.0 (redistribution: conditional) |
+| License | Licence Ouverte / Open Licence Etalab 2.0 (redistribution: conditional) |
 | Size (est.) | 226.0 MB; 54.0M tokens; mixed, medium confidence |
 | Coverage | 2014 (declarations); 2017 (AGORA register) to present |
 | Updated | daily to weekly |
@@ -31,7 +31,7 @@ France's integrity regulator publishes the lobbyist directory (organisations, le
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **conditional**.
 
@@ -85,7 +85,7 @@ Rate limit: None stated.
 - [vassilidev/opendata](https://github.com/vassilidev/opendata) (consulted, MIT): Laravel importer of the AGORA register.
 - [data.gouv.fr HATVP datasets](https://www.data.gouv.fr/) (consulted, Licence Ouverte): Mirrors of the same files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

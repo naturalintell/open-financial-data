@@ -13,7 +13,7 @@ Quarterly fixed-width ranking of US domestically chartered commercial banks (all
 | Homepage | [https://www.federalreserve.gov/releases/lbr/](https://www.federalreserve.gov/releases/lbr/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 35.0 MB; 1.6M tokens counted (3.3M raw; the rest overlaps another source); tabular, medium confidence |
 | Coverage | 2001 to present |
 | Updated | quarterly |
@@ -31,7 +31,7 @@ Quarterly fixed-width ranking of US domestically chartered commercial banks (all
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.federalreserve.gov/disclaimer.htm). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: None documented; about 100 small text files.
 
 None found. Searched: GitHub for scrapers of the Fed large commercial banks release: only occasional one-off notebooks; releaseDates.json plus predictable file names make a collector trivial.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

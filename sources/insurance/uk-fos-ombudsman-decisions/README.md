@@ -6,14 +6,14 @@ Financial Ombudsman Service (UK) · GB · [Insurance](../)
 
 Every final ombudsman decision FOS has published: 419,479 PDFs, of which 92,249 are insurance (excluding PPI), 198,494 banking and credit, 39,827 investment and pensions and 88,063 payment protection insurance. Each decision is 2-10 pages of reasoned text on one consumer's complaint against a named firm, with outcome (upheld or not), covering claims handling, policy interpretation, fraud and scam reimbursement. It is the largest public body of reasoned dispute decisions on financial products and a rare view of how insurers actually handle claims.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/ombudsman-decisions) |
 | Access | scrape, no key |
 | Difficulty | 5 of 5 |
-| Licence | FOS website terms (copyright retained; no reproduction without permission) (redistribution: not allowed) |
+| License | FOS website terms (copyright retained; no reproduction without permission) (redistribution: not allowed) |
 | Size (est.) | 2.9 GB; 705.0M tokens; text, low confidence |
 | Coverage | 2013 (published decisions) to present |
 | Updated | daily to weekly (decisions added continuously) |
@@ -24,7 +24,7 @@ Every final ombudsman decision FOS has published: 419,479 PDFs, of which 92,249 
 
 There is no fetcher. FOS legal policy (https://www.financial-ombudsman.org.uk/legal-policy, read 2026-12-11): the FOS owns the copyright, extracts may be downloaded and printed for personal use only, and you must not reproduce the material or store any part of the site in any other website or public or private electronic retrieval system without prior permission. Building a corpus from the 419k decision PDFs is exactly that storage. A human could write to the FOS press or data team asking for permission or a data licence, and add a loader once permission is given.
 
-## Licence
+## License
 
 [FOS website terms (copyright retained; no reproduction without permission)](https://www.financial-ombudsman.org.uk/legal-policy). Redistribution: **not allowed**.
 
@@ -82,7 +82,7 @@ Rate limit: No limit stated; robots.txt only disallows four form PDFs. The share
 - [FOS decisions database search (official)](https://www.financial-ombudsman.org.uk/decisions-case-studies/ombudsman-decisions) (used, FOS legal policy): The search URL pattern, paging parameter and sector filter come from the public form.
 - [FOS sitemap.xml](https://www.financial-ombudsman.org.uk/sitemap.xml) (consulted, FOS legal policy): Lists about 1,100 pages (case studies, guidance), not individual decisions.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

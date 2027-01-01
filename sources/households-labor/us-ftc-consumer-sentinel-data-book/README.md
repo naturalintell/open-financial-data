@@ -6,14 +6,14 @@ Federal Trade Commission · US · [Households, labor & consumers](../)
 
 Annual Data Book of the FTC's Consumer Sentinel Network: 6.5 million consumer reports in 2024 sorted into 29 categories (imposter scams, online shopping, investment, credit bureaus, debt collection, banks and lenders), with report counts, dollar losses and median loss by category, payment method, contact method, age, state and metropolitan area, plus CSV tables per year and quarterly interactive dashboards. Fraud reports, losses and payment methods are the headline US measure of consumer financial harm.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.ftc.gov/exploredata](https://www.ftc.gov/exploredata) |
 | Access | bulk, no key |
 | Difficulty | 5 of 5 |
-| Licence | Creative Commons CC0 1.0 (per data.gov metadata) (redistribution: open) |
+| License | Creative Commons CC0 1.0 (per data.gov metadata) (redistribution: open) |
 | Size (est.) | 30.0 MB; 500.0K tokens; tabular, low confidence |
 | Coverage | 1997 to 2024 |
 | Updated | annual (Data Book); quarterly (dashboards) |
@@ -30,7 +30,7 @@ What a person can do:
 2. 2. Save them under data/us-ftc-consumer-sentinel-data-book/ (e.g. csn-data-book-2024-csv.zip, csn-annual-data-book-2024.pdf).
 3. 3. If ftc.gov later stops blocking scripted clients, replace this declaration with a fetcher using the URL patterns above.
 
-## Licence
+## License
 
 [Creative Commons CC0 1.0 (per data.gov metadata)](https://creativecommons.org/publicdomain/zero/1.0/). Redistribution: **open**.
 
@@ -70,7 +70,7 @@ Rate limit: Not tested: ftc.gov answered 403 and a 404 error page to scripted re
 
 - [Probative Growth FTC Consumer Sentinel reports by state (Zenodo 23963186)](https://zenodo.org/records/23963186) (consulted, CC BY 4.0): Machine-read state-level extract of the 2024 Data Book (212 records); a fallback source of the headline tables.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

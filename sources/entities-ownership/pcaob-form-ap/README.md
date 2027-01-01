@@ -13,7 +13,7 @@ One row per Form AP filing: for every audit report on a US public company (issue
 | Homepage | [https://pcaobus.org/resources/auditorsearch](https://pcaobus.org/resources/auditorsearch) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | PCAOB website terms of use (public data, no stated redistribution licence) (redistribution: unknown) |
+| License | PCAOB website terms of use (public data, no stated redistribution licence) (redistribution: unknown) |
 | Size (est.) | 95.1 MB; 31.3M tokens; tabular, high confidence |
 | Coverage | 2017-01 to present |
 | Updated | daily |
@@ -31,7 +31,7 @@ One row per Form AP filing: for every audit report on a US public company (issue
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [PCAOB website terms of use (public data, no stated redistribution licence)](https://pcaobus.org/about/terms-of-use). Redistribution: **unknown**.
 
@@ -86,7 +86,7 @@ Rate limit: None documented; one static 13 MB zip. pcaobus.org pages are behind 
 - [iangow/notes get\_form\_aps.R](https://github.com/iangow/notes/blob/main/get_form_aps.R) (used, unspecified): Source of the assets.pcaobus.org/firm-filings/FirmFilings.zip URL and date-format caveats.
 - [PCAOB AuditorSearch data reference (official PDF)](https://assets.pcaobus.org/pcaob-dev/docs/default-source/rusdocuments/auditorsearch-form-ap-data-references.pdf) (consulted, n/a): Column dictionary.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

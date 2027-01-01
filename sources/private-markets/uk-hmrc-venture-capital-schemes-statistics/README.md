@@ -13,7 +13,7 @@ Official statistics and commentary on the UK's tax-advantaged venture capital sc
 | Homepage | [https://www.gov.uk/government/collections/enterprise-investment-scheme-and-seed-enterprise-investment-scheme-statistics](https://www.gov.uk/government/collections/enterprise-investment-scheme-and-seed-enterprise-investment-scheme-statistics) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | Open Government Licence v3.0 (redistribution: conditional) |
+| License | Open Government Licence v3.0 (redistribution: conditional) |
 | Size (est.) | 18.0 MB; 200.0K tokens; mixed, medium confidence |
 | Coverage | 1993-94 data in 2010s releases to 2024-25 (May 2026 release) |
 | Updated | annual (May) |
@@ -31,7 +31,7 @@ Official statistics and commentary on the UK's tax-advantaged venture capital sc
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Redistribution: **conditional**.
 
@@ -73,7 +73,7 @@ Rate limit: GOV.UK APIs: fair use; fetcher waits 0.2 s per request
 
 - [GOV.UK Search API and Content API](https://docs.publishing.service.gov.uk/repos/search-api/using-the-search-api.html) (used, OGL v3.0): The fetcher uses these documented endpoints.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

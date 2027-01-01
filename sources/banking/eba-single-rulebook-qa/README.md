@@ -13,7 +13,7 @@ About 4,500 questions on the interpretation of EU banking legislation (CRR, CRD,
 | Homepage | [https://www.eba.europa.eu/single-rule-book-qa](https://www.eba.europa.eu/single-rule-book-qa) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | EBA reproduction permitted with acknowledgement (redistribution: conditional) |
+| License | EBA reproduction permitted with acknowledgement (redistribution: conditional) |
 | Size (est.) | 240.0 MB; 4.5M tokens; text, medium confidence |
 | Coverage | 2013 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 4,500 questions on the interpretation of EU banking legislation (CRR, CRD,
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [EBA reproduction permitted with acknowledgement](https://www.eba.europa.eu/legal-notice). Redistribution: **conditional**.
 
@@ -79,7 +79,7 @@ Rate limit: None documented; the EBA WAF rejects the stock python-urllib User-Ag
 - [erykwalczak/EBArulebook](https://github.com/erykwalczak/EBArulebook) (consulted, GPL-3.0): 2019 R/phantomjs scraper of the old interactive rulebook (GPL-3.0, so not copied); the site has since been redesigned and server-rendered pages replace it.
 - [pipeworx-io/mcp-eu-supervisory-guidance](https://github.com/pipeworx-io/mcp-eu-supervisory-guidance) (consulted, not stated): Live MCP wrapper confirming the current list and item URLs.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

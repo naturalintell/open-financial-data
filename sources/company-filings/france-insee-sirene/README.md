@@ -13,7 +13,7 @@ The monthly stock of the Sirene directory: about 34 million French legal units (
 | Homepage | [https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/](https://www.data.gouv.fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
+| License | Licence Ouverte / Open Licence v2.0 (Etalab) (redistribution: open) |
 | Size (est.) | 35.7 GB; 13.1B tokens counted (16.4B raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1973 (Sirene creation; history in the Historique files) to present |
 | Updated | monthly stock (daily API updates exist) |
@@ -31,7 +31,7 @@ The monthly stock of the Sirene directory: about 34 million French legal units (
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Licence Ouverte / Open Licence v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Redistribution: **open**.
 
@@ -83,7 +83,7 @@ Rate limit: None; static files on data.gouv.fr (about 6.5 GB of zips).
 - [INSEE API Sirene (keyed)](https://portail-api.insee.fr/) (not used, INSEE API terms): Needs an account and token; the stock files avoid it.
 - [annuaire-entreprises-data-gouv-fr/search-api](https://github.com/annuaire-entreprises-data-gouv-fr/search-api) (consulted, MIT): Official open code of the keyless Annuaire des entreprises search built on these files.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

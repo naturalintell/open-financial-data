@@ -13,7 +13,7 @@ Regulated company disclosures and exchange notices of issuers on the Nasdaq Nord
 | Homepage | [https://view.news.eu.nasdaq.com/](https://view.news.eu.nasdaq.com/) |
 | Access | api, no key |
 | Difficulty | 3 of 5 |
-| Licence | Unknown (Nasdaq website terms) (redistribution: unknown) |
+| License | Unknown (Nasdaq website terms) (redistribution: unknown) |
 | Size (est.) | 8.5 GB; 560.0M tokens; text, low confidence |
 | Coverage | about 2000 (depth varies by issuer) to present |
 | Updated | continuous |
@@ -31,7 +31,7 @@ Regulated company disclosures and exchange notices of issuers on the Nasdaq Nord
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Unknown (Nasdaq website terms)](https://www.nasdaq.com/legal). Redistribution: **unknown**.
 
@@ -72,7 +72,7 @@ Rate limit: None published; fetcher throttles per host. Page size capped at 200;
 
 - [community Nasdaq OMX news scrapers](https://github.com/search?q=api.news.eu.nasdaq.com&type=code) (consulted, various): Several small repos call this same news/query.action endpoint; parameter names confirmed against the live API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

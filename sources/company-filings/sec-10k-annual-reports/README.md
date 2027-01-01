@@ -13,7 +13,7 @@ Every annual report on Forms 10-K, 10-K405, 10-KSB, 10-KT and their amendments, 
 | Homepage | [https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) |
 | Access | bulk, contact email in User-Agent |
 | Difficulty | 3 of 5 |
-| Licence | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
+| License | SEC website reuse policy (public information, cite SEC as source) (redistribution: open) |
 | Size (est.) | 150.0 GB; 0 tokens counted (16.0B raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1993 to present |
 | Updated | daily |
@@ -37,7 +37,7 @@ Every annual report on Forms 10-K, 10-K405, 10-KSB, 10-KT and their amendments, 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [SEC website reuse policy (public information, cite SEC as source)](https://www.sec.gov/about/privacy-information). Redistribution: **open**.
 
@@ -133,7 +133,7 @@ Rate limit: SEC fair access: max 10 requests/second per client, declared User-Ag
 - [sec-edgar-downloader](https://github.com/jadchaar/sec-edgar-downloader) (consulted, MIT): Per-company filing downloader; confirms the Archives/edgar/data URL pattern. Per-ticker only, so not used for bulk.
 - [EDGAR-CORPUS (HF eloukas/edgar-corpus)](https://huggingface.co/datasets/eloukas/edgar-corpus) (consulted, Apache-2.0 (dataset card)): Pre-parsed 10-K items 1993-2020 as parquet; a ready shortcut for older 10-Ks, tracked in research-text as edgar-corpus-hf.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

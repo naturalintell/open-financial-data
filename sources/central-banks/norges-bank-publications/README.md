@@ -13,7 +13,7 @@ About 1,570 English publication pages from Norges Bank with their PDFs: Monetary
 | Homepage | [https://www.norges-bank.no/en/news-events/publications/](https://www.norges-bank.no/en/news-events/publications/) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Norges Bank copyright and liability notice (copyright retained) (redistribution: unknown) |
+| License | Norges Bank copyright and liability notice (copyright retained) (redistribution: unknown) |
 | Size (est.) | 1.0 GB; 35.1M tokens counted (37.0M raw; the rest overlaps another source); text, low confidence |
 | Coverage | 1999 to present |
 | Updated | weekly |
@@ -31,7 +31,7 @@ About 1,570 English publication pages from Norges Bank with their PDFs: Monetary
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Norges Bank copyright and liability notice (copyright retained)](https://www.norges-bank.no/en/disclaimer/). Redistribution: **unknown**.
 
@@ -68,7 +68,7 @@ Rate limit: robots.txt declares Crawl-delay: 5; the fetcher sleeps 5 s after eve
 
 - [Norges Bank sitemap.xml](https://www.norges-bank.no/sitemap.xml) (used, publisher terms): Used as the frontier.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

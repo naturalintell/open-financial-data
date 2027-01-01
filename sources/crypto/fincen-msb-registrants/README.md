@@ -6,14 +6,14 @@ Financial Crimes Enforcement Network (US Treasury) · US · [Crypto & digital as
 
 FinCEN's public list of businesses registered as money services businesses under the Bank Secrecy Act: legal and trade names, addresses, states of operation and MSB activity types (money transmitter, currency dealer, issuer of money orders, and so on). It is the US registration backbone for crypto exchanges and virtual-currency transmitters, updated weekly, and the reference for who may legally transmit money in the US.
 
-**Blocked**: there is no automated route to this source. It is catalogued so the map is complete.
+**Blocked**: there is no automated route to this source. It is listed so that the map is complete.
 
 | | |
 |---|---|
 | Homepage | [https://www.fincen.gov/resources/msb-state-selector](https://www.fincen.gov/resources/msb-state-selector) |
 | Access | portal, no key |
 | Difficulty | 5 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 30.0 MB; 10.0M tokens; tabular, low confidence |
 | Coverage | 2011 to present |
 | Updated | weekly |
@@ -24,7 +24,7 @@ FinCEN's public list of businesses registered as money services businesses under
 
 There is no fetcher. A keyless bulk route is documented but has never been seen to work: the OpenSanctions crawler (MIT) gets the full list with one POST to https://msb.fincen.gov/retrieve.msb.list.php with form field site=AA, returning a tab-separated file (OpenSanctions asserts 10,000-100,000 rows). From the networks this directory was built and re-tested on, msb.fincen.gov times out on HTTPS (plain HTTP answers 302 to HTTPS), most recently in December 2026 after more than ten minutes of retries, so no fetcher is shipped. If the host answers from your network, a fetcher is one request: contributions welcome. Otherwise ask FinCEN's Regulatory Helpline or file a FOIA request.
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.fincen.gov/). Redistribution: **open**.
 
@@ -74,7 +74,7 @@ Rate limit: Not documented
 - [OpenSanctions us\_fincen\_msb dataset](https://www.opensanctions.org/datasets/us_fincen_msb/) (consulted, CC BY-NC 4.0 (commercial use needs a licence)): OpenSanctions maintains a crawler and a bulk export of the MSB registrant list; the practical route to the data, covered by the opensanctions source.
 - [opensanctions/opensanctions crawler for us\_fincen\_msb](https://github.com/opensanctions/opensanctions/tree/main/datasets/us) (used, MIT): datasets/us/fincen\_msb/crawler.py shows the single POST (site=AA) that returns the whole list; fetch.py follows it.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

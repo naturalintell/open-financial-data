@@ -13,7 +13,7 @@ Satellite-and-AI emissions estimates for individual assets worldwide (power plan
 | Homepage | [https://climatetrace.org/data](https://climatetrace.org/data) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (redistribution: conditional) |
+| License | CC BY 4.0 (redistribution: conditional) |
 | Size (est.) | 17.1 GB; 5.7B tokens; tabular, medium confidence |
 | Coverage | 2015 (annual) / 2021 (monthly) to 2025 |
 | Updated | monthly to quarterly (versioned releases, currently v5.10) |
@@ -31,7 +31,7 @@ Satellite-and-AI emissions estimates for individual assets worldwide (power plan
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0](https://climatetrace.org/terms). Redistribution: **conditional**.
 
@@ -88,7 +88,7 @@ Rate limit: None documented; S3-backed static zips.
 - [climatetracecoalition/climate-trace-tools](https://github.com/climatetracecoalition/climate-trace-tools) (consulted, CC BY 4.0): Official coalition repo: common schema and Python client for the Climate TRACE REST API (api.climatetrace.org v6/v7).
 - [tjhunter/climate-trace-handbook (ctrace)](https://github.com/tjhunter/climate-trace-handbook) (not used, GPL-3.0): Unofficial access library; GPL so not copied.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

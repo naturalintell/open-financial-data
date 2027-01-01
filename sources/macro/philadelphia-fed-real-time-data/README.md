@@ -13,7 +13,7 @@ Vintage-by-vintage snapshots of US macro series (Real-Time Data Set for Macroeco
 | Homepage | [https://www.philadelphiafed.org/surveys-and-data/real-time-data-research](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research) |
 | Access | scrape, no key |
 | Difficulty | 2 of 5 |
-| Licence | Federal Reserve Bank of Philadelphia Online Terms of Use (redistribution: conditional) |
+| License | Federal Reserve Bank of Philadelphia Online Terms of Use (redistribution: conditional) |
 | Size (est.) | 2.5 GB; 225.0M tokens counted (250.0M raw; the rest overlaps another source); tabular, low confidence |
 | Coverage | 1946 to present |
 | Updated | quarterly (SPF, RTDSM); ADS daily |
@@ -31,7 +31,7 @@ Vintage-by-vintage snapshots of US macro series (Real-Time Data Set for Macroeco
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [Federal Reserve Bank of Philadelphia Online Terms of Use](https://www.philadelphiafed.org/about-us/privacy-notice). Redistribution: **conditional**.
 
@@ -89,7 +89,7 @@ Rate limit: None documented; static files
 - [ALFRED (St. Louis Fed)](https://alfred.stlouisfed.org/) (consulted, public data): Alternative vintage store through the FRED API, see alfred.
 - [GitHub: spf-data / real-time-data scrapers](https://github.com/search?q=philadelphiafed+survey+of+professional+forecasters&type=code) (not used, various): Several small loaders for the xlsx files exist (parsing, not discovery); none maintained as a fetcher.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

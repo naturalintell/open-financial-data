@@ -13,7 +13,7 @@ Open-API registers from the HKMA: licensed Stored Value Facility issuers (Octopu
 | Homepage | [https://apidocs.hkma.gov.hk/documentation/bank-svf-info/](https://apidocs.hkma.gov.hk/documentation/bank-svf-info/) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | HKMA Terms and Conditions of Use (non-commercial reproduction) (redistribution: conditional) |
+| License | HKMA Terms and Conditions of Use (non-commercial reproduction) (redistribution: conditional) |
 | Size (est.) | 1.8 MB; 600.0K tokens; tabular, medium confidence |
 | Coverage | 2016 to present |
 | Updated | weekly to monthly |
@@ -31,7 +31,7 @@ Open-API registers from the HKMA: licensed Stored Value Facility issuers (Octopu
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [HKMA Terms and Conditions of Use (non-commercial reproduction)](https://www.hkma.gov.hk/eng/other-information/terms-and-conditions.shtml). Redistribution: **conditional**.
 
@@ -74,7 +74,7 @@ Rate limit: None documented
 
 - [HKMA API documentation](https://apidocs.hkma.gov.hk/) (used, HKMA terms): Endpoint family names confirmed by probing; the docs pages are JavaScript-rendered.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

@@ -13,7 +13,7 @@ Five Eurostat datasets on sovereign borrowing in Europe: quarterly consolidated 
 | Homepage | [https://ec.europa.eu/eurostat/web/government-finance-statistics/database](https://ec.europa.eu/eurostat/web/government-finance-statistics/database) |
 | Access | api, no key |
 | Difficulty | 1 of 5 |
-| Licence | CC BY 4.0 (Eurostat reuse policy) (redistribution: open) |
+| License | CC BY 4.0 (Eurostat reuse policy) (redistribution: open) |
 | Size (est.) | 75.1 MB; 3.6M tokens counted (35.9M raw; the rest overlaps another source); tabular, high confidence |
 | Coverage | 1985 to present |
 | Updated | monthly to quarterly |
@@ -31,7 +31,7 @@ Five Eurostat datasets on sovereign borrowing in Europe: quarterly consolidated 
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [CC BY 4.0 (Eurostat reuse policy)](https://ec.europa.eu/eurostat/about/policies/copyright). Redistribution: **open**.
 
@@ -79,7 +79,7 @@ Rate limit: No documented limit; large datasets answer slowly
 - [Eurostat SDMX 2.1 dissemination API](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started) (used, CC BY 4.0): Official endpoint and SDMX-CSV format.
 - [eurostat (rOpenGov) and eurostat Python package](https://github.com/ropengov/eurostat) (consulted, BSD/MIT): Community clients for the same API.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 

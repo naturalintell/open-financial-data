@@ -13,7 +13,7 @@ Every vintage of the OMB definitions of metropolitan statistical areas, micropol
 | Homepage | [https://www.census.gov/geographies/reference-files/time-series/demo/metro-micro/delineation-files.html](https://www.census.gov/geographies/reference-files/time-series/demo/metro-micro/delineation-files.html) |
 | Access | bulk, no key |
 | Difficulty | 1 of 5 |
-| Licence | US Government work (public domain) (redistribution: open) |
+| License | US Government work (public domain) (redistribution: open) |
 | Size (est.) | 16.3 MB; 4.5M tokens; tabular, low confidence |
 | Coverage | 1950 to 2023 |
 | Updated | irregular, after each decennial census and mid-decade updates (latest July 2023) |
@@ -31,7 +31,7 @@ Every vintage of the OMB definitions of metropolitan statistical areas, micropol
 
 The fetcher is [`fetch.py`](fetch.py); the evidence from its last live run is [`test.json`](test.json).
 
-## Licence
+## License
 
 [US Government work (public domain)](https://www.census.gov/about/policies/open-gov/open-data.html). Redistribution: **open**.
 
@@ -82,7 +82,7 @@ Rate limit: None documented; static files
 - [Census delineation file landing page](https://www.census.gov/geographies/reference-files/time-series/demo/metro-micro/delineation-files.html) (consulted, public domain): Directory layout confirmed.
 - [NBER CBSA to FIPS county crosswalk](https://www.nber.org/research/data/census-core-based-statistical-area-cbsa-federal-information-processing-series-fips-county-crosswalk) (consulted, free to use): Derivative of list 1; not used. URL not reachable from the re-check machine (timeouts), unverified.
 
-## Not yet catalogued
+## Not yet listed
 
 Related datasets noticed while building this source. Each is an open invitation: see [CONTRIBUTING](../../../CONTRIBUTING.md).
 
